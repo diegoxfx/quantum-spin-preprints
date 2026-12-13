@@ -1,0 +1,643 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Separability and reentrant PPT entanglement on a four-qubit compass square},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Entanglement on a four-qubit compass square\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Separability and reentrant PPT entanglement\\on a four-qubit compass square}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a square of four qubits divided between the two diagonals
+we characterize the four edge correlations compatible with
+separability, positive partial transpose (PPT), or an arbitrary
+quantum state. We obtain a second exact separability criterion
+for an invariant family by interpolating a two-dimensional
+Hadamard form and constructing matching product mixtures.
+For the compass Hamiltonian with a commuting four-spin term
+the criterion gives the entire separability boundary. At fixed
+coupling the Gibbs state can pass through two disjoint intervals
+of PPT entanglement as the system cools, even though every proper
+marginal is fully separable. Finally we construct a deterministic
+local preparation of a negative-partial-transpose region from a
+single two-qutrit Werner state. Only the all-copy
+undistillability conclusion in this last application uses a
+recent result of Faisal.
+\end{abstract}
+
+\section{Two kinds of limited information}
+Number the sites so that the two laboratories control $12$ and
+$34$ respectively. Throughout, separability and partial transpose
+refer to $12:34$ unless specified. Write $\Gamma$ for transposition
+on the second laboratory in the computational basis. We use
+Pauli matrices with eigenvalues $\pm1$ and define
+\begin{align*}
+ P=X_1X_3,\quad Q=X_2X_4,\quad R=Z_1Z_4,\quad S=Z_2Z_3,\qquad
+ A=PQ,\quad B=RS,\quad C=AB=Y^{\otimes4},\\
+ F=(P+Q)/2,\qquad G=(R+S)/2,\qquad H=F+G,\qquad H'=FB+GA .
+\end{align*}
+The four edge terms occur among the gauge generators of the
+four-qubit Bacon--Shor model \cite{Jiang}. We study correlations
+across the diagonals. The energy convention in
+Section~\ref{sec:heat} includes a separately controlled four-body term.
+
+A list of expectations is \emph{compatible} with a class of states
+if some member of the class realizes it. In particular, a
+separable completion of partial data need not describe the source.
+Questions about global entanglement inferred from separable
+marginals have also been studied in multipartite settings
+\cite{Miklin,Paraschiv,Micuda}. Here the target property is
+entanglement across a specified bipartition.
+
+\subsection{The four edges}
+Write $p,q,r,s$ for the expectations of $P,Q,R,S$ and put
+\[
+ M=\begin{pmatrix}|p|&|r|\\|s|&|q|\end{pmatrix},\qquad
+ N_{ij}=\sqrt{(p+iq)^2+(r+js)^2},\qquad i,j\in\{+1,-1\}.
+\]
+Here $i,j$ denote real signs.
+\begin{theorem}\label{th:edges}
+The following tests are necessary and sufficient for compatibility.
+\[
+\begin{array}{ll}
+ \text{Separable across the laboratories}&\|M\|_{\rm op}\le1,\\[2pt]
+ \text{PPT across the laboratories}&\sum_{i,j}N_{ij}\le4,\\[2pt]
+ \text{Arbitrary state}&
+ \max(|p|,|q|)^2+\max(|r|,|s|)^2\le1 .
+\end{array}
+\]
+In the first line a product of four one-qubit states suffices.
+\end{theorem}
+\begin{proof}
+For a product across the laboratories each entry of $M$ factors
+as $d_{ij}e_{ij}$, using absolute one-site expectations. The rows
+of $d$ and the columns of $e$ have Euclidean norm at most one by
+the Bloch ball. For nonnegative unit vectors $l,k$,
+\[
+ \sum_{i,j}l_i d_{ij} e_{ij} k_j
+ \le\left(\sum_{i,j}l_i^2 d_{ij}^2\right)^{1/2}
+     \left(\sum_{i,j}e_{ij}^2 k_j^2\right)^{1/2}\le1 .
+\]
+The norm of a nonnegative matrix is attained on nonnegative
+vectors and is monotone in the entries. This proves necessity
+also for convex mixtures. Conversely, for a strictly positive
+matrix take positive leading singular vectors with $Mk=\sigma l$,
+$M^{\pt}l=\sigma k$. Set
+$d_{ij}=\sqrt{M_{ij} k_j/l_i}$, $e_{ij}=\sqrt{M_{ij}l_i/k_j}$.
+The required squared row and column norms equal $\sigma\le1$.
+Assign the signs to local components on each edge. Each vertex
+has just one $X$ and one $Z$ component, so a product of Bloch
+states realizes the data. Approximation by positive matrices,
+rescaling the norm to at most one, and compactness cover zeros.
+
+For the PPT test average over conjugations by Pauli strings
+commuting with all four edges. The surviving words are the
+sixteen products of subsets of the four edges up to phase.
+Indeed the Pauli labels modulo phases form a binary symplectic
+space, the edge labels are independent, and taking the commuting
+complement twice recovers their span. Further average with
+complex conjugation and with $\Gamma$. These are mathematical
+averages on the PPT set, preserving positivity and all four
+data. Conjugation removes the words with an odd number of $Y$'s,
+and $\Gamma$ removes $PB,QB,RA,SA$. The remaining state has form
+\begin{equation}\label{eq:edge}
+ 16T=I+\alpha A+\beta B+\gamma C+pP+qQ+rR+sS .
+\end{equation}
+It is invariant under $\Gamma$. The commuting parities give
+rank-four sectors $E_{ij}=(I+iA)(I+jB)/4$. Within each,
+$16T=w_{ij}I+(p+iq)P+(r+js)R$, with
+$w_{ij}=1+i\alpha+j\beta+ij\gamma$. Since $P,R$ anticommute,
+positivity is exactly $w_{ij}\ge N_{ij}$. The four $w_{ij}$
+are arbitrary with sum four by inversion of the sign transform.
+
+For unrestricted states each of $P,Q$ anticommutes with each of
+$R,S$, proving necessity. For the converse let $x,z$ be the
+two maxima in the test. The state $E_{++}(I+xP+zR)/4$ realizes
+$x,x,z,z$. Conjugations by $Z_1,Z_2,X_1,X_2$ each flip just
+one of the four means. Independent random flips give all
+the desired signs and magnitudes.
+\end{proof}
+
+\begin{cor}\label{cor:noise}
+Among PPT states the maximum of $\|M\|_{\rm op}$ and the maximum
+of $\langle H\rangle$ both equal $h_*=4-2\sqrt2$. The largest
+white-noise fraction up to which these four data alone can
+exclude separability, in the sense of a supremum, is $1-1/h_*$.
+\end{cor}
+\begin{proof}
+Make the means nonnegative by local sign changes. Denote the
+four values of $N$ in the order $++,+-,-+,--$ by $a',b',c',d'$.
+The singular
+values of a two-by-two matrix give $2\|M\|_{\rm op}=b'+c'$.
+Also $(b')^2+(c')^2=(a')^2+(d')^2$, so
+$b'+c'\le\sqrt2(a'+d')$. The PPT test bounds the sum of all
+four by four, giving the claimed norm bound. Test the norm on
+$(1,1)/\sqrt2$ to bound $\langle H\rangle$. Equality is realized
+by all four means $2-\sqrt2$ in Theorem~\ref{th:edges}. White noise
+of fraction $\lambda$ multiplies every mean by $1-\lambda$.
+At equality the table admits a separable realization.
+\end{proof}
+
+\section{A complete test for the invariant family}\label{sec:family}
+For a second set of four data define
+\[
+ a=\langle(A+B)/2\rangle,\qquad c=\langle C\rangle,\qquad
+ L_\pm=\langle H\pm H'\rangle,\qquad
+ W=(1+c)/2,\quad l=\max(|L_+|,|L_-|).
+\]
+The associated operator is
+\begin{equation}\label{eq:invariant}
+ 16D=I+a(A+B)+cC+\tfrac12(L_++L_-)H+\tfrac12(L_+-L_-)H'.
+\end{equation}
+
+\begin{lemma}\label{lem:twirl}
+A mixture of local unitaries maps any input to \eqref{eq:invariant}
+with its original four data. It commutes with $\Gamma$.
+\end{lemma}
+\begin{proof}
+After the Pauli average in Theorem~\ref{th:edges}, average over
+the group generated by the simultaneous swaps $(12)(34)$ and
+four local Hadamards followed by $(34)$. These two actions are
+commuting involutions, represented by real local matrices.
+The Pauli strings are real up to local phases. The first involution
+interchanges $P,Q$ and $R,S$, and the second interchanges $P,R$
+and $Q,S$. Their orbit averages identify the coefficients of
+the four edges, those of $PB,QB,RA,SA$, and those of $A,B$.
+The remaining four words $\ii PR,\ii PS,\ii QR,\ii QS$ cancel,
+since in each case one group element exchanges the two
+anticommuting factors. The fixed span is therefore
+$I,A+B,C,H,H'$. Orthogonality of Pauli words gives
+\eqref{eq:invariant}. Every averaging unitary is local across
+$12:34$ and real up to phase on each side, as required.
+\end{proof}
+
+For $W>0$ and $|a|\le W$ put
+\begin{equation}\label{eq:B}
+ \mathcal B(a,W)=
+ \begin{cases}
+ \sqrt2(W+a),&-W\le a\le W/3,\\
+ 4\sqrt{a(W-a)},&W/3\le a\le W/2,\\
+ 2W,&W/2\le a\le W.
+ \end{cases}
+\end{equation}
+Set $\mathcal B(0,0)=0$.
+\begin{theorem}\label{th:body}
+The operator \eqref{eq:invariant} is a separable state exactly when
+\begin{equation}\label{eq:sep}
+ 0\le W\le1,\qquad |a|\le W,\qquad
+ l\le\min\{2(1-W),\mathcal B(a,W)\}.
+\end{equation}
+For PPT compatibility replace $\mathcal B$ by $\sqrt2(W+a)$.
+Both criteria apply to compatibility of these four data from an
+arbitrary source.
+\end{theorem}
+
+\subsection{Necessity}
+The four sector masses in \eqref{eq:invariant} are
+$(W+a)/2,(1-W)/2,(1-W)/2,(W-a)/2$ in order $++,+-,-+,--$.
+The coefficients of the traceless parts of $16D$ in these blocks
+are respectively $L_+(P+R),L_-P,L_-R,0$. Partial transposition
+changes the sign of $H'$ and interchanges $L_+,L_-$. Reading off
+positivity of both operators gives exactly the PPT test.
+Lemma~\ref{lem:twirl} transfers this test to arbitrary sources.
+
+We now prove that for every separable state and
+$\sqrt2\le d\le2$, with $\mu=4/d-d$,
+\begin{equation}\label{eq:witness}
+                       l\le\mu a+dW .
+\end{equation}
+It suffices to consider a pure product of laboratory vectors
+$\alpha,\beta$, which can each be entangled internally. Use the
+same real Bell basis in each laboratory, in the order
+$\Phi^+,\Psi^-,\Psi^+,\Phi^-$, with $\Phi^\pm=(\ket{00}\pm\ket{11})/\sqrt2$
+and $\Psi^\pm=(\ket{01}\pm\ket{10})/\sqrt2$. The first two
+labels, called $e$, have equal $XX,ZZ$ signs. The last two,
+called $o$, have opposite signs. Split the list
+$(\alpha_i\beta_i)_{i=0}^3$ into $u,v$ on $e,o$, and set
+$w=\|\alpha_e\|_2\|\beta_e\|_2$, $z=\|\alpha_o\|_2\|\beta_o\|_2$.
+Then
+\begin{equation}\label{eq:product}
+ W=w^2+z^2,\qquad a=2(\|u\|_2^2+\|v\|_2^2)-W,\qquad
+ \|u\|_1\le w,\quad \|v\|_1\le z .
+\end{equation}
+Indeed $C=+1$ selects matching groups, and $++$ selects identical
+labels. On this latter sector $H+H'=2(P+R)$, vanishing elsewhere.
+Acting on the four identical-label vectors, $P+R$ has off-diagonal
+blocks $K,K^\pt$ between $e,o$, with
+\[
+ K=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad
+ L_+=4\operatorname{Re}(u^\dagger K v).
+\]
+For $L_-$ replace $\beta$ by $\ol\beta$ and use the same calculation.
+
+Choose $1\le p\le2$ by $2^{1-1/p}=2/d$ and set
+$\theta=2^{2/p-1}-1=(d-\mu)/(d+\mu)$. For any two-component
+complex vector $y$,
+\begin{equation}\label{eq:interp}
+ \|y\|_p^2\le(1-\theta)\|y\|_2^2+\theta\|y\|_1^2.
+\end{equation}
+To see this, rescale the moduli to $1,t$ with $0\le t\le1$.
+The function $((1+t^p)^{2/p}-1-t^2)/(2t)$ is nondecreasing
+up to its value $\theta$ at one. Its derivative on $(0,1)$ has
+the sign of $1-s^q-(1-s)(1+s)^{q-1}$ with $s=t^p$, $q=2/p$.
+Concavity of $\log(1-s^q)$ in $q$ gives the asserted sign by
+its chord from one to two. The zero cases follow directly.
+
+The norms of $K$ from $\ell_1$ to $\ell_\infty$ and from $\ell_2$
+to itself are $1$ and $\sqrt2$ respectively. Riesz--Thorin
+interpolation gives norm at most $2^{1-1/p}$ from $\ell_p$ to
+$\ell_{p'}$ for conjugate exponents. Therefore
+\[
+ |L_+|\le(4/d)(\|u\|_p^2+\|v\|_p^2)
+ \le 2\mu(\|u\|_2^2+\|v\|_2^2)+(d-\mu)W=\mu a+dW .
+\]
+Conjugation on the second side proves the same bound for $L_-$.
+Convexity proves \eqref{eq:witness}. Minimizing
+$4a/d+d(W-a)$ on $[\sqrt2,2]$ gives \eqref{eq:B}, with interior
+minimizer $2\sqrt{a/(W-a)}$ when $W/3<a<W/2$.
+
+\subsection{Attaining the complete boundary}
+At $W=0$ take $(I-C)/16$, a product-basis mixture. At $W=1$
+any $a\in[-1,1]$ follows by mixing the normalized $++$ and $--$
+projectors, diagonal in local Bell labels. In both cases $l=0$.
+
+For $0<W<1$ put $\xi=a/W$, $B_\xi=\mathcal B(\xi,1)$ and
+$W_\xi=2/(2+B_\xi)$. At fixed $\xi$ the allowed height is
+$\min(WB_\xi,2(1-W))$. It suffices to realize the entire square
+$|L_\pm|\le W_\xi B_\xi$ at the intersection $W=W_\xi$.
+Interpolate below it with $W=0$ and above it with $W=1,a=\xi$.
+If $\xi=-1$ both endpoints suffice.
+
+At the intersection for $\xi\ge1/3$ the following products have
+$w+z=1$. Give both laboratories norm $\sqrt w$ in the first label
+of $e$, with the other label zero, and norm $\sqrt z$ in $o$.
+Use the same normalized real vector in the $o$ part of both
+laboratories. Its signs can be taken positive because the first
+row of $K$ is positive.
+\begin{itemize}
+\item For $1/3\le\xi\le1/2$ take $w^2=a$, $z^2=W-a$ and use
+$(1,1)/\sqrt2$ in $o$. Then $2wz=1-W$, and
+\eqref{eq:product} gives the desired $a$ and $L_\pm=4wz$.
+\item For $1/2\le\xi\le1$ we have $W=1/2$.
+Take $w=z=1/2$ and use $(\cos f,\sin f)$ in $o$. This realizes
+$a=w^2+z^2\cos^2(2f)$ throughout the range, with $L_\pm=4wz=1$.
+\end{itemize}
+Multiplying the two $o$ parts by independent phases multiplies
+$L_+,L_-$ by cosines of the sum and difference of the phases,
+respectively. Both values can thus be adjusted independently.
+Apply Lemma~\ref{lem:twirl} to obtain the specified operator.
+The remaining intersections, for $-1\le\xi\le1/3$, lie on the
+line $\sqrt2(W+a)=2(1-W)$ between $(W,a)=(1,-1)$ and
+$(W_{1/3},W_{1/3}/3)$. Interpolating these endpoints scales both
+heights in exactly the required proportion. This proves sufficiency
+and completes Theorem~\ref{th:body}.
+
+\section{Equilibrium and a return to PPT}\label{sec:heat}
+With $J>0$, $\kappa\ge0$ and $t=J/(k_{\rm B}T)$ consider
+\[
+ \mathcal H=J(-H+\kappa C)
+ =-\tfrac J2(P+Q+R+S)+J\kappa Y^{\otimes4}.
+\]
+We take $T>0$ and include $t=0$ by continuity. The parameter
+$t$ increases on cooling. Put $r=\sqrt2$ and
+\[
+ V=\cosh(rt),\qquad x=\sinh(rt)/r,\qquad b=\e^{2\kappa t}\cosh t,
+ \qquad y=\e^{2\kappa t}\sinh t,\qquad D_T=V+1+2b .
+\]
+The four sectors give partition function $4\e^{-\kappa t}D_T$
+and Gibbs state
+\begin{equation}\label{eq:gibbs}
+ 4D_T\rho=E_{++}(VI+x(P+R))+E_{+-}(bI+yP)+
+          E_{-+}(bI+yR)+E_{--}.
+\end{equation}
+Indeed $H$ restricts to $P+R,P,R,0$ in that order, and
+$(P+R)^2=2I$. In \eqref{eq:invariant} the data are
+\[
+ W=(V+1)/D_T,\quad a=(V-1)/D_T,\quad
+ L_+=4x/D_T,\quad L_-=4y/D_T,\quad h=\langle H\rangle=2(x+y)/D_T .
+\]
+Every proper marginal is fully separable at every temperature.
+In a three-site marginal, after relabeling, the only terms are
+$(I+(h/2)(X_iX_j+Z_jZ_k))/8$. In the $X_i,Z_k$ bases the
+end spins are uniform classical labels $\alpha,\beta=\pm1$
+and the conditional central Bloch vector is
+$(\alpha h/2,0,\beta h/2)$, of length at most one since
+$\|H\|_{\rm op}=\sqrt2$.
+
+\begin{theorem}\label{th:thermal}
+The state \eqref{eq:gibbs} is PPT exactly when
+\begin{equation}\label{eq:ppt}
+                    V\ge r y,\qquad b\ge x .
+\end{equation}
+It is separable exactly when \eqref{eq:ppt} holds and
+\begin{equation}\label{eq:thermal}
+ V\le3,\qquad y\le
+ \begin{cases}V/r,& V\le2,\\
+ \sqrt{2(V-1)},&2\le V\le3 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Insert the four data into Theorem~\ref{th:body}. Since $b\ge y$
+and $V\ge r x$, the PPT test reduces to \eqref{eq:ppt}.
+The changes of formula for $a/W=(V-1)/(V+1)$ occur at $V=2,3$.
+On $2\le V\le3$ one has $x^2=(V^2-1)/2\le2(V-1)$.
+For $V>3$, $4x>2(V+1)$ violates the last separable bound.
+This proves the equivalence, including equality at the endpoints.
+\end{proof}
+
+\subsection{Two disjoint intervals}
+The PPT test has a simple global shape. For $t>0$ put
+\[
+ f(t)=\log\frac{\cosh(rt)}{r\sinh t},\qquad
+ g(t)=\log\frac{\sinh(rt)}{r\cosh t}.
+\]
+Then $g(t)\le2\kappa t\le f(t)$ is equivalent to \eqref{eq:ppt}.
+One has $g<f$, $f''=2\operatorname{sech}^2(rt)+
+\operatorname{csch}^2t>0$ and $g''<0$. Both functions approach
+$(r-1)t-\log r$ with exponentially small errors.
+Thus $tf'-f$ increases from $-\infty$ to $\log r$,
+whereas $tg'-g$ decreases to $\log r>0$.
+In particular $f/(2t)$ has one minimum and $g/(2t)$ increases
+strictly. This gives at most two PPT intervals.
+
+\begin{cor}\label{cor:return}
+At $\kappa=119/1000$ the Gibbs family has two disjoint
+intervals of PPT entanglement separated by an NPT interval.
+\end{cor}
+\begin{proof}
+The following entries enclose the quantities to absolute error
+less than $0.001$.
+\[
+\begin{array}{c|rrrrr}
+ t&V&V-r y&b-x&y^2-2(V-1)&h\\ \hline
+ 1.1&2.475& 0.020& 0.567& 0.062&0.854\\
+ 1.4&3.690&-0.068& 0.490& 1.681&0.967\\
+ 1.9&7.378& 0.113& 0.203&13.631&1.078\\
+ 2.2&11.247&0.606&-0.210&36.117&1.116
+\end{array}
+\]
+Theorem~\ref{th:thermal} proves PPT entanglement at $1.1$ and
+$1.9$, with NPT at $1.4$ and $2.2$. All comparisons are strict.
+The shape proved above gives two PPT components. On the first
+component separability can only be lost once. For $V\le2$
+it follows from PPT, then for $2\le V\le3$ the ratio
+$y/\sqrt{2(V-1)}=\e^{2\kappa t}\sinh t/(2\sinh(t/r))$
+increases strictly since $s\coth s$ is increasing on $s>0$.
+For $V>3$ separability is excluded. All of the second PPT
+component lies beyond $t=1.4$ and hence has $V>3$.
+\end{proof}
+
+Every PPT entangled state here is bound entangled, since LOCC
+preserves PPT on any number of copies and a PPT state has overlap
+at most $1/D$ with a maximally entangled state in dimension $D$.
+The two examples also differ in what can be detected from proper
+marginals. At $1.9$, $h>1$ rules out a separable completion by
+Theorem~\ref{th:edges}. At $1.1$ a \emph{single} fully separable
+state reproduces all proper marginals. Take
+\[
+ \tfrac h2(D_X+D_Z)+(1-h)I/16,\qquad
+ 16D_X=I+P+Q+A,\quad 16D_Z=I+R+S+B .
+\]
+Each of $D_X,D_Z$ averages independent uniform signs shared
+by the two ends of each edge in its own basis. The proper
+marginals follow by expansion. These crossings are finite-system
+correlation thresholds. The finite-temperature partition function
+remains analytic.
+
+\section{An NPT region obtained from a single Werner pair}
+We give a separate, constructive implication for a small part of
+the NPT region. Let $\mathsf F$ swap two qutrits, and put
+\[
+ A_0=1579,\quad B_0=543,\qquad
+ \rho_3=(A_0 I-B_0\mathsf F)/12582,\qquad \delta=r y-V .
+\]
+\begin{theorem}\label{th:npt}
+A deterministic protocol using local operations and classical
+communication (LOCC) can obtain \eqref{eq:gibbs} from one copy
+of $\rho_3$ in either of the following regions.
+\begin{equation}\label{eq:regions}
+ \begin{array}{ll}
+ V\le1.849,&0<\delta\le0.0000089,\\
+ V\le2.000041,&0<\delta\le10^{-9}.
+ \end{array}
+\end{equation}
+The partial transpose has exactly two negative eigenvalues there.
+Assuming the all-copy result for $\rho_3$ in
+\cite[Theorem 2(c)]{Faisal}, these Gibbs states have zero
+distillable entanglement. The two regions are sufficient conditions.
+\end{theorem}
+
+\subsection{Coordinates and local filters}
+For a nonnegative multiple of \eqref{eq:invariant} use homogeneous
+coordinates $(P_0,T_0,Q_0,z,w)$, with the first three the masses
+in $++$, $--$, and the two mixed sectors combined. The last two
+are the unnormalized expectations of $(H+H')/4,(H-H')/4$.
+In particular $D_T\rho$ has data $(V,1,2b,x,y)$. Since the
+homogeneous $W$ and $a$ are $P_0+T_0$ and $P_0-T_0$,
+Theorem~\ref{th:body} requires nonnegative masses and
+\begin{equation}\label{eq:res}
+ \max(|z|,|w|)\le\min\left\{Q_0/2,\
+ \begin{cases}
+ P_0/r,&P_0\le2T_0,\\
+ \sqrt{2T_0(P_0-T_0)},&2T_0\le P_0\le3T_0,\\
+ (P_0+T_0)/2,&P_0\ge3T_0 .
+ \end{cases}\right\}.
+\end{equation}
+These conditions also suffice for separability, with the zero
+operator allowed.
+
+Use the ordered Bell basis above in each laboratory and define
+\[
+ u=(1,\ii,(-1+\ii)/r,(-1-\ii)/r),\qquad
+ \lambda_j=\ol u_j/u_j,\qquad \lambda=(1,-1,\ii,-\ii)
+\]
+where the four values are listed in order. In the $++$ sector
+the vectors with diagonal coefficients $u/2,\ol u/2$ span
+the negative eigenspace of the partially transposed Gibbs state
+when $\delta>0$ and $b>x$. Indeed the second half of each
+coefficient list equals $-K^\pt/r$ times the first.
+Let $s=1/32$, $d=(\sqrt s,1,1/\sqrt s)$ and set
+\[
+ X_{aj}=d_a\lambda_j^a/2,\qquad
+ Y_{aj}=d_a^{-1}\ol u_j\lambda_j^{-a}/2
+ \qquad (0\le a\le2,\ 0\le j\le3).
+\]
+Use filters $X^\dagger/\sqrt{32}$ and $Y^\pt/\sqrt{32}$.
+Their contraction property follows from orthogonal rows of $X,Y$
+and maximal row norm $\sqrt{32}$. On success apply the local
+average of Lemma~\ref{lem:twirl}, obtaining a state $\tau$.
+
+Write $U=1+s+1/s$ and $Z=A_0 U^2-3B_0$.
+The success probability is $p_{\rm f}=Z/(1024\cdot12582)$ and the
+coordinates of $\tau$ are $(p_0,t_0,2t_0,z_0,w_0)$ with
+\begin{align}
+ p_0&=(A_0U^2-9B_0)/(4Z),&
+ t_0&=(A_0U^2-B_0)/(4Z),\nonumber\\
+ z_0&=r[A_0(s^2+s^{-2}-1)-B_0]/(8Z),&
+ w_0&=(p_0+\Delta)/r,\label{eq:coord}\\
+ \Delta&=(9B_0-3A_0-2A_0s)/(2Z)
+          =26272/1762468075>0 .\nonumber
+\end{align}
+For clarity, these contractions can be reproduced directly.
+Let $h_{ij,ab}=\ol X_{ai}Y_{bj}$ and
+$M=h(A_0 I-B_0\mathsf F)h^\dagger$. Then $\Tr M=Z$ since
+$\Tr XX^\dagger=\Tr YY^\dagger=U$ and the squared row norms
+at each common index multiply to one. In the diagonal entries
+of $M$ the identity term is $A_0 U^2/16$ and the swap term is
+$-B_0|\sum_{a=0}^2(\lambda_i/\lambda_j)^a|^2/16$.
+The squared modulus is nine for $i=j$ and one otherwise.
+Sum over $j=i$ or over the other member of the same group to
+obtain $Zp_0$ or $Zt_0$. For the coherences the contractions are
+\[
+ Zz_0=\sum_{i,j=0}^1 K_{ij}\operatorname{Re} M_{ii,\,(2+j)(2+j)},
+ \qquad
+ Zw_0=\sum_{i,j=0}^1 K_{ij}\operatorname{Re} M_{i(2+j),\,(2+j)i}.
+\]
+For the first sum, put $k=2+j$, $\nu=\lambda_k/\lambda_i=\pm\ii$.
+The four entries follow from
+\[
+ 16M_{ii,kk}=\ol u_i u_k\left[
+ A_0(s+\nu+\nu^2/s)(1/s+\nu+s\nu^2)
+ -B_0(1+\nu+\nu^2)^2\right].
+\]
+Substitution gives $z_0$ in \eqref{eq:coord}.
+For the second one may equivalently use the negative eigenspace.
+Under $X\otimes Y$ the two diagonal vectors with coefficients
+$u/2,\ol u/2$ go to $\sum_{a=0}^2\ket{aa}/2$ and
+$\sqrt{s}(\ket{01}+\ket{12})/2$, respectively, by the sum of
+fourth roots of unity. Their total expectation on $M^\Gamma$
+is $(3A_0-9B_0+2A_0s)/4$. This trace is unchanged by the twirl
+because the projector is the spectral projector in $++$ for
+$P+R=-r$. After the twirl it equals $Z(p_0-rw_0)/2$, as claimed.
+
+\subsection{Completion without postselection}
+Subtract $\alpha\tau$ from $D_T\rho$ with $\alpha=0.6$ in the
+first row of \eqref{eq:regions} and $\alpha=0.0003$ in the second.
+The residual data are
+\[
+ P_0=V-\alpha p_0,\quad T_0=1-\alpha t_0,\quad
+ Q_0=2b-2\alpha t_0,\quad z=x-\alpha z_0,\quad w=y-\alpha w_0 .
+\]
+In both cases $t<1$, $y>V/r$ and $b=y\coth t$, so
+\[
+ D_T>2+2r,\qquad y-x>\frac1{r(V+\sqrt{V^2-1})}>0.18,\qquad
+ b-y>(\coth 1-1)/r>0.22 .
+\]
+For the first bound use $V\ge1+t^2$, $\coth t\ge1/t$ and
+$t+1/t\ge2$. These inequalities imply $b>x$, so only the
+two eigenvalues $-\delta/(4D_T)$ are negative.
+Equation~\eqref{eq:coord} gives $D_Tp_{\rm f}>0.6$,
+$0<z_0<0.166$, $0.176<w_0<0.177$, $0<t_0<0.251$ and
+$0<p_0<0.25$. Hence the three residual masses are positive and
+$Q_0/2>w>|z|$.
+
+Set $c_*=P_0-rw=\alpha\Delta-\delta$. In the first row
+$P_0-2T_0\le-0.151+0.6(2t_0-p_0)<0$ and $c_*>0$.
+In the second $P_0<3T_0$ and $c_*>0$. If $P_0>2T_0$ then
+$P_0+rw=2P_0-c_*>3.99$ and
+\[
+ (0.0003\Delta-10^{-9})\,3.99>
+ [0.000041+0.0003(2t_0-p_0)]^2 .
+\]
+Thus $c_*(P_0+rw)\ge(P_0-2T_0)^2$, equivalent to
+$w^2\le2T_0(P_0-T_0)$. This verifies \eqref{eq:res} throughout.
+
+Attempt the filter with probability $\alpha/(D_Tp_{\rm f})$.
+On success keep $\tau$. In all other cases prepare the normalized
+separable residue $(D_T\rho-\alpha\tau)/(D_T-\alpha)$.
+Forgetting the flags gives exactly $\rho$. Composing with any
+distillation protocol proves the implication in
+Theorem~\ref{th:npt} under the stated premise.
+
+\paragraph{Two parameter checks.}
+At $\kappa=0.18$, $t=0.83094$ one finds $V<1.774$ and
+$7.49\cdot10^{-6}<\delta<7.50\cdot10^{-6}$.
+At $\kappa=0.14886$ the signs of $\delta$ at $t=0.93124639$
+and $0.93124640$ are negative and positive respectively, with
+$2<V<2.000041$ throughout that interval. The derivative
+$r(2\kappa y+b)-2x$ is positive there, so at the intervening
+root the system crosses from PPT to NPT. At the root $y=V/r$
+strictly exceeds $\sqrt{2(V-1)}$ because $V>2$.
+Thus the state just before crossing is PPT entangled, while
+just after crossing it belongs to the second row of
+\eqref{eq:regions}. Under the external premise this gives a
+transition between two types of bound entanglement at fixed
+Hamiltonian.
+
+All decimal comparisons in this paper may be checked by rational
+interval substitution. Use $1.4142135623730950488<\sqrt2<
+1.4142135623730950489$ and evaluate $\exp z$ for $0\le z\le4$
+by the Taylor sum through degree 40 with remainder bounded by
+$z^{41}/(41!(1-z/42))$. For negative arguments take reciprocals.
+For the short interval in the last paragraph, bound $V,x,b,y$
+by monotonicity at the endpoints in the derivative test.
+No laboratory data are assumed.
+
+\begin{thebibliography}{9}
+\bibitem{Jiang} Z. Jiang and E. G. Rieffel. Non-commuting two-local
+Hamiltonians for quantum error suppression. \arx{1511.01997}.
+\bibitem{Miklin} N. Miklin, T. Moroder and O. G\"uhne.
+Multiparticle entanglement as an emergent phenomenon. \arx{1506.05766}.
+\bibitem{Paraschiv} M. Paraschiv, N. Miklin, T. Moroder and O. G\"uhne.
+Proving genuine multiparticle entanglement from separable nearest-neighbor
+marginals. \arx{1705.02696}.
+\bibitem{Micuda} M. Mi\v{c}uda, R. St\'arek, J. Provazn\'ik,
+O. Leskovjanov\'a and L. Mi\v{s}ta Jr. Verifying genuine multipartite
+entanglement of the whole from its separable parts. \arx{2008.01599}.
+\bibitem{Faisal} I. Faisal. Bound entanglement with negative
+partial transpose exists in every local dimension at least three.
+\arx{2611.34921v2}, Theorem 2(c).
+\end{thebibliography}
+\end{document}

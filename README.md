@@ -56,6 +56,18 @@ Without ancillas or intermediate measurements the minimum mean T count is 1415/3
 
 The program checks the circuit moments, the integer inequalities for all reduced words through length six and the support bound for arbitrary angles.
 
+### [Separability and reentrant PPT entanglement on a four-qubit compass square](papers/compass-square/compass-square.pdf)
+
+Two exact compatibility tests lead to a separability criterion for a four-qubit compass Hamiltonian with a commuting four-body term. The model has two disjoint intervals of PPT entanglement. A separate NPT preparation uses one qutrit pair, with the all-copy consequence conditional on the premise below.
+
+[PDF](papers/compass-square/compass-square.pdf) · [LaTeX](papers/compass-square/compass-square.tex)
+
+### [Poisson thresholds for the entanglement cost of cold Heisenberg dimers](papers/dimer-formation/dimer-formation.pdf)
+
+For a block of m polarized dimers with the first excitation Boltzmann factor c/√m, the optimal fixed Bell budget at fixed global trace error is k log₂ m + O(1). A Poisson law of mean c²/4 sets k. The converse allows arbitrary correlated output states.
+
+[PDF](papers/dimer-formation/dimer-formation.pdf) · [LaTeX](papers/dimer-formation/dimer-formation.tex)
+
 ## Scope of external results
 
 - Claims about vanishing distillable entanglement or secret key for a specific NPT Werner input use [I. Faisal, version 2, Theorem 2(c) and Proposition 6](https://arxiv.org/pdf/2611.34921v2#page=3). The papers separate this premise from their finite-dimensional proofs.

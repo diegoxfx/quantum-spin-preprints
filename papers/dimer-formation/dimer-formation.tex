@@ -1,0 +1,686 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Poisson thresholds for the entanglement cost of cold Heisenberg dimers},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Poisson thresholds for cold Heisenberg dimers\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Poisson thresholds for the entanglement cost\\of cold Heisenberg dimers}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the order of the Schmidt number needed to approximate
+a product of $m$ polarized Heisenberg dimers in global trace
+distance when the Boltzmann factor of the first excited level is
+$c/\sqrt m$. A Poisson distribution of mean $c^2/4$ sets the
+thresholds. At fixed error the minimum number of Bell pairs is
+$k\log_2 m+O(1)$, where $k$ is the least admissible Poisson
+quantile. If $k=0$ a separable preparation suffices eventually.
+The upper bound uses a polynomial in double occupations.
+The converse allows arbitrary correlated approximations. It
+localizes a Schmidt truncation by a bounded entropy potential
+and controls the critical coincidence sector with a Gram matrix
+estimate. The result includes exact equality at the error
+thresholds.
+\end{abstract}
+
+\section{A varying-temperature formation problem}
+Alice and Bob each hold one spin of each of $m$ independent
+spin-$1/2$ dimers. For one dimer let
+\[
+ \mathcal H=J\mathbf S_A\cdot\mathbf S_B-
+       \tfrac{3J}{2}(S_A^z+S_B^z),\qquad J>0,
+\]
+where $S^z\ket0=\ket0/2$ and $\mathbf S$ is dimensionless.
+The gaps above $\ket{00}$ are $J/2,3J/2,3J$ for the singlet,
+the zero-magnetization triplet and $\ket{11}$. Put
+$p=\exp(-J/(2k_{\rm B}T))$. After a local phase change, the
+singlet and the zero-magnetization triplet interchange up to signs.
+With $P=(\ket{01}+\ket{10})/\sqrt2$, $N=(\ket{01}-\ket{10})/\sqrt2$
+and $[v]=\ket v\bra v$, our target is
+\begin{equation}\label{eq:target}
+ \rho_m=\left(\frac{[00]+p[P]+p^3[N]+p^6[11]}{Z}\right)^{\otimes m},
+ \qquad Z=1+p+p^3+p^6,\qquad p=\frac{c}{\sqrt m}
+\end{equation}
+for fixed $c>0$ and $m>c^2$. The temperature thus decreases with
+$m$. We study a fixed error for the \emph{entire} output state.
+
+The Schmidt number $\operatorname{SN}(\sigma)$ is the least common
+upper bound on Schmidt ranks in a pure-state ensemble of $\sigma$
+\cite{TH}. Define
+\[
+ D_m(R)=\min_{\operatorname{SN}(\sigma)\le R}
+              \tfrac12\|\rho_m-\sigma\|_1,\qquad
+ R_m^*(\epsilon)=\min\{R:D_m(R)\le\epsilon\}.
+\]
+The allowed $\sigma$ need not have product structure across dimers.
+The minimum fixed Bell budget for deterministic preparation by
+local operations and classical communication (LOCC) is
+$b_m^*(\epsilon)=\lceil\log_2 R_m^*(\epsilon)\rceil$.
+Indeed product Kraus branches cannot increase the Schmidt rank of
+the initial pure resource. Conversely, sample an ensemble label
+by shared randomness and prepare the designated vector from the
+maximally entangled resource by majorization \cite{Nielsen}.
+The set of bounded Schmidt number is compact in each finite
+dimension by the convex hull description.
+
+Single-shot formation costs have been studied by Buscemi and Datta
+\cite{BD}, and asymptotic costs for a fixed source by Hayden,
+Horodecki and Terhal \cite{HHT}. In \eqref{eq:target} the source
+changes with the block length, and a rate per dimer would not
+resolve the scale of the required budget.
+
+\begin{theorem}\label{th:poisson}
+Write $\mu=c^2/4$ and
+$F_j(\mu)=\exp(-\mu)\sum_{\ell=0}^j\mu^\ell/\ell!$.
+For every fixed integer $j\ge0$,
+\begin{enumerate}[label=(\alph*)]
+\item with $A_j(m)=\sum_{\ell=0}^j\binom m\ell$,
+\[
+ D_m(A_j(m))<1-F_j(\mu)\quad\text{for all sufficiently large }m,
+\]
+\item for any positive integer sequence $R_m=o(m^{j+1})$,
+\[
+                    D_m(R_m)\ge1-F_j(\mu)-o(1).
+\]
+\end{enumerate}
+In particular, $D_m(R_m)\to1-F_j(\mu)$ when
+$A_j(m)\le R_m=o(m^{j+1})$.
+\end{theorem}
+
+\begin{cor}\label{cor:quantile}
+Fix $0<\epsilon<1$ and let $k$ be the least nonnegative integer
+with $1-F_k(\mu)\le\epsilon$. If $k=0$, then $b_m^*(\epsilon)=0$
+eventually. Otherwise
+\[
+ R_m^*(\epsilon)=\Theta_{c,\epsilon}(m^k),\qquad
+ b_m^*(\epsilon)=k\log_2m+O_{c,\epsilon}(1).
+\]
+\end{cor}
+\begin{proof}
+Part (a) gives the upper bounds including equality in the
+quantile condition. If $k\ge1$ and $R_m^*/m^k$ were not bounded
+away from zero, a subsequence with $R_m^*=o(m^k)$ would contradict
+part (b) with $j=k-1$, since $\epsilon<1-F_{k-1}(\mu)$.
+\end{proof}
+
+For $c=2$ the tails beyond three and four are
+$1-8/(3\e)$ and $1-65/(24\e)$. They straddle $0.01$.
+Thus the coefficient of $\log_2 m$ at one percent error is four.
+The statement is asymptotic and gives no exact finite-$m$ budget.
+
+\section{Construction by a polynomial of double occupations}
+First approximate the power of $(1-r)[00]+r[P]$ where
+$r=(p-p^3)/(1+p-p^3)$. At each site independently, with
+probability $(2p^3+p^6)/Z$, discard that dimer and replace it by
+$01,10,11$ with relative weights $p^3,p^3,p^6$.
+This local channel maps the exact simplified target to
+\eqref{eq:target}, since $[01]+[10]=[P]+[N]$. It contracts
+trace distance.
+
+Start with the product of $\sqrt{1-t}\ket0+\sqrt t\ket1$ on
+each of the $2m$ qubits, with $t=r/(2-r)$. For bit strings
+$x,y$ in the two laboratories let $B_i=x_i y_i$.
+In squared amplitudes these double occupations are independent
+Bernoulli variables of parameter $s=t^2$. Multiply the amplitudes
+by a multilinear polynomial of degree at most $j$ in $B$ and
+normalize. This specifies a vector to prepare directly. Each
+monomial factors across the laboratories, so the rank is at most
+$A_j(m)$. Apply a common random phase to both $\ket1$'s of each
+site, independently across sites, uniform over the cube roots
+of unity. This dephases the three total occupations $0,1,2$
+on each site. On the sector with no doubles the polynomial is
+constant and the conditional state equals the simplified target
+because $2t/(1+t)=r$. All other sectors are orthogonal to it.
+The trace error is therefore the probability of any double.
+
+An orthonormal basis of these polynomials for the product law is
+$e_I(B)=\prod_{i\in I}\big[(B_i-s)/\sqrt{s(1-s)}\big]$ for $|I|\le j$,
+where the denominator is included in each factor. Use the
+polynomial $\sum_{|I|\le j}e_I(0)e_I(B)$. By orthogonality the
+probability of no doubles after normalization is
+\[
+ (1-s)^m\sum_{|I|\le j}|e_I(0)|^2
+ =\Pr\{\operatorname{Bin}(m,s)\le j\}.
+\]
+Here $ms=\mu(1-c/\sqrt m+O_c(1/m))$. Coupling each Bernoulli
+variable with a Poisson variable of the same mean costs
+$O(s^2)$ in total variation per site, hence $O_c(1/m)$ in all.
+Since $F'_j(\mu)=-\e^{-\mu}\mu^j/j!<0$, the correction of order
+$m^{-1/2}$ makes the displayed probability strictly greater than
+$F_j(\mu)$ for large $m$. This proves part (a).
+
+\section{A projection test and an auxiliary measurement tree}
+Call the tensor power of $\Span\{\ket{00},P\}$ the restricted
+space. Let $\Pi$ project onto words there with number of $P$
+letters in $c\sqrt m\pm m^{1/3}$. Then $\Tr(\Pi\rho_m)=1-o(1)$.
+The probability of any $N$ or $11$ is at most $m(p^3+p^6)/Z=o(1)$,
+and the $P$ count has mean $c\sqrt m+O_c(1)$ and variance
+$O_c(\sqrt m)$.
+
+For a unit vector $\Psi$ let $K_R(\Psi)$ be the sum of the $R$
+largest eigenvalues of a one-side reduced state, padding with
+zeros if needed. Schmidt truncation identifies it with the
+largest squared overlap with a unit vector of rank at most $R$.
+Exchanging the two overlap maximizations gives
+\begin{equation}\label{eq:proj}
+ \sup_{\operatorname{SN}(\sigma)\le R}\Tr(\Pi\sigma)
+ =\sup_{\Psi\in\operatorname{im}\Pi,\,\|\Psi\|=1}K_R(\Psi).
+\end{equation}
+Indeed the left side maximizes on a pure state of admissible
+rank, and projection onto $\operatorname{im}\Pi$ maximizes its
+overlap with a unit vector there. It suffices to bound the right
+side by $F_j(\mu)+o(1)$ uniformly for $R=R_m=o(m^{j+1})$.
+
+We analyze such a $\Psi$ using a measurement tree only in the
+proof. At each step we choose a uniformly random remaining site,
+perform a weak local measurement to be specified below, and then
+projectively measure both qubits there in rank-one bases and
+remove the site. Conditional states of the remaining sites stay
+pure and in the restricted space. The mean of $K_R$ cannot
+decrease at any local step. The untouched side has unchanged
+reduced state on average and the sum of the largest $R$
+eigenvalues is convex. The two sides have the same nonzero
+spectrum, so we may alternate sides. This lets us upper bound
+the initial $K_R$ using conditional vectors observed partway
+through the tree.
+
+\section{An entropy potential for the relevant Schmidt spectrum}
+At every node the current vector, still denoted by $\Psi$, has
+a complex symmetric amplitude matrix since each remaining dimer
+is in the restricted space. By Takagi factorization write
+\[
+ \Psi=\sum_u\sqrt{\lambda_u}\ket u_A\ket u_B .
+\]
+Complete the bases by zero coefficients. Denote a one-side
+marginal by $\rho$ and let $b_i=\ket0\bra1$ on its $i$th site.
+Lowering on either side of $\Psi$ gives the same vector.
+For $\beta_i=\Tr(\rho b_i)$ and $B=b_i-\beta_i I$ this yields
+\begin{equation}\label{eq:lower}
+ B_{uv}\sqrt{\lambda_v}=B_{vu}\sqrt{\lambda_u},
+ \qquad |\beta_i|\le1/2
+\end{equation}
+in the Takagi basis. The second bound follows from a qubit marginal.
+
+Fix $L=\log m$ (natural logarithm) and $\tau=m^{-(j+3)}$.
+The concave regularized entropy
+\[
+ f_\tau(x)=-(x+\tau)\log(x+\tau)+\tau\log\tau,\qquad
+ E_\tau(\rho)=\Tr f_\tau(\rho)
+\]
+satisfies $f_\tau(1)\le E_\tau(\rho)\le f'_\tau(0)$ by concavity
+and $f_\tau(0)=0$. Its range is $O_j(L)$ independent of the
+dimension, and it cannot increase in expectation under local
+measurements on a pure state by concavity on the untouched
+side. This use of an entropy variation is related to methods
+for two-qubit entanglement of formation \cite{Dong}. We give
+the estimate needed here directly.
+
+\begin{lemma}\label{lem:potential}
+At a node with $n$ sites put
+\[
+ W=\sum_{i=1}^n\sum_{v:\lambda_v\ge\tau}
+     \lambda_v\|(b_i-\beta_i I)\ket v\|^2 .
+\]
+The weak measurements can be chosen so the expected drop of
+$E_\tau$ in one site-removal step is at least $W/(36n)$.
+\end{lemma}
+\begin{proof}
+At site $i$ choose $O=X_i$ or $Y_i$ with equal probabilities
+on Alice's side. Use effects $(I\pm O/2)/2$ with one positive
+square-root Kraus operator each. The probabilities
+$p_\pm=(1\pm\langle O\rangle/2)/2$ lie in $[1/4,3/4]$.
+Bob's conditional marginal is
+\[
+ \rho_\pm=\rho\pm\frac{\sqrt\rho\,(O-\langle O\rangle I)^\pt
+                    \sqrt\rho}{4p_\pm}\preceq3\rho,
+\]
+with transpose in the Takagi basis. The subsequent local
+measurements can only increase the expected drop.
+
+In an eigenbasis of $M$ with eigenvalues $\lambda_u(M)=x_u$,
+the second derivative of $-E_\tau$ in direction $D=D^\dagger$
+is
+\[
+ \sum_{u,v}|D_{uv}|^2
+ \frac{\log(x_u+\tau)-\log(x_v+\tau)}{x_u-x_v}.
+\]
+The divided difference has its continuous value at equal
+arguments. This follows by differentiating $\log(M+\tau I)$
+via its resolvent integral, whose derivative in direction $D$
+is the integral of
+$(M+(\tau+s)I)^{-1}D(M+(\tau+s)I)^{-1}$ over $s\ge0$.
+The quotient is at least $2/(x_u+x_v+2\tau)$ by convexity
+of the reciprocal. As an operator inequality on Hilbert--Schmidt
+space this bounds the Hessian below by
+$2(\mathcal L_M+\mathcal R_M+2\tau I)^{-1}$, where the two
+maps are left and right multiplication. Along either segment
+from $\rho$ to $\rho_\pm$, $M\preceq3\rho$. Inverting the
+operator order and applying Taylor's integral remainder gives
+\[
+ E_\tau(\rho)-\sum_{\pm}p_\pm E_\tau(\rho_\pm)
+ \ge \frac13\sum_{\pm,u,v}
+ \frac{p_\pm |(\rho_\pm-\rho)_{uv}|^2}{\lambda_u+\lambda_v+2\tau}.
+\]
+The first derivatives cancel. Substitute the conditional formula
+and use $1/p_++1/p_-\ge4$. The centered $X,Y$ are $B+B^\dagger$
+and $-\ii(B-B^\dagger)$ respectively. Averaging over them and
+exchanging $u,v$ in the adjoint contribution gives at least
+\[
+ \frac16\sum_{u,v}\frac{\lambda_u\lambda_v |B_{uv}|^2}
+                              {\lambda_u+\lambda_v+2\tau}.
+\]
+By \eqref{eq:lower} the quantities $\lambda_v|B_{uv}|^2$ are
+symmetric in $u,v$. The sum without the factor $1/6$ equals
+\[
+ \sum_{u,v}\lambda_v |B_{uv}|^2
+      \frac{\lambda_u+\lambda_v}{2(\lambda_u+\lambda_v+2\tau)}
+ \ \ge\ \frac16\sum_{v:\lambda_v\ge\tau}\lambda_v\|B\ket v\|^2 .
+\]
+Averaging the site establishes the result.
+\end{proof}
+
+\section{Localization after a small number of measurements}
+Run $M=\lfloor m/L\rfloor$ steps and inspect the state just
+before a step sampled uniformly among them, independently of the
+outcomes. Telescoping Lemma~\ref{lem:potential} with $n\le m$
+gives $\E W=O_j(L^2)$. Except on branches of probability $o(1)$,
+$W\le L^4$.
+
+There is also conditional concentration of the $P$ count $K$
+on the remaining sites. Its support never exceeds
+$c\sqrt m+m^{1/3}$ since contracting a removed site cannot
+increase the count elsewhere. Its mean decreases in one step
+by the current mean divided by $n$, since every site is equally
+likely to be removed and the others are undisturbed in expectation.
+Hence the expected deficit from the support ceiling at the
+inspection time is $O_c(m^{1/3}+\sqrt m/L)$. By Markov's
+inequality the joint probability of a count below
+$(c-L^{-1/3})\sqrt m$ is $O_c(L^{-2/3})$. Another application
+of Markov shows that except on branches of probability $o(1)$
+the conditional mass below this threshold is at most $L^{-1/3}$.
+Call branches satisfying both conclusions regular.
+
+\subsection{The truncation and its projection}
+On a regular branch let $V$ be the unnormalized Takagi truncation
+to the first $R$ indices that also meet $\lambda_v\ge\tau$.
+Write $w=\|V\|^2=\langle V,\Psi\rangle$. Then
+$K_R(\Psi)\le w+R\tau=w+o(1)$. We need consider only branches
+with $w\ge F_j(\mu)/2$. Define the positive operator
+\[
+ Q=\sum_i\sum_{D=A,B}(b_i^D-\beta_i I)^\dagger(b_i^D-\beta_i I).
+\]
+Orthogonality in the untouched factor implies
+$\langle V,QV\rangle\le2W$. In particular
+$\sum_i|\beta_i|^4=O_{j,c}(L^4)$. Indeed the one-qubit cost has
+determinant $|\beta_i|^4$ and trace $1+2|\beta_i|^2\le3/2$,
+so its least eigenvalue is at least $2|\beta_i|^4/3$.
+
+Let $P_0$ project onto the full restricted space of the remaining
+sites. We claim
+\begin{equation}\label{eq:projected}
+                 \langle P_0 V,Q P_0 V\rangle=O_{j,c}(L^4).
+\end{equation}
+For one qubit let $g=(\ket0+\beta\ket1)/\sqrt{1+|\beta|^2}$.
+The one-qubit cost is bounded above and below as a quadratic
+form by constant multiples of $I-[g]+|\beta|^4 I$, uniformly
+for $|\beta|\le1/2$. For the lower bound combine the least
+eigenvalue estimate with
+$|v_1-\beta v_0|^2/(1+|\beta|^2)\le\|(b-\beta I)v\|^2$.
+For the upper bound split along $g$ and its orthogonal complement.
+The cost on $g$ is $|\beta|^4/(1+|\beta|^2)$ and its operator
+norm is at most $3/2$. On the pair the sum is therefore comparable
+to $I-[gg]+|\beta|^4 I$, where $gg=g\otimes g$. Projecting onto
+the two-dimensional restricted space removes from $gg$ a vector
+of norm at most $|\beta|^2$. For any vector split off its $gg$
+component. After the projection the perpendicular component has
+norm at most the old perpendicular norm plus $|\beta|^2$ times
+the original norm. This also holds with arbitrary spectator
+registers. The projections on the other sites are commuting
+contractions for that local cost. Summing proves
+\eqref{eq:projected}.
+
+\subsection{Adapted site bases}
+Apply equal phases to the two qubits at each site to make
+$\beta_i$ nonnegative real. The restricted space and the count
+are invariant. The local compression of $Q$ in the basis
+$\ket{00},P$ is
+\[
+ \begin{pmatrix}2x&-\sqrt{2x}\\-\sqrt{2x}&1+2x\end{pmatrix},
+ \qquad x=|\beta_i|^2 .
+\]
+Its gap is $\sqrt{1+8x}\ge1$. Its lower eigenvector is
+$D_i=\sqrt{1-r_i}\ket{00}+\sqrt{r_i}P$, where
+$r_i=(1-1/\sqrt{1+8x})/2\le2x$. Write
+$F_i=-\sqrt{r_i}\ket{00}+\sqrt{1-r_i}P$ for the other vector.
+Then $\sum_i r_i^2=O_{j,c}(L^4)$. Put $H=\lfloor L^6\rfloor$
+and let $T$ project onto the restricted words having at most
+$H$ letters $F_i$. By \eqref{eq:projected} and the gap,
+$\|(P_0-T)V\|^2=O_{j,c}(L^4/H)=o(1)$. Since $P_0\Psi=\Psi$,
+\begin{equation}\label{eq:over}
+                      w=\langle V,T\Psi\rangle+o(1).
+\end{equation}
+This step controls the discarded part of $V$ without needing
+a similar estimate for $\Psi$.
+
+We also have
+\begin{equation}\label{eq:intensity}
+                       \sum_i r_i\ge(c-o(1))\sqrt m .
+\end{equation}
+In fact if $s_0=\sum_i r_i$, then
+\[
+          \|(K-s_0 I)T\|_{\rm op}\le H+2\sqrt{(H+1)s_0}.
+\]
+The diagonal deviation is at most $H$. The off-diagonal terms
+create or remove one $F_i$ with coefficient $\sqrt{r_i(1-r_i)}$.
+For creation from weight $l$ use Cauchy--Schwarz on the $l+1$
+preimages of each output to bound the norm by $\sqrt{(l+1)s_0}$.
+Different input weights give orthogonal output weights. Removal
+uses the adjoint bound. Since $s_0\le\sqrt{m\sum_i r_i^2}$, the
+display is $o(\sqrt m)$. If $s_0\le(c-\delta)\sqrt m$ along a
+subsequence for fixed $\delta>0$, projection of the range of $T$
+onto counts above $(c-\delta/2)\sqrt m$ would have operator norm
+$o(1)$ by the spectral theorem. Taking adjoints and using conditional
+concentration would give $\|T\Psi\|=o(1)$, contradicting
+\eqref{eq:over}.
+
+\section{Coincidences in the adapted bases}\label{sec:coinc}
+Let $d=j+1$. Initially retain sites with $r_i\le L^6/\sqrt m$.
+Treat all remaining sites as arbitrary auxiliary registers.
+Their total intensity is at most
+$(\sqrt m/L^6)\sum_i r_i^2=o(\sqrt m)$. By \eqref{eq:intensity}
+the retained set has total intensity at least $(c-o(1))\sqrt m$
+and sum of squares at least $c^2-o(1)$ by Cauchy--Schwarz.
+The estimates below also apply to a smaller set of retained
+sites with total intensity at least $(c'-o(1))\sqrt m$, for any
+fixed $c'>0$. The other sites always stay in the auxiliary
+registers, with no restriction on their joint amplitudes.
+
+Expand $T\Psi$ on the retained sites. For a set $S$ of positions
+marked by $F_i$ its coefficient is an auxiliary vector with
+amplitude matrix $C_S$, and
+$\sum_S\|C_S\|_F^2\le1$, $|S|\le H$. In real orthonormal
+one-qubit bases $g_i,h_i$ diagonalizing the amplitude matrices
+of $D_i$,
+\[
+ D_i=\frac{g_i g_i-u_i h_i h_i}{\sqrt{1+u_i^2}},\qquad
+ u_i=\frac{r_i}{1+\sqrt{1-r_i^2}} .
+\]
+Choose the rotation continuous at zero, with $g_i$ approaching
+$\ket0$. Replace each $F_i$ on retained sites by
+$(g_i h_i+h_i g_i)/\sqrt2$. Both vectors are orthogonal to
+$D_i$ and their overlap is $1/\sqrt{1+r_i}$, by diagonalizing
+the two-by-two coefficient matrix with diagonal
+$(\sqrt{1-r_i},0)$ and off-diagonal $\sqrt{r_i/2}$.
+Different marked sets remain mutually orthogonal even between
+the old and new expansions. The squared replacement error is at
+most $O(H\max_i r_i)=o(1)$, where the maximum is over retained
+sites.
+
+Label a row and column of the resulting amplitude matrix by
+subsets $A,B$ of retained positions indicating the occurrences
+of $h_i$, leaving auxiliary indices implicit. Then
+$S=A\mathbin{\triangle} B$ and $I=A\cap B$ is the set of
+coincidences. Write $M_l$ for the matrix of entries with
+$|I|=l$, so the matrices have disjoint supports. We use
+$\langle\,\cdot\,,\,\cdot\,\rangle$ also for the Hilbert--Schmidt
+inner product of amplitude matrices. In particular,
+\begin{equation}\label{eq:split}
+ w=\left\langle V,\sum_{l\ge0}M_l\right\rangle+o(1),
+ \quad\|V\|_F=\sqrt w,\quad \|V\|_*\le\sqrt{Rw},
+\end{equation}
+where $\|\cdot\|_*$ is the nuclear norm.
+
+\subsection{Mass at low coincidence counts}
+Conditional on $S$ in squared norm, coincidences occur
+independently outside $S$ with probabilities
+\[
+ s_i=\frac{u_i^2}{1+u_i^2}
+     =\frac{1-\sqrt{1-r_i^2}}2\ge r_i^2/4 .
+\]
+The sum $\nu$ of these probabilities outside $S$ lies between
+$(c')^2/4-o(1)$ and $O_{j,c}(L^4)$. Removing $S$ costs at most
+$O(H L^{12}/m)=o(1)$ in the lower estimate. Put $s_*=\max_i s_i$
+on the retained set. The probability of exactly $l$ coincidences
+is at most
+\[
+        \exp(-\nu)\frac{(\nu/(1-s_*))^l}{l!}.
+\]
+This follows by extracting the probability of no coincidence
+and bounding the elementary symmetric sum of odds by the
+corresponding power sum expansion divided by $l!$.
+Since $s_*=o(1)$ and $F_j$ decreases,
+\begin{equation}\label{eq:small}
+ \left\|\sum_{l=0}^j M_l\right\|_F^2
+ \le F_j((c')^2/4)+o(1),\qquad
+ \left\|\sum_{l>H}M_l\right\|_F^2=o(1).
+\end{equation}
+The second bound is Markov's inequality. If the sum of squares
+over the retained sites diverges, then $\nu\to\infty$ uniformly
+in $S$, and the first bound improves to $o(1)$ even with $j$
+replaced by $d$.
+
+\subsection{Operator norm above the critical count}
+Fix $l=|I|$, $h=|S|$ and $a=|A\setminus I|$, writing $b=h-a$.
+In rows $I\cup U$ and columns $I\cup V'$ with $I,U,V'$ disjoint
+of sizes $l,a,b$, the block is $C_{U\cup V'}$ times a scalar of
+modulus at most $2^{-h/2}(\max_i u_i)^l$. The matrix with these
+fixed sizes has operator norm at most
+\begin{equation}\label{eq:op}
+ (\max_i u_i)^l 2^{-h/2}
+ \sqrt{\binom h a\binom{l+a}a\binom{l+b}b}.
+\end{equation}
+To see this, test against two unit vectors and denote the norms
+of their auxiliary sections by $x_A,y_B$. For each $I$ apply
+Cauchy--Schwarz in $U,V'$ to
+$\|C_{U\cup V'}\|_F x_{I\cup U}y_{I\cup V'}$. The squared
+coefficient sum is at most $\binom h a$ because each $S$ is used
+at most that often. The other factor is at most
+$(\sum_U x_{I\cup U}^2\sum_{V'} y_{I\cup V'}^2)^{1/2}$.
+Cauchy--Schwarz in $I$ gives the other two binomial factors by
+counting uses of each row and column.
+
+For $d+1\le l\le H$, use $\binom h a\le2^h$ and
+$\binom{l+a}a,\binom{l+b}b\le(2H)^l$. Summing \eqref{eq:op}
+over $h,a,l$ gives
+\[
+ \left\|\sum_{l=d+1}^H M_l\right\|_{\rm op}
+ \le(H+1)^2\sum_{l\ge d+1}(2 L^{12}/\sqrt m)^l
+ =m^{-(d+1)/2}(\log m)^{O_d(1)}.
+\]
+By \eqref{eq:split} its overlap with $V$ is $o(1)$ whenever
+$R=o(m^d)$. For $l=d$ the logarithmic loss in this estimate
+must be removed.
+
+\section{The critical coincidence sector}
+It suffices to prove $\limsup w\le F_j(\mu)$ along every sequence
+of regular branches with $w\ge F_j(\mu)/2$. If the sum of $r_i^2$
+over the initially retained set diverges on a subsequence,
+\eqref{eq:small} through $d$ and the operator bound imply
+$w=o(1)$ there, a contradiction. We can therefore assume that
+sum is bounded by a constant $C$ along the sequence.
+
+Choose a large fixed $B$ and retain only sites with
+$r_i\le B/\sqrt m$. The sites removed in this additional step
+have total intensity at most $C\sqrt m/B$. We may use
+$c'=c-C/B>0$ in Section~\ref{sec:coinc}. We now have
+$\max_i u_i\le B/\sqrt m$. Constants in this section can depend
+on $B,d$. All auxiliary registers remain unrestricted.
+
+\subsection{A creation map and its Gram matrix}
+In the adapted bases identify local words with occupation
+subsets. Let $a_i^\dagger$ add an occupation if the position
+is vacant and give zero otherwise, with product $a_I^\dagger$
+over a set. These real matrices act as identity on the auxiliary
+registers. Then
+\begin{equation}\label{eq:add}
+ M_d=\sum_{|I|=d} z_I a_I^\dagger M_0 (a_I^\dagger)^\pt,\qquad
+ z_I=\prod_{i\in I}(-u_i),\qquad |z_I|\le B^d m^{-d/2}.
+\end{equation}
+Indeed every nonzero entry of $M_0$ has disjoint row and column
+sets and adding $I$ to both recovers $I$ uniquely as their
+intersection. The normalizing factors at unmarked positions
+are unchanged. Both row and column supports of $M_0$ have
+occupation at most $H$, and $\|M_0\|_F\le1$.
+
+Let $L_A,L_B$ be the maps $\ket I\otimes v\mapsto a_I^\dagger v$
+on the two sides, restricted to input occupation at most $H$ in
+$v$. Each output row has at most $Q_0=\binom{H+d}d$ basis
+preimages, and every input basis vector maps to zero or one basis
+vector. Thus each map has norm at most $\sqrt{Q_0}$. Equation
+\eqref{eq:add} reads $L_A(\diag(z_I)\otimes M_0)L_B^\pt$.
+
+\begin{lemma}\label{lem:gram}
+For orthonormal $v_1,\ldots,v_b$ of occupation at most $H$
+including arbitrary auxiliary registers, let $\mathcal J$ have
+columns $a_I^\dagger v_r$ with $|I|=d$, $1\le r\le b$. Then
+\[
+ \|\mathcal J^\dagger\mathcal J-I\|_F^2
+ \le b^2m^{d-1}\left[H+d(1+H)^{2d}\right].
+\]
+\end{lemma}
+\begin{proof}
+For equal sets $I$ use $a_Ia_I^\dagger=\prod_{i\in I}(1-n_i)$
+with $n_i=a_i^\dagger a_i$. The squared deviation from
+$\delta_{rs}$ is at most $\sum_{i\in I}\langle v_s,n_i v_s\rangle$
+by Cauchy--Schwarz and the union bound for commuting projections.
+Summing in $I$ gives at most $m^{d-1}H$ per $r,s$.
+
+For $I\ne I'$ put $D=I\cap I'$, $U=I\setminus D$ and
+$V'=I'\setminus D$. Moving the disjoint-site operators past
+each other leaves a vacancy projector on $D$, so the inner
+product has modulus at most $\|a_{V'}v_r\|\|a_U v_s\|$.
+If $h=|U|=|V'|\ge1$, then
+$\sum_{|U|=h}\|a_U v_s\|^2\le\binom Hh$ by counting subsets
+of each occupied word. For fixed $D$ the squared contributions
+therefore sum to at most $(1+H)^{2d}$. There are at most
+$d m^{d-1}$ such $D$. Sum over $r,s$.
+\end{proof}
+
+\subsection{Removing the logarithmic loss}
+Split the singular values of $M_0$ at
+$\theta=(1+H)^{-(d+1)}$. The number $b$ above $\theta$ is at
+most $\theta^{-2}$ by the Frobenius norm bound. All corresponding
+nonzero singular vectors have occupation at most $H$. For the
+part with singular values at most $\theta$, the $L_A,L_B$
+factorization bounds its contribution to $M_d$ in operator norm
+by $Q_0\theta B^d m^{-d/2}$.
+
+For the larger values $s_r$ the contribution is
+\[
+ \mathcal J_A[\diag(z_I)\otimes\diag(s_r)]\mathcal J_B^\pt,
+\]
+where the right singular vectors are conjugated for the transpose
+convention. Replace each $\mathcal J$ by the partial isometry
+$\mathcal U$ in its polar decomposition, zero on its kernel.
+Then $\|\mathcal U\|_{\rm op}\le1$ and
+$\|\mathcal J-\mathcal U\|_F\le\|\mathcal J^\dagger\mathcal J-I\|_F$
+by $|s-1|\le|s^2-1|$ for $s>0$. Replacing the two factors
+successively, using $\|\mathcal J\|_{\rm op}\le\sqrt{Q_0}$
+and Lemma~\ref{lem:gram}, costs at most
+\[
+ (1+\sqrt{Q_0})B^d m^{-d/2} b\,m^{(d-1)/2}
+             \sqrt{H+d(1+H)^{2d}}=o(1)
+\]
+in Frobenius norm. The remaining term has operator norm at most
+$B^d m^{-d/2}$. Since $Q_0\theta$ stays bounded,
+$M_d$ is the sum of a matrix of operator norm $O_{B,d}(m^{-d/2})$
+and one of Frobenius norm $o(1)$. Nuclear norm duality and
+\eqref{eq:split} give
+\[
+ |\langle V,M_d\rangle|\le
+       O_{B,d}(\sqrt{R/m^d})+o(1)=o(1).
+\]
+
+\section{Completion of the converse}
+Only the low-count part of \eqref{eq:split} remains. By
+Cauchy--Schwarz and \eqref{eq:small},
+\[
+ w\le\sqrt w\,\sqrt{F_j((c-C/B)^2/4)+o(1)}+o(1).
+\]
+First take the upper limit as $m\to\infty$ with $B$ fixed,
+then let $B\to\infty$. Continuity gives $\limsup w\le F_j(\mu)$.
+The bound is uniform for regular branches. Indeed a violating
+sequence would have either a subsequence of diverging initial
+sum of squares, already excluded, or a bounded sum of squares
+to which the last argument applies.
+
+Returning to the inspection time, $K_R\le w+R\tau$ on the
+regular branches, and $K_R\le1$ on the exceptional branches of
+probability $o(1)$. Monotonicity in expectation on the tree gives
+$K_R(\Psi)\le F_j(\mu)+o(1)$ for the original vector in
+\eqref{eq:proj}. The two-outcome test $\Pi,I-\Pi$ now gives
+$D_m(R)\ge1-F_j(\mu)-o(1)$, proving Theorem~\ref{th:poisson}.
+
+The Poisson mean arises from coincidences in bases adapted to
+the conditional vector. Those bases serve only in the converse.
+The actual preparation is specified in Section~2, using the
+known source parameters. The proof does not require additivity
+of entanglement of formation or any matrix multiplication
+exponent.
+
+\begin{thebibliography}{9}
+\bibitem{TH} B. M. Terhal and P. Horodecki. A Schmidt number
+for density matrices. \arx{quant-ph/9911117}.
+\bibitem{Nielsen} M. A. Nielsen. Conditions for a class of
+entanglement transformations. \arx{quant-ph/9811053}.
+\bibitem{BD} F. Buscemi and N. Datta. Entanglement cost in
+practical scenarios. \arx{0906.3698}.
+\bibitem{HHT} P. M. Hayden, M. Horodecki and B. M. Terhal.
+The asymptotic entanglement cost of preparing a quantum state.
+\arx{quant-ph/0008134}.
+\bibitem{Dong} D.-D. Dong, X.-K. Song, L. Ye, G. Adesso and D. Wang.
+Entanglement cost of an arbitrary state of two qubits.
+\arx{2611.40180v1}.
+\end{thebibliography}
+\end{document}

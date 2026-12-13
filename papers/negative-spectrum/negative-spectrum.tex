@@ -48,14 +48,14 @@ pdftitle={How many negative eigenvalues can one copy produce?},pdfauthor={Diego 
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE How many negative eigenvalues can one copy produce?\\[3pt]\large Partial transpose, deterministic LOCC and two-spin Gibbs states}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -203,9 +203,15 @@ by $\alpha^4/K$ plus a nonnegative multiple of
 $\ket{0,0}\bra{0,0}$. The latter vanishes on $U$. Inertia and the
 upper bound prove Theorem~\ref{th:conversion}.
 
-The test space need not be the spectral subspace. Mixing the output
-with a sufficiently small amount of maximally mixed noise gives full
-rank and retains the count. If $\nu(\rho^\Gamma)=1$, each product
+The test space need not be the spectral subspace. For $K>0$, let
+$-g<0$ be the negative eigenvalue of the output partial transpose
+nearest zero. Mixing in a fraction $\lambda$ of $I/(mn)$ shifts
+this eigenvalue to $-(1-\lambda)g+\lambda/(mn)$. The output has
+full rank and retains the count for $0<\lambda<mn g/(1+mn g)$.
+The powers of $\eps$ can span many scales. The count alone gives
+no uniform positive bound on $g$ or guarantee of numerical resolution.
+
+If $\nu(\rho^\Gamma)=1$, each product
 term contributes at most one negative eigenvalue by congruence.
 Subadditivity of the negative index follows by intersecting the
 nonnegative subspaces. Thus at least $K$ product terms with negative

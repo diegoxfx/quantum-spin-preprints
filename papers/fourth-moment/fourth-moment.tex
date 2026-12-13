@@ -48,14 +48,14 @@ pdftitle={The optimal T count for exact two-qubit unitary 4-designs},pdfauthor={
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Optimal T count for two-qubit unitary 4-designs\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Optimal T count for two-qubit unitary 4-designs\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE The optimal T count for exact\\two-qubit unitary 4-designs}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -283,8 +283,9 @@ $k$ & Words & Minimum of $38C-6J-364+43k$ & Minimizers\\
 6 & 759375 & 10 & 384\\
 \bottomrule
 \end{tabular}
-\caption{Full enumeration with first axis fixed to $IX$ when
-present. All minima are nonnegative.}\label{tab:min}
+\caption{Reduced words with the first axis fixed to $IX$ when
+present. The $759\,375$ words of length six bring the cumulative
+total through length six to $813\,617$.}\label{tab:min}
 \end{table}
 Table~\ref{tab:min} is the finite part of the proof of
 \eqref{eq:linear}. The exact verification is described in
@@ -352,7 +353,7 @@ Table~\ref{tab:word}.
 
 \section{Reproducing the finite inequalities}\label{sec:verify}
 The only accompanying file beyond the manuscript and source is
-\texttt{check.cpp}. A C++17 compiler suffices. For example, run
+\texttt{check.cpp}. With a C++17 compiler and linker, run
 \begin{verbatim}
 c++ -std=c++17 -O3 check.cpp -o check
 ./check

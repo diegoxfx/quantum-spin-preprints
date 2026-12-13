@@ -48,14 +48,14 @@ pdftitle={Full separability and the first entangled cut of the four-site SU(4) e
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Full separability and the first entangled cut\\of the four-site SU(4) exchange ring}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -112,12 +112,13 @@ $\rho_*=(1579I-543F)/12582$ on two qutrits.
 \end{enumerate}
 \end{theorem}
 Here PPT denotes positive partial transpose and NPT its failure.
-The upper endpoints $\frac12\log r\simeq0.38298247$ for depth two and
-$x_{\rm B}\simeq0.20754268$ for the preparation are sufficient bounds.
-In all three regimes up to $x_{\rm B}$ every pair marginal is separable
-because some separable cut separates that pair. The result concerns the
-specified equilibrium state. It does not identify the global state from
-pair data alone.
+The endpoints $\frac12\log r\simeq0.38298247$ for depth two and
+$x_{\rm B}\simeq0.20754268$ for preparation are sufficient bounds.
+Since temperature scales as $1/x$ at fixed $J$, the certified interval
+in (iii) has width $1-x_{\rm P}/x_{\rm B}\simeq0.1223\%$ relative to
+its warmer endpoint. We do not prove maximality. Up to $x_{\rm B}$ each pair
+is separated by a separable cut, so all pair marginals are separable.
+Pair data alone do not identify the global state.
 
 \section{Eight moments and product states}
 For a permutation $\pi$ let $P_\pi$ permute tensor factors. Sum these

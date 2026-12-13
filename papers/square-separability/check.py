@@ -336,6 +336,10 @@ def check_weights():
     assert pol(l)<0<pol(u)
     top=(arb(3029)/2000).log()/2
     assert top-u.log()/2>arb('0.00025')
+    # Relative to the warmer temperature, the width equals 1 - x_P / x_B.
+    width=100*(1-l.union(u).log()/(2*top))
+    assert arb('0.12232')<width<arb('0.12233')
+    print("Relative temperature width in percent",width.str(10))
     print("Certified endpoint",top.str(19),"minimum width", (top-u.log()/2).str(16))
     print("Attempt probability at endpoint",float(val(spent,pmax)/val(D,pmax)))
     print("Residual SS weight",float(val(res,pmax)/val(D,pmax)))

@@ -48,14 +48,14 @@ pdftitle={PPT-assisted distillation of Werner states and activation at a common 
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE PPT-assisted distillation of Werner states\\and activation at a common temperature}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -736,7 +736,8 @@ probabilities change by less than $0.000028$. We obtain
 $a'>a_0=0.50126$ and $b'<b_0=0.000078$. The output is entangled,
 forcing $\omega_B$ to be entangled by the single-copy fact.
 
-For $N=512$ in \eqref{eq:yield} the perturbed data satisfy
+With nine recurrence rounds and regrouping of survivors after each
+round, $N=2^9=512$ in \eqref{eq:yield}. The perturbed data satisfy
 \[
  S_N\ge\frac{1}{1+((1-a_0)/a_0)^{512}},\quad
  X^N\ge(1-2b_0/a_0)^{512},\quad
@@ -767,8 +768,10 @@ At $m=4096$ and $u=1$ the acceptance probability is about $0.09961$
 and the conditional fidelity about $0.50399$. The rate in
 Theorem~\ref{th:rate} counts asymptotically reliable Bell pairs
 after further processing. It gives no finite sample guarantee.
-The stability result concerns input states. It supplies neither
-device-specific tolerances for operations nor laboratory data.
+In Theorem~\ref{th:robust}, $10^{-5}$ is a sufficient trace-distance
+radius for each input and $10^{-7}$ is a lower bound on the joint
+rate. Neither bound is claimed optimal. The calculation supplies
+no device-specific tolerances for operations or laboratory data.
 The external all-copy premise remains separate from the finite
 checks.
 

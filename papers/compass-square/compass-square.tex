@@ -48,14 +48,14 @@ pdftitle={Separability and reentrant PPT entanglement on a four-qubit compass sq
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Entanglement on a four-qubit compass square\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Entanglement on a four-qubit compass square\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Separability and reentrant PPT entanglement\\on a four-qubit compass square}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -170,10 +170,13 @@ the desired signs and magnitudes.
 \end{proof}
 
 \begin{cor}\label{cor:noise}
-Among PPT states the maximum of $\|M\|_{\rm op}$ and the maximum
-of $\langle H\rangle$ both equal $h_*=4-2\sqrt2$. The largest
-white-noise fraction up to which these four data alone can
-exclude separability, in the sense of a supremum, is $1-1/h_*$.
+Among PPT sources the maxima of $\|M\|_{\rm op}$ and
+$\langle H\rangle$ both equal $h_*=4-2\sqrt2$. Among unrestricted
+sources both maxima equal $\sqrt2$. The supremal white-noise
+fraction for which the four means can still exclude separability is
+$(2-\sqrt2)/4$ for PPT sources and $(2-\sqrt2)/2$ for unrestricted
+sources. At either threshold the noisy data from every source in
+the corresponding class admit a separable realization.
 \end{cor}
 \begin{proof}
 Make the means nonnegative by local sign changes. Denote the
@@ -182,11 +185,22 @@ The singular
 values of a two-by-two matrix give $2\|M\|_{\rm op}=b'+c'$.
 Also $(b')^2+(c')^2=(a')^2+(d')^2$, so
 $b'+c'\le\sqrt2(a'+d')$. The PPT test bounds the sum of all
-four by four, giving the claimed norm bound. Test the norm on
-$(1,1)/\sqrt2$ to bound $\langle H\rangle$. Equality is realized
-by all four means $2-\sqrt2$ in Theorem~\ref{th:edges}. White noise
-of fraction $\lambda$ multiplies every mean by $1-\lambda$.
-At equality the table admits a separable realization.
+four by four, giving the PPT norm bound. For either class, testing
+$M$ on the unit vector $(1,1)/\sqrt2$ gives
+$\langle H\rangle\le (|p|+|q|+|r|+|s|)/2\le\|M\|_{\rm op}$.
+For unrestricted sources put $a=\max(|p|,|q|)$ and
+$b=\max(|r|,|s|)$. By Theorem~\ref{th:edges},
+\[
+ \|M\|_{\rm op}\le\|M\|_F\le\sqrt{2(a^2+b^2)}\le\sqrt2.
+\]
+The same theorem allows all four means to equal $2-\sqrt2$ for
+PPT sources and $1/\sqrt2$ for unrestricted sources, attaining
+both maxima in each class.
+
+Replacing $\rho$ by $(1-\lambda)\rho+\lambda I/16$ scales $M$
+by $1-\lambda$. For class maximum $h$, some source still rules out
+separability exactly when $(1-\lambda)h>1$. The two suprema are
+therefore $1-1/h_*$ and $1-1/\sqrt2$, respectively.
 \end{proof}
 
 \section{A complete test for the invariant family}\label{sec:family}
@@ -580,13 +594,21 @@ $t+1/t\ge2$. These inequalities imply $b>x$, so only the
 two eigenvalues $-\delta/(4D_T)$ are negative.
 Equation~\eqref{eq:coord} gives $D_Tp_{\rm f}>0.6$,
 $0<z_0<0.166$, $0.176<w_0<0.177$, $0<t_0<0.251$ and
-$0<p_0<0.25$. Hence the three residual masses are positive and
-$Q_0/2>w>|z|$.
+$0<p_0<0.25$. In particular $P_0,T_0>0$. Since $x\ge0$,
+$y>V/r\ge1/r$ and $0<\alpha\le0.6$, both rows satisfy
+\[
+\begin{aligned}
+ Q_0/2-w &= b-y-\alpha(t_0-w_0)>0.22-0.6(0.251)>0,\\
+ w-z &= y-x-\alpha(w_0-z_0)>0.18-0.6(0.177)>0,\\
+ w+z &= y+x-\alpha(w_0+z_0)>1/r-0.6(0.177+0.166)>0.5013 .
+\end{aligned}
+\]
+Thus $Q_0/2>w>|z|$ for either sign of $z$.
 
 Set $c_*=P_0-rw=\alpha\Delta-\delta$. In the first row
 $P_0-2T_0\le-0.151+0.6(2t_0-p_0)<0$ and $c_*>0$.
 In the second $P_0<3T_0$ and $c_*>0$. If $P_0>2T_0$ then
-$P_0+rw=2P_0-c_*>3.99$ and
+$P_0+rw=2P_0-c_*>4T_0-\alpha\Delta>3.99$ and
 \[
  (0.0003\Delta-10^{-9})\,3.99>
  [0.000041+0.0003(2t_0-p_0)]^2 .
@@ -621,9 +643,18 @@ interval substitution. Use $1.4142135623730950488<\sqrt2<
 1.4142135623730950489$ and evaluate $\exp z$ for $0\le z\le4$
 by the Taylor sum through degree 40 with remainder bounded by
 $z^{41}/(41!(1-z/42))$. For negative arguments take reciprocals.
-For the short interval in the last paragraph, bound $V,x,b,y$
-by monotonicity at the endpoints in the derivative test.
-No laboratory data are assumed.
+On the short interval, monotonicity gives the uniform derivative
+bound $r(2\kappa y_{\min}+b_{\min})-2x_{\max}>0$ from the endpoints.
+
+\paragraph{Reproducible checks.}
+Run \texttt{python check.py} with Python 3.12, \texttt{python-flint}
+0.9.0 and assertions enabled. The program contracts the filters in
+$\Q[\xi]/(\xi^4+1)$, with $\xi=\exp(\ii\pi/4)$ and
+$\sqrt2=\xi-\xi^3$. It checks the success probability and
+\eqref{eq:coord} exactly. Rational arithmetic and 192-bit Arb
+enclosures verify the bounds for both regions, the table in
+Corollary~\ref{cor:return} and the two parameter checks. The table
+uses $V-ry=-\delta$. These computations use no laboratory data.
 
 \small
 \begin{thebibliography}{9}

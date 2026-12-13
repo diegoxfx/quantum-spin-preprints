@@ -48,14 +48,14 @@ pdftitle={Coefficient sums and polynomiality in the XXX emptiness formation prob
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Coefficient sums and polynomiality\\in the XXX emptiness formation probability}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -107,7 +107,7 @@ The integral is polynomial in $x$ and independent of the square root.
  =-\frac{n(n-1)}6+\frac{2}{n(n+1)}\sum_{i<j}(z_i-z_j)^2 .
 \end{equation}
 \item Set $B_{n,k}=(n+1)\left.\partial_{t_k}E_n(\bm t)\right|_{\bm t=0}$
-and $\ell=k+1$. For $n\ge2$, $B_{n,k}$ is a rational polynomial
+and $\ell=k+1$. For $n\ge1$, $B_{n,k}$ is a rational polynomial
 in $n$ of degree $3\ell$, divisible by
 $(n+1)n(n-1)\cdots(n-\ell)$, with leading coefficient
 \begin{equation}\label{eq:lead}
@@ -126,8 +126,7 @@ in \eqref{eq:sum} gives their (4.9). Setting all nodes equal in
 $B_{n,0}=-\binom{n+1}3$ in their (4.10). The coefficient of $x^p$ in
 \eqref{eq:sum} sums all coefficients of total degree $p$, giving
 their (4.11). In particular, for $p=1$ the sum is $1-n$, as in (4.12).
-In particular the all-zero specialization gives $E_n=1/(n+1)$.
-At $x=1/4$ it gives $2^{-n}$. These are algebraic specializations.
+At $x=0$ we obtain $E_n=1/(n+1)$ and at $x=1/4$ we get $2^{-n}$. These are algebraic specializations.
 Physical values of the different $t_k$ are unequal. The statement
 concerns coefficients in a fixed representation, without asserting
 historical priority or uniqueness among all expressions for real
@@ -404,8 +403,10 @@ The sum of squared differences starts at $n^2(n^2-1)/12$ and
 increases by $n^2-1$. These two evaluations give \eqref{eq:one}.
 
 \section{A spectral formula for all linear coefficients}
-We detail the argument for the polynomial dependence on $n$. In this
-section $t$ is an auxiliary variable unrelated to the formal $t_k$.
+For $n=1$ the empty matching gives $E_1=1/2$, so $B_{1,k}=0$.
+This agrees with the factor $n-1$ proved below. For the spectral
+formula take $n\ge2$. In this section $t$ is an auxiliary variable
+unrelated to the formal $t_k$.
 Set $m=n-2$, $h=1/d$, $t=h^2$, $w(u)=u(1-u)$ and
 $\delta_h f(u)=(f(u+h)-f(u))/h$. Define bilinear forms
 \begin{align*}
@@ -572,9 +573,10 @@ $j\mapsto-j-1$. Since $X$ starts at order one, the sum at a given
 order uses only previous information. Its summand is then a polynomial
 $U(j)$ odd in $j+1/2$ and zero at $j=0$, with $\lambda_p,\lambda_q$
 held fixed. Write $U(j)=V(\lambda_{j+1})-V(\lambda_{j-1})$ for a
-polynomial $V$ by triangularity in odd degrees. The sum telescopes to
-$V(\lambda_{q-1})-V(0)$ for either parity since
-$V(\lambda_1)=V(\lambda_{-1})=V(0)$. Under $q\mapsto-q-1$ the sum
+polynomial $V$ by triangularity in odd degrees. Setting $j=0$ gives
+$V(\lambda_1)-V(\lambda_{-1})=U(0)=0$. Thus $V(2)=V(0)$, so
+the sum telescopes to $V(\lambda_{q-1})-V(0)$ for either parity.
+Under $q\mapsto-q-1$ the sum
 increases by $U(q)$. Thus at the order under consideration
 \[
  X(p,-q-1)=X(p,q)-W_q\frac{X(p,q)X(q,q)}{\rho_q}
@@ -666,28 +668,44 @@ Separating the first summand gives the rational identity
  =(n-q)(n-q+1)\big(\tau_q P(\lambda_q)+Y(n,q)\big).
 \]
 It holds initially for sufficiently large integers with $n>q\ge2$.
-The residue $R(q)$ at $n=N$ satisfies the homogeneous equation, so
-$R(q)=C\prod_{j=1-N}^{N}(q+j)$. Indeed the product solves it and
-the ratio would be a period-two rational function, necessarily
-constant. Thus $R$ is even in $q+1/2$ and vanishes at $0\le q<N$.
+Taking the residue $R(q)$ at $n=N$ gives
+\[
+ (N+q)(N+q-1)R(q-2)=(N-q)(N-q+1)R(q).
+\]
+The polynomial $G(q)=\prod_{j=1-N}^{N}(q+j)$ satisfies the same
+identity by cancellation of the common factors. Hence $R/G$ is
+rational of period two. A finite pole would generate infinitely many
+poles, so this quotient is polynomial. A nonconstant polynomial
+cannot be periodic, whence $R=CG$ for a constant $C$. In particular,
+$R$ is even in $q+1/2$ and vanishes at integers $0\le q<N$.
 
 For these $q$, the finite part of $Y$ at $N$ equals the original
 sum at $N$ \emph{minus} $R'(q)$. For $s+1<N$ this is immediate
-termwise from \eqref{eq:transform}. For $s+1\ge N$ the original
-sum for $A_s$ is zero and the numerator of \eqref{eq:transform}
-vanishes. Its finite part comes from differentiating the numerator
-in $n$, equivalently the negative derivative in $q$ of that factorial.
-A derivative of $D_s(q)$ multiplies zero. This proves the correction.
+termwise from \eqref{eq:transform}. For $s+1\ge N$ every available
+term of the original sum for $A_s$ vanishes. Write its continuation as
+\[
+ D_s(q)T_s(n,q)=\frac{D_s(q)h_s(n)f_s(n-q)}{n-N},\qquad
+ f_s(v)=(v-1)^{\underline{2s+2}},
+\]
+where $h_s(n)=s!(n-N)/(2(n-1)^{\underline{s+1}})$ is regular at $N$.
+Since $f_s(N-q)=0$, the finite part is
+$D_s(q)h_s(N)f_s'(N-q)$. Differentiating the residue
+$D_s(q)h_s(N)f_s(N-q)$ in $q$ gives the negative of this expression
+at the same integers. The term involving $D_s'(q)$ vanishes.
 
-Now $F(n)=\sum_{q=0}^{n-1}A(q)R(q)$, continued by power sums, is
-even in $n$ since its summand is odd in $q+1/2$. Also $F(N)=0$.
+Now let $F(n)=\sum_{q=0}^{n-1}A(q)R(q)$ by polynomial continuation.
+Both $F(n)$ and $F(-n)$ have value zero at $n=0$ and satisfy
+$F(n+1)-F(n)=A(n)R(n)$ since $AR$ is odd in $n+1/2$.
+Thus $F$ is even, $F'(0)=0$, and $F(N)=0$ by the zeros of $R$.
 The pole term contributes $F(n)/(n-N)$, regular at $N$ with value
 \[
  F'(N)=\sum_{q=0}^{N-1}(AR)'(q)=\sum_{q=0}^{N-1}A(q)R'(q)
 \]
-by differentiating the polynomial difference equation and using
-$F'(0)=0$. This cancels the finite-part correction. The continued
-outer sum is polynomial and reproduces the original sum for every
+by differentiating the difference equation and summing. The regular
+part of $Y$ can be summed coefficientwise in $q$ by power sums, so
+its correction $-\sum_{q=0}^{N-1}A(q)R'(q)$ cancels this value.
+This removes every possible pole. The continued outer sum is
+polynomial and reproduces the original sum for every
 $n\ge1$.
 
 \subsection{Degree bound and zeros}

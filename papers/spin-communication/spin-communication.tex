@@ -48,14 +48,14 @@ pdftitle={Exact communication across a spin-chain cut and the value of one extra
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Exact communication across a spin-chain cut\\and the value of one extra bit}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -329,9 +329,10 @@ require no communication.
 
 \section{An exact code at finite temperature}
 \begin{theorem}\label{th:prefix}
-Fix $0<\beta<\infty$. Take a Gibbs state on the open chain or ring above, with one
-Hermitian interaction per nearest-neighbour bond, each of norm at most $h$. For any
-pair of fixed finite measurements on the two halves, there is an exact
+Fix $0<\beta<\infty$. Take a Gibbs state on an open qubit chain
+or a qubit ring split into two contiguous halves, with one Hermitian
+interaction per nearest-neighbour bond, each of norm at most $h$.
+For any pair of fixed finite measurements on the two halves, there is an exact
 classical prefix message of length $B$ with
 \[
  \prob(B>b)\le A_1\e^{-a_1 b^2}.
@@ -504,7 +505,10 @@ to the limit. The mass above level $J\ge l_0$ is uniformly bounded by
 $\sum_{l>J} A_2\e^{-l/2}$, which tends to zero. Thus the limiting mixture
 has mass one and the required joint law on every finite block. The
 extension theorem gives conditional laws on the two half-lines.
-This completes the proof of Theorem~\ref{th:prefix}.
+This proves Theorem~\ref{th:prefix}. Its constants can be chosen
+uniformly for $0<\beta\le\beta_{\max}<\infty$ by applying it at
+$\beta_{\max}$ to $H'=(\beta/\beta_{\max})H$. Bond norms remain
+bounded by $h$ and $\beta_{\max}H'=\beta H$.
 
 \section{The extra bit and the limits of the result}
 A prefix code for a left alphabet of size $d$ can be capped as follows.
@@ -528,13 +532,10 @@ implies that any exact classical prefix message satisfies
 \[
  \prob(B>b)\ge\tfrac12\exp[-Ar^2\log(r+1)] .
 \]
-In particular a single finite alphabet cannot serve this entire
-two-half-line readout exactly, although a countable one of bounded entropy
-does suffice. These statements do not bound the private computation
-required to sample a conditional law. They give neither a finite moving
-memory for sequential simulation nor a common protocol for measurement
-settings chosen after the message. The finite-temperature upper bound
-has constants that need not remain bounded as $\beta\to\infty$.
+Thus the two half-lines require an infinite alphabet. A countable one
+of bounded entropy suffices. The bounds concern communication alone.
+They give no guarantee on local computation, sequential memory,
+settings chosen after transmission or uniformity as $\beta\to\infty$.
 
 \small
 \begin{thebibliography}{9}

@@ -48,14 +48,14 @@ pdftitle={Poisson thresholds for the entanglement cost of cold Heisenberg dimers
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Poisson thresholds for cold Heisenberg dimers\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
+\markright{\small\itshape Poisson thresholds for cold Heisenberg dimers\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Poisson thresholds for the entanglement cost\\of cold Heisenberg dimers}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
+\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -352,7 +352,10 @@ inequality the joint probability of a count below
 $(c-L^{-1/3})\sqrt m$ is $O_c(L^{-2/3})$. Another application
 of Markov shows that except on branches of probability $o(1)$
 the conditional mass below this threshold is at most $L^{-1/3}$.
-Call branches satisfying both conclusions regular.
+Call branches satisfying both conclusions regular. These probability
+bounds are uniform in the initial unit vector in $\operatorname{im}\Pi$.
+Only its count window and the dimension-independent range of
+$E_\tau$ enter the estimates.
 
 \subsection{The truncation and its projection}
 On a regular branch let $V$ be the unnormalized Takagi truncation
@@ -429,13 +432,23 @@ create or remove one $F_i$ with coefficient $\sqrt{r_i(1-r_i)}$.
 For creation from weight $l$ use Cauchy--Schwarz on the $l+1$
 preimages of each output to bound the norm by $\sqrt{(l+1)s_0}$.
 Different input weights give orthogonal output weights. Removal
-uses the adjoint bound. Since $s_0\le\sqrt{m\sum_i r_i^2}$, the
-display is $o(\sqrt m)$. If $s_0\le(c-\delta)\sqrt m$ along a
-subsequence for fixed $\delta>0$, projection of the range of $T$
-onto counts above $(c-\delta/2)\sqrt m$ would have operator norm
-$o(1)$ by the spectral theorem. Taking adjoints and using conditional
-concentration would give $\|T\Psi\|=o(1)$, contradicting
-\eqref{eq:over}.
+uses the adjoint bound. Since $s_0\le\sqrt{m\sum_i r_i^2}$,
+the norm above is $O_{j,c}(L^6+m^{1/4}L^4)=o(\sqrt m)$.
+
+For an explicit uniform estimate, let $E$ project onto counts at
+least $a_m=(c-L^{-1/3})\sqrt m$. Regularity gives
+$\|(I-E)\Psi\|\le L^{-1/6}$. The error in \eqref{eq:over} is at
+most $\|(P_0-T)V\|=O_{j,c}(L^{-1})$. Hence, using
+$\|V\|=\sqrt w$ and $w\ge F_j(\mu)/2$,
+\[
+ \|ET\|_{\rm op}=\|TE\|_{\rm op}
+ \ge\|T\Psi\|-L^{-1/6}
+ \ge\sqrt w-O_{j,c}(L^{-1})-L^{-1/6}
+ \ge\tfrac12\sqrt{F_j(\mu)/2}
+\]
+for all sufficiently large $m$. The spectral theorem gives
+$\max(a_m-s_0,0)\|ET\|_{\rm op}\le\|(K-s_0 I)T\|_{\rm op}$.
+This proves \eqref{eq:intensity} uniformly on the branches in question.
 
 \section{Coincidences in the adapted bases}\label{sec:coinc}
 Let $d=j+1$. Initially retain sites with $r_i\le L^6/\sqrt m$.
@@ -550,10 +563,13 @@ It suffices to prove $\limsup w\le F_j(\mu)$ along every sequence
 of regular branches with $w\ge F_j(\mu)/2$. If the sum of $r_i^2$
 over the initially retained set diverges on a subsequence,
 \eqref{eq:small} through $d$ and the operator bound imply
-$w=o(1)$ there, a contradiction. We can therefore assume that
-sum is bounded by a constant $C$ along the sequence.
+$w=o(1)$ there, contradicting $w\ge F_j(\mu)/2$. Consequently
+the sum is bounded by a common constant $C$ on these branches
+for all sufficiently large $m$. Otherwise one could select
+$m_k\to\infty$ and branches with the sum exceeding $k$.
+Here the rank sequence $R_m=o(m^d)$ is fixed.
 
-Choose a large fixed $B$ and retain only sites with
+Fix $B>C/c$ and retain only sites with
 $r_i\le B/\sqrt m$. The sites removed in this additional step
 have total intensity at most $C\sqrt m/B$. We may use
 $c'=c-C/B>0$ in Section~\ref{sec:coinc}. We now have
@@ -619,17 +635,26 @@ part with singular values at most $\theta$, the $L_A,L_B$
 factorization bounds its contribution to $M_d$ in operator norm
 by $Q_0\theta B^d m^{-d/2}$.
 
-For the larger values $s_r$ the contribution is
+If $b=0$ this accounts for the entire matrix. Otherwise the
+contribution of the larger values $s_r$ is
 \[
  \mathcal J_A[\diag(z_I)\otimes\diag(s_r)]\mathcal J_B^\pt,
 \]
 where the right singular vectors are conjugated for the transpose
 convention. Replace each $\mathcal J$ by the partial isometry
 $\mathcal U$ in its polar decomposition, zero on its kernel.
-Then $\|\mathcal U\|_{\rm op}\le1$ and
-$\|\mathcal J-\mathcal U\|_F\le\|\mathcal J^\dagger\mathcal J-I\|_F$
-by $|s-1|\le|s^2-1|$ for $s>0$. Replacing the two factors
-successively, using $\|\mathcal J\|_{\rm op}\le\sqrt{Q_0}$
+Then $\|\mathcal U\|_{\rm op}\le1$. Let $\sigma$ run over all
+eigenvalues of $|\mathcal J|$ on its domain, with multiplicities.
+Thus even when there are more columns than rows,
+\[
+ \|\mathcal J-\mathcal U\|_F^2
+ =\sum_{\sigma>0}(\sigma-1)^2
+ \le\sum_{\sigma\ge0}(\sigma^2-1)^2
+ =\|\mathcal J^\dagger\mathcal J-I\|_F^2 .
+\]
+A zero singular value contributes zero on the left and one on
+the right. Replacing the two factors successively, using
+$\|\mathcal J\|_{\rm op}\le\sqrt{Q_0}$
 and Lemma~\ref{lem:gram}, costs at most
 \[
  (1+\sqrt{Q_0})B^d m^{-d/2} b\,m^{(d-1)/2}
@@ -653,10 +678,9 @@ Cauchy--Schwarz and \eqref{eq:small},
 \]
 First take the upper limit as $m\to\infty$ with $B$ fixed,
 then let $B\to\infty$. Continuity gives $\limsup w\le F_j(\mu)$.
-The bound is uniform for regular branches. Indeed a violating
-sequence would have either a subsequence of diverging initial
-sum of squares, already excluded, or a bounded sum of squares
-to which the last argument applies.
+For each fixed $B$ the estimates used here are uniform on the selected
+branches. On every remaining regular branch the stronger bound
+$w<F_j(\mu)/2$ already holds.
 
 Returning to the inspection time, $K_R\le w+R\tau$ on the
 regular branches, and $K_R\le1$ on the exceptional branches of
@@ -668,7 +692,9 @@ $D_m(R)\ge1-F_j(\mu)-o(1)$, proving Theorem~\ref{th:poisson}.
 The Poisson mean arises from coincidences in bases adapted to
 the conditional vector. Those bases serve only in the converse.
 The actual preparation is specified in Section~2, using the
-known source parameters. The proof does not require additivity
+known source parameters. The conclusion is asymptotic for the
+field and temperature scaling in Section~1. The argument supplies
+no minimum block size for an experiment. It does not require additivity
 of entanglement of formation or any matrix multiplication
 exponent.
 

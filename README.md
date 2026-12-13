@@ -48,6 +48,14 @@ A fixed local measurement has an exact fidelity optimum at bounded spectral rati
 
 The program checks the two activation thresholds, an example with seven purification rounds, the uniform rate bound and the temperature interval with preparation errors.
 
+### [The optimal T count for exact two-qubit unitary 4-designs](papers/fourth-moment/fourth-moment.pdf)
+
+Without ancillas or intermediate measurements the minimum mean T count is 1415/301. The worst-case minimum is five even for arbitrary Pauli rotation angles. The paper gives two explicit exact designs.
+
+[PDF](papers/fourth-moment/fourth-moment.pdf) · [LaTeX](papers/fourth-moment/fourth-moment.tex) · [Verification code](papers/fourth-moment/check.cpp)
+
+The program checks the circuit moments, the integer inequalities for all reduced words through length six and the support bound for arbitrary angles.
+
 ## Scope of external results
 
 - Claims about vanishing distillable entanglement or secret key for a specific NPT Werner input use [I. Faisal, version 2, Theorem 2(c) and Proposition 6](https://arxiv.org/pdf/2611.34921v2#page=3). The papers separate this premise from their finite-dimensional proofs.
@@ -57,13 +65,20 @@ The program checks the two activation thresholds, an example with seven purifica
 
 The PDF and TeX file in each directory constitute the same version. Compile a source from its directory with `tectonic <name>.tex` using the corresponding filename. The bibliography is embedded. The first build may download TeX packages. PDFs were generated with Tectonic 0.17.0.
 
-For the numerical certificates, use a clean Python 3.12 environment. Run from the repository root with assertions enabled.
+For the three Python certificates, use a clean Python 3.12 environment. Run from the repository root with assertions enabled.
 
 ```sh
 python -m pip install python-flint==0.9.0
 python papers/four-spin-readout/check.py
 python papers/square-separability/check.py
 python papers/thermal-activation/check.py
+```
+
+The unitary design certificate uses standard C++17. Compile it from the repository root. The example below uses a POSIX shell.
+
+```sh
+c++ -O3 -std=c++17 papers/fourth-moment/check.cpp -o check
+./check
 ```
 
 The checks use no network access or external data. They verify the steps specified in each paper. They do not certify the cited literature. For papers with entirely analytic proofs, the source and PDF suffice.

@@ -1,0 +1,417 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={The optimal T count for exact two-qubit unitary 4-designs},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Optimal T count for two-qubit unitary 4-designs\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE The optimal T count for exact\\two-qubit unitary 4-designs}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+An exact unitary $4$-design on two qubits can be implemented by a
+classical mixture of ancilla-free Clifford+$T$ circuits using four or
+five $T$ gates. We prove that the minimum expected number of $T$
+gates is $1415/301$, even when no bound on individual circuit length
+is imposed. The minimum worst-case count is five and remains five
+when arbitrary-angle Pauli rotations are allowed at unit cost.
+We give a second construction with a single fixed five-rotation
+circuit between two independent uniform Cliffords. A two-dimensional
+moment calculation reduces the lower bounds to finite inequalities.
+An integer-only certificate checks all short circuits and the exact
+parameters of both constructions.
+\end{abstract}
+
+\section{The model and the optimal distribution}
+For a probability measure $\nu$ on $\mathrm U(4)$ write
+\[
+ \mathcal M_\nu(X)=\E_{U\sim\nu}
+  [U^{\otimes4}X(U^\dagger)^{\otimes4}],\qquad X\in
+  \operatorname{End}((\C^4)^{\otimes4}).
+\]
+We require $\mathcal M_\nu=\mathcal H$, the channel obtained with
+normalized Haar measure. This is the balanced unitary $4$-design
+condition. In particular the equality holds on entangled inputs
+to the four registers. One random circuit is selected and applied
+identically to each register. The random label is then discarded.
+
+Let $\mathcal P=\{I,X,Y,Z\}^{\otimes2}$ be the unsigned Hermitian
+Pauli basis. Write $XI$ for $X\otimes I$ and use the same convention
+for the other labels. A two-qubit Clifford permutes Paulis up to
+sign under conjugation. Cliffords, global phases and classical
+randomness have zero cost. Each $T=\diag(1,\exp(\ii\pi/4))$ or
+$T^\dagger$ on either qubit has unit cost. The count $k$ is per
+application of the sampled two-qubit circuit. There are no auxiliary
+qubits or intermediate measurements. For $P\ne II$ put
+\[
+ R_P(\theta)=\exp(-\ii\theta P/2),\qquad R_P=R_P(\pi/4).
+\]
+A Clifford conjugates $IZ$ to any given nontrivial Pauli up to
+sign, so $R_P$ costs one $T$ up to free gates.
+
+\begin{theorem}\label{th:main}
+Among such ensembles realizing $\mathcal H$,
+\[
+ \min\E k=\frac{1415}{301},\qquad
+ \min\operatorname*{ess\,sup} k=5 .
+\]
+The worst-case minimum also holds if the counted gates may be
+arbitrary $R_P(\theta)$. Both Clifford+$T$ minima are reached
+by $U=C_2 W C_1$ with independent uniform projective two-qubit
+Cliffords $C_1,C_2$ and an independent choice of $W$ from
+Table~\ref{tab:word}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pauli axes in chronological order & Probability & $k$ & $C(W)$ & $J(W)$\\
+\midrule
+$XI,IX,YI,IY$     & $90/301$  & 4 & $81/16$ & $1/16$\\
+$XI,IX,ZZ,YI,IY$  & $31/301$  & 5 & $61/16$ & $-11/16$\\
+$XI,IX,YI,IY,XX$  & $180/301$ & 5 & $247/64$ & $-25/64$\\
+\bottomrule
+\end{tabular}
+\caption{Each entry in the first column means one $R_P$ applied
+from left to right. The two overlaps are defined in
+\eqref{eq:overlaps}.}\label{tab:word}
+\end{table}
+
+A second construction, given in Section~\ref{sec:fixed}, uses
+just one intermediate unitary $W$ and two adjustable angles.
+The double-coset approach and the search for a common zero of
+two functions appear in Bannai, Nakata, Okuda and Zhao
+\cite[Examples 9.8, 9.9 and B.5]{Bannai}. We give exact elementary
+angles for the balanced fourth moment. Our optimization concerns
+non-Clifford gates in the model above. We make no claim of minimal
+ensemble size, random seed length or physical circuit depth.
+
+\section{Two overlaps characterize the Clifford construction}
+On four registers let $T_\pi$ permute the tensor factors for
+$\pi\in S_4$, and let $F=T_{(12)}$. Define
+\begin{equation}\label{eq:overlaps}
+\begin{aligned}
+ Q&=\tfrac1{16}\sum_{P\in\mathcal P}P^{\otimes4},&
+ Q_W&=W^{\otimes4}Q(W^\dagger)^{\otimes4},\\
+ C(W)&=\Tr(Q Q_W),& J(W)&=\Tr(F Q Q_W).
+\end{aligned}
+\end{equation}
+Pauli multiplication phases disappear in the fourth tensor power,
+so $Q$ is an orthogonal projector. It commutes with all $T_\pi$
+and with the Clifford action.
+
+\begin{lemma}\label{lem:two}
+Any exact design must satisfy
+\begin{equation}\label{eq:target}
+ \E C(U)=59/14,\qquad \E J(U)=-2/7.
+\end{equation}
+For $U=C_2 W C_1$ as in Theorem~\ref{th:main}, these identities
+for $W$ are also sufficient, for any choice of its distribution.
+\end{lemma}
+\begin{proof}
+Decompose the four-register space under $S_4$ into multiplicity
+spaces of dimensions $d_\lambda$ tensored with irreducible modules
+of dimensions $f_\lambda$. Write $Q=\bigoplus_\lambda q_\lambda
+\otimes I_{f_\lambda}$ and $r_\lambda=\rank q_\lambda$.
+The following table includes the character at a transposition.
+\[
+\begin{array}{c|rrrrr}
+ \lambda & 4 & 31 & 22 & 211 & 1111\\ \hline
+ f_\lambda &1&3&2&3&1\\
+ \chi_\lambda((12))&1&1&0&-1&-1\\
+ d_\lambda &35&45&20&15&1\\
+ r_\lambda &5&0&5&0&1
+\end{array}
+\]
+Indeed $\Tr T_\pi=4^{c(\pi)}$ with $c(\pi)$ the number of cycles.
+The trace $\Tr(T_\pi Q)$ has the same value when all cycles
+are even and $4^{c(\pi)}/16$ otherwise. This follows by taking
+one trace of a power of $P$ per cycle. Taking character inner
+products gives the two multiplicity rows.
+
+By Schur--Weyl duality the Haar projection of $Q$ has multiplicity
+block $(r_\lambda/d_\lambda)I$. Thus its overlaps with $Q,FQ$
+are $25/35+2\cdot25/20+1=59/14$ and $25/35-1=-2/7$.
+This proves necessity, regardless of the distribution of circuits.
+Both functions are unchanged by multiplying $W$ on either side
+by a Clifford.
+
+Write $\mathcal C$ for the Clifford fourth-moment channel, the
+orthogonal projection onto the Clifford commutant. By
+Zhu, Kueng, Grassl and Gross \cite[Theorem 1]{Zhu} the commutant
+is generated by the permutations and $Q$. Since $Q$ is a projection
+commuting with the permutations, $T_\pi,T_\pi Q$ span this algebra.
+Both $\mathcal C\mathcal M_W\mathcal C$ and $\mathcal H$ fix the
+permutations and commute with multiplication on either side by
+them. Here $\mathcal M_W$ denotes averaging over the middle circuit.
+Also $\mathcal H\mathcal C=\mathcal H$. It therefore suffices to
+check equality on $Q$.
+
+The image of $Q$ under the Clifford-averaged channel commutes with
+the permutations and lies in the Clifford commutant. In each
+multiplicity space it is scalar on $q_\lambda$ and on its
+complement. The total trace in that sector is fixed since each
+fourth tensor power preserves it. Only sectors $4$ and $22$ have
+both pieces present. Their overlaps with $q_\lambda$ enter $C$
+with coefficients $1,2$ and $J$ with coefficients $1,0$.
+The sector $1111$ contributes $1,-1$ and all others vanish.
+Thus the two equations force the two missing scalar choices to be
+the Haar values.
+\end{proof}
+
+\subsection{Computing the overlaps}
+For a given $W$ let
+\[
+ u_{AP}=\tfrac14\Tr(A W P W^\dagger),\qquad
+ w_{AP}=u_{AP}^2,\qquad AB=s(A,B)BA\quad (A,B\in\mathcal P).
+\]
+The Pauli transfer matrix $u$ is real orthogonal. In particular
+each column of $w$ sums to one. Direct expansion yields
+\begin{align}
+ C&=\sum_{P,A} w_{AP}^2,\label{eq:C}\\
+ J&=\tfrac14\sum_{P,A,B}w_{AP}w_{BP}s(A,B)
+   =4-\sum_P\sum_{\substack{A<B\\AB=-BA}} w_{AP}w_{BP}.\label{eq:J}
+\end{align}
+For the expression for $J$ use
+$\Tr(F L^{\otimes4})=\Tr(L^2)\Tr(L)^2$ with $L=A W P W^\dagger$.
+Expanding $W P W^\dagger$ in the Pauli basis gives
+$\Tr(L^2)=4\sum_B s(A,B)w_{BP}$ by orthogonality. The final
+sum uses any fixed total ordering of Pauli labels.
+
+Conjugation by $R_K(\theta)$ fixes a commuting $A$ and otherwise
+gives $A\cos\theta-\ii KA\sin\theta$. Iterating this rule and
+using \eqref{eq:C}--\eqref{eq:J} gives Table~\ref{tab:word}.
+The weighted averages are exactly \eqref{eq:target}, and the
+expected cost is $(4\cdot90+5\cdot211)/301=1415/301$. This proves
+the attainment part of Theorem~\ref{th:main}.
+
+\section{Lower bounds}
+\subsection{A linear certificate for the mean}
+For any ancilla-free Clifford+$T$ circuit with $k$ counted gates
+we claim
+\begin{equation}\label{eq:linear}
+                  38C-6J\ \ge\ 364-43k .
+\end{equation}
+Taking expectations and using Lemma~\ref{lem:two} then gives
+$\E k\ge(364-38\cdot59/14-12/7)/43=1415/301$.
+This includes arbitrary circuit mixtures. The case of infinite
+mean is immediate.
+
+For $k\ge7$ observe $C\ge2$ by \eqref{eq:C}, since the identity
+column contributes one and each of the other fifteen probability
+columns is supported on at most fifteen labels. Also $C-J\ge2$.
+Indeed write the two multiplicity overlaps for $4$ and $22$
+as $a,b$ as in Lemma~\ref{lem:two}. Then
+$C=a+2b+1$ and $J=a-1$, with $b\ge0$ as a trace of a product
+of orthogonal projections. Hence $38C-6J\ge32\cdot2+6\cdot2=76$,
+whereas $364-43k\le63$.
+
+For $k\le6$ move every Clifford to the end of the temporal
+sequence, conjugating later rotation axes. Any negative rotation
+$R_P(-\pi/4)$ equals $R_P$ followed by the Clifford $R_P(-\pi/2)$.
+Thus the reduced word has only positive rotations and a final
+Clifford which does not affect $C,J$. Conjugate the entire word
+to fix the first axis to $IX$ when $k>0$, absorbing subsequent
+signs as before. These reduced words cover all possible overlap
+values. We do not require uniqueness of the representatives.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & Words & Minimum of $38C-6J-364+43k$ & Minimizers\\
+\midrule
+0 & 1 & 220 & 1\\
+1 & 1 & 123 & 1\\
+2 & 15 & 58 & 6\\
+3 & 225 & 20 & 72\\
+4 & 3375 & 0 & 144\\
+5 & 50625 & 0 & 1248\\
+6 & 759375 & 10 & 384\\
+\bottomrule
+\end{tabular}
+\caption{Full enumeration with first axis fixed to $IX$ when
+present. All minima are nonnegative.}\label{tab:min}
+\end{table}
+Table~\ref{tab:min} is the finite part of the proof of
+\eqref{eq:linear}. The exact verification is described in
+Section~\ref{sec:verify}. The equality cases at $k=4,5$ include
+the circuits of Table~\ref{tab:word} up to the reduction.
+
+\subsection{Four arbitrary rotations cannot suffice}
+Allow any real angles and move the Cliffords to one end.
+A circuit with fewer than four rotations can be padded with
+zero-angle rotations. Fix the first axis to $IX$ by conjugation.
+For each input Pauli $P$ initialize $S_P=\{P\}$. At a rotation
+with axis $K$ make the simultaneous update
+\[
+ S_P\ \longleftarrow\ S_P\cup
+ \{\operatorname{label}(-\ii KA):A\in S_P,\ AK=-KA\}.
+\]
+Here the label forgets a sign. This set contains the support
+of the column at every step, since the update allows every
+possible term even when an amplitude vanishes. By Cauchy--Schwarz,
+\[
+ C\ge\sum_{P\in\mathcal P}|S_P|^{-1}
+ \ \ge\ \frac{1801}{420}>\frac{59}{14}.
+\]
+The second inequality takes the minimum over $15^3$ suffixes,
+using only sets of at most sixteen elements. The verification
+is given below. Convex combinations cannot reach
+\eqref{eq:target}. The construction of Table~\ref{tab:word}
+therefore proves the worst-case assertion of
+Theorem~\ref{th:main} as well.
+
+\section{An exact design with a fixed middle circuit}\label{sec:fixed}
+\begin{prop}
+Between the two independent uniform Cliffords it suffices to
+use the following sequence in temporal order.
+\[
+ R_{IX}(\alpha),\quad R_{XI},\quad R_{YI},\quad R_{ZZ},\quad R_{IZ}(\beta),
+ \qquad
+ \alpha=\tfrac12\arccos\sqrt{5/84},\quad
+ \beta=\tfrac12\arccos\sqrt{53/257}.
+\]
+\end{prop}
+\begin{proof}
+Set $a=\cos^2\alpha$, $b=\cos^2\beta$, $x=(2a-1)^2$,
+$y=(2b-1)^2$. For this word the moment identities are
+\begin{align}
+ 448(C-59/14)&=-145+581x+525y+175xy,\label{eq:p1}\\
+ 448(J+2/7)&=23+133x-147y-49xy.\label{eq:p2}
+\end{align}
+To verify them, perform the set updates above for the five axes.
+In each column, at every step, no output label occurs twice among
+the propagated terms. This is checked independently of the angles,
+retaining zero terms. Each weight of a split term is therefore
+multiplied by $\cos^2\theta$ or $1-\cos^2\theta$ with no cross
+term. The two variable rotations each occur once, so the weights
+have degree at most one in each of $a,b$. Both sides of
+\eqref{eq:p1}--\eqref{eq:p2} have degree at most two in each.
+Nine substitutions on $\{0,1/2,1\}^2$ suffice by interpolation
+and are performed in the certificate. The common zero is obtained
+by $x=5/84$, $y=53/257$. Apply Lemma~\ref{lem:two}.
+\end{proof}
+The design concerns balanced moments. The fixed angles above
+are available in the arbitrary-rotation model. The optimal
+Clifford+$T$ ensemble instead uses the distribution in
+Table~\ref{tab:word}.
+
+\section{Reproducing the finite inequalities}\label{sec:verify}
+The only accompanying file beyond the manuscript and source is
+\texttt{check.cpp}. A C++17 compiler suffices. For example, run
+\begin{verbatim}
+c++ -std=c++17 -O3 check.cpp -o check
+./check
+\end{verbatim}
+The executable needs no inputs, network access or floating-point
+calculations. A successful run prints Table~\ref{tab:min} and
+\texttt{PASS}. Each required comparison is enforced irrespective
+of the compiler's assertion settings.
+
+\paragraph{Transfer matrices.}
+Encode $I,X,Y,Z$ as $0,1,2,3$ and a pair as four times the
+first digit plus the second. Label multiplication becomes bitwise
+exclusive-or. For anticommuting $K,A$, write
+$-\ii KA=z B$ with $z=\pm1$ and $B$ the exclusive-or label.
+The sign comes from the cyclic order $X,Y,Z$ in each component.
+Store each amplitude as $(a+b\sqrt2)/(\sqrt2)^k$ for integers
+$a,b$. A commuting amplitude's numerator is multiplied by
+$\sqrt2$. For anticommuting axes the new numerator at $A$ equals
+the old numerator at $A$ minus $z$ times the old numerator at
+$B$, since $-\ii KB=-zA$. This retains destructive and
+constructive interference. Squaring gives weight numerator
+$(a^2+2b^2)+2ab\sqrt2$ over $2^k$. The routine \texttt{moments}
+computes \eqref{eq:C}--\eqref{eq:J} over $4^k$.
+
+\paragraph{Verification of the minima.}
+The recursion \texttt{visit} branches over all fifteen axes after
+the first. It checks that the difference from the claimed
+minimum is nonnegative at each node and counts exact equalities
+and nodes. For a numerator $x+y\sqrt2$, opposite signs are
+resolved by comparing $x^2$ and $2y^2$. Equality to zero
+requires $x=y=0$. No pruning or rounded threshold is used.
+The routine \texttt{mixture} checks each word and the weighted
+identities separately.
+
+In the real embedding and its conjugate $\sqrt2\mapsto-\sqrt2$
+the rotations are orthogonal. Thus the amplitude magnitudes are
+bounded by one in both embeddings. For $k\le6$, $|a|,|b|\le8$,
+and the two integer weight numerators have magnitudes at most
+$64$. Also $0\le C\le16$ and $|J|\le4$ in both embeddings.
+In the sign test the integer coefficients after subtracting the
+tabulated minimum are bounded by $1300\cdot4096$ each, using
+$38\cdot16+6\cdot4+364+220<1300$. Even twice their squares
+are below $6\cdot10^{13}$. The program uses signed integers of
+at least 64 bits for these comparisons and accumulations, with
+at least 32 bits for individual amplitude and weight operations.
+
+\paragraph{Support and polynomial checks.}
+The routine \texttt{supports} propagates sixteen-bit sets and
+uses common denominator $\operatorname{lcm}(1,\ldots,16)=720720$
+for the reciprocal-size sum. The routine \texttt{fixed\_middle}
+detects repeated labels with a separate occupancy mask. At the
+nine interpolation points each column has integer weights over
+$2^5$ after five steps, so the moments have denominator dividing
+$1024$. The program checks the two polynomial identities there
+and the common zero by clearing denominators.
+
+\begin{thebibliography}{9}
+\bibitem{Bannai} E. Bannai, Y. Nakata, T. Okuda and D. Zhao.
+Explicit construction of exact unitary designs. \arx{2009.11170}.
+\bibitem{Zhu} H. Zhu, R. Kueng, M. Grassl and D. Gross.
+The Clifford group fails gracefully to be a unitary 4-design.
+\arx{1609.08172}.
+\end{thebibliography}
+\end{document}

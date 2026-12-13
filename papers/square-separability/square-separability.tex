@@ -1,0 +1,556 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Full separability and the first entangled cut of the four-site SU(4) exchange ring},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Full separability and the first entangled cut\\of the four-site SU(4) exchange ring}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We locate the loss of full separability of the four-site SU(4)
+exchange ring by matching a product decomposition to a supporting
+witness. In units $x=J/(k_{\rm B}T)$ the boundary lies between
+$0.19942789784951$ and $0.19942789784953$. Up to a second exact
+threshold, $x_{\rm P}=0.207288795583\ldots$, the state remains
+separable across every fixed bipartition. Above that threshold the
+alternating cut first acquires fifteen negative partial-transpose
+eigenvalues. We give a deterministic preparation across that cut
+from a specified two-qutrit Werner state on a nonempty temperature
+interval. The implication for bound entanglement and zero secret
+key uses an external all-copy result. The separability thresholds
+and the preparation do not depend on that result.
+\end{abstract}
+
+\section{Model and conclusions}
+Each of four sites has dimension four. A site may encode two qubits,
+but the partitions here are by site. Write $F_{ij}$ for the full swap.
+In the exchange normalization of \cite{FK} define
+\[
+ T=F_{12}+F_{23}+F_{34}+F_{41},\qquad
+ \gamma_x=\e^{-x T}/\Tr\e^{-x T},\qquad t=\e^{2x},\quad x\ge0.
+\]
+The physical Hamiltonian is $JT$ with $J>0$. The four-site SU(4)
+system is also studied in spin-orbital models \cite{O}.
+Full separability means a convex mixture of products of individual
+sites. Depth at most $k$ allows products of blocks of size at most
+$k$ with the partition allowed to vary between terms. Separability
+across a given cut allows arbitrary states inside each half of the
+cut. This distinction is important for mixed states \cite{DCT,GTB}.
+We exploit the permutation commutant, as in the study of states
+with common unitary symmetry \cite{EW}.
+
+\begin{theorem}\label{th:main}
+Let $t_*$ be the root specified in Section~\ref{sec:root}, put
+$x_*=\frac12\log t_*$, and let $t_{\rm P}>1$ and $r>2$ solve
+\[
+ 4t_{\rm P}^3-3t_{\rm P}^2-7=0,\qquad 2r^3-6r-7=0.
+\]
+Set $x_{\rm P}=\frac12\log t_{\rm P}$ and $x_{\rm B}=\frac12\log(3029/2000)$.
+\begin{enumerate}[label=(\roman*)]
+\item Full separability holds exactly for $0\le x\le x_*$, where
+$0.19942789784951<x_*<0.19942789784953$. The depth is two for
+$x_*<x\le\frac12\log r$.
+\item Separability across all seven fixed bipartitions holds exactly
+for $x\le x_{\rm P}$. All cuts are PPT exactly in that same range.
+\item For $x_{\rm P}<x\le x_{\rm B}$ the alternating cut $13|24$
+is NPT with fifteen negative eigenvalues, while all six other cuts
+are separable. The state can be prepared across the alternating cut
+by deterministic LOCC from one copy of
+$\rho_*=(1579I-543F)/12582$ on two qutrits.
+\end{enumerate}
+\end{theorem}
+Here PPT denotes positive partial transpose and NPT its failure.
+The upper endpoints $\frac12\log r\simeq0.38298247$ for depth two and
+$x_{\rm B}\simeq0.20754268$ for the preparation are sufficient bounds.
+In all three regimes up to $x_{\rm B}$ every pair marginal is separable
+because some separable cut separates that pair. The result concerns the
+specified equilibrium state. It does not identify the global state from
+pair data alone.
+
+\section{Eight moments and product states}
+For a permutation $\pi$ let $P_\pi$ permute tensor factors. Sum these
+operators over each conjugacy orbit under the eight symmetries of the
+square. Use the order
+\[
+ e,\ (12),\ (123),\ (13),\ (12)(34),\ (1234),\ (1243),\ (13)(24).
+\]
+Write the traces against these sums as a vector of moments
+$(D,E,C,F,G,H,K,L)^\pt$. By Schur--Weyl duality, permutations span
+the commutant of $U^{\otimes4}$, $U\in U(4)$. Averaging over the square
+leaves their orbit sums. Thus these moments determine the doubly
+invariant operator, since the difference of two candidates would be
+orthogonal to the space to which it belongs. A common unitary average
+and square relabeling preserve these moments and the convex sets of
+fully separable and depth-two states. The averages are finite convex
+combinations by compactness and Carath\'eodory's theorem.
+
+For $\Omega=t^2\e^{-xT}$ the moment vector is
+\begin{equation}\label{eq:A}
+ M(t)=A(1,t,t^2,t^3,t^4)^\pt,\qquad
+ A=\begin{pmatrix}
+ 35&110&60&50&1\\
+ 140&220&0&-100&-4\\
+ 280&-80&0&-80&8\\
+ 70&-40&60&40&-2\\
+ 70&40&-120&40&2\\
+ 70&-40&-60&40&-2\\
+ 140&-140&0&20&-4\\
+ 35&-70&60&-10&1
+ \end{pmatrix}.
+\end{equation}
+To compute this table, multiply in the group algebra of $S_4$.
+For $\lambda=4,2,0,-2,-4$, use
+$Q_\lambda=\prod_{\mu\ne\lambda}(T-\mu I)/(\lambda-\mu)$.
+The product of all five factors $T-\mu I$ vanishes. Each column
+contains the traces of the orbit sums against $Q_\lambda$, using
+$\Tr P_\pi=4^{\#\text{cycles}(\pi)}$. These finite identities are
+checked in the supplement. The normalized state has moments $M(t)/D$.
+
+For a pure product in site order $1,3,2,4$, choose phases so the Gram
+matrix is
+\[
+ \begin{pmatrix}J_\alpha&R\\ R^\dagger&J_\beta\end{pmatrix},
+ \qquad J_y=\begin{pmatrix}1&y\\y&1\end{pmatrix},\quad
+ R=J_\alpha^{1/2} Z J_\beta^{1/2},\quad \norm Z\le1 .
+\]
+Here $\alpha,\beta\in[-1,1]$. The contraction parametrization follows
+by the Schur complement and by continuity at singular diagonal blocks.
+Every such Gram matrix is realizable in $\C^4$. A cycle contributes
+the product of inner products around it. Consequently
+\[
+ F=\alpha^2+\beta^2,\quad L=\alpha^2\beta^2,\quad G-H=|\det R|^2,
+ \quad G+H=|R_{11}R_{22}+R_{12}R_{21}|^2.
+\]
+In the local sign bases $(1,\pm1)/\sqrt2$, writing hats for transformed
+matrices, expansion of the remaining three orbit sums gives
+\begin{equation}\label{eq:sign}
+ (E,C,K)=\sum_{\sigma,\tau=\pm1}|\widehat R_{\sigma\tau}|^2
+ (1,\sigma\alpha+\tau\beta,\sigma\tau\alpha\beta).
+\end{equation}
+
+Let $O=(1,0,\ldots,0)$ be the product of four orthogonal colors.
+Two further product families will be used. First take
+$Z=\frac12\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$,
+$u=\alpha+\beta$, $v=\alpha\beta$, $m=1-u+v$.
+Second take $\alpha=\sqrt h,\beta=-\sqrt h$ and
+$Z=\left(\begin{smallmatrix}\cos\theta&\ii\sin\theta\\
+\ii\sin\theta&\cos\theta\end{smallmatrix}\right)$,
+$z=\cos^2(2\theta)$, $w=1-h$. Since $Z$ is diagonal in the sign
+bases in the second case, $R=\sqrt w\,Z$ there. The vectors are
+\begin{align*}
+ S(\alpha,\beta)&=(1,m,-um,u^2-2v,m^2/8,m^2/8,vm,v^2)^\pt,\\
+ B(h,z)&=(1,2w,0,2h,w^2(1+z)/2,w^2(z-1)/2,-2hw,h^2)^\pt.
+\end{align*}
+
+\section{Matching a product face to the thermal curve}\label{sec:root}
+Using the unnormalized coordinates of \eqref{eq:A}, define
+\begin{align*}
+ J_0&=G-H,\qquad Y=E+K-2J_0,\\
+ p&=\frac{(F-2L-E+2J_0)(Y+C)-C^2+2Y^2}{Y-C},\qquad q=E-p,\\
+ u&=-C/p,\qquad v=Y/p-1,\qquad h=1-2J_0/q,\\
+ z&=\frac{G+H-(Y+C)/4}{J_0},\qquad
+ s=\frac{p^2}{Y+C},\qquad d=\frac{q^2}{4J_0},\\
+ R_0(t)&=L-sv^2-dh^2.
+\end{align*}
+At the rational endpoints of
+$\mathcal I=[1.49011872158462,1.49011872158464]$,
+$R_0$ is respectively positive and negative. Throughout this interval
+the denominators are positive, $0<u<1$, $0<4v<u^2$,
+$0<h,z<1$ and $s+d<D$. Section~\ref{sec:verify} describes the finite
+sign checks. Let $t_*$ be a root in $\mathcal I$. Uniqueness will
+follow from the witness.
+
+At this root take $\alpha,\beta$ to be the roots of $X^2-uX+v=0$.
+Both lie in $(0,1)$. Then
+\begin{equation}\label{eq:prep}
+ M(t_*)=(D-s-d)O+sS(\alpha,\beta)+dB(h,z).
+\end{equation}
+Indeed $p=sm$, $q=2d(1-h)$, $Y=p(1+v)$ and $J_0=d(1-h)^2$.
+These identities give $E,C,G,H,K$ by substitution. The equation for
+$p$ is the identity
+$F-2L=[C^2-2Y(Y-p)]/(Y+C)+q-2J_0$.
+The remaining coordinate $L$ follows from $R_0=0$.
+
+For $1\le t<t_*$ set $t=(1+t_* y)/(1+y)$ with $y\ge0$.
+In $(1+y)^4 M(t)$ the coefficient of $y^4$ is \eqref{eq:prep}.
+The other four coefficient vectors are strictly positive combinations
+of the following eight moment columns:
+\[
+ \ket{0012},\ \ket{0001},\ O,\ S(-2/3,-2/3),\ S(0,2/3),\
+ S(1/3,1),\ B(0,0),\ B(2/3,0).
+\]
+Here kets denote the moments of computational products in natural order.
+More explicitly, for $0\le k<4$ the right side of the linear system
+is $\sum_{i=0}^4 A_{\cdot,i}\sum_{j=0}^{\min(i,k)}
+\binom ij\binom{4-i}{k-j}t_*^j$ with columns starting at zero.
+The certificate verifies positivity of all 32 solution entries over
+$\mathcal I$. Normalization by the first moment proves full
+separability throughout this interval.
+
+\subsection{A separating witness}
+Consider the linear form
+$\mathcal W=aE+bC+fF-e(G-H)+K+gL$. Define the quadratics
+\begin{align*}
+ P(U,V)&=f(U^2-2V)+gV^2+(a-bU+V)(1-U+V),\\
+ Q(U,V)&=(f+2b+e)U^2-2fV+gV^2+2(a+V)(1+V)-e(1+V)^2.
+\end{align*}
+Determine the five coefficients by $P=P_U=P_V=0$ at $(u,v)$ and
+$Q=Q_V=0$ at $(0,-h)$, evaluated at $t_*$. This system is invertible.
+It gives $(a,b,f,e,g)$ approximately
+$(0.5688314,0.9351640,0.0598391,0.2302561,0.0322776)$.
+All are positive, $4(b+f)(1+g)>(b+1)^2$ and $2+g-e>0$.
+Both quadratics are strictly convex with minimum zero.
+
+For fixed $\alpha,\beta$, equation \eqref{eq:sign} makes the witness
+affine in $b_{ij}=|\widehat Z_{ij}|^2$ and $\delta=|\det\widehat Z|^2$.
+These five coordinates are a convex combination of partial permutation
+matrices, with last coordinate one exactly for full permutations.
+Indeed $\delta$ is bounded by every row and column sum by Hadamard's
+inequality and contractivity. The least such sum equals
+$\min(b_{11},b_{22})+\min(b_{12},b_{21})$. Thus a weight $\delta$
+can be allocated between the two full permutations without exceeding
+any entry. Assign each remaining entry to the corresponding singleton.
+The weight of the zero matrix is
+$1-\sum b_{ij}+\delta=\det(I-Z^\dagger Z)\ge0$.
+
+For the zero matrix $\mathcal W=f(\alpha^2+\beta^2)+g\alpha^2\beta^2$.
+For a singleton at $(\sigma,\tau)$ one gets $P(U,V)$ with
+$U=-\sigma\alpha-\tau\beta$ and $V=\sigma\tau\alpha\beta$.
+Including the opposite entry gives $Q(U,V)$ because then
+$|\det R|^2=(1+V)^2-U^2$. Thus the witness is nonnegative on every
+product. Each term in \eqref{eq:prep} attains zero. In particular
+$B$ uses a full diagonal permutation in sign coordinates with
+$U=0,V=-h$. The derivative of $\mathcal W(M(t))$ is strictly negative
+on $[1.49,1.6]$ by interval evaluation. This also proves uniqueness
+of $t_*$ in $\mathcal I$, since a larger root would give a product
+mixture with negative witness.
+
+For all $t\ge1.6$ use $P_0=(I+F_{13})(I+F_{24})/4$.
+The observable $4P_0TP_0$ is nonnegative on products across $13|24$.
+After partial transpose there it is $4P_0 T^\Gamma P_0\ge0$
+because each crossed swap becomes an unnormalized maximally entangled
+projector times identities. Its moment is $E+C+K=560-160t^3<0$.
+This completes the full-separability threshold.
+
+\subsection{A preparation by pairs}
+Use $ij$ for $\ket{ij}$ and $ij\pm$ for
+$(\ket{ij}\pm\ket{ji})/\sqrt2$. Each row below is a product of two
+neighboring pairs, followed by the same square and common-unitary
+average. The weights are unnormalized.
+\[
+\begin{array}{ccl}
+ 12&34&b_j(t)\\\hline
+ 00&01-&-70+120t+60t^2-40t^3\\
+ 00&12-&60t^2\\
+ 01&01&70-120t+90t^2-20t^3\\
+ 01&02&-180t^2+120t^3\\
+ 01-&01-&-35+50t-30t^2+10t^3+t^4\\
+ 01-&02-&60t^2-6t^4\\
+ 01-&23-&6t^4\\
+ 01+&02+&70+60t-20t^3
+\end{array}
+\]
+For the moment columns $V_j$ of the rows, expansion of the kets gives
+$\sum_j b_jV_j=M(t)$ coefficient by coefficient. The first seven
+weights are nonnegative on $[3/2,11/5]$ by the polynomial test in
+Section~\ref{sec:verify}. The eighth decreases to zero at $r<11/5$.
+On $[t_*,3/2]$ use also $\ket{0011}$, whose column is
+$V_1-2V_4+V_6+V_8$. Give it weight $\lambda=-b_4/2=30t^2(3-2t)$,
+set the fourth weight to zero and subtract $\lambda$ from weights
+$1,6,8$. The identity is preserved and all weights are nonnegative.
+Together with the witness this proves the depth claim.
+
+\section{The seven cuts}
+There are three cut types. We give exact decompositions in the range
+$1.49\le t\le1.52$, using separate constructions for different cuts.
+Together with the full product region these will cover the intervals
+in the theorem.
+
+\subsection{A single site and adjacent pairs}
+For $1|234$ and $12|34$ average only over common unitaries and
+dihedral relabelings preserving the cut as an unordered partition.
+The products used are real. Their averages are real since conjugation
+preserves Haar measure. Thus permutation moments are constant on orbits
+under the relevant subgroup and inversion. There are twelve and eleven
+orbits respectively. Here we use the \emph{average} within each orbit.
+These moments determine the state by the same commutant argument as
+before.
+
+For reproducibility the following strings specify all columns. Each
+word denotes a computational ket, integer coefficients are amplitudes,
+and each factor is normalized separately. For the first cut Alice uses
+$\ket0$ and Bob uses in turn
+\[
+\begin{array}{ll}
+ 101-110 & 101\\
+ 201 &102-120+201\\
+ 021-102-120+210 &021-102-201-210\\
+ 021-102+120+210 &021-120-201\\
+ 112-121+211&231+312-321\\
+ 132-213-231-312-321&132+213+312+321 .
+\end{array}
+\]
+For the adjacent cut put
+$w=-2\ket{01}+\ket{03}-\ket{11}+\ket{13}-2\ket{21}
+ +2\ket{23}-\ket{30}-2\ket{31}+\ket{33}$.
+The eleven pairs of local strings are
+\[
+\begin{gathered}
+ (23,20),\ (03,-23+32),\ (00,11),\ (12+20,13-30),\\
+ (-03+30,22),\ (-02+03,21+23),\ (11+12,-12+21),\\
+ (02+33,02+11),\ (-01+10,22+32),\ (02+21,13+30),\ (w,w).
+\end{gathered}
+\]
+Let $V$ contain these normalized product moment columns and $Y$ the
+same moments for the five $Q_\lambda$ in descending order. In each
+case $V$ is invertible over $\Q$. The rows of $V^{-1}Y$ give the
+coefficients in ascending powers of $t$ of the required weights.
+The positivity test on $[1.49,1.52]$ is strict in both cases.
+Division by $D$ normalizes the preparation.
+
+\subsection{Alternating pairs}
+Call the two laboratories $13$ and $24$. Each local pair is projected
+onto its symmetric (S) or antisymmetric (A) subspace. Both projections
+commute with $T$. Write $D_{\rm sw}=F_{12}F_{34}$ for the exchange
+of laboratories. Traces of the spectral projectors in each block are
+\[
+\begin{array}{c|rrrrr}
+ &4&2&0&-2&-4\\\hline
+ {\rm SS}&35&0&45&20&0\\
+ {\rm SA}\text{ or }{\rm AS}&0&45&0&15&0\\
+ {\rm AA}&0&20&15&0&1
+\end{array}
+\]
+by permutation multiplication. In SS and AA the exchange is negative
+on the zero-energy space and positive on the others. Within a block
+the compressed permutations span at most the identity, one crossing
+swap and the laboratory exchange. Indeed internal permutations on
+either side of a representative act by signs. The three double cosets
+are distinguished by whether zero, one or two sites cross from one
+laboratory to the other. All crossing swaps have the same compression
+as $T/4$. The laboratory exchange compresses to zero in SA and AS.
+These observations justify using only the moments specified below
+after common unitary averaging within a block.
+
+For SA the trace and $T$ moment are $W=45t+15t^3$ and $E'=90t-30t^3$.
+The products $\ket{00}\ket{12}_-$ and $\ket{00}\ket{01}_-$ give
+moments zero and two, with weights $W-E'/2,E'/2$. Interchange the
+laboratories for AS. In AA use the trace $M=20t+15t^2+t^4$, exchange
+$F_0=20t-15t^2+t^4$ and six times the totally antisymmetric mass
+$G_0=6t^4$. With $\ket{01}_-$ on the left and respectively
+$\ket{01}_-,\ket{23}_-,\ket{02}_-$ on the right, the latter two
+moments are $(1,0),(0,1),(0,0)$. Indeed the normalized totally
+antisymmetric vector has six complementary pair terms of modulus
+$1/\sqrt6$. Independence of these three columns proves sufficiency
+of the three moments. Use weights $F_0,G_0,M-F_0-G_0$.
+
+In SS take the trace, exchange and $(T-D_{\rm sw})/6$ moments
+\[
+ P=35+45t^2+20t^3,\qquad L_0=35-45t^2+20t^3,\qquad
+ A_0=\tfrac{35}2+\tfrac{15}2t^2-10t^3 .
+\]
+Define the local symmetric vector $\ket{\phi}=\sum_{i=0}^3\ket{ii}/2$.
+By the swap identity, the products $\ket{00}\ket{11}$,
+$\ket{\phi}\ket{\phi}$ and $\ket{00}\ket{01}_+$ give the triples
+$(1,0,0)$, $(1,1,0)$ and $(1,0,1/3)$, respectively.
+Use weights $P-L_0-3A_0,L_0,3A_0$ up to $t_{\rm P}$.
+All indicated weights except $3A_0$ are nonnegative throughout
+$[1.49,1.52]$, and $A_0\ge0$ up to $t_{\rm P}$.
+This establishes separability across every cut up to that point.
+
+\subsection{The first negative sector}
+Take $\Gamma$ on sites $13$ and set
+\[
+ X(t)=24\Omega,\quad
+ R=[(T-D_{\rm sw})(I+F_{13})(I+F_{24})]^\Gamma,\quad
+ c(t)=28+12t^2-16t^3 .
+\]
+Exact multiplication in the computational basis gives
+\[
+ R^2=24R,\qquad \Tr R=360,\qquad X(t)^\Gamma R=c(t)R .
+\]
+The first two identities show that $R/24$ is a rank-fifteen
+projection. The last gives a negative eigenspace for every
+$t>t_{\rm P}$ since $c(t)$ decreases for $t\ge1$. On $[1,38/25]$
+the matrix
+\[
+ 24X(t)^\Gamma+(24-c(t))R
+\]
+is positive definite. This is checked by the coefficient test in
+Section~\ref{sec:verify}. Its eigenvalue on the indicated sector is
+$576$ and it is $24X(t)^\Gamma$ on the complement. Thus exactly fifteen
+signs change at $t_{\rm P}$. This proves (ii) and the spectral part
+of (iii).
+
+\section{Deterministic preparation beyond the crossing}
+Only the SS block needs a new ingredient. Use a qutrit basis labeled
+by $j=0,2,3$. From $\rho_*$ apply the two local maps
+\[
+ F_a\ket j=a_j\ket{0j}_+,\qquad F_b\ket j=b_j\ket{1j}_+,\quad
+ a=(1,\sqrt z,\sqrt z),\quad b=(\sqrt{z/2},1,1),\quad z=1/22 ,
+\]
+where $\ket{ii}_+=\ket{ii}$. Omitting the input denominator $12582$,
+the successful output has SS coordinates $(B_0,0,-\eta)$ with
+\[
+ B_0=1579(1+2z)(2+z/2)-543(5z/2),\qquad
+ \eta=(150z-1579z^2)/6>0.
+\]
+Indeed $\sum_j a_j^2 b_j^2=5z/2$ gives the trace and the two images
+are orthogonal, giving zero exchange.
+
+For the third coordinate let $L_{ij}$ be the sum of $\ket i\bra j$
+on the two local sites, restricted to their symmetric subspace.
+In SS one has $T=\sum_{ij}L_{ij}\otimes L_{ji}$.
+To compute its expectation directly, put $A_j=\ket{0j}_+$,
+$B_j=\ket{1j}_+$. The array of
+$a_j^2 b_k^2\sum_{p,q}|\bra{A_j}L_{pq}\ket{B_k}|^2$ is
+\[
+ \begin{pmatrix} z&0&0\\ z^2/2&z&0\\ z^2/2&0&z\end{pmatrix}.
+\]
+For clarity, after partial transpose the compressed $T$ equals
+$\sum_{pq}|\operatorname{vec} L_{pq}\rangle
+\langle\operatorname{vec} L_{pq}|$.
+Indeed, identifying the basis vectors with real symmetric matrices
+$C_a$, one has $(L_{ij})_{ac}=2(C_a C_c)_{ij}$.
+The two expressions for entry $(a,b;c,d)$ are
+$4\Tr(C_c C_a C_b C_d)$ and $4\Tr(C_b C_a C_c C_d)$, equal by
+transposition and cyclicity. Of the compressed generators only
+$L_{01}$ has nonzero trace, with compression $\sqrt z I_3$.
+Since $\rho_*^\Gamma$ has numerator
+$1579 I-543\ket u\bra u$, $u=\sum_j\ket{jj}$, the moment of
+$T$ before normalization is $1579(3z+z^2)-543\cdot9z$, as required.
+
+For a cyclic permutation $C$ of the qutrit basis, Alice uses the
+instrument $F_a C^j/\sqrt{1+2z}$ for $j=0,1,2$. Its effects sum
+to the identity. Bob applies $F_b C^j$ on receipt of $j$ and announces
+success or failure. Simultaneous permutation invariance gives total
+success scale $\xi=3/[12582(1+2z)]$. Attempt this instrument with
+probability $-A_0/(D\eta\xi)$. Average the successful outputs over
+common rotations. In SS the remaining product weights, globally
+normalized, are
+\[
+ (P-L_0+A_0B_0/\eta)/D,\qquad L_0/D
+\]
+on the first two rows of the previous SS construction. In all other
+blocks use the earlier weights divided by $D$. These product weights
+sum to one minus the success probability. Prepare this list normalized
+on every failure or skipped attempt. The attempted fraction is in
+$(0,1)$ and the residual first weight is positive for
+$t_{\rm P}<t\le3029/2000$, by the polynomial certificate. This
+finishes the proof of Theorem~\ref{th:main}.
+
+\begin{cor}
+Assume the zero-key and undistillability conclusions for $\rho_*$
+in \cite[Theorem 2(c), Proposition 6 and p.~19]{Fa}.
+Then on $x_{\rm P}<x\le x_{\rm B}$ the alternating cut has zero
+distillable secret key and zero distillable entanglement despite
+its negative partial transpose.
+\end{cor}
+\begin{proof}
+Any protocol on independent copies of the ring across this cut
+can be preceded by the deterministic preparation on independent
+copies of the input. The preparation allows joint operations within
+each laboratory and public communication between them.
+\end{proof}
+The premise is an external all-copy statement. No extrapolation
+from a finite distillation search is made here.
+
+\section{Finite verification}\label{sec:verify}
+The only supplement is \texttt{check.py}. Run it with Python 3.12
+and \texttt{python-flint} 0.9.0, with assertions enabled.
+For a scalar or symmetric matrix polynomial $p$ of degree at most $k$
+on $[a,b]$, expand
+\[
+ (1+y)^k p\big((a+b y)/(1+y)\big).
+\]
+Nonnegative coefficients give nonnegativity throughout, including
+the limiting endpoint. Strictly positive definite coefficient
+matrices give positive definiteness. The script uses exact rational
+or integer arithmetic for all permutation identities, cut
+decompositions, and polynomial tests on rational intervals.
+The first seven pair weights use $[3/2,11/5]$. The two fixed-cut
+systems and the noncritical block weights use $[1.49,1.52]$.
+For the preparation cost and residual mass the positive polynomials
+are $D+A_0/(\eta\xi)$ and $P-L_0+A_0B_0/\eta$ on
+$[1.49,3029/2000]$. For partial transpose the script uses the modified
+matrix above and also $X(t)^{\Gamma_1},X(t)^{\Gamma_{12}}$ on
+$[1,38/25]$. It checks all fifteen coefficient matrices by
+fraction-free elimination with positive leading minors on support
+blocks.
+
+The signs of $R_0$ at the endpoints are rational. The neighborhood
+checks for the root parameters, the witness, the four warm-side
+coefficient columns and the short bridge to $3/2$ use Arb balls
+at 192 bits. The interval enclosures include both endpoints.
+Strict inequalities are accepted only when certified over whole
+intervals. No temperature grid, physical data or optimization solver
+is needed.
+
+\begin{thebibliography}{9}
+\bibitem{FK} N. Fukushima and Y. Kuramoto, High temperature expansion
+for the SU($n$) Heisenberg model in one dimension, \arx{cond-mat/0110550}.
+\bibitem{O} H. Onishi, Deformation of SU(4) singlet spin-orbital state
+due to Hund's rule coupling, \arx{cond-mat/0701092}.
+\bibitem{DCT} W. D\"ur, J. I. Cirac and R. Tarrach, Separability and
+distillability of multiparticle quantum systems, \arx{quant-ph/9903018}.
+\bibitem{GTB} O. G\"uhne, G. T\'oth and H. J. Briegel, Multipartite
+entanglement in spin chains, \arx{quant-ph/0502160}.
+\bibitem{EW} T. Eggeling and R. F. Werner, Separability properties of
+tripartite states with $U\otimes U\otimes U$ symmetry, \arx{quant-ph/0003008}.
+\bibitem{Fa} I. Faisal, Bound entanglement with negative partial transpose
+exists in every local dimension at least three, \arx{2611.34921v2}
+(preprint, version 2).
+\end{thebibliography}
+\end{document}

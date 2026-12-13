@@ -1,0 +1,456 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={How many negative eigenvalues can one copy produce?},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE How many negative eigenvalues can one copy produce?\\[3pt]\large Partial transpose, deterministic LOCC and two-spin Gibbs states}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an NPT input $\rho$, let $r$ be the least Schmidt rank of a
+vector on which the partial transpose is strictly negative. From a
+single copy of this fixed input, the largest number of negative
+partial-transpose eigenvalues obtainable in $m$ by $n$ dimensions is
+$(m-r+1)_+(n-r+1)_+$. The upper bound permits postselected separable
+maps. Finite deterministic LOCC attains it. We give explicit filters
+and a second realization by a rotationally invariant two-spin Gibbs
+family. The latter has a separable boundary point surrounded by a
+full-dimensional ball of states obtainable from the input. The
+conversion theorem is independent of any assertion about NPT bound
+entanglement. Applying it to the two-qutrit input of Faisal gives,
+subject to the cited all-copy result, the sharp count $(m-2)(n-2)$
+for $m,n\ge3$ even at zero distillable secret key.
+\end{abstract}
+
+\section{A count for a specified input}
+Let $\Gamma$ denote transposition on Bob's factor in a fixed product
+basis. A state is NPT if its partial transpose has a negative eigenvalue,
+and PPT otherwise. For a Hermitian $Z$ let $\nu(Z)$ count its strictly
+negative eigenvalues with multiplicity. For an NPT state define
+\[
+ r(\rho)=\min\{\SR(v):\bra v\rho^\Gamma\ket v<0\},
+\]
+where $\SR(v)$ is the rank of its coefficient matrix. This minimum is
+over all negative directions, including vectors which are not eigenvectors.
+It is at least two since a product expectation becomes a product
+expectation of $\rho$ after conjugation on Bob's factor.
+
+\begin{theorem}\label{th:conversion}
+For a fixed finite-dimensional NPT state $\rho$ with $r=r(\rho)$, the
+maximum of $\nu(\sigma^\Gamma)$ over all $m$ by $n$ output states
+$\sigma$ obtainable by deterministic local operations and classical
+communication (LOCC) on one copy is
+\begin{equation}\label{eq:count}
+ K=(m-r+1)_+(n-r+1)_+,\qquad x_+=\max(x,0).
+\end{equation}
+Finite LOCC suffices. The same maximum holds for trace-decreasing
+separable operations conditioned on a nonzero probability outcome.
+For a PPT input the maximum is zero.
+\end{theorem}
+
+The relevant subspace dimension bound is due to Cubitt, Montanaro and
+Winter \cite{CMW}. Related results concern negative spectra of
+block-positive operators \cite{JK,JLP} and physical partial transposes
+with unrestricted input \cite{J}. The extra constraint here is that
+one must use a specified input, once, and deliver an output on every
+run. No other entangled resource is allowed. We first prove this
+conversion directly. Section~\ref{sec:spin} realizes the bound with
+a prescribed two-spin Hamiltonian. The distinction between counting
+signs and summing their magnitudes will be important.
+
+\subsection{The obstruction}
+In a separable operation each unnormalized output term is
+$(A\otimes B)\rho(A\otimes B)^\dagger$. Its partially transposed
+expectation in $v$ is that of $\rho^\Gamma$ in
+$(A^\dagger\otimes B^\pt)v$. The latter vector has Schmidt rank no
+larger than $\SR(v)$. Thus a negative sum requires $\SR(v)\ge r$.
+The negative spectral subspace of the output consists, apart from zero,
+of matrices of rank at least $r$. If $r>\min(m,n)$ there is no such
+direction. Otherwise this subspace has dimension at most $K$ by
+\cite[Theorem 11]{CMW}. Indeed the complex variety of matrices of rank
+at most $q=r-1$ has dimension $q(m+n-q)$ by factorization through
+$\C^q$ modulo change of basis on the rank-$q$ stratum. A projective
+linear space exceeding the corresponding codimension in vector
+dimension intersects its projectivization. The obstruction persists
+under limits and positive rescaling. The same argument preserves PPT.
+
+\subsection{Product filters attaining the count}
+Assume $2\le r\le\min(m,n)$. Choose $C,D$ with $r$ columns so that,
+for the unnormalized $u=\sum_{a=0}^{r-1}\ket{a,a}$,
+\[
+ W=(C^\dagger\otimes D^\dagger)\rho^\Gamma(C\otimes D),
+ \qquad u^\dagger W u=-\eta<0.
+\]
+Such matrices exist by the Schmidt decomposition. Real matrices
+$F\in\R^{r\times m},G\in\R^{r\times n}$ give the output form
+$(F\otimes G)^\dagger W(F\otimes G)$ after partial transpose, up
+to positive scaling, using filters $F^\dagger C^\dagger$ and
+$G^\pt D^\pt$.
+
+Index a test vector $x$ by its matrix entries $x_{ij}$ starting at
+zero. On antidiagonal $t$ set
+\[
+ I_t=\{i:0\le i<m,\ 0\le t-i<n\},\quad d_t=|I_t|,\quad
+ M_{t,l}=\sum_{i\in I_t} i^l x_{i,t-i},\qquad 0^0=1.
+\]
+Use the subspace $U$ on which the moments of orders $0,\ldots,r-2$
+vanish on every antidiagonal. By Vandermonde inversion the free
+coordinates are $M_{s,k}$ for $(s,k)\in\mathcal I$ with
+$0\le s\le m+n-2$ and $r-1\le k<d_s$. Thus
+$\dim U=\sum_s(d_s-r+1)_+=K$, by counting segments of $r$ consecutive
+cells along these antidiagonals. In particular $x_{00}=0$ there.
+
+Write $H=m+n$, $N=\min(m,n)$ and fix $0<\eps<1$. Define
+\[
+ E(s,k)=2Hs-s^2+2Nk-k^2,\quad u_s=2(H-s),\qquad v_k=2(N-k).
+\]
+For each free label use the filters
+\[
+ F_{ai}^{s,k}=\eps^{u_s i+v_k a}i^a,\qquad
+ G_{bj}^{s,k}=\eps^{s^2+k^2+u_s j+v_k(k-b)}(s-j)^{k-b},
+ \qquad 0\le a,b<r.
+\]
+All exponents are nonnegative integers. For the proof only, rescale the
+free coordinates as $z_{t,l}=\eps^{E(t,l)}M_{t,l}$. Entry $(a,b)$ of
+$Y_{s,k}=(F^{s,k}\otimes G^{s,k})x$ is
+\[
+ \sum_t \eps^{E(s,k)+u_s(t-s)+v_k(a-b)}
+     \sum_{i\in I_t} i^a(i+s-t)^{k-b}x_{i,t-i}.
+\]
+The polynomial in the inner sum has degree $p=k+a-b$.
+Reducing modulo $\prod_{i\in I_t}(X-i)$ preserves its values, so only
+moments with $l\le p$ and $l<d_t$ occur. For each surviving free
+coordinate the exponent after rescaling is
+\[
+ E(s,k)+u_s(t-s)+v_k(a-b)-E(t,l)
+ =(t-s)^2+(l-k)^2+2(N-k)(k+a-b-l).
+\]
+This is nonnegative and vanishes only for $t=s,l=k,a=b$. In that
+case the polynomial is $i^k$ and its coefficient is one. Hence across
+all components $Y_{s,k}=z_{s,k}u+(R_\eps z)_{s,k}$ with
+$\norm{R_\eps}=O(\eps)$ in the Euclidean operator norm. Therefore
+\[
+ \sum_{(s,k)\in\mathcal I}Y_{s,k}^\dagger W Y_{s,k}
+ \le\big[-\eta+\norm W (2\sqrt r\,\norm{R_\eps}+\norm{R_\eps}^2)\big]
+ \norm z^2 .
+\]
+For all sufficiently small fixed positive $\eps$ this is negative
+definite on $U$. No singular filter limit is performed. For instance
+a bound $\norm{R_\eps}\le c\eps$ follows by summing the absolute
+polynomial coefficients in all of its entries.
+
+Choose a label uniformly and communicate it. Scale both physical
+filters by the same positive constant $\alpha$ small enough to make
+every filter a contraction. Complete each local operation by its failure
+effect. If either fails, prepare $\ket{0,0}$. Forget the label and
+outcomes. The partial transpose is the sum of successful forms scaled
+by $\alpha^4/K$ plus a nonnegative multiple of
+$\ket{0,0}\bra{0,0}$. The latter vanishes on $U$. Inertia and the
+upper bound prove Theorem~\ref{th:conversion}.
+
+The test space need not be the spectral subspace. Mixing the output
+with a sufficiently small amount of maximally mixed noise gives full
+rank and retains the count. If $\nu(\rho^\Gamma)=1$, each product
+term contributes at most one negative eigenvalue by congruence.
+Subadditivity of the negative index follows by intersecting the
+nonnegative subspaces. Thus at least $K$ product terms with negative
+contribution are needed in this case, and the construction uses
+exactly $K$ successful product terms.
+
+\section{A simultaneous thermal crossing}\label{sec:spin}
+Assume $m\ge n\ge r\ge2$. Let $a=(m-1)/2$ and $b=(n-1)/2$ be the
+two spins, $J=a+b$, $D_0=a-b$, with $\hbar=1$. Define
+\begin{align*}
+ X&=(\mathbf S_A+\mathbf S_B)^2-D_0(D_0+1)I,\qquad
+ x_l=l(l+m-n+1),\\
+ s_l&=\frac{(m-1)!(n-1)!}{(n-1-l)!(m+l)!},\qquad
+ c_j=(n-1+j)(m+j),\\
+ P(x)&=\prod_{j=1}^{r-2}(1+x/c_j),\quad
+ h(x_l)=-\log[m s_l P(x_l)],\qquad 0\le l<n .
+\end{align*}
+The sector of total spin $D_0+l$ has eigenvalue $x_l$ of $X$.
+Take $H=E_0h(X)$, $E_0>0$, with the empty product equal to one.
+Interpolation realizes $H$ by a polynomial of degree at most $n-1$
+in $\mathbf S_A\cdot\mathbf S_B$. This fixes all couplings before
+choosing the input or the temperature. Write $t=E_0/(k_{\rm B}T)$ and
+$\gamma_t=\e^{-t h(X)}/\Tr\e^{-t h(X)}$.
+
+\begin{theorem}\label{th:thermal}
+The states $\gamma_t$ are separable for $0\le t\le1$.
+Their partial transposes are positive definite for $0\le t<1$ and have
+exactly $K$ zero eigenvalues at $t=1$. All $K$ become strictly negative
+for $1<t<1+\delta$ for some $\delta>0$.
+Given any input with a negative direction of Schmidt rank $r$, an
+open neighborhood of $\gamma_1$ in the full space of trace-one
+Hermitian matrices is obtainable from one copy by finite deterministic
+LOCC. In particular, the thermal states just above $t=1$ can be so
+obtained, with a width which may depend on the input.
+\end{theorem}
+
+\subsection{Triangular product coordinates}
+Use the usual partial time reversal for rotationally invariant states
+\cite{S,B}. Put $V\ket{b,m_b}=(-1)^{b-m_b}\ket{b,-m_b}$ and
+$\theta(Y)=(I\otimes V)Y^\Gamma(I\otimes V)^\dagger$.
+Since $V\ol{U_b}V^\dagger=U_b$ for spin rotations, $\theta$
+commutes with common rotation averaging. Write $Q_L$ for the
+total-spin projector and $q_L(Y)=\Tr Q_L\theta(Y)$. On invariant
+matrices the masses $q_L$ determine $Y$ because the decomposition
+is multiplicity free. The corresponding eigenvalues of $\theta(Y)$
+are $q_L/(2L+1)$.
+
+Let $T_k$ be the common rotation average of the pure product
+$\ket{a,a}\ket{b,-b+k}$, $0\le k<n$. All rotation averages needed here
+are finite convex combinations by compactness and Carath\'eodory's
+theorem. In excitation coordinates $i=a-m_a,j=b-m_b$, the highest
+vector of total spin $L=J-s$ has the form
+\[
+ \ket{L,L}=\sum_{i=0}^s d_i\ket{i,s-i},\qquad
+ \frac{d_{i+1}}{d_i}=-\sqrt{\frac{(s-i)(n-s+i)}{(i+1)(m-1-i)}}.
+\]
+This follows by annihilating it with the total raising operator.
+All $d_i$ can be chosen real and nonzero. For falling factorials
+$(z)_{\underline j}$, normalization gives
+$d_0^2=(m-1)_{\underline s}/(m+n-1-s)_{\underline s}$.
+Indeed $\sum_i(d_i/d_0)^2$, multiplied by
+$(m-1)_{\underline s}/s!$, is the coefficient of $z^s$ in
+$(1-z)^{-(n-s)}(1-z)^{-(m-s)}$.
+
+After $j-s$ lowerings only the term starting at $\ket{0,s}$ can reach
+$\ket{0,j}$. Its squared projection on $J-s$ is zero for $j<s$ and
+otherwise
+\begin{equation}\label{eq:lower}
+ d_0^2\binom js
+ \frac{(n-1-s)_{\underline{j-s}}}{(2J-2s)_{\underline{j-s}}}.
+\end{equation}
+Indeed the squared local lowering coefficient is
+$(j!/s!)(n-1-s)_{\underline{j-s}}$ and the total normalization
+is $(j-s)!(2J-2s)_{\underline{j-s}}$.
+The rotated transpose $\theta(T_k)$ comes from $\ket{0,k}$.
+Thus $q_L(T_k)$ vanishes for $L<J-k$ and is positive at $J-k$.
+In the original basis use $j=n-1$ and $s=n-1-l$ in \eqref{eq:lower}
+and divide by $2L+1$ to obtain the eigenvalue $s_l$ of $T_0$.
+Applying the total raising operator $k$ times to the original product
+before averaging has squared norm $k!(n-1)_{\underline k}$ since Alice
+is already highest. Within sector $L$ it multiplies the weight by
+$\prod_{i<k}[L(L+1)-(D_0+i)(D_0+i+1)]$. Hence the eigenvalue of
+$T_k$ at $D_0+l$ is
+\begin{equation}\label{eq:Tk}
+ s_l\frac{\prod_{i=0}^{k-1}(x_l-x_i)}{k!(n-1)_{\underline k}} .
+\end{equation}
+
+\subsection{The signs}
+Since $c_1>x_{n-1}$ and $\sum_j1/c_j<\infty$, the following product
+is analytic near the spectral interval:
+\[
+ \prod_{j\ge1}(1-x_l/c_j)=m s_l.
+\]
+At $l=0$ both sides are one. The ratio of successive products is
+$(n-l)/(m+l)$ by telescoping
+$c_j-x_l=(n-1+j-l)(m+j+l)$, agreeing with $s_l/s_{l-1}$.
+Thus an analytic interpolation of the assigned energies is
+\[
+ h(x)=-\sum_{j=1}^{r-2}\log(1-x^2/c_j^2)
+       -\sum_{j\ge r-1}\log(1-x/c_j).
+\]
+All its positive-order Taylor coefficients are strictly positive.
+Put $g_t=P\exp((1-t)h)$ and
+$R_k(t)=k!(n-1)_{\underline k}\, g_t[x_0,\ldots,x_k]$ in Newton
+divided-difference notation. By \eqref{eq:Tk},
+\begin{equation}\label{eq:exp}
+ \e^{-t h(X)}/m=\sum_{k=0}^{n-1} R_k(t) T_k .
+\end{equation}
+The eigenvalues agree by interpolation as both sides give
+$s_l g_t(x_l)$. Normalization divides by the positive trace.
+
+For $t<1$ all Taylor coefficients of $g_t$ are positive. Its divided
+differences at the nonnegative nodes are positive by the mean-value
+formula. At $t=1$ exactly $R_0,\ldots,R_{r-2}$ are positive and the
+remaining coefficients vanish. These facts prove separability up to
+the crossing and, by triangularity, the stated positivity and zeros.
+At $t=1$, $\partial_t g_t=-Ph$ has strictly negative divided
+differences of orders $k\ge r-1$. Just above the crossing all the
+corresponding coefficients $R_k$ are negative. Each sector $L\le J-r+1$
+receives negative mass and no contribution from $k<r-1$. The other
+sectors stay positive by continuity. The dimension changing sign is
+$\sum_{s=r-1}^{n-1}(2J-2s+1)=K$.
+
+\subsection{An open ball of reachable states}
+Project the convex set of rotationally averaged deterministic outputs
+from the fixed input onto the low coordinates $q_L$, $L\le J-r+1$.
+It contains zero by $T_0$. Suppose zero were not interior. Convex
+separation gives a nonzero functional $\sum_L e_L q_L$ nonnegative
+on the set. This argument also applies to a nonclosed convex set
+because a full-dimensional convex set and its closure have the same
+interior. Choose the largest $L$ with $e_L\ne0$ and put $s=J-L$.
+Testing $T_s$ gives $e_L>0$ by triangularity.
+
+Use $W,C,D,u$ of the first construction. For $0\le i<r$ take the
+only nonzero columns of real matrices $F,G$ to be
+\[
+ F\ket i=\eps^i\ket i,\qquad
+ G\ket{s-i}=\eps^{s-i}\ket i/d_i .
+\]
+Use physical filters $F^\dagger C^\dagger$ and
+$V^\dagger G^\pt D^\pt$, scaled to contractions. Since $V$ is real,
+the successful contribution after $\theta$ is proportional to
+$(F\otimes G)^\dagger W(F\otimes G)$. On failure prepare $T_0$.
+Twirling the output leaves the masses unchanged.
+The vector $\ket{L,L}$ maps to $\eps^s u$. All other vectors of
+the standard magnetic basis in this sector, and those of lower
+sectors, have magnetic coordinate $M<L$. Every surviving component
+then carries $\eps^{J-M}$, of order at least $s+1$. Up to a common
+positive factor the functional evaluates to
+$\eps^{2s}e_L u^\dagger W u+O(\eps^{2s+2})<0$ for small $\eps$,
+a contradiction.
+
+At the crossing, $\gamma_1$ lies in the relative interior of the
+simplex with vertices $T_0,\ldots,T_{r-2}$. Its affine hull is the
+invariant trace-one subspace with all low masses zero, by triangularity.
+Fix a sufficiently small $\alpha>0$. For invariant $Y$ near $\gamma_1$
+choose an obtainable invariant $Z$ with low coordinates $q_L(Y)/\alpha$,
+using the interior just proved. Then $(Y-\alpha Z)/(1-\alpha)$ has
+zero low masses and is as close to $\gamma_1$ as desired by taking
+$\alpha$ small first and $Y$ close second. It belongs to the simplex.
+This proves attainability in an invariant neighborhood, also for $r=2$
+when the simplex has one point.
+
+Finally $\tau=I/(mn)$ is interior to the separable states. For example,
+take small opposite perturbations of each local maximally mixed state
+along a traceless Hermitian basis. Their products affinely span the
+trace-one space and have strictly positive average weights giving
+$\tau$. For small fixed $\lambda>0$ the invariant state
+$(\gamma_1-\lambda\tau)/(1-\lambda)$ is obtainable. Varying the
+separable component of weight $\lambda$ gives a full ball about
+$\gamma_1$. This completes Theorem~\ref{th:thermal}.
+
+In particular one can prescribe a small Hermitian block $A$ on
+$\ker\theta(\gamma_1)$ by taking
+$\theta(Y)=(1-\Tr A)\theta(\gamma_1)+A$, extending $A$ by zero.
+The inverse image is in the attainable ball by continuity. This
+permits arbitrary small negative eigenvalues on any chosen subspace
+of that kernel.
+
+\section{One-copy and all-copy consequences}
+A negative direction of Schmidt rank two is equivalent to successful
+local filtering to two entangled qubits \cite{HHH,D}. Indeed its
+Schmidt supports, conjugated appropriately on Bob's side, give such
+a filter, and pulling back a two-qubit negative direction proves the
+converse. Two-qubit entanglement is distillable. Thus every NPT state
+with no one-copy extraction has $r\ge3$. The bound $(m-2)(n-2)$ for
+this class is attained without any all-copy premise. Use as input the
+two-qutrit state proportional to $I-\F/2$, with $\F$ the swap.
+Its partial transpose is proportional to $I-uu^\dagger/2$ with
+$u=\sum_{i=0}^2\ket{i,i}$. The squared overlap of a unit Schmidt-rank
+two vector with $u$ is at most two by the Schmidt decomposition, whereas
+the expectation on $u$ is negative. A one-copy extraction from an output
+would compose with the preparation.
+
+\begin{cor}\label{cor:key}
+If there is a two-qutrit NPT state with zero distillable entanglement,
+then for every $m,n\ge3$ the maximum of $\nu(\sigma^\Gamma)$ among
+NPT states with zero distillable entanglement is $(m-2)(n-2)$.
+The analogous statement holds for zero distillable secret key given a
+two-qutrit NPT input with that property. Both maxima can be attained
+by the Gibbs states of Theorem~\ref{th:thermal}.
+\end{cor}
+\begin{proof}
+In either case $r=3$ on the input, since Bell pairs give secret bits.
+Every many-copy protocol on the output can be preceded by deterministic
+preparation on independent copies of the input. This proves the
+corresponding zero rate. The one-copy obstruction supplies the upper
+bound, and Theorem~\ref{th:thermal} supplies equality.
+\end{proof}
+
+For specificity the external premise for both applications is supplied
+by the claim of Faisal \cite[Theorem 2(c), Proposition 6 and the
+discussion on p.~19]{Faisal} for the Werner input
+\[
+ \rho_*=(1579 I-543\F)/12582 .
+\]
+We isolate the premise because it concerns arbitrarily many copies.
+The present paper does not reprove that external result. Directly,
+$\rho_*^\Gamma$ has a single negative eigenvalue $-25/6291$ and is
+nonnegative in every Schmidt-rank two direction. The total magnitude
+of negative eigenvalues in any of its deterministic outputs is at
+most $25/6291$. Indeed conjugating a trace-preserving separable channel
+by the two partial transpositions conjugates each Bob Kraus factor
+and again gives a channel, which contracts the trace norm of Hermitian
+inputs. For maximal-count outputs in equal dimensions $d\ge3$, the fraction
+$(d-2)^2/d^2$ tends to one
+while the average negative magnitude is at most $25/[6291(d-2)^2]$.
+The count does not quantify the strength of entanglement.
+
+\begin{thebibliography}{10}
+\bibitem{CMW} T. S. Cubitt, A. Montanaro and A. Winter,
+On the dimension of subspaces with bounded Schmidt rank, \arx{0706.0705}.
+\bibitem{JK} N. Johnston and D. W. Kribs, A family of norms with
+applications in quantum information theory, \arx{0909.3907}.
+\bibitem{JLP} N. Johnston, B. Lovitz and D. Puzzuoli, The non-$m$-positive
+dimension of a positive linear map, \arx{1906.04517}.
+\bibitem{J} N. Johnston, Non-positive partial transpose subspaces can be
+as large as any entangled subspace, \arx{1305.0257}.
+\bibitem{S} J. Schliemann, Entanglement in SU(2)-invariant quantum systems,
+\arx{quant-ph/0503123}.
+\bibitem{B} H.-P. Breuer, State space structure and entanglement of
+rotationally invariant spin systems, \arx{quant-ph/0506224}.
+\bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki,
+Mixed-state entanglement and distillation, \arx{quant-ph/9801069}.
+\bibitem{D} M. Horodecki, P. Horodecki and R. Horodecki, Distillability
+of inseparable quantum systems, \arx{quant-ph/9607009}.
+\bibitem{Faisal} I. Faisal, Bound entanglement with negative partial
+transpose exists in every local dimension at least three,
+\arx{2611.34921v2} (preprint, version 2).
+\end{thebibliography}
+\end{document}

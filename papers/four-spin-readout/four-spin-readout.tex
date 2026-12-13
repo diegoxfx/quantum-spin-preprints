@@ -1,0 +1,413 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Four spins, two zig-zag periods and a change in quantum message dimension},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Four-spin readout in the XXX chain\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Four spins, two zig-zag periods\\and a change in quantum message dimension}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study four consecutive spins in the zero-field ground state of the
+infinite antiferromagnetic XXX chain. A single binary readout per site
+with axes $X,Z,Z,X$ yields three moments from which one can reconstruct
+the three- and four-loop zig-zag periods in the ideal model. The same
+table can be sampled by sending one qubit, while four classical symbols
+are necessary. Rotating both outer axes towards the inner axis gives
+one transition in the minimal complex message dimension, at
+$67.43478298672\ldots$ degrees. For a specified output randomization
+we compute the exact total variation radius of the four-symbol versus
+one-qubit separation, allowing arbitrary perturbations of the input
+table. We use published exact correlators and give a short interval
+certificate for the strict inequalities.
+\end{abstract}
+
+\section{Setting and questions}
+A fixed measurement law is a useful common object for two distinct
+questions. What exact information about the spin model can be read
+from a few of its moments? What message suffices to generate its joint
+outcomes, given the law? Our example connects a trimer energy sector,
+two Feynman periods and a change of positive semidefinite rank.
+We keep model-dependent inversion separate from the sampling problem,
+which makes sense for arbitrary classical tables.
+
+Take the infinite spin-$1/2$ antiferromagnet at zero field in its
+translation- and rotation-invariant ground state, with nearest-neighbour
+interaction $J\mathbf S_i\cdot\mathbf S_{i+1}$, $J>0$ and
+$\mathbf S=\bm\sigma/2$. In Pauli strings gaps mean identities.
+Define
+\[
+ \begin{gathered}
+ a=-\langle Z_1Z_2\rangle,\quad b=\langle Z_1Z_3\rangle,\quad
+ c=-\langle Z_1Z_4\rangle,\\
+ h=\langle XZZX\rangle,\quad B=\langle XXZZ\rangle,\quad
+ g=\langle ZZZZ\rangle .
+ \end{gathered}
+\]
+Write $L=\log2$, $U=\zeta(3)$ and $V=\zeta(5)$. Our inputs are
+the exact correlators of Sakai et al.\ \cite{Sakai}, in Pauli
+normalization:
+\begin{align}
+ 3a&=4L-1,\qquad 3b=1-16L+9U,\label{eq:abc}\\
+ -6c&=2-72L+148U-112LU-36U^2-125V+200LV,\notag\\
+ 30h&=2-120L+338U-200LU-72U^2-325V+400LV,\notag\\
+ 30B&=2+40L-182U+80LU+18U^2+175V-100LV,\notag\\
+ 60g&=12-320L+928U-640LU-252U^2-950V+1400LV.\notag
+\end{align}
+In particular $(a,b,c,h,g)$ is approximately
+$(0.590863,0.242719,0.200995,0.164575,0.491445)$.
+
+\section{Two periods in local data}
+Let $P^-_{ij}=I/4-\mathbf S_i\cdot\mathbf S_j$. With
+$p_d=\langle P^-_{i,i+d}\rangle$, isotropy gives
+$p_1=L$ and $p_2=4L-9U/4$. Consider
+\[
+ Q=(2P^-_{12}+2P^-_{23}-P^-_{13})/3,\qquad
+ R=Z_1Z_4-Z_1Z_2+2(XXZZ-XZZX).
+\]
+\begin{prop}\label{prop:periods}
+$Q$ projects onto the lowest doublet of the open trimer. For
+$q=\langle Q\rangle$ and $r=\langle R\rangle$ one has
+\[
+ q=3U/4,\quad r=-10U+25V/2,\qquad
+ I(Z_3)=8q,\quad I(Z_4)=\tfrac85r+\tfrac{64}3q,
+\]
+where $I(Z_j)$ denotes the projective zig-zag period of \cite{BS}.
+In particular $q>5/6$, the sharp biseparable bound.
+\end{prop}
+\begin{proof}
+For $H_3=\mathbf S_1\cdot\mathbf S_2+\mathbf S_2\cdot\mathbf S_3$,
+$2H_3=\mathbf S_{\rm tot}^2-(\mathbf S_1+\mathbf S_3)^2-3I/4$.
+The sectors of outer and total spin $(1,1/2),(0,1/2),(1,3/2)$ have
+energies $-1,0,1/2$. Since $Q=(I-2H_3-P^-_{13})/3$, it selects the
+first sector. Its mean is $(4p_1-p_2)/3$. Substitution of
+\eqref{eq:abc} into $r=a-c+2(B-h)$ cancels all products and $L$.
+The zig-zag formula \cite[Theorem 1.1]{BS} gives
+$I(Z_3)=6U$ and $I(Z_4)=20V$.
+
+For a product across a one-versus-two cut, a common rotation can set
+the single spin to $\ket0$. To evaluate the compression, take the two
+normalized vectors $(2\ket{010}-\ket{100}-\ket{001})/\sqrt6$ and
+its simultaneous bit flip spanning $Q$. Projecting one spin onto
+$\ket0$ leaves orthogonal vectors, with squared norms $5/6,1/6$
+at an end or $1/3,2/3$ in the middle. Their maximum is achievable.
+Convexity covers mixtures of cuts. Finally $U>1+1/8>10/9$.
+\end{proof}
+
+\subsection{A linear readout and a model-specific inverse}
+One fixed choice with direct unbiased estimates uses
+\[
+ \mathbf n_1=\mathbf x,\quad
+ \mathbf n_2=(\mathbf x+\sqrt2\mathbf y+\mathbf z)/2,\quad
+ \mathbf n_3=\mathbf z,\quad
+ \mathbf n_4=(-\mathbf x+\sqrt2\mathbf y+\mathbf z)/2 .
+\]
+Let $m_i=\pm1$ be the measured signs. For translation- and
+rotation-invariant sources the four-axis tensor is a sum of the three
+pair contractions. The coefficients of $(12)(34)$ and $(14)(23)$
+are $B$ and $h$. The three products of axis scalar products are
+$1/4,0,-1/4$ in the order $(12)(34),(13)(24),(14)(23)$.
+Thus the following estimates have means $q$ and $r$, respectively:
+\[
+ \widehat q=(1-8m_1m_2+2m_2m_4)/4,\qquad
+ \widehat r=-2(m_1m_4+m_1m_2)+8m_1m_2m_3m_4 .
+\]
+Only the symmetries are needed here. For an unknown trimer, the
+witness can instead be evaluated by measuring each common Pauli axis
+and using all three singlet projectors.
+
+Our sampling example uses the simpler axes $X,Z,Z,X$. They give
+$a=-\E m_2m_3$, $c=-\E m_1m_4$ and $h=\E m_1m_2m_3m_4$ directly.
+In the ideal model recover $L=(3a+1)/4$ and put
+\[
+ \begin{aligned}
+ A&=\tfrac12(16L^2/9-10L/9+13/6),\\
+ D&=-16L^2/9+8Lc/9+20Lh/9+88L/27-13c/18-25h/18-4/27 .\end{aligned}
+\]
+Eliminating $V$ in \eqref{eq:abc} yields $U^2-2AU+D=0$ and hence
+\[
+ U=A+\sqrt{A^2-D},\qquad V=(24LU+24L-12c-30h+42U-2)/75 .
+\]
+Indeed $A<1+1/8+1/27<U$, using $0.69<L<0.70$.
+This identifies the physical branch. A nonlinear plug-in estimate
+need not be unbiased. Equalities of periods and spin expectations do
+not identify the dynamics of the two theories.
+
+\section{An angular change in message dimension}
+Now fix the outer axis $\mathbf n$ and use $Z$ on the two inner sites.
+Write $t=\mathbf n\cdot\mathbf z=\cos\theta$ with $0\le t\le1$ after
+local relabeling. Use row and column coordinates
+\[
+ (u,y)=(-m_1m_2,-m_2),\qquad(v,z)=(-m_3m_4,m_3)
+\]
+in the order $++,+-,-+,--$. Put $G=h+(g-h)t^2$. Isotropy gives
+this four-site moment, and time reversal kills the odd moments.
+Walsh inversion then gives the joint table
+\begin{equation}\label{eq:P}
+ 16P_{uy,vz}=1+at(u+v)+Guv+yz[a+bt(u+v)+cuv].
+\end{equation}
+The left simulator produces the row and sends one message to the
+right simulator, which produces the column. The message is the
+only shared resource. Private randomness and knowledge of the fixed
+law are free. We measure cardinality in the classical case and complex
+Hilbert-space dimension in the quantum case. The table tests a
+sampling task, not the entanglement of an untrusted source.
+
+\begin{theorem}\label{th:angle}
+The classical minimum for \eqref{eq:P} is four. The quantum minimum
+is two for $\theta_*\le\theta\le90^\circ$ and three for
+$0\le\theta<\theta_*$, with
+\[
+ 0.38373479159785372334<\cos\theta_*<0.38373479159785372335 .
+\]
+Thus $\theta_*=67.43478298672\ldots$ degrees.
+\end{theorem}
+In the normalized Walsh basis $1,u,y,uy$ the matrix $4P$ has blocks
+$\left(\begin{smallmatrix}1&at\\at&G\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}a&bt\\bt&c\end{smallmatrix}\right)$.
+Both are positive definite, since $h,g-a^2,ac-b^2,a,c>0$.
+Ordinary rank gives the classical lower bound, attained by sending
+the row. The quantum minimum is the complex positive semidefinite
+rank \cite{FG,LW}. Indeed in $P_{ij}=\Tr(A_i B_j)$ positive factors
+can be compressed to the support of $S=\sum_jB_j$ and replaced by
+$S^{1/2}A_i S^{1/2}$ and $S^{-1/2}B_j S^{-1/2}$ to give subnormalized
+states and a measurement. Conversely any such protocol gives factors.
+
+\begin{lemma}\label{lem:beta}
+Let $P$ be a real symmetric positive definite four by four nonnegative
+matrix, $d_i=\sqrt{P_{ii}}$, $w=P^{-1}d$, $\beta=d^\pt w$.
+If $w$ is entrywise positive, dimension two suffices exactly when
+$\beta\le2$.
+\end{lemma}
+\begin{proof}
+Rescale column $j$ by $w_j$ and row $i$ by $1/d_i$. This preserves
+factor size and makes the matrix row stochastic. Its trace is $\beta$.
+Each diagonal probability is at most the trace of its measurement
+effect, so $\beta$ cannot exceed the dimension. This is the scaled
+trace obstruction of \cite{LW}.
+Conversely take a real Gram representation $P_{ij}=v_i\cdot v_j$ in
+$\R^4$ and let $e=\sum w_i v_i/\sqrt\beta$. This is a unit vector.
+Write $v_i=s_i e+r_i$ with $s_i=d_i/\sqrt\beta$ and $r_i\in\R^3$
+orthogonal to $e$. If $\beta\le2$ then $\norm{r_i}\le s_i$.
+The matrices $(s_i I+r_i\cdot\bm\sigma)/\sqrt2$ are positive and
+their trace inner products give $P$.
+\end{proof}
+
+For \eqref{eq:P} let $x=t^2$, $F_0=1+G+a+c$, $D_0=4(G-a^2x)$.
+The vector $w$ is constant at each fixed $u$. Its two values solve
+\[
+ \begin{pmatrix}1+G+2at&1-G\\1-G&1+G-2at\end{pmatrix}
+ \binom{w_+}{w_-}
+ =2\binom{\sqrt{F_0+2(a+b)t}}{\sqrt{F_0-2(a+b)t}} .
+\]
+It follows that
+\[
+ \beta=\frac{2(1+G)F_0-8a(a+b)x
+              -2(1-G)\sqrt{F_0^2-4(a+b)^2x}}{D_0}.
+\]
+The quantities $w_\pm,1-G,Y=(1+G)F_0-4abx-4G$ are positive on the
+interval, as certified below. Thus $\beta-2$ has the sign of
+\[
+ p(x)=Y^2-(1-G)^2(F_0^2-4(a+b)^2 x).
+\]
+The fourth-degree terms cancel. From constant to cubic the coefficients
+are approximately $(-0.0466710,0.3479299,-0.2155246,0.0346865)$.
+The certificate verifies $p(0)<0<p(1)$, $p''<0$ on $[0,1]$ and
+$p'(1)>0$. The signs at the squared endpoints in
+Theorem~\ref{th:angle} isolate the unique root.
+
+To finish the proof, each column has square-root entries satisfying
+the strict quadrilateral inequalities. Choose phases in each column
+so the four complex numbers sum to zero. This is possible by matching
+two triangles along a diagonal. The resulting matrix has rank at most
+three. If its entries are $x_i^\dagger y_j$, the matrices
+$x_ix_i^\dagger$ and $y_jy_j^\dagger$ factor $P$. This use of phases
+is related to \cite{GG}. The ordinary rank bound $4\le d^2$ excludes
+dimension one. This proves Theorem~\ref{th:angle}.
+
+At $t=0$ one can use signs $i=(-m_2,-m_1)$ and $j=(m_3,m_4)$ and
+Bloch vectors $r_i=(\sqrt a\,i_1,\sqrt c\,i_2,\sqrt h\,i_1i_2)$.
+Use a uniform row, its Bloch state, and effects
+$(I+r_j\cdot\bm\sigma)/4$. This works since
+$a+c+h=0.9564328498\ldots<1$.
+For $k$ independent readouts anywhere in the dimension-two region
+a joint message still requires $2k$ classical bits or $k$ qubits
+exactly. The rank $4^k$ gives the lower bounds and product protocols
+attain them. No multiplicativity claim is made in the dimension-three region.
+
+\section{A sharp stability radius without source symmetry}
+Denote the raw $t=0$ reference in the ordering of \eqref{eq:P} by $T$.
+For an arbitrary probability table $Q'$ on the same sixteen outcomes,
+consider sampling $Q'D_s$ where
+$D_s=sI+(1-s)\mathbf1\mathbf1^\pt/4$. This keeps the output pair
+with probability $s$ and otherwise replaces it by a uniform pair.
+The distance is always taken \emph{before} this randomization.
+Index rows and columns by $0,\ldots,3$ and write
+\[
+ M_{ijk}=e_ie_i^\pt-(e_je_k^\pt+e_ke_j^\pt)/2,\qquad J=M_{002}.
+\]
+\begin{theorem}\label{th:sharp}
+The equation $\det(T-zJ)=0$ has a unique positive root
+$\Delta$, approximately $0.04277907316200733$. For $s=0.59$ every table
+with $\frac12\sum_{ij}|T_{ij}-Q'_{ij}|<\Delta$ gives a law $Q'D_s$
+with classical minimum four and quantum minimum two.
+At distance $\Delta$ there is a table for which three classical
+symbols suffice. For the raw law $s=1$, radius $0.0026$ suffices for
+the separation, without a sharpness claim.
+\end{theorem}
+\begin{proof}
+If $Q'v=0$ for a nonzero real vector $v$, the range of the products
+$v_iv_j$ bounds the change of their mean per unit total variation.
+The maximum occurs on the diagonal. Thus
+\[
+ v^\pt T v\le {\rm TV}(T,Q')\max_{i,\,j\le k}v^\pt M_{ijk}v ,
+\]
+where $i$ is unrestricted and only $j,k$ are ordered.
+At $z=\Delta$, the matrices $T-zM_{ijk}$ are positive definite except
+for the four simultaneous binary XOR translations of $J$. Those four
+are positive semidefinite of rank three. The checks below use leading
+principal minors, and the determinant for $J$ has degree at most two
+since $J$ has rank two. It has positive constant and negative linear and
+quadratic coefficients. For $z<\Delta$, $z\ge0$, strict positivity
+follows by convexity. This proves the rank-four obstruction inside
+the ball. $D_s$ is invertible for $s>0$.
+
+For sharpness let $Q_*=T-\Delta J$. Its entries are positive and
+its mass is one. It moves $\Delta$ from entry $00$ to entries
+$02$ and $20$ equally. Its rows satisfy
+$q_0=xq_1+yq_2+zq_3$, where $y,z,x+y/10>0$ and $q_2-q_1/10>0$
+entrywise. The three rows $q_1,q_2-q_1/10,q_3$ therefore generate
+all rows by nonnegative combinations. After normalization this gives
+a three-symbol simulation, also after the output channel.
+
+For the qubit upper bound take
+\[
+ W=\begin{pmatrix}1&-1&1&-1\\1&-1&-1&1\\1&1&-1&-1\end{pmatrix}
+\]
+and positive weights $w_k$ summing to one. Give effect $j$ the form
+$(I+\sum_k\sqrt{w_k}W_{kj}\sigma^k)/4$. For a raw row $q$ written as
+a column, of mass $p>0$, encode Bloch coordinates
+$s(Wq)_k/(p\sqrt{w_k})$. Walsh inversion gives the conditional law
+after $D_s$ provided
+\begin{equation}\label{eq:ball}
+ s^2\sum_k(Wq)_k^2/w_k\le p^2 .
+\end{equation}
+Each reference row is an XOR translate of the first, which only changes
+the signs of characters. For radius $d$ it suffices to consider
+$q=T_{0,\cdot}-b+d'$ with $0\le b\le T_{0,\cdot}$, $d'\ge0$,
+$\sum b_j,\sum d'_j\le d$. This contains all possible changes in
+that row. Taking square roots in \eqref{eq:ball} gives a convex norm
+constraint against a linear right-hand side, so it suffices to check
+pairs of vertices of the two polytopes. Removal vertices are box
+vertices and intersections of box edges with the sum constraint.
+Addition vertices are zero and the four single-coordinate additions.
+The certificate gives the following strict upper bounds for the squared
+Bloch length:
+\[
+\begin{array}{cccrc}
+ s&d&100w&\text{vertex pairs}&\text{upper bound}\\ \hline
+ 0.59&\Delta&(46,27,27)&55&0.984703\\
+ 1&0.0026&(61,21,18)&25&0.998055 .
+\end{array}
+\]
+Ordinary rank excludes one-dimensional messages, completing the proof.
+\end{proof}
+
+\section{Verification and arithmetic scope}
+The accompanying \texttt{check.py} is the only computational supplement.
+It uses real ball arithmetic at 192 bits in \texttt{python-flint} 0.9.0.
+Run \texttt{python check.py} without optimization. The angular verification
+bisects $[0,1]$ until all signs and polygon inequalities hold on each
+closed subinterval. It finishes on 52 intervals. For the cubic,
+$p_3>0$ and $2p_2+6p_3<0$ certify strict concavity. The determinant
+coefficients for the distance follow from its values at $0,1,-1$.
+For $J$ the root is defined algebraically by the quadratic formula,
+so only the first three leading minors require strict inequalities.
+The exact singularity is not inferred from an interval containing zero.
+For the other matrices the script checks strict positivity or the
+explicit XOR relabeling. It solves the nonsingular last three rows and
+columns for the row coefficients and checks \eqref{eq:ball} at the
+listed vertices. These are mathematical checks on an ideal model.
+No experimental samples enter them.
+
+There is a separate arithmetic implication. The rational change of
+variables $(U,V)\mapsto(q,r)$ has determinant $75/8$. If one assumes
+Theorem 1.1 of \cite{OA3}, then $\pi,q,r$ are algebraically independent
+over $\ol{\Q}$. The dependency is indirect. The adelic comparison
+\cite{OA1} uses Theorems A.1 and B.1 of \cite{OA0}. That comparison
+enters \cite{OA2}, whose Theorem 7.3 is used in Section 5 of \cite{OA3}.
+We do not independently certify that chain of preprints. None of the
+readout identities or message bounds above assumes it. The assertion
+about odd zeta values alone also gives no joint conclusion with
+$\log2$. Finite-precision measurements cannot certify algebraic
+independence.
+
+\begin{thebibliography}{10}
+\bibitem{Sakai} K. Sakai, M. Shiroishi, Y. Nishiyama and M. Takahashi,
+Third neighbor correlators of spin-$1/2$ Heisenberg antiferromagnet,
+\arx{cond-mat/0302564}, Eqs.~(2)--(4), (17), (20), (22).
+\bibitem{BS} F. Brown and O. Schnetz, Proof of the zig-zag conjecture,
+\arx{1208.1890}.
+\bibitem{FG} H. Fawzi, J. Gouveia, P. A. Parrilo, R. Z. Robinson and
+R. R. Thomas, Positive semidefinite rank, \arx{1407.4095}.
+\bibitem{LW} T. Lee, Z. Wei and R. de Wolf, Some upper and lower bounds
+on PSD-rank, \arx{1407.4308}.
+\bibitem{GG} A. P. Goucha and J. Gouveia, The phaseless rank of a
+matrix, \arx{1909.02417}.
+\bibitem{OA0} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}, December 2026 preprint.
+\bibitem{OA1} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{Adelic comparison for tensors and Hodge filtrations}, December 2026 preprint.
+\bibitem{OA2} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods}, December 2026 preprint.
+\bibitem{OA3} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values}, December 2026 preprint.
+\end{thebibliography}
+\end{document}

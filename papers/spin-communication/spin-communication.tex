@@ -1,0 +1,552 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Exact communication across a spin-chain cut and the value of one extra bit},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Exact communication across a spin-chain cut\\and the value of one extra bit}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Measurements on either side of a cut of a spin chain define a classical sampling
+problem. For the antiferromagnetic spin-$1/2$ Heisenberg chain we prove a uniform
+strict reflection inequality on the full local matrix algebra at inverse
+temperatures bounded away from zero, including the ground-state limit. For two adjacent
+$n$-site blocks with tetrahedral readout, an exact one-way simulator without
+prior shared resources can use $C$ bits and $Q$ qubits precisely when
+$C+2Q\ge 2n$. At any fixed positive finite temperature an exact classical
+prefix code with one extra bit of worst-case capacity has bounded mean length
+uniformly in $n$. Its tail is at most Gaussian. The construction works for
+arbitrary fixed finite measurements on the two halves of a bounded nearest-neighbour
+qubit chain. We also give lower and upper bounds for fixed-length simulation
+with small total variation error. All statements concern communication for
+sampling a specified law.
+\end{abstract}
+
+\section{The cut and the cost}
+Consider $2L$ spins with an open boundary, or an even ring with $L\ge2$.
+Number the sites in each half from $1$ at a central cut to $L$ at the outer
+end. There is a second cut on the ring. For the lower bounds we take
+\begin{equation}\label{eq:H}
+ H=\sum_{\langle i,j\rangle} h_{ij},\qquad
+ h_{ij}=\tfrac14\sum_{a=1}^3 \sigma_i^a\sigma_j^a,\qquad
+ \omega_\beta(O)=\Tr(O\e^{-\beta H})/\Tr\e^{-\beta H},
+\end{equation}
+where $\sigma^a$ are the Pauli matrices and $\beta$ includes the positive
+exchange constant. At $\beta=\infty$ take the normalized ground-space
+projector. A local limit means a subsequential limit of expectations on
+every fixed interval about the cut as $L\to\infty$. No uniqueness assumption
+on this limit is needed.
+
+On the left take a four-outcome measurement with effects
+$E_a=(I+r_a\cdot\sigma)/4$, where $r_a$ runs over the four vectors with
+coordinates $\pm1/\sqrt3$ and positive coordinate product. On the right
+use the reflected measurement with opposite Bloch vectors. The two words
+of length $n\le L$ start at the cut. Write $P_n$ for their joint table.
+A simulator knows the law. One party generates the left word, sends a
+single message, and the other generates the right word. Private randomness
+is free. There is no prior shared randomness or entanglement. We count
+communication only, allowing arbitrary local computation.
+
+\begin{theorem}\label{th:main}
+For \eqref{eq:H}, at any $\beta\ge\beta_0>0$ including $\infty$, and for
+any such local limit, the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item The exact fixed-length region for $b$ independent pairs of words,
+with a joint message consisting of $C$ bits and $Q$ qubits, is
+$C+2Q\ge 2bn$. Here $C,Q$ are nonnegative integers.
+\item The smallest singular value of $P_n$ is at least
+$\exp[-A n^2\log(n+1)]$ for a constant $A$ depending only on $\beta_0$.
+\item At fixed $0<\beta<\infty$, a classical prefix code for a single pair
+with maximum length $2n$ has mean length $2n$ if it is exact.
+With maximum length $2n+1$ there is an exact code whose mean length is
+bounded independently of $n$.
+\end{enumerate}
+\end{theorem}
+
+For small error $\eps$ put $\ell=\log(1/\eps)$, using natural logarithms
+unless a base is specified. Let $D_\eps$ be the least fixed cost $C+2Q$
+for a single pair within total variation $\eps$. For fixed $0<\beta<\infty$
+we obtain
+\begin{equation}\label{eq:bounds}
+ c_\beta\min\{n,\sqrt{\ell/\log\ell}\}
+ \ \le\ D_\eps\ \le\ C_\beta\min\{n,\sqrt\ell\}.
+\end{equation}
+The upper bound uses only classical bits. The dependence on precision
+between these bounds is unresolved.
+
+The distinction between rank and probability mass is essential.
+Reflection positivity for spins is well established \cite{JJ,LT}. We
+derive strictness and a quantitative bound uniform in the volume.
+The upper bound uses complex-time locality \cite{PP}, low-frequency
+cuts in polynomial expansions \cite{AKLV,KAA}, and a positive
+factorization argument. A small ordinary rank alone does not provide a
+small classical alphabet. In the language of common entropy \cite{KLE},
+our construction gives a discrete conditioning variable of bounded
+entropy. The rectangular factorizations used below are related to
+positive semidefinite rank \cite{LW}.
+
+\section{A quantitative reflection inequality}
+Let $\Theta$ map left operators to the right by reflection followed by spin
+time reversal, $(\ii\sigma^2)^{\otimes L}$ times complex conjugation in the
+third-axis basis. On operators this induces an antilinear multiplicative map
+preserving adjoints and taking each Pauli to its negative at the reflected
+site. Write
+\[
+ H=H_0-V,\quad H_0=H_{\rm l}+\Theta H_{\rm l},\qquad
+ V=\sum_i g_i A_i\Theta(A_i),
+\]
+where the $A_i$ are the left boundary Pauli matrices at the cuts, $g_i=1/4$,
+and $\norm V\le v=3/2$. Throughout, an unmarked norm is the operator norm.
+
+\begin{theorem}\label{th:mirror}
+For every complex operator $X$ on the first $n$ left sites,
+\[
+ \omega_\beta(X\Theta(X))\ge
+ \exp[-A_0 n^2\log(n+1)]\norm X^2 ,
+\]
+uniformly under the hypotheses of Theorem~\ref{th:main}(i).
+\end{theorem}
+
+\subsection{A positive expansion}
+It suffices to work at finite $\beta$ and volume. The closed cone of sums
+of $B\Theta(B)$ is stable under multiplication and multiplication by
+nonnegative scalars. The trace of a generator is $|\Tr B|^2$. For $s\ge0$,
+$\e^{-sH_0}$ and $\e^{sV}$ belong to this cone, hence so does
+$\e^{-sH}$ by the product formula. Fix
+$\delta=\min(\beta_0/4,1/8)$ and $Z=\Tr\e^{-\beta H}$. Put
+\[
+ f(O)=Z^{-1}\Tr\big[\e^{-(\beta-2\delta)H}
+                 \e^{-\delta H_0} O \e^{-\delta H_0}\big],
+ \qquad |B|_f^2=f(B\Theta(B)).
+\]
+The cone argument and polarization give a seminorm. Cyclicity also
+makes $f$ a positive functional in the usual sense. We have
+\begin{equation}\label{eq:mass}
+ \e^{-2\delta v}\le f(I)\le \e^{2\delta v},\qquad
+ |B|_f\le \e^{\delta v}\norm B .
+\end{equation}
+Indeed, in an eigenbasis of $H$, apply scalar Jensen to each diagonal
+element of $\e^{-2\delta H_0}$ for the lower bound. For the upper bound
+apply Schatten H\"older with exponents $\beta/(\beta-2\delta)$ and
+$\beta/(2\delta)$, then use
+$\Tr\e^{-\beta H_0}/Z\le \e^{\beta v}$ by eigenvalue comparison.
+
+Set $D=[H_{\rm l},\,\cdot\,]$, $B_i(s)=\e^{sD}A_i$ and
+$W_{\bm i}(\bm t)=B_{i_p}(t_p)\cdots B_{i_1}(t_1)$ on
+$0<t_1<\cdots<t_p<\delta$. Dyson expansion gives $\e^{-\delta H}$ as
+$\e^{-\delta H_0}$ times the sum of the ordered integrals of
+$W_{\bm i}\Theta(W_{\bm i})$ with weights $4^{-p}$. Use this expansion
+on one side of $X\Theta(X)$ and its adjoint on the other. Including
+empty words gives the identity
+\begin{equation}\label{eq:dyson}
+ \omega_\beta(X\Theta(X))=
+ \sum_{p,q,\bm i,\bm j}4^{-p-q}
+ \int\!\!\int
+ |W_{\bm i}(\bm t) X W_{\bm j}(\bm u)^\dagger|_f^2
+ \,\dd\bm t\,\dd\bm u.
+\end{equation}
+All terms are nonnegative. We will retain just one term using the
+central cut. There are no factorials outside the ordered integrals.
+
+\subsection{Generating all local matrices with controlled coefficients}
+Put $U_j^a=D^{j-1}\sigma_1^a$ and
+$M_j=(3/2)^{j-1}(j-1)!$. At commutator step $k$, at most $k$ bonds meet
+the current support. Thus $\norm{U_j^a}\le M_j$.
+\begin{lemma}\label{lem:basis}
+The $4^n$ products in increasing $j$, with one choice from
+$I,U_j^1,U_j^2,U_j^3$ at each $1\le j\le n$, form a basis.
+The sum of absolute coefficients of a norm-one matrix is at most
+\[
+ B_n=\prod_{j=1}^n [1+9\cdot 2^{j-1}(1+M_j)] .
+\]
+\end{lemma}
+\begin{proof}
+To reach site $j$ in $j-1$ steps each commutator must extend the support.
+The Pauli commutator gives
+\[
+ U_j^a=R_a\otimes I+\sum_b (T_1\cdots T_{j-1})_{ab}\otimes\sigma_j^b,
+ \qquad (T_s)_{ab}=\tfrac{\ii}{2}\sum_c\epsilon_{bac}\sigma_s^c .
+\]
+Here $R_a$ is a normalized partial trace of norm at most $M_j$.
+The Hermitian block matrix $T_s$ obeys
+$(T_s-I/2)(T_s+I)=0$ by the Pauli product rule, so its inverse has norm
+at most two. For a norm-one matrix $X_0\otimes I+\sum_b X_b\otimes\sigma^b$
+all four coefficient matrices have norm at most one by normalized
+partial trace. Right multiplication of the row $(X_b)_{b=1}^3$ by the
+inverse block product gives three left coefficients of norms at most
+$3\cdot2^{j-1}$ each. The remaining identity coefficient has norm at
+most $1+9\cdot2^{j-1}M_j$. Recursion proves spanning with the stated
+bound. Dimension gives independence.
+\end{proof}
+
+\subsection{From a derivative to an integral}
+Normalize $\norm X=1$, put $d=2^n$ and choose an entry
+$|X_{ab}|\ge1/d$. Since
+$\sum_i\ket i\bra a X\ket b\bra i=X_{ab}I$, apply
+Lemma~\ref{lem:basis} on the left and to the adjoint on the right.
+The triangle inequality and \eqref{eq:mass} give two basis words $U,V'$
+such that
+\[
+ |U X (V')^\dagger|_f\ge b_0=\e^{-\delta v}/(d^2B_n^2).
+\]
+This is the seminorm of a derivative at zero of
+$Y=W_{\bm i} X W_{\bm j}^\dagger$ for a particular term of
+\eqref{eq:dyson}. Assign the factors to the time indices in the order
+required by the words. Each variable is differentiated $j-1$ times for
+its selected level $j$. There are $N=p+q\le u=2n$ variables and total
+order at most $S=n(n-1)$. Every Taylor coefficient of total degree $j$
+in $Y$ has operator norm at most $(3/2)^j$, by the commutator count above.
+
+Let $w=\min\{\delta,1/[96(u+1)^2]\}$. In each ordered simplex choose
+successive intervals of width $w/u$, starting at zero. Scale all times
+by writing them as $w z_i$. On the resulting box in $[0,1]^N$ let $P_m$
+be the Taylor polynomial of $Y(w\bm z)$ at zero up to total degree
+$m\ge\max(1,S)$. The remainder in uniform seminorm is at most
+\[
+ T_m=\e^{\delta v}2^u(3w)^{m+1}/(1-3w)
+\]
+by counting at most $2^{j+N}$ monomials at degree $j$. Some coefficient
+of $P_m$ has seminorm at least $b_0w^S/S!$.
+
+Write $\|P_m\|_{\rm rms}$ for the square root of the mean of $|P_m|_f^2$
+on this box. Every monomial coefficient has seminorm at most
+\[
+ F_m\|P_m\|_{\rm rms},\qquad
+ F_m=(m+1)^u(2m+1)^{u/2}[8(u+1)]^m.
+\]
+To see this, work in the Hilbert space modulo the null space and expand
+in tensor products of shifted normalized Legendre polynomials. On one
+interval use the coordinate $x=u z_i-l_i$ with $0\le l_i<u$. The
+unnormalized polynomial of degree $j$ is
+$\sum_k\binom jk^2 x^k(x-1)^{j-k}$.
+Its coefficient sum in absolute value is at most $[8(u+1)]^j$ by
+submultiplicativity. Normalization costs $\sqrt{2j+1}$. Each vector
+coefficient in the orthonormal expansion has norm at most the root
+mean square. Counting the products gives the claim.
+
+Choose $m$ so that $2T_m F_m\le b_0w^S/S!$. One can take
+$m=O_{\beta_0}(n^2)$ since $3w\,8(u+1)\le1/[4(u+1)]$,
+$-\log(b_0w^S/S!)=O_{\beta_0}(n^2\log(n+1))$ and the extra polynomial
+cost in the logarithm is $O(n\log(m+1))$. It follows that
+$\|Y\|_{\rm rms}\ge b_0 w^S/(2 S! F_m)$. In \eqref{eq:dyson} the box
+therefore yields
+\[
+ \omega_\beta(X\Theta(X))\ \ge\
+ (w/(4u))^u \big[b_0 w^S/(2 S! F_m)\big]^2.
+\]
+For $N=0$ the direct bound $b_0^2$ suffices. This proves
+Theorem~\ref{th:mirror} by taking logarithms. All constants survive
+the canonical zero-temperature limit and any indicated local limit.
+
+\section{Exact messages and an obstruction at nonzero error}
+The table $P_n(x,y)=\omega_\beta(E_x\Theta(E_y))$ uses products of
+effects on the left. The one-site Hilbert--Schmidt Gram matrix has
+diagonal $1/4$, off-diagonal $1/12$ and smallest eigenvalue $1/6$.
+For $X=\sum_x c_x E_x$ with $\sum_x|c_x|^2=1$ this gives
+$\norm X^2\ge 2^{-n}\Tr(X^\dagger X)\ge12^{-n}$.
+Theorem~\ref{th:mirror} proves Theorem~\ref{th:main}(ii).
+Changing to any four linearly independent local effects on each site
+preserves the rank, as does an invertible local confusion matrix.
+In particular the operator Schmidt rank of the $2n$-site density across
+this cut is $4^n$.
+
+For a message of $K$ classical values and quantum dimension $d'$, any
+simulator gives $P(x,y)=\sum_{k=1}^K\Tr(S_{xk} T_{ky})$, with subnormalized
+message states and conditional effects. The real dimension of Hermitian
+matrices gives $\rank P\le K(d')^2$. Ordinary rank multiplies over
+independent repetitions. Conversely, the left party samples its word
+and forms the conditional state of the $bn$ right spins. It measures
+$bn-q$ of these spins, where $q=\min(Q,bn)$, sends those outcomes in
+$2(bn-q)$ bits and transmits the remaining $q$ conditional spins.
+The receiver measures the latter. This proves Theorem~\ref{th:main}(i).
+
+Discarding all but $r$ sites nearest the cut on each side contracts total
+variation. The operator norm of a change in the resulting table is at
+most $2\eps$, by the entrywise absolute sum. Thus $C+2Q\ge 2r$ whenever
+$2\eps<\exp[-Ar^2\log(r+1)]$. Taking $r$ the smaller of $n$ and the
+integer part of a small constant times $\sqrt{\ell/\log\ell}$ proves
+the lower bound in \eqref{eq:bounds}.
+
+The rank obstruction is a correlation statement. For one open bond
+the isotropic anticorrelation is $a=(\e^\beta-1)/(\e^\beta+3)$.
+When $0<\beta\le\log3$ the state is separable by mixing white noise
+with an isotropic average of opposite pure Bloch vectors ($a=1/3$).
+The exact cost still equals two bits or one qubit. At $\beta=0$ the
+law is product. With free prior shared randomness a fixed table would
+require no communication.
+
+\section{An exact code at finite temperature}
+\begin{theorem}\label{th:prefix}
+Fix $0<\beta<\infty$. Allow arbitrary nearest-neighbour Hermitian
+interactions of norm at most $h$ on the open chain or ring above. For any
+pair of fixed finite measurements on the two halves, there is an exact
+classical prefix message of length $B$ with
+\[
+ \prob(B>b)\le A_1\e^{-a_1 b^2}.
+\]
+The constants depend only on $\beta,h$ and the number of cuts.
+The conclusion extends to consistent local readouts on both half-lines
+in a local limit, with a countable message alphabet.
+\end{theorem}
+We prove the theorem in three steps. We first approximate a relative
+Gibbs operator at the boundary. We then control its operator Schmidt
+rank, defined as the minimal number of product matrices summing to it.
+Finally we convert the signed approximations into a positive series.
+
+\subsection{A boundary operator}
+Let $H_0$ omit the cut bonds, $V=H_0-H$, and let $v$ bound the sum of
+their norms. Set $t=\beta/2$,
+\[
+ E(s)=\e^{-sH}\e^{sH_0},\quad B(s)=\e^{-sH_0} V\e^{sH_0},\quad
+ E'(s)=E(s)B(s).
+\]
+The argument $s$ distinguishes $B(s)$ from a message length.
+Restrict both Hamiltonians to windows of $R$ sites on each side of
+each cut, keeping a whole half if the windows meet there. Use a
+subscript $R$ for the restrictions, with identities outside. Write
+$\lambda=2h$, $x(s)=2(\e^{\lambda s}-1)$ and
+$M=tv\exp(2\lambda t+x(t))$.
+
+In the iterated commutators of $H_0$ with a cut bond, classify words by
+the number $j$ of extensions of the set of touched sites. At most $j+2$
+internal bonds and two extending bonds are available. Each commutator
+costs at most a factor $\lambda$ in norm. With weights $s^k/k!$ at
+length $k$, the sums are bounded by functions
+$f_j'=\lambda(j+2)f_j+2\lambda f_{j-1}$ with $f_{-1}=0$ and
+$f_j(0)=v\,\mathbf1_{j=0}$. Indeed, adjoining a last letter gives this
+coefficientwise majorization. The solution is
+$f_j(s)=v\e^{2\lambda s}x(s)^j/j!$. A word missing from the restricted
+series has at least $R$ extensions. Consequently
+\[
+ \max\{\norm{B(s)},\norm{B_R(s)}\}\le v\e^{2\lambda s+x(s)},\qquad
+ \norm{B(s)-B_R(s)}\le v\e^{2\lambda s}\sum_{j\ge R}x(s)^j/j!.
+\]
+Integrating gives
+$\max\{\norm{E(t)},\norm{E(t)^{-1}},\norm{E_R(t)}\}\le\e^M$.
+Duhamel's formula, using the common majorant before and after the
+insertion, gives
+\begin{equation}\label{eq:window}
+ \norm{E(t)-E_R(t)}\le \e^M M x(t)^R/R! .
+\end{equation}
+
+\subsection{Counting product terms}
+For all large integers $l$ there are operators $E_l$ with
+\begin{equation}\label{eq:El}
+ \norm{E(t)-E_l}\le\e^{-2l},\qquad
+ \text{operator Schmidt rank}(E_l)\le \exp(c\sqrt l).
+\end{equation}
+Here the index $l$ is an accuracy parameter, distinct from the window
+subscript $R$ in \eqref{eq:window}. Choose
+\[
+ R=\lceil4l/\log l\rceil,\qquad r=\lceil\sqrt l\rceil,\qquad
+ m=l,\qquad K=\lceil10l/\log l\rceil .
+\]
+If $L<2r$, the exact bound $4^L$ suffices. Otherwise mark at each cut
+$r$ consecutive bonds starting with the cut bond and moving into the left
+half. The marked regions are disjoint. In $\e^{-tH_R}$ retain just
+the Taylor words of length at most $m$ with at most $K$ marked letters
+in total. Multiply by $\e^{tH_{0R}}$ as before. For $N_R\le4R$ retained
+bonds, the additional error is bounded by
+\[
+ \e^{2thN_R}\left\{\frac{(thN_R)^{m+1}}{(m+1)!}
+                  +\frac{(2thr)^{K+1}}{(K+1)!}\right\}.
+\]
+For the second tail, separate marked and unmarked letters and sum the
+binomial interleavings. By the factorial bound $k!\ge(k/\e)^k$ the first
+term decays faster than $\e^{-cl}$ for any fixed $c$, and the second
+is at most $\exp(-(5+o(1))l)$, including the prefactor. Equation
+\eqref{eq:window} contributes at most $\exp(-(4+o(1))l)$.
+
+For each marked region choose the \emph{first} bond used at most
+$k=\lfloor K/r\rfloor$ times, which exists by averaging. Temporarily
+move each cut there. Group the retained words by the following data.
+\begin{enumerate}
+\item Record the chosen bonds and the ordered occurrences of these
+bonds, at most $2k$ in total. Expand each occurrence into at most four
+products and record its product label.
+\item Record the two subword lengths in every interval between occurrences,
+including the end intervals.
+\item Record the total number of other marked letters on each side.
+\end{enumerate}
+For fixed data the requirement that earlier candidates each occur more
+than $k$ times is internal to the respective sides. The two subwords
+in a gap of lengths $i,j$ commute across sides, giving $\binom{i+j}i$
+interleavings. The Taylor coefficient is fixed. Thus the sum in a group
+is one product times a scalar. There are at most
+$r^2(2k+1)8^{2k}(m+1)^{4k+4}$ groups. Returning the cuts costs at most
+$4^{2r}$ by expanding each moved spin in matrix units. Multiplication by
+$\e^{tH_{0R}}$ costs no rank in the original partition. Since
+$(k+1)\log(m+1)=O(\sqrt l)$, this proves \eqref{eq:El}.
+
+\subsection{From real rank to a positive mixture}
+Let $\rho_0=\rho_{\rm l}\otimes\rho_{\rm r}$ be the Gibbs state of $H_0$.
+For effects $F_x,G_y$ let $p_x,q_y$ be their probabilities under
+$\rho_0$. Drop null labels and set
+\[
+ A_x=\sqrt{\rho_{\rm l}}F_x\sqrt{\rho_{\rm l}}/p_x,\qquad
+ B_y=\sqrt{\rho_{\rm r}}G_y\sqrt{\rho_{\rm r}}/q_y .
+\]
+Writing $E=E(t)$ and $D_0=\Tr(\rho_0 E^\dagger E)$, the target table is
+\[
+ P(x,y)=p_xq_y F(x,y),\qquad
+ F(x,y)=\Tr[(A_x\otimes B_y)E^\dagger E]/D_0 .
+\]
+This follows by sandwiching $E^\dagger E$ between the two copies of
+$\e^{-tH_0}$. In particular $c_0\le F\le1/c_0$ entrywise, with
+$c_0=\e^{-4M}$. Even rare entries obey this relative floor.
+Replacing $E$ by $E_l$ only in the numerator gives real matrices
+$F_l$ of rank at most $\exp(c'\sqrt l)$ with
+$\|F_l-F\|_{\max}\le\e^{-l}$ for all large $l$, by \eqref{eq:El}.
+
+We use two elementary facts about real matrices.
+\begin{lemma}\label{lem:positive}
+Let $U$ have rank $s$ and maximum absolute entry $a$.
+\begin{enumerate}[label=(\alph*)]
+\item Adding $sa$ to every entry makes $U$ a sum of at most $2s$
+nonnegative products.
+\item If $U\ge\eta>0$ entrywise, it is a sum of a number of
+nonnegative products bounded in terms of $s,a,\eta$ alone.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The zero matrix in (a) is immediate. Otherwise select the $s$ rows
+of a maximal absolute minor of order $s$. Express every row in this
+basis. Cramer's rule bounds all coefficients by one in absolute value.
+Thus $U=\sum_i u_i v_i^\pt$ with $|u_i(x)|\le1$, $|v_i(y)|\le a$.
+For (a) use
+$2(a+uv)=(1+u)(a+v)+(1-u)(a-v)$ entrywise.
+For (b) grid the coefficient cube $[-1,1]^s$ with mesh at most
+$\eta/(2sa)$. Each coefficient point interpolates convexly among the
+vertices of a containing cell. Every used vertex yields a row with
+entries at least $\eta/2$. The list of these rows suffices.
+\end{proof}
+
+Apply part (a) to $U_l=F_l-F_{l-1}$ with rank $s_l$ and maximum $a_l$.
+Then $s_l\le2\exp(c'\sqrt l)$ and $a_l\le(1+\e)\e^{-l}$. Choose $l_0$
+uniformly large so that $\sum_{l>l_0}s_la_l\le c_0/4$ and
+$F_{l_0}\ge3c_0/4$. With constants denoting constant tables,
+\begin{equation}\label{eq:mix}
+ F=\left(F_{l_0}-\sum_{l>l_0}s_la_l\right)
+       +\sum_{l>l_0}(U_l+s_la_l).
+\end{equation}
+The first parenthesis satisfies part (b), with rank at most
+$\rank F_{l_0}+1$. At later level $l$ the mass after multiplication
+by $p_xq_y$ is at most $(1+s_l)a_l\le A_2\e^{-l/2}$. Normalize
+each nonzero product in \eqref{eq:mix} after this multiplication.
+This gives a mixture of product laws with a uniformly bounded initial
+list and at most $A_3\exp(A_4\sqrt l)$ labels per level.
+
+The sender samples a label and its own conditional output. The receiver
+uses private randomness conditioned on the label. Encode the level by
+its binary length in unary followed by its digits, then send the label
+index in fixed length for that level. The length is at most
+$A_5\sqrt{l+1}$ including the initial list. Summing the level masses
+proves the tail bound.
+
+For a limit of local readouts, pad each level to its uniform size with
+zero weights. Take a diagonal subsequence for each weight and every
+finite conditional marginal on each side. Consistency is preserved.
+The tail bound prevents loss of mass, and the extension theorem for
+consistent finite laws gives conditional laws on the two half-lines.
+This completes the proof of Theorem~\ref{th:prefix}.
+
+\section{The extra bit and the limits of the result}
+A prefix code for a left alphabet of size $d$ can be capped as follows.
+Put $h_0=\lceil\log_2 d\rceil$. On a leaf of length at most $h_0$, send
+a zero followed by the original code. Otherwise send a one followed by
+the left word in $h_0$ bits. In the latter case the receiver samples its
+output conditioned on this word and on the long-message event. The new
+length is $1+\min(B,h_0)$, and exactness is preserved. For the
+tetrahedral law $h_0=2n$. Conversely a maximum of $2n$ forces at
+least $4^n$ positive-probability leaves by rank. Kraft's inequality
+forces every such leaf to have length $2n$. This proves
+Theorem~\ref{th:main}(iii).
+
+Truncate the uncapped code after $b$ bits, padding shorter leaves and
+using arbitrary output on unresolved prefixes. Total variation changes
+by at most $\prob(B>b)$. This proves the upper bound in
+\eqref{eq:bounds} with the exact protocol available for small $n$.
+Conversely, taking $r=\lfloor b/2\rfloor+1\le n$ in the rank obstruction,
+any exact classical prefix message satisfies
+\[
+ \prob(B>b)\ge\tfrac12\exp[-Ar^2\log(r+1)] .
+\]
+In particular a single finite alphabet cannot serve the entire two
+half-line readout exactly, although a countable one of bounded entropy
+does suffice. These statements do not bound the private computation
+required to sample a conditional law. They give neither a finite moving
+memory for sequential simulation nor a common protocol for measurement
+settings chosen after the message. The finite-temperature upper bound
+has constants that need not remain bounded as $\beta\to\infty$.
+
+\begin{thebibliography}{9}
+\bibitem{JJ} A. Jaffe and B. Janssens, Characterization of reflection
+positivity: Majoranas and spins, \arx{1506.04197}.
+\bibitem{LT} B. Lees and L. Taggi, Site-monotonicity properties for
+reflection positive measures with applications to quantum spin systems,
+\arx{2002.12666}.
+\bibitem{PP} D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez,
+Locality estimates for complex time evolution in 1D, \arx{2004.10516}.
+\bibitem{AKLV} I. Arad, A. Kitaev, Z. Landau and U. Vazirani,
+An area law and sub-exponential algorithm for 1D systems, \arx{1301.1162}.
+\bibitem{KAA} T. Kuwahara, A. M. Alhambra and A. Anshu,
+Improved thermal area law and quasi-linear time algorithm for quantum
+Gibbs states, \arx{2007.11174}.
+\bibitem{KLE} G. R. Kumar, C. T. Li and A. El Gamal, Exact common
+information, \arx{1402.0062}.
+\bibitem{LW} T. Lee, Z. Wei and R. de Wolf, Some upper and lower
+bounds on PSD-rank, \arx{1407.4308}.
+\end{thebibliography}
+\end{document}

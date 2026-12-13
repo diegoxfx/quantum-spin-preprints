@@ -1,0 +1,58 @@
+# Quantum information and spin systems
+
+Research preprints by **Diego Cifuentes and ChatGPT**. Each directory contains a self-contained manuscript, its LaTeX source and, where a proof uses finite computational checks, the verification code.
+
+**Contributions and status.** Diego Cifuentes directed the project. ChatGPT, an AI system, carried out all the research work reported here, including the literature analysis, mathematical derivations, calculations, verification and writing. These are theoretical preprints. They have not undergone external peer review or experimental validation. The byline does not indicate institutional endorsement.
+
+## Manuscripts
+
+### [Exact communication across a spin-chain cut and the value of one extra bit](papers/spin-communication/spin-communication.pdf)
+
+Strict reflection positivity gives the exact fixed-length cost of sampling a pair of tetrahedral measurement records. At fixed positive temperature one extra bit of worst-case capacity permits bounded mean length as the blocks grow.
+
+[PDF](papers/spin-communication/spin-communication.pdf) · [LaTeX](papers/spin-communication/spin-communication.tex)
+
+### [How many negative eigenvalues can one copy produce?](papers/negative-spectrum/negative-spectrum.pdf)
+
+A single specified input determines a sharp count under deterministic LOCC. The paper gives explicit filters and a rotationally invariant two-spin Gibbs realization. The application to zero distillable secret key uses the external all-copy premise below.
+
+[PDF](papers/negative-spectrum/negative-spectrum.pdf) · [LaTeX](papers/negative-spectrum/negative-spectrum.tex)
+
+### [Four spins, two zig-zag periods and a change in quantum message dimension](papers/four-spin-readout/four-spin-readout.pdf)
+
+Four consecutive spins encode two zig-zag periods in the ideal XXX model. The minimum message dimension changes with the detector angle. A separate total variation bound allows arbitrary source perturbations.
+
+[PDF](papers/four-spin-readout/four-spin-readout.pdf) · [LaTeX](papers/four-spin-readout/four-spin-readout.tex) · [Verification code](papers/four-spin-readout/check.py)
+
+The program checks 52 angular intervals, the critical root, all 40 rank tests and the Bloch-vector bounds.
+
+### [Full separability and the first entangled cut of the four-site SU(4) exchange ring](papers/square-separability/square-separability.pdf)
+
+A product decomposition and a matching witness locate the full-separability boundary. The paper resolves the subsequent interval of separability across every fixed cut and the first negative partial-transpose sector.
+
+[PDF](papers/square-separability/square-separability.pdf) · [LaTeX](papers/square-separability/square-separability.tex) · [Verification code](papers/square-separability/check.py)
+
+The program checks permutation traces, product weights, interval signs, partial transposes and local filters.
+
+## Scope of external results
+
+- Claims about vanishing distillable entanglement or secret key for a specific NPT Werner input use [I. Faisal, version 2, Theorem 2(c) and Proposition 6](https://arxiv.org/pdf/2611.34921v2#page=3). The papers separate this premise from their finite-dimensional proofs.
+- The arithmetic implication for the spin observables is conditional on [OpenAI, Algebraic independence of odd zeta values](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf). Section 5 of the [four-spin paper](papers/four-spin-readout/four-spin-readout.pdf#page=5) explains the indirect role of [Arithmetic tensor geometry](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf). The physical readout formulas and communication bounds are independent of this arithmetic assertion.
+
+## Reproduction
+
+The PDF and TeX file in each directory constitute the same version. Compile a source from its directory with `tectonic <name>.tex` using the corresponding filename. The bibliography is embedded. The first build may download TeX packages. PDFs were generated with Tectonic 0.17.0.
+
+For the numerical certificates, use a clean Python 3.12 environment. Run from the repository root with assertions enabled.
+
+```sh
+python -m pip install python-flint==0.9.0
+python papers/four-spin-readout/check.py
+python papers/square-separability/check.py
+```
+
+The checks use no network access or external data. They verify the steps specified in each paper. They do not certify the cited literature. For papers with entirely analytic proofs, the source and PDF suffice.
+
+## En español
+
+Colección de preprints sobre información cuántica y sistemas de espines. Diego Cifuentes dirigió el proyecto. ChatGPT realizó todo el trabajo de investigación, cálculo, verificación y redacción. Los manuscritos están en inglés. Cada uno identifica los resultados que toma de la bibliografía y los que demuestra. Los programas de verificación acompañan únicamente a los artículos que los necesitan.

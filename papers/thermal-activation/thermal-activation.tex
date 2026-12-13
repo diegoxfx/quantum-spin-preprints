@@ -48,14 +48,14 @@ pdftitle={PPT-assisted distillation of Werner states and activation at a common 
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE PPT-assisted distillation of Werner states\\and activation at a common temperature}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -100,10 +100,14 @@ ratio, infinite for a singular state. For a Gibbs state it equals
 $\exp(\Delta E/(k_{\rm B}T))$, with $\Delta E$ the full spectral
 width of the Hamiltonian.
 
-Activation by PPT resources and projection onto local maximally
-entangled vectors are established techniques \cite{Eggeling,VW}.
-Our questions concern conditional fidelity, the cost of requiring
-a full-rank helper and the performance of fixed Hamiltonians.
+Vollbrecht and Wolf \cite[(6) and the discussion on PDF p.~4]{VW}
+give the activation projection and already describe the factor $d^2$
+gain from accepting all matching labels. Eggeling et al.\
+\cite[(8)--(9)]{Eggeling} obtain the deterministic PPT fidelity
+$1/2+p/d$ in our notation. Their $p$ equals our $v=(1+p)/2$,
+and we set their output dimension to $m=2$.
+Here we study conditional fidelity, the cost of requiring a full-rank
+helper and the performance of fixed Hamiltonians.
 The optimization uses the symmetries of the input and output,
 as in the PPT bounds and distillation programs of \cite{Rains,Opt}.
 We distinguish the following tasks.
@@ -377,7 +381,7 @@ outputs are PPT and hence separable \cite{HHH}. The same applies
 to any LOCC image of $\rho_*$.
 
 \paragraph{All-copy premise (F).}
-We invoke Faisal \cite[Theorem 2(c)]{Faisal} only for the assertion
+We invoke \cite[Theorem~2(c), Sec.~VII~A]{Faisal} only for the assertion
 $E_D(\rho_*)=0$. Under (F), $E_D(\rho_p)=0$ throughout
 $0<p\le p_*$ by the mixture above. In particular these NPT states
 are bound entangled. All statements here about the two individual
@@ -413,8 +417,10 @@ and $U^\Gamma=3\Phi_3$. The matching measurement gives
 \begin{equation}\label{eq:bell}
  L=sT_++vT_-,\qquad q=L/Z_B,\qquad f_i=(s x_i+v y_i)/L,\quad f=f_0,
 \end{equation}
-where $f_i$ are the conditional Bell probabilities. For $f>1/2$
-the output has a positive distillation rate \cite{Purify}. Since
+where $f_i$ are the conditional Bell probabilities. For $f>1/2$,
+twirling and finitely many recurrence rounds \cite{Purify} can
+bring the fidelity close enough to one that hashing \cite{Hash}
+has positive rate. Each of these rounds has positive yield. Since
 $q>0$, repeated independent trials give $E_D(\rho_p\otimes\rho_B)>0$.
 Moreover B must itself be entangled in this case if $0<p\le p_*$.
 A separable B could be supplied by LOCC at no entanglement cost,
@@ -532,6 +538,13 @@ fixed parameters and finitely many rounds the law of large numbers
 allows arbitrarily small slack at each regrouping. The input
 sample size goes to infinity after the number of rounds is fixed.
 
+The threshold below coincides with Ranade and Alber's criterion
+for asymptotic $B_n$-correctability \cite[(11)--(12), Corollary~1]{RA}.
+In their notation the characteristic exponent here is
+$\log(1/Y)/\log(1/X)$, which exceeds two exactly when $X^2>Y$.
+We prove the criterion directly for the rate \eqref{eq:yield} along
+$N=2^n$, including its failure at equality.
+
 \begin{lemma}\label{lem:threshold}
 Some finite number of rounds gives $\mathcal Y_N>0$ if and only
 if $X^2>Y$, equivalently $(a-b)^2>S(1-S)$.
@@ -594,7 +607,7 @@ by \eqref{eq:root}.
 \end{proof}
 The threshold concerns a specific processing order. Allowing
 other purification procedures, every $f>1/2$ suffices for
-positive rate \cite{Purify}. Likewise the energy width is a
+positive rate \cite{Purify,Hash}. Likewise the energy width is a
 spectral constraint and does not measure thermodynamic work.
 
 \subsection{Quadratic scaling of the optimal joint rate}
@@ -759,39 +772,72 @@ device-specific tolerances for operations nor laboratory data.
 The external all-copy premise remains separate from the finite
 checks.
 
+\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{Eggeling} T. Eggeling, K. G. H. Vollbrecht, R. F. Werner
 and M. M. Wolf. Distillability via protocols respecting the
-positivity of partial transpose. \arx{quant-ph/0104095}.
+positivity of partial transpose. \arx{quant-ph/0104095v2}.
+Lemma~1 and Theorem~1
+\href{https://arxiv.org/pdf/quant-ph/0104095v2\#page=2}{PDF~p.~2}, (8)--(9)
+\href{https://arxiv.org/pdf/quant-ph/0104095v2\#page=3}{PDF~p.~3}.
 \bibitem{VW} K. G. H. Vollbrecht and M. M. Wolf. Activating NPPT
 distillation with an infinitesimal amount of bound entanglement.
-\arx{quant-ph/0201103}.
+\arx{quant-ph/0201103v2}.
+Equation (6)
+\href{https://arxiv.org/pdf/quant-ph/0201103v2\#page=2}{PDF~p.~2} and the discussion of matching outcomes
+\href{https://arxiv.org/pdf/quant-ph/0201103v2\#page=4}{PDF~p.~4}.
 \bibitem{Rains} E. M. Rains. A semidefinite program for distillable
-entanglement. \arx{quant-ph/0008047}.
+entanglement. \arx{quant-ph/0008047v2}.
+Theorems 3.1
+\href{https://arxiv.org/pdf/quant-ph/0008047v2\#page=5}{PDF~p.~5}, 4.11
+\href{https://arxiv.org/pdf/quant-ph/0008047v2\#page=12}{PDF~p.~12} and 5.5
+\href{https://arxiv.org/pdf/quant-ph/0008047v2\#page=18}{PDF~p.~18}.
 \bibitem{Opt} F. Rozp\k{e}dek, T. Schiet, L. P. Thinh, D. Elkouss,
 A. C. Doherty and S. Wehner. Optimizing practical entanglement
-distillation. \arx{1803.10111}.
+distillation. \arx{1803.10111v2}.
+Sec.~III~C.1, Optimisation Programs 4--6
+\href{https://arxiv.org/pdf/1803.10111v2\#page=5}{\mbox{PDF~pp.~5--6}}.
 \bibitem{Wang} X. Wang, H. Li, Z. Sun and Y.-Q. Li. Entanglement
-in spin-one Heisenberg chains. \arx{quant-ph/0501032}.
+in spin-one Heisenberg chains. \arx{quant-ph/0501032v1}.
+Equation (10)
+\href{https://arxiv.org/pdf/quant-ph/0501032v1\#page=2}{PDF~p.~2}.
 \bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki.
-Separability of mixed states. Necessary and sufficient conditions.
-\arx{quant-ph/9605038}.
+Separability of mixed states: Necessary and sufficient conditions.
+\arx{quant-ph/9605038v2}.
+Theorem~3
+\href{https://arxiv.org/pdf/quant-ph/9605038v2\#page=8}{PDF~p.~8}.
 \bibitem{Faisal} I. Faisal. Bound entanglement with negative
 partial transpose exists in every local dimension at least three.
-\arx{2611.34921v2}, Theorem 2(c) and Section VII A.
+\arx{2611.34921v2}.
+Theorem~2(c)
+\href{https://arxiv.org/pdf/2611.34921v2\#page=3}{PDF~p.~3}. See also Sec.~VII~A
+\href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~15--16}}.
 \bibitem{Purify} C. H. Bennett, G. Brassard, S. Popescu, B. Schumacher,
 J. A. Smolin and W. K. Wootters. Purification of noisy entanglement
-and faithful teleportation via noisy channels. \arx{quant-ph/9511027}.
+and faithful teleportation via noisy channels. \arx{quant-ph/9511027v2}.
+Recurrence protocol and (7)
+\href{https://arxiv.org/pdf/quant-ph/9511027v2\#page=2}{\mbox{PDF~pp.~2--3}}.
 \bibitem{Hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and
 W. K. Wootters. Mixed state entanglement and quantum error correction.
-\arx{quant-ph/9604024}.
+\arx{quant-ph/9604024v2}.
+Secs.~3.2.1
+\href{https://arxiv.org/pdf/quant-ph/9604024v2\#page=28}{\mbox{PDF~pp.~28--29}} and 3.2.3
+\href{https://arxiv.org/pdf/quant-ph/9604024v2\#page=34}{\mbox{PDF~pp.~34--37}}.
 \bibitem{RA} K. S. Ranade and G. Alber. Asymptotic correctability
 of Bell-diagonal quantum states and maximum tolerable bit error
-rates. \arx{quant-ph/0510041}.
+rates. \arx{quant-ph/0510041v1}.
+Equations (11)--(12)
+\href{https://arxiv.org/pdf/quant-ph/0510041v1\#page=7}{PDF~p.~7} and Corollary~1
+\href{https://arxiv.org/pdf/quant-ph/0510041v1\#page=12}{PDF~p.~12}.
 \bibitem{Rel} E. M. Rains. An improved bound on distillable
-entanglement. \arx{quant-ph/9809082}.
+entanglement. \arx{quant-ph/9809082v2}.
+Theorem~2
+\href{https://arxiv.org/pdf/quant-ph/9809082v2\#page=5}{PDF~p.~5}.
 \bibitem{Ball} L. Gurvits and H. Barnum. Largest separable balls
 around the maximally mixed bipartite quantum state.
-\arx{quant-ph/0204159}.
+\arx{quant-ph/0204159v2}.
+Corollary~3
+\href{https://arxiv.org/pdf/quant-ph/0204159v2\#page=5}{PDF~p.~5}.
 \end{thebibliography}
 \end{document}

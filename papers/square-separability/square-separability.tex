@@ -48,14 +48,14 @@ pdftitle={Full separability and the first entangled cut of the four-site SU(4) e
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Full separability and the first entangled cut\\of the four-site SU(4) exchange ring}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -466,8 +466,9 @@ Indeed, identifying the basis vectors with real symmetric matrices
 $C_a$, one has $(L_{ij})_{ac}=2(C_a C_c)_{ij}$.
 The two expressions for entry $(a,b;c,d)$ are
 $4\Tr(C_c C_a C_b C_d)$ and $4\Tr(C_b C_a C_c C_d)$, equal by
-transposition and cyclicity. Of the compressed generators only
-$L_{01}$ has nonzero trace, with compression $\sqrt z I_3$.
+transposition and cyclicity. Among the matrices
+$F_a^\dagger L_{pq} F_b$ only $F_a^\dagger L_{01} F_b=\sqrt z I_3$
+has nonzero trace.
 Since $\rho_*^\Gamma$ has numerator
 $1579 I-543\ket u\bra u$, $u=\sum_j\ket{jj}$, the moment of
 $T$ before normalization is $1579(3z+z^2)-543\cdot9z$, as required.
@@ -492,8 +493,9 @@ $t_{\rm P}<t\le3029/2000$, by the polynomial certificate. This
 finishes the proof of Theorem~\ref{th:main}.
 
 \begin{cor}
-Assume the zero-key and undistillability conclusions for $\rho_*$
-in \cite[Theorem 2(c), Proposition 6 and p.~19]{Fa}.
+Assume for $\rho_*$ the undistillability result of
+\cite[Theorem~2(c)]{Fa} and the zero-key conclusion of
+\cite[Proposition~6 and Sec.~IX]{Fa}.
 Then on $x_{\rm P}<x\le x_{\rm B}$ the alternating cut has zero
 distillable secret key and zero distillable entanglement despite
 its negative partial transpose.
@@ -502,10 +504,18 @@ its negative partial transpose.
 Any protocol on independent copies of the ring across this cut
 can be preceded by the deterministic preparation on independent
 copies of the input. The preparation allows joint operations within
-each laboratory and public communication between them.
+each laboratory and public communication between them. Eve's original
+purifying system and the public transcript give an extension of the
+prepared copies. It can be obtained from a purification of those copies
+by a channel on Eve's system, preserving trace-distance security.
 \end{proof}
-The premise is an external all-copy statement. No extrapolation
-from a finite distillation search is made here.
+The two external statements are distinct. Proposition~6 of \cite{Fa}
+requires positivity of the reversed block matrix for every vector and
+copy number. It applies to the certified state of Sec.~VII~A. By
+Lemma~1 the specified $\rho_*$ is obtainable from that state
+(PDF p.~16). The argument after Proposition~6 transfers the zero-key
+conclusion to this entry of Table~I, as summarized in Sec.~IX.
+The finite checks below establish neither external statement.
 
 \section{Finite verification}\label{sec:verify}
 The only supplement is \texttt{check.py}. Run it with Python 3.12
@@ -538,19 +548,39 @@ Strict inequalities are accepted only when certified over whole
 intervals. No temperature grid, physical data or optimization solver
 is needed.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{FK} N. Fukushima and Y. Kuramoto, High temperature expansion
-for the SU($n$) Heisenberg model in one dimension, \arx{cond-mat/0110550}.
+for the SU($n$) Heisenberg model in one dimension, \arx{cond-mat/0110550v1}.
+Equations (1)--(2)
+\href{https://arxiv.org/pdf/cond-mat/0110550v1\#page=1}{PDF~p.~1}.
 \bibitem{O} H. Onishi, Deformation of SU(4) singlet spin-orbital state
-due to Hund's rule coupling, \arx{cond-mat/0701092}.
+due to Hund's rule coupling, \arx{cond-mat/0701092v1}.
+Sec.~III~A, (17)
+\href{https://arxiv.org/pdf/cond-mat/0701092v1\#page=3}{\mbox{PDF~pp.~3--4}}.
 \bibitem{DCT} W. D\"ur, J. I. Cirac and R. Tarrach, Separability and
-distillability of multiparticle quantum systems, \arx{quant-ph/9903018}.
+distillability of multiparticle quantum systems, \arx{quant-ph/9903018v2}.
+Classes 4 and 5
+\href{https://arxiv.org/pdf/quant-ph/9903018v2\#page=2}{PDF~p.~2}.
 \bibitem{GTB} O. G\"uhne, G. T\'oth and H. J. Briegel, Multipartite
-entanglement in spin chains, \arx{quant-ph/0502160}.
+entanglement in spin chains, \arx{quant-ph/0502160v3}.
+Definitions
+\href{https://arxiv.org/pdf/quant-ph/0502160v3\#page=2}{PDF~p.~2} and bipartition example
+\href{https://arxiv.org/pdf/quant-ph/0502160v3\#page=5}{PDF~p.~5}.
 \bibitem{EW} T. Eggeling and R. F. Werner, Separability properties of
-tripartite states with $U\otimes U\otimes U$ symmetry, \arx{quant-ph/0003008}.
+tripartite states with $U\otimes U\otimes U$ symmetry, \arx{quant-ph/0003008v1}.
+Tripartite unitary symmetry and twirling
+\href{https://arxiv.org/pdf/quant-ph/0003008v1\#page=1}{\mbox{PDF~pp.~1--2}}.
 \bibitem{Fa} I. Faisal, Bound entanglement with negative partial transpose
-exists in every local dimension at least three, \arx{2611.34921v2}
-(preprint, version 2).
+exists in every local dimension at least three, \arx{2611.34921v2}.
+Theorem~1
+\href{https://arxiv.org/pdf/2611.34921v2\#page=2}{\mbox{PDF~pp.~2--3}}, Table~I and Theorem~2(c)
+\href{https://arxiv.org/pdf/2611.34921v2\#page=3}{PDF~p.~3},
+Lemmas 1--3 \href{https://arxiv.org/pdf/2611.34921v2\#page=5}{\mbox{PDF~pp.~5--7}}
+and Sec.~VII~A \href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~15--16}}. For secret key, see Proposition~6
+\href{https://arxiv.org/pdf/2611.34921v2\#page=8}{PDF~p.~8}, its proof and the LOCC argument
+\href{https://arxiv.org/pdf/2611.34921v2\#page=9}{PDF~p.~9}, and Sec.~IX
+\href{https://arxiv.org/pdf/2611.34921v2\#page=19}{PDF~p.~19}.
 \end{thebibliography}
 \end{document}

@@ -48,14 +48,14 @@ pdftitle={How many negative eigenvalues can one copy produce?},pdfauthor={Diego 
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE How many negative eigenvalues can one copy produce?\\[3pt]\large Partial transpose, deterministic LOCC and two-spin Gibbs states}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -101,9 +101,12 @@ For a PPT input the maximum is zero.
 \end{theorem}
 
 The relevant subspace dimension bound is due to Cubitt, Montanaro and
-Winter \cite{CMW}. Related results concern negative spectra of
-block-positive operators \cite{JK,JLP} and physical partial transposes
-with unrestricted input \cite{J}. The extra constraint here is that
+Winter \cite{CMW}. Johnston and Kribs \cite[Corollary~5.4]{JK} give
+the resulting upper bound on the number of negative eigenvalues of a
+$k$-block-positive operator. We use it with $k=r-1$ when $r\le\min(m,n)$.
+See also \cite[Theorem~6]{JLP} for positive maps and
+\cite[Theorem~2]{J} for partial transposes with unrestricted input.
+The extra constraint here is that
 one must use a specified input, once, and deliver an output on every
 run. No other entangled resource is allowed. We first prove this
 conversion directly. Section~\ref{sec:spin} realizes the bound with
@@ -240,15 +243,15 @@ obtained, with a width which may depend on the input.
 \end{theorem}
 
 \subsection{Triangular product coordinates}
-Use the usual partial time reversal for rotationally invariant states
-\cite{S,B}. Put $V\ket{b,m_b}=(-1)^{b-m_b}\ket{b,-m_b}$ and
+Use partial time reversal as in \cite[(3.10)--(3.12)]{B}. Put $V\ket{b,m_b}=(-1)^{b-m_b}\ket{b,-m_b}$ and
 $\theta(Y)=(I\otimes V)Y^\Gamma(I\otimes V)^\dagger$.
 Since $V\ol{U_b}V^\dagger=U_b$ for spin rotations, $\theta$
 commutes with common rotation averaging. Write $Q_L$ for the
 total-spin projector and $q_L(Y)=\Tr Q_L\theta(Y)$. On invariant
 matrices the masses $q_L$ determine $Y$ because the decomposition
 is multiplicity free. The corresponding eigenvalues of $\theta(Y)$
-are $q_L/(2L+1)$.
+are $q_L/(2L+1)$, the unitarily equivalent form of the
+partial-transpose decomposition in \cite[(2)]{S}.
 
 Let $T_k$ be the common rotation average of the pure product
 $\ket{a,a}\ket{b,-b+k}$, $0\le k<n$. All rotation averages needed here
@@ -407,20 +410,30 @@ by the Gibbs states of Theorem~\ref{th:thermal}.
 \end{cor}
 \begin{proof}
 In either case $r=3$ on the input, since Bell pairs give secret bits.
-Every many-copy protocol on the output can be preceded by deterministic
-preparation on independent copies of the input. This proves the
-corresponding zero rate. The one-copy obstruction supplies the upper
+Precede a protocol on the output by deterministic LOCC preparation
+on independent copies of the input. For key, Eve's initial purifying
+system and the public preparation transcript form an extension of the
+output copies. A channel on a purification of those copies produces
+this extension, so trace-distance security is preserved. Thus a positive
+rate on the output would give a positive rate on the input. The one-copy obstruction supplies the upper
 bound, and Theorem~\ref{th:thermal} supplies equality.
 \end{proof}
 
-For specificity the external premise for both applications is supplied
-by the claim of Faisal \cite[Theorem 2(c), Proposition 6 and the
-discussion on p.~19]{Faisal} for the Werner input
+For a concrete instance of the two external premises, take the Werner input
 \[
  \rho_*=(1579 I-543\F)/12582 .
 \]
-We isolate the premise because it concerns arbitrarily many copies.
-The present paper does not reprove that external result. Directly,
+For undistillability we invoke \cite[Theorem~2(c), Sec.~VII~A]{Faisal}.
+The key assertion requires a separate argument. Proposition~6 of
+\cite{Faisal} assumes positivity of the reversed block matrix for every
+copy number and vector. It applies to the certified state in Sec.~VII~A.
+The preparation in Lemma~1 reaches $\rho_*$ with $p=25/2097$, as
+explained on PDF p.~16. The LOCC argument after Proposition~6 then
+transfers zero key to $\rho_*$, also the $d=3$ entry of Table~I
+\cite[Sec.~IX]{Faisal}. We do not deduce zero key from undistillability
+alone or reprove these external all-copy results.
+
+Independently of either premise,
 $\rho_*^\Gamma$ has a single negative eigenvalue $-25/6291$ and is
 nonnegative in every Schmidt-rank two direction. The total magnitude
 of negative eigenvalues in any of its deterministic outputs is at
@@ -432,25 +445,53 @@ $(d-2)^2/d^2$ tends to one
 while the average negative magnitude is at most $25/[6291(d-2)^2]$.
 The count does not quantify the strength of entanglement.
 
+\small
 \begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{CMW} T. S. Cubitt, A. Montanaro and A. Winter,
-On the dimension of subspaces with bounded Schmidt rank, \arx{0706.0705}.
+On the dimension of subspaces with bounded Schmidt rank, \arx{0706.0705v1}.
+Theorem~11
+\href{https://arxiv.org/pdf/0706.0705v1\#page=3}{PDF~p.~3}.
 \bibitem{JK} N. Johnston and D. W. Kribs, A family of norms with
-applications in quantum information theory, \arx{0909.3907}.
+applications in quantum information theory, \arx{0909.3907v4}.
+Corollary~5.4
+\href{https://arxiv.org/pdf/0909.3907v4\#page=15}{PDF~p.~15}.
 \bibitem{JLP} N. Johnston, B. Lovitz and D. Puzzuoli, The non-$m$-positive
-dimension of a positive linear map, \arx{1906.04517}.
+dimension of a positive linear map, \arx{1906.04517v2}.
+Proof of Theorem~6
+\href{https://arxiv.org/pdf/1906.04517v2\#page=10}{PDF~p.~10}.
 \bibitem{J} N. Johnston, Non-positive partial transpose subspaces can be
-as large as any entangled subspace, \arx{1305.0257}.
-\bibitem{S} J. Schliemann, Entanglement in SU(2)-invariant quantum systems,
-\arx{quant-ph/0503123}.
+as large as any entangled subspace, \arx{1305.0257v2}.
+Theorem~2
+\href{https://arxiv.org/pdf/1305.0257v2\#page=3}{PDF~p.~3}.
+\bibitem{S} J. Schliemann, Entanglement in SU(2)-invariant quantum systems:
+The positive partial transpose criterion and others,
+\arx{quant-ph/0503123v2}.
+Equation (2)
+\href{https://arxiv.org/pdf/quant-ph/0503123v2\#page=2}{PDF~p.~2}.
 \bibitem{B} H.-P. Breuer, State space structure and entanglement of
-rotationally invariant spin systems, \arx{quant-ph/0506224}.
+rotationally invariant spin systems, \arx{quant-ph/0506224v1}.
+Sec.~III, (3.10)--(3.12)
+\href{https://arxiv.org/pdf/quant-ph/0506224v1\#page=4}{\mbox{PDF~pp.~4--5}}.
 \bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki,
-Mixed-state entanglement and distillation, \arx{quant-ph/9801069}.
+Mixed-state entanglement and distillation: is there a ``bound''
+entanglement in nature? \arx{quant-ph/9801069v1}.
+Equation (10) and the local projection argument
+\href{https://arxiv.org/pdf/quant-ph/9801069v1\#page=2}{PDF~p.~2}.
 \bibitem{D} M. Horodecki, P. Horodecki and R. Horodecki, Distillability
-of inseparable quantum systems, \arx{quant-ph/9607009}.
+of inseparable quantum systems, \arx{quant-ph/9607009v2}.
+Two-qubit distillation argument
+\href{https://arxiv.org/pdf/quant-ph/9607009v2\#page=2}{PDF~p.~2}.
 \bibitem{Faisal} I. Faisal, Bound entanglement with negative partial
 transpose exists in every local dimension at least three,
-\arx{2611.34921v2} (preprint, version 2).
+\arx{2611.34921v2}.
+Theorem~1
+\href{https://arxiv.org/pdf/2611.34921v2\#page=2}{\mbox{PDF~pp.~2--3}}, Table~I and Theorem~2(c)
+\href{https://arxiv.org/pdf/2611.34921v2\#page=3}{PDF~p.~3},
+Lemmas 1--3 \href{https://arxiv.org/pdf/2611.34921v2\#page=5}{\mbox{PDF~pp.~5--7}}
+and Sec.~VII~A \href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~15--16}}. For secret key, see Proposition~6
+\href{https://arxiv.org/pdf/2611.34921v2\#page=8}{PDF~p.~8}, its proof and the LOCC argument
+\href{https://arxiv.org/pdf/2611.34921v2\#page=9}{PDF~p.~9}, and Sec.~IX
+\href{https://arxiv.org/pdf/2611.34921v2\#page=19}{PDF~p.~19}.
 \end{thebibliography}
 \end{document}

@@ -48,14 +48,14 @@ pdftitle={Four spins, two zig-zag periods and a change in quantum message dimens
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Four-spin readout in the XXX chain\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Four-spin readout in the XXX chain\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Four spins, two zig-zag periods\\and a change in quantum message dimension}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -83,7 +83,8 @@ We keep model-dependent inversion separate from the sampling problem,
 which makes sense for arbitrary classical tables.
 
 Take the infinite spin-$1/2$ antiferromagnet at zero field in its
-translation- and rotation-invariant ground state, with nearest-neighbour
+ground state invariant under translations, spin rotations and time
+reversal, with nearest-neighbour
 interaction $J\mathbf S_i\cdot\mathbf S_{i+1}$, $J>0$ and
 $\mathbf S=\bm\sigma/2$. In Pauli strings gaps mean identities.
 Define
@@ -96,8 +97,11 @@ Define
  \end{gathered}
 \]
 Write $L=\log2$, $U=\zeta(3)$ and $V=\zeta(5)$. Our inputs are
-the exact correlators of Sakai et al.\ \cite{Sakai}, in Pauli
-normalization:
+the exact correlators of Sakai et al.\ \cite{Sakai}. Multiply their
+(2)--(4) by $-4,4,-4$, respectively, for $a,b,c$, and (17) by $16$
+for $g$. In (20) and (22), $S^\pm=S^x\pm\mathrm i S^y$ gives twice the
+corresponding Cartesian moment by isotropy. Multiplication by $8$ thus
+gives $h$ and $B$ in Pauli normalization. We obtain
 \begin{align}
  3a&=4L-1,\qquad 3b=1-16L+9U,\label{eq:abc}\\
  -6c&=2-72L+148U-112LU-36U^2-125V+200LV,\notag\\
@@ -234,8 +238,9 @@ $\beta\le2$.
 Rescale column $j$ by $w_j$ and row $i$ by $1/d_i$. This preserves
 factor size and makes the matrix row stochastic. Its trace is $\beta$.
 Each diagonal probability is at most the trace of its measurement
-effect, so $\beta$ cannot exceed the dimension. This is the scaled
-trace obstruction of \cite{LW}.
+effect, so $\beta$ cannot exceed the dimension. Equivalently, use
+\cite[Theorem~24 and Definition~25]{LW} on the transpose. The
+sum of its row maxima bounds the trace from above.
 Conversely take a real Gram representation $P_{ij}=v_i\cdot v_j$ in
 $\R^4$ and let $e=\sum w_i v_i/\sqrt\beta$. This is a unit vector.
 Write $v_i=s_i e+r_i$ with $s_i=d_i/\sqrt\beta$ and $r_i\in\R^3$
@@ -272,8 +277,10 @@ the strict quadrilateral inequalities. Choose phases in each column
 so the four complex numbers sum to zero. This is possible by matching
 two triangles along a diagonal. The resulting matrix has rank at most
 three. If its entries are $x_i^\dagger y_j$, the matrices
-$x_ix_i^\dagger$ and $y_jy_j^\dagger$ factor $P$. This use of phases
-is related to \cite{GG}. The ordinary rank bound $4\le d^2$ excludes
+$x_ix_i^\dagger$ and $y_jy_j^\dagger$ factor $P$. This is the
+polygon criterion with equal weights followed by the positive
+semidefinite factorization of \cite[Lemma~4.1 and Proposition~3.3]{GG}.
+The ordinary rank bound $4\le d^2$ excludes
 dimension one. This proves Theorem~\ref{th:angle}.
 
 At $t=0$ one can use signs $i=(-m_2,-m_1)$ and $j=(m_3,m_4)$ and
@@ -381,33 +388,70 @@ columns for the row coefficients and checks \eqref{eq:ball} at the
 listed vertices. These are mathematical checks on an ideal model.
 No experimental samples enter them.
 
-There is a separate arithmetic implication. The rational change of
-variables $(U,V)\mapsto(q,r)$ has determinant $75/8$. If one assumes
-Theorem 1.1 of \cite{OA3}, then $\pi,q,r$ are algebraically independent
-over $\ol{\Q}$. The dependency is indirect. The adelic comparison
-\cite{OA1} uses Theorems A.1 and B.1 of \cite{OA0}. That comparison
-enters \cite{OA2}, whose Theorem 7.3 is used in Section 5 of \cite{OA3}.
-We do not independently certify that chain of preprints. None of the
+\paragraph{Conditional arithmetic consequence.}
+The rational change of variables $(U,V)\mapsto(q,r)$ has determinant
+$75/8$. Assuming \cite[Theorem~1.1]{OA3}, this gives algebraic
+independence of $\pi,q,r$ over $\Q$, hence over $\ol{\Q}$. Indeed, the
+product of the Galois conjugates of a nonzero polynomial relation in a
+finite normal extension would give a nonzero rational relation.
+
+The adelic comparison \cite{OA1} uses Theorems A.1 and B.1 of
+\cite{OA0}. Theorems A.1 and H.1 of \cite{OA1} enter the argument in
+\cite{OA2}, whose Theorem~7.3 is invoked in \cite[Sec.~5.1]{OA3}
+to obtain (5.1). We do not independently certify this chain. None of the
 readout identities or message bounds above assumes it. The assertion
 about odd zeta values alone also gives no joint conclusion with
 $\log2$. Finite-precision measurements cannot certify algebraic
 independence.
 
+\small
 \begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{Sakai} K. Sakai, M. Shiroishi, Y. Nishiyama and M. Takahashi,
 Third neighbor correlators of spin-$1/2$ Heisenberg antiferromagnet,
-\arx{cond-mat/0302564}, Eqs.~(2)--(4), (17), (20), (22).
+\arx{cond-mat/0302564v1}.
+Equations (2)--(4)
+\href{https://arxiv.org/pdf/cond-mat/0302564v1\#page=1}{PDF~p.~1} and (17), (20), (22)
+\href{https://arxiv.org/pdf/cond-mat/0302564v1\#page=3}{PDF~p.~3}.
 \bibitem{BS} F. Brown and O. Schnetz, Proof of the zig-zag conjecture,
-\arx{1208.1890}.
+\arx{1208.1890v2}.
+Theorem~1.1, (1.2)
+\href{https://arxiv.org/pdf/1208.1890v2\#page=2}{PDF~p.~2}.
 \bibitem{FG} H. Fawzi, J. Gouveia, P. A. Parrilo, R. Z. Robinson and
-R. R. Thomas, Positive semidefinite rank, \arx{1407.4095}.
+R. R. Thomas, Positive semidefinite rank, \arx{1407.4095v1}.
+Definition~2.2
+\href{https://arxiv.org/pdf/1407.4095v1\#page=4}{PDF~p.~4} and the Hermitian variant
+\href{https://arxiv.org/pdf/1407.4095v1\#page=6}{PDF~p.~6}.
 \bibitem{LW} T. Lee, Z. Wei and R. de Wolf, Some upper and lower bounds
-on PSD-rank, \arx{1407.4308}.
+on PSD-rank, \arx{1407.4308v1}.
+Definitions 1 and 3
+\href{https://arxiv.org/pdf/1407.4308v1\#page=3}{\mbox{PDF~pp.~3--4}}, Theorem~24 and Definitions 23 and 25
+\href{https://arxiv.org/pdf/1407.4308v1\#page=10}{PDF~p.~10}.
 \bibitem{GG} A. P. Goucha and J. Gouveia, The phaseless rank of a
-matrix, \arx{1909.02417}.
+matrix, \arx{1909.02417v2}.
+Proposition~3.3
+\href{https://arxiv.org/pdf/1909.02417v2\#page=8}{PDF~p.~8}, polygon criterion
+\href{https://arxiv.org/pdf/1909.02417v2\#page=11}{\mbox{PDF~pp.~11--12}}
+and Lemma~4.1 \href{https://arxiv.org/pdf/1909.02417v2\#page=12}{PDF~p.~12}.
 \bibitem{OA0} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}, December 2026 preprint.
+Theorems A.1
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=92}{PDF~p.~92} and B.1
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf\#page=97}{PDF~p.~97}.
 \bibitem{OA1} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{Adelic comparison for tensors and Hodge filtrations}, December 2026 preprint.
+Theorems A.1
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf\#page=6}{PDF~p.~6} and H.1
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf\#page=182}{PDF~p.~182}. See the uses of reference~[34]
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf\#page=23}{PDF~p.~23},
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf\#page=42}{PDF~p.~42} and
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf\#page=46}{PDF~p.~46}.
 \bibitem{OA2} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{Monodromy and algebraic relations among periods}, December 2026 preprint.
+Comparison input from reference~[36]
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#page=3}{PDF~p.~3} and
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#page=32}{\mbox{PDF~pp.~32--33}}. Theorem~7.3
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#page=41}{PDF~p.~41}.
 \bibitem{OA3} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{Algebraic independence of odd zeta values}, December 2026 preprint.
+Theorem~1.1
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf\#page=1}{PDF~p.~1}. See Secs.~5.1--5.2, (5.1) and the proof
+\href{https://raw.githubusercontent.com/openai/math/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf\#page=13}{\mbox{PDF~pp.~13--14}}.
 \end{thebibliography}
 \end{document}

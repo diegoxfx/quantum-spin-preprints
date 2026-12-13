@@ -48,14 +48,14 @@ pdftitle={Exact communication across a spin-chain cut and the value of one extra
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Exact communication across a spin-chain cut\\and the value of one extra bit}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -83,8 +83,8 @@ end. There is a second cut on the ring. For the lower bounds we take
  h_{ij}=\tfrac14\sum_{a=1}^3 \sigma_i^a\sigma_j^a,\qquad
  \omega_\beta(O)=\Tr(O\e^{-\beta H})/\Tr\e^{-\beta H},
 \end{equation}
-where $\sigma^a$ are the Pauli matrices and $\beta$ includes the positive
-exchange constant. At $\beta=\infty$ take the normalized ground-space
+where $\sigma^a$ are the Pauli matrices and $\beta\ge0$ includes the
+positive exchange constant. At $\beta=\infty$ take the normalized ground-space
 projector. A local limit means a subsequential limit of expectations on
 every fixed interval about the cut as $L\to\infty$. No uniqueness assumption
 on this limit is needed.
@@ -127,8 +127,8 @@ The upper bound uses only classical bits. The dependence on precision
 between these bounds is unresolved.
 
 The distinction between rank and probability mass is essential.
-Reflection positivity for spins is well established \cite{JJ,LT}. We
-derive strictness and a quantitative bound uniform in the volume.
+The reflection-positivity statements in \cite{JJ,LT} are non-strict.
+We prove strictness and a quantitative bound uniform in the volume.
 The upper bound uses complex-time locality \cite{PP}, low-frequency
 cuts in polynomial expansions \cite{AKLV,KAA}, and a positive
 factorization argument. A small ordinary rank alone does not provide a
@@ -329,8 +329,8 @@ require no communication.
 
 \section{An exact code at finite temperature}
 \begin{theorem}\label{th:prefix}
-Fix $0<\beta<\infty$. Allow arbitrary nearest-neighbour Hermitian
-interactions of norm at most $h$ on the open chain or ring above. For any
+Fix $0<\beta<\infty$. Take a Gibbs state on the open chain or ring above, with one
+Hermitian interaction per nearest-neighbour bond, each of norm at most $h$. For any
 pair of fixed finite measurements on the two halves, there is an exact
 classical prefix message of length $B$ with
 \[
@@ -495,11 +495,15 @@ index in fixed length for that level. The length is at most
 $A_5\sqrt{l+1}$ including the initial list. Summing the level masses
 proves the tail bound.
 
-For a limit of local readouts, pad each level to its uniform size with
-zero weights. Take a diagonal subsequence for each weight and every
-finite conditional marginal on each side. Consistency is preserved.
-The tail bound prevents loss of mass, and the extension theorem for
-consistent finite laws gives conditional laws on the two half-lines.
+For consistent local readouts apply this construction to growing blocks.
+Pad each level to its uniform size with zero weights and arbitrary
+consistent conditional laws for the unused labels. Compactness of each
+finite probability simplex gives a diagonal subsequence for all weights
+and all finite conditional marginals on either side. Consistency passes
+to the limit. The mass above level $J\ge l_0$ is uniformly bounded by
+$\sum_{l>J} A_2\e^{-l/2}$, which tends to zero. Thus the limiting mixture
+has mass one and the required joint law on every finite block. The
+extension theorem gives conditional laws on the two half-lines.
 This completes the proof of Theorem~\ref{th:prefix}.
 
 \section{The extra bit and the limits of the result}
@@ -518,35 +522,53 @@ Truncate the uncapped code after $b$ bits, padding shorter leaves and
 using arbitrary output on unresolved prefixes. Total variation changes
 by at most $\prob(B>b)$. This proves the upper bound in
 \eqref{eq:bounds} with the exact protocol available for small $n$.
-Conversely, taking $r=\lfloor b/2\rfloor+1\le n$ in the rank obstruction,
-any exact classical prefix message satisfies
+For the tetrahedral Heisenberg law at fixed $0<\beta<\infty$, take
+$r=\lfloor b/2\rfloor+1\le n$ in the rank obstruction. Truncation then
+implies that any exact classical prefix message satisfies
 \[
  \prob(B>b)\ge\tfrac12\exp[-Ar^2\log(r+1)] .
 \]
-In particular a single finite alphabet cannot serve the entire two
-half-line readout exactly, although a countable one of bounded entropy
+In particular a single finite alphabet cannot serve this entire
+two-half-line readout exactly, although a countable one of bounded entropy
 does suffice. These statements do not bound the private computation
 required to sample a conditional law. They give neither a finite moving
 memory for sequential simulation nor a common protocol for measurement
 settings chosen after the message. The finite-temperature upper bound
 has constants that need not remain bounded as $\beta\to\infty$.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{JJ} A. Jaffe and B. Janssens, Characterization of reflection
-positivity: Majoranas and spins, \arx{1506.04197}.
+positivity: Majoranas and spins, \arx{1506.04197v2}.
+Sec.~7.1.1, Proposition~7.1
+\href{https://arxiv.org/pdf/1506.04197v2\#page=28}{PDF~p.~28}.
 \bibitem{LT} B. Lees and L. Taggi, Site-monotonicity properties for
 reflection positive measures with applications to quantum spin systems,
-\arx{2002.12666}.
+\arx{2002.12666v1}.
+Sec.~3.1, discussion before Theorem~3.1
+\href{https://arxiv.org/pdf/2002.12666v1\#page=5}{PDF~p.~5}.
 \bibitem{PP} D. P\'erez-Garc\'ia and A. P\'erez-Hern\'andez,
-Locality estimates for complex time evolution in 1D, \arx{2004.10516}.
+Locality estimates for complex time evolution in 1D, \arx{2004.10516v1}.
+Theorems 2.3 and 3.1
+\href{https://arxiv.org/pdf/2004.10516v1\#page=10}{\mbox{PDF~pp.~10--11}} and
+\href{https://arxiv.org/pdf/2004.10516v1\#page=13}{\mbox{PDF~pp.~13--14}}.
 \bibitem{AKLV} I. Arad, A. Kitaev, Z. Landau and U. Vazirani,
-An area law and sub-exponential algorithm for 1D systems, \arx{1301.1162}.
+An area law and sub-exponential algorithm for 1D systems, \arx{1301.1162v1}.
+Sec.~4, Lemma~4.2
+\href{https://arxiv.org/pdf/1301.1162v1\#page=6}{\mbox{PDF~pp.~6--7}}.
 \bibitem{KAA} T. Kuwahara, A. M. Alhambra and A. Anshu,
 Improved thermal area law and quasi-linear time algorithm for quantum
-Gibbs states, \arx{2007.11174}.
+Gibbs states, \arx{2007.11174v2}.
+Appendix C.3.a, proof of Lemma~17, (C47)--(C48)
+\href{https://arxiv.org/pdf/2007.11174v2\#page=25}{\mbox{PDF~pp.~25--26}}.
 \bibitem{KLE} G. R. Kumar, C. T. Li and A. El Gamal, Exact common
-information, \arx{1402.0062}.
+information, \arx{1402.0062v1}.
+Sec.~II, (1) and Proposition~1
+\href{https://arxiv.org/pdf/1402.0062v1\#page=2}{PDF~p.~2}.
 \bibitem{LW} T. Lee, Z. Wei and R. de Wolf, Some upper and lower
-bounds on PSD-rank, \arx{1407.4308}.
+bounds on PSD-rank, \arx{1407.4308v1}.
+Definitions 1 and 3 and Fact~4
+\href{https://arxiv.org/pdf/1407.4308v1\#page=3}{\mbox{PDF~pp.~3--4}}.
 \end{thebibliography}
 \end{document}

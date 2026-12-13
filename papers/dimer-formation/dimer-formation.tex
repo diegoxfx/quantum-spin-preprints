@@ -48,14 +48,14 @@ pdftitle={Poisson thresholds for the entanglement cost of cold Heisenberg dimers
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Poisson thresholds for cold Heisenberg dimers\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Poisson thresholds for cold Heisenberg dimers\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Poisson thresholds for the entanglement cost\\of cold Heisenberg dimers}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -114,9 +114,11 @@ maximally entangled resource by majorization \cite{Nielsen}.
 The set of bounded Schmidt number is compact in each finite
 dimension by the convex hull description.
 
-Single-shot formation costs have been studied by Buscemi and Datta
-\cite{BD}, and asymptotic costs for a fixed source by Hayden,
-Horodecki and Terhal \cite{HHT}. In \eqref{eq:target} the source
+Buscemi and Datta \cite[Definition~1]{BD} formulate one-shot formation
+using squared fidelity. We use global trace distance throughout and
+make no identification of the two error parameters. Hayden, Horodecki
+and Terhal \cite[Theorem~1]{HHT} study asymptotic costs for a fixed
+source. In \eqref{eq:target} the source
 changes with the block length, and a rate per dimer would not
 resolve the scale of the required budget.
 
@@ -262,9 +264,10 @@ satisfies $f_\tau(1)\le E_\tau(\rho)\le f'_\tau(0)$ by concavity
 and $f_\tau(0)=0$. Its range is $O_j(L)$ independent of the
 dimension, and it cannot increase in expectation under local
 measurements on a pure state by concavity on the untouched
-side. This use of an entropy variation is related to methods
-for two-qubit entanglement of formation \cite{Dong}. We give
-the estimate needed here directly.
+side. For related use of entropy loss after local measurements,
+see \cite[Supplemental Material, (S3)]{Dong}. We prove the estimate
+below directly, independently of the strong superadditivity result
+and the fixed-source cost formula in that preprint.
 
 \begin{lemma}\label{lem:potential}
 At a node with $n$ sites put
@@ -669,18 +672,33 @@ known source parameters. The proof does not require additivity
 of entanglement of formation or any matrix multiplication
 exponent.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{TH} B. M. Terhal and P. Horodecki. A Schmidt number
-for density matrices. \arx{quant-ph/9911117}.
+for density matrices. \arx{quant-ph/9911117v4}.
+Definition~1
+\href{https://arxiv.org/pdf/quant-ph/9911117v4\#page=1}{PDF~p.~1}.
 \bibitem{Nielsen} M. A. Nielsen. Conditions for a class of
-entanglement transformations. \arx{quant-ph/9811053}.
+entanglement transformations. \arx{quant-ph/9811053v2}.
+Theorem~1, (2)
+\href{https://arxiv.org/pdf/quant-ph/9811053v2\#page=1}{PDF~p.~1}.
 \bibitem{BD} F. Buscemi and N. Datta. Entanglement cost in
-practical scenarios. \arx{0906.3698}.
+practical scenarios. \arx{0906.3698v3}.
+Definition~1 and the squared fidelity convention
+\href{https://arxiv.org/pdf/0906.3698v3\#page=2}{PDF~p.~2}.
 \bibitem{HHT} P. M. Hayden, M. Horodecki and B. M. Terhal.
 The asymptotic entanglement cost of preparing a quantum state.
-\arx{quant-ph/0008134}.
+\arx{quant-ph/0008134v1}.
+Theorem~1
+\href{https://arxiv.org/pdf/quant-ph/0008134v1\#page=2}{PDF~p.~2}.
 \bibitem{Dong} D.-D. Dong, X.-K. Song, L. Ye, G. Adesso and D. Wang.
 Entanglement cost of an arbitrary state of two qubits.
 \arx{2611.40180v1}.
+Theorem~1
+\href{https://arxiv.org/pdf/2611.40180v1\#page=1}{PDF~p.~1} and (5)
+\href{https://arxiv.org/pdf/2611.40180v1\#page=2}{PDF~p.~2}. See also the supplement, (S3)
+\href{https://arxiv.org/pdf/2611.40180v1\#page=5}{PDF~p.~5} and the derivative at $p=2$
+\href{https://arxiv.org/pdf/2611.40180v1\#page=6}{PDF~p.~6}.
 \end{thebibliography}
 \end{document}

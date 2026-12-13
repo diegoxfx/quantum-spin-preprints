@@ -48,14 +48,14 @@ pdftitle={The optimal T count for exact two-qubit unitary 4-designs},pdfauthor={
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Optimal T count for two-qubit unitary 4-designs\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Optimal T count for two-qubit unitary 4-designs\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE The optimal T count for exact\\two-qubit unitary 4-designs}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -132,8 +132,10 @@ A second construction, given in Section~\ref{sec:fixed}, uses
 just one intermediate unitary $W$ and two adjustable angles.
 The double-coset approach and the search for a common zero of
 two functions appear in Bannai, Nakata, Okuda and Zhao
-\cite[Examples 9.8, 9.9 and B.5]{Bannai}. We give exact elementary
-angles for the balanced fourth moment. Our optimization concerns
+\cite[Examples 9.8, 9.9 and B.5]{Bannai}. Their Example B.5 reports
+a numerical candidate on PDF p.~33. Our proof uses exact elementary
+angles for the balanced fourth moment and does not require that
+candidate to be an exact zero. Our optimization concerns
 non-Clifford gates in the model above. We make no claim of minimal
 ensemble size, random seed length or physical circuit depth.
 
@@ -407,11 +409,19 @@ $2^5$ after five steps, so the moments have denominator dividing
 $1024$. The program checks the two polynomial identities there
 and the common zero by clearing denominators.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{Bannai} E. Bannai, Y. Nakata, T. Okuda and D. Zhao.
-Explicit construction of exact unitary designs. \arx{2009.11170}.
+Explicit construction of exact unitary designs. \arx{2009.11170v1}.
+Examples 9.8 and 9.9
+\href{https://arxiv.org/pdf/2009.11170v1\#page=21}{PDF~p.~21}. Example B.5 begins on
+\href{https://arxiv.org/pdf/2009.11170v1\#page=32}{PDF~p.~32}, with the numerical candidate on
+\href{https://arxiv.org/pdf/2009.11170v1\#page=33}{PDF~p.~33}.
 \bibitem{Zhu} H. Zhu, R. Kueng, M. Grassl and D. Gross.
 The Clifford group fails gracefully to be a unitary 4-design.
-\arx{1609.08172}.
+\arx{1609.08172v1}.
+Theorem~1
+\href{https://arxiv.org/pdf/1609.08172v1\#page=12}{PDF~p.~12}.
 \end{thebibliography}
 \end{document}

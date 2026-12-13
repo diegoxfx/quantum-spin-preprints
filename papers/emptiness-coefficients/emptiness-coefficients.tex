@@ -48,14 +48,14 @@ pdftitle={Coefficient sums and polynomiality in the XXX emptiness formation prob
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1.1\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Coefficient sums and polynomiality\\in the XXX emptiness formation probability}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -120,8 +120,12 @@ $(n+1)n(n-1)\cdots(n-\ell)$, with leading coefficient
 
 For instance $B_{n,0}=-\binom{n+1}3$ and
 $B_{n,1}=(n+1)n(n-1)(n-2)(25n^2-9n-18)/2160$.
-Equations \eqref{eq:sum} and \eqref{eq:one} give (4.9)--(4.11)
-proposed in \cite{BKS}, using the normalization of their (4.5).
+In the normalization of \cite[(4.5)--(4.6)]{BKS}, the constant term
+in \eqref{eq:sum} gives their (4.9). Setting all nodes equal in
+\eqref{eq:one} and multiplying by $n+1$ gives the individual coefficient
+$B_{n,0}=-\binom{n+1}3$ in their (4.10). The coefficient of $x^p$ in
+\eqref{eq:sum} sums all coefficients of total degree $p$, giving
+their (4.11). In particular, for $p=1$ the sum is $1-n$, as in (4.12).
 In particular the all-zero specialization gives $E_n=1/(n+1)$.
 At $x=1/4$ it gives $2^{-n}$. These are algebraic specializations.
 Physical values of the different $t_k$ are unequal. The statement
@@ -136,13 +140,20 @@ $h_n$ is the sum over partial matchings $M$ of the sites of
 \[
  f_{n,M}(z)\prod_{\{i,j\}\in M}\omega(z_{ij}).
 \]
-The matrix convention is their (2.2), a reordering of entries with
-signs. In this expansion replace the even function $\omega$ by
+We undo the signs and the reordering in their (2.2), taking the
+expectations of $E_{\epsilon,\bar\epsilon}$ as entries with row
+$\epsilon$ and column $\bar\epsilon$. This is the transpose of the
+density matrix in the convention $\langle O\rangle=\Tr(\rho O)$.
+Transposition fixes the all-up entry and the spherical average
+in \eqref{eq:twirl}, since it reflects the $y$ coordinate.
+In this expansion replace the even function $\omega$ by
 \begin{equation}\label{eq:omega}
  \omega_{\bm t}(v)=\tfrac12-2(1-v^2)\sum_{k\ge0}t_k v^{2k}.
 \end{equation}
-The physical specialization follows from \cite[(2.5)]{BJMS}.
-We record the properties needed for the substitution.
+Expansion at zero of \cite[(2.5)]{BJMS} gives the physical specialization.
+Indeed the term at $v^{2k}$ after removing the factor $2(1-v^2)$
+from $\omega-1/2$ is $\sum_{j\ge1}(-1)^j/j^{2k+1}=-\eta(2k+1)$.
+This fixes the sign in the spectral convention of BJMS.
 
 The rational coefficients are unique. One can also see independence
 of the matching products by clearing denominators and choosing a
@@ -153,7 +164,8 @@ the remaining parameters generic. Only this matching survives.
 Its polynomial coefficient would vanish for all these independent
 choices, a contradiction. Thus the rational exchange and first-site
 reduction identities, which do not shift the arguments, hold
-coefficientwise. In matrix language exchange permutes neighboring
+coefficientwise \cite[Proposition~2.1, (2.28), (2.29), (2.32)]{BJMS}.
+In matrix language exchange permutes neighboring
 parameters by conjugation with the checked rational $R$ matrix,
 a scalar multiple of $I+z_{ij}P_{ij}$ up to the choice of direction,
 where $P_{ij}$ swaps the two spins. It is the identity up to a scalar
@@ -172,15 +184,18 @@ this first to even polynomial substitutions and then to formal
 series. At fixed homogeneous order only finitely many coefficients
 are involved because the poles have bounded order.
 
-By \cite[(3.16)--(3.18), (3.25)--(3.28)]{BJMS}, a marked pair
-can be removed first, giving
+To remove an arbitrary marked pair, move it to the first two
+positions by \cite[(3.28)]{BJMS}, keeping the other sites in order.
+Apply (3.25) there, then undo the exchanges by (3.17)--(3.18).
+This gives the insertion for the original pair and yields
 \[
  \partial_{t_k}h_n=-2\sum_{i<j}
  (1-z_{ij}^2)z_{ij}^{2k}X_n^{[i,j]}h_{n-2}(z_{\widehat i,\widehat j};\bm t).
 \]
 Here $X_n^{[i,j]}$ is the BJMS insertion with the remaining tensor
 factors in their inherited order. Its product with
-$\prod_{l\ne i,j}z_{il}z_{jl}$ is polynomial. Scaling $z$ to $\eps z$
+$\prod_{l\ne i,j}z_{il}z_{jl}$ is polynomial by the pole statement
+before (3.19) and Lemma~4.4 of \cite{BJMS}. Scaling $z$ to $\eps z$
 therefore gives pole order at most $2n-4$ for the insertion.
 The smaller matrix is already regular. This proves the homogeneous
 cutoff $k\le n-2$. The degree in $\bm t$ is at most $\lfloor n/2\rfloor$
@@ -189,11 +204,21 @@ the rational exchange factors and polynomial auxiliary traces of
 \cite[(3.1)--(3.10)]{BJMS}, equivalently by interpolation from
 integer-dimensional traces in a rational representation basis.
 
+For completeness, a matching of size $m$ has at most $\binom n2-m$
+simple diagonal factors in its denominator, since matched pairs are
+excluded by (3.30). The monomial $\prod_j t_j^{r_j}$ in the product
+of the $m$ functions in \eqref{eq:omega} requires $p=\sum_j r_j\le m$
+and contributes at least $2\sum_j j r_j$ powers of the common scale.
+To contribute at coincidence one must have
+$2\sum_j j r_j\le\binom n2-m$, hence
+$\sum_j(2j+1)r_j\le\binom n2$. This proves both support restrictions
+in \cite[(4.6)]{BKS} for the expansion used here.
+
 \subsection{Contraction convention for a marked pair}
 For the two observables used here every exchange commutes with the
 observable, so we can put the marked labels $i,j$ first.
-We give the local rules from \cite[(2.2), (2.9), (2.10), (3.13),
-(3.16)]{BJMS} to fix signs and normalization. Work first with generic
+We give the local rules from \cite[(2.2), (2.8)--(2.10), (3.13),
+(3.15)--(3.16)]{BJMS} to fix signs and normalization. Work first with generic
 parameters, specialize the difference $d=z_i-z_j$ to a positive
 integer after cancellation, and use the ordinary auxiliary trace
 in spin $(d-1)/2$ with generators $J_a$.
@@ -749,12 +774,26 @@ times a square with $q\equiv n-1\bmod 2$.
 For $n\ge4$ the term $q=n-3$ is strictly positive after sign correction
 by \eqref{eq:cchange}.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
 \bibitem{BKS} H. E. Boos, V. E. Korepin and F. A. Smirnov,
 Emptiness formation probability and quantum Knizhnik--Zamolodchikov
-equation, \arx{hep-th/0209246}, Section 4.
+equation, \arx{hep-th/0209246v2}.
+Sec.~4, (4.1)
+\href{https://arxiv.org/pdf/hep-th/0209246v2\#page=17}{PDF~p.~17}, (4.5)--(4.7)
+\href{https://arxiv.org/pdf/hep-th/0209246v2\#page=18}{\mbox{PDF~pp.~18--19}} and (4.9)--(4.13)
+\href{https://arxiv.org/pdf/hep-th/0209246v2\#page=19}{PDF~p.~19}.
 \bibitem{BJMS} H. Boos, M. Jimbo, T. Miwa, F. Smirnov and Y. Takeyama,
 A recursion formula for the correlation functions of an inhomogeneous
-XXX model, \arx{hep-th/0405044}, Sections 2--4.
+XXX model, \arx{hep-th/0405044v3}.
+Secs.~2.1--2.2
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=5}{\mbox{PDF~pp.~5--6}}, Proposition~2.1
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=9}{PDF~p.~9}, Secs.~3.1--3.2
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=10}{\mbox{PDF~pp.~10--12}}, Theorems 3.2--3.3 and (3.24)--(3.30)
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=13}{\mbox{PDF~pp.~13--14}}, two-site example
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=15}{PDF~p.~15}, Lemmas 4.3--4.5
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=18}{\mbox{PDF~pp.~18--19}} and proofs of Theorems 3.2--3.3
+\href{https://arxiv.org/pdf/hep-th/0405044v3\#page=21}{\mbox{PDF~pp.~21--22}}.
 \end{thebibliography}
 \end{document}

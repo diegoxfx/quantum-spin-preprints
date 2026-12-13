@@ -34,6 +34,20 @@ A product decomposition and a matching witness locate the full-separability boun
 
 The program checks permutation traces, product weights, interval signs, partial transposes and local filters.
 
+### [Coefficient sums and polynomiality in the XXX emptiness formation probability](papers/emptiness-coefficients/emptiness-coefficients.pdf)
+
+The canonical formal expansion gives coefficient sums proposed by Boos, Korepin and Smirnov. In the normalized emptiness formation probability the linear coefficient of η(2k + 1) is a polynomial of degree exactly 3k + 3 in the block length. The proof treats the eta values as formal variables.
+
+[PDF](papers/emptiness-coefficients/emptiness-coefficients.pdf) · [LaTeX](papers/emptiness-coefficients/emptiness-coefficients.tex)
+
+### [PPT-assisted distillation of Werner states and activation at a common temperature](papers/thermal-activation/thermal-activation.pdf)
+
+A fixed local measurement has an exact fidelity optimum at bounded spectral ratio. The paper also treats unrestricted conditional fidelity, derives a quadratic distillation rate for a family of Gibbs states and proves robustness over a temperature interval. The claim that both inputs separately have zero distillable entanglement depends on the external all-copy premise below.
+
+[PDF](papers/thermal-activation/thermal-activation.pdf) · [LaTeX](papers/thermal-activation/thermal-activation.tex) · [Verification code](papers/thermal-activation/check.py)
+
+The program checks the two activation thresholds, an example with seven purification rounds, the uniform rate bound and the temperature interval with preparation errors.
+
 ## Scope of external results
 
 - Claims about vanishing distillable entanglement or secret key for a specific NPT Werner input use [I. Faisal, version 2, Theorem 2(c) and Proposition 6](https://arxiv.org/pdf/2611.34921v2#page=3). The papers separate this premise from their finite-dimensional proofs.
@@ -49,6 +63,7 @@ For the numerical certificates, use a clean Python 3.12 environment. Run from th
 python -m pip install python-flint==0.9.0
 python papers/four-spin-readout/check.py
 python papers/square-separability/check.py
+python papers/thermal-activation/check.py
 ```
 
 The checks use no network access or external data. They verify the steps specified in each paper. They do not certify the cited literature. For papers with entirely analytic proofs, the source and PDF suffice.

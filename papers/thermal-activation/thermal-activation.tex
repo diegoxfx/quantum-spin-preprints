@@ -1,0 +1,797 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={PPT-assisted distillation of Werner states and activation at a common temperature},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE PPT-assisted distillation of Werner states\\and activation at a common temperature}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a Werner pair supplied with a bipartite resource of positive
+partial transpose (PPT). For a fixed local Bell measurement we optimize
+the conditional singlet fidelity over all PPT resources of bounded
+spectral ratio. We also find the unrestricted conditional optimum
+under local operations and classical communication with PPT assistance,
+prove its strict loss at every finite ratio and determine the
+success--fidelity curve for completely PPT-preserving instruments.
+Two fixed Hamiltonians realize activation at a common temperature.
+For a specified recurrence followed by hashing we give a sharp
+spectral threshold. A family of finite Gibbs states achieves a
+distillation rate of order $p^2$, where $-p$ is the mean swap of
+the Werner input. We certify a temperature interval with a positive
+rate under preparation errors bounded in trace distance.
+Only the assertion of zero unassisted rate for the negative
+partial-transpose input relies on a recent all-copy theorem of Faisal.
+\end{abstract}
+
+\section{Setting and results}
+A laboratory on each side of a bipartite system can perform local
+operations and use two-way classical communication (LOCC). Write
+$\Gamma$ for transpose on the second laboratory in a fixed basis.
+A PPT state satisfies $\sigma^\Gamma\succeq0$. The swap $F$ on
+$\C^d\otimes\C^d$ gives projections $P_\pm=(I\pm F)/2$ of ranks
+$d_\pm=d(d\pm1)/2$. We use
+\begin{equation}\label{eq:werner}
+ \rho_p=s P_+/d_+ +vP_-/d_-,\qquad
+ s=(1-p)/2,\quad v=(1+p)/2,\quad d\ge3,\quad 0<p<1.
+\end{equation}
+Thus $p=-\Tr F\rho_p$. The transpose of $F$ on one side is
+$d\Phi_d$, where $\Phi_d$ projects onto
+$\ket{\phi_d}=d^{-1/2}\sum_j\ket{jj}$. Consequently $\rho_p^\Gamma$
+has eigenvalue $-p/d$ on that line and is positive on its complement.
+
+For one copy, the parties consume a PPT helper $\sigma$ and seek a
+two-qubit output on a branch of probability $q>0$. Its fidelity $f$
+is the expectation of the singlet projector $\Pi_0$. We call
+$\lambda_{\max}(\sigma)/\lambda_{\min}(\sigma)$ the spectral
+ratio, infinite for a singular state. For a Gibbs state it equals
+$\exp(\Delta E/(k_{\rm B}T))$, with $\Delta E$ the full spectral
+width of the Hamiltonian.
+
+Activation by PPT resources and projection onto local maximally
+entangled vectors are established techniques \cite{Eggeling,VW}.
+Our questions concern conditional fidelity, the cost of requiring
+a full-rank helper and the performance of fixed Hamiltonians.
+The optimization uses the symmetries of the input and output,
+as in the PPT bounds and distillation programs of \cite{Rains,Opt}.
+We distinguish the following tasks.
+\begin{itemize}
+\item In Section~\ref{sec:fixed} each side receives a $d$-level system
+and a qubit from the helper. A fixed measurement accepts matching
+labels. Theorem~\ref{th:finite} gives the optimum at every finite
+spectral ratio, without a symmetry assumption on the helper.
+\item Section~\ref{sec:unres} allows arbitrary local processing
+and arbitrary finite helper dimension. It solves the conditional
+problem with no lower constraint on $q$, and a different
+optimization at prescribed $q$ for PPT instruments.
+\item Sections~\ref{sec:thermal}--\ref{sec:robust} give two common-temperature
+realizations for $d=3$, a sharp energy-width threshold for a
+specified purification circuit, and bounds on the optimal
+asymptotic two-way distillable entanglement $E_D$ in Bell pairs
+per independent preparation of both systems.
+\end{itemize}
+We state the external all-copy premise in
+Section~\ref{sec:thermal}. None of the fidelity optima, positive
+rates or upper bounds on joint distillation requires that premise.
+
+\section{A fixed measurement with a spectral budget}\label{sec:fixed}
+The helper supplies a reference system of dimension $d$ and an
+output qubit on each side. The two laboratories measure their
+respective input and reference in the same basis
+$(I\otimes X^j Z^k)\ket{\phi_d}$, where $X\ket i=\ket{i+1\bmod d}$
+and $Z\ket i=\exp(2\pi\ii i/d)\ket i$. Keep the two output qubits
+if the labels agree. For identity labels on both sides, contraction
+with the two maximally entangled vectors gives the unnormalized
+output $d^{-2}\Tr_{\rm ref}[(\rho_p^{\pt}\otimes I)\sigma]$.
+The superscript denotes full transpose. Any other common label
+conjugates $\rho_p^{\pt}$ by identical unitaries on the two
+references and leaves it unchanged. Adding all $d^2$ accepted
+labels gives
+\begin{equation}\label{eq:functionals}
+ q=\Tr[(\rho_p^{\pt}\otimes I)\sigma],\qquad
+ q f=\Tr[(\rho_p^{\pt}\otimes\Pi_0)\sigma].
+\end{equation}
+
+Average independently over identical unitaries on the references
+and identical unitaries on the qubits. This local randomization
+leaves \eqref{eq:functionals} unchanged and preserves PPT and
+$\ell I\preceq\sigma\preceq R\ell I$. By the symmetric and
+antisymmetric decompositions the averaged operator is scalar on
+each of four sectors. Write its eigenvalues up to a common factor as
+\[
+\begin{array}{c|cc}
+ & I-\Pi_0\ \text{(triplet)} & \Pi_0\ \text{(singlet)}\\ \hline
+ P_+ & a & b\\
+ P_- & c & e
+\end{array}
+\qquad
+\begin{gathered}
+ k=(d-1)/(d+1),\quad U=3a-b,\quad V=e-3c,\\
+ n_+=a+b,\quad n_-=c+e,\\
+ W_+=3a+b,\quad W_-=3c+e.
+\end{gathered}
+\]
+Since the swaps on the two factors transpose to $d\Phi_d$ and
+$2\Phi_2$, the four PPT conditions, besides nonnegative weights, are
+\begin{equation}\label{eq:ppt}
+ n_++n_-\ge0,\qquad n_+\ge k n_-,\qquad U\ge V,\qquad U+kV\ge0.
+\end{equation}
+Indeed the two qubit blocks after partial transpose have values
+$n_\pm/2$ off the $\Phi_2$ line and $U/2,-V/2$ on it, before
+combining with the reference projectors. Put $D=sW_++vW_-$. Then
+\begin{equation}\label{eq:four}
+ f-\tfrac12=\frac{vV-sU}{2D},\qquad
+ q=\frac{D}{d_+W_+ +d_-W_-}.
+\end{equation}
+
+\begin{theorem}\label{th:finite}
+For the matching measurement and a PPT helper of spectral ratio
+at most $R$, the maximum fidelity for $1\le R\le3$ is $R/(R+3)$.
+For $R>3$ it is given by \eqref{eq:four} with
+\begin{equation}\label{eq:best}
+ a=\max\left\{1,\frac{d(R-1)-2}{2(d+1)}\right\},\qquad
+ b=3a+3-R,\qquad c=1,\qquad e=R .
+\end{equation}
+In particular $f>1/2$ is possible exactly when $R>3$.
+At $d=3$ and $R=15$ the optimizing weights $(5,3,1,15)$ give
+$q=1/9$ and $f=1/2+p/3$.
+\end{theorem}
+\begin{proof}
+The largest fraction in any one of the two rows for a designated
+Bell vector is at most $R/(R+3)$. For $R\le3$ both rows can take
+triplet value $1$ and singlet value $R$ while satisfying \eqref{eq:ppt}.
+
+For $R>3$, any improvement over $1/2$ requires $V>0$, by
+$U\ge-kV$. Scale to $V=1$, so $U\ge1$, $e=1+3c$ and
+$c\ge x=1/(R-3)$ by $e\le Rc$. Every weight is at least
+$e/R\ge x$. It follows that
+\[
+ W_-\ge1+6x,\qquad n_+\ge\max\{k(1+4x),4x-U\},\qquad
+ W_+=(3n_++U)/2 .
+\]
+Let $D_0$ be the resulting lower bound on $D$ at $U=1$.
+It exceeds $p$ since $v>p$. When $U=1+t$ the bound on $W_+$
+decreases by at most $t$. Hence $D\ge D_0-st$ while the
+numerator $vV-sU=p-st$. For positive numerator the ratio is at most
+$p/D_0$, with equality requiring $t=0$.
+
+Saturate at $U=1$, $c=x$ and
+$n_+=\max\{k(1+4x),4x-1\}$. Recover $a=(n_++1)/4$ and
+$b=(3n_+-1)/4$ and divide all weights by $x$. This gives
+\eqref{eq:best}. For $R\le3+4/d$ one has $a=1$, $b=6-R$.
+Otherwise $b=((d-2)R+3d)/(2(d+1))$.
+In either case $1\le a,b\le R$ and \eqref{eq:ppt} holds.
+The gain is strictly positive.
+\end{proof}
+
+\section{Conditional optimum and the role of full rank}\label{sec:unres}
+An instrument has completely PPT-preserving branches if every
+completely positive branch $\Lambda$ also has
+$\Gamma_{\rm out}\Lambda\Gamma_{\rm in}$ completely positive.
+The sum of the branches is trace preserving. A branch realized by
+LOCC with a PPT resource has this property. Indeed, form its
+unnormalized Choi operator $J$ by supplying a maximally entangled
+pair \emph{within} each laboratory and the shared helper. The initial
+state is PPT across the laboratories, so $J\succeq0$ and $J^\Gamma
+\succeq0$, with the transpose on both the second reference and the
+second output. These are precisely the two complete positivity
+conditions. Our convention is
+$\Lambda(\rho)=\Tr_{\rm ref}[(\rho^{\pt}\otimes I)J]$.
+
+\begin{theorem}\label{th:all}
+The maximum conditional fidelity under PPT-assisted LOCC with
+success probability allowed to be arbitrarily small is
+\begin{equation}\label{eq:infty}
+ f_\infty=\tfrac12+\frac{p(d+1)}{3d-(d-2)p}.
+\end{equation}
+More precisely, this maximum over $q>0$ is achieved at
+$q=q_*/(3d-2)$ by the matching measurement, where
+$q_*=[3d-(d-2)p]/[d(d+1)]$.
+For completely PPT-preserving instruments the optimum at each
+prescribed $0<q\le1$ is
+\begin{equation}\label{eq:trade}
+ f_{\rm PPT}(q)=\tfrac12+
+ \min\left\{\frac{p(d+1)}{3d-(d-2)p},\frac{p}{dq}\right\}.
+\end{equation}
+The latter curve bounds PPT-assisted LOCC from above. We do not
+claim it is attainable by that class at all probabilities.
+\end{theorem}
+\begin{proof}
+Apply the preceding averages to the Choi operator. Equations
+\eqref{eq:ppt} and the fidelity formula in \eqref{eq:four} still
+hold, now with success probability $D$ for the actual scale of $J$.
+Ignoring scale, repeat the proof of Theorem~\ref{th:finite} with
+$x=0$. Equality requires $V=U=1$, $n_+=k$ and $c=0$ after rescaling.
+The weights are proportional to $(d,d-2,0,2d+2)$, and at $V=1$
+one has $W_+=(2d-1)/(d+1)$ and $W_-=1$. This gives
+\eqref{eq:infty}. Normalizing that operator to trace one and using
+it as the helper in \eqref{eq:functionals} gives the stated LOCC
+success probability.
+
+For a PPT instrument fill a failure with $\ket{01}$, of fidelity
+$1/2$. Conjugating the completed channel by the two partial
+transposes gives a channel, so the trace norm of the partially
+transposed state cannot grow. It equals $1+2p/d$ on the input
+and is at least twice the fidelity on the output because
+$\|\Pi_0^\Gamma\|_{\rm op}=1/2$. This gives $q(f-1/2)\le p/d$.
+
+To attain the junction of the two bounds, multiply the optimal
+Choi operator at $V=1$ by $2/d$. Its success effect has values
+$2(2d-1)/(d(d+1))$ and $2/d$ on $P_+,P_-$. These lie in $[0,1]$.
+The partial transpose of the effect has values their half-sum and
+$1$. Its complement is therefore PPT and can be used as a failure
+effect with a product output. This realizes $q_*$ and $f_\infty$.
+Randomly discarding some successes attains the constant part of
+\eqref{eq:trade}. Keeping some failures with output $\ket{01}$
+attains the remaining part.
+\end{proof}
+
+\begin{prop}\label{prop:gap}
+A full-rank PPT helper cannot attain \eqref{eq:infty}, even with
+separable operations. For every fixed finite bound $R$ on the
+spectral ratio of the joint helper there is a strictly positive
+gap depending only on $R,d,p$, irrespective of helper dimension.
+\end{prop}
+\begin{proof}
+Refine the successful operation into products of local Kraus
+operators. Each nonzero contribution has positive probability
+because $\rho_p$ has full rank. The overall fidelity is a weighted
+average. For a single contribution the Choi operator has form
+$(L\otimes M)\sigma(L\otimes M)^\dagger$ by contracting the local
+input legs with the local Choi vectors. Thus its support for a
+full-rank helper is $\operatorname{im}L\otimes\operatorname{im}M$.
+
+We show that no PPT Choi operator with product support can give
+equality. By the proof of Theorem~\ref{th:all}, after averaging,
+$c=0$, $e>0$ and $b/e=(d-2)/(2d+2)>0$. The invariant sector of
+weight $c$ is orthogonal to the whole support by positivity.
+Identify vectors in the two local support spaces with $2$ by $d$
+matrices $A,B$ using the reference basis as the column index.
+Then $A\otimes B$ carries every antisymmetric reference vector
+into the antisymmetric line on the qubits. For some such pair and
+some vector the image is nonzero by $e>0$, forcing both matrices
+to have rank two.
+
+Fix this $A$ and allow any $B$ from the other space. For $z\in\ker A$
+the image of $z\otimes w-w\otimes z$ is $-Aw\otimes Bz$. A nonzero
+product cannot lie in the singlet line. Thus $\ker A\subseteq\ker B$
+and $B=CA$. Surjectivity of $A$ implies that $I\otimes C$ preserves
+the antisymmetric line, forcing $C$ to be scalar. Interchanging the
+roles shows that both local spaces are the same line. Its tensor
+square is symmetric under simultaneous exchange. This excludes the
+symmetric-reference, antisymmetric-qubit sector, contradicting $b>0$.
+
+Normalize one contribution to trace one and call it $Y$. There
+is a positive product operator $S$ with
+\begin{equation}\label{eq:compact}
+ Y^\Gamma\succeq0,\qquad S\preceq Y\preceq RS,\qquad\Tr Y=1.
+\end{equation}
+Use the image of $\lambda_{\min}(\sigma)I$ under the same product
+map and normalization. The feasible pairs form a compact set in
+fixed local dimension $2d$, since positive products of trace
+between $1/R$ and $1$ form a compact set. The fidelity quotient
+is continuous there and every $Y$ has product support. Its maximum
+is strictly below \eqref{eq:infty}. Averaging Kraus contributions
+preserves this uniform gap.
+\end{proof}
+
+Conversely any pair in \eqref{eq:compact} can be implemented up to
+an overall positive probability. Conjugate $Y$ on the support of
+$S$ by its inverse square root and add the identity on the
+orthogonal complement. The complementary projector is separable,
+since the support projects onto a product subspace. This gives
+a PPT operator between $I$ and $RI$. Normalize it, apply the
+rescaled local square roots of $S$ as filters and accept the two
+identity labels in the local measurements. The resulting Choi
+operator is proportional to $Y$. Thus \eqref{eq:compact} gives a
+finite optimization for the filtered problem. Its value at general
+finite $R$ is left open.
+
+\section{Activation at a common temperature}\label{sec:thermal}
+We now fix $d=3$. System A consists of two spin-one particles, one
+per laboratory. System B supplies another such pair and one qubit
+per laboratory. The systems equilibrate independently at temperature
+$T$. Define $u=T_0/T$ with $T_0>0$ fixed. Write all Hamiltonians
+in units of $k_{\rm B}T_0$ and take natural logarithms in energies.
+
+\subsection{First input and the external premise}
+Let
+\[
+ r=1061/518,\qquad H_A=\tfrac12(\log r)F,\qquad
+ p=p(u)=\frac{r^u-2}{r^u+2},\qquad u_0=\frac{\log2}{\log r}.
+\]
+For dimensionless spin-one operators, $F=X+X^2-I$ with
+$X=\mathbf S_1\cdot\mathbf S_2$ \cite{Wang}. Indeed the values of
+$X$ at total spin $0,1,2$ are $-2,-1,1$ and the corresponding
+swap signs are $+,-,+$. The Gibbs weights per vector in the two
+sectors are proportional to $1,r^u$, giving \eqref{eq:werner}.
+At $u=1$,
+\begin{equation}\label{eq:seed}
+ \rho_*=(1579 I-543F)/12582,\qquad p_*=25/2097 .
+\end{equation}
+For $u_0\le u\le1$ the state is a mixture of $\rho_*$ and $\rho_0$,
+the latter obtained by averaging $\ket{01}$ under identical
+unitaries. For $0\le u\le u_0$ it is a mixture of $\rho_0$ and $I/9$.
+
+\paragraph{Single-copy fact.}
+No successful separable operation on $\rho_*$ alone can produce
+an entangled two-qubit state. Indeed a unit vector of Schmidt rank
+at most two has squared overlap at most $2/3$ with $\ket{\phi_3}$,
+by the Schmidt decomposition. Thus its expectation on
+$12582\rho_*^\Gamma$ is at least $1579-2\cdot543>0$.
+Pulling a two-qubit test vector back through each transposed local
+Kraus product preserves the bound on Schmidt rank. All two-qubit
+outputs are PPT and hence separable \cite{HHH}. The same applies
+to any LOCC image of $\rho_*$.
+
+\paragraph{All-copy premise (F).}
+We invoke Faisal \cite[Theorem 2(c)]{Faisal} only for the assertion
+$E_D(\rho_*)=0$. Under (F), $E_D(\rho_p)=0$ throughout
+$0<p\le p_*$ by the mixture above. In particular these NPT states
+are bound entangled. All statements here about the two individual
+rates vanishing simultaneously use (F). The PPT property of B
+implies $E_D(\rho_B)=0$ on its own, since LOCC preserves PPT and
+the overlap of a PPT state with $\Phi_D$ is at most $1/D$.
+
+\subsection{Second input and the common test}
+Let $U$ swap the qutrits of B, $V$ swap its qubits, and
+$\Pi_i$, $0\le i\le3$, be the Bell projections, with singlet first.
+Use positive weights $x_i,y_i$ per vector in the two qutrit sectors
+for each Bell label. At $u=1$ the corresponding energy levels are
+minus their logarithms up to a constant. At other $u$ we denote
+the weights \emph{after} taking the $u$th power by $x_i,y_i$.
+Set $T_+=\sum_i x_i$, $T_-=\sum_i y_i$ and $Z_B=6T_++3T_-$.
+The helper and its partial-transpose eigenvalues are
+\begin{align}
+ \rho_B&=\frac1{Z_B}\sum_i
+ \left(x_i\frac{I+U}{2}+y_i\frac{I-U}{2}\right)\otimes\Pi_i ,
+ \label{eq:B}\\
+ \operatorname{spec}(\rho_B^\Gamma)&=
+ \bigcup_{i=0}^3\left\{
+ \frac{g_i+h_i}{4Z_B}\ \text{(eight times)},\
+ \frac{4g_i-2h_i}{4Z_B}\ \text{(once)}
+ \right\},\qquad
+ \begin{aligned}
+ g_i&=T_+-2x_i,\\ h_i&=T_--2y_i .
+ \end{aligned}\label{eq:eigs}
+\end{align}
+Here the union counts multiplicities. Indeed
+$\Pi_i^\Gamma=I/2-\Pi_{\pi(i)}$ for one permutation $\pi$,
+and $U^\Gamma=3\Phi_3$. The matching measurement gives
+\begin{equation}\label{eq:bell}
+ L=sT_++vT_-,\qquad q=L/Z_B,\qquad f_i=(s x_i+v y_i)/L,\quad f=f_0,
+\end{equation}
+where $f_i$ are the conditional Bell probabilities. For $f>1/2$
+the output has a positive distillation rate \cite{Purify}. Since
+$q>0$, repeated independent trials give $E_D(\rho_p\otimes\rho_B)>0$.
+Moreover B must itself be entangled in this case if $0<p\le p_*$.
+A separable B could be supplied by LOCC at no entanglement cost,
+contradicting the single-copy fact. These conclusions hold
+independently of (F).
+
+\subsection{Two fixed choices of interaction}
+\begin{theorem}\label{th:designs}
+Each of the following choices is PPT precisely for $0\le u\le1$
+among nonnegative $u$. Within that range the matching test $f>1/2$
+succeeds precisely for $u_j<u\le1$, with $u_0<u_j<1$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $H_B=((\log3)V-(\log5)UV)/2$. Then $u_{\rm I}$ solves
+\[
+ r^u(15^u-3)=2(3\cdot5^u-3^u),\qquad
+ 0.98996500<u_{\rm I}<0.98996502 .
+\]
+At $u=1$ this Hamiltonian realizes the ratio-$15$ optimum of
+Theorem~\ref{th:finite}.
+\item For any real $m\ge1$ fix the weights at $u=1$ to be
+\begin{equation}\label{eq:family}
+ x=(2m+1,1,3m,3m),\qquad y=(4m+3,1,1,1).
+\end{equation}
+Then $u_{\rm II}$ solves
+\[
+ r^u\big((4m+3)^u-3\big)
+ =2\big(1+2(3m)^u-(2m+1)^u\big).
+\]
+At $m=4096$ it satisfies $0.97030704<u_{\rm II}<0.97030705$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i) let $a=5^u$, $b=3^u$, $e=ab$. The two rows are
+$(b,a,a,a)$ and $(e,1,1,1)$. In \eqref{eq:eigs} the possibly
+restrictive inequalities are
+$3a-b+3-e=(a+1)(3-b)\ge0$ and $2(a+b)\ge1+e$.
+The latter is $(a-2)(b-2)\le3$ on $[1,5]\times[1,3]$.
+The others follow from $3a-b\ge2$ and positivity.
+For $u>1$ the first inequality fails. By \eqref{eq:bell} the
+test succeeds when the left side of the displayed equation in
+(i) exceeds the right. Equivalently,
+$3/15^u+6/(3r)^u-2/(5r)^u<1$. This sum decreases strictly
+because $3\log(3r)>\log(5r)$.
+
+For (ii) put $a=(2m+1)^u$, $c=(3m)^u$, $e=(4m+3)^u$.
+For $0\le u\le1$ concavity and subadditivity give
+$e+1\le2(2m+2)^u\le2(a+1)$. Likewise $a+e\le2(3m+2)^u\le2c+4$ by
+subadditivity. Together with $c\ge a\ge1$ these give all of
+\eqref{eq:eigs}. In detail, the target requires
+$2c+4\ge a+e$ and $2(1+2c-a)\ge3-e$. For the remaining labels
+$g_i\ge a+1$ and $h_i=e+1$. For $u>1$ strict convexity and superadditivity give
+$2(a+1)<e+1$, violating PPT at either of the last two labels.
+
+Again the left side of (ii) must exceed the right. Write
+$M=r(4m+3)$. Dividing by $M^u$ compares $1$ with
+\[
+ 3/(4m+3)^u+2/M^u+4(3m/M)^u-2((2m+1)/M)^u .
+\]
+This expression decreases strictly since $3m\ge2m+1$ and
+$M(2m+1)>(3m)^2$. In both designs the inequality fails strictly
+at $u_0$ by the strict target PPT inequality $g_0+h_0>0$ there,
+and holds at $1$ by $g_0=-h_0>0$ and $p_*>0$.
+The stated decimal brackets follow by direct endpoint substitution,
+certified in Section~\ref{sec:certificate}.
+\end{proof}
+
+The model includes interactions between internal degrees of freedom
+of B. In particular $UV$ couples two exchanges. Equation~\eqref{eq:B}
+specifies a Hamiltonian through its spectral projections, which
+can be expanded in $U$, the Pauli pairs $XX,YY,ZZ$ and their
+products with $U$. We assume joint local measurements and ideal
+classical coordination. A crossing in Theorem~\ref{th:designs}
+is a threshold for this test only.
+
+\section{From accepted pairs to a rate}\label{sec:rates}
+We count maximally entangled qubit pairs per input product in the
+limit of independent identical preparations and vanishing error.
+The order of the error labels matters for the following protocol.
+Map the target and one other Bell vector to $\Phi^+$ and $\Phi^-$
+by local unitaries. Average the remaining two labels using shared
+randomness and local Clifford operations. Denote the resulting
+distribution by $(a,b,c,c)$ with $a>1/2$ and $0<b\le c$.
+
+\subsection{A specified recurrence}
+Take two accepted pairs. Apply a controlled-NOT locally from the
+first to the second, measure the second in the computational basis
+and keep the first if the outcomes agree. Retain the label order
+between rounds. The two bit errors must coincide and the phase
+bits add modulo two. The success probability and new distribution
+are therefore
+\[
+ K=(a+b)^2+4c^2,\qquad K^{-1}(a^2+b^2,2ab,2c^2,2c^2).
+\]
+This is the bilateral recurrence with fixed error ordering,
+followed below by one-way hashing \cite{Hash,RA}.
+Write $S=a+b$, $\eta=2S-1$, $X=(a-b)/S$, $Y=(1-S)/S$.
+A round squares $X,Y$ and takes $\eta$ to
+$\eta'=2\eta/(1+\eta^2)$. For $n$ rounds let $N=2^n$ and
+\[
+ S_N=\frac1{1+Y^N},\qquad \eta_N=2S_N-1
+      =\tanh(N\operatorname{atanh}\eta).
+\]
+The four final probabilities are $S_N(1\pm X^N)/2$ and two
+copies of $(1-S_N)/2$. At a round the surviving fraction is
+$K/2=\eta/(2\eta')$. Multiply these fractions and apply the
+hashing bound, one minus Shannon entropy in bits. With binary
+entropy $h$ and $[t]_+=\max(t,0)$ the resulting achievable rate
+in the sense of a supremum is
+\begin{equation}\label{eq:yield}
+ \mathcal Y_N=q\,\frac{\eta}{N\eta_N}
+ \left[S_N\left(1-h\left(\frac{1+X^N}2\right)\right)-h(S_N)\right]_+ .
+\end{equation}
+Survivors from all trials are regrouped after each round. For
+fixed parameters and finitely many rounds the law of large numbers
+allows arbitrarily small slack at each regrouping. The input
+sample size goes to infinity after the number of rounds is fixed.
+
+\begin{lemma}\label{lem:threshold}
+Some finite number of rounds gives $\mathcal Y_N>0$ if and only
+if $X^2>Y$, equivalently $(a-b)^2>S(1-S)$.
+\end{lemma}
+\begin{proof}
+For $0\le z\le1$ the expansion of $1-h((1+z)/2)$ in even powers
+has positive coefficients $1/[(2j)(2j-1)\log2]$ for $j\ge1$
+summing to one. The function lies between $z^2/(2\log2)$
+and $z^2$. If $X^2\le Y$, the first term in brackets is at most
+$S_NY^N=1-S_N\le h(S_N)$. Otherwise $h(S_N)=O((N+1)Y^N)$
+is eventually smaller than $S_N X^{2N}/(2\log2)$.
+\end{proof}
+
+\begin{theorem}\label{th:width}
+Fix $d=3$ and $0<p\le p_*$. Allow any PPT helper of local
+dimension six and spectral ratio at most $R$. Use the matching
+measurement, Bell dephasing, a choice of target and smallest
+error, averaging the last two errors, and the fixed recurrence
+and hashing above. There is a choice giving positive
+\eqref{eq:yield} exactly when
+\begin{equation}\label{eq:root}
+ R>3+4m_*(p),\qquad (2pm_*-1)(3+p)(m_*+1)+2=0,\qquad m_*>0 .
+\end{equation}
+The infimal dimensionless energy width for this procedure is
+$\log(2/p)+o(1)$ as $p\downarrow0$.
+\end{theorem}
+\begin{proof}
+We can twirl the helper references, dephase the Bell basis by
+bilateral Pauli operations and swap the last labels randomly.
+These operations preserve the spectral bound and give the same
+data for this procedure by \eqref{eq:functionals}. Write the two
+rows as $(a_\pm,b_\pm,c_\pm,c_\pm)$ and the unnormalized output
+as $(A,B,C,C)$ with $A=sa_++va_-$ and similarly for $B,C$.
+A successful choice needs $\delta=A-B-2C>0$. Indeed the target
+has to exceed $1/2$ for the procedure as defined and the
+Bell-diagonal state is separable if all entries are at most $1/2$.
+
+Let $U=b_++2c_+-a_+$ and $V=a_--b_--2c_-$. From
+\eqref{eq:eigs}, $U\ge V$ and $2U+V\ge0$. Since
+$\delta=vV-sU>0$, we have $V>0$. Scale to $V=1$. Then
+$\delta\le p$ and the minimum weight $\ell$ satisfies
+$R\ell\ge a_-\ge1+3\ell$. Thus $R>3$ and $\ell\ge l=1/(R-3)$.
+The last label in \eqref{eq:eigs} gives
+$2(a_++b_+)\ge a_-+b_-$. Consequently
+\[
+ B\ge l,\qquad D=A+B\ge (s/2+v)(1+4l)=D_0 .
+\]
+Since $B\le C$ and $A>B+2C$, we have $B<D/4$.
+Lemma~\ref{lem:threshold} requires $\delta>2B(1-2B/D)$ by
+clearing the normalization. The right side increases with $B$
+up to $D/4$ and increases with $D$ at fixed $B$. First replace
+$B$ by $l$ and then $D$ by $D_0$. We obtain the necessary
+condition $p>2l(1-2l/D_0)$. Substituting $m=(R-3)/4$ gives
+$(2pm-1)(3+p)(m+1)+2>0$. The polynomial is negative at zero
+and at one in the stated range, and has one positive root.
+For $m>m_*$ divide \eqref{eq:family} by $4m$. At $u=1$ these
+PPT weights give $U=V=1$, $B=l$, $D=D_0$, $B\le C$ and strict
+success. Finally the positive root satisfies $pm_*\to1/2$
+by \eqref{eq:root}.
+\end{proof}
+The threshold concerns a specific processing order. Allowing
+other purification procedures, every $f>1/2$ suffices for
+positive rate \cite{Purify}. Likewise the energy width is a
+spectral constraint and does not measure thermodynamic work.
+
+\subsection{Quadratic scaling of the optimal joint rate}
+Let $\sigma_m$ be \eqref{eq:family} at $u=1$. Here we vary the
+Hamiltonians with $p,m$, setting $H_A=\tfrac12\log(2(1+p)/(1-p))F$
+at $T=T_0$. Directly from \eqref{eq:bell},
+\begin{equation}\label{eq:params}
+\begin{aligned}
+ L&=(6-2p)m+4+2p,\quad Z_B=60m+30,\quad q=L/Z_B,\\
+ a&=\frac{(3+p)(m+1)-1}{L},\qquad b=\frac1L,\qquad c=(1-a-b)/2 .
+\end{aligned}
+\end{equation}
+\begin{theorem}\label{th:rate}
+For $0<p\le p_*$ and $m\ge48/p$,
+\begin{equation}\label{eq:rate}
+ 0.016p^2<E_D(\rho_p\otimes\sigma_m)
+ \le 1-h((1+p)/2)<0.722p^2 .
+\end{equation}
+The middle upper bound applies to every PPT helper.
+At $p=p_*$ and $m=4096$ one has
+\[
+ 2.4779\cdot10^{-6}< E_D(\rho_*\otimes\sigma_{4096})
+ <1.02527\cdot10^{-4}.
+\]
+\end{theorem}
+\begin{proof}
+Compare $\rho_p\otimes\sigma$ to the PPT state
+$\rho_0\otimes\sigma$ for any PPT $\sigma$. Their relative entropy
+in bits is $1-h((1+p)/2)$ because the conditional states in the
+two orthogonal sectors coincide. Use data processing as in relative
+entropy bounds on distillation \cite{Rel}. For $n$ copies perform
+the full protocol, filling any failure with a product, and measure
+overlap with the maximally entangled target of dimension $2^k$.
+The comparison probability is at most $2^{-k}$ by PPT.
+For actual probability $1-\eps$ we get
+\[
+ n[1-h((1+p)/2)]\ge (1-\eps) k-h(\eps).
+\]
+Pass to the vanishing-error limit. By the second derivative the
+single-copy bound is at most $p^2/(2\log2\,(1-p^2))<0.722p^2$.
+
+For the lower bound \eqref{eq:params} gives
+\[
+ q>0.099,\quad \eta=(4pm+2)/L\ge2p/3,\quad
+ X=1-\frac2{(3+p)(m+1)} .
+\]
+For the stated parameters $\eta<0.01$, as follows by dividing
+numerator and denominator by $m$ and using $1/m\le p/48$.
+Take the least power of two $N$ with $z=N\operatorname{atanh}\eta
+\ge1$. Thus $1\le z<2$ and $S_N=(1+\tanh z)/2$. We have
+\[
+ (1-X^N)/2\le\frac N{(3+p)(m+1)}
+ \le\frac z{\eta(3+p)(m+1)}\le z/96 .
+\]
+Using $\eta\operatorname{atanh}\eta\ge\eta^2\ge4p^2/9$ yields
+\[
+ \frac{\mathcal Y_N}{p^2}\ge
+ \frac{0.099\cdot4}{9z\tanh z}
+ [S_N(1-h(z/96))-h(S_N)]>0.016.
+\]
+The last strict inequality is certified over $[1,2]$ in
+Section~\ref{sec:certificate}. For the specific numerical example
+use $N=128$ in \eqref{eq:yield} and the same entropy upper bound.
+\end{proof}
+
+\section{A temperature band with preparation errors}\label{sec:robust}
+Return to the two \emph{fixed} Hamiltonians of
+Section~\ref{sec:thermal}, design (ii) with $m=4096$. Let
+$D_{\rm tr}(\omega,\rho)=\|\omega-\rho\|_1/2$.
+
+\begin{theorem}\label{th:robust}
+Let $0.98\le u\le0.99$ and $\epsilon=10^{-5}$. For any two
+independently supplied states $\omega_A,\omega_B$ with
+$D_{\rm tr}(\omega_i,\rho_i(u))\le\epsilon$ for each $i=A,B$,
+the first is NPT and one-copy undistillable, the second is PPT
+entangled and
+\[
+ E_D(\omega_A\otimes\omega_B)>10^{-7}.
+\]
+Assuming (F), both individual rates vanish. The guarantee uses
+independent repetitions of a fixed product and ideal local processing.
+\end{theorem}
+\begin{proof}
+The interval check in Section~\ref{sec:certificate} gives, for
+the ideal states, with $a=f_0$, $b=f_1$,
+\begin{equation}\label{eq:box}
+\begin{gathered}
+ 0.00475<p<0.00834,\qquad \lambda_{\min}(\rho_B^\Gamma)>0.0000144,\\
+ 0.09966<q<0.09976,\quad a>0.50129,\quad b<0.00005,\qquad
+ T_+T_-/(L Z_B)<0.10 .
+\end{gathered}
+\end{equation}
+A traceless Hermitian error $E$ with trace distance at most
+$\epsilon$ has Hilbert--Schmidt norm at most $\sqrt2\epsilon$
+by separating its positive and negative parts. Partial transpose
+preserves this norm. Thus $\omega_B$ is PPT and $\omega_A$ remains
+NPT since $p/3>\sqrt2\epsilon$. Put $\mu=(p_*-p)/(p_*+1/3)$.
+Then $\rho_A=(1-\mu)\rho_*+\mu I/9$ with $\mu>12\epsilon$.
+Hence $I/9+(\omega_A-\rho_A)/\mu$ lies in the separable
+Hilbert--Schmidt ball of radius $1/\sqrt{72}$ \cite[Corollary 3]{Ball}.
+Consequently $\omega_A$ can be prepared from $\rho_*$ by LOCC.
+This is an existence argument for each state. Its use does not
+require knowledge of the error in the extraction protocol.
+
+Twirl each qutrit pair with $W\otimes W$ for Haar-distributed
+$W\in\mathrm U(3)$, drawing independently for A and B. Dephase the qubits of B in the
+Bell basis and average the last two labels. These local operations
+leave the ideal states unchanged. The sector mass vectors of A
+and B change by at most $\epsilon$ each in total variation.
+For masses $\alpha=(s,v)$ of A and $\pi_{xj}$ of B in sector
+$x\in\{+,-\}$ and label $j$, the joint probability of acceptance
+and label $i$ is $q_i=\sum_x\alpha_x\pi_{xi}/d_x$, with
+$q=\sum_i q_i$. Denote perturbed values by primes.
+
+For $i=0,1$ bound $q'_i-f_i q'$ with ideal $f_i$.
+Changing A alone, the range of the two coefficients of its
+masses in this functional is
+\[
+ \frac{|T_-x_i-T_+y_i|}{L Z_B}\le\frac{T_+T_-}{L Z_B}<0.10 .
+\]
+Changing B next, its coefficients are
+$(\mathbf1_{j=i}-f_i)\alpha'_x/d_x$. Their range is at most
+$\max(s'/6,v'/3)<0.17$. Thus $|q'_i-f_i q'|<0.27\epsilon$.
+By contractivity $q'\ge q-2\epsilon>0.0996$, so the conditional
+probabilities change by less than $0.000028$. We obtain
+$a'>a_0=0.50126$ and $b'<b_0=0.000078$. The output is entangled,
+forcing $\omega_B$ to be entangled by the single-copy fact.
+
+For $N=512$ in \eqref{eq:yield} the perturbed data satisfy
+\[
+ S_N\ge\frac{1}{1+((1-a_0)/a_0)^{512}},\quad
+ X^N\ge(1-2b_0/a_0)^{512},\quad
+ \frac{\eta}{N\eta_N}\ge\frac{2a_0-1}{512}.
+\]
+The bracket increases in $S_N$ and $X^N$ on this domain.
+Substitution gives the asserted lower bound. Bell errors after
+averaging have equal last two entries. The recurrence identity
+and rate formula themselves only require $a'>1/2$ and $a'>b'$,
+so no inference about the order of the smaller errors is needed.
+\end{proof}
+
+\subsection{Finite certificate and interpretation}\label{sec:certificate}
+The accompanying \texttt{check.py} uses Arb real balls at 240-bit
+precision via \texttt{python-flint} 0.9.0. Run it with Python 3.12
+and assertions enabled. All decimal inputs are strings.
+The program checks the two root brackets by opposite endpoint
+signs, evaluates \eqref{eq:params} and \eqref{eq:yield} for the
+specific example, and encloses the lower-bound function of $z$
+in Theorem~\ref{th:rate} on 4096 closed subintervals of $[1,2]$.
+For \eqref{eq:box} it covers the whole temperature band by 16384
+closed subintervals. It divides both rows in \eqref{eq:B} by
+$(3m)^u$ to reduce interval overestimation. The final substitutions
+in Theorem~\ref{th:robust} are checked separately. All comparisons
+must hold for the entire enclosing ball.
+
+At $m=4096$ and $u=1$ the acceptance probability is about $0.09961$
+and the conditional fidelity about $0.50399$. The rate in
+Theorem~\ref{th:rate} counts asymptotically reliable Bell pairs
+after further processing. It gives no finite sample guarantee.
+The stability result concerns input states. It supplies neither
+device-specific tolerances for operations nor laboratory data.
+The external all-copy premise remains separate from the finite
+checks.
+
+\begin{thebibliography}{99}
+\bibitem{Eggeling} T. Eggeling, K. G. H. Vollbrecht, R. F. Werner
+and M. M. Wolf. Distillability via protocols respecting the
+positivity of partial transpose. \arx{quant-ph/0104095}.
+\bibitem{VW} K. G. H. Vollbrecht and M. M. Wolf. Activating NPPT
+distillation with an infinitesimal amount of bound entanglement.
+\arx{quant-ph/0201103}.
+\bibitem{Rains} E. M. Rains. A semidefinite program for distillable
+entanglement. \arx{quant-ph/0008047}.
+\bibitem{Opt} F. Rozp\k{e}dek, T. Schiet, L. P. Thinh, D. Elkouss,
+A. C. Doherty and S. Wehner. Optimizing practical entanglement
+distillation. \arx{1803.10111}.
+\bibitem{Wang} X. Wang, H. Li, Z. Sun and Y.-Q. Li. Entanglement
+in spin-one Heisenberg chains. \arx{quant-ph/0501032}.
+\bibitem{HHH} M. Horodecki, P. Horodecki and R. Horodecki.
+Separability of mixed states. Necessary and sufficient conditions.
+\arx{quant-ph/9605038}.
+\bibitem{Faisal} I. Faisal. Bound entanglement with negative
+partial transpose exists in every local dimension at least three.
+\arx{2611.34921v2}, Theorem 2(c) and Section VII A.
+\bibitem{Purify} C. H. Bennett, G. Brassard, S. Popescu, B. Schumacher,
+J. A. Smolin and W. K. Wootters. Purification of noisy entanglement
+and faithful teleportation via noisy channels. \arx{quant-ph/9511027}.
+\bibitem{Hash} C. H. Bennett, D. P. DiVincenzo, J. A. Smolin and
+W. K. Wootters. Mixed state entanglement and quantum error correction.
+\arx{quant-ph/9604024}.
+\bibitem{RA} K. S. Ranade and G. Alber. Asymptotic correctability
+of Bell-diagonal quantum states and maximum tolerable bit error
+rates. \arx{quant-ph/0510041}.
+\bibitem{Rel} E. M. Rains. An improved bound on distillable
+entanglement. \arx{quant-ph/9809082}.
+\bibitem{Ball} L. Gurvits and H. Barnum. Largest separable balls
+around the maximally mixed bipartite quantum state.
+\arx{quant-ph/0204159}.
+\end{thebibliography}
+\end{document}

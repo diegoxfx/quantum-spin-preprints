@@ -1,0 +1,760 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Coefficient sums and polynomiality in the XXX emptiness formation probability},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\newcommand{\prob}{\mathbb P}
+\pagestyle{myheadings}
+\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1\quad}
+\title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Coefficient sums and polynomiality\\in the XXX emptiness formation probability}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work presented here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 12 December 2026 \quad $\cdot$ \quad Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We treat the odd alternating zeta values in the partial-matching
+expansion of Boos, Jimbo, Miwa, Smirnov and Takeyama as formal
+variables. Setting all of them equal turns the full homogeneous
+density matrix into a spherical average of tensor powers of a
+single two by two matrix. This gives the coefficient sums proposed
+by Boos, Korepin and Smirnov. We also determine the inhomogeneous
+linear coefficient of $\eta(1)$. More generally, in the normalized
+emptiness formation probability on $n$ sites the linear coefficient
+of $\eta(2k+1)$ is a polynomial in $n$ of degree exactly $3k+3$.
+We give its leading coefficient, forced zeros and a rational formula
+for all its values. The results concern the specified formal
+expansion and require no arithmetic independence conjecture.
+\end{abstract}
+
+\section{Statement and normalization}
+The emptiness formation probability of the zero-field, spin-$1/2$
+antiferromagnetic XXX chain is the ground-state expectation of
+$(\ket{\uparrow}\bra{\uparrow})^{\otimes n}$ on consecutive sites.
+We use the inhomogeneous density-matrix expansion of
+Boos, Jimbo, Miwa, Smirnov and Takeyama (BJMS) \cite{BJMS}.
+The formal version is specified in Section~\ref{sec:formal}. The
+parameters $t_k$ specialize physically to the Dirichlet eta values
+$\eta(2k+1)$, where $\eta(s)=\sum_{j\ge1}(-1)^{j-1}/j^s$.
+In particular $t_0$ specializes to $\log 2$. Denote the matrix by
+$R_n(z;\bm t)$, where $z$ denotes spectral parameters, and its
+all-up entry by $E_n(z;\bm t)$. Suppress $z$ when all nodes are zero.
+Write $x^{\overline a}$ and $x^{\underline a}$ for rising and falling
+factorials, respectively, with the empty value equal to one.
+
+\begin{theorem}\label{th:results}
+For the canonical BJMS expansion the following identities hold for
+$n\ge1$ and $k\ge0$.
+\begin{enumerate}[label=(\alph*)]
+\item If all $t_k=x$, put $r^2=1-4x$. Then
+\begin{align}
+ R_n(x,x,\ldots)&=\int_{S^2}
+  \left(\frac{I+r\,u\cdot\bm\sigma}{2}\right)^{\otimes n}
+       \frac{\dd\Omega(u)}{4\pi},\label{eq:twirl}\\
+ (n+1)E_n(x,x,\ldots)&=\sum_{j=0}^{\lfloor n/2\rfloor}
+                         (-x)^j\binom{n-j}j .\label{eq:sum}
+\end{align}
+The integral is polynomial in $x$ and independent of the square root.
+\item The inhomogeneous derivative at the formal origin is
+\begin{equation}\label{eq:one}
+ \left.\partial_{t_0} E_n(z;\bm t)\right|_{\bm t=0}
+ =-\frac{n(n-1)}6+\frac{2}{n(n+1)}\sum_{i<j}(z_i-z_j)^2 .
+\end{equation}
+\item Set $B_{n,k}=(n+1)\left.\partial_{t_k}E_n(\bm t)\right|_{\bm t=0}$
+and $\ell=k+1$. For $n\ge2$, $B_{n,k}$ is a rational polynomial
+in $n$ of degree $3\ell$, divisible by
+$(n+1)n(n-1)\cdots(n-\ell)$, with leading coefficient
+\begin{equation}\label{eq:lead}
+ [n^{3\ell}]B_{n,\ell-1}
+ =\frac{(-1)^\ell}{2\,3^\ell\ell!}
+   \frac{(\ell+\tfrac12)^{\overline{\ell-1}}}{\ell^{\overline\ell}} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For instance $B_{n,0}=-\binom{n+1}3$ and
+$B_{n,1}=(n+1)n(n-1)(n-2)(25n^2-9n-18)/2160$.
+Equations \eqref{eq:sum} and \eqref{eq:one} give (4.9)--(4.11)
+proposed in \cite{BKS}, using the normalization of their (4.5).
+In particular the all-zero specialization gives $E_n=1/(n+1)$.
+At $x=1/4$ it gives $2^{-n}$. These are algebraic specializations.
+Physical values of the different $t_k$ are unequal. The statement
+concerns coefficients in a fixed representation, without asserting
+historical priority or uniqueness among all expressions for real
+numbers.
+
+\section{The expansion used in the proof}\label{sec:formal}
+We recall the inputs from \cite[Theorems 3.2 and 3.3]{BJMS}, using
+their spectral convention. With $z_{ij}=z_i-z_j$, their vector
+$h_n$ is the sum over partial matchings $M$ of the sites of
+\[
+ f_{n,M}(z)\prod_{\{i,j\}\in M}\omega(z_{ij}).
+\]
+The matrix convention is their (2.2), a reordering of entries with
+signs. In this expansion replace the even function $\omega$ by
+\begin{equation}\label{eq:omega}
+ \omega_{\bm t}(v)=\tfrac12-2(1-v^2)\sum_{k\ge0}t_k v^{2k}.
+\end{equation}
+The physical specialization follows from \cite[(2.5)]{BJMS}.
+We record the properties needed for the substitution.
+
+The rational coefficients are unique. One can also see independence
+of the matching products by clearing denominators and choosing a
+maximal matching with nonzero polynomial coefficient in a putative
+relation. Take simultaneous residues in its disjoint differences at
+arbitrary integers at least two, simple poles of $\omega$, keeping
+the remaining parameters generic. Only this matching survives.
+Its polynomial coefficient would vanish for all these independent
+choices, a contradiction. Thus the rational exchange and first-site
+reduction identities, which do not shift the arguments, hold
+coefficientwise. In matrix language exchange permutes neighboring
+parameters by conjugation with the checked rational $R$ matrix,
+a scalar multiple of $I+z_{ij}P_{ij}$ up to the choice of direction,
+where $P_{ij}$ swaps the two spins. It is the identity up to a scalar
+at coincidence. The matrix is invariant under simultaneous rotations
+and partial trace on the first site gives $R_{n-1}$.
+We do not transfer a difference equation shifting $\omega$ by one.
+
+The coefficients have at most simple diagonal poles and are regular
+at infinity in each parameter separately \cite[(3.29)--(3.30)]{BJMS}.
+On a neighboring diagonal the residue of a simple pole changes sign
+on exchange, whereas conjugation there acts trivially. The residue
+therefore vanishes. Transport by adjacent exchanges proves the
+same on any diagonal at a generic point. Equivalently the common
+numerator is divisible by every distinct Vandermonde factor. Apply
+this first to even polynomial substitutions and then to formal
+series. At fixed homogeneous order only finitely many coefficients
+are involved because the poles have bounded order.
+
+By \cite[(3.16)--(3.18), (3.25)--(3.28)]{BJMS}, a marked pair
+can be removed first, giving
+\[
+ \partial_{t_k}h_n=-2\sum_{i<j}
+ (1-z_{ij}^2)z_{ij}^{2k}X_n^{[i,j]}h_{n-2}(z_{\widehat i,\widehat j};\bm t).
+\]
+Here $X_n^{[i,j]}$ is the BJMS insertion with the remaining tensor
+factors in their inherited order. Its product with
+$\prod_{l\ne i,j}z_{il}z_{jl}$ is polynomial. Scaling $z$ to $\eps z$
+therefore gives pole order at most $2n-4$ for the insertion.
+The smaller matrix is already regular. This proves the homogeneous
+cutoff $k\le n-2$. The degree in $\bm t$ is at most $\lfloor n/2\rfloor$
+by counting pairs. The coefficients are rational over $\Q$ by
+the rational exchange factors and polynomial auxiliary traces of
+\cite[(3.1)--(3.10)]{BJMS}, equivalently by interpolation from
+integer-dimensional traces in a rational representation basis.
+
+\subsection{Contraction convention for a marked pair}
+For the two observables used here every exchange commutes with the
+observable, so we can put the marked labels $i,j$ first.
+We give the local rules from \cite[(2.2), (2.9), (2.10), (3.13),
+(3.16)]{BJMS} to fix signs and normalization. Work first with generic
+parameters, specialize the difference $d=z_i-z_j$ to a positive
+integer after cancellation, and use the ordinary auxiliary trace
+in spin $(d-1)/2$ with generators $J_a$.
+For each physical and barred pair use the identification
+$Q\mapsto(Q\otimes I)s^{(1)}$, with
+$s^{(1)}=\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}$.
+A barred Pauli acts on the right with the opposite sign.
+The simultaneous spin reversal in (2.2) is immaterial by invariance.
+The sign ratio between sizes $n$ and $n-2$ cancels the minus in
+\[
+ s^{(2)}_{(i,\bar i),(j,\bar j)}
+ =-\tfrac12\sum_a \sigma_i^a\sigma_j^a
+         s^{(1)}_{i,\bar i}s^{(1)}_{j,\bar j}.
+\]
+Thus the marked pair starts with $\frac12\sum_a\sigma_i^a\sigma_j^a$.
+For every site $l$ other than $i$, with $c_l=(z_i+z_j)/2-z_l$,
+the two factors acting on the physical left and right are
+$c_l+1/2+\bm\sigma\cdot\mathbf J$ and
+$c_l-1/2-\bm\sigma\cdot\mathbf J$, respectively. In the auxiliary
+trace the barred factors precede the physical factors, in opposite
+site orders, with the two $j$ factors outermost. The denominator is
+$d(d^2-1)\prod_{l\ne i,j}z_{il}z_{jl}$. These rules refer to the
+insertion alone, before the derivative factor. The evaluations at
+integer nodes below are evaluations of rational continuations after
+transport. They never require inversion of a singular exchange matrix.
+
+\section{Constant specialization}
+Putting all $t_k=x$ in \eqref{eq:omega} makes $\omega=w=1/2-2x$
+constant. The matrix is now polynomial in the nodes and bounded as
+each node separately tends to infinity with the others generic.
+Thus it is constant. Exchange implies permutation invariance.
+Together with rotation invariance and reduction, this determines
+all Pauli components by induction except possibly the term with a
+Pauli on every site. That term is a symmetric invariant tensor on
+$\R^3$, determined by its homogeneous radial polynomial. It vanishes
+for odd $n$. For even $n$ it suffices to prove
+\[
+ H_n(w)=\langle Z^{\otimes n}\rangle_w=(2w)^{n/2}/(n+1).
+\]
+The cases of zero and one site initialize the induction.
+
+Take $m=n-2$, $r^2=2w$ and differentiate in $w$, marking a pair.
+Choose distinct integral nodes, scale them by a large positive integer
+$T$, and order each pair so $d=T(z_i-z_j)>0$. In normalized trace
+the rescaled auxiliary spin $2\mathbf J/d$ tends in fixed moments
+to a uniform unit vector $v$ on $S^2$. Its commutators are
+$O(d^{-1})$, the norms are bounded and the $z$ component converges
+in moments by Riemann sums on $[-1,1]$. Rotation and polarization
+give symmetrized moments, and the commutator bound removes
+symmetrization. Only fixed-length products enter this limit.
+
+Set $\Pi_\pm=(I\pm v\cdot\bm\sigma)/2$. At the marked site $j$ the
+two factors divided by $d$ tend to $\Pi_+,\Pi_-$. The normalized
+trace conversion and these two factors cancel $d(d^2-1)$ in the
+limit. The two marked contractions give
+\[
+ \tfrac12\sum_a\Tr(Z\sigma^a)\Tr(Z\Pi_+\sigma^a\Pi_-)
+   =1-v_z^2 .
+\]
+On a spectator site $l$ the limiting operation is conjugation by
+$M_l=z_{il}\Pi_++z_{jl}\Pi_-$: the other factor swaps the projectors
+and division by $z_{il}z_{jl}$ produces the inverse. The smaller
+matrix is a spherical average by induction with direction $u$
+independent of $v$. Put
+\[
+ \xi=v_z,\quad \eta=u\cdot v,\quad
+ a=\xi\eta,\quad b=\tfrac12\sqrt{(1-\xi^2)(1-\eta^2)}\,\e^{\ii\theta},
+ \quad c=\ol b,\quad R_l=z_{il}/z_{jl}.
+\]
+Here $\xi,\eta$ are independently uniform on $[-1,1]$ and $\theta$
+is an independent uniform azimuth. In the eigenbasis of $v\cdot\bm\sigma$
+the off-diagonal elements scale by $R_l$ and its inverse.
+The spectator trace with $Z$ is $r(a+bR_l+c/R_l)$.
+Interchanging $i,j$ swaps $b,c$ under the average, hence
+\begin{equation}\label{eq:sumder}
+ H_n'(w)=\frac{r^m}{2}\E\left[(1-\xi^2)
+   \sum_{i\ne j}\prod_{l\ne i,j}(a+bR_l+c/R_l)\right].
+\end{equation}
+
+Write $A=a+b+c$, $D=z_i-z_j$. A factor is
+$A+bD/(z_j-z_l)-cD/(z_i-z_l)$.
+Group $p$ sites choosing the $b$ term with $j$ into a set $J$ and
+$q$ choosing the $c$ term with $i$ into a disjoint set $I$.
+For each fixed pair of sets double Lagrange interpolation gives
+\[
+ \sum_{i\in I,j\in J}\frac{(z_i-z_j)^{p+q}}{
+ \prod_{l\in I\setminus\{i\}}(z_i-z_l)
+ \prod_{l\in J\setminus\{j\}}(z_j-z_l)}
+ =[X^qY^p](X-Y)^{p+q}=(-1)^p\binom{p+q}p .
+\]
+Counting the sets now gives the ordered-pair sum as
+\[
+ n!\sum_{p+q\le m}\frac{(-1)^{p+q}\binom{p+q}p}
+ {(m-p-q)!(p+1)!(q+1)!}\,A^{m-p-q}b^p c^q.
+\]
+The azimuthal average keeps equal powers of $b,c$. For $(bc)^h$
+the binomial sum
+\[
+ \sum_{p,q=0}^h(-1)^{p+q}\binom{p+q}p
+        \binom{h+1}{p+1}\binom{h+1}{q+1}=h+1
+\]
+follows from $\binom{p+q}p=\sum_k\binom pk\binom qk$ and
+$\sum_p(-1)^p\binom{h+1}{p+1}\binom pk=(-1)^k$ for $0\le k\le h$,
+by extracting powers of $t$ in $(1-(-t)^{h+1})/(1+t)$.
+The average of the ordered sum is therefore
+\[
+ n!\sum_{h\le m/2}\frac{a^{m-2h}(bc)^h}{(m-2h)!h!(h+1)!}
+ =n(n-1)\E_Y(\xi\eta+\sqrt{1-\xi^2}\sqrt{1-\eta^2}Y)^m ,
+\]
+where $Y$ is a coordinate of a uniform vector on $S^3$.
+Indeed $\E Y^{2h}=(2h)!/[4^h h!(h+1)!]$ by beta integration.
+The measure $(1-\xi^2)\dd\xi/2$ has mass $2/3$ and normalizes to
+the first-coordinate law on $S^4$. Conditional on $\xi$, the other
+coordinates are uniform on the sphere of radius $\sqrt{1-\xi^2}$.
+For fixed $\eta$ the expression raised to $m$ is thus a unit-direction
+projection with moment $3/[(m+1)(m+3)]$ for even $m$. Substitution
+into \eqref{eq:sumder} gives
+$H_n'(w)=n(2w)^{(n-2)/2}/(n+1)$.
+At $w=0$ the empty matching gives $I/2^n$ and $H_n(0)=0$ for $n>0$.
+This proves \eqref{eq:twirl}. The all-up element is the integral
+of $((1+r u_z)/2)^n$. With $A_\pm=(1\pm r)/2$, its value times
+$n+1$ is $(A_+^{n+1}-A_-^{n+1})/(A_+-A_-)$ by continuity.
+The recurrence $A_\pm^2=A_\pm-x$ gives \eqref{eq:sum}.
+
+\section{One marked pair at the formal origin}\label{sec:pair}
+At $\bm t=0$, equation \eqref{eq:twirl} gives the invariant average
+of pure tensor powers $\ket u^{\otimes m}$ on the spectators,
+independent of the nodes. For $d=z_i-z_j>0$ integral let
+$K=(d-1)/2-J_z$ with eigenbasis $\ket l$, $0\le l<d$.
+Then $J_-\ket l=\sqrt{(l+1)(d-1-l)}\ket{l+1}$, with the last
+vector sent to zero, and $J_-J_+=K(d-K)$. Put
+$p=|u_+|^2$, $\alpha=u_-/u_+$, $|\alpha|^2=(1-p)/p$.
+Here $p$ is uniform on $[0,1]$ and the phase cancels by axial rotation.
+Let $U=\exp(\alpha J_-)$ and
+\[
+ \mathcal L=U\prod_{l\ne i,j}(I-K/z_{il})U^{-1},\qquad
+ \mathcal R=(U^\dagger)^{-1}\prod_{l\ne i,j}(I+K/z_{jl})U^\dagger .
+\]
+The contribution to $\partial_{t_k} E_n|_0$ of the unordered pair is
+\begin{equation}\label{eq:insert}
+ d^{2k}\mathcal F_{ij},\qquad
+ \mathcal F_{ij}=\frac2d\int_0^1 p^m
+      \Tr_d[K(d-K)\mathcal R\mathcal L]\,\dd p .
+\end{equation}
+Indeed, in Section~\ref{sec:formal} the two projected spectator factors
+become $u_+(z_{il}-K+\alpha J_-)$ and
+$\ol{u_+}(z_{jl}+K-\ol\alpha J_+)$. Conjugating $K$ by $U$
+gives $K-\alpha J_-$. At the marked site $i$ the up projection selects
+the $z$ Pauli. At $j$ we have $c_j=d/2$. For $Y=\mathcal R\mathcal L$
+the remaining trace is
+$\frac12\Tr_d[KY(d-K)+J_+YJ_-]=\Tr_d[K(d-K)Y]$.
+The factor $-2(1-d^2)$ cancels $d^2-1$ before specialization, so
+the formula also applies to $d=1$.
+
+\subsection{Two node sets}
+For $k=0$ the sum $F_n(z)=\sum_{i<j}\mathcal F_{ij}$ is a symmetric
+polynomial in differences by regularity and exchange.
+It has degree at most two. Indeed, under a common scaling of generic
+nodes the insertion is bounded. Its $2(n-1)$ linear factors have
+auxiliary trace of total degree at most $2n-1$ by
+\cite[(3.10)]{BJMS}, equal to the denominator degree. The derivative
+factor adds at most two. Thus $F_n=A+B\sum_{i<j}z_{ij}^2$.
+
+At $z=(1,2,\ldots,n)$ every integer between the endpoints of each
+pair is occupied. Both diagonal products in $\mathcal L,\mathcal R$
+before conjugation are $P_0=\ket0\bra0$. Their conjugated product
+$\mathcal R\mathcal L$ is proportional to $P_0$ by triangularity.
+Hence $F_n=0$. Now use $(1,\ldots,n-1,n+1)$. Only pairs from $n+1$
+to $n+1-d$, $2\le d\le n$, can contribute. The two diagonal products
+are now $P_0+aP_1,P_0+bP_{d-1}$, respectively, with
+\[
+ a=\frac{d}{n(d-1)},\qquad b=(-1)^{d-2}\binom{n-1}{d-1}.
+\]
+These follow by evaluating at the missing node $n$ in the two
+products. Only diagonal entry $11$ contributes to the weighted trace.
+It equals
+$ab\bra1\e^{-\ol\alpha J_+}\ket{d-1}
+ \bra{d-1}\e^{\alpha J_-}\ket1
+ =ab(-1)^{d-2}(d-1)|\alpha|^{2(d-2)}$.
+Using $\int_0^1p^m|\alpha|^{2(d-2)}\dd p=(n-d)!(d-2)!/(n-1)!$
+and the trace weight $d-1$, each pair contributes $2/n$.
+The sum of squared differences starts at $n^2(n^2-1)/12$ and
+increases by $n^2-1$. These two evaluations give \eqref{eq:one}.
+
+\section{A spectral formula for all linear coefficients}
+We detail the argument for the polynomial dependence on $n$. In this
+section $t$ is an auxiliary variable unrelated to the formal $t_k$.
+Set $m=n-2$, $h=1/d$, $t=h^2$, $w(u)=u(1-u)$ and
+$\delta_h f(u)=(f(u+h)-f(u))/h$. Define bilinear forms
+\begin{align*}
+ C_h(f,g)&=h\sum_{a=1}^{d-1}w(ah)f(ah)g(ah),\\
+ D_{r,h}(f,g)&=h\sum_{a=1}^{d-1}\prod_{j=0}^r w((a+j)h)
+       (\delta_h^r f)(ah)(\delta_h^r g)(ah),\\
+ G_h&=\sum_{r=0}^m\frac{(m-r)!}{(m+1)!\,r!}D_{r,h}.
+\end{align*}
+Initially use integers $d>n$. Normalized sums extend by power sums.
+Here $C_0(f,g)=\int_0^1 wfg$.
+
+\subsection{Confluence at zero}
+For an ordered pair $x=z_i,y=z_j$ write
+$Q(T)=\prod_i(T-z_i)$ and $P(T)=Q(T)/((T-x)(T-y))$.
+The diagonal numerators in \eqref{eq:insert} are $f(a)=P(x-a)$,
+$g(a)=P(y+a)$. The $(a+r,a)$ entry of $U f(K) U^{-1}$ is
+\[
+ \frac{(-\alpha)^r}{r!}\Delta^r f(a)
+ \sqrt{\prod_{j=1}^r(a+j)(d-a-j)},\qquad
+ \Delta f(a)=f(a+1)-f(a).
+\]
+This follows by expanding both exponentials. The transposed entry
+for the other factor uses $g,\ol\alpha$. Multiply by $a(d-a)$
+and integrate using $\int_0^1 p^m|\alpha|^{2r}\dd p=r!(m-r)!/(m+1)!$.
+Write $N(x,y)$ for this integrated trace divided by $d$, before
+division by $P(x)P(y)$. It is polynomial by the power-sum formula,
+with the zero endpoint included. For terms near the last index the
+vanishing factor in the product implements the upper cutoff.
+The unordered pair is symmetric by exchange. The factor two is
+absorbed by summing ordered pairs, giving summands
+$-d^{2k+2}N(x,y)/(Q'(x)Q'(y))$.
+These are rational identities by continuation from infinitely many
+positive integer differences with other parameters generic.
+
+For free $x,y$ replace $P$ by the polynomial part in $T$ of
+$Q(T)/((T-x)(T-y))$. It coincides at distinct roots. The factor
+$d^{2k+2}$ permits including the diagonal with value zero.
+Double Lagrange interpolation at confluence extracts
+$[x^{n-1}y^{n-1}]$ of the numerator with $Q(T)=T^n$.
+Indeed $\sum_i z_i^j/Q'(z_i)$ is zero below degree $n-1$, one at
+that degree and homogeneous of positive degree above it.
+
+Putting $u=a/d$ now gives $f(a)=d^{-2}F_x(u)$, where
+\[
+ F_x(u)=\frac{(1-u)x^n+uy^n-((1-u)x+uy)^n}{w(u)}
+\]
+and $F_y$ interchanges $x,y$. The $r+1$ weights contribute
+$d^{2r+2}$ and the two differences $d^{-4-2r}$, so
+$N=d^{-2}G_h(F_x,F_y)$. In $d^{2k}G_h(F_x,F_y)$ only the term
+$h^{2\ell}$ has total degree $2n-2$, leaving the factor $d^{-2}$.
+The polynomial nature in $h^2$ is proved below.
+
+Let $b_i^n(u)=\binom ni u^i(1-u)^{n-i}$. In $wF_x$ the coefficient
+of $b_i^n$ is $(1-i/n)x^n+(i/n)y^n-x^{n-i}y^i$.
+For $wF_y$ interchange $x,y$. Expanding in $y/x$,
+\[
+ [x^{n-1}y^{n-1}]\frac{x^{2n-j}y^j}{(x-y)^2}=(n-j)_+ .
+\]
+Applying this to the product of coefficients of indices $i,j$
+gives $ij/n-\min(i,j)$. Including the minus sign yields
+\begin{equation}\label{eq:Kn}
+ B_{n,\ell-1}=(n+1)[t^\ell]G_h(K_n),\quad
+ K_n(u,v)=\frac{\sum_{i,j=0}^n b_i^n(u)b_j^n(v)(\min(i,j)-ij/n)}
+                   {w(u)w(v)} .
+\end{equation}
+A bilinear form acts on $f(u)g(v)$ by evaluation at $(f,g)$ and
+extends by linearity.
+
+\subsection{Two orthogonal bases}
+For $p\ge1$ put $\lambda_p=p(p+1)$, $\tau_p=2p+1$,
+$W_p=\tau_p\lambda_p$, $L_p(u)=P_p(2u-1)$ with $P_p$ Legendre,
+and $\phi_p=L_p'$. Then $(w\phi_p)'=-\lambda_p L_p$ and
+$C_0(\phi_p,\phi_q)=(\lambda_p/\tau_p)\delta_{pq}$.
+The discrete mixed difference of $\min(i,j)-ij/n$ is
+$\delta_{ij}-1/n$. Thus the mixed derivative of $w(u)w(v)K_n$
+is $n^2\sum_{i=0}^{n-1} b_i^{n-1}(u)b_i^{n-1}(v)-n$.
+The integral operator with kernel given by this sum of products
+preserves degree and is symmetric, hence diagonal in $L_p$.
+Its eigenvalue is
+$\alpha_p=(n-1)!^2/[(n+p)!(n-1-p)!]$, since integration against
+$v^p$ gives $(n-1)!\sum_i(i+1)^{\overline p}b_i^{n-1}(u)/(n+p)!$.
+The constant cancels. Integrating twice from zero gives
+\[
+ K_n(u,v)=\sum_{p=1}^{n-1}
+ \frac{n^2\tau_p\alpha_p}{\lambda_p^2}\phi_p(u)\phi_p(v).
+\]
+
+Let $\psi_p$ be orthogonal for $C_h$ with the same leading term as
+$\phi_p$. With $\nabla_h f=(f(u)-f(u-h))/h$ and
+$w_r(u)=\prod_{j=0}^r w(u+jh)$, summation by parts gives
+\[
+ D_{r,h}(f,g)=C_h(f,T_rg),\qquad
+ T_rg=\frac{(-1)^r}{w}\nabla_h^r(w_r\delta_h^r g).
+\]
+The weight factors kill the boundary terms and each numerator term
+is divisible by $w$. The symmetric degree-preserving operator acts on
+$\psi_p$ by $(p-1)^{\underline r}(p+2)^{\overline r}$, by leading
+terms. In particular
+\begin{equation}\label{eq:lambda}
+ \Lambda_h=T_1+2=-\nabla_h\delta_h(w\,\cdot)=
+ \sum_{a\ge0}\frac{2t^a}{(2a+2)!}\partial_u^{2a}\Lambda_0,\qquad
+ \Lambda_h\psi_p=\lambda_p\psi_p .
+\end{equation}
+The distinct eigenvalues give $\psi_p$ polynomial in $t$ by triangular
+solution, with constant term $\phi_p$. Summing the eigenvalues with
+the weights of $G_h$ gives
+$\mu_p=(n+p)!(n-p-1)!/[(n+1)!(n-1)!]$.
+Indeed multiplication by $(m+1)!/(m-p+1)!$ reduces that sum to
+$\sum_r\binom{p-1}r(p+2)^{\overline r}
+ (m-p+2)^{\overline{p-1-r}}$, the rising factorial binomial identity.
+
+Furthermore $C_h(\psi_p,\psi_p)=(\lambda_p/\tau_p)\rho_p$ with
+$\rho_p=\prod_{i=1}^p(1-i^2t)$. Compare $D_{p-1,h}(\psi_p,\psi_p)$
+to its limit. The difference of order $p-1$ is constant and independent
+of $h$. The sum of the weights including $h$ equals
+$h^{2p+1}(p!)^2\binom{d+p}{2p+1}$ by binomial convolution. Its ratio
+to its limit is $\rho_p$. This also proves polynomiality of the forms
+on the required polynomial space by triangular change of basis.
+
+Expand $\phi_p=\sum_{q\le p}c_{pq}\psi_q$, with $c_{pp}=1$.
+Only equal parities occur by reflection in $1/2$. For $p>q$ of the
+same parity set $H(p,q)=c_{pq}/(\lambda_p\tau_q)$ and
+$M_p=\binom{2n-1}{n-1-p}$. From
+$n^2\alpha_p\mu_p=n/(n+1)$, $\mu_q/\mu_p=M_p/M_q$
+and \eqref{eq:Kn} we obtain the rational formula
+\begin{equation}\label{eq:spectral}
+ \frac{B_{n,\ell-1}}n=[t^\ell]\left\{
+ \sum_{p=1}^{n-1}\frac{\rho_p}{\lambda_p}
+ +\sum_{q=1}^{n-1}W_q\rho_q
+ \sum_{\substack{q<p<n\\p\equiv q\ (2)}}
+ \tau_p\frac{M_p}{M_q}H(p,q)^2\right\}.
+\end{equation}
+By \eqref{eq:lambda}, $\deg_t c_{pq}\le(p-q)/2$. No degree exceeds
+$n-1$ in \eqref{eq:spectral}.
+
+\section{Polynomiality and degree}
+Write $S_\ell(p,q)=[t^\ell]W_q\rho_q H(p,q)^2$ on the indices of
+the inner sum. We first establish two properties.
+
+\subsection{Reflection in the lower index}
+$S_\ell$ is polynomial in $\lambda_p,q$ and odd under $q\mapsto-q-1$.
+To prove this, apply Euler--Maclaurin to the polynomial sum for
+$C_h$ at equal parity:
+\[
+ C_h(\phi_p,\phi_q)=\frac{\lambda_p}{\tau_p}\delta_{pq}
+                 +\lambda_p\lambda_q E(\lambda_p,\lambda_q).
+\]
+Each coefficient of $E$ in $t$ is polynomial and the constant is zero.
+Indeed the endpoint derivatives of $w\phi_p\phi_q$ are related by
+reflection. Rodrigues' formula gives
+$L_p^{(j)}(1)=\prod_{i=0}^{j-1}(\lambda_p-i(i+1))/j!$ for $j\ge1$.
+Inserting the triangular expansion in the Gram matrix and separating
+the last term gives, for $p\ge q$ of equal parity,
+\begin{align}
+ X(p,q)&=E(\lambda_p,\lambda_q)-
+ \sum_{\substack{1\le j<q\\ j\equiv q\ (2)}}W_j
+   \frac{X(p,j)X(q,j)}{\rho_j},\label{eq:tri}\\
+ \rho_q&=1+W_qX(q,q),\qquad X(p,q)=\rho_qH(p,q)\quad(p>q).\notag
+\end{align}
+
+Induct on formal order in $t$. We prove polynomiality of $X$ in
+$\lambda_p,q$ and invariance of $X(p,j)X(p',j)/\rho_j$ under
+$j\mapsto-j-1$. Since $X$ starts at order one, the sum at a given
+order uses only previous information. Its summand is then a polynomial
+$U(j)$ odd in $j+1/2$ and zero at $j=0$, with $\lambda_p,\lambda_q$
+held fixed. Write $U(j)=V(\lambda_{j+1})-V(\lambda_{j-1})$ for a
+polynomial $V$ by triangularity in odd degrees. The sum telescopes to
+$V(\lambda_{q-1})-V(0)$ for either parity since
+$V(\lambda_1)=V(\lambda_{-1})=V(0)$. Under $q\mapsto-q-1$ the sum
+increases by $U(q)$. Thus at the order under consideration
+\[
+ X(p,-q-1)=X(p,q)-W_q\frac{X(p,q)X(q,q)}{\rho_q}
+           =\frac{X(p,q)}{\rho_q},\qquad
+ \rho_{-q-1}=1/\rho_q .
+\]
+These formulas refer to polynomial continuation of \eqref{eq:tri}.
+They close the induction for the product. Multiplication by $W_q$
+proves the claimed oddness and $S_\ell(p,0)=S_\ell(p,-1)=0$.
+
+\subsection{Degree at fixed distance}
+For $r\ge1$, $S_\ell(q+2r,q)$ has degree at most $3\ell-3$ in $q$.
+Its coefficient there is
+\begin{equation}\label{eq:near}
+ L_\ell^*(r)=\frac{(-1)^\ell}{2\cdot3^\ell}
+ \sum_{\substack{a,b\ge1,\ c\ge0\\a+b+c=\ell}}
+ \frac{\binom{r-1}{a-1}\binom{r-1}{b-1}}{a!\,b!\,c!}.
+\end{equation}
+Indeed, let $\beta_{pj}^{(a)}$ be the coefficient of $\phi_j$ in
+$\partial_u^{2a}\phi_p$. By orthogonality and integration by parts,
+$L'_p=2\sum_{0\le j<p,\ p-j\ {\rm odd}}\tau_j L_j$.
+Thus $\beta_{pj}^{(1)}=2\tau_j(\lambda_p-\lambda_j)$ for $1\le j<p$
+of the same parity. For $p=q+2r$ with fixed $r$, iteration gives
+$\beta_{pj}^{(a)}=O(q^{2a})$ for $q\le j<p$. By \eqref{eq:lambda},
+\begin{equation}\label{eq:cchange}
+ (\lambda_q-\lambda_p)c_{pq}=\lambda_p
+ \sum_{a\ge1}\frac{2t^a}{(2a+2)!}
+     \sum_{q\le j<p}\beta_{pj}^{(a)}c_{jq}
+\end{equation}
+with opposite parities omitted. Inductively $[t^s]c_{q+2r,q}=O(q^{3s})$,
+since after division the term at $a$ is $O(q^{1+2a+3(s-a)})$.
+Only $a=1$ affects the leading coefficient $C_s(r)$ of $q^{3s}$.
+Expanding the factors in \eqref{eq:cchange} gives
+$C_0(r)=\delta_{r0}$, $C_s(0)=0$ for $s>0$, and
+\[
+ C_s(r)=-\frac1{3r}\sum_{j=0}^{r-1}(r-j)C_{s-1}(j)
+ =\frac{(-1)^s}{3^s s!}\binom{r-1}{s-1}\qquad(s,r\ge1).
+\]
+The last equality is binomial summation. Division by $\lambda_p\tau_q$
+reduces the degree by three and divides the leading term by two.
+Also $\log\rho_q=-\sum_{j\ge1}t^j\sum_{i=1}^q i^{2j}/j$,
+so $[t^c]\rho_q$ has degree $3c$ with leading coefficient
+$(-1)^c/(3^c c!)$. Only repeated use of $j=1$ attains this degree.
+Combining the factors proves \eqref{eq:near}.
+
+\subsection{A binomial transform}
+Define $A_s(p,q)=\prod_{i=1}^s(\lambda_p-\lambda_{q+2i})$.
+For integers $n>s+1$, $0\le q<n$, we claim
+\begin{equation}\label{eq:transform}
+ T_s(n,q):=\sum_{\substack{q<p<n\\p\equiv q\ (2)}}
+ \tau_p\frac{M_p}{M_q}A_s(p,q)
+ =\frac{s!\,(n-q-1)^{\underline{2s+2}}}{2(n-1)^{\underline{s+1}}}.
+\end{equation}
+On polynomials of degree at most $s$ use the operator
+\[
+ (\mathcal D_n R)(\lambda_p)=
+ \frac{(n+p)(n+p-1)R(\lambda_{p-1})
+ -(n-p-1)(n-p-2)R(\lambda_{p+1})}{2p+1}.
+\]
+Reflection in $p=-1/2$ and leading terms give a triangular matrix
+in $\lambda_p$ with diagonal $2(n-1-j)$ in degree $j$. Solve
+$\mathcal D_n R=A_s$. Telescoping with $M_{p+2}/M_p$ gives
+$T_s=(n-q-1)(n-q-2)R(\lambda_{q+1})$. Each entry of the adjugate
+has degree at most $2s$ in $n$. Thus $(n-1)^{\underline{s+1}}T_s$
+is polynomial in $n,q$ of degree at most $2s+2$ in $n$.
+For $q>s$ it vanishes at $n=q+1,\ldots,q+2s+2$ because $A_s$
+kills the first $s$ possible terms. At $n=q+2s+3$ only $p=n-1$
+survives and the sum equals
+\[
+ \frac{(2n-1)\prod_{j=1}^s2j(2n-1-2j)}{\binom{2n-1}{2s+2}}
+ =\frac{s!(2s+2)!}{2(n-1)^{\underline{s+1}}}.
+\]
+This proves \eqref{eq:transform} for infinitely many $q$ and hence
+by polynomial identity in the stated domain.
+
+\subsection{Small sizes and cancellation of poles}
+A large-$n$ interpolation alone would not prove the statement at all
+positive integers. By reflection we can treat each separable term
+$A(q)P(\lambda_p)$ in $S_\ell$, where $A(-q-1)=-A(q)$ and $A(0)=0$.
+For clarity, take the coefficients of the individual powers of
+$\lambda_p$ to do so. Write $Y(n,q)$ for the sum in
+\eqref{eq:transform} with $P(\lambda_p)$ in place of $A_s$,
+continued using $P=\sum_s D_s(q) A_s$ with polynomial $D_s$ by
+monic triangularity. It is polynomial in $q$, rational in $n$, with
+at most simple poles at positive integers $N$.
+Separating the first summand gives the rational identity
+\[
+ (n+q)(n+q-1)Y(n,q-2)
+ =(n-q)(n-q+1)\big(\tau_q P(\lambda_q)+Y(n,q)\big).
+\]
+It holds initially for sufficiently large integers with $n>q\ge2$.
+The residue $R(q)$ at $n=N$ satisfies the homogeneous equation, so
+$R(q)=C\prod_{j=1-N}^{N}(q+j)$. Indeed the product solves it and
+the ratio would be a period-two rational function, necessarily
+constant. Thus $R$ is even in $q+1/2$ and vanishes at $0\le q<N$.
+
+For these $q$, the finite part of $Y$ at $N$ equals the original
+sum at $N$ \emph{minus} $R'(q)$. For $s+1<N$ this is immediate
+termwise from \eqref{eq:transform}. For $s+1\ge N$ the original
+sum for $A_s$ is zero and the numerator of \eqref{eq:transform}
+vanishes. Its finite part comes from differentiating the numerator
+in $n$, equivalently the negative derivative in $q$ of that factorial.
+A derivative of $D_s(q)$ multiplies zero. This proves the correction.
+
+Now $F(n)=\sum_{q=0}^{n-1}A(q)R(q)$, continued by power sums, is
+even in $n$ since its summand is odd in $q+1/2$. Also $F(N)=0$.
+The pole term contributes $F(n)/(n-N)$, regular at $N$ with value
+\[
+ F'(N)=\sum_{q=0}^{N-1}(AR)'(q)=\sum_{q=0}^{N-1}A(q)R'(q)
+\]
+by differentiating the polynomial difference equation and using
+$F'(0)=0$. This cancels the finite-part correction. The continued
+outer sum is polynomial and reproduces the original sum for every
+$n\ge1$.
+
+\subsection{Degree bound and zeros}
+Expand $S_\ell=\sum_s D_s(q) A_s(p,q)$, now including the outer
+coefficient in $D_s$. Successive evaluation at $p=q+2,q+4,\ldots$
+and \eqref{eq:near} give $\deg D_s\le3\ell-3-s$.
+At $p=q+2s+2$ the factor $A_s$ has degree $s$ in $q$, earlier
+terms already obey the bound and later ones vanish. The order of
+$n\sum_{q=0}^{n-1}D_s(q)T_s(n,q)$ is therefore at most
+$n^{1+(3\ell-3-s)+(2s+2)+1-(s+1)}=n^{3\ell}$.
+For the diagonal of \eqref{eq:spectral},
+$[t^\ell]\rho_p$ is divisible by $\lambda_p$ since its positive
+power sums vanish at $p=0,-1$. Its degree is $3\ell$, giving the
+same bound after division, summation and multiplication by $n$.
+
+At $n=1,\ldots,\ell$ the coefficient is zero by degree in $t$.
+At zero use the factor $n$ and regularity. At $n=-1$ the outer
+sum vanishes by $A(-1)=0$ in the separated representation.
+The diagonal sum starting at $p=1$ there is minus the sum of its
+summands at $p=-1,0$. These are opposite, since
+\[
+ \frac{\rho_{-p-1}-1}{\lambda_{-p-1}}
+ =-\frac{\rho_p-1}{\rho_p\lambda_p},\qquad \rho_0=1
+\]
+as formal series with polynomial continuation at the removable zeros.
+This proves the claimed factors.
+
+\section{Leading coefficient}
+Let $d_s=[q^{3\ell-3-s}]D_s(q)$, interpreted as zero for a negative
+degree. At $p=q+2r$ the top term of $A_s$ is
+$(4q)^s(r-1)^{\underline s}$, so
+$L_\ell^*(r)=\sum_s d_s4^s(r-1)^{\underline s}$.
+In $n\sum_q D_s(q)T_s(n,q)$ the contribution to $n^{3\ell}$ is
+the integral on $[0,1]$ of
+$\frac12 s!d_s x^{3\ell-3-s}(1-x)^{2s+2}$ by the leading term of
+power sums. Put $y=((1-x)/(1+x))^2$. The sum of these integrands
+equals $2x^{3\ell-2}\sum_{r\ge1}L_\ell^*(r)y^r$, by
+$\sum_{r\ge1}(r-1)^{\underline s}y^r=s!(y/(1-y))^{s+1}$.
+This rewrites a finite sum for $0<x<1$.
+
+The diagonal contributes $(-1)^\ell x^{3\ell-2}/(3^\ell\ell!)$.
+Combining with \eqref{eq:near} gives
+\[
+ [n^{3\ell}]B_{n,\ell-1}=
+ \frac{(-1)^\ell}{3^\ell\ell!}\int_0^1 x^{3\ell-2}
+                \sum_{r\ge0}b_\ell(r)y^r\,\dd x ,
+\quad
+ b_\ell(r)=[u^rv^r](1+u+v)^\ell(1+u)^{r-1}(1+v)^{r-1}.
+\]
+Indeed $b_\ell(0)=1$ and multinomial expansion gives the two binomial
+factors of \eqref{eq:near} for $r\ge1$.
+Applying $[u^r](1+u)^{r-1}F(u)=[z^r]F(z/(1-z))$, checked on monomials,
+to both variables yields
+\[
+ \sum_{r\ge0}b_\ell(r)y^r
+ =(1-y)^\ell\sum_{r\ge0}\binom{r+\ell-1}{r}^{\!2}y^r
+ =P_{\ell-1}\left(\frac{1+y}{1-y}\right).
+\]
+For the last identity write one binomial as $[z^m](1+z)^{r+m}$
+with $m=\ell-1$. Summing gives
+$[z^m](1+z)^m(1-yz/(1-y))^{-m-1}
+=\sum_{j=0}^m\binom mj\binom{m+j}j (y/(1-y))^j$,
+the Taylor expansion of $L_m(1+y/(1-y))$.
+
+Finally $(1+y)/(1-y)=(x+x^{-1})/2$. Factoring the Legendre generating
+function as $(1-xz)^{-1/2}(1-z/x)^{-1/2}$ gives
+\begin{align*}
+ \int_0^1 x^{3\ell-2}P_{\ell-1}\left(\frac{x+x^{-1}}2\right)\dd x
+ &=\frac12\sum_{j=0}^{\ell-1}
+ \frac{(1/2)^{\overline j}(1/2)^{\overline{\ell-1-j}}}
+ {j!(\ell-1-j)!(\ell+j)}\\
+ &=\frac12\frac{(\ell+1/2)^{\overline{\ell-1}}}{\ell^{\overline\ell}} .
+\end{align*}
+The last sum is the partial fraction expansion of
+$(z+1/2)^{\overline{\ell-1}}/z^{\overline\ell}$ at $z=\ell$,
+times $1/2$. It is positive. This proves \eqref{eq:lead} and the
+exact degree, completing Theorem~\ref{th:results}.
+
+As a check on the endpoint of each row, \eqref{eq:spectral} implies
+$(-1)^{n-1}B_{n,n-2}\ge ((n-1)!)^2/(n-1)$.
+Only $p=n-1$ can contribute there. The diagonal gives the displayed
+bound, and each remaining term has the leading sign of $\rho_q$
+times a square with $q\equiv n-1\bmod 2$.
+For $n\ge4$ the term $q=n-3$ is strictly positive after sign correction
+by \eqref{eq:cchange}.
+
+\begin{thebibliography}{9}
+\bibitem{BKS} H. E. Boos, V. E. Korepin and F. A. Smirnov,
+Emptiness formation probability and quantum Knizhnik--Zamolodchikov
+equation, \arx{hep-th/0209246}, Section 4.
+\bibitem{BJMS} H. Boos, M. Jimbo, T. Miwa, F. Smirnov and Y. Takeyama,
+A recursion formula for the correlation functions of an inhomogeneous
+XXX model, \arx{hep-th/0405044}, Sections 2--4.
+\end{thebibliography}
+\end{document}

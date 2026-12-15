@@ -1,0 +1,163 @@
+\section{The binary readout bound}\label{sec:binary}
+Each lab is $\C^2\otimes\C^d$. The first factor labels two orthogonal
+sectors, and the second will be called the shield. Measure the first
+factor in the computational basis. Write $i,j\in\{0,1\}$ for the
+outcomes and use $\rho_{ij,kl}$ for the corresponding shield blocks.
+The raw bit in either lab may be complemented. Assume
+\begin{equation}
+ [\rho,Z_A Z_B]=0 .                                                   \label{eq:parity}
+\end{equation}
+Here $Z_A,Z_B$ act on the sector labels. The sign of $Z_A Z_B$
+distinguishes equal labels from unequal ones. Define
+\[
+ q_d=\frac{\sqrt d}{1+\sqrt d},\qquad p_d=1-q_d,\qquad C_d=1-h_2(q_d).
+\]
+
+\begin{theorem}\label{th:binary}
+Among PPT states satisfying \eqref{eq:parity}, the maximum of $\pa$ is
+$C_d$. More precisely, orient the labels so that
+$a b\ge c e$, where
+$(a,b,c,e)=(p_{00},p_{11},p_{01},p_{10})$ are the outcome probabilities.
+Set $f=\norm{\rho_{00,11}}_1$. If $c e=0$ the rate is zero. Otherwise
+\begin{equation}
+ \pa\le 1-h_2\left(\frac{L}{1+L}\right),\qquad
+ L=\max\{1,f/\sqrt{c e}\}\le\sqrt d .                               \label{eq:state-upper}
+\end{equation}
+The bound in terms of $f$ holds also without PPT when $ce>0$.
+\end{theorem}
+
+\begin{lemma}\label{lem:block}
+For a PPT input, $f\le\sqrt{d c e}$.
+\end{lemma}
+\begin{proof}
+Write $\gamma$ for transpose on Bob's shield alone.
+With $A=\rho_{01,01}$, $B=\rho_{10,10}$, and $X=\rho_{00,11}$, a
+principal block of the partial transpose gives
+$X^\gamma=\sqrt{A^\gamma}K\sqrt{B^\gamma}$ with $K$ a contraction.
+This follows by a Schur complement, adding a positive scalar to the
+diagonal blocks and taking a limit if necessary. For any unitary $V$,
+Hilbert--Schmidt Cauchy--Schwarz gives
+\[
+ |\Tr VX|^2=|\Tr V^\gamma X^\gamma|^2
+ \le e\,\Tr A\,\big((V^\gamma)^\dagger V^\gamma\big)^\gamma ,
+\]
+where the final trace covers the product of the two operators.
+Let $V_{ij}$ be blocks indexed by the transposed factor. The $ab$ block
+of the last operator is $\sum_s V_{bs}^\dagger V_{as}$. Its expectation
+on a list $(x_a)$ is at most
+$\sum_{a,b,s}\norm{V_{bs}x_a}^2=d\sum_a\norm{x_a}^2$,
+by $2\operatorname{Re}\la v,w\ra\le\norm v^2+\norm w^2$ and unitarity.
+Maximizing over $V$ gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:odds}
+If a positive binary table has cross-product ratio
+$P_{00}P_{11}/(P_{01}P_{10})=L^2\ge1$, its mutual information is
+at most $1-h_2(L/(1+L))$.
+\end{lemma}
+\begin{proof}
+Use nats in this proof. The conditional probabilities of a one in
+the second variable are $p=\sigma(x)$ and $r=\sigma(y)$, with
+$\sigma(t)=(1+\ee^{-t})^{-1}$ and $y-x=2\ln L$. Equality of the
+endpoints is trivial. For $x<y$, first maximize over the input bias.
+The optimal output probability $q$ is interior. Differentiating the
+entropy of the output minus the average row entropy gives
+\[
+ z=\ln\frac q{1-q}
+   =\frac{\int_x^y u w(u)\,\dd u}{\int_x^y w(u)\,\dd u},\qquad
+ w=\sigma' .
+\]
+By complementing both variables we may take $x+y\ge0$. Then $|x|\le|y|$
+and $z\le(x+y)/2$ by comparing reflected points about the midpoint
+using the even, radially decreasing function $w$. Translate both
+endpoints to the right. The derivative of the optimized information has
+the sign of
+\[
+ \frac{(y-z)w(y)}{r-q}-\frac{(z-x)w(x)}{q-p}.
+\]
+Indeed the two optimizing input weights are $(r-q)/(r-p)$ and
+$(q-p)/(r-p)$, and their derivatives cancel by stationarity.
+For either endpoint $u$ the corresponding positive term is
+\[
+ \frac{|u-z|\cosh(z/2)}
+ {2\sinh(|u-z|/2)\cosh(u/2)} .
+\]
+This decreases in both $|u-z|$ and $|u|$ for fixed $z$. The derivative
+is thus nonpositive. At the centered channel the uniform input
+maximizes the information, giving the stated value after conversion to bits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:binary}, upper bound]
+Let $E_{ij}$ be the subnormalized conditional states of Eve.
+Writing a purification in the four outcome sectors, the root fidelity
+$\norm{\sqrt{E_{00}}\sqrt{E_{11}}}_1$ equals $f$: the two coefficient
+matrices have cross product $X$ on the shield, and polar decomposition
+removes their outer isometries. Likewise \eqref{eq:parity} implies that
+Eve's two parity supports are orthogonal. She may read the parity first.
+
+On the matching sector she can measure so that the resulting masses
+$a_i,b_i$ satisfy $\sum_i\sqrt{a_i b_i}=f$ \cite[Sec.~II]{fc}.
+For completeness, for positive definite $A_0=E_{00}$, $B_0=E_{11}$,
+measure in the eigenbasis of the positive solution
+$T=A_0^{-1/2}(\sqrt{A_0}B_0\sqrt{A_0})^{1/2}A_0^{-1/2}$ of
+$T A_0 T=B_0$. The sum is $\Tr A_0 T$. Approximation and compactness
+of the unitary group give the singular case. If $ce=0$, PPT forces
+$f=0$, so Eve distinguishes the matches perfectly and the other
+sector has at most one outcome.
+
+For $ce>0$, mix that measurement with the one-outcome measurement,
+using disjoint labels for the two choices. This gives any sum between
+$f$ and $\sqrt{ab}$. Choose $F=\max\{f,\sqrt{ce}\}$. On a mismatch
+output label $i$ with probability $\sqrt{a_i b_i}/F$ independently of
+the bit and then forget the parity. Each resulting table is either
+deterministic or has ratio $F^2/(ce)$. Lemma~\ref{lem:odds} bounds the
+conditional mutual information given Eve's classical label.
+
+To see why this bounds even interactive discussion, measure Eve this
+way independently on every copy. Include all independent local coins
+in the two private records. Condition on Eve's labels and the messages
+already sent. Revealing a function of one record decreases the conditional
+mutual information between the records by the information that the
+message provides about the other record. Local processing at the end
+also cannot increase it. For $\ell$ final bits and vanishing error,
+uniformity and secrecy give conditional entropy $\ell-o(\ell)-o(1)$
+on Alice's side, and agreement bounds the conditional entropy given
+Bob's output by $o(\ell)+o(1)$ by Fano's inequality. The initial
+budget is additive. This proves \eqref{eq:state-upper}.
+Lemma~\ref{lem:block} gives the dimension bound.
+\end{proof}
+
+\subsection{The known attaining family}\label{sec:star}
+Let $K$ be a complex Hadamard matrix, $|K_{ij}|=1$,
+$KK^\dagger=dI$ (the unnormalized Fourier matrix suffices).
+Use $\ket{a i,b j}$ for the two sector labels and their shield indices.
+Define
+\begin{align*}
+ D_P&=\sum_{a,i}\proj{a i,a i},&
+ U_P&=\sum_{i,j}\frac{K_{ij}}{\sqrt d}\ket{0i,0i}\bra{1j,1j},\\
+ D_Q&=\sum_{a,i,j}\proj{a i,(1-a)j},&
+ U_Q&=\sum_{i,j}K_{ij}\ket{0i,1j}\bra{1j,0i}.
+\end{align*}
+Set $P_\pm=(D_P\pm(U_P+U_P^\dagger))/2$ and
+$Q_\pm=(D_Q\pm(U_Q+U_Q^\dagger))/2$. These are mutually orthogonal
+projections of ranks $d,d,d^2,d^2$ in the order $P_+,P_-,Q_+,Q_-$.
+The remaining projection is $D_0=I-D_P-D_Q$. Across the two labs
+$U_Q^\Gamma=\sqrt d\,U_P$. The state
+\begin{equation}
+ \omega_K=\frac{p_d}{d}P_+ +\frac{q_d}{d^2} Q_+                         \label{eq:omega}
+\end{equation}
+is invariant under partial transpose. This is the construction of
+\cite[pp.~2--3]{hp}, up to the sector convention. Complement Bob's label
+so that $Q$ is the matching sector. Within either parity the two
+equiprobable alternatives give identical Eve states, since the root
+fidelity equals their common mass. Eve learns the parity but no
+information about Alice's bit. The bit channel is binary symmetric
+with error $p_d$. One-way reconciliation and privacy amplification
+\cite[Theorem~1]{dw} attain $1-h_2(q_d)$, completing the proof.
+
+Condition \eqref{eq:parity} is operationally relevant. Twirling an
+arbitrary state by publicly randomizing the joint parity need not
+give Eve the purification of the twirled state. Appendix~\ref{app:parity}
+gives a rational example without this symmetry for which even collective
+measurements of Eve leave more than $C_2$ bits of conditional mutual
+information per copy. This does not determine the two-way key rate.

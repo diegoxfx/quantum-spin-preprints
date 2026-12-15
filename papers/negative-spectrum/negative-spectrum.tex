@@ -48,14 +48,14 @@ pdftitle={How many negative eigenvalues can one copy produce?},pdfauthor={Diego 
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
+\markright{\small\itshape Negative eigenvalues from one copy\hfill\upshape\footnotesize PREPRINT\quad v1.3\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE How many negative eigenvalues can one copy produce?\\[3pt]\large Partial transpose, deterministic LOCC and two-spin Gibbs states}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,9 +69,10 @@ and a second realization by a rotationally invariant two-spin Gibbs
 family. The latter has a separable boundary point surrounded by a
 full-dimensional ball of states obtainable from the input. The
 conversion theorem is independent of any assertion about NPT bound
-entanglement. Applying it to the two-qutrit input of Faisal gives,
-subject to the cited all-copy result, the sharp count $(m-2)(n-2)$
-for $m,n\ge3$ even at zero distillable secret key.
+entanglement. We apply it to a two-qutrit Werner input from
+Faisal's construction, verified in a shared supplement. For
+$m,n\ge3$ the maximum is $(m-2)(n-2)$ even when both distillable
+entanglement and distillable secret key vanish.
 \end{abstract}
 
 \section{A count for a specified input}
@@ -407,39 +408,42 @@ the expectation on $u$ is negative. A one-copy extraction from an output
 would compose with the preparation.
 
 \begin{cor}\label{cor:key}
-If there is a two-qutrit NPT state with zero distillable entanglement,
-then for every $m,n\ge3$ the maximum of $\nu(\sigma^\Gamma)$ among
+For every $m,n\ge3$, the maximum of $\nu(\sigma^\Gamma)$ among
 NPT states with zero distillable entanglement is $(m-2)(n-2)$.
-The analogous statement holds for zero distillable secret key given a
-two-qutrit NPT input with that property. Both maxima can be attained
-by the Gibbs states of Theorem~\ref{th:thermal}.
+The same maximum holds with zero distillable secret key. Both
+maxima are attained simultaneously by the Gibbs construction of
+Theorem~\ref{th:thermal}.
 \end{cor}
 \begin{proof}
-In either case $r=3$ on the input, since Bell pairs give secret bits.
-Precede a protocol on the output by deterministic LOCC preparation
-on independent copies of the input. For key, Eve's initial purifying
-system and the public preparation transcript form an extension of the
-output copies. A channel on a purification of those copies produces
-this extension, so trace-distance security is preserved. Thus a positive
-rate on the output would give a positive rate on the input. The one-copy obstruction supplies the upper
-bound, and Theorem~\ref{th:thermal} supplies equality.
-\end{proof}
-
-For a concrete instance of the two external premises, take the Werner input
+Positive one-copy extraction of an entangled two-qubit state
+would give positive distillable entanglement by repetition and
+two-qubit distillation, and hence positive secret key. Thus the
+one-copy obstruction gives the upper bound for both classes.
+For equality use
 \[
  \rho_*=(1579 I-543\F)/12582 .
 \]
-For undistillability we invoke \cite[Theorem~2(c), Sec.~VII~A]{Faisal}.
-The key assertion requires a separate argument. Proposition~6 of
-\cite{Faisal} assumes positivity of the reversed block matrix for every
-copy number and vector. It applies to the certified state in Sec.~VII~A.
-The preparation in Lemma~1 reaches $\rho_*$ with $p=25/2097$, as
-explained on PDF p.~16. The LOCC argument after Proposition~6 then
-transfers zero key to $\rho_*$, also the $d=3$ entry of Table~I
-\cite[Sec.~IX]{Faisal}. We do not deduce zero key from undistillability
-alone or reprove these external all-copy results.
+For this input $r=3$. Its partial transpose has a negative
+eigenvalue, while a unit vector of Schmidt rank at most two has
+squared overlap at most two with the unnormalized $u$ above.
+The shared verification \cite[Theorem~1.1]{seed} reconstructs
+Faisal's two-qutrit certificate \cite{Faisal}, transfers it to
+$\rho_*$ and establishes both zero rates for every number of copies.
+Theorem~\ref{th:thermal} attains the count by deterministic LOCC
+from that input. Prepending this preparation preserves the two
+obstructions. In the key argument the preparation record with Eve's
+original reference is an extension obtainable by a channel on a
+purification of the output. This proves the simultaneous assertion.
+\end{proof}
 
-Independently of either premise,
+A further one-copy property of these particular maximizing states
+follows from \cite[Corollary~1.3]{cost}. Even with one independent
+full-rank helper of spectral ratio at most three, a successful
+separable operation cannot extract an entangled two-qubit state.
+Indeed $-\Tr(\F\rho_*)=25/2097<3/31$. This property uses the
+specific input and need not follow from the negative count.
+
+For comparison,
 $\rho_*^\Gamma$ has a single negative eigenvalue $-25/6291$ and is
 nonnegative in every Schmidt-rank two direction. The total magnitude
 of negative eigenvalues in any of its deterministic outputs is at
@@ -499,5 +503,11 @@ and Sec.~VII~A \href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~
 \href{https://arxiv.org/pdf/2611.34921v2\#page=8}{PDF~p.~8}, its proof and the LOCC argument
 \href{https://arxiv.org/pdf/2611.34921v2\#page=9}{PDF~p.~9}, and Sec.~IX
 \href{https://arxiv.org/pdf/2611.34921v2\#page=19}{PDF~p.~19}.
+\bibitem{seed} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/supplements/werner-certificate/werner-certificate.pdf}{\emph{Verifying a two-qutrit Werner certificate for zero distillable key and entanglement}},
+v1.0 (15 December 2026), Theorem~1.1 and accompanying verifier.
+\bibitem{cost} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/werner-threshold/werner-threshold.pdf}{\emph{Spectral cost of activating a Werner pair with arbitrary local filters}},
+v1.0 (15 December 2026), Theorems~1.1--1.2 and Corollary~1.3.
 \end{thebibliography}
 \end{document}

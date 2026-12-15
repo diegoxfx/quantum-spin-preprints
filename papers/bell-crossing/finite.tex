@@ -1,0 +1,108 @@
+\section{An exactly solvable separable tradeoff}\label{sec:small}
+Set $m=n=1$, $k_s=0$, $w_s=1/2$.
+For this section label the two flags $0,1$ in the order $+,-$ and write
+\[
+ u_0=\ket{0000}W_+,\qquad u_1=\ket{1111}W_-,
+ \qquad \psi_\pm=(u_0\pm u_1)/\sqrt2 .
+\]
+Each site holds a flag and a qubit of the resource. The dephased resource
+is $a_\zeta\proj{\psi_+}+b_\zeta\proj{\psi_-}$ in the notation of the
+previous proof.
+\begin{theorem}\label{thm:small}
+The largest $pF$ under SEP at any fixed $0<p\le1$ is
+\begin{equation}\label{eq:frontier}
+ \boxed{\displaystyle
+ \min\left\{p\,\frac{1+\zeta}{4-2\zeta},\,\frac{p+\zeta}{4}\right\}.}
+\end{equation}
+The first line is attainable under LOCC for $p\le(2-\zeta)/4$.
+The deterministic endpoint also holds under LOCC. At $\zeta=1$ the
+largest response probability with $F=1$ is $1/3$ under SEP.
+\end{theorem}
+\begin{proof}
+The upper bounds are \eqref{eq:coh} and \eqref{eq:phase} with $d_*=1/4$.
+To construct the protocols, use
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad U_A=U_B=J,\quad U_C=U_D=I,\qquad
+ W'=(\otimes_i U_i)W_- .
+\]
+In components $J_{ad}J_{bc}=\delta_{ab}\delta_{cd}-\delta_{ac}\delta_{bd}$.
+Consequently $Y=W_+-W'$, $\langle W_+,W'\rangle=1/2$ and $W_++W'$ is
+orthogonal to $Y$. Apply $U_i$ controlled by flag one and measure all flags
+in the $X$ basis. Keep the eight tuples of odd parity. Under $\psi_+$ this
+outputs $Y$ with total probability $1/4$. Under $\psi_-$ the probability
+is $3/4$ and the overlap vanishes. Thus $p=(2-\zeta)/4$ and
+$pF=(1+\zeta)/8$. Thinning independently permits every smaller $p$.
+
+For SEP we construct both the accepting and rejecting effects. Define
+$T=\ket{u_0}\bra{u_1}+\ket{u_1}\bra{u_0}$ and two product maps
+\[
+ K=\bigotimes_i [I,\epsilon_i U_i],\quad \prod_i\epsilon_i=-1,\quad
+ \epsilon_i\in\{1,-1\},\qquad
+ B=4\bigotimes_i[\bra{v_i},\bra{v_i}],
+\]
+where $v_A=v_C=\ket0$, $v_B=v_D=(\ket0+\ket1)/\sqrt2$.
+Brackets concatenate the flag blocks. Average the input of each map by
+the following finite family of product unitaries $V$.
+\begin{enumerate}
+\item On the first three flags use independent, uniform third roots of
+unity as phases on symbol one. On the fourth use the inverse product.
+\item In the flag-zero blocks apply the same real Pauli from
+$\{I,X,Z,XZ\}$ at both endpoints of each edge of $W_+$, independently
+per edge. Do the same independently in flag-one blocks on $W_-$.
+\end{enumerate}
+Every choice fixes both $u_0$ and $u_1$. We claim
+\begin{equation}\label{eq:twirl}
+ \E V^\dagger K^\dagger K V=I-T/2,\qquad
+ \E V^\dagger B^\dagger B V=I+T .
+\end{equation}
+The phase average retains only diagonal flag blocks and the two fully
+opposite blocks $0000,1111$ and its adjoint. In the latter, independent
+Pauli averages project each side onto its matching vector since
+$\frac14\sum_P P\otimes P=\proj{\Phi_2}$. The cross coefficients are
+$\langle Ku_0,Ku_1\rangle=-1/2$ and
+$\langle Bu_0,Bu_1\rangle=1$. Diagonal blocks of $K^\dagger K$ are
+identities. In a diagonal block of $B^\dagger B$, every fully present
+edge sees complementary bases at its ends. The common Pauli randomizes
+the two basis outcomes independently, giving $I/4$. Single endpoints
+give $I/2$ with independent choices on distinct edges. The global
+squared scalar $16$ therefore gives identity on each diagonal block.
+This proves \eqref{eq:twirl}.
+
+Use the averaged maps $KV$ with weights $2/3$ times the averaging
+probabilities for success, and $BV$ with weights $1/3$ times those
+probabilities for failure. The weighted effects sum to identity.
+The successful map has probability $1/3$ on $\psi_+$, yielding $Y$,
+and probability one on $\psi_-$, yielding a vector orthogonal to $Y$.
+Thus the point $p=(2-\zeta)/3$, $pF=(1+\zeta)/6$ is feasible. Thinning
+and mixing with the deterministic protocol \eqref{eq:det} attain the
+two line segments. At $\zeta=0$ they coincide.
+\end{proof}
+The existence of a separable refinement of the rejecting effect matters
+here. Randomly choosing the successful filters without a physical
+completion would not prove the stated probability.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Visibility $\zeta$ & Best $F$ & Local $p$ exhibited at best $F$
+ & SEP $p$ exhibited at best $F$\\
+\midrule
+$0$   & $1/4$ & $1$ & $1$\\
+$1/2$ & $1/2$ & $3/8$ & $1/2$\\
+$1$   & $1$   & $1/4$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Other block sizes.}
+For equal positive weights $1/2$ and $k=M-2$, \eqref{eq:frontier} remains
+exact for SEP and the same lower constructions work under LOCC. Use the
+$k$ additional bits for all but one pair on each diagonal. Measure and
+erase any unused side-pair registers in complementary bases as in
+Theorem~\ref{thm:response}. This preserves the flag coherence after a
+known phase correction. The remaining problem contains precisely the
+small resource above, and $d_*=1/4$ still gives the upper bound. The
+strict LOCC result proved next concerns the smallest resource only.
+
+\input{separation}

@@ -1,0 +1,318 @@
+\input{header}
+\newcommand{\ot}{\otimes}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\KLq}{\mathsf D}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\her}{\operatorname{Herm}}
+\newcommand{\bh}{\mathsf B}
+\begin{abstract}
+We compare finite-dimensional quantum channels while allowing the
+input to be correlated with an arbitrary untouched reference.
+We extend the equivalence of complete entropy and symmetric
+logarithmic derivative (SLD) comparisons to any one normalized
+symmetric monotone metric with interior mass in its representing
+measure. The excluded right logarithmic derivative metric
+gives a strictly weaker order.
+The argument uses a second perturbation of the reference to isolate
+individual resolvents from an integral of quadratic forms. For a
+relative SLD violation $\delta$, a reference enlargement by a factor
+$O(1/\sqrt\delta)$ suffices for a binary entropic witness. For an
+even number of additional nodes we determine the exact relative
+threshold for the second-order construction, allowing arbitrary
+positive diagonal weights. A family of complementary channels
+requires reference dimension of order $\delta^{-1/2}$ even for
+unrestricted entropic witnesses. With qubit half-erasures it
+requires and admits a private witness in order $\log(1/\delta)$
+joint uses. We also obtain equality of optimal
+comparison factors after subtracting
+the contribution of the reference. We answer a question of Hirche by
+constructing two channels on five labels with qutrit and ternary
+outputs. Complete measured-$\chi^2$ comparison holds, yet no common
+variance-dominating signed lift exists. For binary inputs we
+characterize comparison in both directions between a pure pair and
+an arbitrary quantum pair. Applied
+to a binary secret-key source, the characterization gives the exact
+minimum conditional mutual information over all completely dominated
+classical auxiliaries, including collective auxiliaries. We distinguish
+this minimum from the unknown positive operational rate.
+\end{abstract}
+
+\section{Statement and conventions}
+Let $\MM:A\to E$ and $\NN:A\to B$ be quantum channels, i.e.,
+completely positive trace-preserving maps in finite dimensions.
+A reference $R$ can have any finite dimension. Write $\PP_R$ for
+$\PP\ot\mathrm{id}_R$ with factors ordered as needed.
+The completely less-noisy order of $\MM$ over $\NN$ means that
+for every classical label $U$ and ensemble of joint input states on $AR$,
+\begin{equation}
+ I(U:ER)_{\MM}\ge I(U:BR)_{\NN}.                                      \label{eq:ln}
+\end{equation}
+Since $I(U:R)$ is common, we can compare the two conditional mutual
+informations instead. Such orders are useful when a purifying system
+and an intended receiver carry different information about the same
+data. One application concerns the impossibility of extracting a
+shared secret even with public interactive discussion.
+
+We use natural logarithms in the analysis of metrics and bits for the
+application to secret key. If $T>0$ and $0\le u\le1$, define
+\begin{align}
+ \RR_{T,u}(Y)&=uTY+(1-u)YT,\qquad
+ G_u(T,V)=\la V,\RR_{T,u}^{-1}(V)\ra_{\HS},                            \label{eq:G}\\
+ G_\mu(T,V)&=\int_{[0,1]}G_u(T,V)\,\dd\mu(u).
+\end{align}
+The Hilbert--Schmidt inner product is $\Tr X^\dagger Y$.
+If $T=\PP_R(\sigma)$ for $\sigma>0$ we always restrict to its support.
+Every $\PP_R(X)$ is supported there, by bounding the real and imaginary
+Hermitian parts of $X$ in order by multiples of $\sigma$.
+We use a symmetric probability measure $\mu$ on $[0,1]$.
+For Hermitian $V$ one has $G_u=G_{1-u}$, so symmetrization is free.
+
+The normalized symmetric monotone metrics of Petz have this form
+\cite{petz,hansen}. In the Morozova--Chentsov representation in
+\cite[Corollary~2.4]{hansen}, the two kernels for parameter $\lambda$
+are obtained by taking $u=1/(1+\lambda)$ and $1-u$, with equal
+weights. Three examples are
+\begin{itemize}
+\item $u=1/2$ for the symmetric logarithmic derivative (SLD), whose
+quadratic form on $\rho-\sigma$ at $\sigma$ is measured $\chi^2$,
+\item uniform $\mu$ for the Bogoliubov--Kubo--Mori (BKM) metric,
+the Hessian of negative von Neumann entropy,
+\item equal masses at zero and one for the right logarithmic derivative
+(RLD) metric.
+\end{itemize}
+In the eigenbasis of $T$ the coefficient of $|V_{ab}|^2$ in $G_u$
+is $1/(u t_a+(1-u)t_b)$. This proves the BKM identity on integration
+by the divided difference of $\ln$. For SLD and Hermitian $V$ the variational formula
+is $\sup_{Y=Y^\dagger}(2\Tr VY-\Tr TY^2)$. A classical score for the
+outcome of a measurement gives at most this value by the operator
+second-moment inequality. Measuring the optimizing observable attains
+it, proving the measured $\chi^2$ identity.
+
+\begin{theorem}\label{th:main}
+The following statements are equivalent.
+\begin{enumerate}[label={\rm(\roman*)}]
+\item The completely less-noisy comparison \eqref{eq:ln} holds.
+\item For any two input states on $AR$ and every $R$, the output
+relative entropy for $\MM_R$ is at least that for $\NN_R$.
+\item For one symmetric probability measure $\mu$ with
+$\mu((0,1))>0$, every $R$, every faithful input $\sigma$ on $AR$
+and every traceless Hermitian $X$,
+\[
+ G_\mu(\MM_R(\sigma),\MM_R(X))\ge G_\mu(\NN_R(\sigma),\NN_R(X)).
+\]
+One may prescribe any such $\mu$.
+\item For every $R$, faithful $\sigma$, arbitrary complex $X$ and
+every $0\le u\le1$,
+\[
+ G_u(\MM_R(\sigma),\MM_R(X))\ge G_u(\NN_R(\sigma),\NN_R(X)).
+\]
+\end{enumerate}
+The RLD comparison alone is strictly weaker.
+\end{theorem}
+
+Hirche \cite[Theorem~3.2]{hirche} proves the complete measured-$\chi^2$
+implication to BKM and the entropic orders. Iyer et al.\
+\cite[Thm.~4.3, Cor.~4.4 and remark~2 on p.~19]{iyer}
+obtain the qualitative equivalence for complete SLD, relative
+entropy and Petz--R\'enyi comparisons of order $0<\alpha<1$ and extract extremal
+information forms using an extra register. Our starting metric
+can be any single symmetric monotone metric whose measure has
+nonzero interior mass, including a discrete measure. We give the
+strict RLD exception and analyze the finite size of the construction.
+The polynomial concentration method and the inverse square-root
+scale occur in \cite[Prop.~4.8 and Thm.~4.9]{iyer}. That theorem
+uses an absolute gap along a family approaching a full-Kraus-rank
+antidegradable channel. Proposition~\ref{prop:dimension} uses the
+relative gap for any pair of channels. Theorem~\ref{th:sharp}
+optimizes the threshold for this specified perturbation.
+Hirche's distinct question about a single Hermiticity-preserving
+variance-dominating signed lift is answered in Section~\ref{sec:lift}.
+Theorems comparing entropic orders with a fixed input marginal
+\cite{conditional} do not directly give the localization below,
+which enlarges the reference and changes the joint state on the
+enlarged space. It preserves the marginal on the original input and
+reference after tracing out the added register.
+
+\section{Proof by localization}\label{sec:local}
+The key point is that one can change the weight in \eqref{eq:G}
+without changing the channel comparison. The following form also
+handles sharp comparison constants.
+
+\begin{lemma}\label{lem:local}
+Take a finite list of channels $\PP_j$ with common input and real
+coefficients $c_j$ summing to zero. Suppose for all $R$, faithful
+$\sigma$ on $AR$ and traceless Hermitian $D$,
+\[
+ \sum_j c_j G_\mu(\PP_{j,R}(\sigma),\PP_{j,R}(D))\ge0
+\]
+for a fixed symmetric $\mu$ with interior mass. Then the same
+inequality holds for $G_v$ for every $v\in[0,1]$ and for arbitrary
+complex $D$.
+\end{lemma}
+
+\begin{proof}
+Fix $R,\sigma$ and an arbitrary matrix $X$ on $AR$.
+To avoid confusion with the channel indices we use two distinguished
+basis labels $i,j$ of a second reference and further labels $k$.
+On this reference set
+\[
+ \tau=\diag(a,b,\lambda_1,\ldots,\lambda_m),\quad
+ C=\sum_k\ket i\bra k,\qquad
+ H=\sum_k h_k(\ket k\bra j+\ket j\bra k).
+\]
+Here $a,b,\lambda_k>0$ and the $h_k$ are real. Abbreviate $Z=\Tr\tau$.
+As input state and direction on the enlarged system take
+\begin{equation}
+ \Sigma_\epsilon=
+ \frac{\sigma\ot\tau+\epsilon(X\ot C+X^\dagger\ot C^\dagger)}{Z},
+ \qquad D_0=\sigma\ot H .                                              \label{eq:gadget}
+\end{equation}
+The direction is traceless and Hermitian. The state has trace one
+and is positive definite for sufficiently small real $\epsilon$.
+These tests are legitimate even if $X$ has nonzero trace or is not
+Hermitian. The common positive multiplier $Z$ in all quadratic forms
+can be dropped by homogeneity.
+
+For one channel, write $T=\PP_R(\sigma)$ and $V=\PP_R(X)$. Put
+$A_0=T\ot\tau$, $B_0=V\ot C+V^\dagger\ot C^\dagger$ and
+$D_1=T\ot H$. Expand the inverse in
+$G_u(A_0+\epsilon B_0,D_1)$. At $\epsilon=0$ the optimizer is
+\[
+ Y=\RR_{A_0,u}^{-1}(D_1)=I\ot\RR_{\tau,u}^{-1}(H).
+\]
+The constant term is independent of the channel since $\Tr T=1$.
+The first derivative vanishes since the occupied reference entries
+of $Y$ and $\RR_{B_0,u}(Y)$ are disjoint. The coefficient of
+$\epsilon^2$ is
+\begin{equation}
+ \la Z_u,\RR_{A_0,u}^{-1}(Z_u)\ra_{\HS},\qquad
+ Z_u=\RR_{B_0,u}(Y).                                                   \label{eq:second}
+\end{equation}
+All expansions are uniform on the closed $u$ interval for this
+fixed finite test. Indeed the unperturbed positive superoperator
+has a uniform strictly positive lower bound on the support, and
+the perturbation is bounded.
+
+There are only two occupied entries of $Z_u$ in the added reference.
+Multiplying the matrix units in \eqref{eq:gadget} gives
+\[
+ (Z_u)_{ij}=\phi(u)V,\quad
+ (Z_u)_{ji}=\phi(1-u)V^\dagger,\qquad
+ \phi(u)=\sum_k\frac{u h_k}{u\lambda_k+(1-u)b}.
+\]
+The contribution of the first entry in \eqref{eq:second} is
+\[
+ |\phi(u)|^2\,\frac{G_{v(u)}(T,V)}{ua+(1-u)b},\qquad
+ v(u)=\frac{ua}{ua+(1-u)b}.
+\]
+For the second entry one exchanges $u,1-u$, using
+$G_{1-v}(T,V^\dagger)=G_v(T,V)$. Hence the two integrals are equal.
+The assumed comparison has zero constant and linear terms. Dividing
+by $\epsilon^2$ and passing to zero yields
+\begin{equation}
+ \int_{[0,1]}\frac{|\phi(u)|^2}{ua+(1-u)b}
+ \sum_j c_j G_{v(u)}(\PP_{j,R}(\sigma),\PP_{j,R}(X))\,\dd\mu(u)\ge0 .
+ \label{eq:localized}
+\end{equation}
+
+For fixed $b>0$ the uniform closure of these finite linear combinations
+contains every continuous real function vanishing at zero. Indeed,
+differentiate $u/(b+(\lambda-b)u)$ at $\lambda=b$ by uniform finite
+differences. This gives every power $u^k$, $k\ge1$, up to a nonzero
+constant. Polynomial approximation and subtraction of the value at
+zero give the claim. If the sum in \eqref{eq:localized} were negative
+at a point of $\supp\mu\cap(0,1)$, it would be negative on an open
+neighborhood by continuity. A continuous function supported there
+and nonzero at that point would give a contradiction. In applying this
+argument we first take the perturbation limit for each finite reference,
+then approximate functions. No uniform bound on reference dimension
+or on the perturbation radius is needed.
+
+Fix $u_0\in\supp\mu\cap(0,1)$. Varying $a/b$ realizes every
+$v(u_0)\in(0,1)$. Continuity gives the endpoints. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Condition (i) says that $S(\MM_R(\sigma))-S(\NN_R(\sigma))$ is
+concave, by the entropy expression for classical-quantum mutual
+information. On faithful inputs this is exactly (iii) for the
+uniform measure by taking second derivatives along lines.
+Continuity extends concavity to all inputs. Apply
+Lemma~\ref{lem:local} with coefficients $1,-1$ for (iii) to (iv).
+Integration proves the reverse implications for every metric in (iii).
+
+For faithful states the relative entropy is the Bregman divergence
+of negative entropy. Integrate its Hessian on the segment from the
+second state to the first with weight $1-t$ to get (ii) from (iv).
+For singular states mix both inputs with the same faithful state
+with weight tending to zero. Lower semicontinuity and joint convexity
+give convergence, including the infinite case. Conversely, summing
+(ii) for the members of an ensemble relative to their average gives
+(i).
+
+For strictness, measure a qubit in a fixed basis. Channel $\NN$
+outputs the basis label, while $\MM$ prepares one of two linearly
+independent nonorthogonal unit vectors $e_0,e_1$ with that label as
+index. Every output of $\NN_R$ is block diagonal. To obtain the
+corresponding $\MM_R$ output use congruence by $L\ot I_R$ with the
+two vectors as columns of $L$. On the output span $L$ is invertible.
+In the RLD expression $\Tr V^\dagger T^{-1}V$ the inverse cancels
+the two inner factors. The remaining factor $L^\dagger L\ot I_R$
+has identity diagonal blocks and is traced against a block diagonal
+operator. Thus the two RLD metrics agree completely. A uniform
+input label has strictly less than one bit of Holevo information at
+$\MM$ and exactly one bit at $\NN$. Hence (i) fails.
+\end{proof}
+
+\input{dimension}
+\input{optimal}
+\input{cost}
+\input{example}
+
+\section{Sharp conditional comparison factors}\label{sec:coeff}
+Define
+\[
+ \Delta^\PP_\mu(\sigma,D)=
+ G_\mu(\PP_R(\sigma),\PP_R(D))
+ -G_\mu(\sigma_R,\Tr_A D).
+\]
+The second term subtracts the information already available in the
+reference. For any $\eta\ge0$, the following are equivalent, uniformly
+over all finite references and valid inputs:
+\begin{enumerate}[label={\rm(\alph*)}]
+ \item $\eta I(U:E\mid R)_{\MM}\ge I(U:B\mid R)_{\NN}$ for all classical $U$,
+ \item $\eta\Delta^\MM_\mu(\sigma,D)\ge\Delta^\NN_\mu(\sigma,D)$
+ for any prescribed normalized metric with interior mass, on faithful
+ inputs and traceless Hermitian directions,
+ \item the same comparison for every single $G_v$, including the
+ endpoints, on arbitrary complex directions.
+\end{enumerate}
+Indeed include the channel with trivial output and use coefficients
+$\eta,-1,1-\eta$ for $\MM,\NN$ and this channel. Their sum is zero.
+The same concavity and localization proof applies. In particular the
+least valid factor, possibly infinite, is the same in (a) and (b).
+For faithful baseline states the corresponding conditional
+relative-entropy comparison follows by integrating along segments,
+and conversely by differentiating. This agrees with
+\cite[Theorem~1]{conditional} for the entropic comparisons.
+In particular the SLD statement for linear comparisons can
+also be deduced from the two-channel equivalence in \cite{iyer}.
+Separate the positive and negative coefficients, normalize each
+side by their common total and use an orthogonal output flag for
+the chosen channel. Flag probabilities are independent of the
+input, so relative entropy, mutual information with the label and
+quadratic forms average over the flags. The result does not equate
+contraction factors defined with a
+restricted reference dimension or a fixed joint input and reference state.
+
+\input{lift}
+\input{classical}
+\input{pairs}
+\input{source}
+\input{bibliography}
+\end{document}

@@ -1,0 +1,232 @@
+\section{What must survive in the helper?}\label{sec:vacuum}
+The erasure flag is convenient but unnecessary. Here we give a
+sufficient condition that can be checked on two input states and
+one off-diagonal matrix element. This will prove Theorem~\ref{th:main}.
+
+For a channel $\mathcal H$, fix orthonormal inputs $\ket0,\ket1$.
+Let $P_0$ project on the support of $\mathcal H(\proj0)$ and define
+\begin{equation}\label{eq:coherence}
+ C=(I-P_0)\mathcal H(\ket1\bra0)P_0,\qquad
+                         \gamma=\norm{C}_1^2 .
+\end{equation}
+Here $\norm{\cdot}_1$ is the trace norm. We allow $\mathcal H$ to
+denote a fixed finite power of the physical helper. This convention
+does not affect positivity per paired use, by padding with fixed
+pure inputs. For an erasure channel with survival $g$, one has
+$\gamma=g^2$. An amplitude damping channel of excitation survival
+$g$ gives $\gamma=g$ in the ground and excited state basis.
+
+\begin{theorem}\label{th:helper}
+Suppose $\gamma>0$ for some pair. If \eqref{eq:order} fails for
+$\NN$, then $Q(\NN\ot\mathcal H)>0$. If the complement of $\mathcal H$
+also dominates its receiver in the sense of \eqref{eq:order},
+then $P(\NN\ot\mathcal H)>0$ and $Q(\NN\ot\mathcal H)>0$ are each
+equivalent to failure of \eqref{eq:order} for $\NN$.
+\end{theorem}
+
+\subsection{The surviving off-diagonal entry}
+A receiver can process $\mathcal H$ to a qubit channel $\mathcal L$
+on the chosen input subspace such that
+\begin{align}
+ \mathcal L(\proj0)&=\proj0,\qquad
+ \mathcal L(\ket1\bra0)=\sqrt\gamma\ket1\bra0,\qquad
+ q=\bra1\mathcal L(\proj1)\ket1\ge\gamma. \label{eq:qubitvac}
+\end{align}
+Indeed, write $C=\sum_i s_i\ket{b_i}\bra{a_i}$ by singular value
+decomposition, retaining only nonzero $s_i$. Use Kraus operators
+$\ket0\bra{a_i}+\ket1\bra{b_i}$, and send an orthonormal basis of
+the remaining subspace to $\ket0$ with separate Kraus operators.
+The two lists are orthogonal because they lie in $P_0$ and $I-P_0$.
+The off-diagonal input operator at the output of $\mathcal H$
+has right support in $P_0$, by a Kraus expansion. Its processed
+image therefore has only the column at $\ket0$ and is traceless.
+Positivity of the two-input Choi matrix gives $q\ge\gamma$.
+
+In fact $\sqrt\gamma$ is the maximum modulus of that entry over
+all receiver channels sending $\mathcal H(\proj0)$ to $\proj0$.
+Every such channel sends all states on $P_0$ to $\proj0$ by
+positivity, and so acts as trace followed by replacement there.
+Only $C$ can contribute to the entry. Trace-norm duality bounds
+its modulus by $\norm C_1$, since the adjoint of a channel is a
+contraction in operator norm by its isometric representation.
+The displayed decoder attains the bound. In particular, a positive
+$\gamma$ precludes a PPT Choi matrix. In the input partial transpose
+the diagonal on $\ket{0,b_i}$ is zero and the entry between
+$\ket{0,b_i}$ and $\ket{1,a_i}$ is nonzero.
+
+From now on assume $\gamma>0$. For $d\ge1$ transmit $\ket j$ as the basis vector with a single
+excitation at position $j$ among $d$ uses of $\mathcal L$.
+Project at the receiver onto the one-excitation space and identify
+it with $\C^d$. Report an erasure on its complement. The channel is
+\begin{equation}\label{eq:deph}
+ T_d(\rho)=q\big[\eta\rho+(1-\eta)\mathcal D(\rho)\big]
+                \oplus (1-q)\Tr(\rho)\proj e,\qquad
+ \eta=\gamma/q ,
+\end{equation}
+where $\mathcal D$ is complete dephasing in the label basis.
+The diagonal survives with weight $q$. For two distinct positions
+the two off-diagonal factors in \eqref{eq:qubitvac} give weight $\gamma$.
+Any coherence of $\mathcal L(\proj1)$ with the vacuum disappears
+under the projection. This is the single-excitation mechanism of
+Zhu and Wang \cite[Prop.~S19]{zw}, here obtained from
+\eqref{eq:coherence}.
+
+We use two consequences of \eqref{eq:deph}. In both, revealing
+the identity versus dephasing choice in the surviving branch would
+alter the relevant information by at most $q h_2(\eta)$ bits, where
+$h_2$ is binary entropy. Indeed the loss is a conditional mutual
+information with a classical flag, bounded by its entropy, and
+the survival flag is already visible.
+
+\subsection{Turning a comparison into a physical private block}
+For a violating ensemble write
+\[
+  \sigma_x=(\NN\ot\mathrm{id}_R)(\rho_x),\qquad
+  \tau_x=(\NN^c\ot\mathrm{id}_R)(\rho_x).
+\]
+Apply the classical-input quantum wiretap coding theorem
+\cite[Sec.~2, Thm.~1, direct part]{dev} to the auxiliary channel
+\[
+            x\longmapsto\sigma_x^{BR_1}\ot\tau_x^{ER_2}.
+\]
+This is a well-defined channel with classical input and specified
+output states. Its information difference is strictly positive.
+Fix a rate between zero and that difference. The direct coding
+theorem uses no public channel and supplies stochastic encoders
+$p(x^n|u)$ for a uniform message $U$ with $H=H(U)=\Theta(n)$,
+vanishing decoding error and leakage. Prepare the physical input
+\begin{equation}\label{eq:common}
+ \omega_u^{A^nR^n}=\sum_{x^n}p(x^n|u)\bigotimes_{j=1}^n \rho_{x_j}.
+\end{equation}
+The two marginal comparisons with the single register $R^n$ retained
+coincide separately with the two coded marginals. No copying of
+$R^n$ is required. Fano's inequality and data processing give
+\[
+ \chi_B=I(U:B^n R^n)\ge H-o(H),\qquad
+ \chi_E=I(U:E^n R^n)=o(H).
+\]
+Send $R^n$ through \eqref{eq:deph} with $d=(\dim R)^n$.
+Keeping just the nonnegative contribution from the identity
+branch and accounting for the hidden flag, the physical receiver
+has information at least $\gamma\chi_B-q h_2(\eta)$.
+The physical environment has information at most $\chi_E$.
+Its state is obtained by processing $R^n$ alongside $E^n$ with the
+complement of the physical helper encoding and channel. This
+bound even permits the entire register $R^n$ to be given to the
+environment when deriving the upper estimate.
+
+Thus the physical private information is at least
+\begin{equation}\label{eq:wire}
+               \gamma\chi_B-qh_2(\eta)-\chi_E>0
+\end{equation}
+for some finite $n$. Fix that block. With one use per excitation
+position it needs $\max\{n,d\}$ paired uses, or $\max\{n,kd\}$ if
+$\mathcal H$ stands for $k$ uses of the physical helper. Unused inputs of
+either factor are fixed pure states. Repeating the chosen block
+gives a positive rate by the private coding theorem. The rate in
+this argument can be extremely small. Taking a limit as the block
+size tends to infinity after dividing by $d$ would not prove the
+claim.
+
+\subsection{Turning private information into coherent information}
+Put $\mr=\NN\ot\mathcal H$. Since $P(\mr)>0$, there are private
+codes on $b$ uses with $H=H(U)=\Theta(b)$,
+$a=H(U|E_{\mr}^b)=H-o(H)$ and $h=H(U|B_{\mr}^b)=o(H)$.
+This follows from the direct coding theorem applied to the fixed
+positive block just constructed. Purify each message input
+$\rho_u$ on a separate orthogonal summand of an auxiliary $D$
+of dimension $d=\sum_u\rank\rho_u$. Mix these purifications with
+the message probabilities and apply $T_d$ to $D$, choosing a basis
+that respects the summands.
+
+A purification of the mixture keeps the label $u$ coherently
+in a register $L$. The coherent information is $-S(L|\text{receiver})$.
+If $D$ is delivered intact it equals $a$ by purity, since tracing
+$D$ makes the marginal on $L E_{\mr}^b$ classical on $L$.
+If $D$ is erased it equals $-h$ by the same orthogonality.
+For a completely dephased $D$, the recorded basis index identifies
+$u$ and the conditional state of $L$ is pure. This gives zero.
+Consequently, as in \cite[Lemma~S20, Eq.~(S126)]{zw},
+\begin{equation}\label{eq:cohdeph}
+       \ic\ \ge\ \gamma a-qh_2(\eta)-(1-q)h>0
+\end{equation}
+for a sufficiently large finite block. Receiver processing cannot
+increase coherent information, so this certifies the physical
+channel as well. The extra $d$ uses of $\mathcal H$ are paired
+with pure inputs of $\NN$. The coding theorem \cite{dev} now gives
+$Q(\NN\ot\mathcal H)>0$.
+
+\begin{proof}[Conclusion of Theorems~\ref{th:helper} and \ref{th:main}]
+If the comparison holds for both channels, it holds jointly
+and for every tensor power. Replace one output at a time and use
+all the other retained outputs as the reference. Thus every
+private information difference on every block is nonpositive.
+Also $Q\le P$, since any decomposition into pure signals of a
+state with positive coherent information gives the same positive
+private information. This proves the converse in
+Theorem~\ref{th:helper}. Every antidegradable helper satisfies
+the required comparison by data processing. For $0<g\le1/2$,
+$\qq_g$ is antidegradable by thinning the complementary survival
+$1-g$ to $g$, and satisfies $\gamma=g^2>0$. The two constructions
+therefore prove (i)$\Rightarrow$(iv). The implications
+(iv)$\Rightarrow$(iii)$\Rightarrow$(ii) and
+(iv)$\Rightarrow$(v)$\Rightarrow$(ii) follow, and tensorization
+gives (ii)$\Rightarrow$(i).
+\end{proof}
+
+\subsection{A dichotomy for qubit inputs with a pure output}
+\begin{cor}\label{cor:class}
+Let $\mathcal H$ be antidegradable with two-dimensional input
+and at least one pure output. Exactly one of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item It measures in an orthonormal basis and prepares an output
+depending on the result. For every $\NN$ it leaves both $P$ and
+$Q$ unchanged when used in parallel.
+\item It is not entanglement breaking. For every $\NN$ the five
+conditions of Theorem~\ref{th:main} remain equivalent when
+$\qq_g$ in (iii) and (iv) is replaced by $\mathcal H$.
+\end{enumerate}
+In particular this applies to every antidegradable qubit-to-qubit
+channel of Kraus rank at most two.
+\end{cor}
+\begin{proof}
+A pure output is attained by some pure input $\ket0$, since every
+term of any mixture attaining it gives that same output. Choose
+the perpendicular input $\ket1$. If $\gamma>0$, the Choi
+obstruction above and Theorem~\ref{th:helper} give (b).
+Otherwise $\mathcal H(\ket1\bra0)$ is supported on the
+one-dimensional $P_0$ and traceless, hence zero. This is (a).
+
+For clarity, the capacity assertion in (a) holds for any
+measure-and-prepare channel with rank-one measurement elements
+and pure preparations, allowing refinement. Its environment
+can read the Kraus label $Y$. On any joint block and ensemble,
+data processing bounds the private difference by
+\[
+ I(X:B^n Y)-I(X:E^nY)=I(X:B^n|Y)-I(X:E^n|Y).
+\]
+Each conditional difference is for $\NN^{\ot n}$ alone. For
+a pure ensemble on the joint input the conditioned inputs are
+pure as the measurement has rank one. The same bound then holds
+for coherent information by taking the average input of each
+conditional ensemble. The reverse bounds follow by ignoring the
+helper and using a pure fixed input. Entanglement-breaking channels
+have separable Choi states, since sending half of a maximally
+entangled pair is an allowed test.
+
+Finally, an isometric dilation into two qubits has an image
+containing a product vector. The determinant of a $2$ by $2$
+coefficient matrix restricted to a two-dimensional subspace is a
+homogeneous quadratic with a nontrivial complex zero. One can pad
+a smaller environment. Tracing the environment of this vector
+gives a pure output.
+\end{proof}
+
+For example, the channel with isometry
+$\ket0\mapsto\ket{00}$,
+$\ket1\mapsto\sqrt{g}\ket{10}+\sqrt{1-g}\ket{01}$ has complement
+of the same form with $g$ replaced by $1-g$. For $0<g\le1/2$
+further damping with survival $g/(1-g)$ simulates the receiver.
+Thus (b) holds with no erasure flag, even at arbitrarily small
+positive $g$. At $g=0$ the channel is a replacer. These statements
+concern positivity with coding across as many uses as needed.

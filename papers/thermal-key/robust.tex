@@ -1,0 +1,122 @@
+\subsection{Smaller protocols and honest preparation errors}
+Keep all security assumptions of Section~\ref{sec:finite}, with
+trusted local two-spin measurements now available. Replace both
+test samples by a single sample of $N_M$ systems, disjoint from the
+$N_0$ key systems. Independently measure $M_1$ on each sample
+system by the one-way protocol and abort if more than $k$ clicks
+occur. All test records may be published. Keep the key processing
+unchanged, with the parameters below.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Protocol III & Protocol IV\\
+\midrule
+Total $N$ & $750\,000$ & $1\,000\,000$\\
+Test size $N_M$ and threshold $k$ & $240\,000,\ 330$ & $300\,000,\ 608$\\
+Key input $N_0$ & $510\,000$ & $700\,000$\\
+First two quotas & $129\,000,\ 34\,900$ & $177\,500,\ 48\,000$\\
+Last two quotas & $11\,400,\ 4\,900$ & $15\,650,\ 6\,700$\\
+Block size $n$, field degree and $\tau$ & $16,\ 13,\ 48$ & $16,\ 13,\ 63$\\
+Tag and output bits & $60,\ 512$ & $60,\ 512$\\
+\midrule
+Proof parameters $q_0,c,a$ & $0.5486,\ 0.9797,\ 0.2119$ & $0.5515,\ 0.9747,\ 0.2336$\\
+Minimum honest $q$ & $0.58318$ & $0.58228$\\
+Maximum honest $\Tr(\rho M_1)$ & $0.001037$ & $0.00166$\\
+\bottomrule
+\end{tabular}
+\caption{Exact specifications for the one-way test. The last three
+rows are not input to the devices.}\label{tab:robust}
+\end{table}
+
+\begin{theorem}\label{th:robust}
+The two protocols in Table~\ref{tab:robust} have abort-weighted
+security error below $6.3\cdot10^{-13}$ on arbitrary joint inputs.
+For iid states satisfying the last two conditions of their column,
+the probability of abort or disagreement is below $0.000041$.
+Both columns apply throughout
+\begin{equation}
+ 0.15999\le\kappa\le0.16001,\qquad 3.676\le t\le3.680 .                \label{eq:box}
+\end{equation}
+In this rectangle the honest conclusion and PPT both persist
+under arbitrary trace distance at most $0.00002$ per iid state.
+Alternatively, independent identical local depolarization of each
+spin, $\sigma\mapsto(1-e)\sigma+eI/2$, is allowed up to
+$e=0.0001$ in III or $e=0.0015$ in IV. These are separate
+sufficient conditions.
+\end{theorem}
+\begin{proof}
+The click effect is a function of $H$ and therefore the type reduction
+of Lemma~\ref{lem:type} still applies. For an independent spectral
+law define
+\[
+ u_*=\beta q_0(1-c)/2,\qquad
+ y_*=\big(1+(q_0/(1-q_0))^n\big)^{-1},\qquad
+ z_*=(1-c^n)/2 .
+\]
+There are three cases for a passing correctable branch with a bad
+phase. If $q\ge q_0$ and $x\le c$ the click probability is at
+least $u_*$, using only the $Q_-$ term. If $q<q_0$, the retained
+error rate is at least $y_*$. Indeed conditional on reaching each
+quota, the kept flags are independent, with updated match probability
+$q^2/(q^2+(1-q)^2)$ at that round. Obtaining at most $\tau$
+errors is then a lower-tail event. In the remaining case $x>c$
+use the phase argument of Section~\ref{sec:finite}. Thus in
+\eqref{eq:bad} replace the sum of exponentials by the sum for
+the three exponents
+\[
+ N_M\KL(k/N_M\Vert u_*),\quad
+ m\KL(\tau/m\Vert y_*),\quad
+ (m-\tau)\KL(a\Vert z_*).
+\]
+All three exceed $91.64$ for III and $92.51$ for IV. Substitution
+of the individual exponents in \eqref{eq:error} gives the stated
+bounds. The event $q<q_0$ in this proof is a case of the comparison
+law, not a measured decision on the raw data.
+
+For the honest guarantee bound test failure by
+$\exp[-N_M\KL(k/N_M\Vert u_{\max})]$ at the maximum allowed
+click probability. Use the quota and correction bounds of
+Section~\ref{sec:finite} at the minimum allowed $q$. Both the
+acceptance probability and the updated $q$ increase for $q>1/2$.
+The respective failure bounds are below $0.0000400$ and $0.0000291$.
+For Gibbs inputs the click probability equals
+\[
+ u_M=\alpha p(1-u)/2+\beta q(1-x)/2+\zeta/D .
+\]
+A perturbation of trace distance $\delta$ can decrease $q$ by at
+most $\delta$ and increase the click probability by at most
+$\alpha\delta$. The PPT guarantee uses the least partially transposed
+eigenvalue as in Section~\ref{sec:cool}. In particular, at the
+center $(0.16,3.678)$ the honest performance alone tolerates trace
+distance $0.0001$ for III and $0.001$ for IV; those two larger
+radii do not certify PPT.
+
+For local depolarization, $D_P,D_Q,D_0$ are sums of identity
+and weight-four Paulis, and the sign terms in $M_1$ combine into
+$-\beta H/2$ of weight two. At visibility $v=1-e$ one gets
+\[
+ q'=\tfrac12+(q-\tfrac12)v^4,\qquad
+ u_M'=\tfrac14+(u_M-\tfrac14+\beta\langle H\rangle/2)v^4
+                  -(\beta\langle H\rangle/2)v^2 .
+\]
+The channel is local across the cut and preserves PPT.
+The file \texttt{local\_test.py} checks the effects, all tail
+directions and the bounds by interval arithmetic, covering
+\eqref{eq:box} with $512$ by $16$ subrectangles.
+\end{proof}
+
+\paragraph{Losses announced before measurement choices.}
+If a delivery flag is available before the random permutation and
+measurement choices, keep the first $N$ complete systems in a
+fixed order or abort for lack of systems. Conditioned on the
+entire flag record the security proof applies to an arbitrary state,
+so averaging preserves its bound. For the honest calculation suppose
+the four spins arrive independently with probability at least $0.95$
+each, independently across attempts and of the state. With $L=950\,000$
+attempts for III and $1\,250\,000$ for IV, the additional failure
+probability is bounded by $\exp[-L\KL(N/L\Vert 0.95^4)]<\exp(-850)$.
+The total stays below $0.000041$. This argument does not cover
+postselection on measurement-dependent detector losses. All
+depolarization parameters refer to a channel on the incoming state.
+The test and key measurements themselves still require trust.

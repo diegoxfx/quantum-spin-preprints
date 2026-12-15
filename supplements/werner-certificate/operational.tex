@@ -1,0 +1,231 @@
+\section{Why the test applies to every copy number}\label{sec:powers}
+Let $K$ have Choi matrix $Q$, $K_n=K^{\otimes n}$,
+$C_n=C^{\otimes n}$, $u_n=u^{\otimes n}$ and $R_n=R^{\otimes n}$,
+with tensor factors regrouped by laboratory. Then $K_n\circ T$ is CP,
+where $T$ is full transpose on the input. Moreover, $C_n-K_n$ is CP.
+Indeed, its Choi matrix is twice the sum of the tensor products of
+$(J\pm Q)/2$ with an odd number of minus signs. This identity does
+not require commutation. Since $u$ is real, the column equation in
+\eqref{eq:test} implies $(C-K)(\ket i\bra u)=0$ for each basis
+index. Tensoring on basis elements, using linearity and taking
+adjoints gives equality of $C_n$ and $K_n$ on $\ket z\bra{u_n}$ and
+its adjoint for arbitrary complex $z$, including vectors entangled
+across copies.
+
+Transpose the \emph{whole} projector on
+$\ket0 u_n+\ket1 z$, including the flag, and apply
+$\mathrm{id}_2\otimes(K_n\circ T)$. The result is positive. Use the
+equalities in three blocks and add
+$(C_n-K_n)(\proj z)\succeq0$ in the last one. We obtain
+\begin{equation}\label{eq:omega}
+ \begin{pmatrix} R_n&C_n(\ket z\bra{u_n})\\
+ C_n(\ket{u_n}\bra z)&C_n(\proj z)\end{pmatrix}\succeq0 .
+\end{equation}
+The conventional order of the off-diagonals, reversed from
+\eqref{eq:omega}, follows immediately from complete positivity of
+$C_n$. No step requires $K$ to be CP.
+
+\section{From the swapped blocks to a uniform bound}
+For positive local operators $X_i,Y_j$ on the two outputs, $i,j=0,1$,
+set $D_{ij}=X_i\otimes Y_j$, $p_{ij}=\Tr D_{ij}R_n$,
+$E_i=(L^{\otimes n})^\dagger X_i$, $G_j=(M^{\otimes n})^\dagger Y_j$.
+The adjoint sends $D_{ij}$ to $E_i\otimes G_j$. Put $H=E_0+E_1$,
+$Z=H^+ E_0$ with inverse on the support and zero on the kernel.
+There $B=H^{-1/2}E_0 H^{-1/2}$ is a positive contraction. The scalar
+bound $b^2(1-b)\le b/4$ gives
+\[
+ Z^\dagger E_1 Z=H^{1/2}B(I-B)BH^{1/2}\preceq E_0/4,\qquad
+ (I-Z)^\dagger E_0(I-Z)\preceq E_1/4
+\]
+by interchanging the effects for the second bound. Both effects
+annihilate the kernel. Thus for $v=(Z\otimes I)u_n$, $w=u_n-v$,
+\[
+ \Tr D_{11} C_n(\proj v)\le p_{01}/4,\qquad
+ \Tr D_{00} C_n(\proj w)\le p_{10}/4.
+\]
+For a positive block matrix with diagonal $A,B$ and upper-right
+block $T'$, factoring it into a block column times its adjoint and
+using Hilbert--Schmidt Cauchy--Schwarz gives
+$\norm{T'}_1\le\sqrt{\Tr A\Tr B}$. Apply this to \eqref{eq:omega}
+at $v$ and to the ordinary CP block for $(w,u_n)$, each after
+congruence by $\diag(\sqrt{D_{00}},\sqrt{D_{11}})$. Their upper-right
+blocks sum to $\sqrt{D_{00}}R_n\sqrt{D_{11}}$. By the triangle and
+arithmetic--geometric mean inequalities,
+\begin{equation}\label{eq:four}
+ \norm{\sqrt{D_{00}}R_n\sqrt{D_{11}}}_1
+ \le\tfrac12\big(\sqrt{p_{00}p_{01}}+\sqrt{p_{10}p_{11}}\big)
+ \le\tfrac14\sum_{ij}p_{ij}.
+\end{equation}
+By homogeneity use $r=\rho_*^{\otimes n}$ in place of $R_n$ from now
+on, including in the probabilities.
+
+\paragraph{Entanglement.}
+For any product Kraus map $A\otimes B'$ to two qubits, write
+$\sigma=(A\otimes B')r(A\otimes B')^\dagger$ and use
+$X_i=A^\dagger\proj i A$, $Y_j=(B')^\dagger\proj j B'$.
+By polar decomposition of the rows, the absolute value of
+$\sigma_{00,11}$ equals the left side of \eqref{eq:four} and is
+bounded by $\Tr\sigma/4$. Hence the overlap with the projector on
+$(\ket{00}+\ket{11})/\sqrt2$ is at most $3\Tr\sigma/4$.
+Sum over any accepted product Kraus operators. This covers separable
+operations and LOCC, also after conditioning on public success. For
+limits one can use closedness of the separable Choi cone in the fixed
+input and output dimensions. Discarding other pairs of a putative
+distillation would give one pair with fidelity approaching one.
+This proves $E_D=0$.
+
+\section{Public transcripts and secret key}\label{sec:key}
+We now prove separately that $K_D=0$. We allow collective local
+operations, private local records, and authenticated two-way public
+communication. Eve has a purification and the complete public record
+$t$, including exposed stopping decisions and initial public randomness.
+Given the latter, private ancillary resources are independent of each
+other and of the input with its reference. There is no preshared secret.
+We allow finite or countably many steps with standard Borel records,
+measurable instruments, consistent prefix laws with untouched finite
+references, and local terminal readouts compatible with those laws.
+Final classical bits are defined almost surely on the real input.
+Public randomness may be sampled from the public history.
+
+\subsection{Common local factors}
+For a finite discrete tree, fixing a public branch restricts private
+histories independently on each side. Each announcement restricts
+only the sender. Summing over compatible private outcomes gives
+effects $X_i(t)\otimes Y_j(t)$, with the same $X_i$ for both $j$ and
+the same $Y_j$ for both $i$. The product property would need a new
+argument if private data were disclosed to Eve artificially.
+
+For completeness, consider the general transcript model of \cite{oa}.
+For input dimensions $a,b$, probe the protocol with a product of two
+normalized maximally entangled pairs, each with an untouched
+reference local to its laboratory. Supply a fixed local default symbol
+to an absent output on the probe. The two references have positive
+matrix-valued measures on histories. For countably many steps, extend
+the scalar measures of rank-one tests from consistent cylinder laws
+and polarize. Uniqueness on cylinders gives positivity for all test
+vectors. Include the specified terminal local readouts. Let $W_{ij}(t)$
+be the densities of the reference blocks with respect to the probe's
+public law $\mu$. These exist entrywise since their traces are
+dominated by $\mu$, and positivity holds simultaneously almost
+everywhere by a countable dense family of vectors.
+
+Apply informationally complete measurements to each reference.
+For example, take projections on basis vectors and normalized sums of
+pairs of them with relative phase $1$ or $\mathrm i$, and for each of
+the $N$ projections $P$ include $P/N,(I-P)/N$. They commute with
+the protocol and can be measured at the start. For this measured
+product probe the scalar laws can be sampled locally from two
+independent tapes $U,V$ of uniform random variables and the public
+past. Indeed each standard Borel outcome can be coded in $[0,1]$ and
+sampled by a conditional quantile. This applies only to the measured
+probe.
+
+Conditionally on any finite public history the tapes stay independent.
+An Alice message is a function of $U$ and the history, so conditioning
+on it leaves the conditional law of $V$ unchanged and preserves the
+factorization. The Bob case is symmetric, and a public random source
+uses a common kernel given the history. For bounded functions of each
+tape, conditional expectations along the public prefixes converge
+in $L^2$ to those given the full transcript, by projection onto
+increasing subspaces. Products converge in $L^1$. A monotone class
+argument permits dependence on the full public record as well.
+Thus the pairs of final symbol and reference outcome on the two
+sides are conditionally independent. Informational completeness yields
+\[
+ W_{ij}=U_i\otimes V_j,\quad
+ U_i=\sum_j\Tr_{B_0}W_{ij},\qquad V_j=\sum_i\Tr_{A_0}W_{ij}
+\]
+almost everywhere, where $A_0,B_0$ are the two references.
+
+Apply the algebraic filter $\sqrt{ab}(\sqrt r)^{\pt}$ on the
+references. It converts the probe to the canonical purification
+$(\sqrt r\otimes I)\sum_h\ket{h,h}$. It commutes with all instruments
+on cylinder events, hence also on full histories by uniqueness and
+with the specified local readouts. Defaults needed only on the probe
+have zero weight after filtering. With $X_i=a U_i^{\pt}$ and
+$Y_j=b V_j^{\pt}$, Eve's densities are therefore
+\[
+ \xi_{ij}(t)=\big(\sqrt r D_{ij}(t)\sqrt r\big)^{\pt},\qquad
+ p_{ij}(t)=\Tr\xi_{ij}(t),\qquad \int\sum_{ij}p_{ij}\,\dd\mu=1.
+\]
+A different purification can be mapped to this one by an isometry
+on its support extended to a channel. This keeps the public record
+and sends ideals to ideals, so contractivity suffices. For a singular
+ideal public law use the sum of real and ideal laws as dominating
+measure, rescaling densities. The inequalities are homogeneous.
+
+\subsection{Distance from an ideal bit}
+Write $f(A,B)=\norm{\sqrt A\sqrt B}_1$ for positive matrices of any
+trace. For $A=PP^\dagger,B=SS^\dagger$ polar decomposition gives
+$f(A,B)=\norm{P^\dagger S}_1$. Simultaneous transpose preserves it.
+Thus with $A_i=\xi_{ii}$, \eqref{eq:four} gives
+\[
+ f(A_0,A_1)=\norm{\sqrt{D_{00}}\,r\,\sqrt{D_{11}}}_1
+ \le\tfrac14\sum_{ij}p_{ij}.
+\]
+Also $2f(A,B)\ge\Tr(A+B)-\norm{A-B}_1$. Indeed, for
+$P=\sqrt A,S=\sqrt B,H=P-S$, test $A-B=PH+HS$ against
+$\operatorname{sgn}(H)$ to get
+$\norm{A-B}_1\ge\Tr |H|(P+S)\ge\Tr H^2$, using an eigenbasis of
+$H$ for the last step. Then $\Tr PS\le f(A,B)$.
+
+For an arbitrary normalized ideal Eve density including the public
+record, denoted by $\sigma(t)$, let
+$e=\int(p_{01}+p_{10})\,\dd\mu$ and
+$a_i=\int\norm{A_i-\sigma/2}_1\,\dd\mu$. The trace norm difference
+from an ideal uniform shared bit independent of Eve is
+$\theta=e+a_0+a_1$, by the classical block structure. The preceding
+bounds and the triangle inequality imply
+\[
+ 1-\theta\le 2\int f(A_0,A_1)\,\dd\mu\le\tfrac12 .
+\]
+Trace distance is therefore at least $1/4$ for every $n$. Keeping the
+first bit of a longer key cannot increase the distance. This excludes
+vanishing error at any positive key rate.
+
+\paragraph{Postselection and preparation.}
+Restricting to a public success event of probability $q>0$ and
+renormalizing preserves all homogeneous bounds. An error weighted
+by success is consequently at least $q/4$ for a bit. A hidden global
+comparison of private outputs is not an allowed success test.
+If a fixed state is prepared from finitely many copies with public
+success $q>0$, repeat independently and condition on $k$ successes
+in $k$ runs, of probability $q^k>0$. The preparation record and
+original reference give an extension of the prepared input.
+Any such extension is obtainable from its purification by a channel
+on the reference, by purifying the extension and tracing out the
+extra environment. Security against a purification thus implies
+security against this extension, including the preparation record.
+Composition would contradict the conditional bit bound or the
+conditional Bell bound. This completes Theorem~\ref{th:seed}.
+
+\section{Reproduction}
+From the supplement directory, use Python 3.12 with
+\texttt{python-flint 0.9.0}, assertions enabled, and run
+\texttt{python -B check.py --download}. For an already obtained
+\texttt{d3.json} use \texttt{--data} followed by its path instead.
+The loader reads only the certificate member of the
+\href{https://arxiv.org/src/2611.34921v2}{versioned arXiv source}
+as data. It executes no external author's scripts.
+The member \texttt{code/certificates/d3.json} has 10\,691\,479 bytes.
+Its required SHA-256 is
+\begin{center}\footnotesize\ttfamily
+8c60991127edb41274b586aff86abcf233ee40e8865256ccb97f73535b5b7a36
+\end{center}
+The script runs \texttt{output.py}, \texttt{dense.py} and
+\texttt{audit.py}, which uses \texttt{blocks.py}. These are exact
+arithmetic checks supported by the preceding reduction. They are
+not a proof-assistant formalization or a check of other data sets.
+
+\begin{thebibliography}{2}
+\bibitem{f} I. Faisal, \emph{Bound Entanglement with Negative Partial
+Transpose Exists in Every Local Dimension at Least Three},
+\arc{2611.34921v2}{3}. See Theorem 2(c) and Table I, p.~3,
+Lemma 1, p.~5, Sec.~IV A, Eqs.~(5a)--(5d) and (6), Lemmas 2--3,
+pp.~6--7, Proposition 6 and the transfer argument, pp.~8--9,
+Sec.~VII A and Table II, pp.~15--16, and Sec.~IX, p.~19.
+\bibitem{oa} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Entanglement-with-zero-distillable-secret-key-in-local-dimension-ten-September-27-2026/paper.pdf}{\emph{Entanglement with zero distillable secret key in local dimension ten}},
+27 September 2026. Definition 4.1, pp.~12--13, Lemmas 4.2--4.3,
+pp.~14--19, and Sec.~5, pp.~19--23.
+\end{thebibliography}

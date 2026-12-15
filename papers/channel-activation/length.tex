@@ -1,0 +1,83 @@
+\section{A cost for a finite witness}\label{sec:length}
+Arbitrarily small positive survival and arbitrarily large blocks
+are different resources. Here is a way to exclude short blocks
+that does not require optimizing their inputs.
+
+For a channel $\NN$ let $Q_d(\NN)$ denote the maximum coherent
+information of one use of $\NN$ in parallel with the channel
+that embeds its input into the symmetric subspace of
+$\C^d\ot\C^d$ and traces out one factor. This is the convention
+of Iyer et al.\ \cite[Eqs.~(4)--(5)]{iyer}. We recall the
+relation with their $Q_{\rm ss}$, the supremum over $d$.
+\begin{prop}\label{prop:length}
+Let $d_A,d_B,d_E$ be the input, output and environment dimensions
+of $\NN$ and $D=\max\{d_B,d_E\}$. If an ensemble gives positive
+private information on $n$ uses of $\NN\ot\qq_g$ with $0<g\le1/2$,
+then a binary ensemble violates \eqref{eq:order} with
+\[
+ r=\dim R\le 2^nD^{n-1}.
+\]
+In particular $Q_d(\NN)>0$ for some $d\le(1+2d_A)2^nD^{n-1}$.
+The same bounds hold for positive coherent information on that block.
+\end{prop}
+\begin{proof}
+Replace the erasure receiver output by the erasure environment
+output in the receiver's information. This can only increase
+the information by antidegradability. Now both terms retain
+the same reference. Condition on its erasure pattern. Its law
+is independent of the message, so at least one pattern retains
+a positive gap. Remove its fixed flags, leaving at most $n$
+qubits. Replace $B$ by $E$ on one use of $\NN$ at a time.
+At least one replacement decreases the information, giving
+a violation with the indicated reference bound. The other
+outputs, together with the surviving qubits, can be included
+in the input reference by applying the corresponding channels
+first. Partitioning the classical alphabet in two and using
+the chain rule retains a positive gap for the group label or
+for some conditional subensemble. Recurse to get two letters.
+
+Here is the finite dimension count in the symmetrization argument
+of \cite[Lemmas~3.1 and 6.2, p.~25 and Appendix~B]{iyer}. Purify the two inputs on
+$AR$ using orthogonal summands of a space $G$, with
+$\dim G\le 2d_A r$. Place $R,G$ in the two copies of $R\oplus G$.
+For each letter $x$ take the normalized sum of the purification
+and the vector obtained by swapping the two copies. Its two terms
+are orthogonal before normalization, and the result is symmetric.
+Use the original probabilities to mix these vectors. After tracing
+one copy, the two orientations form orthogonal blocks of weight
+one half. In the $G$ block the two letters have orthogonal supports.
+The label entropies therefore cancel. Purity gives
+$S(BG)_x-S(EG)_x=S(ER)_x-S(BR)_x$.
+Together the two blocks give exactly half the private difference
+of the violating ensemble as coherent information.
+This uses $d=\dim R+\dim G$. A pure-state decomposition of any
+average input transfers a coherent witness to a private one.
+\end{proof}
+
+Conversely, for any $d$ a positive $Q_d$ gives a violation by
+using a pure-state decomposition and keeping a symmetric output
+as reference, as in \cite[Eq.~(6)]{iyer}. Thus Theorem~\ref{th:main}
+also characterizes positivity of $Q_{\rm ss}$. This sign comparison
+does not assert attainment of its optimal value at finite $d$.
+
+\paragraph{Implications using an external dimension bound.}
+The following deductions use the statements of
+\cite[Thms.~5.1 and 5.17]{iyer}. They are separate from the
+proofs above. At a fixed full-Kraus-rank antidegradable channel,
+Theorem~5.1 supplies a neighborhood with $Q_d=0$ for each fixed
+$d$. Hence the least block size of a positive witness as in
+Proposition~\ref{prop:length} must diverge along any activating
+sequence tending to such a channel. For each bounded set of
+block sizes, intersect the finitely many neighborhoods, taking
+$D=d_A d_B$ uniformly by using minimal environments or padding.
+At diamond distance at most $\epsilon>0$ from the depolarizing
+channel on $\C^m$ at its antidegradability boundary, $m\ge2$,
+Theorem~5.17 gives $Q_d>0$ only if $d\ge c_m\epsilon^{-1/2}$,
+where $c_m>0$ does not depend on $d$. Consequently
+\[
+ n\ \ge\ \frac{\tfrac12\ln(1/\epsilon)+\ln(c_mD/(1+2d_A))}
+                  {\ln(2D)} .
+\]
+This last estimate concerns a depolarizing boundary. It supplies
+no divergence claim at the activation threshold of the six-Pauli
+family below.

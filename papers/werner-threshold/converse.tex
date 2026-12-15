@@ -1,0 +1,166 @@
+\section{The converse as a trace-norm inequality}\label{sec:converse}
+For a Hermitian input $H$ on the references define
+\[
+ Z(H)=(L\otimes M)^\dagger(H\otimes F_2)(L\otimes M),\qquad
+ G(H)=2\Tr Z(H)-\norm{Z(H)}_1 .
+\]
+Here $\norm{\cdot}_1$ is the trace norm. The function $G$ is
+superadditive and positively homogeneous. With a helper of ratio at
+most three, rescale it to $I\preceq T\preceq3I$. The unnormalized
+swap expectation at the output is proportional to
+\[
+ \Tr(TZ(I-tF_d))\ \ge\ G(I-tF_d)
+\]
+because $\norm{T-2I}_{\op}\le1$. Thus $G(I-tF_d)\ge0$ excludes
+any gain over $1/2$. In fact the minimum over these $T$ without
+a PPT constraint equals $G$, by taking $T=2I-\operatorname{sign}Z$.
+
+\subsection{Two reductions}
+It suffices to prove the claim in dimension three at the same $p$.
+Embed the three-dimensional Werner state identically at the two
+laboratories and average over $U\otimes U$ on $\C^d$. The trace
+and swap expectation determine this average, giving \eqref{eq:werner}.
+Each embedding can be absorbed in the maps $L,M$. Superadditivity
+and continuity prove the reduction. In particular the parameter held
+fixed here is $p$, not the coefficient $t$ of the swap.
+
+By polar decomposition the trace and trace norm depend only on
+$A=LL^\dagger$ and $B=MM^\dagger$, since partial isometries on the
+supports preserve the nonzero singular values. We can replace the
+maps by positive square roots. Approximate $A,B$ by positive definite
+matrices, and use continuity at the end. For every invertible qubit
+matrix $g$, replacing $L,M$ by $(I\otimes g)L,(I\otimes g^{-\dagger})M$
+leaves $Z(H)$ unchanged by the swap identity. For the qubit marginals
+$A_q,B_q$ take
+\[
+ X=A_q^{-1/2}(A_q^{1/2}B_q A_q^{1/2})^{1/2} A_q^{-1/2},
+ \qquad g=X^{1/2}.
+\]
+Then $XA_qX=B_q$, so the transformed qubit marginals coincide.
+Rescale both maps by a common positive scalar to get
+$\Tr A=\Tr B=1$.
+
+\subsection{Two elementary lower bounds}
+Write
+\[
+ A=\tfrac12(C\otimes I+\textstyle\sum_j C_j\otimes\sigma_j),\qquad
+ B=\tfrac12(D\otimes I+\textstyle\sum_j D_j\otimes\sigma_j)
+\]
+in the Pauli basis. The reference marginals $C,D$ are positive
+definite states. For each component set
+\[
+ K=C_j,\quad L'=D_j,\quad m=\Tr K=\Tr L',\qquad
+ U=(K+L')/2,\quad V=(K-L')/2 .
+\]
+In this section and the next $U,V$ denote these matrices. They have
+traces $m,0$ respectively. A \emph{component bound} means that $G$
+is bounded below by the sum of the three displayed contributions.
+We will combine them with weights common to all components.
+
+For $H\succeq0$, split $F_2$ into its positive and negative parts.
+The triangle inequality gives
+$\norm{Z(H)}_1\le\Tr[(A\otimes B)(H\otimes I)]$.
+Use $2F_2-I=\sum_j\sigma_j\otimes\sigma_j$ to obtain the component
+bound
+\begin{equation}\label{eq:basic}
+                    \Tr[H(K\otimes L')].
+\end{equation}
+For $H=\proj{x,y}$ with unit $x,y$, let $a_x,b_y$ be the qubit
+matrices obtained by compressing $A,B$ against $x,y$.
+Put $c_x=x^\dagger Cx$, $d_y=y^\dagger Dy$, $k_x=x^\dagger Kx$ and
+$l_y=y^\dagger L'y$. Then
+\begin{align*}
+ \Tr Z(H)&=\Tr(a_x b_y),\\
+ \norm{Z(H)}_1&=\norm{\sqrt{a_x}\sqrt{b_y}}_1^2
+   =\Tr(a_x b_y)+2\sqrt{\det(a_x)\det(b_y)}.
+\end{align*}
+Indeed polar decomposition reduces the calculation to the
+congruence of $F_2$ by $\sqrt{a_x}\otimes\sqrt{b_y}$. Multiplication
+by $F_2$ on the right gives two adjoint tensor factors.
+Using the arithmetic mean of $4\det(a_x)/c_x^2$ and $4\det(b_y)/d_y^2$
+in place of their geometric mean gives the second component bound
+\begin{equation}\label{eq:square}
+          \frac{c_xd_y}{4}\left(\frac{k_x}{c_x}+
+                                \frac{l_y}{d_y}\right)^2.
+\end{equation}
+This uses $4\det(a_x)=c_x^2-\sum_j(x^\dagger C_jx)^2$,
+and similarly for $b_y$. In particular $G$ is nonnegative on
+separable positive inputs.
+
+\subsection{A bound for a two-dimensional plane}
+We record a refinement valid for any reference dimension, independent
+of balancing. For projections $P,Q$, put $c=\Tr PC$, $d'=\Tr QD$ and use
+vectors $k_j=\Tr PC_j,\ l_j=\Tr QD_j$. From \eqref{eq:square},
+spectral decomposition and Jensen's inequality,
+\begin{equation}\label{eq:product}
+ G(P\otimes Q)\ge \tfrac14 cd'\,|k/c+l/d'|^2.
+\end{equation}
+At zero mass the corresponding vector vanishes and we take the
+right side to be zero. For $P=Q$ of rank one or two we claim
+\begin{equation}\label{eq:smallplane}
+ G((P\otimes P)(I-F_d/2))\ge \tfrac18 cd'\,|k/c+l/d'|^2 .
+\end{equation}
+Rank one follows immediately. In rank two with positive masses,
+choose orthogonal Bloch axes in the plane with the first two
+perpendicular to the Bloch vector of $PCP/c+PDP/d'$.
+For the corresponding one-dimensional projectors $P_{i,\pm}$,
+\[
+ (P\otimes P)(I-F_d/2)=
+ \tfrac12\sum_{i=1}^3\sum_{s=\pm}P_{i,s}\otimes P_{i,-s}.
+\]
+This follows from the Pauli expansion of the swap. For each of the
+first two axes the two masses in the pair of sign $s$ are
+$c r_s,d'r_s$ with $r_++r_-=1$, since the sum of the two normalized
+states has equal diagonal entries in this basis. If $k_s,l_{-s}$
+are the vectors of this pair, its bound before the factor $1/2$ is
+$cd'|k_s/c+l_{-s}/d'|^2/4$, including when $r_s=0$.
+Sum the signs using $|x|^2+|y|^2\ge|x+y|^2/2$. The first two axes
+give \eqref{eq:smallplane} and the last contributes nonnegatively.
+
+\section{Three inputs in local dimension three}\label{sec:three}
+Here $F=F_3$. We will combine
+\[
+    H_0=I-F/3,\qquad H_1=I-F,\qquad H_2=I-F/2 .
+\]
+The first lies on the separable boundary, the second is supported
+on the antisymmetric subspace, and compressing the third to a common
+plane gives a separable two-level Werner operator.
+For $H_1$, \eqref{eq:basic} gives $m^2-\Tr(KL')$.
+
+\subsection{A distribution of bases adapted to the filters}
+Use an eigenbasis of $E=(C+D)/2$ with ordered eigenvalues
+\[
+ s_1=(1-z+h)/2,\qquad s_2=(1-z-h)/2,\qquad s_3=z .
+\]
+Thus $0\le z\le1/3$ and $0\le h\le1-3z$.
+Take a unitary matrix whose third row is
+$(\sqrt{2/3},\sqrt{1/6},\sqrt{1/6})$. Apply a Haar unitary of order
+two to the first two rows and an independent uniform phase to the
+last. Choose two distinct columns $x,y$ uniformly in order.
+The squared moduli of $x$ have the law
+\[
+ \omega=\big(r(1+\xi')/2,r(1-\xi')/2,1-r\big),\quad
+ r=\begin{cases}1/3&\text{with probability }1/3,\\
+                 5/6&\text{with probability }2/3 ,
+   \end{cases}
+\]
+where $\xi'$ is independent uniform on $[-1,1]$ and the phases
+are independent uniform. Direct integration yields
+$\E\omega_i=1/3,\ \E\omega_i\omega_j=(1+\delta_{ij})/12$.
+Thus $\E(\proj{x})^{\otimes2}=(I+F)/12$.
+Given the basis and the chosen $x$, the mean of $\proj y$ is
+$(I-\proj x)/2$, proving $8\E\proj{x,y}=H_0$.
+
+Write $c=c_x,d'=d_x,e=(c+d')/2,k'=k_x,l=l_x$ and
+\[
+       a=(1-d')/c,\qquad b=(1-c)/d'.
+\]
+Averaging \eqref{eq:square} and using exchangeability of $x,y$ gives
+the component bound for $G(H_0)$
+\begin{equation}\label{eq:zero}
+ \tfrac14\big[4\E(a(k')^2+b l^2)+2m^2-\tfrac23\Tr(KL')\big].
+\end{equation}
+Here $\E(d_y\mid x)=(1-d')/2$ and
+$8\E(k_xl_y)=m^2-\Tr(KL')/3$.
+
+\input{planes}

@@ -1,0 +1,127 @@
+\section{A sharp constant within the one-excitation restriction}
+\label{sec:sector}
+Here we restrict the quantum encoder to the span of the vacuum
+and the $n$ single excitations in qubits. To obtain an upper bound
+we even allow the decoder to know the encoder's Kraus index through
+a free classical announcement. This is a converse for that family
+only. It applies in particular to the data part of
+\eqref{eq:announce}.
+
+\begin{theorem}\label{th:sector}
+For entanglement transmission with the stated restriction and
+fixed $0<\gamma\le1/2$, fidelity at least $\gamma$ requires
+$M\le(2+o(1))\sqrt n$. Together with Section~\ref{sec:modes}
+this gives the leading constant two with a free announcement.
+The physical header of Section~\ref{sec:modes} lies outside the
+single-excitation sector of the full block.
+\end{theorem}
+\begin{proof}
+Work along any sequence with $M\to\infty$, since bounded
+subsequences need no estimate. At least one announced branch has
+conditional fidelity at least $\gamma$. Rescale its encoding
+matrix $E$ to $\Tr E^\dagger E=M$. This gives the normalized
+branch for a Bell input. Put $r=M-1$, and let $u$ be a unit vector
+in the direction of the adjoint of the vacuum row of $E$, arbitrary
+if that row vanishes. Write
+\[
+ w=\norm{Eu}^2,\qquad V=E|_{u^\perp},\qquad
+ A=V^\dagger V,\qquad \Tr A=M-w .
+\]
+The restricted matrix $V$ has zero vacuum row. Write $B_i=v_i
+v_i^\dagger$ from its remaining rows as before, now without
+assuming that $V$ is isometric. Put
+\[
+ H=\gamma^{-1}\sum_i\xi_i B_i,\qquad Z=\Tr\sqrt H,\qquad
+ \nu=(1-\gamma)/\gamma,\qquad \norm Z_2=(\E Z^2)^{1/2}.
+\]
+
+\paragraph{Separating the vacuum.}
+For each survival pattern the no-loss Kraus operator has Gram
+matrix $G=E^\dagger\diag(1,\one_S)E$. For any decoder with
+Kraus operators $D_l$, its contribution multiplied by $M^2$ is
+at most $(\Tr\sqrt G)^2$: any linear combination of the $D_l$
+with coefficients of Euclidean norm one is a contraction, so
+use trace norm duality. All loss operators have the form
+$\ket{0_*}\bra i E$ for erased excitations $i$. Their total
+contribution times $M^2$ is at most
+$\sum_l\norm{E D_l\ket{0_*}}^2\le\norm{E^\dagger E}$.
+Pinching $G$ into $u$ and $u^\perp$ increases the trace of its
+square root by concavity. The first diagonal block is at most
+$w$ and the other is $\gamma H$. Minkowski's inequality gives
+\begin{equation}
+ M^2\gamma\le
+ \big(\sqrt w+\sqrt\gamma\,\norm Z_2\big)^2+\norm{E^\dagger E}.
+                                                                         \label{eq:sector1}
+\end{equation}
+The map $H\mapsto(\Tr\sqrt H)^2$ is concave: it is the infimum
+of $\Tr(HY)\Tr(Y^{-1})$ over $Y>0$, by Cauchy--Schwarz and
+approximation on the kernel. Thus $\norm Z_2\le\Tr\sqrt A$.
+Initially use $\norm{E^\dagger E}\le M$. Since
+$2\Tr\sqrt A=r+\Tr A-\Tr(\sqrt A-I)^2$, \eqref{eq:sector1}
+implies
+\[
+ \tfrac12\Tr(\sqrt A-I)^2+(1+w)/2-\sqrt{w/\gamma}\le O(1).
+\]
+It follows that $w=O(1)$, $\Tr(\sqrt A-I)^2=O(1)$,
+$\norm A=O(1)$ and $\norm{A-I}_{\rm HS}^2=O(1)$.
+Also $\norm{E^\dagger E}=\norm{EE^\dagger}\le w+\norm A=O(1)$.
+All implied constants can depend on $\gamma$.
+
+\paragraph{Fluctuation control.}
+Write $L=\sum_i(\Tr B_i)^2$. We have
+$0\preceq H\preceq A/\gamma$ and hence uniformly bounded norm.
+For its eigenvalues $\lambda_i$, with mean $\bar\lambda$,
+\[
+ r\Tr H-Z^2=\sum_{i<j}(\sqrt{\lambda_i}-\sqrt{\lambda_j})^2
+ \ \ge c_\gamma r\Tr(H-\bar\lambda I)^2.
+\]
+The left side has expectation $O(r)$ since \eqref{eq:sector1}
+gives $\norm Z_2\ge M-O(1)$. Independence and the rank-one
+structure give
+$\E\Tr(H-\bar\lambda I)^2\ge\nu(1-1/r)L$. Thus $L=O(1)$
+and $n=\Omega(r^2)$ by Cauchy--Schwarz.
+
+In fact $\mathrm{Var}(Z)=O(1)$. Indeed
+$2Z=r+\Tr H-g(H)$, where $g(H)=\Tr(\sqrt H-I)^2$.
+Here $\mathrm{Var}(\Tr H)=\nu L$ and
+$0\le g(H)\le\norm{H-I}_{\rm HS}^2$.
+The fourth moment of this last norm before squaring is bounded:
+expanding the fourth power of the Hilbert--Schmidt norm of
+$\sum_i(\xi_i/\gamma-1) B_i$, only paired or repeated indices
+survive and Cauchy--Schwarz bounds the sum by $O_\gamma(L^2)$.
+The deterministic part $A-I$ has bounded Hilbert--Schmidt norm.
+Consequently $\norm Z_2=\E Z+O(1/r)$.
+
+\paragraph{The unavoidable deficit.}
+Let $\eta=r^{-1/4}$. Restrict to the subspace where
+$|A-I|\le\eta$, intersected with the orthogonal complement of
+the $v_i$ with $\Tr B_i>\eta$. The corresponding projection $P$
+has codimension $O(\sqrt r)$ by the preceding two squared-norm
+bounds. Set $D=P(A-I)P$, $C_i=PB_iP$ and
+$X=P(H-I)P$ on that subspace. Then $\norm D\le\eta$ and
+$\Tr C_i\le\eta$. The scalar inequality
+\[
+ (\sqrt{1+x}-1)^2\ge x^2/4-x^3/8\quad(x\ge-1)
+\]
+follows by Taylor expansion with nonnegative fourth derivative,
+then continuity at $-1$. Pinching and dropping the other block
+gives $\E g(H)\ge\E\Tr(X^2/4-X^3/8)$.
+Independence gives
+\begin{align*}
+ \E\Tr X^2&=\Tr D^2+\nu\sum_i(\Tr C_i)^2
+ \ \ge \nu(\Tr PA)^2/n,\\
+ \E\Tr X^3&=\Tr D^3+3\nu\sum_i\Tr D C_i^2+
+       \E(\xi_1/\gamma-1)^3\sum_i\Tr C_i^3.
+\end{align*}
+The second line has absolute value at most
+$O_\gamma(\eta)\E\Tr X^2$. Also $\Tr PA=r-o(r)$.
+This proves $\E g(H)\ge(1-o(1))\nu r^2/(4n)$.
+Returning to \eqref{eq:sector1} now gives
+\[
+ M-O(1/M)\le \sqrt{w/\gamma}+\E Z+O(1/r)
+ \le M+\sqrt{w/\gamma}-(1+w)/2
+         -(1-o(1))\nu r^2/(8n)+O(1/r).
+\]
+The maximum of $\sqrt{w/\gamma}-(1+w)/2$ is $\nu/2$.
+Since $\nu>0$, the claimed bound follows.
+\end{proof}

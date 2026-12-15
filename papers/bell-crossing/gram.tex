@@ -1,0 +1,179 @@
+For this argument only, refine each failure to local maps of rank one by
+reading all remaining outputs in product bases and preparing fixed qubits.
+This does not change any success probability. A terminal local map now
+has size $2\times4$. Rank-one failures will simplify the accounting
+of the two singular values at the end of the proof.
+
+\subsection{Three variations on each edge}
+First take the effects to be strictly positive. We can always work with
+$E_i^\epsilon=(1-\epsilon)E_i+\epsilon I$, $0<\epsilon<1$. This
+preserves the martingale property and the rule that one site changes at
+each step. In what follows we suppress the superscript until we take
+limits. Choose a product factor $K$ of the product effect $E=K^\dagger K$.
+Write
+\[
+ m_s=K u_s,\qquad P_s=\norm{m_s}^2,\qquad
+ C=\langle m_0,m_1\rangle .
+\]
+Fix a matching $s$. Under the law of density $P_s$ relative to the
+reference law, use the expectation $\E_s$. This is a probability law
+since $P_s$ is a martingale starting at one. For an edge $e$ in this
+matching insert the three Pauli matrices on the data qubit at one
+endpoint, obtaining the columns of $V_e=(K\sigma_j u_s)_{j=1}^3$.
+For a parameter $\lambda\ge0$ put
+\begin{align*}
+ W_e&=V_e^\dagger V_e/P_s,\quad
+ r_e=V_e^\dagger m_s/P_s,\quad z_e=V_e^\dagger m_{1-s}/P_s,\\
+ g_e&=r_e-\lambda z_e,\qquad U_e=g_e^\dagger W_e^{-1}g_e .
+\end{align*}
+For fixed insertions $W_e,r_e,z_e,g_e$ are martingales under this
+law, by linearity of each numerator in the product effect. The columns
+of $V_e$ are independent. With $\Pi_e$ the projection onto their span,
+\begin{equation}\label{eq:gramproject}
+ P_s U_e=\norm{\Pi_e(m_s-\lambda m_{1-s})}^2 .
+\end{equation}
+
+The edge matrix is $A B^{\mathsf T}$ for the two local column blocks
+of flag $s$ at its endpoints. Let $\rho_e$ be the difference of the
+squares of its two nonzero singular values in decreasing order,
+divided by their sum. Write $T_e=1-\rho_e^2$. Denote the edges of $s$
+by $e,f$, with $e$ incident to the active site. For a step we can use a
+basis chosen at the parent and kept the same for every child. Moving
+an insertion to the other endpoint transposes it. We can also replace
+each insertion by $S\sigma_j S^{-1}$ for any invertible $S$.
+These transformations preserve $\Tr(XY)/2$ on traceless matrices, so
+their matrices and their complex conjugates are complex orthogonal.
+They preserve $U_e$ and the bilinear squares $r_e^{\mathsf T}r_e$,
+$z_e^{\mathsf T}z_e$ and those of the increments.
+
+Take $A$ at the active endpoint. Replace $A,B$ by $AS,BS^{-\mathsf T}$
+with the latter an isometry. This is possible with a single $S$ for
+the step since the other endpoint does not change. The edge matrix
+stays fixed under this replacement, which realizes the preceding
+change of insertions. Write the Gram matrix of $AS$, divided by half
+its trace, as $I+x\cdot\sigma$ with $x\in\mathbb R^3$, $|x|<1$.
+The Pauli trace identities give
+\begin{equation}\label{eq:pgram}
+ r_e=x,\quad \rho_e=|x|,\quad W_e=I+i[x]_\times,\qquad
+ [x]_\times d=x\times d .
+\end{equation}
+Indeed the $jk$ entry of $W_e$ is
+$\Tr[\sigma_j(I+x\cdot\sigma)\sigma_k]/2$.
+In this basis $x$ is a real martingale across the step. For $f$ we
+can use the same convention at either endpoint. For that edge $r_f$,
+$W_f$ and $\rho_f$ stay constant.
+
+The additional constraint supplied by the cycle is
+\begin{equation}\label{eq:nullgram}
+ (\Delta z_e)^{\mathsf T}\Delta z_e
+  =(\Delta z_f)^{\mathsf T}\Delta z_f .
+\end{equation}
+To see it, insert at $A,C$ in the original Pauli bases. With $X_i$
+the upper off-diagonal block of $E_i$, the cross contraction is
+$C=\Tr(X_A X_D^{\mathsf T}X_C X_B^{\mathsf T})/4$.
+The two triples are Pauli components of cyclically permuted products
+divided by $4P_s$, up to conjugation and transposition. In the
+increment replace the single variable block by its new value divided
+by the new $P_s$ minus its old value divided by the old $P_s$.
+The two products have equal traces and determinants. Apply
+$\sum_j\Tr(M\sigma_j)^2=2\Tr(M^2)-(\Tr M)^2$.
+The identity survives the basis changes just described. In particular
+the squares in \eqref{eq:nullgram} have no conjugates.
+
+\subsection{A quadratic inequality for the two edges}\label{sec:moving}
+Let $b>0$ be arbitrary. For an edge $i$ write
+\[
+ Z_i=\lambda z_i,\qquad h_i=b r_i-Z_i,\qquad
+ U_i(b)=h_i^\dagger W_i^{-1}h_i,\qquad
+ I_i=\Im(r_i^{\mathsf T}h_i),\qquad T_i=1-\rho_i^2.
+\]
+Set $c_s=\lambda\langle m_s,m_{1-s}\rangle/P_s$,
+$Y_s=\Im c_s$ and define
+\begin{align*}
+ D^0_s&=\sum_{i\in\{e,f\}}\big[U_i(b)-\tfrac12\Re(Z_i^{\mathsf T}Z_i)\big],\\
+ \mathcal J_s&=\sum_i\frac{(I_i+Y_s)^2}{T_i}-Y_s^2,\qquad
+ D_s=D^0_s+\mathcal J_s .
+\end{align*}
+All terms in $D_s$ are invariant under the insertion changes above.
+The scalar $Y_s$ is a martingale under the matching law, starting
+at zero. It measures an imaginary interference term relative to
+the weight of that matching.
+
+\begin{lemma}\label{lem:gramstep}
+For any regularized finite-depth tree with terminal time $N$,
+\begin{equation}\label{eq:ports}
+ \E_s D_s(N)\ \ge\
+ \E_s\sum_{\rm steps}\frac{\rho_f^2}{2-\rho_f^2}(\Delta Y_s)^2 .
+\end{equation}
+Here $f$ is the inactive edge at each step.
+\end{lemma}
+\begin{proof}
+For a local step use primes for child values, with $e$ active.
+Let $x=r_e$, $v=x'-x$, $w=W_e^{-1}h_e$,
+$A=h_e'-W'_e w$ and $J=A^\dagger(W'_e)^{-1}A$.
+Expansion and the martingale identities show that the conditional
+mean increment of $U_e(b)$ is the conditional mean of $J$.
+The inactive $W_f,r_f$ are constant. By \eqref{eq:nullgram}
+the conditional mean increment of $D^0_s$ is thus
+the conditional mean of $J+K$, where $Z=\Delta Z_f$ and
+\[
+ K=Z^\dagger W_f^{-1}Z-\Re(Z^{\mathsf T}Z).
+\]
+For any $Y\in\C^3$ we have $|Y^{\mathsf T}Y|\le Y^\dagger W_f^{-1}Y$. Indeed,
+write $Y=W_f^{1/2}u$ and use Cauchy--Schwarz and
+$\overline W_f W_f=(1-\rho_f^2)\mathrm{Id}+r_f r_f^{\mathsf T}
+\preceq\mathrm{Id}$. Splitting off the direction of $r_f$, on
+which $W_f$ acts as identity, gives
+$K\ge 2(\Delta I_f)^2/\rho_f^2$ when $\rho_f>0$.
+If $\rho_f=0$ then $\Delta I_f=0$ and $K\ge0$.
+
+The conditional means of $\Delta I_e$ and $\Delta(\rho_e^2)$ are those
+of $v\cdot\Im A$ and $|v|^2$, since
+$v^{\mathsf T}(W'_e-W_e)=0$. Also $\Delta I_f$ has mean zero and
+$|v\cdot\Im A|\le |v|\sqrt J$ by $v^{\mathsf T}W'_e v=|v|^2$.
+
+Keep one real martingale $L_i$ per edge of this matching, starting at
+zero and changing only on steps active on that edge. Take bounded
+increments at fixed regularization and depth. The conditional mean
+increment of $L_e I_f+L_f I_e$ is that of
+$L_f v\cdot\Im A+\Delta L_e\Delta I_f$. Use
+\[
+ -2L_f v\cdot\Im A-2\Delta L_e\Delta I_f
+ \le J+K+L_f^2 |v|^2+\tfrac12\rho_f^2(\Delta L_e)^2 .
+\]
+The conditional mean increment of $T_e L_f^2+T_f L_e^2$ is that of
+$-L_f^2 |v|^2+T_f(\Delta L_e)^2$. Summing these identities, using
+$D^0_s(0)=0$ and at termination
+$2L_j(I_i+Y_s)\le T_iL_j^2+(I_i+Y_s)^2/T_i$ for $j\ne i$, gives
+\[
+ \E_s[D_s+Y_s^2]_N
+ \ge 2\E_s[Y_s(L_e+L_f)]_N
+       -\E_s\sum_{\rm steps}(1-\rho_f^2/2)(\Delta L_e)^2 .
+\]
+Choose $\Delta L_e=\Delta Y_s/(1-\rho_f^2/2)$, a martingale
+increment since $\rho_f$ is known at the parent. Orthogonality of
+martingale differences turns the right side into
+$\E_s\sum(\Delta Y_s)^2/(1-\rho_f^2/2)$. Subtract
+$\E_s Y_s(N)^2=\E_s\sum(\Delta Y_s)^2$ to obtain \eqref{eq:ports}.
+\end{proof}
+
+For later use let $B_i$ project onto the span of the four insertions on edge $i$,
+including the identity. Since $P_s T_i=\norm{(I-\Pi_i)m_s}^2$, the
+operator $B_i-\Pi_i$ projects onto that residual line. In particular
+\begin{equation}\label{eq:phaseproj}
+ \begin{aligned}
+ P_s\mathcal J_s
+ &= \sum_i P_s\frac{(I_i+\Im c_s)^2}{T_i}-P_s(\Im c_s)^2\\
+ &=\lambda^2\sum_i
+ \left[\Im\frac{\langle(I-\Pi_i)m_s,m_{1-s}\rangle}
+                     {\sqrt{P_sT_i}}\right]^2-P_s(\Im c_s)^2\\
+ &\le\lambda^2\sum_i\norm{(B_i-\Pi_i)m_{1-s}}^2-P_s(\Im c_s)^2 .
+ \end{aligned}
+\end{equation}
+The equality follows in the real coordinates of \eqref{eq:pgram},
+where $W_i r_i=r_i$. This is where the imaginary part of the
+cross contraction enters the bound. In particular $P_sD_s$ is
+uniformly bounded above over all regularizations by the projection
+estimates and $|Z_i^{\mathsf T}Z_i|\le Z_i^\dagger W_i^{-1}Z_i$.
+A uniform lower bound follows likewise since
+$P_s\mathcal J_s\ge-P_sY_s^2\ge-\lambda^2 P_{1-s}$.

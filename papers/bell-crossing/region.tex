@@ -1,0 +1,116 @@
+\section{A strong converse and its matching rates}
+\subsection{Finite geometric bounds}
+Assign $A,C$ to $u,-u$ and $B,D$ to $v,-v$ for unit planar vectors
+$u,v$ with $c=u\cdot v\in(-1,1)$. Write
+\[
+ \Delta_c=\sqrt{2+2c}+\sqrt{2-2c},\qquad
+ L_s=\sqrt{m^2+n^2+2s\,mn c},\qquad (x)_+=\max(x,0),
+\]
+identifying $s$ with its sign. Here $\wt(Y)=2M$ and $\Delta_c$ is
+the half-perimeter of the four sites.
+\begin{theorem}\label{thm:finite}
+Every positive-probability protocol with the pure resource satisfies
+\begin{equation}\label{eq:bound}
+ F\le \min\left\{1,\,
+ 2^{\frac12\left[\Delta_c-\min_s (L_s-k_s)_+^2/M\right]}
+ \right\}.
+\end{equation}
+For $m=n$, $k_+=k_-=k\le\sqrt{2}\,m$, a sharper finite estimate is
+\begin{equation}\label{eq:square}
+ F\le \min\left\{1,\,
+ 2^{(2+k+\sqrt{4m^2-k^2}-2\sqrt2\,m)/\sqrt2}\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We use the two auxiliary sites of the crossing argument in
+\cite[Corollary 6.2, p.~29]{eu}. For a nonzero term $X_s$ in
+\eqref{eq:sup}, factor its cut matrix through an index of size $K_s$.
+Place the factors at $z$ and $-z$. The first receives wires of dimensions
+$2^m$ and $2^n$ from $u$ and $sv$, the other from their negatives.
+The factors contract the three incoming indices at each auxiliary site.
+This is a local linear restriction, with trivial outputs there. Take
+$z=h(mu+snv)/L_s$, $h\ge0$. Then
+\begin{align*}
+ P(X_s)&\le 2m\norm{u-z}+2n\norm{sv-z}+2h k_s\\
+       &\le 2M-2h(L_s-k_s)+Mh^2 .
+\end{align*}
+The last line uses $\sqrt{1+x}\le1+x/2$. Coincident sites can be
+grouped. Choose $h=(L_s-k_s)_+/M$. The cost of the sum in
+\eqref{eq:sum} is incurred only on the four final sites. Both target
+lengths are $2$, so \eqref{eq:two} proves \eqref{eq:bound}.
+
+For \eqref{eq:square} use a square of side one and the two centers on
+the line between the corresponding side midpoints, at separation
+$x\in[0,1]$ and symmetric about the center. The cost per summand is
+at most $2m\sqrt{1+(1-x)^2}+kx$. Its minimum is
+$k+\sqrt{4m^2-k^2}$ at $x=1-k/\sqrt{4m^2-k^2}$. Now $\Delta=2$ and the
+longer wire has length $\sqrt2$. Apply the same sum and overlap bounds.
+\end{proof}
+
+\paragraph{A numerical scale.}
+When $k=m$, the exponent in \eqref{eq:square} is
+$\sqrt2-[2-(1+\sqrt3)/\sqrt2]m$. At $m=k=128$ the upper bound is
+$0.00630725$ rounded upwards. Direct use of \eqref{eq:ar} with the same
+placement gives $0.02781325$ rounded upwards. These bounds hold even
+when the apparatus is permitted to answer arbitrarily rarely.
+They are upper bounds, not achieved scores.
+
+\subsection{Unequal resources}
+Let $m_N/N\to t>0$, $n_N/N\to u'>0$. A rate pair $(r_+,r_-)$ is
+achievable if some sequences of nonnegative integer budgets
+$k_{s,N}/N\to r_s$ admit exact responses at positive probability for
+all sufficiently large $N$. The weights in \eqref{eq:R} can vary with
+$N$, provided both stay positive. There is no lower bound on the
+probability. This convention allows sublinear budget corrections.
+\begin{theorem}[Rate region]\label{thm:rate}
+The achievable nonnegative rate pairs are precisely those satisfying
+\begin{equation}\label{eq:rates}
+ \boxed{\displaystyle \max(r_+,r_-)\ge t+u'
+ \quad\text{or}\quad r_+^2+r_-^2\ge2(t^2+(u')^2).}
+\end{equation}
+Outside this set there is an $\eta>0$ such that $F\le 2^{-\eta N}$
+eventually for every budget sequence with the specified limits. Replacing
+exact confidence by confidence bounded away from zero therefore leaves
+the rate region unchanged.
+\end{theorem}
+\begin{proof}
+Put $S_*=t^2+(u')^2$. If both tests fail, the interval
+\[
+ \frac{r_+^2-S_*}{2tu'}<c<\frac{S_*-r_-^2}{2tu'}
+\]
+is nonempty and meets $(-1,1)$, by the individual strict bounds
+$r_s<t+u'$. For such $c$ both $L_s-k_s$ exceed a positive constant times
+$N$ eventually. Apply \eqref{eq:bound} and $\Delta_c\le2\sqrt2$.
+
+Conversely, one budget $k_s\ge M$ suffices by selecting that branch
+and using the full rank of $Y$ on its cut. We can choose this budget
+at equality of the corresponding rates. If both rates are below $t+u'$
+and the second test holds, select
+\[
+ S_*-r_-^2\le \delta\le r_+^2-S_*,\qquad -S_*<\delta<S_* .
+\]
+Indeed both rates are then positive and each squared rate is strictly
+below $2S_*$. By the shifted crossing theorem
+\cite[Theorem 4.1, p.~16]{eu}, for exponents $t,u'$ there are two-wire
+dimensions with logarithms $Nt+o(N),Nu'+o(N)$ and an exact ordinary sum
+of two tensors with cut ranks at most
+$2^{N\sqrt{S_*+s\delta}+o(N)}$ respectively. Scalar normalization of
+the target has no effect on ranks.
+
+To ensure the dimensions cover the prescribed inputs, first apply this
+statement at exponents $(1+\epsilon)t,(1+\epsilon)u'$ and shift
+$(1+\epsilon)^2\delta$. For fixed $\epsilon>0$ and all sufficiently
+large $N$ we may restrict each alphabet to the required size, and the
+rank logarithms are at most
+$N[(1+\epsilon)r_s+\epsilon]$. Choose $\epsilon=1/j$ on successive
+ranges of $N$ starting beyond the corresponding thresholds, with
+strictly increasing starting points. Round the displayed budgets up.
+They have the desired limits and Proposition~\ref{prop:image} gives the
+exact protocols.
+\end{proof}
+For common budgets the threshold is $\sqrt{t^2+(u')^2}$.
+The symmetric algebraic rate for exact decompositions and their Zariski
+closure already appears in \cite[Corollary 6.2]{eu}. The estimate here
+also controls small but nonzero overlaps. The proof does not give a
+uniform lower bound on the success probability of the algebraic
+construction.

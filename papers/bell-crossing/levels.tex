@@ -1,0 +1,204 @@
+\subsection{A strict improvement from the time of a phase change}
+\begin{prop}\label{prop:strict}
+In Theorem~\ref{thm:gap} one has $p<0.31$ for limiting confidence
+one, without any restriction on the order or the number of turns.
+\end{prop}
+\begin{proof}
+Suppose $p\ge0.31$. With density $P$ relative to the reference law,
+the three processes
+\[
+ m=\frac{P_0-P_1}{2P},\qquad x=\frac{\Re C}{P},\qquad
+ y=\frac{\Im C}{P}
+\]
+are martingales starting at zero, with $m^2+x^2+y^2\le1$. Ignore
+zero-density points. Write $\E_P$ for expectation in this law
+and $\E_A,\E_F$ for its unnormalized restrictions to answers and
+failures. Set $\mu=\sqrt{2/3}$ and $a=1/\sqrt3$.
+
+\paragraph{Terminal constraints.}
+In the limiting terminal law write $Q=\E_F1$, $L=1-2p$ as above.
+On answers $m=y=0$, $x=-(1+\rho^2)/2$ for their common edge
+imbalance $\rho$, so $\E_A\rho^2=L-Q$. On refined failures
+$m^2+x^2+y^2=1$ and $\E_F x=1-Q-p$. There put
+\[
+ d_F=(x-\mu)^2+\frac{x^2 m^2}{1-m^2},\qquad d=\E_F d_F ,
+\]
+with a zero fraction at $|m|=1$.
+Since $\Xi\le Q-\E_F[x^2/(1-m^2)]$, \eqref{eq:xiquad} gives
+\begin{equation}\label{eq:budget}
+ d+(1+\mu)^2(L-Q)+G\le
+ \Gamma=(2+\mu^2)L-2\mu p-2p^2/L<0.001316 .
+\end{equation}
+The expression for $\Gamma$ decreases in $p$, and $L>0.37979$ by \eqref{eq:gap}.
+
+\paragraph{A bound using both edges of a matching.}
+On each regularized tree associate $\sigma=+1,-1$ to the two
+matchings. For each matching let $e,f$ be its two edges.
+Under its own law $(1-\rho_e)(1-\rho_f)$ is a supermartingale,
+since one factor stays fixed and the other is one minus the norm
+of a real martingale across that step by \eqref{eq:pgram}.
+In the $P$ law define a martingale $t$ by
+\[
+ 1-t_N=\mathbf1_A\min_\sigma
+ \big[(1+\sigma m_N)(1-\rho_{e,N})(1-\rho_{f,N})\big] .
+\]
+Then $0\le t\le1$ and at every node, for each matching,
+$1-t\le (1+\sigma m)(1-\rho_e)(1-\rho_f)$.
+Consequently
+\begin{equation}\label{eq:twoedge}
+ \sqrt{x^2+y^2}\le B(t):=\frac{1+(1-\sqrt{1-t})^2}{2}.
+\end{equation}
+Indeed the normalized absolute overlap of the matchings is at most
+$\frac12\prod_\sigma\sqrt{1+\rho_e\rho_f}$. To see this, normalize
+the four edge matrices to Frobenius norm one. The absolute trace of
+their cyclic product is bounded by the sum of the two products of
+ordered singular values. For rank at most two this follows directly.
+Write $s_1,s_2$ for the two largest singular values of the product
+and $b_1,b_2$ for the products of the corresponding singular values.
+Then $s_1\le b_1$ and $s_1s_2\le b_1b_2$ by operator norms and
+second exterior powers, whence $s_1+s_2\le b_1+b_2$.
+Apply Cauchy--Schwarz to $b_1+b_2$ grouping the edges by matching.
+Now put $w=1+\sigma m$, $q=1-t$. By arithmetic--geometric mean,
+$\rho_e\rho_f\le(1-\sqrt{q/w})^2$, so
+\[
+ w(1+\rho_e\rho_f)\le 2w-2\sqrt{qw}+q .
+\]
+The right side is log-concave in $w\ge q$, $w>0$. Indeed with
+$z=\sqrt{q/w}$ one has $z(2-2z+z^2)/2\le(2-z)^2$.
+Taking the geometric mean over the matchings proves \eqref{eq:twoedge}.
+
+\paragraph{Where the phase can change.}
+Set
+\[
+ k=1.2,\quad b=0.419,\quad J=\sqrt{1+k^2},\quad
+ A_0=J-k\mu,\quad X=(\mu+1/2)t-1/2.
+\]
+Use the real martingale $D$ in the $P$ law with terminal value
+\[
+ D_N=\max\{-b,k(X_N-x_N),|y_N|-A_0t_N\}.
+\]
+In the limiting law $D_N=k(X_N-x_N)$. On failures this follows
+from $t_N=1$, $|y|+kx\le J$ and $k(1-\mu)<b$.
+On answers $t_N=2\rho-\rho^2$ and
+$0\le D_N=k[(\mu+1/2)(2\rho-\rho^2)+\rho^2/2]
+\le2k(\mu+1/2)\rho$.
+On every regularized tree, $D\ge-b$ and
+\[
+ |y|-D\le\min\{A_0t,J\sqrt{x^2+y^2}-kX\}.
+\]
+In any step let $u\ge v$ be the two inactive edge imbalances, one
+from each matching. At both endpoints
+$\sqrt{x^2+y^2}\le\sqrt{(1+u)(1+v)}/2$ by bounding the two active
+matrices in Frobenius norm and the inactive ones in operator norm.
+We claim that, at either endpoint,
+\[
+ H=(|y|-D-b)_+^2>0\quad\Longrightarrow\quad
+ (1+u)(1+v)>1.756^2 .
+\]
+Otherwise $|y|-D\le\min\{A_0t,J\min(B(t),0.878)-kX\}$.
+For $t\le b/A_0$ use the first term. Between $b/A_0$ and
+$t_*=1-(1-\sqrt{0.756})^2$ the second term is convex and is
+less than $b$ at both endpoints. Thereafter it decreases.
+
+\paragraph{Cost of the increments.}
+Stop at the first $|m|\ge\delta=0.23$ or at termination, whichever
+comes first, including the crossing step. Call the stopping time $\tau$.
+With $r_\sigma$ the inactive edge imbalance of matching $\sigma$,
+a prime for the child, the step cost in the $P$ law is
+\[
+ g=\tfrac12\sum_{\sigma=\pm1}
+ \frac{r_\sigma^2}{(2-r_\sigma^2)(1+\sigma m')}
+ \left(\Delta y-\frac{\sigma y}{1+\sigma m}\Delta m\right)^2 .
+\]
+Indeed changing law in \eqref{eq:timecost} uses the density
+$1+\sigma m'$ at the child. Write
+\[
+ h(z)=z/\sqrt{2-z^2},\quad R=\sqrt{(1+\delta)/(1-\delta)},
+ \qquad \alpha=3.4,\quad\beta=3.62,\quad M=7.11 .
+\]
+If $H$ is positive at either endpoint, multiply the two parentheses
+by $h(r_\sigma)$ and add. By Cauchy--Schwarz, $|m|<\delta$ at the
+parent, and $|y|\le\sqrt{1-m^2}$, this gives
+\[
+ |\Delta y|\le
+ \frac{2\sqrt g}{h(u)+h(v)}
+ +\frac{R-h(v)/R}{1+h(v)}|\Delta m|.
+\]
+Here the absolute coefficient before normalization is bounded by
+$Rh(u)-h(v)/R$ and $h(u)\le1$. One has
+\[
+ \alpha+\frac{4}{(h(u)+h(v))^2}
+ +\beta\left(\frac{R-h(v)/R}{1+h(v)}\right)^2\le M.
+\]
+For verification split $v$ at
+$0.541,0.56,0.58,0.60,0.63,0.68,0.756,1$.
+The final term is bounded using the left endpoint. In the middle
+term use the right endpoint truncated to $0.756$ for $v$ and
+$1.756^2/(1+v)-1$ for $u$. This gives a lower bound on the sum
+in the denominator by monotonicity and convexity of $h$, since
+along this curve $u\ge v$ and $\dd u/\dd v\le-1$ up to $0.756$.
+
+Since $D\ge-b$, $H$ is the sum of the two squared positive parts
+for the two choices of sign of $y$, at most one active. Its Taylor
+remainder along a step is bounded by $(|\Delta y|+|\Delta D|)^2$
+and vanishes if $H$ vanishes at both endpoints. The first derivative
+term has zero conditional mean. By the preceding dual norm bound
+and the martingale second moment identity,
+\[
+ \E_P H_\tau\le M\left(G_{\rm tree}+
+ \E_P D_N^2/\alpha+\E_P m_N^2/\beta\right).
+\]
+Indeed the step that reaches the boundary is included because the
+event that a step is taken is known at its parent. Here $H_0=0$
+as $D_0\ge-b$. Also $H_N\le(A_0-b)^2$, and the probability of
+a crossing is at most $\E_P m_N^2/\delta^2$. All terminal quantities
+used on these trees pass to the limit by the diagonal procedure of
+\eqref{eq:xiquad}. In particular $t_N,D_N,H_N$ are continuous at
+fixed regularization, bounded, and their values at zero limiting
+density are immaterial. Thus
+\[
+ \E_F H_N\le M(G+\E_P D_N^2/\alpha)+2.47\E_P m_N^2
+\]
+in the limiting law, using $M/\beta+(A_0-b)^2/\delta^2<2.47$.
+
+\paragraph{Terminal cost.}
+Let $s=a-b$, $\ell=2s(k-\sqrt2)$.
+On failures put $w=\sqrt{1-m^2}$ and $z=x/w$ with $z=0$ at $w=0$.
+We verify
+\[
+ s^2+\ell(x-\mu)-H_N\le
+ 4.08(x-\mu)^2+(M z^2-2.47)m^2 .
+\]
+For $|z|\le0.54$ drop $H_N$. Substituting $x=wz$, the difference
+of the right side and the resulting left side is a quadratic in
+$w$ with leading coefficient $2.47-3.03z^2\ge1.586$, constant
+at least $Mz^2$, and linear coefficient $-(8.16\mu+\ell)z$.
+It is nonnegative by completing the square.
+For $|z|\ge0.54$ the tangent to the squared positive part at $s$
+bounds the left side above by
+\[
+ 2s[a-|y|-\sqrt2(x-\mu)]
+ \le\frac{2s}{a}\left[1-w+\frac{w(z-\mu)^2}{1-\mu}\right].
+\]
+Indeed $1-\mu z-a\sqrt{1-z^2}\le(z-\mu)^2/(1-\mu)$ by squaring
+$|\sqrt{1-z^2}-a|\le(1+\mu)|z-\mu|/a$ and adding $(z-\mu)^2$.
+The right side of the claimed inequality equals
+\[
+ 4.08 w(z-\mu)^2+
+ (1-w)[4.08(\mu^2-wz^2)+(1+w)(M z^2-2.47)] .
+\]
+The bracket is at least $0.7$ by checking $w=0,1$. This suffices
+since $2s/a<0.7$ and $2s/[a(1-\mu)]<4.08$.
+
+Finally $M(1-k^2/\alpha)>4.08$ and
+$4k^2(\mu+1/2)^2\le\alpha(1+\mu)^2$. Adding the last estimates on
+failures and answers gives
+\[
+ Qs^2+\ell(1-p-(1+\mu)Q)
+ \le M\big(G+d+(1+\mu)^2(L-Q)\big)\le M\Gamma .
+\]
+But $Q\ge L-\Gamma/(1+\mu)^2$, so the left side exceeds $0.00945$
+while the right side is below $0.00936$. This contradiction proves
+the proposition. The numerical inequalities are checked with
+rationals in \texttt{check\_levels.py}.
+\end{proof}

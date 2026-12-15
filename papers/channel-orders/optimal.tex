@@ -1,0 +1,185 @@
+\subsection{The best relative threshold for this perturbation}
+Can better choices of the diagonal entries of $\tau$ in
+\eqref{eq:gadget} reduce the sufficient dimension? We answer this
+for the second-order test itself, with a prescribed Hermitian
+direction and even $n$. The statement is about a method of producing
+a witness. It gives no lower bound for unrestricted witnesses.
+
+Let $\alpha_n$ be the first positive zero of the degree-$n$ monic
+orthogonal polynomial for $1-z^2$ on $[-1,1]$. In a prescribed test
+write $G_{\PP}(v)=G_v(\PP_R(\sigma),\PP_R(X))$. For any choice of
+$a,b,\lambda_k>0$ and $h_k\in\mathbb R$, call the test successful if
+\begin{equation}\label{eq:success}
+ \int_0^1 \frac{\phi(u)^2}{ua+(1-u)b}
+             \big[G_{\MM}(v(u))-G_{\NN}(v(u))\big]\,\dd u<0,
+\end{equation}
+with $\phi$ and $v$ as in \eqref{eq:localized}.
+\begin{theorem}\label{th:sharp}
+Let $n\ge2$ be even and fix a finite-dimensional test with
+faithful baseline, Hermitian $X$ and $G_{\NN}(1/2)>G_{\MM}(1/2)$.
+Write $\delta=1-G_{\MM}(1/2)/G_{\NN}(1/2)$. If the relative SLD gap satisfies
+$\delta\ge\alpha_n^2$, \eqref{eq:success} can always be achieved
+using $n$ nodes. For each $0<\delta<\alpha_n^2$ there are two
+qubit channels and a faithful test of exactly this gap such that
+no choice of at most $n$ nodes gives \eqref{eq:success}.
+\end{theorem}
+
+The proof needs a bound uniform in the locations of the poles.
+We give the details since polynomial optimization alone leaves
+open the possibility of unequal denominators.
+
+\begin{lemma}\label{lem:chord}
+For even $n\ge2$, every polynomial $p$ of degree at most $n-2$ and every product
+$D$ of at most $2n+2$ real affine factors positive on $[-1,1]$,
+\[
+ \int_{-1}^1 (z^2-\alpha_n^2)(1-z^2)\frac{|p(z)|^2}{D(z)}\,\dd z
+                \ \ge\ 0 .
+\]
+\end{lemma}
+\begin{proof}
+It suffices to take real $p$. Write $\alpha=\alpha_n$. Pad the
+product with factors one. The geometric mean $D^{1/(2n+2)}$ is
+concave by the arithmetic-geometric mean inequality, or by twice
+differentiating along the line. Its chord through $\pm\alpha$
+lies below the function inside this interval and above it outside.
+It is positive on the whole domain. Replacing $D$ by the chord
+to power $2n+2$ can therefore only decrease the integral.
+After a positive rescaling the chord is $1+t z$ with $|t|<1$.
+Substitute $x=(z+t)/(1+t z)$. Up to a positive multiplier the
+new integral is
+\begin{equation}\label{eq:mob}
+ \int_{-1}^1\big[(x-t)^2-\alpha^2(1-tx)^2\big]
+                    (1-x^2)q(x)^2\,\dd x,
+ \qquad q(x)=(1-tx)^{n-2}p\left(\frac{x-t}{1-tx}\right).
+\end{equation}
+Here $q$ is a polynomial of degree at most $n-2$.
+
+Let $y_j$ denote the monic orthogonal polynomials for $w(x)=1-x^2$,
+and $h_j=\int_{-1}^1 wy_j^2$. We claim that any two distinct roots
+in $(-1,1)$ of a nontrivial real linear combination of $y_n,y_{n-1}$
+are separated in the coordinate $s=\operatorname{arctanh}x$
+by at least $2\operatorname{arctanh}\alpha$.
+To see its relevance, replace $\alpha$ in \eqref{eq:mob} by
+$\beta$ growing from zero. The quadratic form starts positive
+definite. If first singular at $0<\beta<\alpha$, a nonzero vector
+$q$ in its kernel makes
+$[(x-t)^2-\beta^2(1-tx)^2]q(x)$ orthogonal to all degrees through
+$n-2$. This is a combination of $y_n,y_{n-1}$ with two roots
+at $(t\pm\beta)/(1\pm t\beta)$, contradicting the claim.
+Continuity includes equality.
+
+For the separation claim, put $x=\tanh s$ and take a continuous
+phase $\theta(s)=\arg(y_{n-1}(x)+{\rm i}y_n(x))$. Its derivative
+is positive. Indeed
+\[
+ y_{n-1}y_n'-y_n y_{n-1}'
+     = h_{n-1}\sum_{j=0}^{n-1}y_j^2/h_j>0
+\]
+with derivatives in $x$. This identity follows by telescoping the
+three-term recurrence $xy_j=y_{j+1}+(h_j/h_{j-1})y_{j-1}$ and
+its derivative, omitting the second term for $j=0$.
+Expansion in orthogonal polynomials gives
+\begin{align*}
+ (1-x^2)y_n'&=-nx y_n+A_n y_{n-1},
+   & A_n&=(2n+3)h_n/h_{n-1},\\
+ (1-x^2)y_{n-1}'&=(n+2)x y_{n-1}-(2n+1)y_n .
+\end{align*}
+For the first identity add $nx y_n$ and integrate against
+$y_j w$ by parts. Degrees below $n-1$ give zero and $j=n-1$
+gives $(2n+3)h_n$. For the second subtract $(n+2)x y_{n-1}$.
+The same calculation kills degrees through $n-2$, parity kills
+$n-1$, and the leading coefficient is $-(2n+1)$. Consequently
+\[
+ \theta'=A_n\cos^2\theta+(2n+1)\sin^2\theta
+                         -(n+1)\tanh s\,\sin(2\theta) .
+\]
+
+Consecutive roots of a combination have phases $\varphi,\varphi+\pi$.
+For their separation $L(\varphi)=s_+-s_-$ differentiation yields
+\[
+ L'(\varphi)=
+ \frac{(n+1)(\tanh s_+-\tanh s_-)\sin(2\varphi)}
+      {\theta'(s_-)\theta'(s_+)} .
+\]
+At either end of the allowable phase interval the separation
+diverges, since the phase has finite limits and the inverse
+coordinate tends to an infinity at that end. Hence a minimum
+occurs at $\varphi=0\bmod\pi$, corresponding to two zeros of $y_n$.
+To compare those zeros, the equation in
+Proposition~\ref{prop:dimension} transforms for
+$W(s)=\cosh s\,(1-x^2)y_n(x)$ into
+\[
+ W''+\big[(n+1)(n+2)/\cosh^2s-1\big]W=0 .
+\]
+The central interval between zeros is symmetric since $n$ is
+even. The coefficient everywhere on this interval is at least
+its value anywhere on any other interval between consecutive
+zeros. The latter intervals therefore have at least the central
+length. For instance, align the left endpoints, choose both
+solutions positive just to the right, and compare their Wronskian
+as in Proposition~\ref{prop:dimension}. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+For $\delta>\alpha_n^2$ use the polynomial in the preceding
+proposition. Equality also works. For a finite faithful test with
+$G_{\MM}(1/2)>0$, the upper comparison
+$G_{\MM}(v)\le G_{\MM}(1/2)/(1-z^2)$ is strict at
+$0<|z|<1$ because all contributing eigenvalues on the support
+are positive. Thus the integrated difference is still strictly
+negative, and finite approximation preserves the sign.
+
+For the converse, fix $\delta$ strictly below $\alpha_n^2$.
+For $0<c<1$ measure a qubit in the computational basis and
+prepare the two states $T_{\PP}\pm V_{\PP}$ respectively, where
+\[
+ T_{\MM}=\tfrac12\diag(1+c,1-c),\quad T_{\NN}=I/2,\quad
+ V_{\MM}=\sqrt{1-\delta}\,V_{\NN},\quad
+ V_{\NN}=\varepsilon\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+For example $\varepsilon=\sqrt{1-c^2}/4$ ensures positivity.
+At input $I/2$ and direction $\diag(1,-1)/2$ this gives
+\[
+  \frac{G_{\MM}(v)-G_{\NN}(v)}{G_{\NN}(1/2)}
+    =\frac{c^2 z^2-\delta}{1-c^2 z^2},\qquad z=2v-1 .
+\]
+Change variables in \eqref{eq:success} to $v$. Then
+\[
+ \frac{\dd u}{ua+(1-u)b}=\frac{\dd v}{a(1-v)+bv},\qquad
+ \phi(u)=\sum_k\frac{v h_k}{v\lambda_k+(1-v)a}.
+\]
+Up to a positive factor the integral becomes
+\begin{equation}\label{eq:lower}
+  \int_{-1}^1 \frac{c^2 z^2-\delta}{1-c^2 z^2}
+                 \frac{p_0(z)^2}{D(z)}\,\dd z,
+\end{equation}
+where $\deg p_0\le n$ and $D$ is a product of at most $2n+1$
+positive affine factors.
+
+Suppose \eqref{eq:lower} could be negative along some $c\uparrow1$.
+Normalize the nonzero numerator polynomial to unit coefficient
+norm and each affine factor to equal one at zero, padding with
+ones. Pass to a subsequence with convergent coefficients. The
+limiting $p_0$ is nonzero. The limiting factors are nonnegative
+on the closed interval and positive in its interior. Negative
+parts are supported on a fixed compact interior interval, where
+the integrands converge uniformly. Fatou's lemma on the positive
+parts shows that the limiting integral is finite and nonpositive.
+In particular $p_0$ must vanish at both endpoints. Writing
+$p_0=(1-z^2)p$ reduces the limiting expression to
+\[
+ \int_{-1}^1(z^2-\delta)(1-z^2)\frac{p(z)^2}{D(z)}\,\dd z .
+\]
+Lemma~\ref{lem:chord} applies also here by adding a positive constant
+to each limiting factor and passing to the limit by domination,
+using finiteness at the endpoints. Since $\delta<\alpha_n^2$ the
+last integral is strictly positive, a contradiction.
+Thus a single sufficiently large $c<1$ excludes all these tests.
+\end{proof}
+
+In particular $\alpha_2^2=1/5$. Both the exact threshold and the
+simpler sufficient bound in Proposition~\ref{prop:dimension}
+apply to a method with two distinguished basis vectors and $n$
+additional labels. The counterexamples fix the input and tangent.
+Other choices of input, tangent or construction may require much
+less auxiliary space.

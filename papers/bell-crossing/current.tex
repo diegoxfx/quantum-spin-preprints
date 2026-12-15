@@ -1,0 +1,180 @@
+\subsection{What a protocol must do with the other phase}
+There is a way to distinguish the use of complex interference from
+a change in the overall rate of abstention. For each failure record
+retain the complete sequence of local outcomes up to the decision
+to abstain. Keep any unrecorded Kraus indices in local environments
+until then and refine them only after the decision. In the reference
+law define
+\begin{equation}\label{eq:current}
+ \Xi=\E\left[\mathbf1_{\rm fail}\,
+             P\,\frac{(\Im C)^2}{P_0 P_1}\right],
+ \qquad P=(P_0+P_1)/2 ,
+\end{equation}
+with a zero summand if $P_0P_1=0$. This refers to the records
+of a protocol, rather than its two aggregate decision effects.
+
+\begin{cor}\label{cor:real}
+Every exact local protocol in Theorem~\ref{thm:gap} satisfies
+\[
+             2p^2\le(1-2p)(1-2p+\Xi).
+\]
+In particular real $C$ on each failure gives $p\le1-1/\sqrt2$.
+This includes protocols with real local maps and the same bound
+holds along sequences with $F\to1$ and $\Xi\to0$.
+\end{cor}
+\begin{proof}[Proof of Theorem~\ref{thm:gap} and Corollary~\ref{cor:real}]
+First refine failures to rank one without changing $\Xi$.
+At a failure with $P>0$ the two real numbers
+$(P_0-P_1)/(2P)$ and $\Im C/P$ can be preserved simultaneously.
+For one site the conditions after multiplying through by the
+new $P$ are zero diagonal conditions on two traceless Hermitian
+matrices on its output. There is an orthonormal basis satisfying
+both conditions. Indeed the joint range of the two expectations
+on unit vectors is convex. On the span of any two vectors this
+follows by projecting the Bloch sphere affinely to the plane,
+which fills an ellipse or a degenerate segment. The average of
+the diagonal entries is zero, so choose a vector attaining zero
+and recurse on its orthogonal complement. Use such bases one
+site after another. The ratio in \eqref{eq:current} is preserved
+where the weight is positive, and $P$ averages to its previous
+value. The same argument covers a zero population by positivity.
+For continuous records one may choose these bases measurably.
+Each local image is at most four-dimensional, so after a local
+isometry and padding one can work in dimension four. For example,
+choose the first closed ball in a finite cover of $U(4)$ that
+meets the constraints, then intersect with successively finer
+such balls, retaining all earlier choices. Feasibility on each fixed
+compact intersection is a closed condition on the two matrices.
+The nested choices converge to a Borel selection.
+
+For a sequence with $F\to1$ pass to a subsequence along which
+the response probability tends to its upper limit $p$. The
+trace-normalized terminal maps and the answer bit range over a fixed
+compact space. Pass to a weak limit of their laws. At each fixed positive regularization, all the terminal averages
+of continuous functions converge. With the original effects in
+this limit $\E P=1$, $\E C=0$ and the expected success weight is $p$.
+The integral of the nonnegative weight of success orthogonal to $Y$
+vanishes, since it tends to zero as $p_{\rm tree}(1-F)$. Almost surely
+each answer thus maps $\psi_+$ into the line of $Y$. The nonnegative
+summand defining $\Xi$ is lower semicontinuous with the zero convention.
+Its expectation in the limiting law is at most the lower limit along
+the chosen subsequence. Constant sequences cover finite exact protocols.
+
+Set $b=1$. On each regularized finite tree define the path quantity
+\begin{equation}\label{eq:timecost}
+ G_{\rm tree}=\frac12\sum_s\E_s\sum_{\rm steps}
+ \frac{\rho_f^2}{2-\rho_f^2}
+ \left[\Delta\!\left(\frac{\Im C}{P_s}\right)\right]^2 .
+\end{equation}
+The inactive edge $f$ depends on the matching and the step.
+Lemma~\ref{lem:gramstep} gives
+$\E\frac12\sum_s P_sD_s(N)\ge\lambda^2G_{\rm tree}$.
+The sign change of $Y_s$ between matchings disappears upon squaring.
+Moreover $0\le G_{\rm tree}\le1$ by the martingale second moment
+identity and $(\Im C)^2/P_s\le P_{1-s}$.
+
+Take regularizations tending to zero. At each one take a finite tree
+sufficiently far along the sequence to approximate the regularized
+expectations in the limiting terminal law to vanishing error. It
+suffices to include the three coefficients of the quadratic in
+$\lambda$ on the left and the finitely many continuous terminal
+averages in Proposition~\ref{prop:strict} below. Pass to a subsequence
+with $G_{\rm tree}\to G$. We use weak convergence only for terminal
+quantities at fixed positive regularization. We now bound the upper
+limit of the left side as the regularization vanishes.
+
+On a positive answer, Lemma~\ref{lem:leaf} and its proof give
+$P_s=P$, $C=h-P$ and $P_s(1-\rho_i^2)=2h$ on every edge.
+Indeed for singular values $\alpha,\beta$ of $M_0$ we have
+$P_s=(h/2)(\alpha^2+\beta^2)^2/(\alpha\beta)^2$.
+The cross contraction is real since each matching has inner
+product $\sqrt{h/2}$ with $Y$. The Gram matrices remain invertible.
+Each variation of $M_0$ from a Pauli insertion satisfies
+$\Tr(M_0^{-1}\delta M_0)=0$. By the inverse transpose form of
+its partner, a variation with that partner held fixed is
+orthogonal to $Y$. Thus $z_i=-r_i$ in the limit, and $I_i=0$.
+This gives
+\[
+      P_s D_s\longrightarrow (2+4\lambda+\lambda^2)(P-2h).
+\]
+
+On a refined failure each nonzero matching vector has two rank-one
+edges. The same holds if a zero-weight answer has $m_0=-m_1\ne0$,
+as it is a product across both cuts. Hence $P_s T_i\to0$ in
+both cases. At least one original cross block is singular,
+including in the latter case since some local flag block is singular.
+Each cross block is simply multiplied by $1-\epsilon$ under
+regularization. The cyclic Pauli identity then gives
+$Z_i^{\mathsf T}Z_i=c_s^2$. Also
+$P_s r_i^{\mathsf T}Z_i-P_s c_s\to0$, with difference bounded in
+modulus by $\lambda\sqrt{P_s T_i P_{1-s}}$.
+
+Use \eqref{eq:phaseproj} to combine the terms quadratic in $\lambda$.
+The two spaces obtained by varying either edge arbitrarily while
+holding its partner fixed contain the corresponding ranges of $B_i$.
+Their projections commute and intersect on the line of $m_s$. Thus
+\[
+ \sum_i \norm{B_i m_{1-s}}^2\le P_{1-s}+|C|^2/P_s .
+\]
+The bilinear terms subtract $P_s\Re(c_s^2)$ and the phase term
+subtracts at least $P_s(\Im c_s)^2$ after the projections have been
+combined. Consequently
+\[
+ \limsup_{\epsilon\downarrow0} P_sD_s
+ \le 2P_s-4\lambda\Re C+
+          \lambda^2\big[P_{1-s}+(\Im C)^2/P_s\big],
+\]
+where values on the right are unregularized and a zero denominator
+gives a zero fraction. Indeed if the original $P_s$ vanishes,
+$C$ vanishes even after regularization. When both vectors vanish
+the conclusion follows directly from the uniform estimates.
+The extra imaginary term is zero on a zero-weight answer.
+
+Average the two estimates using boundedness, $\E P=1$, $\E C=0$
+and $\E h=p$. For $L=1-2p$ this yields
+\begin{equation}\label{eq:xiquad}
+           0\le2L-4\lambda p+\lambda^2(L+\Xi-G)
+            \qquad(\lambda\ge0).
+\end{equation}
+Minimization gives $2p^2\le L(L+\Xi-G)$. To eliminate $\Xi$ put
+$Q=\E[\mathbf1_{\rm fail}P]\le L$, since $P\ge2h$ on answers.
+Also $\E[\mathbf1_{\rm fail}\Re C]\ge p$ as $\Re C=h-P$ on answers, including any of zero weight.
+For positive $p$ we have $Q>0$. Positivity and Cauchy--Schwarz give, with the same zero convention,
+\[
+ \Xi\le Q-\E\!\left[\mathbf1_{\rm fail}\frac{(\Re C)^2}{P}\right]
+ \le Q-p^2/Q\le L-p^2/L .
+\]
+Therefore $3p^2\le2L^2$, proving \eqref{eq:gap}. If $\Xi=0$ the
+stronger inequality gives $p\le1-1/\sqrt2$. The lower bound is
+the flag measurement of Theorem~\ref{thm:small}. Convergence of
+instruments at positive response entails convergence of conditional
+confidence.
+\end{proof}
+
+\paragraph{A restriction on the timing of phase changes.}
+For a finite exact tree one can use the original effects in
+\eqref{eq:timecost}, retaining only steps with positive child
+weight under each matching. This gives a value no greater than
+the lower limit for regularized trees, by Fatou under the reference
+law with the matching density at the child. Hence \eqref{eq:xiquad}
+holds with this unregularized $G$ as well. The ratios $\Im C/P_s$
+are martingales on positive matching weights since $C=0$ for $P_s=0$.
+Their terminal second moments, averaged over matchings, sum with
+weights $1/2$ to $\Xi$. If $\Xi>0$ put
+\[
+ r=\frac{1}{2\Xi}\sum_s\E_s\sum_{\rm steps}
+       \rho_f^2\left[\Delta(\Im C/P_s)\right]^2 .
+\]
+By Jensen with weights from the second moment identity,
+$G\ge r\Xi/(2-r)$. Thus $r\ge5/6$ gives $G\ge5\Xi/7$ and
+$2p^2\le L^2+\tfrac27(L^2-p^2)$, hence $p\le3/10$.
+If $r=1$ then $p\le1-1/\sqrt2$.
+
+For example $p=0.31$ requires $\Xi-G>0.12578$.
+For a fixed record the input states
+$(u_0\pm\mathrm i u_1)/\sqrt2$ have weights $P\mp\Im C$,
+while $u_0,u_1$ have weights $P_0,P_1$. Thus the quantity
+is expressible using four preparations when the protocol and
+its complete records are available. Discarding part of the
+record can decrease it. A single aggregated abstention count
+does not test the hypothesis of the corollary.

@@ -1,0 +1,163 @@
+\subsection{Two adjacent prescribed phases}
+By relabeling the sites and interchanging the flags as needed, take
+the specified sites to be $A,B$ on the flag-zero matching.
+Use $Y_i=q_{\lambda_i}(X_i)$ at these two sites and the test
+\[
+ F=L-\Re\tau(Y_A X_D^{\mathsf T}X_C Y_B^{\mathsf T}),\qquad
+ L=\sqrt{2 w(A_A)w(A_B)w(N)\prod_i w(B_i)} .
+\]
+Since $X_D^{\mathsf T}X_C=B_D^{\mathsf T}N^\dagger B_C$,
+\eqref{eq:qphase}, $\norm N_{\rm op}\le\sqrt{2w(N)}$ and
+Frobenius Cauchy--Schwarz give $F\ge0$. Completeness and
+Cauchy--Schwarz on the two products of weights give $\E F\le\sqrt2$.
+
+On a counted success use \eqref{eq:qsym} and write
+$H=K_1K_1^\dagger$, $Z=K_2 K_2^\dagger$, $W=K_4 K_4^\dagger$,
+$\gamma=\tau G=w(N)$. Then $X_D^{\mathsf T}X_C=-K_2^{-1}G^{-1}K_4$
+and $q(X_B^{\mathsf T})=q(K_4^\dagger G K_1)$ in the normalized
+coordinates. Thus $F/(2h)=L_0+J_0$, where
+\begin{align*}
+ L_0&=\sqrt{2\gamma\prod_{V\in\{H,Z,W\}}\tau(V)\tau(GV)},\\
+ J_0&=\Re\tau\big[q(K_1^\dagger K_2) K_2^{-1}G^{-1}K_4
+                         q(K_4^\dagger G K_1)\big].
+\end{align*}
+On these two arguments $q(X)=(X+X^{-\dagger})/2$, giving
+\[
+ 4J_0=\Re\tau\big[(H+Z^{-1})G^{-1}(W+G^{-1}H^{-1}G^{-1})G\big].
+\]
+In a basis diagonalizing $G=\diag(\lambda,1/\lambda)$ let
+$k=\tau(G^2)=2\gamma^2-1$ and let $x,y,z$ be the absolute values
+of the upper right entries of $H,Z,W$. Then
+\[
+ 4J_0\ge3+k(1-xy-yz-zx).
+\]
+The term with $H$ and $G^{-1}H^{-1}G^{-1}$ gives $k$ by cyclicity.
+For the other three traces the two diagonal products before averaging
+have product at least one, by determinant one and cancellation
+of the diagonal powers of $G$. The off-diagonal contributions after
+averaging are at least $-kxz,-kyz,-kxy$ respectively.
+
+The arithmetic--geometric mean bound on
+$\lambda V_{11}^2+\lambda^{-1}V_{22}^2$ gives
+$\tau(V)\tau(GV)\ge(1+\gamma)(1+|V_{12}|^2)/2$. Hence, writing
+\[
+ a=\tfrac12\sqrt{\gamma(1+\gamma)^3},\quad
+ P=\sqrt{(1+x^2)(1+y^2)(1+z^2)},\quad S=xy+yz+zx ,
+\]
+we have $L_0\ge aP$. Moreover $S\le2(P-1)$ since
+$x^2+y^2+z^2\ge S$ and $x^2y^2+y^2z^2+z^2x^2\ge S^2/3$.
+Also $S-1\le P$ by the real part of $(1+\mathrm ix)(1+\mathrm iy)
+(1+\mathrm iz)$. For $1\le\gamma\le2$,
+$(1+1/\gamma)^{3/2}\ge2-1/\gamma^2$ and $a\ge k/2$.
+The first bound on $S$ gives $L_0+J_0\ge a+3/4+k/4\ge\sqrt2+1$.
+For $\gamma\ge2$ the second gives
+\[
+ L_0+J_0\ge3/4+(a-k/4)P\ge3/4+3\gamma/4+1/4\ge\sqrt2+1
+\]
+by $(1+1/\gamma)^{3/2}\ge1+3/(2\gamma)$.
+Consequently $p\le\sqrt2/[2(1+\sqrt2)]=1-1/\sqrt2$.
+
+\subsection{Real instruments attaining the first two rows}
+It suffices to treat two specified sites, either opposite or
+adjacent. Use success maps $\otimes_i[I,\epsilon_i I]$ with signs
+of product $-1$. They give $(W_+-W_-)/\sqrt2$ on $\psi_+$, a
+product of diagonal singlets up to normalization, with squared
+norm $1/2$. Real local corrections give $Y$. On failure use
+$\otimes_i\sqrt2[\bra{v_{i0}},\bra{v_{i1}}]$, with real unit
+vectors specified below. These are unweighted expressions.
+
+Multiply flag-one blocks by uniform signs of product $+1$.
+For each edge choose a real Pauli $P_e=X^{p_e}Z^{q_e}$ and
+apply it in the corresponding flag block at both endpoints.
+Choose the four Paulis uniformly subject to the two conditions
+\[
+ \chi_i=\det(P_{e(i,0)})\det(P_{e(i,1)})=1
+ \qquad(i\text{ specified}),
+\]
+where $e(i,s)$ is the incident edge in matching $s$. There are
+$64$ choices. The products preserve both input vectors and the
+constraints ensure the specified phases on success. Scale each
+product map by the square root of its family weight times its
+probability within that family, with both factors inside the
+square root. This includes any random failure bits.
+
+Only diagonal blocks and pairs of complementary flag strings
+survive the sign average. By reality, the block from $f$ to
+its complement in any product effect is obtained from the
+$0000,1111$ block by transposing the data factors where $f_i=1$.
+Thus cancellation of the latter block suffices for all of them.
+
+Let $S$ be the specified pair. For independent uniform Paulis
+the two characters $\chi_i$, $i\in S$, are independent fair signs.
+The conditional block average therefore equals the unrestricted
+average weighted by $\prod_{i\in S}(1+\chi_i)$. Each term selects
+a subset of $S$. At each selected site use
+\[
+ (\det P)(\det Q)P^{\mathsf T}X_iQ
+ =J P^{\mathsf T}(J^{\mathsf T}X_iJ)QJ^{\mathsf T}.
+\]
+The outer rotations can be applied after averaging. The inner ones
+fix the success cross blocks $\pm I$ and rotate both failure vectors
+at the site by $J^{\mathsf T}$, equivalently $J$ up to a common sign.
+For each of the four subsets the unrestricted Pauli average
+projects each side onto the corresponding matching vector by
+$\E(P\otimes P)=\proj{\Phi_2}$. The success coefficient is $-1/2$
+and the failure coefficient is four times the product of the four
+edge inner products after those rotations. It remains to check
+cancellation for these four choices and the diagonal blocks.
+
+For the diagonal checks the flip bits $p_e$ are independent and
+uniform, independently of the constrained determinant bits
+$p_e\oplus q_e$. A single exposed endpoint has mean data
+projector $I/2$ even at fixed determinant, for the basis vectors
+used below. The factor $\sqrt2$ at each site restores unit
+normalization. Success diagonals are already identity.
+
+\paragraph{Opposite sites $A,C$.}
+As in Section~\ref{sec:small}, take both failure vectors at $A,C$
+to be $\ket0$ and both at $B,D$ to be $\ket+=(\ket0+\ket1)/\sqrt2$.
+The determinant bits of $AB,AD$ are equal, as are those of
+$CD,CB$, with the two common bits independent. Fully present
+edges of the same matching therefore have independent uniform
+Paulis. The diagonal blocks average to identity by complementary
+bases.
+Each rotation of $\ket0$ to $-\ket1$ changes two signs in the edge
+product. Thus the failure coefficient is always $4(1/\sqrt2)^4=1$.
+Family weights $2/3,1/3$ for success and failure cancel the
+complementary blocks and yield $p=1/3$.
+
+\paragraph{Adjacent sites $A,B$.}
+Choose independent fair bits $a,b$ for the failures and use
+\[
+\begin{array}{c|cc}
+ i&v_{i0}&v_{i1}\\\hline
+ A&\ket0&\ket0\\
+ B&(-1)^{(1-a)b}\ket{a\oplus b}&\ket0\\
+ C&\ket0&\ket b\\
+ D&\ket+&\ket a
+\end{array}
+\]
+For a diagonal block, $CD$ has complementary bases, $AB$ has
+a uniform relative bit $a\oplus b$, and $AD,BC$ have independent
+relative bits $a,b$. The common bit flips on different edges are
+independent. A single exposed endpoint averages to $I/2$ even at
+fixed $a,b$. Thus all diagonal blocks again give identity with the
+included normalizations.
+
+The determinant bit of $CD$ is free, so its complementary
+basis outcomes are uniform even when another edge is present.
+Let $i,j$ indicate the rotations at $A,B$. Edges $AD,BC$ require
+$a=i,b=j$ for a nonzero product. In that case their combined sign
+is $(-1)^{a+b}$, as is the sign on $AB$ by the table.
+Edge $CD$ contributes $1/\sqrt2$. The averaged failure coefficient
+is therefore $4(1/4)(1/\sqrt2)=1/\sqrt2$. Weights
+$\sqrt2/(1+\sqrt2),1/(1+\sqrt2)$ cancel the complementary blocks
+and give $p=1-1/\sqrt2$. This proves Theorem~\ref{th:phases}.
+
+In particular the full response--confidence curve of
+Theorem~\ref{thm:small} has a real SEP implementation. The opposite-site
+construction gives the corner for every visibility since on $\psi_-$
+the successful maps give total weight one orthogonal to $Y$.
+The deterministic protocol and thinning use real operations too.
+By Corollary~\ref{cor:real}, the gap between real SEP and real
+LOCC at $\zeta=1$ and $F=1$ is at least $1/\sqrt2-2/3$.

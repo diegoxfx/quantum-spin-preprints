@@ -1,0 +1,310 @@
+\section{Limiting boundary and the plane criterion}\label{sec:boundary}
+
+Fix $d\ge3$ and define $R_*(d,p)$ to be the infimum of
+$R_0\ge3+4/d$ such that matching is optimal for every $R\ge R_0$.
+All helpers have positive partial transpose, and success probability
+need only be positive. No bound on their finite dimension is imposed.
+This optimization uses only the local dimension of the Werner pair.
+
+Keep $C,E$ and the per-vector weights as above, and put
+$P_A=P_+\otimes(I-\Pi)$. Consider tuples
+\[
+ \begin{gathered} T=A\otimes B,\quad A,B\succeq0\quad\text{on }\mathbb C^{2d},\\
+ \qquad 0\preceq Y\preceq T,\quad Y^\Gamma\succeq0,\quad CY=0,\quad
+ e=1,\quad t=\Tr(CT)/(3m)<1.\end{gathered}
+\]
+In this optimization $\Gamma$ transposes the entire second
+laboratory. Put $u=3a-b-1$, $w=a+b-k$.
+
+\begin{theorem}\label{th:boundary}
+The following maximum exists and is finite.
+\begin{equation}\label{eq:altorlim}
+ \boxed{\displaystyle\lim_{p\uparrow1}s R_*(d,p)=
+ L_d=\max \frac{4(1-t)}{u+w}\ \ge\ \frac4{3k-1}.}
+\end{equation}
+In particular, the elementary two-level projection gives the exact
+leading coefficient if and only if
+\begin{equation}\label{eq:altorplane}
+ \Tr[(E-P_A/3)Y]\le \frac{d(d-2)}4\,\frac{\Tr(CT)}{3m}
+\end{equation}
+for all such pairs, equivalently for all pairs with the same
+positivity, product and support constraints but without $e=1$ or
+$t<1$.
+\end{theorem}
+\begin{proof}
+Indeed $u+w=4a-(1+k)e$ in the homogeneous convention, and
+$u,w\ge0$. Thus the inequality follows automatically when $t\ge e$.
+For fixed $A$ the test for a strict violation is a semidefinite
+program in $B,Y$, imposing $\Tr B=1$ by homogeneity. One may also
+normalize $\Tr A=1$. Hence only a single local density matrix needs
+to be varied outside this semidefinite program.
+
+\paragraph{Realizability and the lower bound.}
+The comparison of the preceding section on dimension-three compression
+gives $1-t\le K_1u$ here by taking $R\to\infty$ for
+$Y_R=(1-1/R)Y+T/R$. Indeed $Y_R$ is PPT, $T/R\preceq Y_R\preceq T$,
+and $r_R=0$. Hence $u+w>0$ and the displayed supremum is finite.
+For the two-level example choose a maximally entangled local
+reference-qubit vector $x$ on a plane and $Y=T$ proportional to
+the projector onto $x\otimes x$, scaled to $e=1$. Then $t=0$,
+$a=k,b=c=0$, so its ratio is $4/(3k-1)$.
+
+Every $Y_R$ above is realizable. Conjugate on the support of $T$
+by $T^{-1/2}$ there, and extend by the identity on the complementary
+space. Indeed if $P,Q$ project onto the local supports, its
+complement $(I-P)\otimes I+P\otimes(I-Q)$ is separable. The resulting positive PPT operator has spectrum
+between $1/R$ and one. Normalize it as a helper. Apply the local
+square roots of $A,B$, rescaled as contractions, and project the
+input and reference onto the identity maximally entangled outcome
+on each side. This realizes the desired Choi operator up to positive
+scale.
+
+For a competitor at $3+4/d\le R<\infty$, normalize to $e=1$
+and use $u=U-V$, $w=a+b-k(c+1)$, $r=c-t/R$ and $b_0$
+from Section~\ref{sec:large}. Put
+\[
+ \alpha_{p,R}=\frac{D_\infty+b_0/R+p(1-3/R)/2}{6p(v+sk)},\qquad
+ \beta_{p,R}=\frac{1-3/R}{4(v+sk)}.
+\]
+The exact comparison in Section~\ref{sec:large} says it strictly beats
+matching precisely if
+\begin{equation}\label{eq:altorexact}
+  1-t>Rr+Rs(\alpha_{p,R}u+\beta_{p,R}w).
+\end{equation}
+Both coefficients tend to $1/4$ as $p\uparrow1$, $R\to\infty$.
+For the just constructed $Y_R$, normalize the pair by
+$e_R=1-1/R+\langle T\rangle_E/R\to1$. Its $r$ remains zero and
+$t,u,w$ converge to the original values. Thus any positive
+$\gamma<4(1-t)/(u+w)$ gives a strict improvement at $R=\gamma/s$
+for all $p$ sufficiently close to one. This proves the lower limit
+inequality for the supremum in \eqref{eq:altorlim}.
+
+\paragraph{Excluding unbounded product operators.}
+Here is a variant of the preceding compactness argument valid in
+any fixed $d$. Suppose $T_j=A_j\otimes B_j$ dominates PPT $Y_j$,
+$e_j=1$, $t_j\le1$, $\Tr Y_j=O(1)$, $c_j\to0$ and
+$\Tr T_j\to\infty$. Then along any convergent subsequence of $Y_j$
+we have
+\[
+ \liminf_j (u_j+w_j)\ge3k-1 .
+\]
+Indeed write $T_j=W_j A'_j\otimes B'_j$ with state factors and
+$W_j\to\infty$, and pass to convergent local eigenbases. As in
+the three-dimensional argument all geometry estimates hold with
+$\alpha,\beta\ge1/(2d)$ and $\Tr CT_j\le3m$, the constants now
+depending on $d$.
+
+For an entangled principal limit, the same argument on the two
+arms and PPT forces $Y_0=\lim Y_j$ to be proportional to the
+projector onto $x_0\otimes x_0$. Its $E$ fraction is
+$\ell_{x_0}(1-\ell_{x_0})\le1/4$, its $C$ and symmetric-reference
+singlet fractions vanish, and hence $a\ge k$, giving the claim.
+
+In the product principal limit, let $a_j$ be the leading Schmidt
+reference vector of the first principal eigenvector $x_j$,
+$a_j\to a_0$. If $W_j\ell_{x_j}$ stays bounded then the full mass
+of $T_j$ on $q_{a_j}\otimes q_{a_j}$ tends to zero, as above.
+If it diverges, the same holds for $T_j$ after deleting the
+principal pair. Let $P_j$ project on the principal pair. Its
+contribution to the norm
+$\|(q_{a_j}\otimes q_{a_j})\sqrt{Y_j}\|_F$ is at most
+$\|(q_{a_j}\otimes q_{a_j})P_j\|_{\rm op}\sqrt{\Tr Y_j}=o(1)$.
+The complementary term tends to zero by
+$(I-P_j)Y_j(I-P_j)\preceq(I-P_j)T_j(I-P_j)$.
+These cases suffice after extraction. Thus $Y_0$ has no support
+where both references are orthogonal to $a_0$. PPT now forces zero
+matrix elements between the reference subspaces
+$a_0\otimes a_0^\perp$ and $a_0^\perp\otimes a_0$, with arbitrary
+qubit indices. For each basis vector $b\perp a_0$, compression on
+$(|a_0,b\rangle-|b,a_0\rangle)/\sqrt2$ is therefore the average
+of the two corresponding product-reference diagonal blocks.
+Each block is PPT on the qubits. Their average is supported on the
+singlet by $CY_0=0$, so it is zero since the singlet is NPT.
+This contradicts $e=1$. This proves the assertion for diverging
+products.
+
+\paragraph{The supremum is attained.}
+We prove that sequences approaching the zero-defect face cannot be
+maximizing. This uses both traceless and scalar reference columns
+of the mixed PPT blocks. Throughout this paragraph $d$ is fixed,
+$e=1$, $xT\preceq Y\preceq T$ and $t\le1$. We allow either $x=0$ or $x=1/R$.
+
+\emph{An identity on the limiting face.}
+First suppose $CY=0$ and $u=w=0$, and let $H=\sum_i H_{ii}$.
+The block argument gives $YE=E$, $X=H-F_d$ and $D_i=0$.
+In particular $H_{ij}=H_{ji}$ and $Z_i=Z_i^\dagger$, by taking
+Hermitian and anti-Hermitian parts of $D_i=0$. All these triplet
+blocks and $Z_i$ are supported on $P_+$. Write $Q=\proj{\Phi_d}$,
+$P=P_-$, $S=P_+$. Direct Pauli multiplication, as in the block estimate, gives
+\[
+ G_{ij}^{\Gamma_{\rm ref}}=B_{ij}-\delta_{ij} F_d/2+
+          {\rm i}\sum_l\epsilon_{ilj}Z_l,\qquad
+ B_{ij}=\delta_{ij} H-H_{ij}.
+\]
+Since $\sum_i\Tr QG_{ii}=3(d+1)w/4=0$ by the qubit identity in Section~\ref{sec:large}, positivity gives $G_{ij}Q=0$. Taking the contraction with $|\Phi_d\rangle$
+and symmetrizing $i,j$ gives
+$\Tr_2 B_{ij}=\delta_{ij}d I/2$.
+For any traceless Hermitian $N_i$ on the reference put
+\[
+ V_i^\pm=N_i\otimes I\pm I\otimes N_i^{\mathsf T},\qquad
+ R_i=(I-Q)V_i^+(I-Q),\quad
+ W(U)=\sum_{ij}\Tr(U_i G_{ij} U_j),\qquad
+ l=\sum_i\Tr N_i^2.
+\]
+The triplet compression is positive, so $W(U)\ge0$ for
+Hermitian $U_i$. We claim
+\begin{equation}\label{eq:altorcost}
+ W(R)=(1-2/d)(2dl-W(V^-))\le2(d-2)l .
+\end{equation}
+Indeed put $b_*=\sum_{ij}\Tr B_{ij}(N_i\otimes N_j)$.
+Expand $(V_j^\pm V_i^\pm)^{\Gamma_{\rm ref}}$ as
+$N_jN_i\otimes I+I\otimes N_iN_j
+ \pm(N_j\otimes N_i+N_i\otimes N_j)$.
+In compression to the symmetric subspace this is symmetric in
+$i,j$, so the $Z_l$ terms vanish. The $B_{ij}$ terms give
+$dl\pm2b_*$, and the $-F_d/2$ term gives $-(1\pm1)l$.
+Thus $W(V^-)=dl-2b_*$ and $W(V^+)=(d-2)l+2b_*$.
+Write $|\operatorname{vec}N\rangle=\sqrt d\,(N\otimes I)|\Phi_d\rangle$.
+The projection onto $I-Q$ subtracts
+$4\sum_{ij}\langle\operatorname{vec}N_i|G_{ij}|
+\operatorname{vec}N_j\rangle/d=4b_*/d$ from $W(V^+)$.
+To see this last equality use
+$(|\operatorname{vec}N_j\rangle\langle\operatorname{vec}N_i|)
+^{\Gamma_{\rm ref}}=(N_j\otimes N_i)F_d$.
+Again the $Z_l$ terms cancel by symmetry and the $F_d$ term
+vanishes by tracelessness. This proves \eqref{eq:altorcost}.
+
+\emph{Controlling coherent perturbations.}
+Consider $x\to0$ (including $x=0$ identically),
+$q=\sqrt{u+w}>0$ tending to zero, and $r=c-xt=O(xq^2)$.
+Here $u,w$ retain the full definitions $u=U-V$, $w=a+b-k(c+e)$.
+Then $\Tr Y=O(1)$ and $T-I=O(q)$, $(Y-I)E=O(q)$.
+Indeed, initially $c=O(x)$ gives $\eta=o(1)$ by the block estimate
+with $B=\|(Y-xI)C\|$, so the logarithm proof gives $Z=T$.
+Then $h^2/9\le25\eta^2=O(u+r+x^2h^2)$ by the improved bound on $B$,
+proving both assertions. In particular $C(Y-xI)=o(q)$, since
+$\|C(Y-xT)\|_F=O(\sqrt r)$. Extract a limit for $Y$ on the preceding face.
+Take $N_i$ as above, possibly varying, with $l=O(q^2)$, and put
+$z_i=\operatorname{Re}\Tr[(N_i\otimes I)S Z_i P]$.
+By direct partial transposition,
+\[
+ R_i^{\Gamma_{\rm ref}}=(N_i\otimes I+I\otimes N_i)(I-2F_d/d).
+\]
+In $D_i=Z_i-Z_i^\dagger+{\rm i}\sum_{jk}\epsilon_{jki} H_{jk}$
+the last term is Hermitian and supported on $S$ up to $o(q)$ in norm. The mixed blocks $P Z_i$ are also $o(q)$ since the scalar shift $xI$ has no off-diagonal qubit blocks. Consequently
+\[
+ \operatorname{Re}\Tr R_i G_{0i}=(1-2/d)
+ \left(2z_i+\operatorname{Re}\Tr[(N_i\otimes I)D_iF_d]\right)+o(q^2).
+\]
+Indeed the last trace in parentheses receives $-2z_i+o(q^2)$ from
+the anti-Hermitian part of $D_i$. Its full value in real part
+is $O_d(\|N_i\|_F\sqrt{uw})$ because the complex trace is
+$2\sqrt d\,\langle\operatorname{vec}N_i|G_{0i}|\Phi_d\rangle$
+and the two PPT kernel traces are $(d^2-1)u/4$, $3(d+1)w/4$.
+Gram Cauchy--Schwarz gives
+\[
+ \left|\sum_i\Tr R_i G_{0i}\right|^2
+ \le\Tr[(I-Q)G_{00}]\,W(R).
+\]
+By continuity, $W(R)\le[2(d-2)+o(1)]l$ using
+\eqref{eq:altorcost} on the limiting face. Writing $\ell^2=l/d$
+we obtain
+\begin{equation}\label{eq:altorcross}
+ \frac{2|\sum_i z_i|}{m}
+ \le C_d\ell\sqrt u+o(q^2),\qquad
+ C_d^2=\frac{2d(d+1)}{(d-1)(d-2)} .
+\end{equation}
+
+\emph{Testing domination.}
+Rescale factors reciprocally and write
+$T=(A_0\otimes I+\sum_i L_i\otimes\sigma_i)
+\otimes(B_0\otimes I+\sum_i M_i\otimes\sigma_i)$
+with $A_0,B_0=I+O(q)$ and $L_i,M_i=O(q)$ Hermitian.
+Choose $N_i$ as the traceless part of $L_i+M_i$. Set
+\[
+ D=\sum_i(L_i\otimes I-I\otimes M_i)P\otimes|i\rangle\langle0|,
+ \quad h_P^2=\sum_i\Tr(L_i^2+M_i^2)/d,\quad
+ b_P=\sum_i\Tr[P(L_i\otimes M_i)]/m .
+\]
+Then $\|D\|_F^2/m=h_P^2-2b_P$, $t-\langle T\rangle_E=4b_P/3$,
+and the triplet rows of $TE$ are $D+O(q^2)$.
+Also $\operatorname{Re}\Tr D^\dagger YE=\sum_i z_i+o(q^2)$ by
+$C(Y-xI)=o(q)$ and $S(L_i\otimes I-I\otimes M_i)P=S(N_i\otimes I)P$.
+Testing $T-Y\succeq0$ on the columns of $E-D/3$ and using
+$T-Y\preceq(1+O(q))I$ gives
+\[
+ t-e\ge \frac59 h_P^2+\frac29 b_P-\frac13 C_d\ell\sqrt u+o(q^2).
+\]
+For the traceless parts, if $j^2$ is the sum of squared Frobenius
+norms of the traceless parts of $L_i-M_i$ divided by $d$, the
+contributions to $h_P^2,b_P$ are $(\ell^2+j^2)/2$ and
+$(j^2-\ell^2)/(4(d-1))$. The scalar parts give a nonnegative
+combined contribution by Cauchy--Schwarz. Hence
+\[
+ t-e+\frac{u+w}{3k-1}
+ \ge\frac{5d-6}{18(d-1)}\ell^2-\frac{C_d}{3}\ell\sqrt u
+       +\frac{u+w}{3k-1}+o(q^2).
+\]
+The quadratic form is positive definite in $(\ell,\sqrt u,\sqrt w)$,
+since $(3k-1)C_d^2/36=d/[9(d-1)]<(5d-6)/[18(d-1)]$.
+In fact, minimizing in $\ell$ gives
+\[
+ \limsup \frac{4(e-t)}{u+w}\le
+ \frac{2d}{5d-6}\frac4{3k-1}\le
+ \frac23\frac4{3k-1}.
+\]
+
+Now on a maximizing sequence in \eqref{eq:altorlim} with $x=0$ the denominator stays bounded above,
+hence $\Tr Y$ stays bounded. Unbounded product operators cannot
+beat the attained plane value by the preceding argument. With
+bounded products we can extract limits. The preceding estimate
+excludes a vanishing denominator, and a positive denominator
+gives an attaining pair. Thus \eqref{eq:altorlim} is a maximum.
+
+
+\paragraph{Upper bound.}
+Suppose $\limsup s R_*(d,p)>L_d$. For a fixed
+$\gamma>L_d$ below this upper limit there must be strict
+improvements along a sequence $p\to1$, $R\ge\gamma/s$.
+Take product branches satisfying \eqref{eq:altorexact}. Then
+$t\le1$, $c\le1/R$, $u+w=O(1)$, so $\Tr Y=O(1)$.
+Diverging products are excluded by
+$1\ge\gamma(3k-1)/4>1$ in the limit. For bounded products extract
+a limit. If the limiting $u+w$ is positive, the limit gives
+$4(1-t)/(u+w)\ge\gamma$, a contradiction.
+
+It remains that $u+w\to0$. The homogeneous comparison of the
+compression argument gives $1-t\le K_1(u+r)$ eventually.
+Together with \eqref{eq:altorexact} this implies $u+w=q^2>0$
+and $r=O(q^2/R)$. But the preceding estimate then gives
+$\limsup 4(1-t)/(u+w)<4/(3k-1)$, whereas
+\eqref{eq:altorexact} requires a lower limit at least
+$\gamma>L_d\ge4/(3k-1)$. This proves \eqref{eq:altorlim}.
+\end{proof}
+
+\paragraph{Dual form of the plane criterion.}
+Let $Q_0=I-C$, $J_0=E-P_A/3$ and
+$\gamma_d=(d-2)/[6(d-1)]$. Criterion \eqref{eq:altorplane}
+is equivalent to the following statement. For every positive
+definite local $A$ of trace one there exist $W,V\succeq0$ on the
+two laboratories such that
+\[
+ Q_0(W-J_0-V^\Gamma)Q_0\succeq0,\qquad
+ \Tr_{\rm Alice}[(A\otimes I)(W-\gamma_d C)]\preceq0 .
+\]
+Indeed these inequalities give
+$\Tr J_0 Y\le\Tr W Y\le\Tr W T\le\gamma_d\Tr CT$
+by support, PPT and the sandwich. A singular $A$ follows by first
+enlarging it to $A+\epsilon I$, using homogeneity and then continuity.
+Conversely fix $A>0$ and maximize
+$\Tr J_0Y-\gamma_d\Tr C(A\otimes B)$ over states $B$ and
+$Y\succeq0$ on $Q_0$ with $Y^\Gamma\succeq0$, $A\otimes B-Y\succeq0$.
+This program is strictly feasible in the reduced space. Take $B$
+maximally mixed and $Y$ a sufficiently small multiple of the invariant
+operator with $(a,b,c,e)=(2,1,0,1)$, positive definite on $Q_0$
+with positive definite partial transpose. Slater duality gives an
+attained dual. With multipliers $W,V$ for the sandwich and PPT its
+objective is the largest eigenvalue of
+$\Tr_{\rm Alice}[(A\otimes I)(W-\gamma_d C)]$ subject to the
+first displayed inequality. A nonpositive optimum is precisely the
+asserted criterion.

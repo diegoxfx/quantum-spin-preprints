@@ -1,0 +1,204 @@
+\section{A stronger impossibility test and its exact threshold}\label{sec:lift}
+For a fixed $t$ a complete variance-dominating signed lift is a
+complex-linear Hermiticity-preserving map $J$ from receiver
+observables to environment observables with
+$(\NN_t^c)^\dagger J=\NN_t^\dagger$ and
+\begin{equation}
+ \norm{(I\ot J_R(Y))L_R\psi}\le
+ \norm{(Y\ot I)L_R\psi}                                                \label{eq:lift}
+\end{equation}
+for every finite reference, input vector and Hermitian joint
+observable $Y$. Throughout, subscripts $R$ mean extension by the
+identity, with tensor factors ordered as needed. The adjoint
+identity matches means, so the norm comparison is also a variance
+comparison. This is complete observable shadowing in \cite{zw}
+and the signed lift in \cite{hirche}. We give its information
+implication below.
+
+\subsection{Reduction to a real contraction}
+For $0\le t<1$ put
+\[
+ d=\frac{3+5t}{3(1-t)},\quad D=I+(d-1)Q,\quad
+ d_i=D_{ii},\quad p_i=d_i/(6d+10).
+\]
+Use $\odot$ for the entrywise product of matrices.
+
+\begin{lemma}\label{lem:C}
+A complete signed lift exists exactly when there is a real symmetric
+matrix $C$ such that
+\begin{equation}
+ C\one=D\one,\qquad -D\preceq C\preceq D,\qquad [G,G\odot C]=0 .           \label{eq:C}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Average a lift over Pauli conjugations by averaging
+$Z_b J(P_b YP_b)Z_b$ with $Z_b=\diag(\chi_{ib})$. Each summand
+is a lift since $L P_b=(P_b\ot Z_b)L$, and convexity preserves
+\eqref{eq:lift}. Character orthogonality now forces $J(P_a)$ to
+have entries only at $(j,j\xor a)$. Define $W$ by
+\begin{equation}
+ J(P_a)_{j,j\xor a}=
+ \frac{W_{j,j\xor a}}{\sqrt{d_jd_{j\xor a}}}\gamma(j,a),
+ \qquad P_jP_a=\gamma(j,a) P_{j\xor a}.                                 \label{eq:J}
+\end{equation}
+Hermiticity means $W=W^\dagger$ since
+$\gamma(j\xor a,a)=\overline{\gamma(j,a)}$.
+Initially allow $C=H\odot(WH)$ to be complex.
+Then $\sum_i C_{ji}\chi_{ia}=W_{j,j\xor a}$ by character inversion.
+The operator $T$ on the joint receiver and environment space with
+blocks
+\begin{equation}
+ T_{ji}=\frac{C_{ji}P_jP_i}{\sqrt{d_jd_i}}
+ \quad\text{satisfies}\quad T(Y\ot I)L=(I\ot J(Y))L .                   \label{eq:T}
+\end{equation}
+Indeed for $Y=P_a$ both sides in block $j$ are
+$W_{j,j\xor a}P_jP_a/\sqrt{(6d+10)d_j}$.
+The vectors $(P_a\ot I)L\psi$ span the joint space. Conjugating
+the vector by the block unitary with blocks $P_i$ yields the
+components $\sqrt{p_i}\chi_{ia}P_a\psi$, and the character table
+is invertible.
+
+The complete condition forces $T$ to be a contraction. Take a
+reference with coordinates $0,\ldots,m$ and the Hermitian observable
+whose upper row consists of $0,Y_1,\ldots,Y_m$, whose first column
+is the adjoint and whose other entries vanish. Evaluate on an input
+$\sum_{\ell=1}^m\psi_\ell\ot\ket\ell$. Condition \eqref{eq:lift}
+bounds the norm of $\sum_\ell(I\ot J(Y_\ell))L\psi_\ell$ by that of
+$\sum_\ell(Y_\ell\ot I)L\psi_\ell$. Use the spanning assertion.
+Mean preservation and \eqref{eq:T} give $L^\dagger T=L^\dagger$,
+hence $TL=L$ by contractivity. It follows that
+$C\one=C^\dagger\one=D\one$.
+
+Conjugation by the same block unitary identifies $T$ with
+$D^{-1/2}CD^{-1/2}$ tensored with an identity. Replacing $C$ by
+$\Re((C+C^\dagger)/2)$ preserves contractivity and row sums.
+Before this replacement $M=G\odot C=WH/4$ satisfies $M^\dagger=HMH$.
+Afterwards $M$ commutes with $H$, proving \eqref{eq:C}.
+Conversely, set $W=4(G\odot C)H$. This matrix is real symmetric,
+$C=H\odot(WH)$ and $W_{jj}=d_j$. Equations \eqref{eq:J}--\eqref{eq:T}
+give a Hermiticity-preserving map and a self-adjoint contraction
+fixing $L$. They give equality of means and the second-moment
+condition by tensoring the intertwining identity with arbitrary
+identities and taking squared norms.
+\end{proof}
+
+\subsection{A small certificate for a counterexample}\label{sec:short}
+One need not solve the optimization problem to answer the questions.
+At $t=6/7$ we have $d=17$. With the notation of \eqref{eq:G} set
+\[
+ U_0=(I+H)/2,\quad V_0=U_0 Q U_0,\quad
+ W=U_0-\tfrac{212}{5}V_0+\tfrac{464}{5}V_0^2,\quad C=H\odot W .
+\]
+Then $WH=HW=W$ and $W_{ii}=d_i$, hence the row and commutation
+conditions hold. The two matrices $A_\pm=20(D\pm C)$ satisfy
+\begin{align*}
+ A_-(A_--3I)(A_--88I)(A_-^2-316A_-+4608I)&=0,\\
+ (A_+-37I)(A_+^2-632A_++2560I)(A_+^2-404A_++5728I)&=0 .
+\end{align*}
+All roots are nonnegative and $A_\pm$ are real symmetric.
+The identities can be verified by direct integer products in
+\texttt{verify.py}. On the other hand
+$102/112>(5+\sqrt5)/8$, violating the extension condition.
+Thus this one rational parameter already gives the claimed
+separation.
+
+\subsection{Five real parameters}
+Write $\mathbb J$ for an all-ones matrix of the indicated size and put
+\[
+ B=\tfrac12 Z\odot(AZ),\quad
+ P=I_6-\mathbb J_6/6,\quad R=B^{\mathsf T}B/12,\quad
+ U=I_{10}-\mathbb J_{10}/10-R ,
+\]
+reusing $P$ locally. Direct multiplication gives
+\[
+ B\one=0,\qquad BB^{\mathsf T}=12P,\qquad
+ B^{\mathsf T}B=Y\odot(Z^{\mathsf T}Z).
+\]
+In particular $R,U$ are orthogonal projections of ranks five
+and four. All finite matrix identities of this reduction are
+verified in \texttt{limite/verify\_limit.py}.
+
+Project the three blocks of any feasible $C$ orthogonally in
+Hilbert--Schmidt inner product onto the following spans:
+\begin{align}
+ C'_{11}&=(d-10x)\mathbb J_6/6+sP,\qquad
+ C'_{12}=x\mathbb J_{6,10}+yB,\nonumber\\
+ C'_{22}&=(1-6x)\mathbb J_{10}/10+rR+uU .                               \label{eq:blocks}
+\end{align}
+The constant coefficients use the row sums and
+$x=\one^{\mathsf T}C_{12}\one/60$. This projection preserves the
+inequalities $-D\preceq C'\preceq D$. Indeed their compression
+to the two normalized constant vectors gives the constant block.
+Pair an orthonormal basis $v_k$ of the range of $P$ with
+$B^{\mathsf T}v_k/\sqrt{12}$ in the range of $R$.
+Averaging the two-dimensional compressions on these pairs yields
+the contraction inequalities for
+\[
+ \begin{pmatrix}s&\sqrt{12}y\\\sqrt{12}y&r\end{pmatrix}
+ \quad\text{relative to}\quad \diag(d,1).
+\]
+Averaging on the four remaining directions gives $|u|\le1$.
+
+For the commutation condition, put $M=G\odot C$. We have
+$\Tr[M(GKG-16K)]=0$ for $K=Q,QGQ$ by commutation and $G^2=16I$.
+The test matrices $G\odot(GKG-16K)$ are in the indicated spans.
+Their top-left, top-right and bottom-right blocks are, respectively,
+\begin{align*}
+ &(-12P,\ 2B,\ 12R),\\
+ &(8I_6-8\mathbb J_6,\ 4\mathbb J_{6,10}+4B,\
+               -24\mathbb J_{10}/10-8R+16U).
+\end{align*}
+The two inner products give $60(4y-s+r)=0$ and
+$-40d-24+1024x+480y+40s-40r+64u=0$. Equivalently
+\begin{equation}
+ s-r=4y,\qquad 5d+3=128x+80y+8u .                                      \label{eq:two}
+\end{equation}
+Conversely these identities ensure the full commutation condition
+in \eqref{eq:blocks}. The three blocks of $G\odot C'$ are
+\[
+ sI+(d-10x-s)A/6,\quad xZ+yAZ/2,\quad
+ uI+(1-6x-u)Y/10+(r-u)Z^{\mathsf T}Z/12 .
+\]
+Use $ZY=-AZ$, $ZZ^{\mathsf T}=16I-A^2$ and \eqref{eq:G}.
+The diagonal commutator blocks vanish and the upper right one is
+\[
+ (4y-s+r)Z+
+ \left(2y-\frac{r-u}{6}+2x-\frac{1-6x-u}{10}
+            -\frac{d-10x-s}{6}\right)AZ,
+\]
+which vanishes by \eqref{eq:two}.
+
+\subsection{Optimization}
+The constant block has diagonal $d-10x,1-6x$ and off-diagonal
+$\sqrt{60}x$. Its two matrix inequalities reduce to
+$0\le x\le d/(3d+5)$. Put $m=(s/d+r)/2$ and $z=(s/d-r)/2$.
+The five identical blocks require $|m|+\sqrt{z^2+12y^2/d}\le1$.
+Since $4y/(d+1)=z+(d-1)m/(d+1)$ by \eqref{eq:two}, the triangle
+inequality gives
+$\sqrt{16y^2/(d+1)^2+12y^2/d}\le1$.
+Substitute the upper bounds on $x,y,u$ into \eqref{eq:two} to obtain
+\begin{equation}
+ 5(1-1/d)\le
+ \frac{128}{3d+5}+\frac{80}{\sqrt{12d+16d^2/(d+1)^2}}.                  \label{eq:threshold}
+\end{equation}
+The left side increases strictly from zero and the right side
+decreases strictly to zero for $d\ge1$. At their unique crossing
+$d_*$ take
+\[
+ x=\frac{d}{3d+5},\quad y=(16/(d+1)^2+12/d)^{-1/2},\quad
+ s=\frac{4dy}{d+1},\quad r=-\frac{4y}{d+1},\quad u=1 .
+\]
+These values obey every block constraint and both equations
+\eqref{eq:two}. Interpolating in $d$ with the solution $C=I$
+at $d=1$ gives every smaller parameter since \eqref{eq:C} is affine
+in $C,D$. Thus $\hl=3(d_*-1)/(3d_*+5)$.
+Exact rational bounds give
+\begin{align*}
+ 36.6569287295437017 &<d_*<36.6569287295437018,\\
+ 0.9304171062475427 &<\hl<0.9304171062475428 .
+\end{align*}
+The case $t=1$ cannot have a lift. Otherwise mixing with $\Delta$
+and measuring the dilation flag for the lift, as for the transpose
+simulation, would give lifts at every smaller parameter. The
+adjoint identities and second-moment inequalities combine linearly
+on the flag blocks. This finishes the exact common-lift calculation.

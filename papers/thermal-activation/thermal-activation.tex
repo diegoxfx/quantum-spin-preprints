@@ -48,14 +48,14 @@ pdftitle={PPT-assisted distillation of Werner states and activation at a common 
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
+\markright{\small\itshape PPT assistance and thermal activation\hfill\upshape\footnotesize PREPRINT\quad v1.3\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE PPT-assisted distillation of Werner states\\and activation at a common temperature}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -72,8 +72,9 @@ spectral threshold. A family of finite Gibbs states achieves a
 distillation rate of order $p^2$, where $-p$ is the mean swap of
 the Werner input. We certify a temperature interval with a positive
 rate under preparation errors bounded in trace distance.
-Only the assertion of zero unassisted rate for the negative
-partial-transpose input relies on a recent all-copy theorem of Faisal.
+A shared supplement verifies the Werner input used to prove
+zero unassisted entanglement and key rates for the first system.
+The joint rates follow from the explicit protocol.
 \end{abstract}
 
 \section{Setting and results}
@@ -126,9 +127,9 @@ specified purification circuit, and bounds on the optimal
 asymptotic two-way distillable entanglement $E_D$ in Bell pairs
 per independent preparation of both systems.
 \end{itemize}
-We state the external all-copy premise in
-Section~\ref{sec:thermal}. None of the fidelity optima, positive
-rates or upper bounds on joint distillation requires that premise.
+Section~\ref{sec:thermal} identifies the input for which the shared
+certificate gives zero individual rates. The fidelity optima and
+joint distillation bounds are independent of this verification.
 
 \section{A fixed measurement with a spectral budget}\label{sec:fixed}
 The helper supplies a reference system of dimension $d$ and an
@@ -340,8 +341,14 @@ a PPT operator between $I$ and $RI$. Normalize it, apply the
 rescaled local square roots of $S$ as filters and accept the two
 identity labels in the local measurements. The resulting Choi
 operator is proportional to $Y$. Thus \eqref{eq:compact} gives a
-finite optimization for the filtered problem. Its value at general
-finite $R$ is left open.
+finite optimization for the filtered problem. The companion paper
+\cite[Theorems~1.1--1.2]{cost} settles the onset for $0<p\le3/31$.
+Even arbitrary local filters and arbitrary finite helper dimensions
+require $R>3$, and this is sufficient. It also gives the exact
+filtered optimum for every $0<p<1$ at sufficiently large $R$.
+The general intermediate curve remains open. These are statements
+about a freely chosen helper, distinct from the common-temperature
+designs below.
 
 \section{Activation at a common temperature}\label{sec:thermal}
 We now fix $d=3$. System A consists of two spin-one particles, one
@@ -350,7 +357,7 @@ per laboratory. The systems equilibrate independently at temperature
 $T$. Define $u=T_0/T$ with $T_0>0$ fixed. Write all Hamiltonians
 in units of $k_{\rm B}T_0$ and take natural logarithms in energies.
 
-\subsection{First input and the external premise}
+\subsection{First input and its unassisted rates}
 Let
 \[
  r=1061/518,\qquad H_A=\tfrac12(\log r)F,\qquad
@@ -380,13 +387,15 @@ Kraus product preserves the bound on Schmidt rank. All two-qubit
 outputs are PPT and hence separable \cite{HHH}. The same applies
 to any LOCC image of $\rho_*$.
 
-\paragraph{All-copy premise (F).}
-We invoke \cite[Theorem~2(c), Sec.~VII~A]{Faisal} only for the assertion
-$E_D(\rho_*)=0$. Under (F), $E_D(\rho_p)=0$ throughout
-$0<p\le p_*$ by the mixture above. In particular these NPT states
-are bound entangled. All statements here about the two individual
-rates vanishing simultaneously use (F). The PPT property of B
-implies $E_D(\rho_B)=0$ on its own, since LOCC preserves PPT and
+\paragraph{All-copy result.}
+Theorem~1.1 of \cite{seed} verifies the two-qutrit construction of
+Faisal \cite{Faisal} for \eqref{eq:seed}. It proves
+$E_D(\rho_*)=K_D(\rho_*)=0$, with $K_D$ the distillable secret key
+under authenticated public discussion. The mixture above is a local
+preparation from one $\rho_*$, so both rates vanish for A throughout
+$0\le u\le1$. In particular the NPT part $0<p\le p_*$ is bound
+entangled. The PPT property of B, where established, implies
+$E_D(\rho_B)=0$ on its own, since LOCC preserves PPT and
 the overlap of a PPT state with $\Phi_D$ is at most $1/D$.
 
 \subsection{Second input and the common test}
@@ -424,8 +433,8 @@ has positive rate. Each of these rounds has positive yield. Since
 $q>0$, repeated independent trials give $E_D(\rho_p\otimes\rho_B)>0$.
 Moreover B must itself be entangled in this case if $0<p\le p_*$.
 A separable B could be supplied by LOCC at no entanglement cost,
-contradicting the single-copy fact. These conclusions hold
-independently of (F).
+contradicting the single-copy fact. This reasoning uses no many-copy
+certificate and does not decide the individual secret-key rate of B.
 
 \subsection{Two fixed choices of interaction}
 \begin{theorem}\label{th:designs}
@@ -687,8 +696,9 @@ entangled and
 \[
  E_D(\omega_A\otimes\omega_B)>10^{-7}.
 \]
-Assuming (F), both individual rates vanish. The guarantee uses
-independent repetitions of a fixed product and ideal local processing.
+Both individual entanglement rates vanish, and $K_D(\omega_A)=0$.
+The guarantee uses independent repetitions of a fixed product and
+ideal local processing.
 \end{theorem}
 \begin{proof}
 The interval check in Section~\ref{sec:certificate} gives, for
@@ -708,7 +718,12 @@ NPT since $p/3>\sqrt2\epsilon$. Put $\mu=(p_*-p)/(p_*+1/3)$.
 Then $\rho_A=(1-\mu)\rho_*+\mu I/9$ with $\mu>12\epsilon$.
 Hence $I/9+(\omega_A-\rho_A)/\mu$ lies in the separable
 Hilbert--Schmidt ball of radius $1/\sqrt{72}$ \cite[Corollary 3]{Ball}.
-Consequently $\omega_A$ can be prepared from $\rho_*$ by LOCC.
+Consequently $\omega_A$ can be prepared from $\rho_*$ by LOCC,
+so both unassisted rates for A vanish by \cite{seed}. Since
+$p_*<3/31$, Corollary~1.3 of \cite{cost} also excludes any
+entangled two-qubit output from one $\omega_A$ with a single
+independent full-rank helper of spectral ratio at most three, even
+by postselected separable operations.
 This is an existence argument for each state. Its use does not
 require knowledge of the error in the extraction protocol.
 
@@ -772,8 +787,8 @@ In Theorem~\ref{th:robust}, $10^{-5}$ is a sufficient trace-distance
 radius for each input and $10^{-7}$ is a lower bound on the joint
 rate. Neither bound is claimed optimal. The calculation supplies
 no device-specific tolerances for operations or laboratory data.
-The external all-copy premise remains separate from the finite
-checks.
+The finite checks concern the protocol. The all-copy certificate
+for A and its verification are provided separately in \cite{seed}.
 
 \small
 \begin{thebibliography}{99}
@@ -816,6 +831,9 @@ partial transpose exists in every local dimension at least three.
 Theorem~2(c)
 \href{https://arxiv.org/pdf/2611.34921v2\#page=3}{PDF~p.~3}. See also Sec.~VII~A
 \href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~15--16}}.
+For key, see Proposition~6 and its discussion
+\href{https://arxiv.org/pdf/2611.34921v2\#page=8}{\mbox{PDF~pp.~8--9}}
+and Sec.~IX \href{https://arxiv.org/pdf/2611.34921v2\#page=19}{PDF~p.~19}.
 \bibitem{Purify} C. H. Bennett, G. Brassard, S. Popescu, B. Schumacher,
 J. A. Smolin and W. K. Wootters. Purification of noisy entanglement
 and faithful teleportation via noisy channels. \arx{quant-ph/9511027v2}.
@@ -842,5 +860,11 @@ around the maximally mixed bipartite quantum state.
 \arx{quant-ph/0204159v2}.
 Corollary~3
 \href{https://arxiv.org/pdf/quant-ph/0204159v2\#page=5}{PDF~p.~5}.
+\bibitem{seed} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/supplements/werner-certificate/werner-certificate.pdf}{\emph{Verifying a two-qutrit Werner certificate for zero distillable key and entanglement}},
+v1.0 (15 December 2026), Theorem~1.1 and accompanying verifier.
+\bibitem{cost} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/werner-threshold/werner-threshold.pdf}{\emph{Spectral cost of activating a Werner pair with arbitrary local filters}},
+v1.0 (15 December 2026), Theorems~1.1--1.2 and Corollary~1.3.
 \end{thebibliography}
 \end{document}

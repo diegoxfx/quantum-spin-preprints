@@ -1,0 +1,104 @@
+\section{Two deterministic alternatives}\label{sec:det}
+
+\subsection{Explicit simulation using one excitation}
+The random-code proof scales favorably in $\log d$. Here is
+a different simulation with an encoder and decoder specified
+for every $d$, also at unequal erasure probabilities. Take
+$0<g\le1/2$ and use $dm$ copies of $\qq_g$ in $d$ groups of size $m$.
+Encode logical label $j$ in a uniform superposition of one
+excitation in group $j$, leaving all other qubits at zero.
+Given a survival pattern, let $x_j$ be the fraction of group $j$
+that survived. In the one-excitation sector at the receiver,
+map each surviving normalized group vector to label $j$.
+The unnormalized quantum operation on that sector has single
+Kraus operator $\diag(\sqrt{x_j})$ on the logical input.
+Filter the logical label $j$ with amplitude $\sqrt{x_*/x_j}$,
+where $x_*=\min_j x_j$. Declare erasure on the vacuum, on failure
+of the filter, and whenever $x_*=0$. Thus the success operation
+on a fixed pattern is exactly $x_*$ times the identity channel,
+and replacement by an erasure flag completes a trace-preserving
+decoder. The logical survival probability is $\E x_*$.
+
+Each $m x_j$ has distribution $\mathrm{Bin}(m,g)$.
+For $\lambda>0$, $\E e^{\lambda(g-x_j)}\le e^{\lambda^2/(8m)}$.
+Indeed the log moment generating function of a centered Bernoulli
+variable vanishes with its first derivative at zero. Its second
+derivative is a tilted Bernoulli variance, at most $1/4$. Apply
+this to the $m$ independent sites at argument $\lambda/m$.
+Bounding a maximum by a log-sum-exp and optimizing $\lambda$
+gives
+\[
+ 0\le g-\E x_*\le
+ \inf_{\lambda>0}\left(\frac{\ln d}{\lambda}
+                  +\frac{\lambda}{8m}\right)
+ =\sqrt{\frac{\ln d}{2m}}.
+\]
+Taking $m\ge\max\{1,2\ln(d)/g^2\}$ and discarding any excess
+survival uniformly yields an exact erasure channel with survival
+$g/2$ independent of the dimension. This replaces \eqref{eq:deph}
+at both stages of Theorem~\ref{th:main}, using $\eta=1$ and $q=g/2$
+in the bounds. In the balanced case one can instead let the
+survival approach $1/2$ to replace Lemma~\ref{lem:sim}. All
+declared erasures are included in the channel.
+
+\subsection{From a binary private ensemble to a short coherent block}
+Let $\mr$ be any finite-dimensional channel. Suppose two mixed
+inputs $\rho_u$ of probabilities $p_u$, $u=0,1$, have positive
+private information $r=I(U:B)-I(U:E)$. Let $k$ be such that
+$\rank\rho_u\le2^k$. For positive private information on any
+finite block, binary signals can be obtained by the partition
+argument in Section~\ref{sec:qbal}. We claim that $2t$ additional independent
+qubit half-erasures suffice for positive coherent information
+whenever
+\begin{equation}
+ (2^k-1)(5/6)^t<r/(1+r).                                             \label{eq:pairs}
+\end{equation}
+We may take $t\ge1$. The number of extra qubits here is
+$O(k+\log(1/r)+1)$, with a potentially very small rate.
+
+Choose a binary $t$ by $k$ matrix $G$ with
+$e_G=\sum_{q\ne0}(2/3)^{|Gq|}<r/(1+r)$, using Hamming weight.
+The mean of this sum for independent uniform entries is the left
+side of \eqref{eq:pairs}. One can fix rows successively without
+increasing the conditional expectation. Since $e_G<1$, $G$ has
+full column rank. Purify $\rho_u$ using $k$ extra qubits $D$ and
+apply to $D$, conditional on $u$, the isometry
+\[
+ J_u\ket d=2^{-t/2}\sum_{z\in\{0,1\}^t}(-1)^{z\cdot Gd}
+                 \bigotimes_{i=1}^t\ket{z_i,z_i\xor u}.
+\]
+This is an isometry by character orthogonality. Send the $2t$
+qubits through separate copies of $\qq$. The ensemble of inputs
+to the resulting product channel is now pure in each branch.
+Thus its private information is the coherent information of the
+average input. By conditioning on erasure flags and using symmetry
+of the distribution of the surviving set $S$, this is
+\begin{equation}
+ \E_S [I(U:BS)-I(U:ES)].                                             \label{eq:paired}
+\end{equation}
+Here $BS$ and $ES$ use the same subset in the two \emph{separate}
+averages, because the environment receives the complementary
+subset with the same distribution.
+
+If $S$ contains both members of any pair, parity reveals $U$
+at either side of the comparison, making the difference zero.
+Otherwise, independently for each pair, the possibilities are
+empty, left or right with conditional probability $1/3$ each.
+The probability of this conditioning event is $(3/4)^t$.
+Let $T$ be the indices of the nonempty pairs. Since at least one
+qubit of every pair is traced out, only terms diagonal in $z$
+survive for fixed $u$. If no $Gq$ with $q\ne0$ is supported on
+$T$, the reduced state on the main input and the observed bits is
+$\rho_u\ot I/2^{|T|}$. Indeed, summing over the unobserved $z_i$
+kills every off-diagonal $d,d'$ term by the character of
+$G(d\xor d')$, while the diagonal terms are uniform. A right
+member merely adds $u$ to that coordinate. Thus the difference
+is $r$ on these good patterns. The other patterns within the
+conditioning event have total conditional probability at most
+$e_G$ by a union bound, and contribute at least $-1$. Hence
+\[
+ \ic\ge(3/4)^t[r-(1+r)e_G]>0 .
+\]
+This proof of (iii)$\Rightarrow$(iv) can have a much shorter
+block than \eqref{eq:rate}. As before, fill any unused main
+channel slots with independent pure states.

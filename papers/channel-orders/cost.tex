@@ -1,0 +1,281 @@
+\section{An unrestricted dimension lower bound and the cost of erasures}
+\label{sec:cost}
+The exponent in Proposition~\ref{prop:dimension} also has an
+operational interpretation. We use the two complementary outputs
+of an asymmetric choice between a cloner and a noiseless wire.
+The example allows a direct lower bound on \emph{all} entropic
+witnesses and an upper bound with independent qubit erasures.
+
+The construction uses the depolarizing boundary and the residual
+argument of Iyer et al.\ \cite[Example~2, Eq.~(57), Lemmas~
+5.12--5.16 and Thm.~5.17]{iyer}. The dimension estimate below
+in \eqref{eq:contract} specializes the contraction estimate
+in their proof to a qubit. We use this intermediate comparison,
+since the flagged receiver need not have the same output dimension
+as the original depolarizing channel.
+We derive it here with explicit constants. We use an integration
+by parts identity and a positive expansion into Jacobi weights
+for the two estimates involving derivatives. The added ingredients
+are a flagged perturbation with complementary outputs, the relative
+gap, and the encoding into independent erasures.
+
+Let $A,B,B',K$ be qubits. The isometry
+\begin{equation}\label{eq:clone}
+  \ket i\ \longmapsto\
+      \frac1{\sqrt6}\sum_{j=0}^1
+       (\ket{i,j}+\ket{j,i})_{BB'}\ket j_K
+\end{equation}
+has receiver $\mathcal B$ on $B$ and complement $\mathcal E$
+on $B'K$. With the input identified with either clone, write
+$S=I+\sum_{i,j=0}^1\ket{i,i}\bra{j,j}$. Tensor factors
+are reordered without comment. Then
+\[
+ \mathcal B(Z)=\tfrac23 Z+\tfrac16 I\ot\Tr_A Z,\qquad
+ \mathcal E(Z)=S(Z\ot I_K)S/6 .
+\]
+These formulas also hold with a reference present.
+Tracing $K$ from the second output gives the first.
+For $0<\xi<1$ form the complementary channels
+\begin{equation}\label{eq:flagged}
+ \NN_\xi=(1-\xi)\mathcal B\oplus\xi\,\mathrm{id},\qquad
+ \MM_\xi=(1-\xi)\mathcal E\oplus\xi\,\Tr .
+\end{equation}
+An isometry puts a copy of the same branch flag on each output
+with amplitudes $\sqrt{1-\xi},\sqrt{\xi}$. In the second branch
+the entire input goes to the receiver and the environment has
+a fixed pure state.
+
+\begin{theorem}\label{th:dimcost}
+For \eqref{eq:flagged} there is a test with a two-dimensional
+reference and relative SLD gap $\delta=2\xi/(1+\xi)$.
+Let $d_{\min}$ be the least dimension of a reference allowing
+\emph{any} ensemble to reverse \eqref{eq:ln}. Then
+\[
+ \sqrt{\frac{2\kappa(1-\delta)}{\delta}}<d_{\min}
+         \le 2(n+2),\qquad
+ \kappa=\frac1{3(1+72\cdot49^2)},
+\]
+for every even $n\ge2$ with $\delta\ge\alpha_n^2$.
+In particular $d_{\min}=\Theta(\delta^{-1/2})$ as $\delta\downarrow0$.
+
+Let $Z$ be a qubit erasure channel with erasure probability $1/2$.
+Let $b_{\min}$ be the least number of uses of $\NN_\xi\ot Z$
+giving strictly positive private information. Then
+\begin{equation}\label{eq:pairedcost}
+  10^{b_{\min}}/5\ \ge\ d_{\min},\qquad
+  b_{\min}\ \le\ 1+\lceil\log_2(n+2)\rceil .
+\end{equation}
+In particular $b_{\min}=\Theta(\log(1/\delta))$. The lower bound
+also applies to positive coherent information. The upper bound
+in \eqref{eq:pairedcost} is for private information.
+\end{theorem}
+
+\subsection{A finite-reference contraction estimate}
+The following elementary inequality controls the rational functions
+that arise from a matrix inverse. Put $\partial=t(1-t)\,\dd/\dd t$.
+\begin{lemma}\label{lem:rat}
+If $f=P/Q$ on $[0,1]$, $\deg P\le m$, $m\ge1$, $Q$ a product
+of at most $m$ positive affine factors, and $l$ positive affine,
+then
+\[
+        \int_0^1\frac{|\partial f|^2}{l}\,\dd t
+              \le 9m^2\int_0^1\frac{|f|^2}{l}\,\dd t .
+\]
+\end{lemma}
+\begin{proof}
+For the weight $w=t^a(1-t)^b$ with nonnegative integers $a,b$,
+\[
+ \int_0^1t(1-t)w |P'|^2\,\dd t
+       \le m(m+a+b+1)\int_0^1 w|P|^2\,\dd t .
+\]
+Indeed the operator $-w^{-1}(t(1-t)wP')'$ is symmetric by
+integration by parts, preserves degree, and has diagonal entries
+$j(j+a+b+1)$ on monomials of degree $j\le m$.
+
+Write $W=1/(Q^2l)$. For each affine factor $L$ in the denominator
+take $M=\max L$ on the interval and expand
+$1/L=M^{-1}\sum_{j\ge0}(1-L/M)^j$. Each summand is a nonnegative
+multiple of $t^j$ or $(1-t)^j$. Thus $W$ is a positive sum of
+the preceding weights. At any interior point the weighted mean
+of $a+b$ is $\sum_L(M/L-1)$ by the geometric series, counting
+repeated factors. Multiplication by $t(1-t)$ bounds this mean
+by $2m+1$, since $L\ge M\min(t,1-t)$.
+Apply the displayed inequality to each weight with the exponents
+increased by one, and sum using nonnegativity. It gives
+\[
+ \int W|\partial P|^2\le
+   m\big[(m+3)/4+2m+1\big]\int W|P|^2
+             \le4m^2\int W|P|^2.
+\]
+Each factor of $Q$ satisfies $|\partial\log L|\le1$.
+The triangle inequality applied to $\partial f$ proves the claim.
+\end{proof}
+
+For a faithful state $\rho$ on $AR$, $d=\dim R$, and a Hermitian
+tangent $X$, denote the BKM values on the input, reference, receiver
+and environment of \eqref{eq:clone} by $J_A,J_R,J_B,J_E$,
+always retaining $R$. We prove
+\begin{equation}\label{eq:contract}
+              J_E-J_B\ \ge\ \frac{\kappa}{d^2}(J_A-J_R).
+\end{equation}
+Write $\rho_B,\rho_E$ for the two outputs including $R$, and
+$X_B,X_E$ for the corresponding tangents. Write
+$L_t(T)Y=tTY+(1-t)YT$ and $\norm{Y}_L^2=\la Y,LY\ra_{\HS}$.
+Set
+\[
+ Y=L_t(\rho_B)^{-1}X_B,\qquad
+ Z=X_E-L_t(\rho_E)(Y\ot I_K).
+\]
+Partial trace of $Z$ over $K$ vanishes. By completing the square
+in the metric and integrating,
+\begin{equation}\label{eq:residual}
+ J_E-J_B=\int_0^1\norm Z_{L_t(\rho_E)^{-1}}^2\,\dd t .
+\end{equation}
+Likewise $J_B-J_R$ is the integral of the squared distance
+of $Y$ from the subspace $I_B\ot\mathcal L(R)$ in the norm of
+$L_t(\rho_B)$, where $\mathcal L(R)$ denotes all matrices on $R$.
+For $\Pi Y=Y-I_B\ot\Tr_B(Y)/2$ and $x=\Pi Y$ this yields
+\[
+                 J_B-J_R\le\int_0^1\norm{x}_{L_t(\rho_B)}^2\,\dd t .
+\]
+
+Put $U=I_B\ot\rho_R$. On the Hilbert--Schmidt subspace
+$\Tr_B x=0$ define positive self-adjoint operators
+\[
+ A x=\tfrac12 Ux+\tfrac13\Pi(\rho x),\qquad
+ B x=\tfrac12 xU+\tfrac13\Pi(x\rho).
+\]
+Here $A,B$ in operator expressions denote these compressions.
+Use the orthonormal basis of $B'K$ with coefficient matrices
+$\sigma_j/\sqrt2$ for the three Pauli matrices and $\sigma_0=I$.
+Write the blocks of $Z$ as $Z_{ij}$ on $R$ and let
+\[
+ T Z=\sum_{j=1}^3\sigma_j\ot(Z_{j0}-Z_{0j}),\qquad
+ A_t=tA+(1-t)B,\quad B_t=tA-(1-t)B .
+\]
+Then
+\begin{equation}\label{eq:resmap}
+                   T Z=B_t x=:r .
+\end{equation}
+In detail the two $j0,0j$ blocks of $\mathcal E(X)$ are equal.
+If $\rho=(I\ot\rho_R+\sum_j\sigma_j\ot R_j)/2$, the $00$, $j0$
+and $ij$ blocks of $\rho_E$, $i,j\ne0$, are respectively
+$3\rho_R/4$, $R_j/4$ and
+$(\delta_{ij}\rho_R+\mathrm i\sum_k\epsilon_{ikj}R_k)/12$.
+Multiplication by $Y\ot I_K$ on the right gives $-Ax$ after
+applying $T$, and on the left gives $Bx$. This follows from
+$\sigma_i\sigma_j=\delta_{ij}I+\mathrm i\sum_k\epsilon_{ijk}\sigma_k$.
+These identities prove \eqref{eq:resmap}.
+
+Since $\partial B_t=(A_t+(1-2t)B_t)/2$,
+differentiating $\la r,x\ra_{\HS}$ and integrating by parts gives
+\[
+ \int\norm x_{A_t}^2
+     =4\Re\int\la\partial r,x\ra_{\HS}
+                   +\int(1-2t)\la r,x\ra_{\HS}.
+\]
+All integrals here use $\dd t$ on $[0,1]$. The factor $t(1-t)$
+kills the boundary terms. By Cauchy--Schwarz,
+\begin{equation}\label{eq:resder}
+ \left(\int\norm x_{A_t}^2\right)^{1/2}
+ \le4\left(\int\norm{\partial r}_{A_t^{-1}}^2\right)^{1/2}
+      +\left(\int\norm r_{A_t^{-1}}^2\right)^{1/2}.
+\end{equation}
+
+The bounds $\rho\le2U$, $\rho_B\le3U/2$ and
+$\rho_E\le2\rho_B\ot I_K$ follow from the qubit marginal bound
+$\omega_{12}\le2I_1\ot\omega_2$ for $\dim 1=2$. For pure states
+this follows by Schmidt decomposition and Cauchy--Schwarz, and
+mixing proves it for all states. Hence
+\[
+ \norm{x}_{L_t(\rho_B)}^2\le3\norm x_{A_t}^2,\qquad
+ \norm{T W}_{A_t^{-1}}^2\le12\norm W_{L_t(\rho_B\ot I_K)^{-1}}^2 .
+\]
+For the second bound, $A_t\ge L_t(U)/2$ on the compressed space,
+which is preserved by $L_t(U)$ and its inverse. The coefficient
+map $T$ has squared Hilbert--Schmidt operator norm at most four and
+acts only on $B'K$. This gives the factor $2\cdot4\cdot(3/2)$.
+
+In an eigenbasis of $\rho_B$ tensored with the basis of $K$,
+each entry of $Z$ is rational of numerator degree at most $4d$
+with at most $4d$ positive affine denominator factors.
+Indeed $Y_{ij}=(X_B)_{ij}/[t\lambda_i+(1-t)\lambda_j]$,
+and the two products in $L_t(\rho_E)(Y\ot I_K)$ each sum over
+at most $2d$ such fractions per entry. Their numerators before
+putting over a common denominator have degree at most one.
+Apply Lemma~\ref{lem:rat} entrywise to $Z$, with $m=4d$ and
+the weights from $L_t(\rho_B\ot I_K)^{-1}$. By \eqref{eq:resder},
+\[
+ J_B-J_R
+ \le 36(1+48d)^2\int\norm{Z}_{L_t(\rho_B\ot I_K)^{-1}}^2
+ \le 72(1+48d)^2(J_E-J_B).
+\]
+Finally, $S^{-1}$ is a contraction. Using it as a successful
+filter on the environment recovers $\rho\ot I_K/2$ with
+probability $1/3$ independent of the input. On failure retain
+only $R$ and a flag. This channel has BKM value
+$J_A/3+2J_R/3$ by direct sums. Monotonicity gives
+$J_E-J_R\ge(J_A-J_R)/3$. Combining the bounds proves
+\eqref{eq:contract}.
+
+\subsection{Two scales from the same test}
+\begin{proof}[Proof of Theorem~\ref{th:dimcost}]
+For the flagged channels, the BKM value of $\MM_\xi$ minus
+that of $\NN_\xi$ is at least
+\[
+            [(1-\xi)\kappa/d^2-\xi](J_A-J_R).
+\]
+By concavity as in Theorem~\ref{th:main}, every ensemble with
+this reference dimension satisfies \eqref{eq:ln} when the bracket
+is nonnegative. The continuity argument needs no increase of
+dimension.
+
+For the upper bound specialize \cite[Example~2, p.~24]{iyer}
+to a qubit and take
+\[
+ \sigma=\diag(3,1,1,3)/8,\qquad X=\ket{00}\bra{11}+\ket{11}\bra{00}
+\]
+on two qubits. Then $\Tr_A X=0$. At $t=1/2$ the three solutions
+of the score equation $L_t(\rho')Y=X'$ for the input and the
+two outputs of \eqref{eq:clone} are $(8/3)X,2X,2X\ot I_K$,
+respectively, by substitution. Thus the three SLD values are
+$16/3,8/3,8/3$. The flags give the asserted $\delta$.
+Theorem~\ref{th:sharp} and the two opposite displacements used
+in Proposition~\ref{prop:dimension} give the upper bound.
+The lower bound follows from $(1-\xi)/\xi=2(1-\delta)/\delta$.
+
+For $b$ joint uses, the erasure output and its complement have the
+same channel. Condition the private information difference on the
+surviving subset of erasures. The flags are independent of the
+label, so a positive difference requires some subset with a
+positive difference. Keep its at most $b$ qubits as a common
+reference. Replacing the $b$ main outputs one at a time by their
+environments must decrease the information at some step.
+This gives a violating ensemble with reference dimension at most
+$2^b 5^{b-1}$, since the flagged outputs have dimensions four
+and five. The other outputs are produced first and included in the
+reference. A decomposition into pure letters gives the same
+private information as the coherent information of its average.
+
+For the matching order of growth use the actual witness
+\eqref{eq:gadget} with $a=b=1$ and $n$ nodes. Write
+$\ket h=\sum_k h_k\ket k$, so
+$H=\ket h\bra j+\ket j\bra h$. Isometrically encode the added
+register of dimension $n+2$ in $k=\lceil\log_2(n+2)\rceil$ qubits.
+Map $\ket j$ and $\ket h/\norm h$ to $\ket{0}^{\ot k}$ and
+$\ket{1}^{\ot k}$ respectively, completing on their orthogonal
+complement. Use one additional qubit for $R$. Send all $k+1$
+qubits through independent copies of $Z$ with one active use
+of $\NN_\xi$, padding by fixed pure inputs.
+For a subset missing even one of the $k$ qubits the displacement
+vanishes on partial tracing, so the two letters coincide. If all
+$k$ survive but $R$ is missing, $\Tr_R X=0$ kills the correlation
+in the baseline. Both letters factor as $\sigma_A$ times the
+corresponding state of the added register. The receiver and
+environment then have the same information. Only the full subset
+contributes, with probability $2^{-(k+1)}$ and a strictly positive
+difference. The comparison uses two separate averages with the
+same distribution of subsets, since $Z$ is self-complementary.
+This proves \eqref{eq:pairedcost}. The result places no lower
+bound uniform in $\delta$ on the size of the positive difference.
+\end{proof}

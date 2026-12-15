@@ -1,0 +1,211 @@
+\section{A delayed intervention at a neighbor}\label{sec:delay}
+We retain the one-pair, equal-weight, fully coherent setting without
+additional GHZ bits. At site $i$ write $[i_0,i_1]$ for its two local
+blocks, $H_{is}=i_s^\dagger i_s$ and $X_i=i_0^\dagger i_1$. Use
+trace-four effects and the reference law of Section~\ref{sec:gap}.
+A stop can be a complete record at some stage of a protocol, with a
+different number of previous turns on different branches.
+
+\begin{theorem}\label{th:delay}
+Consider two ordered stopping times $\sigma\le\nu$. The assignment of the
+four names around the square and the flag convention may be chosen
+using the history at $\sigma$. Use the names so that matching zero
+is $AB,CD$ and matching one is $AD,CB$. Suppose on answering paths
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item at $\sigma$, the effect at $B$ has rank at most two and at
+least one of $X_A,X_C,X_D$ is zero,
+\item at $\nu$, both $C,D$ have effects of rank at most two, and the
+effect at $A$ is unchanged from $\sigma$.
+\end{enumerate}
+Then the sharp probability of a perfect answer is $1/4$. More precisely,
+at the first stop,
+\begin{equation}\label{eq:delharm}
+ 4\E(h\mid\sigma)\le \frac{2P_0P_1}{P_0+P_1}
+                  \le\sqrt{P_0P_1},
+\end{equation}
+with zero understood for a vanishing denominator.
+Complete separable continuations after the second stop are allowed.
+The same upper bound on the overall probability holds for upper
+limits along sequences satisfying the restrictions with $F\to1$.
+\end{theorem}
+
+For example $B$ can already have support of dimension two when $C$
+first acts. If $C,D$ then fix their supports before any further
+measurement at $A$, the theorem applies. In particular the order
+$C,D,A$ is covered for unrestricted earlier filters at $A,D$. Operations
+of $B$ may be interleaved, and all four sites may filter after the two
+supports are fixed. The opposite order of the two returns, $C,A,D$,
+need not have this property.
+
+\subsection{A two-dimensional inequality}
+Let $Z$ be nonnegative diagonal with $\norm Z_{\rm op}<1$,
+$S=(I-Z^2)^{1/2}$, $W$ unitary and
+$Q=I+(Y-Z)S^{-2}(Y-Z)^\dagger$. For all two-by-two matrices
+$Y,\Lambda$, put $U=Y+Z\Lambda$, $V=WS\Lambda$. We will use
+\begin{equation}\label{eq:delgram}
+ \sqrt{\det(U^\dagger\operatorname{adj}(Q)U+
+           V^\dagger\operatorname{adj}(Q)V)}
+ \ge |\det Y\,\det(I+\Lambda)|.
+\end{equation}
+Indeed let $X=(Y-Z)S^{-1}W^\dagger$, so that $Q=I+XX^\dagger$ and
+$U+XV=Y(I+\Lambda)$. Write $H=\operatorname{adj}(Q)$.
+The product of $[H^{-1/2},XH^{-1/2}]$ and the vertical stack with
+blocks $H^{1/2}U,H^{1/2}V$ is $U+XV$. By Cauchy--Binet and
+Cauchy--Schwarz it suffices that
+$\det(H^{-1}+XH^{-1}X^\dagger)\le1$.
+As $H^{-1}=Q/\det Q$, this amounts to
+$\det(I+TT^\dagger)\le\det Q$ with $T=Q^{-1/2}XQ^{1/2}$.
+The determinants of $X,T$ agree, and
+\[
+ \Tr(T^\dagger T)=\Tr Q-\Tr\big[Q(I+X^\dagger X)^{-1}\big]
+                 \le\Tr Q-2=\Tr(X^\dagger X).
+\]
+The product inside the second trace is similar to a positive matrix
+of determinant one. Expansion of the determinant in order two proves
+\eqref{eq:delgram}.
+
+\subsection{The test at the second stop}
+\begin{proof}[Proof of Theorem~\ref{th:delay}]
+Condition on a first history with positive contribution. All eight
+diagonal blocks are invertible, by support inclusion and the exact
+leaf identities of Section~\ref{sec:repeat}. Compress $B$ to two rows
+at this history, retaining those same blocks $B_0,B_1$ in the formulas
+until stated otherwise. Write $M=A_0 B_0^{\mathsf T}$ and choose
+invertible $K,L$ such that the Gram matrix of $[MK,A_1 L]$ at this stop
+is
+\[
+ E=\begin{pmatrix}I&Z\\Z&I\end{pmatrix}.
+\]
+Whiten the two diagonal blocks separately and use a singular value
+decomposition of the remaining cross block. We can take $Z<I$ for
+the proof by using an upper budget for this Gram matrix, inflating both
+diagonal blocks before whitening by the same factor $1+\epsilon$.
+All functional upper bounds below remain valid with that budget.
+Put $b=1/|\det K|$.
+
+Fix a unitary $W$ and a matrix $\Lambda$ with $\det(I+\Lambda)\ne0$
+from this first history. At the second history use the current $C,D$
+to form
+\[
+ P=C_1 B_1^{\mathsf T}K,\qquad J=L^{-1}D_1^{\mathsf T},\qquad
+ N=C_0 D_0^{\mathsf T},\qquad
+ \mathcal T=\norm{N-PZ\Lambda J}_F^2+\norm{PWS\Lambda J}_F^2 .
+\]
+This is nonnegative even for rectangular blocks and linear separately
+in the effects of $C,D$. Put
+$\ell_B=\Tr(H_{B0}(\sigma)^{-1}H_{B0}(\nu))/2$.
+We claim
+\begin{equation}\label{eq:del2}
+  16\E(h\mid\nu)\le
+     \ell_B \,\frac{4b}{|\det(I+\Lambda)|}\,\mathcal T .
+\end{equation}
+
+It suffices to consider positive conditional contribution. Compress
+$C,D$ to two rows at $\nu$. Write $Y=-P^{-1}NJ^{-1}$, $T=P[I,Y]$
+and $a_*=\norm{T E^{-1}T^\dagger}_{\rm op}^{-1}$.
+Block inversion gives $T E^{-1}T^\dagger=PQP^\dagger$.
+Consequently
+\[
+ P^\dagger P\succeq a_*|\det P|^2\operatorname{adj}(Q).
+\]
+Indeed take adjugates of $a_* Q\preceq(P^\dagger P)^{-1}$, using
+linearity and positivity of the order-two adjugate. Substituting
+$N=-PYJ$, applying the trace--determinant inequality and then
+\eqref{eq:delgram} yields
+\begin{equation}\label{eq:delT}
+ \mathcal T\ge
+ 2a_*|\det P|^2|\det J\,\det Y\,\det(I+\Lambda)|.
+\end{equation}
+
+At a positive terminal success denote the multipliers of $B,C,D$
+on their compressed maps by $L_B,L_C,L_D$, taken from $\sigma$ for
+$B$ and from $\nu$ for $C,D$. With hats for the terminal blocks at
+$A$, the proportionality \eqref{eq:opprop}, or its proof before taking
+Gram matrices, gives a unitary $U_A$ and $a>0$ such that
+\begin{align}
+ [\widehat A_0 B_0^{\mathsf T}K,\widehat A_1L]&=
+    \sqrt a\, U_A L_C T,\nonumber\\
+ 2h&=a b|\det P|^2|\det Y\,\det J|\,
+       |\det L_C|^2|\det L_B\,\det L_D| . \label{eq:delsucc}
+\end{align}
+In fact the common right multipliers $L_B^{\mathsf T},L_D^{\mathsf T}$
+cancel from the proportionality of the two row pairs. The second
+identity follows from $2h$ being the absolute product of the two
+terminal edge determinants on matching zero.
+
+The factors in \eqref{eq:delsucc} can be summed even when all four
+sites apply further filters. Choose a column $v$ with $v^\dagger E v=1$
+and $\norm{Tv}^2=1/a_*$. Set $e=\sqrt{a_*}Tv$ and choose an orthogonal
+unit vector $e'$ in dimension two. Apply the following positive
+linear functionals to the terminal effects.
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item at $A$, evaluate the Gram of the left side of
+\eqref{eq:delsucc} on $v$,
+\item at $C$, evaluate $L_C^\dagger L_C$ on $e'$,
+\item at $B,D$, use $\Tr(L_i^\dagger L_i)/2$.
+\end{itemize}
+For any row count, $L_i^\dagger L_i$ is recovered by a fixed
+congruence from the flag-zero block of the terminal effect using the
+invertible compressed block at the indicated stop. On success the
+first two evaluations have product at least
+$(a/a_*)|\det L_C|^2$ by Hadamard's inequality. The last two have
+product at least $|\det L_B\,\det L_D|$. At $\nu$ the first evaluation
+is at most one because the effect at $A$ has not changed and is
+bounded by the chosen budget. The other three evaluations there are
+$1,\ell_B,1$ in the order $C,B,D$. Conditional completeness bounds
+the expected product on successes by $\ell_B$. This proves
+\eqref{eq:del2} by \eqref{eq:delT} and \eqref{eq:delsucc}.
+
+\paragraph{Averaging at the first stop.}
+Now take the conditional mean at $\sigma$. Since
+$\ell_B\mathcal T$ is separately linear in three different effects,
+its expectation equals $\mathcal T$ evaluated at the first history.
+There the cross term vanishes by the hypothesis on $X_A,X_C,X_D$.
+In the case $X_A=0$ this follows from $Z=0$. All quantities in the
+following display are now evaluated at $\sigma$.
+\begin{align*}
+ a_0&=\norm N_F^2,\quad R=P^\dagger P,\quad G=JJ^\dagger,\quad
+ R'=ZRZ+S W^\dagger R W S,\\
+ 16\E(h\mid\sigma)&\le
+     4b\,[a_0+\Tr(R'\Lambda G\Lambda^\dagger)]/|\det(I+\Lambda)|.
+\end{align*}
+
+There exists $W$ with $\det R'\le\det R$. Write
+$R=rI+suu^\dagger$ with $r>0,s\ge0$ and $\norm u=1$.
+If $Zu\ne0$, choose $W^\dagger u=S^{-1}Zu/\norm{S^{-1}Zu}$.
+The rank-one correction to $rI$ in $R'$ then has trace
+$s\,\alpha(1+1/\beta)$, where $\alpha=\norm{Zu}^2$,
+$\beta=\norm{S^{-1}Zu}^2$. Jensen applied to $z/(1-z)$ on the
+eigenvalues of $Z^2$ gives $\beta\ge\alpha/(1-\alpha)$, as needed.
+If $Zu=0$, any $W$ works by $\norm S_{\rm op}\le1$.
+
+Set $\gamma=(\det R'\det G)^{1/4}$. Take the positive solution
+$\Lambda$ of $\Lambda R'\Lambda=t^2 G^{-1}$, obtained by congruence
+and a positive square root. The trace cost is $2t^2$ and
+$\det(I+\Lambda)\ge(1+t/\gamma)^2$. Taking $t=a_0/(2\gamma)$ gives
+\[
+ 4\E(h\mid\sigma)\le
+ \frac{2uv}{u+v},\qquad u=b\,a_0/2,\qquad v=b\,\gamma^2 .
+\]
+Use $f_{is}=\sqrt{\det H_{is}}$ at $\sigma$. As the inflation
+vanishes, $b$ tends to $f_{A0}f_{B0}$, so $u$ tends to at most $P_0$.
+Also $v\le b\sqrt{\det R\det G}$, whose limit is
+$f_{A1}f_{B1}f_{C1}f_{D1}\le P_1$. Here each pair of factors is
+bounded by its matching weight by the arithmetic--geometric mean
+inequality. Monotonicity of the harmonic mean proves
+\eqref{eq:delharm}. The square root in \eqref{eq:delharm} is invariant under
+the adaptive flag exchange. Applying Cauchy--Schwarz in the original
+flag convention therefore gives the desired upper bound. The flag protocol in order $B,C,D,A$ attains it.
+
+For limiting protocols retain both stopped histories of effects,
+the chosen labels, the answer bit and the terminal maps, as in
+Section~\ref{sec:opposite}. The rank, zero-block and unchanged-effect
+conditions on the answering paths are closed. The conditional product
+identities from the first to the second history and from the second
+to the terminal record pass to a weak limit by testing against
+continuous functions of the corresponding past. The proof uses
+these identities with fixed coefficients after each conditioning.
+Positive limiting successes are exact. All inversions and choices of
+bases can therefore be made after conditioning on a history with
+positive contribution in that law. This proves the limit assertion.
+\end{proof}

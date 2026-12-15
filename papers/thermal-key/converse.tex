@@ -1,0 +1,120 @@
+\subsection{Arbitrary classical discussion after the readout}
+We now remove the restrictions of Theorem~\ref{th:xor}. This uses a
+different method, based on information comparison with an erasure
+channel. The method and the single-overlap threshold have precedents
+in \cite{sun,mishra,shi}. We give the argument with flags because they
+matter when Bob reverses his bit. For the flagged source,
+\cite[Theorem~7.1]{orders} optimizes this converse over finite
+classical auxiliaries whose channels are completely dominated by
+Eve's channel in the information order, including collective choices.
+We give a direct argument for the bound used here.
+
+For $a,b\ge0$ write
+\[
+ L(a,b)=
+ \begin{cases}
+ (a+b)[1-h_2(a/(a+b))], &a>b,\\
+ 0,& a\le b .
+ \end{cases}
+\]
+Suppose first that two fair bits agree with probability $Q\ge1/2$ and
+Eve knows the agreement flag. On agreement a further flag $i$ of
+probability $w_i$, independent of the bit, gives pure signals of overlap
+$x_i$, possibly tensored with a common independent state. Eve may have
+arbitrary information on a disagreement. Put $\gamma=\sum_i w_i x_i^2$.
+The rate after all public discussion is at most $L(Q\gamma,1-Q)$ and
+is positive exactly when $Q\gamma>1-Q$.
+
+To prove the upper bound, compare Eve to a hypothetical public
+variable $J$ which reveals the common bit on an agreement with
+probability $\min\{1-\gamma,(2Q-1)/Q\}$ and otherwise outputs an
+erasure, including on every disagreement. On the erasure branch
+the unnormalized masses of agreement and disagreement are
+$\max(Q\gamma,1-Q)$ and $1-Q$. Thus
+$I(A:B\mid J)=L(Q\gamma,1-Q)$.
+
+Here are the details that make $J$ a valid converse despite its
+possible physical inaccessibility. Use a single flag with overlap
+$x\in(0,1)$, taking phases so that $\la e_0,e_1\ra=x$. On the span
+of the two signals specify Hermitian operators $F_0,F_1,F_?$ by
+their matrices of inner products $(\la e_a|F_j|e_b\ra)_{ab}$,
+respectively
+\[
+ \begin{pmatrix}1-x^2&0\\0&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&0\\0&1-x^2\end{pmatrix},\qquad
+ \begin{pmatrix}x^2&x\\x&x^2\end{pmatrix}.
+\]
+These matrices sum to the Gram matrix, so $\sum_j F_j=I$.
+For each $a$ the vectors $F_a e_a,F_?e_a$ are orthogonal, of
+squared lengths $1-x^2,x^2$ and $F_{1-a}e_a=0$. These statements
+follow by inversion of the two-by-two Gram matrix. At $x=0,1$
+read the bit or always erase. Thus on a joint system with a quantum
+reference, replacing any list of Hermitian reference observables
+$Y_j$ by $\sum_j F_j\otimes Y_j$ preserves means and second moments
+for the channel revealing the bit with probability $1-x^2$.
+Take the direct sum over flags, always erasing on disagreements.
+Extra independent erasure to give the required probability can only
+decrease the second moment of the averaged observable.
+
+For clarity, the information implication can be proved directly
+as in \cite{hirche,shi}. For a state $T$ and Hermitian direction $V$
+the symmetric logarithmic derivative quadratic form is
+\[
+ \sup_{Y=Y^\dagger}\{2\Tr VY-\Tr TY^2\}
+ =\sum_{ab}\frac{2|V_{ab}|^2}{t_a+t_b}
+\]
+in an eigenbasis of $T$ on its support, by completing squares.
+Use the preceding replacement on any input distribution with
+quantum reference and its perturbations. This form is at least as
+large for Eve as for $J$, since expectations match in all directions.
+Only diagonal blocks of a classical-output score are needed. Append
+a second untouched reference with diagonal state $(z,1-z)$ and
+direction off diagonal with blocks $V,V^\dagger$. The resulting
+comparison is for $4\sum_{ab}|V_{ab}|^2/(z t_a+(1-z)t_b)$.
+Integrating over $0<z<1$ gives four times the Hessian of negative
+entropy in nats by the divided difference of $\ln$. Consequently
+$S(ER)-S(JR)$ is concave in the input with reference $R$, first
+for faithful inputs on the input algebra and then by continuity.
+Applying concavity to any ensemble labeled by $U$ gives
+$I(U:ER)\ge I(U:JR)$. This argument applies to the channel with
+classical input the pair of bits, even when the ensemble changes
+their prior probabilities.
+
+Replace one output at a time and include all remaining outputs in
+$R$ to obtain the same ordering on every tensor power. For any fixed
+public transcript the key and input strings form a new ensemble for
+these channels, since the protocol acts only on the honest classical
+records and private randomness. Thus secrecy against Eve implies
+$H(K_A\mid J^N,\text{transcript})\ge\ell-o(\ell)-o(1)$ for a key of
+length $\ell$ by entropy continuity. A vanishing abort can be
+replaced by a fixed output. By agreement and the chain rule the left
+side is at most $N I(A:B\mid J)+o(\ell)+o(1)$, as in
+Section~\ref{sec:binary}. This proves the upper bound. For positivity
+use the pairing protocol on a block of size $n=2^j$. The matched
+conditional entropy is at least $\gamma^n/(2\ln2)$ by averaging the
+squared product overlap. The error term decays as
+$O(n((1-Q)/Q)^n)$ for $1/2<Q<1$. At $Q=1$ one copy suffices.
+
+\begin{theorem}\label{th:exact}
+At all finite $t\ge0$ and $\kappa\ge0$, the rate $\pa$ of the
+specified thermal readout satisfies
+\begin{equation}
+ \pa>0\quad\Longleftrightarrow\quad
+ B_1=\frac{q x^2}{1-q}>1\quad\text{or}\quad
+ B_2=\frac{p u^2}{q}>1 .                                               \label{eq:phase}
+\end{equation}
+For $q\ge1/2$, $\pa\le L(qx^2,1-q)$.
+For $q<1/2$, $\pa\le L(pu^2,q)$.
+\end{theorem}
+\begin{proof}
+For $q\ge1/2$ apply the preceding result directly. Otherwise flip
+Bob's bit. The agreeing flags now have overlaps $u$ and $0$ with
+weights $v$ and $1-v$, so $Q\gamma=pu^2$. A ratio exceeding one
+selects its own orientation.
+\end{proof}
+
+In particular, if $qx>1-q\ge qx^2$ then $I_{\rm cl}>0$ despite
+zero key under arbitrary discussion. This separates two operational
+questions about the same measured source. Eve is quantum here and
+only the auxiliary in $I_{\rm cl}$ is measured. The methods do not
+give the exact rate when it is positive.

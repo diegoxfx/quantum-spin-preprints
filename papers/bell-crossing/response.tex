@@ -1,0 +1,93 @@
+\section{The price of a reliable answer}\label{sec:rare}
+Here and in the rest of the paper no spectral inputs are needed.
+Write
+\[
+ d_s=\min\{1,2^{k_s-M}\},\qquad d_*=\max_s d_s,
+ \qquad \bar d=\sum_s w_s d_s .
+\]
+On the cut associated with branch $s$, the target has $2^M$ equal Schmidt
+coefficients and the output of every product Kraus operator on $R_s$
+has Schmidt rank at most $K_s$. The squared overlap with the normalized
+target is at most $d_s$ times the squared norm of that output, by the
+trace norm bound for a rank-$K_s$ matrix.
+
+\begin{theorem}[Response and dephasing]\label{thm:response}
+For \eqref{eq:dephase}, every protocol satisfies
+\begin{align}
+ pF&\le (1-\zeta)\bar d+\zeta\Big(\sum_s\sqrt{w_s d_s}\Big)^2
+       \le (1+\zeta)\bar d,\label{eq:rare}\\
+ pF&\le d_*(p+\zeta),\label{eq:phase}\\
+ F&\le\frac{(1+\zeta)d_*}{1-\zeta+2\zeta d_*}.\label{eq:coh}
+\end{align}
+For $\zeta=0$ the optimal conditional score is $d_*$ and the optimal
+deterministic score is $\bar d$. For $k_s=k$, $w_s=1/2$, the deterministic
+optimum under LOCC and SEP is
+\begin{equation}\label{eq:det}
+ \min\{1,(1+\zeta)2^{k-M}\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:op}. Stack the successful product Kraus images of
+$\sqrt{w_s}R_s$ into a vector $B_s$, with a separate orthogonal summand
+for each Kraus index. Let $\Pi$ project onto $Y$ in each summand.
+Then $\norm{B_s}^2\le w_s$ and
+$\norm{\Pi B_s}^2\le d_s\norm{B_s}^2$.
+The triangle inequality for the coherent part and Cauchy--Schwarz give
+\eqref{eq:rare}.
+
+Write $U=B_++B_-$, $V'=B_+-B_-$,
+$a_\zeta=(1+\zeta)/2$ and $b_\zeta=(1-\zeta)/2$.
+Both $\lambda=\norm U^2$ and $\mu=\norm{V'}^2$ are at most one, since
+the same physical map acts on either normalized relative phase. We have
+\[
+ p=a_\zeta\lambda+b_\zeta\mu,\quad
+ pF=a_\zeta\norm{\Pi U}^2+b_\zeta\norm{\Pi V'}^2
+ \le a_\zeta d_*(\lambda+\mu)=d_*(p+\zeta\mu).
+\]
+This gives \eqref{eq:phase}. For the last inequality of the theorem set
+$A_0=\sum_s\norm{\Pi B_s}^2$ and $B_0=\norm{\Pi U}^2\le2A_0$.
+For a positive score,
+\[
+ F\le\frac{(1-\zeta)A_0+\zeta B_0}
+              {(1-\zeta)A_0/d_*+\zeta B_0}
+ \le\frac{(1+\zeta)d_*}{1-\zeta+2\zeta d_*}.
+\]
+
+When the flags are classical, read them. Use each of up to $M$ GHZ bits
+to make a required Bell pair by measuring the two other sites in the
+$X$ basis and correcting the sign. For each missing pair prepare $\ket{00}$,
+of squared overlap $1/2$. This gives $d_s$ on that branch. Keeping only
+a best branch realizes the conditional optimum.
+
+For equal weights and equal budgets there is also a deterministic use of
+the flag. Erase the data of $W_s$ by measuring $A,C$ in the computational
+basis and $B,D$ in the Hadamard basis. Every pair in either matching joins
+opposite measurement bases, so each tuple has equal probability for both
+flags. All relative signs are known and can be corrected at one site.
+The remaining flag state is a four-qubit GHZ state with its off-diagonal
+entries multiplied by $\zeta$. If $k<M$ use it for one missing pair, with
+overlap $(1+\zeta)/2$, and the $k$ additional GHZ bits for $k$ other pairs.
+If $k\ge M$ the flag is unnecessary. This attains \eqref{eq:det}.
+\end{proof}
+
+For equal budgets with $k<M$, any response with $F>0$ satisfies
+\begin{equation}\label{eq:loss}
+ p\le \frac{2^{1+k-M}}{F},\qquad
+ 1-\zeta\le\frac{2^{1+k-M}}{F}.
+\end{equation}
+For $m=n$, $k=(\sqrt2+o(1))m$ and $F\ge2^{-o(m)}$,
+both $p$ and $1-\zeta$ are bounded by $2^{-(2-\sqrt2)m+o(m)}$.
+With equal weights, if either $p\ge2^{-o(m)}$ or
+$1-\zeta\ge2^{-o(m)}$, the threshold for confidence bounded away from
+zero is $k/m=2$, attained by taking $k=2m$. For $m=n=k=128$ we have
+$pF\le2^{-127}$, independently of the geometric calculation. The
+geometric bound and the probability bound constrain different observables.
+
+\paragraph{Practical interpretation.}
+At perfect coherence a rate saving is possible if attempts with no answer
+carry no penalty. Repeating the trial with fresh resources to obtain a
+reliable result then requires at least exponentially many trials in
+expectation near the reduced threshold.
+The visibility requirement in \eqref{eq:loss} is necessary. It does not
+assert robustness at that scale or give the optimum probability at the
+asymptotic boundary.

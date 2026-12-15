@@ -1,0 +1,96 @@
+\section{A temperature and an energy width}\label{sec:thermal}
+Consider the finite Hamiltonian $H_{\rm in}=JF_d$ with $J>0$.
+At inverse temperature $\beta=1/(k_{\rm B}T)>0$ its Gibbs state
+has the form \eqref{eq:werner}, since
+$e^{-\beta JF_d}=\cosh(\beta J)I-\sinh(\beta J)F_d$.
+The addition law for the hyperbolic tangent gives
+\[
+ \beta J=\arctanh(1/d)+\arctanh p.
+\]
+The state in Theorem~\ref{th:onset} therefore occupies the interval
+\[
+ \arctanh(1/d)<\beta J
+    \le\arctanh(1/d)+\arctanh(3/31).
+\]
+
+\begin{cor}\label{cor:width}
+At any fixed temperature in this interval suppose one may choose
+a finite helper Hamiltonian with spectral width at most $\Delta$,
+subject to its Gibbs state being PPT at that temperature.
+There exists such a helper enabling success with $f>1/2$
+if and only if
+\[
+                   \beta\Delta>\log 3 .
+\]
+\end{cor}
+\begin{proof}
+For a Hamiltonian with largest and smallest energies $E_{\max},E_{\min}$,
+its Gibbs state has spectral ratio
+$\exp[\beta(E_{\max}-E_{\min})]$. Theorem~\ref{th:onset} proves
+necessity, including at equality. Conversely take the full-rank
+helper of \eqref{eq:smallgain} with $R=e^{\beta\Delta}$ and use
+$H_{\rm aux}=-\beta^{-1}\log\sigma$ at this fixed $\beta$.
+This Hamiltonian meets the budget and has the required state.
+\end{proof}
+
+For example, the three-level input of \cite[Sec.~4]{prior} has
+$p=25/2097$, $t=543/1579$. It lies inside the certified interval.
+At $R=4$ use weights $(1,2,1,4)$, giving
+\[
+  q=\frac{12607}{106947},\qquad
+  f=\frac12+\frac{25}{25214}.
+\]
+The strict gain is small. A fidelity estimate without its uncertainty
+and the number of accepted pairs would be insufficient to establish
+it experimentally.
+
+The width is the entire energy range, with a natural logarithm.
+The claim concerns the existence of a chosen joint Hamiltonian at
+one temperature. It imposes no locality constraint on its interaction
+terms and gives no guarantee for an arbitrary Hamiltonian of that
+width. The construction allows different helpers at different
+temperatures. Preparing the equilibrium states and implementing the
+filters are assumptions. No experimental data enter the proof.
+
+\section{Verification and scope}
+The onset proof uses the two exact checks in Sections~\ref{sec:interval}
+and \ref{sec:polynomial}. The accompanying numerical checks for
+the matrix identities (\texttt{check\_planes.py}, \texttt{check\_large.py})
+are regression tests. The script \texttt{check\_budget.py} verifies
+the displayed rational example and a finite set of parameter choices
+by exact arithmetic.
+The large-ratio proof uses no numerical optimization. The one-copy
+results here apply to the displayed states regardless of their
+asymptotic distillability. Calling the input bound entangled requires
+a separate all-copy result.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{vw}
+K.~G.~H. Vollbrecht and M.~M. Wolf,
+\emph{Activating NPPT distillation with an infinitesimal amount of
+bound entanglement}. Equation (6), \arc{quant-ph/0201103v2}{2}.
+\bibitem{prior}
+D. Cifuentes and ChatGPT,
+\emph{PPT-assisted distillation of Werner states and activation at a
+common temperature}, v1.2, commit \texttt{41b75af}.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/41b75afffd14d33a9b939250f8d6b8c89850fb30/papers/thermal-activation/thermal-activation.tex\#L133-L221}{Section 2,
+Theorem 2.1},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/41b75afffd14d33a9b939250f8d6b8c89850fb30/papers/thermal-activation/thermal-activation.tex\#L223-L344}{Section 3, Theorem 3.1 and Proposition 3.2},
+and \href{https://github.com/diegoxfx/quantum-spin-preprints/blob/41b75afffd14d33a9b939250f8d6b8c89850fb30/papers/thermal-activation/thermal-activation.tex\#L361-L385}{three-level example}.
+\bibitem{fgp} J. Fu, L. Gao and S.-J. Park,
+\emph{A solution to 2-copy distillability of Werner states}.
+Theorem 1.1, \arc{2607.21367v1}{2}.
+\bibitem{bgh} K. Bharti, R. Gajjala and T. Haug,
+\emph{Two-copy nondistillability of Werner states: sharp partial-trace
+inequalities and finite-copy extensions}. Corollary 1.2,
+\arc{2607.24479v1}{2}.
+\bibitem{fhpv} T. C. Fraser, F. Huber, B. Pozsgay and I. Vona,
+\emph{On the two-copy distillability of Werner states and a new
+partial trace inequality}. Theorem A and Corollary C,
+\arc{2607.24309v1}{3}.
+\bibitem{hhh} M. Horodecki, P. Horodecki and R. Horodecki,
+\emph{Separability of mixed states: Necessary and sufficient conditions}.
+Theorem~3, \arc{quant-ph/9605038v2}{8}.
+\end{thebibliography}
+\endgroup

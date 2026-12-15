@@ -1,0 +1,262 @@
+\section{How many complete records are necessary?}\label{sec:records}
+Lemma~\ref{lem:op} preserves the pair $(p,F)$. It need not preserve
+the number of measurement records. Count the leaves of a finite
+classical protocol tree, including the leaves at which the protocol
+abstains. Each leaf implements a product of local completely positive
+maps. Unread local environments can be retained and need not be
+counted as outcomes. The tree includes all random choices used to
+select subsequent operations. The same minima hold if one conditions on an
+independent seed drawn before the trial and counts the worst-case
+tree size. The numbers below concern complete records,
+not the number of possible final labels or an amount of communication.
+
+\begin{theorem}\label{th:records}
+In the setting of Theorem~\ref{th:binary}, now without the restrictions
+on turns or outcomes, the minimum numbers of complete records for
+$p\ge1/4$ and $F=1$ are
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{Answers}&\text{Abstentions}&\text{Total}&
+ \text{Minimum binary depth}\\ \midrule
+\text{Conversion}&8&8&16&4\\
+\text{Discrimination}&2048&8&2056&12\\ \bottomrule
+\end{array}
+\]
+The first three columns also hold for complete instruments whose
+individual records are product maps. The depth counts individual
+binary turns along the longest path. The lower bounds apply to
+limiting confidence one with the corresponding uniform record or
+depth bounds.
+\end{theorem}
+
+\begin{proof}
+In this section use physical effects without trace normalization.
+At a record let $E_i$ be the effect on the resource, directly in
+conversion and after the local reference preparation in discrimination.
+In the latter case, for the original local effect $D_i$ on signal
+and resource one has $E_i=\Tr_{\rm sig}D_i/2$. The product effects
+sum to the identity. The local effects can be taken to be contractions.
+Indeed if a product effect is bounded above by identity the product
+of the local operator norms is at most one, so one can rescale
+individual factors without changing the product.
+
+At each positive exact answer,
+\begin{equation}\label{eq:recordh}
+   h\le\tfrac12\prod_i(\Tr E_i/4),\qquad
+   \Re C=h-P\le-h .
+\end{equation}
+This is \eqref{eq:ring} with its weights restored and the exact
+leaf computation in Section~\ref{sec:gap}. In conversion the effects
+have rank two, so $h\le1/32$. In discrimination each original
+effect $D_i$ has rank one. To see this, represent its local map
+including the environment by $L_i$ and insert half of a Bell pair.
+The resulting map on the resource has the form
+\[
+ v\longmapsto 2^{-1/2}\sum_{j=0}^1
+ \ket j\otimes L_i(\ket j\otimes v).
+\]
+Its image lies in the reference qubit tensored with a single local
+vector, by Section~\ref{sec:repeat}. Thus all the vectors on the
+right after removing the reference index are collinear, and
+$D_i=L_i^\dagger L_i$ has rank one. It follows that
+$\Tr E_i\le1/2$ and $h\le1/8192$. Zero-weight answers do not increase
+the sum of the $h$'s.
+
+For any record the off-diagonal block of $E_i$ has operator norm
+at most $1/2$, by applying $\norm{2E_i-I}_{\rm op}\le1$. Hence
+\[
+ |C|=\tfrac14|\Tr(X_A X_D^{\mathsf T}X_C X_B^{\mathsf T})|
+ \le1/32.
+\]
+As the sum of $C$ over records is zero and even a zero-weight
+answer has $\Re C=-P\le0$, at least $\lceil32p\rceil$ abstentions
+are needed. The answer counts follow by summing
+\eqref{eq:recordh}. In particular a binary tree of depth at most
+eleven has at most $2048$ leaves, too few for discrimination at
+the specified probability.
+
+The flag protocol uses four binary measurements. Eight strings
+fail and eight succeed. For discrimination perform the four
+local Bell readouts only on the latter strings. Each has four
+outcomes per site, achievable with two successive binary readouts.
+This gives $8+8\cdot4^4=2056$ leaves at depth twelve. For conversion
+the flags alone suffice. The stated bounds are simultaneous.
+
+For fixed record counts one can pass to a subsequence of the
+product maps, keeping the decisions and the guessed labels fixed.
+Local maps can be taken trace nonincreasing as above, and maps
+between fixed finite-dimensional inputs and outputs form a compact
+set with this constraint. Unused outputs are traced out. Completeness
+and the probabilities pass to the limit, so the same inequalities
+apply if $F$ tends to one. For external random seeds the limiting
+pairs of response and joint correct probabilities lie in the compact
+convex hull of these pairs. Its intersection with the line of zero
+error uses only zero-error components.
+\end{proof}
+
+\begin{cor}\label{cor:five}
+In discrimination the hypothesis of a binary instrument in
+Theorem~\ref{th:binary} can be relaxed to at most five recorded
+outcomes, with the other hypotheses unchanged.
+\end{cor}
+\begin{proof}
+At the same stop, if two earlier effects have rank at most two,
+use the conditional $1/4$ bound of Section~\ref{sec:repeat}. In
+every other contributing case the newcomer cannot repeat. Each
+of its outcomes leading to positive success must have an original
+local effect of rank one by the preceding proof. At most four of
+the five effects can have rank one since the sum is $I_8$.
+The conditional reference probability of each such outcome is at
+most $1/8$, its trace divided by eight. The trace-normalized
+terminal weight $h$ is at most $1/2$ by \eqref{eq:ring}. Hence the
+conditional contribution is at most $4/(8\cdot2)=1/4$.
+For limits include in the earlier record the ordered list of at
+most five original effects padded by zeros, and retain the index
+at the turn. Also retain the guessed label and the newcomer's
+original terminal effect normalized to trace eight, before Pauli
+corrections in the reference construction. The conditional probabilities given this list and the
+earlier history remain the traces divided by eight. On paths with
+no further visit the terminal original local effect agrees up to
+normalization with this selected effect. This relation is closed
+after multiplying by its trace, with trace-zero entries of zero
+probability. The limiting argument of Theorem~\ref{th:binary}
+now gives the same bound. Its discrimination protocol still attains it.
+\end{proof}
+
+\paragraph{Equality and visibility.}
+For a single tree attaining either minimum total, $p=1/4$ and
+each answer saturates its individual bound. Each abstention has
+$C=1/32$. All local off-diagonal blocks on an abstention are then
+one half times unitaries, since the two singular values of the
+cycle product both saturate their common upper bound. Squaring
+$2E_i-I$ and using $(2E_i-I)^2\preceq I$ forces both diagonal blocks
+of $E_i$ to be $I/2$. These $E_i$ are rank-two projections. In
+discrimination this also forces $D_i=I_{\rm sig}\otimes E_i$, since
+the partial trace of a positive contraction divided by the signal
+dimension is a projection only when the contraction is the identity
+on that signal factor tensored with the projection. Indeed apply
+positivity to the kernel and apply the same argument to the
+complement. On the answers the local effects in the original
+problem are projections by equality in the trace bounds. Thus the
+complete input effects at a minimum form mutually orthogonal
+projections, since they are projections summing to identity.
+For fixed $0<\zeta\le1$ the same table holds at maximum confidence
+$(1+\zeta)/(4-2\zeta)$ with $p\ge(2-\zeta)/4$, by the reduction in
+Corollary~\ref{cor:noisy} applied to the same records.
+
+\subsection{Mean depth with arbitrary early abstentions}
+For a binary tree let $\ell$ be the number of binary turns on a
+trial, including turns that lead to abstention. All random choices
+that select subsequent operations are part of the tree. We do not
+mix different trees by an uncounted external random choice. Write
+$D=4$ for conversion and $D=12$ for discrimination.
+
+\begin{theorem}\label{cor:mean}
+For $0<\zeta\le1$, at maximum confidence and response
+$p=(2-\zeta)q$ with $q\ge1/4$, every such tree satisfies
+\begin{equation}\label{eq:mean}
+ \E_{\rm phys}\ell\ \ge\
+ \zeta[1+(D+8)q]+(1-\zeta)[2+2Dq].
+\end{equation}
+The sharp minima over this range are $4$ for conversion and
+$8-2\zeta$ for discrimination. In a finite tree attaining the
+minimum, all eight abstentions have depth four and all $2^{D-1}$
+answers have depth $D$. There is no restriction on the number
+of leaves in the bound. The bound also holds for lower limits
+of the mean along sequences approaching maximum confidence and
+the indicated response.
+\end{theorem}
+
+\begin{proof}
+Use raw effects as above. Write $c=\Re C$ and $P=(P_0+P_1)/2$
+at a single record. Its probabilities in the fully coherent and
+incoherent laws are $P+c$ and $P$ respectively. We first prove
+the additional record inequality
+\begin{equation}\label{eq:recordc}
+ P\ge 3|C|-1/32 .
+\end{equation}
+Let $x\ge y$ be the moduli of the two eigenvalues of
+$X_A X_D^{\mathsf T}X_C X_B^{\mathsf T}$. Both are at most $1/16$
+by the contraction bound above. Its nonzero eigenvalues are also
+those of $M^\dagger R N^\dagger S$ from \eqref{eq:ring}, by cyclic
+permutation, now allowing rectangular local blocks. Let $u,v$ be
+the products of the first and second singular values of these four
+factors, respectively. Operator norms and second exterior powers
+give $x\le u$, $xy\le uv$, hence $x+y\le u+v$. Indeed if $x>v$
+use $x+uv/x\le u+v$, and otherwise use $y\le x\le v$. By H\"older,
+\[
+ 4|C|+2\sqrt{xy}\le x+y+2\sqrt{xy}
+ \le(\sqrt u+\sqrt v)^2
+ \le \norm M_F\norm R_F\norm N_F\norm S_F
+ =4\sqrt{P_0P_1}\le4P .
+\]
+Also $4|C|\le x+y\le1/16+\sqrt{xy}$. Elimination gives
+\eqref{eq:recordc}.
+
+On answers let $h=P+c$ be the fully coherent weight.
+Corollary~\ref{cor:noisy} gives exact answers on that input
+and $\sum_{\rm ans}h=q$. For $\zeta<1$ it also gives $P=2h$
+on every answer, by the nonnegative terms in its proof applied
+record by record. For $\zeta=1$ one always has $P\ge2h$.
+Thus $\sum_{\rm abst}c\ge q$, by summing $C$ over all records.
+An abstention before depth four has $c=0$, since some site is
+untouched. The total probability of these early abstentions on
+the coherent input is at most $1-3q\le1/4$, since all other
+abstentions together carry coherent probability at least $2q$
+by $P\ge |c|$.
+
+Write $d$ for a leaf's depth. At an answer $h\le2^{-D-1}$
+by Theorem~\ref{th:records}. Since $2^k\ge1+k$ for every
+integer $k$, using $k=D+1-d$ or $k=D-d$ gives respectively
+\[
+ dh+2^{-d}\ge(D+2)h,\qquad
+ d(2h)+2^{-d}\ge 2(D+1)h .
+\]
+At any abstention we claim
+\begin{equation}\label{eq:faildepth}
+ (d-2)(P+c)+2^{-d}\ge8c,\qquad
+ (d-3)P+2^{-d}\ge4c .
+\end{equation}
+For $1\le d<4$ use $c=0$ and $P\le1/4$. A tree meeting the
+response and confidence requirements cannot terminate at depth
+zero. For $d=4$ use $P\ge3c-1/32$ and $c\le1/32$. For $d=5$
+use the same bound on one copy of $P$, and $P\ge c$ on the
+others. At $d=6$ the second inequality follows by applying the
+stronger bound to half a copy of $P$ and $P\ge c$ to the remaining
+$5/2$ copies. All remaining cases follow from $P\ge|c|$.
+
+For the coherent law sum the first inequalities, using the
+binary prefix inequality $\sum 2^{-d}\le1$. The mean is at least
+$(D+2)q+2(1-q)+8q-1=1+(D+8)q$. When $\zeta<1$, the incoherent
+mean is at least $2(D+1)q+3(1-2q)+4q-1=2+2Dq$ by the second
+inequalities. The physical law is their specified mixture. The
+flag tree attains both bounds at $q=1/4$.
+
+For equality at the minimum one needs $q=1/4$ and equality in
+the coherent bound since $\zeta>0$. Every answering leaf must
+have maximum weight $2^{-D-1}$ and depth $D$ or $D+1$. Also
+$\sum_{\rm abst}c=q$ and $\sum_{\rm abst}P=1-2q=2q$.
+The first inequality in \eqref{eq:faildepth} is strict except
+possibly at depths four and five. Equality at depth five forces
+$P<2c$, and at depth four it forces $P=3c-1/32\le2c$.
+The sums thus force depth four and $c=1/32$ at every abstention.
+There are eight. Equality in the prefix inequality now forces
+all answering leaves to have depth $D$.
+
+For limits it suffices to take a subsequence with bounded physical
+mean depth approaching its lower limit. Pass diagonally to a
+fixed limiting tree shape at each finite depth and limiting
+product maps for each finite leaf, as in Theorem~\ref{th:records}.
+The physical probability beyond depth $n$ is uniformly $O(1/n)$,
+so these leaves carry all physical probability. The nonnegative
+confidence defects of Corollary~\ref{cor:noisy} vanish on each
+answer in the limit. For $\zeta<1$ both component laws have
+vanishing tails. For $\zeta=1$ the positive part of $c$ is bounded
+by the physical probability of the record, so only negative
+interference mass could be lost at infinity. The limiting sum of
+$c$ is therefore nonnegative. In both cases the required
+$\sum_{\rm abst}c\ge q$ still holds. The same leaf inequalities
+apply and the mean on the limiting leaves is at most the lower
+limit of the means by truncation.
+\end{proof}

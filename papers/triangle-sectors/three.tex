@@ -1,0 +1,154 @@
+\section{Three outcomes suffice for a strict separation}\label{sec:three}
+Allow any edge dimension $n\ge2$ and set $D=n^2$. Write $R=B_Y C_Z$
+for the two partners of $A$ and $F=F_Y F_Z$ for the swap between
+the data at $A$ and $R$. Fix a maximally entangled vector $s$ on
+$X$, with projector $P$. Consider the three ideal outcomes
+\begin{equation}
+ P_0=(I+F)/2,\qquad P_1=(I-P)(I-F)/2,\qquad P_2=P(I-F)/2 .             \label{eq:three}
+\end{equation}
+They reveal the swap sign and, only on a negative sign, whether
+$X$ is in $s$. At $n=2^m$ with $s$ the product of singlets on $X$
+this is a coarsening of the previous task. At every $n$ exactness
+means $\bra{g_d}E_a\ket{g_d}=P_a$ for $a=0,1,2$.
+
+\begin{theorem}\label{th:three}
+The minimum uniform GHZ dimension to measure \eqref{eq:three}
+exactly with PPT effects in all three cuts is $D$. A fully separable
+measurement requires at least $D+1$. The strict lower bound only
+requires PPT at $A$ and full separability of effect $E_2$.
+\end{theorem}
+For $n=2^m$ this separates $2m$ from at least $2m+1$ binary GHZs.
+It does not imply a separation of asymptotic rates. The three
+projectors have orthonormal range bases of vectors of tensor rank at
+most $2n\le D$. Indeed take the symmetric and antisymmetric
+computational basis on $A,R$, with at most two terms per vector
+and each basis vector of $R$ product across $B,C$. On $X$ take
+a basis adapted to $P$ of Schmidt ranks at most $n$.
+Thus each such basis vector can be obtained up to scale by contracting
+a product ray with $\ket{g_D}$. The obstruction below uses
+completeness of the partially transposed effects.
+
+\subsection{Saturation and antisymmetry}
+Let $H=E_0-E_1$ and use $\Gamma$ for transpose on the entire
+laboratory $A$. We have $-I\preceq H^\Gamma\preceq I$.
+For every unit vector $v\perp s$ the compression to $v$ and
+$\gh$ is $F$. Thus
+\[
+ 1=\Tr H\left(\proj v\ot F/D^2\ot\proj{g_d}\right)
+ =\frac1{Dd}\Tr H^\Gamma\left(\proj v\ot\Phi_{AR}\ot W\right),
+ \qquad W=\sum_{i,j}\ket{i,j,j}\bra{j,i,i},
+\]
+where $\Phi_{AR}$ is the normalized maximally entangled projector.
+The operator $W$ is a swap on $K=\operatorname{span}\{\ket{i,j,j}\}$
+and zero on its orthogonal complement. Its trace norm is $d^2$.
+This again gives $d\ge D$.
+
+At equality, for every eigenvector in $K$ of sign $\sigma=\pm1$,
+the expectation of $H^\Gamma$ in the corresponding product with
+$v$ and the maximally entangled vector must be $\sigma$.
+This follows by including that eigenvector in an eigenbasis and
+using equality in the trace. Since
+$0\preceq E_2^\Gamma\preceq I-\sigma H^\Gamma$, it follows that
+$E_2^\Gamma$ annihilates
+\begin{equation}
+ s^\perp\ot\operatorname{ran}\Phi_{AR}\ot K .                           \label{eq:zero}
+\end{equation}
+
+If $E_2$ is fully separable, expand it in unnormalized projectors
+on product vectors by laboratory. At least one vector
+$\ket a\ket b\ket c$ has nonzero contraction with the GHZ, which
+must lie in the range of $P_2$ by positivity. Write
+$\ket a=\sum_i\ket{A_i}\ket i$ and similarly at the other labs,
+with data matrices $A_i(y,z),B_i(y',p),C_i(z',q)$.
+Here $y,z$ are in $A$, $y',z'$ are in $R$ and $p,q$ are in $X$.
+We have
+\[
+ d^{-1/2}\sum_i\ket{A_i}\ket{B_i}\ket{C_i}
+   =\ket s_X\ket\psi_{AR},\qquad F\ket\psi=-\ket\psi,\quad\psi\ne0 .
+\]
+For $U=\operatorname{span}\{\ket{A_i}\}$ antisymmetry gives
+$\psi\in U\ot U$ and $\dim U\ge2$. Transposition replaces the
+first local vector by its conjugate. Every such positive summand
+must also annihilate \eqref{eq:zero}. Contract its vector with
+$\bra{i,j,j}$ on the resource and the maximally entangled bra on
+$A,R$. On $X$ this gives $D^{-1/2}B_j^\yt\overline{A_i}C_j$,
+so
+\begin{equation}
+ B_j^\yt\overline{A_i}C_j\in\C S\quad\text{for all }i,j,                \label{eq:line}
+\end{equation}
+where $S$ is the full-rank matrix of $s$.
+
+At least one such matrix is nonzero. Otherwise contracting the
+display for $\ket s\ket\psi$ with $\bra{A_i}$ on $R$ would give
+zero for every $i$, implying $\psi=0$ by its support. For a
+nonzero matrix in \eqref{eq:line}, both $B_j,C_j$ are invertible.
+Fixing that $j$, the invertible map $L\mapsto B_j^\yt L C_j$
+sends $\bar U$ into a line, a contradiction.
+
+\subsection{PPT construction}
+Apply \eqref{eq:effects} with $d=D$ and the all-different resource
+block assigned to announcement zero. We specify operators of the
+form $aI+bP+cF+ePF$. On each representation they may be evaluated
+by scalars $x,f$ in place of $P,F$ since the edges are disjoint.
+The complete list is
+\[
+ \begin{array}{c|cc}
+ & x & f\\ \hline
+ 0 & 0,1 & -1,1\\
+ A & 0,1 & 0,D\\
+ B\text{ or }C & -1/n,1/n & 0,-n,n .
+ \end{array}
+\]
+The last line follows since the transpose of a maximally entangled
+projector on one side is unitarily equivalent to a swap divided by
+$n$ and just one swap in $F$ is transposed.
+
+For $n\ge3$ put $L=I-F/D$, $t=1/(D+1)$, $h=(D-1)/2$.
+Use the list in announcement order
+\begin{align*}
+ T&=(I-2tL,\ tL,\ tL),\\
+ J_2&=L+(h/D)PF,\qquad J_1=hI-J_2,\qquad J_0=(h+1)I,\\
+ K_{a,A}&=J_a-T_a .
+\end{align*}
+They have the required sums and $0\preceq L\preceq(1+1/n)I$
+in every representation, so $T$ is positive. In the original one,
+$tL=1/D$ at $f=-1$ and $1-2tL\ge1/D$ at $f=1$.
+Thus $D T_a\succeq P_a$.
+
+At $A$ and $f=D$, the lists $T,J$ become $(1,0,0)$ and
+$(h+1,h(1-x),hx)$, so $J_a-T_a=|P_a-T_a|$ on this block.
+At $f=0$ the entries of $J$ are $h+1,h-1,1$, each dominating
+both $P_a$ and $2T_a-P_a$. Outside $A$ we have
+$L\succeq(1-1/n)I$ and $|xf|\le1$. Consequently
+\[
+ K_{2,A}\ge(1-t)(1-1/n)-1/2>0,\qquad
+ K_{1,A}\ge h-(1+t)(1+1/n)-1/2>0
+\]
+on those scalar blocks. For outcome zero use $T_0\preceq I$.
+
+At $B,C$ take the same scalar operators. With $z=(n+1)/(2n)$ set
+\[
+ K_{2,B}=(z+1)I,\quad K_{1,B}=((n+1)z+1)I,\quad
+ K_{0,B}=(D-1)I-K_{1,B}-K_{2,B}.
+\]
+On the corresponding cut the absolute values of $P_2,P_1$ are
+at most $z,(n+1)z$. Also $|P_0-T_0|\le(n+1)/2$ and the remaining
+scalar is at least this large since $n+4+1/n\le n^2-1$.
+This proves \eqref{eq:tables}.
+
+At $n=2$ the table below gives the four coefficients in order
+$I,P,F,PF$, with common denominator 720. Substitution of the
+fourteen pairs in the preceding list verifies all signs and sums,
+as checked by \texttt{verificar\_tres.py}.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & 0 & 1 & 2\\
+\midrule
+$T$ & $(240,0,120,0)$&$(432,-96,-108,24)$&$(48,96,-12,-24)$\\
+$K_A$&$(428,136,163,-34)$&$(472,-136,152,-236)$&$(1260,0,-315,270)$\\
+$K_B=K_C$&$(480,0,60,0)$&$(1344,48,6,-48)$&$(336,-48,-66,48)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes the proof of Theorem~\ref{th:three}.

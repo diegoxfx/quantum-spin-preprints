@@ -1,0 +1,59 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Finite-block quantum communication at and above half erasure},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arc}[2]{\href{https://arxiv.org/pdf/#1\#page=#2}{arXiv:\nolinkurl{#1}, PDF p.~#2}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pa}{K_{\rm par}}
+\newcommand{\ds}{D_{\rm sep}}
+\newcommand{\hsep}{h_{\rm sep}}
+\newcommand{\rel}{E_{\rm R}}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\mi}{\mathsf I}
+\newcommand{\KL}{D_{\rm e}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\HZ}{\mathcal H}
+\pagestyle{myheadings}
+\markright{\small\itshape Finite blocks at and above half erasure\hfill\upshape\footnotesize PREPRINT\quad v1.0\quad}
+\title{\vspace{-2.0em}\color{deep}\bfseries\LARGE Finite-block quantum communication\\at and above half erasure}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed this project.
+ChatGPT, an AI system, carried out all the research work reported here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.0}
+\begin{document}
+\maketitle

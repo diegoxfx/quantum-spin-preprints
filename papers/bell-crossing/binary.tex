@@ -1,0 +1,152 @@
+\section{Two returning sites and a binary measurement}\label{sec:binary}
+We continue at full visibility with one pair per diagonal, equal
+weights and no extra GHZ bits. A binary instrument has at most two
+recorded outcomes conditional on the previous history. A local
+environment may be retained. A later readout of it is a further turn.
+
+\begin{theorem}\label{th:binary}
+Suppose that on each path at most two laboratories act more than
+once. Suppose also that the first instrument at the last previously
+untouched laboratory is binary. The sharp probability of an exact
+answer is $1/4$, including upper limits with $F\to1$. The identities
+of the returning sites and the order of all turns can be adaptive.
+No bound is placed on the numbers of outcomes at the other turns.
+\end{theorem}
+
+Consequently an exact protocol using only binary instruments that
+beats $1/4$ needs a positive contribution from paths on which at
+least three sites repeat, hence at least seven turns. Decomposing a
+many-outcome instrument into binary readouts can increase the number
+of returning sites.
+
+\subsection{An instrument with a predictable determinant phase}
+At a stop suppose $B$ has rank two and $X_C=0$. Let $C$ act next.
+On the paths being counted, require the resulting effect at $C$ to
+have rank at most two. Suppose the phase of $\det(C_1^\dagger C_0)$
+on those positive successes is known before the instrument. This
+concerns the blocks immediately after the instrument. We impose no
+restriction on the other outcomes. Then, even for a complete
+separable continuation,
+\begin{equation}\label{eq:binpred}
+          4\E(h_{\rm counted}\mid\text{stop})\le\sqrt{P_0 P_1}.
+\end{equation}
+It suffices that the instrument be partitioned into families in each
+of which the phase is known and the conditional mean of
+$C_1^\dagger C_0$ vanishes, with uncounted outcomes included in that
+mean. In particular a binary instrument works. Its two cross blocks
+are negatives of one another up to a positive real factor under the
+reference normalization, so their nonzero determinants have the same
+phase. With just one outcome the cross block vanishes.
+
+Use the two-row compression of $B$ at the stop. Assume the diagonal
+blocks are invertible, since otherwise the contribution is zero.
+With $\Delta=(H_{D0}^{\mathsf T})^{1/2}$ from the stop put
+\[
+ M=A_0 B_0^{\mathsf T},\quad R=A_1D_1^{\mathsf T},\quad
+ J=\Delta^{-1}D_0^{\mathsf T},\quad
+ P=C_1 B_1^{\mathsf T},\quad T=C_0\Delta,\quad X=P^\dagger T.
+\]
+In $P,T$ use the blocks of $C$ just after its turn. Use the fixed
+blocks of $B$ throughout. In $M,R,J$ update only $A,D$ to their
+terminal maps when evaluating a test at a leaf. Denote the initial
+values of $\norm M_F,\norm R_F$ by $m,r$, so $JJ^\dagger=I$ initially.
+Let $\lambda$ be the predicted phase of $\det X$, obtained from the
+specified phase using $\det(\ol B_1)\det\Delta$. Put
+\[
+ w=\norm X_1/2,\qquad V=q_\lambda(X)/w,\qquad
+ \mathcal B=w\norm{u M V J-u^{-1}R}_F^2,\qquad u^2=r/m ,
+\]
+where $\norm X_1$ is the trace norm. Set the test to zero if $w=0$.
+By \eqref{eq:qphase}, $\norm V_{\rm op}\le1$. When $\lambda$ is the
+actual phase and $X$ is invertible, $V$ is its unitary polar factor
+by singular value decomposition.
+
+For a contributing outcome compress $C$ to two rows. On a positive
+counted success the terminal multipliers $L_B,L_C$ cancel in the
+loop relation, so
+\[
+ R=-M P^{-1}T J,\qquad
+ 2h=|\det M\,\det(TJ)\,\det L_B\,\det L_C|.
+\]
+Indeed the two fully terminal products sharing the $B$ output both
+end with $L_B^{\mathsf T}$, and the two sharing the $C$ output both
+start with $L_C$. The matrix
+$V^\dagger P^{-1}T=V^\dagger(P^\dagger P)^{-1}V|X|$
+has positive eigenvalues. Hence
+\[
+ |\det(uV+u^{-1}P^{-1}T)|\ge4\sqrt{|\det(P^{-1}T)|},
+ \qquad w\ge\sqrt{|\det P\,\det T|}.
+\]
+The trace--determinant inequality gives
+$\mathcal B\ge8|\det M\,\det(TJ)|$. Multiply by the two positive
+linear functionals $\Tr(L_i^\dagger L_i)/2$, $i=B,C$, as in
+Section~\ref{sec:delay}. Their product dominates
+$|\det L_B\,\det L_C|$ and equals one at the start of the
+continuation. The test is separately linear in the effects of $A,D$.
+Conditional completeness bounds $16$ times the conditional counted
+weight after the turn by the initial value of $\mathcal B$. At
+uncounted outcomes this also holds by nonnegativity.
+
+In the average over the turn, the cross term vanishes since
+$wV=q_\lambda(X)$ is real linear in $X$ within each family.
+The two squared terms together are at most $2mrw$. Thus
+\[
+ 16\E(h_{\rm counted}\mid\text{stop})
+ \le 2mr\,\E w
+ \le mr\sqrt{\E\norm P_F^2\,\E\norm T_F^2}=4\sqrt{P_0P_1},
+\]
+where all expectations here are conditional at the stop. This uses
+Schatten and scalar Cauchy--Schwarz, with $\E\norm P_F^2$ twice the
+initial weight of $CB$ and $\E\norm T_F^2$ twice that of $CD$.
+
+There is a quantitative variant. If on positive counted outcomes the
+actual unit phase differs from the predicted one by at most $\delta$
+in chordal distance, use the actual projection just on outcomes that
+can contribute, leaving the predicted projection elsewhere. The
+change in $wV$ is at most $\delta\norm X_{\rm op}/2\le\delta w$ in
+operator norm. Thus the averaged cross term costs at most
+$2mr\delta\,\E w$, and the right hand side of \eqref{eq:binpred}
+can be multiplied by $1+\delta$.
+
+\subsection{Selecting a test without knowing the future}
+\begin{proof}[Proof of Theorem~\ref{th:binary}]
+Stop just before the last first visit, padding missing sites at the
+end with identity turns. If at least two earlier effects have rank at
+most two, apply Proposition~\ref{prop:after} with one remaining site
+untouched. If just one earlier effect has rank at most two, the
+other two earlier sites must act again on every contributing path.
+Otherwise a terminal effect would have rank above two, contradicting
+Section~\ref{sec:repeat}. Thus the newcomer cannot repeat, and fixes
+its rank-two support in this turn on every contributing path. If it
+is opposite the earlier site of rank two, use
+Theorem~\ref{thm:opposite}. If adjacent, use \eqref{eq:binpred}.
+If no earlier effect has rank at most two, no path can contribute.
+A rank below two anywhere also precludes success. All these choices
+are made using the stopped effects. Each conditional bound on $4\E h$
+is at most $(P_0+P_1)/2$. Averaging proves the upper bound.
+For conversion the binary flag measurements attain $1/4$. For
+discrimination the first three sites can each combine the flag and
+Bell readouts in a single instrument. The last site measures its flag
+first and, on the appropriate parity, reads out its Bell measurement
+on a second turn. Only its first instrument is required to be binary.
+
+For the limit argument retain the effects before and after the last
+first visit, the newcomer, the earlier sites that do not act again,
+whether the newcomer repeats, the answer bit and terminal maps.
+Include in the earlier record a predicted unit phase of the
+determinant of the newcomer's new cross block, conjugating when the
+block convention is reversed. Use any unit value if both determinants
+vanish. This prediction is available before the turn by binarity.
+The relation between determinant and predicted phase is closed when
+written as the equality of the determinant to its modulus times the
+prediction. The conditional product identities survive with the
+prediction in the past record. The information about which sites
+return is used only to infer which stopped effects equal their final
+values on a positive limiting success. It is not used to condition
+the identities. The closed equalities for unchanged effects and the
+two-site count then give precisely the alternatives of the preceding
+paragraph in the limiting law. In the adjacent case the predicted
+phase is correct whenever the determinant is nonzero. Apply the
+conditional bounds as in Sections~\ref{sec:repeat} and
+\ref{sec:opposite}.
+\end{proof}

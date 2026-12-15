@@ -1,0 +1,70 @@
+\section{Filter structures allowing a larger interval}\label{sec:compression}
+The next statements refer to a single product branch. Normalize
+$A=LL^\dagger$ to trace one and use the Pauli expansion of
+Section~\ref{sec:converse}, before balancing. Put
+$K_j^0=C_j-(\Tr C_j)C$.
+
+\begin{prop}\label{prop:blocks}
+The conclusion $G(I-tF_d)\ge0$ holds in either of the following cases.
+\begin{enumerate}[label=(\roman*)]
+\item $0\le t\le5/12$ and the span of the ranges of the three
+$K_j^0$ has dimension at most three.
+\item $0\le t\le1/2$ and all three $K_j^0$ are block diagonal for
+the same orthogonal decomposition into spaces of dimension at most two.
+\end{enumerate}
+One qualifying filter is enough. The other is arbitrary.
+\end{prop}
+\begin{proof}
+If $A_q$ has rank one the compression of the qubit swap to that
+line in its first argument is positive, so $Z(I-tF_d)\succeq0$.
+Otherwise use the congruence of Section~\ref{sec:converse} with
+$g=(2A_q)^{-1/2}$ on the first qubit. Normalize each filter again
+to trace one. The new $K_j=C_j$ have trace zero and are linear
+combinations of the original centered matrices, since
+\[
+ A=C\otimes A_q+\tfrac12\sum_j K_j^0\otimes\sigma_j
+\]
+before the congruence. This argument uses no invertibility on the
+reference. Denote the Pauli coefficients of the other filter by $L'_j$.
+
+For (i), let $P$ project onto the joint range. The block of
+$I-tF_d$ on $P\otimes P$ is a Werner operator in dimension
+$\rank P$. It is covered in dimension three by the preceding proof
+for $1/3\le t\le5/12$. At $0\le t\le1/3$ it is separable in
+dimension three, by interpolation from $I$ to $H_0$. In dimension
+two the analogous separable range includes $0\le t\le1/2$, as in
+the plane estimate. Rank one is immediate and an empty block can
+be omitted. Since $P\otimes P$ commutes with the swap, the remaining
+part is positive. It has zero trace against $K_j\otimes L'_j$,
+using $\Tr K_j=0$ for the identity part and $PK_jP=K_j$ for the
+swap part. Equation~\eqref{eq:basic} suffices on this remainder.
+
+For (ii) it suffices to prove the endpoint $t=1/2$.
+For the common blocks $P_a$ write $c_a,d_a,k_a,l_a$ for these
+masses and coefficients, now treating a single Pauli component.
+Use \eqref{eq:smallplane} on the equal blocks. For different blocks
+use the decomposition
+\[
+ \tfrac12\sum_{a\ne b}P_a\otimes P_b+
+ \tfrac12\left(\sum_{a\ne b}P_a\otimes P_b\right)(I-F_d).
+\]
+Use the product estimate on the first term and \eqref{eq:basic}
+on the second. Its swap contribution vanishes by $P_aK_jP_b=0$
+for $a\ne b$. Since $\sum k_a=0$ and the masses on each side sum to
+one, the resulting component lower bound for $8G$ is
+\begin{align*}
+ &\sum_{a,b}\left(\frac{d_b}{c_a}k_a^2+\frac{c_a}{d_b}l_b^2+
+             2 k_a l_b\right)+4\sum_{a\ne b}k_a l_b\\
+ &=\sum_a\frac{(l_a-2d_a k_a)^2}{d_a}
+      +\sum_a\frac{k_a^2}{c_a}-4\sum_a d_a k_a^2\ \ge0 .
+\end{align*}
+Indeed $\sum k_a^2/c_a\ge(\sum|k_a|)^2\ge4\max k_a^2$ by
+Cauchy--Schwarz and the zero sum. Terms $0/0$ are taken as zero.
+\end{proof}
+
+For instance in dimension four take $C=I/4$ and
+$C_j=\epsilon(\sigma_j\oplus\sigma_j)$ for $0<\epsilon<1/12$.
+Then $A$ is positive definite by the triangle inequality.
+The centered coefficients do not commute and their ranges span the
+whole space, yet (ii) applies. In dimension three a single common
+eigenvector suffices for (ii).

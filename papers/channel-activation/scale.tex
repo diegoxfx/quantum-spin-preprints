@@ -1,0 +1,31 @@
+\section{From the private witness to coherent rates}\label{sec:scale}
+We now apply the universal construction to the same ensemble whose
+private information was optimized in Section~\ref{sec:qubit}.
+Set $t=1$ in \eqref{eq:model} and use the qubit helper
+$\qq=\ER_{2,1/2}$. For the messages in \eqref{eq:qubit} with
+mixing probability $1/5$, the two letters have rank three and
+the label has entropy one. In the notation of the general coding
+bound let $\mr=\mathcal F\ot\qq$. The receiver and environment
+Holevo quantities on $\mr$ follow from \eqref{eq:rates} with the half
+delivery factor. With $a_\pm=(3\pm\sqrt5)/5$ they are
+\begin{equation}
+ \chi_B=1/30,\qquad
+ \chi_E=\big(a_+\log_2 a_++a_-\log_2 a_-
+                  -\tfrac15\log_2\tfrac15\big)/6. \label{eq:example}
+\end{equation}
+Here $r$ denotes the private gap $\chi_B-\chi_E$ in the coding
+bound, as distinguished from the letter probability in \eqref{eq:qubit}.
+Consequently $r>0.0133384$, $H=1$, $d=6$ and $k=3$.
+For $L=500\,000$, the Wallis bound
+$b_{2m}\le1/\sqrt{\pi m}$ gives
+$\delta_{L,3}\le5/\sqrt{250\,000\pi}<0.005643$.
+Thus already the coarse estimate \eqref{eq:rate} gives
+\[
+ Q(\mathcal F\ot\qq)>2\cdot10^{-9}
+ \quad\text{qubits per joint use}.
+\]
+The inequality concerns an achievable asymptotic rate. The large
+inner block is an existence bound with a fixed helper, and the
+general stabilizer argument does not specify an efficient decoder.
+The numerical gain over using arbitrary overhead is secondary to
+the positivity criterion.

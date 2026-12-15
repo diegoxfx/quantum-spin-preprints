@@ -1,0 +1,74 @@
+"""Run the checks shipped with the preprints. No network access unless requested."""
+import argparse
+from hashlib import sha256
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parent
+PAPERS = ROOT / "papers"
+SEED = ROOT / "supplements" / "werner-certificate"
+
+
+def manifest():
+    lines = (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+    for line in lines:
+        digest, path = line.split("  ", 1)
+        if sha256((ROOT / path).read_bytes()).hexdigest() != digest:
+            raise RuntimeError("SHA-256 mismatch for " + path)
+    print("PASS SHA-256", len(lines), "files", flush=True)
+
+
+def run(args, cwd, env):
+    subprocess.run(args, cwd=cwd, check=True, env=env)
+
+
+def main():
+    arg = argparse.ArgumentParser(description=__doc__)
+    arg.add_argument("--hashes", action="store_true", help="verify the release manifest")
+    arg.add_argument("--python", action="store_true", help="run all Python checks for selected papers")
+    arg.add_argument("--cpp", action="store_true", help="compile and run the C++17 checks")
+    arg.add_argument("--all", action="store_true", help="hashes, Python and C++ (offline)")
+    arg.add_argument("--paper", action="append", choices=sorted(p.name for p in PAPERS.iterdir() if p.is_dir()),
+                     help="limit Python and C++ checks to this paper (repeatable)")
+    seed = arg.add_mutually_exclusive_group()
+    seed.add_argument("--werner-data", type=Path, help="also check a local d3.json from arXiv:2611.34921v2")
+    seed.add_argument("--werner-download", action="store_true", help="fetch d3.json from arXiv and check it")
+    a = arg.parse_args()
+    if not (a.all or a.hashes or a.python or a.cpp or a.werner_data or a.werner_download):
+        arg.error("choose at least one check")
+    if not __debug__:
+        raise RuntimeError("Assertions are required. Run without -O or -OO.")
+    if a.all or a.hashes:
+        manifest()
+    env = dict(os.environ, PYTHONUTF8="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+    py = [sys.executable, "-s", "-B"]
+    counts = {".py": 0, ".cpp": 0}
+    for path in sorted(PAPERS.rglob("*")):
+        if a.paper and path.relative_to(PAPERS).parts[0] not in a.paper:
+            continue
+        if path.suffix == ".py" and (a.python or a.all):
+            print("Checking", path.relative_to(ROOT), flush=True)
+            run(py + [str(path)], path.parent, env)
+        elif path.suffix == ".cpp" and (a.cpp or a.all):
+            print("Checking", path.relative_to(ROOT), flush=True)
+            with TemporaryDirectory() as tmp:
+                exe = Path(tmp) / ("check.exe" if os.name == "nt" else "check")
+                cc = ([env["ZIG"], "c++", "-nostdlib++"] if env.get("ZIG")
+                      else [env.get("CXX", "c++")])
+                run(cc + ["-std=c++17", "-O3", "-ffp-contract=off", "-fno-exceptions",
+                          str(path), "-o", str(exe)], tmp, env)
+                run([str(exe)], tmp, env)
+        else:
+            continue
+        counts[path.suffix] += 1
+    if a.werner_data or a.werner_download:
+        opts = ["--data", str(a.werner_data.resolve())] if a.werner_data else ["--download"]
+        run(py + [str(SEED / "check.py")] + opts, SEED, env)
+    print("Completed", counts[".py"], "Python and", counts[".cpp"], "C++ checks in papers/")
+
+
+if __name__ == "__main__":
+    main()

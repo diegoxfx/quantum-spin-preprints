@@ -1,0 +1,129 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Secret key from a thermal spin square and optimal tests for PPT key states},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arc}[2]{\href{https://arxiv.org/pdf/#1\#page=#2}{arXiv:\nolinkurl{#1}, PDF p.~#2}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pa}{K_{\rm par}}
+\newcommand{\ds}{D_{\rm sep}}
+\newcommand{\hsep}{h_{\rm sep}}
+\newcommand{\rel}{E_{\rm R}}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\mi}{\mathsf I}
+\newcommand{\KL}{D_{\rm e}}
+\newcommand{\xor}{\mathbin{\oplus}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\HZ}{\mathcal H}
+\pagestyle{myheadings}
+\markright{\small\itshape Thermal secret key and PPT key states\hfill\upshape\footnotesize PREPRINT\quad v1.0\quad}
+\title{\vspace{-2.0em}\color{deep}\bfseries\LARGE Secret key from a thermal spin square\\and optimal tests for PPT key states}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed this project.
+ChatGPT, an AI system, carried out all the research work reported here, including
+literature analysis, derivations, calculations, verification and writing.
+The byline records this division of work. This preprint has not undergone external peer review.}}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the largest secret-key rate after a fixed binary readout of a
+bipartite state with positive partial transpose that commutes with the
+joint parity. For two local sectors of dimension $d$ the answer is
+$1-h_2(\sqrt d/(1+\sqrt d))$. The Hadamard construction of Horodecki,
+Pankowski, Horodecki and Horodecki attains this bound. For its unmeasured
+state we solve a different problem, the entire finite-copy testing curve
+against the set of separable states. Its relative entropy of entanglement is
+strongly additive. A four-spin Gibbs family approaches the $d=2$ readout
+optimum in a low-temperature PPT interval. We give a necessary and
+sufficient condition for key under arbitrary public discussion after
+the readout. Cooling can destroy and restore this key. A second
+measurement recovers key throughout the intervening gap. We give a
+sharp universal temperature threshold for the two measurements, and
+finite protocols with trusted two-spin measurements in each lab.
+Security against correlated sources is weighted by acceptance.
+A one-way optimal phase test gives 512 bits on acceptance from
+750,000 systems, before authentication costs. Preparation tolerances
+refer to honest independent sources. All numbers describe theory
+or synthetic tests.
+\end{abstract}
+
+\section{What is optimized}
+Alice and Bob hold one system each. Eve purifies the source and sees
+the authenticated public transcript. We use bits for entropy and
+write $\ln$ for the natural logarithm. Let $h_2$ denote binary entropy,
+$D_2$ relative entropy in bits and $\KL$ binary relative entropy in nats.
+The trace distance is half the trace norm. The target key is identical,
+uniform and independent of Eve and the transcript. The asymptotic rate
+uses a fixed output length $\ell_N$ on success for $N$ independent inputs.
+It is the limiting inferior of $\ell_N/N$ along protocols with both
+vanishing trace-distance error and abort probability tending to zero
+on the specified source.
+In a protocol with abort we compare with an ideal output that agrees
+on the abort branch and keeps the actual adversary marginal on success.
+The error then includes the probability of success as a factor.
+
+We distinguish three resources. $E_D$ counts distillable Bell pairs,
+$K_D$ counts secret bits under unrestricted local quantum operations
+and classical communication (LOCC), and $\pa$ counts secret bits after
+the specified binary measurement on each copy. For $\pa$ both parties
+discard all finer data privately. They can then use unlimited public
+classical discussion and private randomness. We have
+$E_D\le K_D$ and $\pa\le K_D$. The two lower bounds need not coincide.
+
+Positive partial transpose (PPT) across the laboratories forces $E_D=0$
+\cite{ppt}. Positive key in a PPT state is a known phenomenon
+\cite{priv,hp,ph}. In particular \cite[pp.~1--3]{hp} gives the family
+we use below and its direct achievable rate. For the four-by-four
+example that paper also gives the upper bound $0.116$ via a separable
+comparison state. Our objectives are to decide optimality for the
+specified readout, solve the associated composite test at every block
+size, and give a thermal realization with an explicit finite protocol.
+The numerical value of unrestricted $K_D$ remains open in our analysis.
+The dimensions of the sectors, the number of outcomes and the
+commutation hypothesis matter. For example, \cite[pp.~3, 13]{oss}
+reports a higher rate of about $0.02939$ on a different four-by-four
+PPT state when Bob retains four symbols. Our binary optimum does
+not limit that protocol.
+
+\input{binary}
+\input{testing}
+\input{thermal}
+\input{finite}
+\input{return}
+\input{robust}
+\appendix
+\input{no-parity}
+\input{references}
+\end{document}

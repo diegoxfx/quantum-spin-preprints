@@ -1,0 +1,139 @@
+\section{From a quadratic test to private communication}\label{sec:loc}
+We include the analytic argument to keep the two directions of
+the information comparison explicit. The lift implication is known
+\cite[Theorem~3.2]{hirche}. The converse used here starts from a
+violation of the symmetric logarithmic derivative inequality.
+The qualitative equivalence with the complete SLD comparison
+and the use of an additional reference are already explicit in
+\cite[Thm.~4.3, Cor.~4.4 and remark~2 on p.~19]{iyer}.
+Their Theorem~4.9 uses an absolute gap near an antidegradable
+boundary. Here we use a relative gap for the particular pair.
+Our dimension estimate specializes the localization method in
+\cite[Sec.~2]{orders}. We prove the needed case below.
+
+For a state $T$ and Hermitian direction $V$ supported on its support
+write
+\[
+ G_u(T,V)=\sum_{j,k}\frac{|V_{jk}|^2}{u t_j+(1-u)t_k}
+ \quad(0\le u\le1)
+\]
+in an eigenbasis of $T$ restricted to its support. The SLD quadratic
+form is $G_{1/2}$. It has variational formula
+\[
+ G_{1/2}(T,V)=\sup_{Y=Y^\dagger}(2\Tr VY-\Tr TY^2)
+\]
+by completing squares. The integral over uniform $u$ is the Hessian
+of negative entropy in nats by the divided difference of $\ln$.
+
+Given a complete signed lift, for an arbitrary matrix $Y$ the two
+second moments $Y^\dagger Y$ and $YY^\dagger$ are both controlled
+under the lift by passing to an off-diagonal block in a Hermitian
+observable with one extra qubit. Use the variational formula
+\[
+ G_u(T,V)=\sup_Y\{2\Re\Tr V^\dagger Y
+      -u\Tr TYY^\dagger-(1-u)\Tr TY^\dagger Y\}.
+\]
+The equality of means holds in every direction. Hence the environment
+has $G_u$ at least as large as the receiver, for every input and
+reference. Integration shows $S(ER)-S(BR)$ is concave as a function
+of the input on $AR$. It suffices to take faithful inputs first,
+where the output supports are fixed, and extend by continuity.
+Jensen's inequality yields $\NN_t^c\succeq^c_{\rm ln}\NN_t$.
+This proves the nonactivation part of Theorem~\ref{th:answers}.
+
+\subsection{Localization with a finite reference}
+The next lemma converts an SLD violation to an ensemble for
+\eqref{eq:half}. Its form accommodates an economical construction
+in which only a one-dimensional reference sector is repeated.
+
+\begin{lemma}\label{lem:poly}
+For even $n\ge2$ and $\delta\ge\pi^2/[4(n+1)(n+2)]$ there is a
+real polynomial $\phi$ of degree at most $n$, vanishing at zero,
+such that $\phi(u)=\phi(1-u)$ and
+\begin{equation}
+ \int_0^1\phi(u)^2
+ \left[1-\frac{1-\delta}{4u(1-u)}\right]\dd u>0 .                       \label{eq:poly}
+\end{equation}
+It can be uniformly approximated by
+$\sum_{j=1}^n h_j u/(u\lambda_j+1-u)$ with $\lambda_j>0$.
+\end{lemma}
+\begin{proof}
+With $z=2u-1$, take the degree-$n$ monic orthogonal polynomial
+$y$ for the weight $1-z^2$ on $[-1,1]$. It is even. The operator
+$-(1-z^2)\partial_z^2+4z\partial_z$ is symmetric for this weight
+by integration by parts and preserves polynomial degrees. Comparing
+leading terms shows that $y$ is an eigenfunction of eigenvalue
+$n(n+3)$. Thus $v=(1-z^2)y$ has
+$v''+(n+1)(n+2)v/(1-z^2)=0$ and $v'(0)=0$. Choose its sign
+positive at zero, where it cannot vanish by uniqueness.
+For $c(z)=\cos(\sqrt{(n+1)(n+2)}z)$, the expression $v'c-vc'$
+decreases strictly from zero while both functions are positive.
+So the first positive zero $\alpha$ of $v$ precedes the first zero
+of $c$. In particular $\alpha^2<\delta$.
+Put $p=y/(z^2-\alpha^2)$ and $\phi(u)=(1-z^2)p(z)$.
+By orthogonality to $p$,
+$\int(1-z^2)z^2p^2=\alpha^2\int(1-z^2)p^2$ over $[-1,1]$,
+which proves \eqref{eq:poly}. Finally the derivatives at
+$\lambda=1$ of $u/(1+(\lambda-1)u)$ up to order $n-1$ give the
+powers $u,\ldots,u^n$ up to nonzero factors. Uniform finite
+differences at the same $n$ positive nodes suffice.
+\end{proof}
+
+\begin{prop}\label{prop:loc}
+Suppose an input state on $AR$ and a supported Hermitian direction
+give SLD values $G_B>G_E$ at the two outputs with reference.
+Put $\delta=1-G_E/G_B$. If $n$ is as in Lemma~\ref{lem:poly}, a
+half-erasure helper of dimension $(n+2)\dim R$ gives positive
+private information with two equiprobable inputs.
+\end{prop}
+\begin{proof}
+Denote the input by $\sigma$, its direction by $X$ and their two
+possible outputs by $T,V$ (including $R$). Work on the respective
+supports. Add reference labels $i,0,1,\ldots,n$ with $i$ distinct,
+and put
+\[
+ \tau=\diag(1,1,\lambda_1,\ldots,\lambda_n),\quad
+ C_0=\sum_j\ket i\bra j,\quad
+ H_0=\sum_j h_j(\ket j\bra0+\ket0\bra j)
+ \qquad(1\le j\le n).
+\]
+Take the unnormalized input baseline
+$\sigma\ot\tau+\epsilon(X\ot C_0+X^\dagger\ot C_0^\dagger)$
+and direction $\sigma\ot H_0$. Divide both by $\Tr\tau$.
+For sufficiently small $\epsilon$ and then sufficiently small
+displacements in the direction the states are positive. The two
+displacements have common unassisted input marginal.
+
+For details of the second-order expansion write
+$\mathcal R_{T,u}(Y)=uTY+(1-u)YT$ and $A=\mathcal R_{T\ot\tau,u}$.
+Let $B$ be the same linear superoperator with first argument
+$V\ot C_0+V^\dagger\ot C_0^\dagger$. Normalization contributes
+a common positive factor. Use the inverse of $A+\epsilon B$ on
+$T\ot H_0$. The constant term of the quadratic form is the same
+on the two outputs since $\Tr T=1$. The first-order term is zero
+by block support. The second coefficient is
+$\la Z,A^{-1}Z\ra_{\rm HS}$ where $Z=BA^{-1}(T\ot H_0)$.
+Its only blocks are
+\[
+ Z_{i0}=\psi(u)V,\quad Z_{0i}=\psi(1-u)V^\dagger,\qquad
+ \psi(u)=\sum_{j=1}^n h_j u/(u\lambda_j+1-u).
+\]
+Indeed, on each $(j,0)$ block the first inverse acts on $h_jT$
+to give a scalar multiple of the identity. Thus the integrated
+second coefficient is $2\int_0^1\psi(u)^2 G_u(T,V)\,\dd u$.
+The finite expansion is uniform over $u$ since the operator
+$A$ has a uniform positive lower bound on the fixed support.
+
+Pairing opposite entries gives
+$G_{1/2}\le G_u\le G_{1/2}/(4u(1-u))$ for Hermitian directions.
+Lemma~\ref{lem:poly} makes the difference of the integrated second
+coefficients strictly positive for receiver minus environment
+when using $\phi$. Uniform approximation preserves this sign for
+$\psi$ because the actual two functions $G_u$ are bounded on the
+closed interval. No approximation in a singular weight is required.
+Fix these parameters, then choose small nonzero $\epsilon$.
+The receiver's Hessian of negative entropy is now strictly larger.
+Taylor expansion at two opposite small displacements gives a
+strictly positive information difference and \eqref{eq:half}
+finishes the proof.
+\end{proof}

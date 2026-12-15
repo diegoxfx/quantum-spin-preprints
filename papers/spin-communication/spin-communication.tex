@@ -48,14 +48,14 @@ pdftitle={Exact communication across a spin-chain cut and the value of one extra
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
+\markright{\small\itshape Communication across a spin-chain cut\hfill\upshape\footnotesize PREPRINT\quad v1.3\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Exact communication across a spin-chain cut\\and the value of one extra bit}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -65,13 +65,13 @@ strict reflection inequality on the full local matrix algebra at inverse
 temperatures bounded away from zero, including the ground-state limit. For two adjacent
 $n$-site blocks with tetrahedral readout, an exact one-way simulator without
 prior shared resources can use $C$ bits and $Q$ qubits precisely when
-$C+2Q\ge 2n$. At any fixed positive finite temperature an exact classical
-prefix code with one extra bit of worst-case capacity has bounded mean length
-uniformly in $n$. Its tail is at most Gaussian. The construction works for
-arbitrary fixed finite measurements on the two halves of a bounded nearest-neighbour
-qubit chain. We also give lower and upper bounds for fixed-length simulation
-with small total variation error. All statements concern communication for
-sampling a specified law.
+$C+2Q\ge 2n$. At fixed positive finite temperature the tetrahedral
+law has an exact classical prefix code with maximum length $2n+1$
+and bounded mean length uniformly in $n$. A maximum of $2n$ forces
+mean length $2n$. The underlying prefix construction has a Gaussian
+tail bound for arbitrary fixed finite measurements on the two halves
+of a bounded nearest-neighbour qubit chain. We also bound the fixed
+cost of sampling the specified law with small total variation error.
 \end{abstract}
 
 \section{The cut and the cost}

@@ -1,0 +1,226 @@
+\section{Exact comparisons for pairs of quantum signals}\label{sec:binary}
+For a classical input alphabet, a channel first reads the label in
+a fixed basis. We allow all prior probabilities and correlations
+with a quantum reference. The comparison is unchanged if the common
+dephasing of two such channels is regarded as part of their definition.
+
+\subsection{A necessary test with two reference labels}
+For states $\rho,\sigma$ with positive eigenpairs $(p_i,g_i)$ and
+$(r_j,h_j)$, respectively, put
+\begin{equation}
+ A_t(\rho,\sigma)=\sum_{i,j}
+ \frac{p_i r_j|\la g_i,h_j\ra|^2}{t p_i+(1-t)r_j},
+ \qquad 0<t<1.                                                        \label{eq:at}
+\end{equation}
+The sum uses only the positive eigenvalues and is independent of the
+bases chosen in degenerate eigenspaces. For pure signals this is the
+squared overlap, independent of $t$.
+
+\begin{lemma}\label{lem:at}
+If a channel with signals $(\rho_0,\rho_1)$ completely dominates one
+with signals $(\sigma_0,\sigma_1)$ in the sense of \eqref{eq:ln}, then
+$A_t(\rho_0,\rho_1)\le A_t(\sigma_0,\sigma_1)$ for every $t\in(0,1)$.
+\end{lemma}
+\begin{proof}
+Append a two-dimensional reference. Use an input with label $0$
+of probability $t$ paired with its first basis state and label $1$
+of probability $1-t$ paired with its second basis state. In the
+two input blocks use opposite directions
+$\pm(\ket0\bra1+\ket1\bra0)$ on the reference. For a channel with
+signals $\rho,\sigma$ the baseline has diagonal blocks
+$t\rho,(1-t)\sigma$, and the direction has off-diagonal block
+$\rho-\sigma$. Thus the SLD value is
+\[
+ 4\sum_{i,j}\frac{(p_i-r_j)^2|\la g_i,h_j\ra|^2}{t p_i+(1-t)r_j}
+ =\frac{4[1-A_t(\rho,\sigma)]}{t(1-t)} .
+\]
+In this display include both null spaces and set $0/0=0$. The last
+identity follows by expanding
+$[(1-t)p_i+t r_j][t p_i+(1-t)r_j]-p_i r_j$.
+The baseline need not be faithful. Mix in a faithful input of weight
+$\epsilon$ and take the limit. For a positive matrix $L$ and a
+perturbation $(1-\epsilon)L+\epsilon L_0$ with $L_0>0$,
+the inverse compressed to $\supp L$ tends to the inverse there,
+by a Schur complement. Apply this to the SLD superoperator on the
+fixed output support. The direction has no kernel-to-kernel block,
+so belongs to its limiting range. Theorem~\ref{th:main} applies
+before the limit and proves the inequality.
+\end{proof}
+
+\subsection{A pure source and arbitrary quantum target}
+\begin{theorem}\label{th:two}
+Suppose $\MM$ sends two labels to pure unit vectors $e_0,e_1$
+of overlap $x=|\la e_0,e_1\ra|$, and $\NN$ sends them to arbitrary
+states $\rho,\sigma$. Then $\MM$ is completely less noisy than
+$\NN$ if and only if
+\begin{equation}
+ x^2\le\inf_{0<t<1} A_t(\rho,\sigma).                                  \label{eq:harmonic}
+\end{equation}
+Whenever this holds there is also a complete signed lift.
+\end{theorem}
+
+\begin{proof}
+Necessity is Lemma~\ref{lem:at}. If $x=0$, the labels are perfectly
+distinguishable. If $x=1$, the formula for the SLD test in that lemma
+forces $\rho=\sigma$. Both comparisons then follow by physical
+processing. Let $0<x<1$ and choose phases so that $\la e_0,e_1\ra=x$.
+Write $P_\rho,P_\sigma$ for support projections, with inverses below
+taken on the corresponding supports.
+
+There exists a matrix $X=P_\rho X P_\sigma$ with $\Tr X=x$ and
+\begin{equation}
+ \Tr X^\dagger\rho^{-1}X\le1,\qquad
+ \Tr X\sigma^{-1}X^\dagger\le1 .                                       \label{eq:weights}
+\end{equation}
+Indeed minimize the maximum of these two forms on the indicated
+affine space. It is nonempty since $A_t>0$ requires some pair of
+nonorthogonal support vectors. For weights $1-t,t$, the combined
+form has diagonal coefficients $(1-t)/p_i+t/r_j$ on entries
+$\la g_i|X|h_j\ra$. The trace functional there has coefficients
+$\la h_j,g_i\ra$. Weighted Cauchy--Schwarz shows that the minimum
+is $x^2/A_t(\rho,\sigma)$, including endpoint limits by continuity.
+The maximum over the weights equals the minimum of the maximum.
+This follows by convex minimax \cite{sion}, or by taking a convex
+combination of active gradients normal to the constraint at a
+minimizer. This proves \eqref{eq:weights}.
+
+Define the lift on the span of $e_0,e_1$ by
+\[
+ (\la e_a|J(Y)|e_b\ra)_{a,b=0,1}
+ =\begin{pmatrix}
+ \Tr\rho Y & \Tr X^\dagger Y\\
+ \Tr XY & \Tr\sigma Y
+ \end{pmatrix}.
+\]
+It is complex linear, Hermiticity preserving, unital and unbiased.
+For any matrix $Y$ put $\alpha=\Tr\rho Y$. Then
+\[
+ \norm{J(Y)e_0}^2
+ =|\alpha|^2+\frac{|\Tr[(X-x\rho)Y]|^2}{1-x^2}
+ \le \Tr\rho Y^\dagger Y .
+\]
+Indeed $\norm{\rho^{-1/2}(X-x\rho)}_2^2\le1-x^2$ and one may
+subtract $\alpha I$ from $Y$ in the numerator before applying
+Hilbert--Schmidt Cauchy--Schwarz. Interchange $\rho,\sigma$ and use
+$X^\dagger$ for the other input. To amplify, fix a pure reference
+vector $v$ and apply the same inequality to all matrix entries
+$\la k|Y|v\ra$ in the reference for an orthonormal basis $(k)$,
+then sum. By mixing we obtain \eqref{eq:lift} for every reference.
+This proves sufficiency.
+\end{proof}
+
+For a classical target with laws $p,r$ the right side of
+\eqref{eq:harmonic} is the infimum of $\sum_j p_jr_j/(tp_j+(1-t)r_j)$,
+omitting $p_j=r_j=0$. For a binary symmetric channel with correlation
+$c\ge0$ the minimum is $1-c^2$ by convexity and symmetry in $t$.
+For an erasure channel revealing the label with probability $w$
+it is $1-w$. The erasure comparison appears in recent work on key
+distillation \cite{sun,mishra,shi}. A physical measurement revealing
+the bit without error, with the same erasure probability for each
+input, must erase with probability at least $x$ by Cauchy--Schwarz
+on the inconclusive effect. The comparison only requires $x^2$.
+
+\subsection{Mixed signals compared with erasures}
+For $m$ labels let $\MM$ prepare $\rho_i$. Let $\NN$ return the
+correct label with probability $w_i$ and a common erasure symbol
+otherwise. Write $Q_i$ for the orthogonal projector onto
+$\ker\sum_{j\ne i}\rho_j$. Then
+\begin{equation}
+ \MM\succeq_{\rm ln}^c\NN
+ \quad\Longleftrightarrow\quad
+ w_i\le\Tr\rho_i Q_i\quad\text{for every }i.                            \label{eq:kernel}
+\end{equation}
+For necessity fix $i$ and mix all other inputs with positive weights
+to make a single alternative $\sigma_i$. On the target retain only
+the indicator that $i$ was revealed. Apply Lemma~\ref{lem:at} and
+let $t\downarrow0$. The left side of its comparison tends to
+$\Tr\rho_i P_{\sigma_i}$ and the right side to $1-w_i$.
+The one-label case is immediate. For sufficiency put
+$F_i=w_iQ_i/(\Tr\rho_i Q_i)$ with $F_i=0$ for a vanishing denominator.
+Take $I-\sum F_i$ as the erasure observable. On input $i$ all other
+label operators annihilate the support, and $0\le F_i\le I$.
+For a score subtract the erasure block, compare its remaining
+second moment using $F_i^2\preceq F_i$, and match the mean.
+This also works with any reference and gives a complete signed lift.
+For pure symmetric qudit signals compare the symbol-or-flag
+construction in \cite[Supplement, Lemma~S1]{mishra}.
+
+\subsection{Arbitrary source and a pure target}
+\begin{theorem}\label{th:puretarget}
+Suppose the source signals are $\rho_0,\rho_1$ and the target
+signals are two pure unit vectors $f_0,f_1$ of overlap $y<1$.
+Write $W_i$ for isometries onto the supports,
+$D_i=W_i^\dagger\rho_i W_i$ and $Z_i=W_i^\dagger W_{1-i}$.
+Complete less-noisy comparison holds if and only if the two source
+supports have trivial intersection and
+\begin{equation}
+ k_i:=\Tr D_i(I-Z_i Z_i^\dagger)^{-1}
+ \le\frac1{1-y^2},\qquad i=0,1 .                                      \label{eq:reversepure}
+\end{equation}
+Again a complete signed lift exists in the affirmative case.
+For $y=1$ every source suffices.
+\end{theorem}
+
+\begin{proof}
+Take $0<t<1$, $t_0=t,t_1=1-t$, $T=\sum_i t_i\rho_i$ and
+$V=\rho_0-\rho_1$. Set $b_i=(-1)^i/t_i$. The variational form
+of $G_0(T,V)$ is the maximum over all matrices $Y$ of
+$2\Re\Tr V^\dagger Y-\Tr TY^\dagger Y$. Its deficit from
+$\sum_i t_i b_i^2$ is the minimum of
+$\sum_i t_i\norm{(Y-b_i I)\sqrt{\rho_i}}_2^2$.
+Thus the ideal value is reached exactly when a single linear
+operator acts by the two distinct scalars on the two supports.
+The pure target reaches it, so by Theorem~\ref{th:main} the source
+must also do so. This requires trivial intersection.
+
+Work on the span of the supports. The concatenation
+$W=[W_0\ W_1]$ is now invertible and $\norm{Z_i}_\infty<1$.
+The maximizing matrix in the preceding calculation is
+$K=VT^{-1}=W\diag(b_0I,b_1I)W^{-1}$. Differentiating the resolvent
+at zero gives
+\begin{align*}
+ \left.\partial_u G_u(T,V)\right|_{u=0}
+ &=\Tr T(K^\dagger K-KK^\dagger)\\
+ &=-(b_0-b_1)^2\sum_i t_i(k_i-1).
+\end{align*}
+To see the second line, $K W_i=b_i W_i$ and
+$W_i^\dagger K^\dagger W_i=b_i I$. The component of $K^\dagger W_i$
+orthogonal to $\im W_i$ has Gram matrix
+\[
+ (b_0-b_1)^2 Z_i(I-Z_i^\dagger Z_i)^{-1} Z_i^\dagger .
+\]
+This follows by taking inner products with $(I-W_iW_i^\dagger)W_{1-i}$,
+whose Gram matrix is $I-Z_i^\dagger Z_i$. For the target both $k_i$
+are $1/(1-y^2)$. Since the values at zero agree, their right
+derivatives are ordered. Varying $t$ proves \eqref{eq:reversepure}.
+
+For sufficiency, if $y=0$ the criterion forces orthogonal source
+supports, so assume $0<y<1$ and take the target inner product real.
+Define $J(Y)$ by its blocks on the two spanning isometries,
+\[
+ W_i^\dagger J(Y)W_i=\la f_i|Y|f_i\ra I,\qquad
+ W_i^\dagger J(Y)W_{1-i}=
+ Z_i\frac{\la f_i|Y|f_{1-i}\ra}{y}.
+\]
+These specify a unique operator on the span. Write
+$f_{1-i}=y f_i+\sqrt{1-y^2}\,g_i$ with $g_i$ orthogonal to $f_i$.
+The same Gram calculation for the orthogonal component of $J(Y)W_i$
+gives
+\[
+ \Tr \rho_i J(Y)^\dagger J(Y)=
+ |\la f_i|Y|f_i\ra|^2+
+ \frac{1-y^2}{y^2}(k_i-1)|\la g_i|Y|f_i\ra|^2
+ \le \norm{Y f_i}^2 .
+\]
+Amplify block by block as in Theorem~\ref{th:two}. This proves
+the assertion.
+\end{proof}
+
+For example, compare a source with independent flags of weights
+$w_i$ and conditional pure overlaps $x_i<1$ to one pure pair of
+overlap $y$. The smallest permissible $y^2$ is
+$1-1/(\sum_i w_i/(1-x_i^2))$. In the reverse direction, the largest
+permissible $y^2$ is $\sum_i w_i x_i^2$ by \eqref{eq:at}.
+These agree exactly for constant overlap on the positive-weight
+flags. This distinction matters when simplifying a source for
+information comparisons.

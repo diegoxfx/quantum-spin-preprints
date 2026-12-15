@@ -1,0 +1,78 @@
+\subsection{One use and a separable encoding}
+The preceding block construction works all the way to $\xi=0$
+from above. For a concrete comparison away from that endpoint
+we can do better. Write $P^{(1)}$ for the maximum private
+information of an ensemble on a single use, without regularization.
+
+\begin{prop}\label{prop:oneclone}
+Let $k=3\ln(9)/16-5/18$. Then
+\[
+ P^{(1)}(\NN_\xi)=0
+       \quad\Longleftrightarrow\quad
+       \xi\le k/(1+k)=0.11832270665\ldots .
+\]
+At $\xi=1/9$ one has $P^{(1)}(\NN_\xi)=P^{(1)}(Z)=0$, yet
+$P^{(1)}(\NN_\xi\ot Z)>0.00003668$ bits. The joint input is a
+mixture of product states for each of two equiprobable messages.
+\end{prop}
+\begin{proof}
+The unassisted quantity vanishes exactly when
+$S(\MM_\xi(\rho))-S(\NN_\xi(\rho))$ is concave.
+Write $x$ for the length of the input Bloch vector. Both spectra
+depend only on $x$ by \eqref{eq:clone}, since $S$ there commutes
+with $U\ot\bar U$. The receiver $\mathcal B$ has eigenvalues
+$(1\pm2x/3)/2$. The environment $\mathcal E$ has eigenvalues
+$(1\pm x)/12$ and $(5\pm z)/12$, with $z=\sqrt{16+9x^2}$,
+by diagonalizing the block on $\ket{00},\ket{11}$.
+Use nats and put $u=x^2$. The second derivative in $x$ of
+$S(\mathcal B(\rho))-S(\mathcal E(\rho))$, multiplied by $1-u$,
+is
+\[
+ g(u)=\frac16+\frac{15u}{2z^2}
+     +\frac{12(1-u)}{z^3}\ln\frac{5+z}{5-z}
+     -\frac{4(1-u)}{9-4u}.
+\]
+The logarithm divided by $z$ is increasing by its power series,
+so it is at least $\ln(9)/4$. Subtracting $g(0)=k$ gives
+\[
+ g(u)-k\ge u\left(\frac{120-75\ln9}{16z^2}
+                                   +\frac{20}{9(9-4u)}\right)\ge0 ,
+\]
+using $z^2\ge16$ and $\ln9<11/5$ (use the exponential series).
+The flagged entropy difference is radially concave precisely
+when $(1-\xi)k\ge\xi$, since its second derivative multiplied
+by $1-u$ is $\xi-(1-\xi)g(u)$. Its slope is zero at the origin.
+Radial concavity therefore implies a nonincreasing profile and
+concavity on the whole ball by the triangle inequality.
+Continuity covers the boundary. When the inequality fails,
+two inputs with opposite small displacements from the center
+witness the failure of concavity.
+
+At $\xi=1/9$ take the two letters $\sigma\pm X/10$ from the test
+in Theorem~\ref{th:dimcost}, transmitting $R$ through $Z$.
+For an explicit preparation let
+$\ket{s_\phi}=(\ket0+e^{\mathrm i\phi}\ket1)/\sqrt2$.
+The sum of four product projectors on
+$\ket{s_\phi}\ot\ket{s_{\vartheta-\phi}}$, each with weight $1/10$,
+for $\phi=0,\pi/2,\pi,3\pi/2$, plus
+$\diag(11,1,1,11)/40$, gives the two letters at
+$\vartheta=0,\pi$. The unassisted marginal is constant.
+Self-complementarity gives $P^{(1)}(Z)=0$, and the joint
+difference is half the gap with all of $R$ retained.
+The file \texttt{check\_example.py} verifies that this is in
+$(0.00003668,0.00003669)$ bits. It uses the two output formulas
+following \eqref{eq:clone}, exact characteristic polynomials
+of integer matrices after clearing denominators, and interval
+evaluation of all roots and entropies at 192-bit working precision.
+\end{proof}
+
+The same code checks the construction of \eqref{eq:pairedcost}
+at $\xi=1/9$, $\delta=1/5=\alpha_2^2$. In \eqref{eq:gadget} take
+$\tau=\diag(1,1,1,2)$, $h=(-1,2)$, $\epsilon=1/10$ and the letters
+$\Sigma_\epsilon\pm D_0/50$. The three independently erased
+qubits give more than $2.05\cdot10^{-8}$ bits on the block.
+The one-qubit signals above are preferable here.
+The zero statements in Proposition~\ref{prop:oneclone} are
+single-use statements. In particular the proof does not imply
+$P(\NN_{1/9})=0$. For related separable encodings on Pauli
+channels see \cite{sepenc}.

@@ -1,0 +1,162 @@
+\section{An excitation cutoff below half survival}\label{sec:growing}
+\begin{theorem}
+Fix $0<\gamma<1/2$ and an integer $1\le b\le n$. In either quantum
+task suppose the data are supported, in a fixed local product basis
+of qubits, on strings of weight at most $b$. One may announce a pure
+branch for free. Even at fidelity $\gamma-O(1/M)$ we have
+$M\le C^b\sqrt n$, with $C$ depending only on $\gamma$ and the
+constant in the fidelity assumption. In particular the exponent at
+$\gamma$ is sharp for each fixed positive cutoff with announcement. More generally, $b=o(\log n)$ gives $M\le n^{1/2+o(1)}$.
+\end{theorem}
+\begin{proof}
+The strict inequality $\gamma<1/2$ is used in the spectral gap below.
+
+\paragraph{Localization.} Throughout this proof $C>1$ may increase from line to line, with the indicated dependence only.
+Take a normalized pure branch attaining the stated fidelity and
+write $\psi=\sum_{|J|\le b}x_J\otimes\ket J$ with $x_J\in\C^M$,
+suppressing fresh pure ancillas. For each nonempty pattern $S$
+locate its decoder dilation ancilla at an arbitrary site of $S$,
+with a separate ancilla for every pattern. Thus the enlarged space
+still factors by sites and all physical-sector projections below
+impose the initial states of the corresponding ancillas. Set
+$v_S=P_S\psi$ and $v_\varnothing=0$, losing at most $1/M$ in
+mean fidelity since the receiver of the empty pattern has no
+correlations with the reference. Write $\mu=\E\|v_S\|^2$.
+
+Use the disjoint coupling $K$ of Section~\ref{sec:biased} with
+$r=\gamma/(1-\gamma)$. For disjoint $S,T$ and a tensor product
+of site contractions $D$ acting trivially on the reference,
+$|\langle v_S,Dv_T\rangle|\le1/M$. Indeed factors on $S$ can
+be applied to $v_T$ before the Bell overlap bound, and the adjoints
+of all other factors to $v_S$. In particular
+$|\langle v,Kv\rangle|\le1/M$. Let $v_j$ denote the component of
+$v$ on Fourier level $j$, with $v_0=\E v_S$. The spectral gap
+above $-r$ outside level one gives
+\[
+ \frac1M\ge(1+r)\|v_0\|^2-r\mu+
+ (r-r^3)\sum_{j\ge2}\|v_j\|_2^2.
+\]
+Since $\langle\psi,v_0\rangle=\mu\ge\gamma-O(1/M)$ and
+$(1+r)\mu^2-r\mu=(1+r)\mu(\mu-\gamma)$,
+we obtain $\mu=\gamma+O(1/M)$,
+$\|v_0-\gamma\psi\|^2=O(1/M)$ and
+$\sum_{j\ge2}\|v_j\|_2^2=O(1/M)$.
+
+Let $Q$ project off the sector of weight at most $b$ with ancillas
+initial. For each cut into $S$ and its complement,
+$I-Q=\sum_{a+c\le b}P_a^S\otimes P_c^{S^c}$, where each factor
+projects onto the indicated weight with initial ancillas.
+Although the second factor acts on $T$ and the unused sites, it
+commutes with $P_S$, so the same Bell overlap argument gives
+$|\langle Qv,KQv\rangle|=O(b^2/M)$. Since $Q\psi=0$, the
+constant and higher levels of $Qv$ already have squared norms
+$O(1/M)$. Its first level has eigenvalue $-r$, so
+$\E\|Qv_S\|^2=O(b^2/M)$ as well.
+
+Let $\xi_i=\mathbf{1}_{i\in S}$ and expand the retained affine
+part in the physical basis with initial ancillas. Thus
+\[
+ \E\bigg\|v_S-\sum_{|J|\le b}
+     \Big(\gamma x_J+\sum_i(\xi_i-\gamma)u_i^J\Big)\otimes\ket J
+      \bigg\|^2=O(b^2/M).
+\]
+Here and below the kets include the initial ancillas.
+Projecting the receiver side of a Bell vector onto its physical
+vacuum with initial ancillas has squared norm at most $1/M$,
+since its reduced operator has norm at most $1/M$. Hence the
+expected sum of the squared affine coefficients on $J$ with
+$J\cap S=\varnothing$ is $O(b^2/M)$. For each $J$ this event has
+probability at least $(1-\gamma)^b$, and the other sites remain
+independent under conditioning. Taking the conditional mean and
+variance gives
+\[
+ \sum_J\bigg(\Big\|x_J-\sum_{i\in J}u_i^J\Big\|^2
+                 +\sum_{i\notin J}\|u_i^J\|^2\bigg)\le C^b/M.
+\]
+It follows that
+\[
+ \E\|v_S-z_S\|^2\le C^b/M,\qquad
+ z_S=\sum_{|J|\le b}\Big(\sum_{i\in J\cap S}u_i^J\Big)
+                \otimes\ket J .
+\]
+By Parseval and Cauchy--Schwarz we have
+\[
+ 1/(4b)\le \sum_J\sum_{i\in J}\|u_i^J\|^2\le C,
+\]
+since $\sum_J\|x_J\|^2=1$. For the lower bound and henceforth
+we may assume $M$ exceeds any required $C^b$, since the claimed
+result otherwise holds directly.
+
+\paragraph{Conditioning on an erased string.}
+For each $|B|<b$ condition on $B\subseteq S^c$ and contract the erased systems with the physical basis vector $B$ on $S^c$, with all
+its ancillas initial. Regard the contracted $z_S$ as a matrix
+$Y_B$ with $M$ columns indexed by the reference and rows on
+the enlarged receiver. Its physical rows indexed by nonempty
+$D\subseteq S$ of size at most $b-|B|$ are
+\[
+ y_{B,D}^\top,\qquad
+ y_{B,D}=\sum_{i\in D}u_i^{B\cup D},
+\]
+and other rows vanish. The contracted $v_S$ gives a matrix $U_B$
+whose columns are orthogonal and have the same norm because its
+Bell factor is preserved. With $\E_B$ denoting the stated
+conditioning, orthogonality of the erased basis and conditioning probabilities at least $(1-\gamma)^b$ imply
+\[
+ \sum_B \E_B\|Y_B-U_B\|_{\rm HS}^2\le C^b/M.
+\]
+Write $s_B=\sum_{i\notin B}\|y_{B,\{i\}}\|^2$ and
+$t_B=\sum_D\|y_{B,D}\|^2$ over all admissible nonempty $D$
+disjoint from $B$. Then $\sum_B s_B\ge1/(4b)$ and
+$\sum_B t_B\le b2^b\sum_J\sum_{i\in J}\|u_i^J\|^2\le C^b$,
+by counting each $J$ and Cauchy--Schwarz. Summing the two costs
+$t_B+M\E_B\|Y_B-U_B\|_{\rm HS}^2$ yields some $B$ with $s_B>0$
+and cost at most $C^bs_B$.
+
+Scale $Y_B,U_B$ by $\sqrt{M/s_B}$ and call the results $Y,U$.
+Let $G$ be the deterministic Gram summing all possible rows of
+$Y$. For some $L=C^b$ we have
+\[
+ U^\dagger U=\alpha I,\quad \E_B\|Y-U\|_{\rm HS}^2\le L,
+ \quad \Tr G\le LM,\quad \E_B\alpha\le 4L.
+\]
+The last bound follows by the squared triangle inequality and
+$Y^\dagger Y\le G$. Take $R=64 L^2/\gamma$ and the deterministic
+spectral projection $P$ onto $G\le R$. Its complement has rank at
+most $LM/R$. Consequently
+\[
+ \E_B\|Y(I-P)\|_{\rm HS}^2
+ \le 2L+2(LM/R)\E_B\alpha\le\gamma M/2
+\]
+for $M\ge 8L/\gamma$. The uncompressed single rows have total
+squared norm $M$ and each occurs with probability $\gamma$.
+Thus the compressed single rows retain total squared norm at
+least $M/2$.
+
+\paragraph{The first Fourier level of the Gram.}
+Since $\|YP\|\le\sqrt R$ in operator norm, when $\alpha\le4R$
+the squared Hilbert--Schmidt distance from $PY^\dagger YP$ to
+$\alpha P$ is at most $9R\|Y-U\|_{\rm HS}^2$ by factoring the
+difference. When $\alpha>4R$, the triangle inequality gives
+$\|Y-U\|_{\rm HS}^2\ge RM$, so using zero as scalar gives
+squared distance at most $R^2M\le R\|Y-U\|_{\rm HS}^2$.
+The expected squared distance from the scalar direction is
+therefore at most $9RL$.
+
+Write $m=\rank P>0$ and let $C_D$ be the compressed Gram of a
+single scaled row. Then $PY^\dagger YP=\sum_D C_D\prod_{i\in D}\xi_i$,
+with all $C_D$ positive semidefinite of rank at most one.
+The coefficient of $\xi_i-\gamma$ on its first Fourier level
+equals $H_i=\sum_{D\ni i}\gamma^{|D|-1} C_D$. By orthogonality
+after projecting away the scalar direction,
+\[
+ 9RL\ge\gamma(1-\gamma)\sum_{i\notin B}
+   \|H_i-(\Tr H_i/m)P\|_{\rm HS}^2
+ \ge\gamma(1-\gamma)\sum_{i\notin B}
+    (\Tr C_{\{i\}}-\Tr H_i/m)_+^2.
+\]
+Indeed $\lambda_{\max}(H_i)\ge\Tr C_{\{i\}}$. However,
+$\sum_i H_i\le bPGP\le bRP$, and
+$\sum_i\Tr C_{\{i\}}\ge M/2$ by the preceding compression bound.
+Cauchy--Schwarz gives $9RL\ge\gamma(1-\gamma)(M/2-bR)_+^2/n$.
+Since $R,L\le C^b$, this proves the claim.
+\end{proof}

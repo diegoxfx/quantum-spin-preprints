@@ -1,0 +1,106 @@
+\subsection{One projective split at an arbitrary time}
+Here is a complementary upper bound when a single laboratory makes
+a particular first measurement. We allow all subsequent local
+operations to be arbitrary, including at this laboratory.
+
+\begin{prop}\label{prop:split}
+Suppose that at a stop, $X_B=0$ and the next turn at $B$ has
+two effects of rank two on the accumulated resource space.
+Require such a stop on every contributing path. The choice of site
+is made at the stop. Then $p\le1-1/\sqrt2$, also for limits with
+$F\to1$ under the stopping condition on answering paths.
+In particular the result applies when one laboratory begins
+with a projective measurement of ranks two and two, even if it
+is the last previously untouched site.
+\end{prop}
+
+\begin{proof}
+Use physical scales for the two children relative to the stop.
+Singular diagonal blocks preclude positive contributions. Whiten
+the two diagonal blocks at $B$, absorbing their transposed square
+roots into $A_0$ and $C_1$ in the two edges $M,S$ only. The two
+child effects now sum to identity in dimension four. Since their
+ranks are two they are complementary orthogonal projections.
+Indeed the nonzero eigenvalues of either must all be one by the
+rank of the other. After unitary choices on the two input blocks
+and the compressed outputs the two local maps can be written
+\[
+                 [a,b],\qquad [b,-a],\qquad
+   a=\diag(a_1,a_2),\quad b=\diag(b_1,b_2),\quad
+   a_j,b_j\ge0,\quad a^2+b^2=I .
+\]
+This follows by diagonalizing the first block of the first map
+by singular value decomposition, then using orthonormal rows
+and completing their orthogonal complement. Absorb the input
+unitaries into the neighboring matrices. Write $A,C$ for the
+resulting two rectangular matrices. Thus $(M,S)$ is $(Aa,Cb)$
+or $(Ab,-Ca)$. The other two edges $R,N$ are unchanged. If one
+of $a_j,b_j$ vanishes, neither child can contribute.
+
+In the triangular test \eqref{eq:tri0} one can use a complex $W$
+with positive Hermitian part of determinant one. Indeed
+$|\det W|\ge1$ by congruence with the inverse square root of
+that part. In the real cross term on success only the Hermitian
+part enters, since the other factor after cycling the trace is
+positive. It suffices to find a Hermitian $Y$ with
+\[
+     W_+=a^{-1}Yb^{-1},\qquad W_-=b^{-1}Ya^{-1}
+     \quad\text{admissible},\qquad
+     4w(AYC^\dagger)\le w(A)w(C).
+\]
+Then $M W S^\dagger$ takes the two opposite values
+$\pm AYC^\dagger$. In the sum of the two tests the cross terms
+cancel. The two square roots sum to at most
+$\sqrt{w(A)w(C)w(R)w(N)}=\sqrt{P_0P_1}$ at the stop. As in
+Section~\ref{sec:three} this proves the assertion upon averaging.
+
+Set $k_i=2a_i b_i$, $s=\sqrt{k_1 k_2}/(a_1 b_2+a_2 b_1)$.
+The arithmetic--geometric mean inequality and Cauchy--Schwarz
+give $k_1 k_2\le s^2\le1$. For $t>0$ put
+\[
+ D=\diag(\sqrt{k_1t},\sqrt{k_2/t}),\quad
+ Z=\begin{pmatrix}1&sz\\s\bar z&1\end{pmatrix},\qquad
+ Y=\frac{DZD}{2\sqrt{1-|z|^2}} .
+\]
+The Hermitian part of either $W_\pm$ is
+$\left(\begin{smallmatrix}t&z\\\bar z&1/t\end{smallmatrix}\right)/
+\sqrt{1-|z|^2}$, so any $|z|<1$ works for admissibility.
+
+Let $G=A^\dagger A$, $J=C^\dagger C$ and write their diagonal
+entries as $g_i,j_i$. Choose $t$ to equalize the two products
+of corresponding diagonal entries of $DGD,DJD$. Thus
+$t^4=k_2^2g_2 j_2/(k_1^2g_1 j_1)$, and for positive
+$\alpha,\beta,r$ and $|x|,|y|\le1$ one has
+\[
+ DGD=\alpha\begin{pmatrix}r&x\\\bar x&1/r\end{pmatrix}=\alpha G',
+ \qquad
+ DJD=\beta\begin{pmatrix}1/r&y\\\bar y&r\end{pmatrix}=\beta J'.
+\]
+Here $\alpha\beta=k_1 k_2\sqrt{g_1g_2j_1j_2}$ and
+$r^4=g_1j_2/(g_2j_1)$. Put $l=(r+1/r)/2\ge1$. Then
+$\tau(G)\tau(J)\ge l^2\sqrt{g_1g_2j_1j_2}$ by
+$g_1j_1+g_2j_2\ge2\sqrt{g_1g_2j_1j_2}$.
+
+Take $v=|x+y|/2$, $z=-s(x+y)/(4l)$ and $u=s^2$. Expansion gives
+\begin{align*}
+ Q=\tau(G'ZJ'Z)
+ &=1+\Re(x\bar y)+2ls\Re((x+y)\bar z)\\
+ &\quad+s^2[(2l^2-1)|z|^2+\Re(xy\bar z^2)]\\
+ &\le1+(1-2u+u^2/2)v^2 .
+\end{align*}
+We used $\Re(x\bar y)\le v^2$ and $|xy|\le1$. Consequently
+\[
+ k_1k_2 Q+l^2|z|^2\le u[1+(5/4-2u+u^2/2)v^2]\le1\le l^2 .
+\]
+For the middle inequality check $v^2=0,1$ and use
+$u(9/4-3u/2)\le27/32$ at the second endpoint. This gives
+$4w(AYC^\dagger)=\alpha\beta Q/(1-|z|^2)\le w(A)w(C)$.
+
+For limits retain the two raw child effects, the chosen index,
+the stopped effects and the terminal data as in
+Section~\ref{sec:binary}. The sum and rank-at-most-two conditions
+are closed. On histories contributing positive limiting weight
+the parent is invertible, forcing both ranks to be two.
+Conditional completeness and the triangular tests pass to the
+limit as in Section~\ref{sec:three}, so the same argument applies.
+\end{proof}

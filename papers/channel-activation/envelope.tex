@@ -1,0 +1,85 @@
+\paragraph{A two-moment bound.}
+The first two moments of each paired resolvent give a better
+dimension estimate. Put $z=2u-1$. Remove a common factor of two
+from the averaged resolvents at $u,1-u$. Each side in
+\eqref{eq:matrix} then extends from $z=0$ to a sum
+\[
+ B(z)\text{ or }E(z)=\sum_\nu \frac{w_\nu}{1-a_\nu z^2},
+ \qquad w_\nu\ge0,\quad 0\le a_\nu\le1 .
+\]
+Indeed diagonalize $(A+R)^{-1/2}(A-R)(A+R)^{-1/2}$ for the two
+positive terms $A,R$ in the respective inverse in \eqref{eq:matrix}.
+The $a_\nu$ are squared eigenvalues, and weights are squared
+coordinates of the corresponding transformed vector, including
+the factors $p_w$. For an inverse with vector $v$ the zeroth and
+first moments are $v^\dagger(A+R)^{-1}v$ and
+$u_0^\dagger(A+R)^{-1}u_0$ where $u_0=(A-R)(A+R)^{-1}v$.
+Write $B_1,E_1$ for the sums of first moments and
+$\Delta_0=B(0)-E(0)$. Keeping the first two terms below for $B$
+and bounding the tail geometrically above for $E$ gives
+\[
+ (1-z^2)(B(z)-E(z))\ge
+ \Delta_0-(\Delta_0+E_1-B_1)z^2-B_1z^4 .
+\]
+
+In the notation of Lemma~\ref{lem:poly} put $w=1-z^2$,
+$I_p=\int wp^2$ and $N_y=\int wy^2$. Under the probability
+density $wp^2/I_p$ the second and fourth moments of $z$ are
+$\alpha^2$ and $\alpha^4+N_y/I_p$. Moreover
+\[
+ \frac{N_y}{I_p}=\frac{2\alpha^2(1-\alpha^2)}{2n+3}.
+\]
+To see this, integrate the derivative of $zw^2yp$.
+Substituting $y'=2zp+(z^2-\alpha^2)p'$ gives
+$2\int z^2 w^2p^2=(2n+1)N_y$ because
+$\int w y z w p'=-(n-2)N_y$ by leading coefficients and
+orthogonality. This gives the identity.
+For all rows below $E_1>B_1\ge0$ and $\Delta_0>0$. Use
+$a=9.86961/[4(n+1)(n+2)]>\alpha^2$. The verifier
+\texttt{matricial/envelope.py} checks
+\[
+ \Delta_0-(\Delta_0+E_1-B_1)a
+ -B_1\big(a^2+2a(1-a)/(2n+3)\big)>0.
+\]
+Since the expression decreases up to $a$ this proves the required
+positive integral against $\phi^2$. The same uniform approximation
+as before applies.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$ & even $n$ & dimension $D=16+n$ & qubit uses $m$\\
+\midrule
+0.94409904743266 & $886\,532$ & $886\,548$ & 20\\
+0.9441 & 326 & 342 & 9\\
+0.9442 & 32 & 48 & 6\\
+0.945 & 10 & 26 & 5\\
+0.950 & 4 & 20 & 5\\
+0.960 & 2 & 18 & 5\\
+\bottomrule
+\end{tabular}
+\caption{Sufficient resources from each parameter onward. Either
+use one $D$-level half-erasure channel or $m$ independent qubit
+half-erasure channels. The bounds certify positivity and give no
+useful numerical rate near the transition.}
+\label{tab:dims}
+\end{table}
+
+\paragraph{Passing to a qubit by an explicit block.}
+The anchor control acts identically on every copy of label zero.
+Thus the input letters differ by a multiple of
+$I_4/4\ot(\ket0\bra h+\ket h\bra0)$ on the anchor sector,
+where $\ket h=\sum_{j=1}^n h_j\ket j$. Embed the whole reference
+isometrically into $m=\lceil\log_2 D\rceil$ qubits, sending
+$\ket0$ and $\ket h/\norm h$ to the words $0^m$ and $1^m$.
+Send each through a separate half-erasure channel. Complete the
+block with $m-1$ independent fixed inputs of $\NN_t$.
+Tracing out even one reference qubit annihilates the difference.
+Only the all-surviving pattern contributes to the receiver's
+information, and only its complement contributes to the
+environment's. The private information per joint use is therefore
+$2^{1-m}/m$ times the positive one-shot private information for
+the $D$-level helper. This is a finite block statement. The
+ensemble parameters inside the existence proof may require
+arbitrarily high precision as a gap closes.

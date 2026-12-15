@@ -48,14 +48,14 @@ pdftitle={Separability and reentrant PPT entanglement on a four-qubit compass sq
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Entanglement on a four-qubit compass square\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
+\markright{\small\itshape Entanglement on a four-qubit compass square\hfill\upshape\footnotesize PREPRINT\quad v1.3\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Separability and reentrant PPT entanglement\\on a four-qubit compass square}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -69,11 +69,10 @@ For the compass Hamiltonian with a commuting four-spin term
 the criterion gives the entire separability boundary. At fixed
 coupling the Gibbs state can pass through two disjoint intervals
 of PPT entanglement as the system cools, even though every proper
-marginal is fully separable. Finally we construct a deterministic
-local preparation of a negative-partial-transpose region from a
-single two-qutrit Werner state. Only the all-copy
-undistillability conclusion in this last application uses a
-recent result of Faisal.
+marginal is fully separable. In two NPT regions we construct a
+deterministic preparation from one two-qutrit Werner pair. Both
+distillable entanglement and secret key vanish there by the
+certificate verified in a shared supplement.
 \end{abstract}
 
 \section{Two kinds of limited information}
@@ -488,9 +487,8 @@ of $\rho_3$ in either of the following regions.
  \end{array}
 \end{equation}
 The partial transpose has exactly two negative eigenvalues there.
-Assuming the all-copy result for $\rho_3$ in
-\cite[Theorem~2(c), Sec.~VII~A]{Faisal}, these Gibbs states have zero
-distillable entanglement. The two regions are sufficient conditions.
+Across $12:34$ these Gibbs states have zero distillable entanglement
+and zero distillable secret key. The two regions are sufficient conditions.
 \end{theorem}
 
 \subsection{Coordinates and local filters}
@@ -619,9 +617,16 @@ $w^2\le2T_0(P_0-T_0)$. This verifies \eqref{eq:res} throughout.
 Attempt the filter with probability $\alpha/(D_Tp_{\rm f})$.
 On success keep $\tau$. In all other cases prepare the normalized
 separable residue $(D_T\rho-\alpha\tau)/(D_T-\alpha)$.
-Forgetting the flags gives exactly $\rho$. Composing with any
-distillation protocol proves the implication in
-Theorem~\ref{th:npt} under the stated premise.
+Forgetting the flags gives exactly $\rho$. The input $\rho_3$ is
+the $\rho_*$ of \cite[Theorem~1.1]{seed}, which verifies the
+two-qutrit construction of Faisal \cite{Faisal}. Prepending the
+preparation to any distillation protocol gives both conclusions of
+Theorem~\ref{th:npt}, including security against the public preparation
+record. Moreover $-\operatorname{Tr}(\mathsf F\rho_3)=25/2097<3/31$.
+By \cite[Corollary~1.3]{cost}, one such Gibbs state assisted by one
+independent full-rank auxiliary state of spectral ratio at most three
+still cannot yield an entangled two-qubit output by a successful
+separable operation across this cut.
 
 \paragraph{Two parameter checks.}
 At $\kappa=0.18$, $t=0.83094$ one finds $V<1.774$ and
@@ -634,9 +639,16 @@ root the system crosses from PPT to NPT. At the root $y=V/r$
 strictly exceeds $\sqrt{2(V-1)}$ because $V>2$.
 Thus the state just before crossing is PPT entangled, while
 just after crossing it belongs to the second row of
-\eqref{eq:regions}. Under the external premise this gives a
-transition between two types of bound entanglement at fixed
-Hamiltonian.
+\eqref{eq:regions}. This gives a transition between two types of
+bound entanglement at fixed Hamiltonian.
+
+\paragraph{Secret key outside these regions.}
+The zero-key result concerns the NPT preparations just proved.
+PPT entanglement alone does not settle the key question. For the
+same Hamiltonian at $\kappa=0.16$, the companion study
+\cite{keythermal} gives an additional NPT preparation near
+$t=0.88915$ and a positive-key PPT example at $t=3.678$ using
+trusted joint measurements within each laboratory.
 
 All decimal comparisons in this paper may be checked by rational
 interval substitution. Use $1.4142135623730950488<\sqrt2<
@@ -687,5 +699,17 @@ partial transpose exists in every local dimension at least three.
 Theorem~2(c)
 \href{https://arxiv.org/pdf/2611.34921v2\#page=3}{PDF~p.~3}. See also Sec.~VII~A
 \href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~15--16}}.
+For key, see Proposition~6 and its discussion
+\href{https://arxiv.org/pdf/2611.34921v2\#page=8}{\mbox{PDF~pp.~8--9}}
+and Sec.~IX \href{https://arxiv.org/pdf/2611.34921v2\#page=19}{PDF~p.~19}.
+\bibitem{seed} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/supplements/werner-certificate/werner-certificate.pdf}{\emph{Verifying a two-qutrit Werner certificate for zero distillable key and entanglement}},
+v1.0 (15 December 2026), Theorem~1.1 and accompanying verifier.
+\bibitem{cost} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/werner-threshold/werner-threshold.pdf}{\emph{Spectral cost of activating a Werner pair with arbitrary local filters}},
+v1.0 (15 December 2026), Theorems~1.1--1.2 and Corollary~1.3.
+\bibitem{keythermal} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/thermal-key/thermal-key.pdf}{\emph{Secret key from a thermal spin square and optimal tests for PPT key states}},
+v1.0 (15 December 2026), section on cooling.
 \end{thebibliography}
 \end{document}

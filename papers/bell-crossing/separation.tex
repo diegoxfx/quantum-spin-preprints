@@ -1,0 +1,177 @@
+\section{A strict gap for local protocols}\label{sec:gap}
+Keep the smallest instance and perfect coherence. We give a quantitative
+separation from SEP. Our bound is uniform in the number of turns and
+remains valid in the limit of vanishing error. Separations between separable and local
+operations have several precedents, including W-state distillation
+\cite{wtype} and pure-state transformations of three qutrits \cite{hsk}.
+General results on closures of LOCC and necessary paths for local
+measurements appear in \cite{locc,cohen}.
+
+\begin{theorem}\label{thm:gap}
+Let $p_{\rm loc}$ be the supremum probability of an exact answer for
+$m=n=1$, $k=0$, $w_\pm=1/2$ and $\zeta=1$. Even allowing limits of
+finite-round LOCC instruments,
+\begin{equation}\label{eq:gap}
+ \boxed{\quad \frac14\le p_{\rm loc}\le p_\star:=
+ \frac{\sqrt{1-1/\mathcal A}}{1+2\sqrt{1-1/\mathcal A}}
+ =\frac{4-\sqrt6}5=0.31010205\ldots<\frac13 \quad}
+\end{equation}
+Here $\mathcal A=3$.
+The upper bound also holds for the limiting response probability of
+any sequence with $F\to1$.
+\end{theorem}
+The proof tracks the two singular values on each of the four edges.
+A local measurement can change one edge of each pairing at a time.
+The key constraint is an equality between two complex quadratic
+forms in the changes of the cross terms. A quadratic correction for the inactive edge translates
+this constraint into a bound on the terminal response probability.
+
+We work with the conversion instrument in Lemma~\ref{lem:op}.
+The input consists of four sites of dimension four. We first establish
+the form of an individual successful product map, then bound the variation
+of local effects as the parties take turns.
+
+\subsection{An identity at an exact leaf}
+Let $K=\otimes_i K_i$ map each flag and data qubit to one qubit.
+Set $m_s=K u_s$, $h=\norm{K\psi_+}^2$ and $q=\norm{K\psi_-}^2$.
+At a successful leaf with $h>0$ choose the irrelevant phase so that
+$m_0+m_1=\sqrt{2h}\,Y$.
+\begin{lemma}\label{lem:leaf}
+For some invertible two-by-two $M_0$,
+\[
+ (m_0)_{abcd}=\sqrt{h/2}\,(M_0)_{ab}(M_0^{-{\mathsf T}})_{cd}.
+\]
+The analogous expression holds for $m_1$ in the order $a,d,c,b$.
+Thus $P_s=\norm{m_s}^2\ge 2h$ and
+$q-3h=\sum_s(P_s-2h)\ge0$.
+\end{lemma}
+\begin{proof}
+Divide the identity by $\sqrt{h/2}$ and factor each matching term as
+\[
+ \delta_{ac}\delta_{bd}=M_{ab}N_{cd}+R_{ad}S_{cb}.
+\]
+The left side has rank four on $AB:CD$ and the first summand has rank
+at most one. The other has rank $\rank R\cdot\rank S\ge3$, so both
+factors are invertible. Using $AD:CB$ gives invertibility of $M,N$.
+Contract $a$ with $x^{\mathsf T}$ for nonzero $x$, and $b$ with
+$y=JM^{\mathsf T}x$. This yields $x_c y_d=(Sy)_c(x^{\mathsf T}R)_d$.
+Thus $x^{\mathsf T}R$ is proportional to $y^{\mathsf T}$.
+Contracting the identity instead in $a,d$ with $x,M^{\mathsf T}x$
+kills the second term and gives $NM^{\mathsf T}x=x$. This holds for
+all $x$, proving the first formula. Interchange $B,D$ for the other.
+Moreover $R=zMJ$ with $z\ne0$, since two invertible
+linear maps inducing the same projective map are proportional.
+Thus the singular-value ratios of the four factors agree, and
+$P_0=P_1$. Finally $\norm M_F^2\norm{M^{-1}}_F^2\ge4$ by the two singular values,
+and $P_0+P_1=h+q$.
+\end{proof}
+
+\subsection{A reference distribution on the protocol tree}
+Use the fictitious input $I/256$ to assign probabilities to nodes.
+Refine each local instrument to individual Kraus operators. Local
+environments can be retained until their final local readout. Replace
+failure outputs by fixed qubits. At each nonzero node normalize each
+accumulated local effect $E_i=K_i^\dagger K_i$ to have trace four,
+rescaling the local maps accordingly. Write these effects in flag blocks as
+\[
+ E_i=\begin{pmatrix}H_{i0}&X_i\\X_i^\dagger&H_{i1}\end{pmatrix}.
+\]
+A child's conditional probability
+under the reference input is the ratio of the raw local traces at the
+party acting there. Hence $E_i$ and $E=\otimes_i E_i$ are bounded
+martingales. Only one factor changes at each step. Refining an instrument
+does not require using the new sub-outcome in subsequent decisions.
+The same conditional expectation identities hold with integrals over
+local outcomes.
+
+For the terminal maps set $q=\norm{K\psi_-}^2$ on every leaf and
+$h=\norm{K\psi_+}^2$ on success, $h=0$ on failure. Expectations below
+refer to the reference distribution. Then $\E h=p$ and $\E q=1$.
+\input{gram}
+\input{current}
+\input{robust}
+\input{levels}
+
+\begin{cor}\label{cor:oneturn}
+For conversion of the smallest pure resource to $Y$, if each laboratory
+acts once, with order possibly adaptive, the exact optimum is $1/4$.
+The same holds for discrimination with one local instrument per party
+and a final classical decision.
+\end{cor}
+\begin{proof}
+Use unnormalized Kraus operators for this paragraph. Remove successful
+leaves of zero weight on the input and prefixes without any remaining
+success from the success sum. If $A_i,B_i$
+are the two flag blocks of $K_i$, Lemma~\ref{lem:leaf} and the
+normalization of $W_\pm$ give
+$\prod_i|\det A_i|=\prod_i|\det B_i|=2h$ on each nonzero exact leaf.
+Hence $2h\le\prod_i[\Tr(K_i^\dagger K_i)/4]$ by the arithmetic--geometric
+mean inequality. Given the first three maps, all successful last maps
+are proportional. For instance, with $D$ last, the four columns on
+$ABC$ before its action span the direct sum of the spaces
+$\ket{M}_{AB}\otimes\C_C^2$ and $\C_A^2\otimes\ket{N}_{BC}$.
+Both pair matrices are invertible, so the spaces have zero intersection
+by the rank on $A$. The map from the last operator to the final vector
+is injective and the desired line is fixed. The combined last success
+effect therefore has rank at most two and trace at most two. Summing
+the trace bound over the tree gives $2p\le1/2$.
+
+For discrimination use the same argument on the reference outputs of
+Lemma~\ref{lem:op} before applying the final Pauli corrections.
+Fix the first three local maps, including refinements of discarded
+quantum outputs that can be taken before the final decision.
+Every successful last map produces a Bell product $Y_j$ up to scale,
+with column space on $ABC$ of the form
+$\ket{\Phi_\ell}_{AC}\otimes\C_B^2$ for an $AC$ Bell label $\ell$.
+Two distinct such labels would fill the four-dimensional span above.
+This is impossible. Their sum has support on a two-dimensional space
+on $AC$, while $\ket{M}_{AB}\otimes\C_C^2$ has full support there
+after tracing out $B$ since $M$ is invertible. Thus $\ell$ is fixed
+by the prefix. All $BD$ labels can be corrected on $D$ alone. The
+fixed $AC$ correction and the last local corrections preserve the
+trace bound and make the last successful maps proportional, as required.
+If conversion allows free local output unitaries depending on the
+last outcome, use the same argument. Two distinct lines of maximally
+entangled vectors on $AC$ would again contradict full support.
+For the unique line a fixed correction suffices, and the correction
+of each maximally entangled state on $BD$ can be applied at $D$.
+Conversely the controlled rotations, flag measurements and local Bell
+readouts in Theorem~\ref{thm:small} can be combined at each laboratory
+without waiting for the parity, which is needed only for the final
+classical decision.
+\end{proof}
+
+\begin{cor}[Fixed nonzero visibility]\label{cor:noisy}
+In the smallest instance fix $0<\zeta\le1$ and require the maximum
+confidence $(1+\zeta)/(4-2\zeta)$. The largest response probability is
+$(2-\zeta)/3$ under SEP and $(2-\zeta)/4$ with one local turn per
+party. Even in the LOCC closure the response probability is at most
+\[
+ (2-\zeta)p_\star .
+\]
+This upper bound also holds in the limit as confidence approaches its
+maximum with $\zeta$ fixed.
+\end{cor}
+\begin{proof}
+Use the two pure inputs $\psi_+,\psi_-$ with response probabilities
+$\lambda,\mu$ and joint correct probabilities $y,w$, respectively, for
+the very same protocol. In the notation of Theorem~\ref{thm:response}
+we have $y=\norm{\Pi U}^2$, $w=\norm{\Pi V'}^2$. Thus
+$D=\lambda+\mu-4(y+w)\ge0$ by the two rank bounds on $B_s$.
+Write $e=\lambda-y$ and $b=(1-\zeta)/2$. Direct substitution gives
+\begin{align*}
+ p&=(2-\zeta)y+\zeta e+4bw+bD,\\
+ (1+\zeta)p-(4-2\zeta)pF&=(1+\zeta)\zeta e+6\zeta b w+(1+\zeta)bD .
+\end{align*}
+All terms on the right are nonnegative. At maximal confidence $e=0$
+and $p=(2-\zeta)\lambda$, also for $\zeta=1$. Thus the same protocol
+has exact success on the fully coherent input. Apply
+Theorems~\ref{thm:small} and \ref{thm:gap} and
+Corollary~\ref{cor:oneturn}, with achievability for SEP and one turn
+from Theorem~\ref{thm:small}. For convergence to maximal confidence
+the same identities give $e\to0$ and $p-(2-\zeta)\lambda\to0$.
+Along any subsequence with positive limiting response this gives
+$y/\lambda\to1$, so Theorem~\ref{thm:gap} applies again.
+At zero visibility one can attain $F=1/4$ deterministically, and
+the argument forcing $e=0$ ceases to apply.
+\end{proof}

@@ -1,0 +1,80 @@
+\section{Explicit rates with small erasure helpers}\label{sec:rates}
+The preceding dimension bounds establish existence. We next give
+specific inputs and achievable rates. In each case the private
+information is for a single joint use and lower bounds the asymptotic
+capacity. It is not a finite-block secrecy guarantee.
+
+\subsection{A four-level helper}
+Use the four Bell labels $k=(2,3,4,5)$ on the channel input and a
+four-dimensional reference. Equivalently take the vectors
+$(P_k\ot I)\ket{\Phi}$, which differ from the earlier convention
+only by phases. Encode a uniform sign with respective probabilities
+\[
+ q_\pm=((1-r)/2,\ r/2\pm h,\ (1-r)/2,\ r/2\mp h),
+ \qquad 0\le h\le r/2,\quad 0<r<1 .
+\]
+The input marginal is $I_4/4$. The receiver with the reference has
+Bell transition probabilities $p_{y\xor k}$. At the complementary
+output with reference, a controlled change of basis applies $P_i^\TT$
+to the reference conditional on environment label $i$. It yields
+the pure vector $u_k(i)=\sqrt{p_i}\chi_{ik}$ tensored with $I_4/4$.
+Indeed the off-diagonal block before correction is proportional to
+$(P_k P_j P_i P_k)^\TT$, which becomes $\chi_{ik}\chi_{jk} I_4$.
+For these four labels the Gram matrix $K$ has diagonal one and all
+other entries $-t/3$ by direct summation.
+
+For input probabilities $q$ denote by $f(q)$ the entropy of the
+classical receiver distribution minus the entropy of the eigenvalues
+of $K\diag(q)$. These eigenvalues are real and nonnegative, since
+they coincide with those of $\sqrt{\diag(q)}K\sqrt{\diag(q)}$.
+The common factor at Eve cancels in the entropy difference.
+Equation \eqref{eq:half} gives the following expression:
+\[
+ R_4=\tfrac12\left(f((q_++q_-)/2)-\tfrac12[f(q_+)+f(q_-)]\right).
+\]
+In Table~\ref{tab:four}, \texttt{rates.py} uses a rational characteristic
+polynomial and certified interval roots to evaluate these expressions.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$&$r$&$h$& strict lower bound on $R_4$\\
+\midrule
+0.970&0.073&0.029&0.00004340\\
+0.975&0.109&0.054&0.00149349\\
+0.980&0.135&0.0675&0.00375244\\
+0.990&0.182&0.091&0.01017766\\
+1&0.23&0.115&0.02120107\\
+\bottomrule
+\end{tabular}
+\caption{Bits per joint use with a four-level half-erasure channel.
+The whole four-level system is erased together. For fully
+separable inputs and other rates with this type of helper, see
+\cite{sepin}.}
+\label{tab:four}
+\end{table}
+
+\paragraph{A second quadratic witness.}
+For completeness, take $q=(1-r,r,1-r,r)/2$ and direction
+$(0,1,0,-1)$. Write $a=t/3$, $b=(1-t)/16$. Among the rows where
+the two relevant Pauli indicators differ, six have mass
+$b+tr/12$ and two have mass $b+t(2-r)/12$. The SLD values are
+\begin{align}
+ G_B&=(t/6)^2\left(\frac{6}{b+tr/12}
+                   +\frac{2}{b+t(2-r)/12}\right),\nonumber\\
+ G_E&=\frac{4(1+a)(1-3a+2ar)}{r(1-2a+2ar)}.                            \label{eq:four}
+\end{align}
+To see the second identity, let
+$s=(u_3+u_5)/\sqrt2$, $v=(u_3-u_5)/\sqrt2$,
+$w=(u_2+u_4)/\sqrt2$. The tangent is $sv^\dagger+vs^\dagger$,
+and $v$ is orthogonal to $s,w$, with base eigenvalue
+$\lambda=r(1+a)/2$. On their span the base is
+$\rho=r ss^\dagger/2+(1-r)ww^\dagger/2$. Hence
+$G_E=4(1+a)\la s|(\lambda I+\rho)^{-1}|s\ra$.
+Use $\norm s^2=\norm w^2=1-a$ and $\la s,w\ra=-2a$ for
+\eqref{eq:four}. Direct rational checks are provided in
+\texttt{limite/verify\_witness.py}. For instance at $t=0.949$,
+$r=3/40$, the strict difference $G_B-G_E$ is
+$4847539763408/40632672782985$. At $t=0.965$ and the same $r$,
+Proposition~\ref{prop:loc} permits $n=2$, giving a sufficient
+helper dimension of 16.

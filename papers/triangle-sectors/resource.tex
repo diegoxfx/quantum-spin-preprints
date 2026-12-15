@@ -1,0 +1,153 @@
+\section{A different constraint for exact local readout}\label{sec:rank}
+Put $n=2^m$. Write $k_{\rm sep}(m)$ and $k_{\rm loc}(m)$ for the
+minimum numbers of binary GHZs for the full word problem with
+fully separable effects and with LOCC, respectively. Denote by
+$\Rk(T)$ the least number of product vectors summing to $T$ over
+$\C$, and define
+\[
+ T_n=\sum_{i,j,k=1}^n e_{ij}\ot e_{jk}\ot e_{ki}.
+\]
+Interchanging local indices identifies this tensor with the
+trilinear form $\Tr(XYZ)$.
+
+\begin{prop}\label{prop:rkl}
+For every $m\ge1$,
+\[
+ 2m+1\le \lceil\log_2\Rk(T_n)\rceil
+ \le k_{\rm sep}(m)\le k_{\rm loc}(m)\le3m.
+\]
+In particular three binary GHZs are optimal at $m=1$. For $m\ge3$
+the first lower bound can be increased to $2m+2$.
+\end{prop}
+\begin{proof}
+The all-singlet projector has rank one. Factor the corresponding
+fully separable effect into a sum of projectors on unnormalized
+product vectors on the three laboratories, including the resource.
+After compression each summand is a positive rank-at-most-one
+operator. Every nonzero contracted vector must span the all-singlet
+line. At least one is nonzero. Contracting a product vector with
+$\gh$ yields a sum of at most $d$ product vectors. Up to local
+unitaries and normalization the all-singlet vector is $T_n$, by
+mapping each singlet to a standard maximally entangled pair and
+grouping the $m$ bits per edge. Thus $d\ge\Rk(T_n)$.
+
+For an elementary bound suppose $\Tr(XYZ)$ is a sum of $r$
+products of linear forms. Its $X$-slices form an $n^2$-dimensional
+space, so $r\ge n^2$. Kill $n^2-1$ of the first forms by a nonzero
+$X$. The remaining bilinear form in $Y,Z$ has rank
+$n\rank(X)\ge n$, since left multiplication acts on $n$ columns
+and the trace pairing is nondegenerate. Hence $r\ge n^2+n-1$.
+For the improvement use Bl\"aser's bound, also the case $p=1$ of
+\cite[Thm.~1.1]{land}, giving $r\ge(5/2)n^2-3n>2n^2$ for $n\ge8$.
+
+For the upper bound convert one binary GHZ to a Bell pair on any
+specified edge by measuring the third share in the $X$ basis,
+announcing the sign and correcting a phase. Use this pair to
+teleport one end of a data pair to the other end and read its
+sector there. Repeat on each edge.
+\end{proof}
+
+The tensor identity and the link between GHZ transformations and
+matrix multiplication are classical \cite[Thm.~1(d)]{cd}.
+Compare also the complete-basis discrimination criterion of
+\cite[Thm.~1 and Cor.~1]{bhn}. One nonzero contraction is necessary
+here. It cannot by itself implement the full measurement. In the
+three-outcome problem of Section~\ref{sec:three} this distinction
+already changes the cost.
+
+\paragraph{An additional bound conditional on a tensor-rank result.}
+If we invoke the finite-size inequality $\Rk(T_n)\ge n^{9/4}$ of
+\cite[Cor.~1.2]{omega}, we obtain
+\begin{equation}
+ k_{\rm loc}(m)\ge k_{\rm sep}(m)\ge \left\lceil 9m/4\right\rceil .
+                                                                    \label{eq:rankquarter}
+\end{equation}
+For example, at $m=12$ the PPT optimum is $24$, the classical
+rank bound above gives at least $26$, and \eqref{eq:rankquarter}
+gives at least $27$, with a protocol using $36$. The only
+external input specific to \eqref{eq:rankquarter} is that rank
+lower bound. Neither the PPT optimum nor Proposition~\ref{prop:rkl}
+depends on it. Equality of the matrix multiplication exponent
+does not give a matching LOCC protocol.
+
+The contradiction used to derive that external rank estimate concerns
+asymptotic algebraic network sizes. It has no bearing on the values
+of physical constants. We do not independently verify that proof.
+For three sites forming a triangle of perimeter $L$, the Euclidean
+functional of \cite[Thm.~1.1 and Fig.~1]{euc} assigns $L/2$ to
+one common bit and $L$ to three independent edge bits. On the
+nonzero contraction above, monotonicity therefore yields
+$k L/2\ge m L$. This recovers the cut bound. The arithmetic
+extension \cite[Thm.~1.1 and Cor.~1.2]{arith} treats, in particular,
+approximations to products of shared indices by sums of restrictions
+of wire products, with specified dyadic denominators, divisibility
+and relative norm errors. The present measurement has a different
+error model. No robustness claim for noisy laboratory readout, an
+average GHZ budget or vanishing probability of a decoding error
+follows from our exact rank argument.
+
+\paragraph{Reproduction.}
+The files accompanying this paper include all nine compressed
+tables. Use Python 3.10 or later in the table directory. Run
+\texttt{verificar\_ppt\_igualdad.py} with no arguments and
+\texttt{verificar\_tres.py}. The first verifies the
+finite certificates, including the correction at eight, by integer
+checks. The second checks the small three-announcement table and
+examples of the general formula with rational arithmetic. Neither
+needs a linear programming solver. The extension to all larger
+sizes is by the proofs above.
+
+\begin{thebibliography}{99}\small
+\bibitem{cho}
+E.~Chitambar, D.~Leung, L.~Man\v cinska, M.~Ozols and A.~Winter,
+\emph{Everything you always wanted to know about LOCC (but were
+afraid to ask)}, Sec.~2.3, Eq.~(3), \arc{1210.4583v2}{7}.
+\bibitem{dlt}
+D.~P.~DiVincenzo, D.~W.~Leung and B.~M.~Terhal,
+\emph{Quantum data hiding}, Sec.~V, Eqs.~(39)--(42),
+\arc{quant-ph/0103098v1}{6}.
+\bibitem{mw}
+W.~Matthews and A.~Winter, \emph{On the Chernoff distance for
+asymptotic LOCC discrimination of bipartite quantum states},
+Sec.~III, Eqs.~(22)--(23), \arc{0710.4113v2}{5}.
+\bibitem{zz}
+C.~Zhu, C.~Zhu, Z.~Liu and X.~Wang, \emph{Entanglement cost of
+discriminating quantum states under locality constraints},
+Prop.~5, Eq.~(29), pp.~8--9, \arc{2402.18446v2}{8}.
+\bibitem{zkw}
+C.~Zhu, S.~He, G.~Ko{\ss}mann and X.~Wang,
+\emph{Entanglement cost of bipartite quantum channel discrimination
+under positive partial transpose operations}, Sec.~5.2,
+Prop.~5.12, \arc{2603.12130v1}{30}.
+\bibitem{ydy}
+N.~Yu, R.~Duan and M.~Ying, \emph{Distinguishability of quantum
+states by positive operator-valued measures with positive partial
+transpose}, Sec.~V.B, Thms.~11 and~15, pp.~7--8,
+\arc{1209.4222v2}{7}.
+\bibitem{amo}
+S.~Akibue, J.~Miyazaki and H.~Osaka, \emph{Optimizing
+entanglement manipulation via algebraic-geometric decompositions
+and semidefinite programming hierarchies}, Sec.~3.2.3,
+Cor.~1, \arc{2501.17394v4}{21}.
+\bibitem{land}
+J.~M.~Landsberg, \emph{New lower bounds for the rank of matrix
+multiplication}, abstract and Thm.~1.1, \arc{1206.1530v2}{1}.
+\bibitem{cd}
+E.~Chitambar, R.~Duan and Y.~Shi, \emph{Tripartite entanglement
+transformations and tensor rank}, Thm.~1(d) and pp.~3--4,
+\arc{0805.2977v1}{2}.
+\bibitem{bhn}
+S.~Bandyopadhyay, S.~Halder and M.~Nathanson,
+\emph{Entanglement as a resource for local state discrimination
+in multipartite systems}, Thm.~1 and Cor.~1, \arc{1510.02443v3}{3}.
+\bibitem{omega}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{\emph{The matrix multiplication exponent is nine fourths}},
+November 24, 2026. Cor.~1.2, PDF p.~2, Thms.~2.1--2.2 and
+Prop.~2.3, pp.~7--8, specialization on pp.~8--9.
+\bibitem{euc}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+November 24, 2026. Thm.~1.1 and Fig.~1, PDF p.~2.
+\bibitem{arith}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
+cover dated December 9, 2026. Thm.~1.1 and Cor.~1.2, PDF pp.~2--3.
+\end{thebibliography}

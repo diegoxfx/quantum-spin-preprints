@@ -1,0 +1,138 @@
+\section{The cost of projecting part of a tensor}\label{sec:spectral}
+\subsection{Inputs from the two geometry preprints}
+Use base-two logarithms. For a finite set $S$ in the plane let $\Delta(S)$
+be half the perimeter of its convex hull, equal to the distance for two
+points. A normalized shared label of alphabet size $q$ at sites $I$ is
+$q^{-1/2}\sum_{i=1}^q\ket{i}^{\otimes |I|}$. For a product $V$ of
+independent shared labels, write
+$\wt(V)=\sum_\nu\Delta(I_\nu)\log q_\nu$.
+At each site group all its legs together.
+
+We use ordinary complex spectral systems $H$ on the entire plane and
+$P(X)=\sup_H H(X)$. The geometric inputs are as follows.
+\begin{enumerate}
+\item Each $H$ is invariant under nonzero scaling and trivial factors,
+additive on tensor products and monotone under local linear maps. It
+takes the value $\wt(V)$ on products of shared labels. At fixed sites
+$S$ with positive width, $2^{H/\Delta(S)}$ is additive on block direct
+sums \cite[Theorem 1.1]{eu}, \cite[pp.~2--3]{ar}.
+Folding the blocks by local maps therefore gives
+\begin{equation}\label{eq:sum}
+ P(X_1+X_2)\le \max_i P(X_i)+\Delta(S)
+\end{equation}
+for a nonzero sum, omitting zero summands.
+Also $P(X^{\otimes N})=NP(X)$.
+\item The correlation theorem \cite[Theorem 8.3, pp.~31--32]{ar}, using
+the existence theorem \cite[Theorem 5.8, p.~16]{ar}, gives
+\begin{equation}\label{eq:ar}
+ \wt(V)\le P(X)+\Delta(S)\log(1/\cF(X,V))
+\end{equation}
+for $X$ of the same format and positive overlap. Here $S$ is the union
+of the supports of the nontrivial shared labels. We use labels with at
+least two sites and at least two symbols, dropping trivial factors.
+\end{enumerate}
+We take these statements as external mathematical inputs. The arithmetic
+error hypotheses of \cite[Theorem 1.1 and Corollary 1.2]{ar} do not occur in
+\eqref{eq:ar}. Complex amplitudes of arbitrary precision are allowed.
+Corollary 8.4 of \cite{ar} concerns simultaneous tests. In our application
+two edges are part of \emph{one} test.
+
+\subsection{A Schatten estimate}
+Let $V$ be as above on sites $S_0$ of width $b>0$ and let $X$ have, in
+addition to its $V$ registers, one free register at each of two sites
+$A,C$ a distance $a>0$ apart. These may be sites in $S_0$ if the registers
+are distinct. Contracting the $V$ registers gives the matrix
+$T=(I_{AC}\otimes\bra V)X$. For $q>0$ let
+$\norm{T}_{S_q}=(\sum_j\sigma_j(T)^q)^{1/q}$, with the singular values in
+decreasing order. This is a quasinorm for $0<q<1$.
+\begin{theorem}[Partial contraction]\label{thm:partial}
+For $X\ne0$ and $q=2/(1+a/b)$,
+\begin{equation}\label{eq:strong}
+ \boxed{\displaystyle
+ \norm T_{S_q}^2\le \norm X_F^2\,2^{(P(X)-\wt(V))/b}.}
+\end{equation}
+Equality holds, for example, for $X=\Phi_j^{AC}\otimes V$, with unused
+coordinates set to zero.
+\end{theorem}
+\begin{proof}
+Normalize $\norm X_F=1$. The zero contraction is immediate.
+Fix $j$ with $\sigma_j>0$. Use the singular value decomposition on the
+free registers to keep the first $j$ coordinates and reduce their singular
+values to $\sigma_j$ by a diagonal contraction on one side. The resulting
+tensor $X'$ has norm at most one and $P(X')\le P(X)$. Its projection onto
+the $V$ line in the indicated registers is exactly
+$\sqrt f\,\Phi_j^{AC}\otimes V$, where $f=j\sigma_j^2\in(0,1]$.
+
+Consider $L'$ copies, grouping alphabets into strings. On \emph{only} the
+$V$ registers use the projection average in the proof of \cite[Theorem
+8.3]{ar}. For each shared label independently multiply each leg except
+the last by an independent diagonal matrix of random signs and the last
+by their product. Apply a common random permutation on all its legs.
+The mean kills inconsistent tuples and projects the remaining coefficients
+onto constants. These are products of local unitaries, each fixing the
+target vector. Their expectation on the $V$ registers is precisely the
+orthogonal projection onto $V^{\otimes L'}$.
+
+Average $J=\lceil f^{-L'}\rceil$ independent samples acting on
+$(X')^{\otimes L'}$, obtaining $Z$. The projected component is fixed
+with squared norm $f^{L'}$. The residual has zero mean, is orthogonal to
+that component and has expected squared norm at most $1/J$ after averaging.
+Some realization thus has squared cosine at least $1/2$ with
+$(\Phi_j^{AC}\otimes V)^{\otimes L'}$.
+
+To form this average it suffices to supply one shared label of size $J$
+on $S_0$. Locally select the sampled operations by that label and then
+sum the label coherently. Sites outside $S_0$ use the same map for every
+sample. This is a tensor restriction and entails no claim of efficient
+physical implementation. Consequently
+$P(Z)\le L'P(X)+b\log J$.
+Apply \eqref{eq:ar} to the full target, using $S=S_0\cup\{A,C\}$ as an
+upper estimate of its support. We obtain
+\[
+ L'(\wt(V)+a\log j)\le L'P(X)+b\log J+\Delta(S).
+\]
+This includes $j=1$ by deleting the trivial registers. Dividing by $L'$
+and taking the limit gives
+\begin{equation}\label{eq:weak}
+ \sigma_j^2 j^{1+a/b}\le 2^{(P(X)-\wt(V))/b}=:C_0.
+\end{equation}
+
+To remove the harmonic loss in summing \eqref{eq:weak}, apply it anew
+to $X^{\otimes N},V^{\otimes N}$ with unchanged sites. The right side
+is $C_0^N$ and the contraction is $T^{\otimes N}$. With $r=\rank T$,
+\[
+ \norm T_{S_q}^{qN}=\sum_j\sigma_j(T^{\otimes N})^q
+ \le C_0^{Nq/2}\sum_{j=1}^{r^N}\frac1j
+ \le C_0^{Nq/2}(1+N\ln r).
+\]
+Singular values multiply under tensor product for every $q>0$. Taking
+roots and passing to the limit proves the bound. For the stated examples
+both sides are $j^{a/b}$.
+\end{proof}
+
+\begin{cor}[Two wires]\label{cor:two}
+Suppose $Y$ is a product of two maximally entangled pairs of arbitrary
+finite dimensions at least two, of lengths $a,b>0$. Then
+\begin{equation}\label{eq:two}
+ \wt(Y)-P(X)\le\max(a,b)\log(1/\cF(X,Y))
+\end{equation}
+when the overlap is positive. The coefficient is optimal for fixed lengths
+if both dimensions may vary.
+\end{cor}
+\begin{proof}
+Order the wires so $a\le b$ and project onto the longer one as $V$.
+Thus $1\le q<2$. If the shorter alphabet has size $h$, then
+\[
+ |\langle Y,X\rangle|\le h^{-1/2}\norm T_{S_1}
+ \le h^{1/2-1/q}\norm T_{S_q}
+ =h^{-a/(2b)}\norm T_{S_q}.
+\]
+Squaring and applying \eqref{eq:strong} proves the claim. Keeping the
+shorter label and only $r$ out of $d'$ symbols of the longer one gives
+squared cosine $r/d'$ and gap $b\log(d'/r)$.
+\end{proof}
+The replacement of $\Delta(S)$ by the larger edge length can be strict.
+For the two diagonals of a square of side one the coefficients are $2$
+and $\sqrt 2$. The appearance of Schatten powers in bipartite asymptotic
+LOCC theory has a separate precedent in \cite[Theorem 4.1]{jv}. Here
+the exponents arise from the ratio of two geometric costs.

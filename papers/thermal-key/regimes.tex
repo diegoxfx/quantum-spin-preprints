@@ -1,0 +1,253 @@
+\section{What changes on cooling}\label{sec:cool}
+For $t>0$ define
+\[
+ f_0(t)=\ln\frac{\cosh(st)}{s\sinh t},\qquad
+ g_0(t)=\ln\frac{\sinh(st)}{s\cosh t}.
+\]
+The PPT condition is $g_0(t)\le2\kappa t\le f_0(t)$ and $g_0<f_0$.
+The first function $f_0$ is strictly convex, $g_0$ is strictly concave,
+and both are asymptotic to $(s-1)t-\ln s$. Indeed
+$f_0''=2\operatorname{sech}^2(st)+\operatorname{csch}^2t$
+and $g_0''=-2\operatorname{csch}^2(st)-\operatorname{sech}^2 t$.
+Thus $tf_0'-f_0$ increases from minus infinity to $\ln s$,
+and $tg_0'-g_0$ decreases to $\ln s>0$.
+Let $\kappa_0=0.1124625864\ldots$ be the minimum of $f_0(t)/(2t)$
+and $\kappa_\infty=(s-1)/2$. For
+$\kappa_0<\kappa<\kappa_\infty$, denote the two crossings of
+$f_0(t)/(2t)=\kappa$ by $t_a<t_b$ and the crossing of
+$g_0(t)/(2t)=\kappa$ by $t_c$. The PPT intervals are
+$[0,t_a]$ and $[t_b,t_c]$. Here $t=0$ denotes the infinite-temperature
+limit. The second interval is the one of interest.
+
+\begin{theorem}\label{th:cold}
+Let $t_L$ be the positive root of
+$s\tanh t\cosh(st)/(1+\cosh(st))=1$, and put
+$\kappa_L=f_0(t_L)/(2t_L)=0.1126101680\ldots$.
+For every $\kappa_L<\kappa<\kappa_\infty$ the entire second PPT interval
+has positive $\pa$ and $E_D=0$. The supremum of $\pa$ over PPT Gibbs
+states of \eqref{eq:ham} is $C_2$. It is approached within those intervals.
+\end{theorem}
+\begin{proof}
+From \eqref{eq:threshold},
+$\mathcal B=2\ee^{2\kappa t}\sinh t\,\tanh t/(V+1)$.
+Its log derivative is
+$2\kappa+2\coth t-\tanh t-s\tanh(t/s)$, strictly decreasing.
+It suffices to check both endpoints. At $t_b$ the value equals the
+left side defining $t_L$. At $t_c$ it is $s\tanh(t/s)\tanh^2 t$.
+Both functions increase. The second equals one at
+$t_R=1.6422903402\ldots$ with $g_0(t_R)/(2t_R)<0.087457<\kappa_0$.
+The first equals one at $t_L=1.4286544094\ldots$, to the right of
+the minimum at $1.3840495291\ldots$. The indicated comparisons are
+certified by interval bisection. Thus $\mathcal B>1$, which already
+implies $q>1/2$. Apply Theorem~\ref{th:xor} and PPT.
+
+As $\kappa$ increases to $\kappa_\infty$ from below, both cold
+endpoints tend to infinity. For any $t$ between them, \eqref{eq:ppt}
+gives $\tanh(st)/s\le b/V\le 1/(s\tanh t)$. Hence $q\to q_2$,
+$x,u,v\to1$ and $\rho\to\omega_K$. Equation~\eqref{eq:Y} with
+$n=1$ tends to $C_2$. Theorem~\ref{th:binary} gives the reverse bound.
+At finite $t$, $2y/(V+1)\le s V/(V+1)<s$ in the PPT region.
+If $q<1/2$ the relabeled ratio is $p u/q=sX_0/(2b)\le1$.
+Thus the supremum is not attained at a finite PPT temperature.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$\kappa$ & $t$ & $n$ & $R_n$ & $L$ & $I_{\rm cl}$ & $\rel$ & PPT radius\\
+\midrule
+0.119 & 2       &16&0.00074418 &0.00503117 &0.00741627 &0.05341061 &$7.76\,10^{-4}$\\
+0.160 & 3.678   & 4&0.01670901 &0.01977907 &0.01993020 &0.11041160 &$3.70\,10^{-5}$\\
+0.180 & 6.39274 & 1&0.02118062 &0.02131007 &0.02131076 &0.11585113 &$1.60\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\caption{Three PPT examples. Rates $R_n$ are rounded down and the three
+upper bounds up. $R_n\le\pa\le L(qx^2,1-q)\le I_{\rm cl}$ here, while
+$\pa\le K_D\le\rel$. The last column guarantees PPT alone in trace
+distance. The lower bounds are for the nominal Gibbs states.}
+\label{tab:rates}
+\end{table}
+
+For $\kappa=0.119$, $t_b=1.7550466791\ldots$ and
+$t_c=2.0722218719\ldots$. Subdivision gives $R_{32}>0.00004$
+throughout $[1.755,2.073]$. At $t=2$ the single-copy direct expression
+is negative. The $n=16$ rate increases to more than $0.0008115$ by
+a private flip with probability $0.012$. At $\kappa=0.16$ the second
+interval is $[3.6713952403\ldots,3.6855863703\ldots]$. At
+$\kappa=0.18$ it narrows to
+$[6.3926951054\ldots,6.3927989595\ldots]$. A rate close to the
+supremum can therefore require precise temperature control.
+For a traceless perturbation $E$ of trace distance $a$,
+$\norm{E^\Gamma}_\infty\le\norm{E}_2\le\sqrt2 a$, where $\norm\cdot_2$
+is the Hilbert--Schmidt norm. Comparing with
+$\min(1,V-s y,b-X_0)/(4D)$ gives the radii in Table~\ref{tab:rates}.
+
+\input{reading}
+
+\subsection{A finite-copy obstruction on the NPT side}\label{sec:ncopy}
+Take $\kappa=0.119$ and $1.747\le t<t_b$. Here
+$\delta=s y-V>0$ and $4D\rho^\Gamma=G_+-\delta P_-$, where
+$G_+$ is the positive part. The following argument quantifies
+the coexistence of positive key and resistance to Bell-pair
+distillation with a fixed number of copies. The distinction between
+fixed and unbounded copy number is essential.
+
+A finite distillation horizon together with positive private
+information occurs for the channels in \cite[Theorem~5(b,c)]{dbh}.
+Their Choi states resist stochastic two-qubit distillation up to a
+prescribed number of copies. We give a separate estimate for the
+present Gibbs family and its measured key rate.
+
+\begin{prop}\label{prop:ncopy}
+Put $a=0.31(s-1)$ and $c=3.02$. If
+\begin{equation}
+ \sum_{\substack{1\le j\le n\\j\ {\rm odd}}}
+ \binom nj(\delta/a)^j c^{n-j}<1,                                  \label{eq:ncert}
+\end{equation}
+no Schmidt-rank-two vector has negative expectation on
+$(\rho^\Gamma)^{\otimes n}$. Thus these $n$ copies cannot be filtered
+to a two-qubit NPT state. At each such temperature $R_{32}>0.00003$.
+\end{prop}
+\begin{proof}
+Consider the unnormalized separable operator
+\[
+ S=4P_++D_0+(2s+0.31)Q_++0.31Q_- .
+\]
+Indeed use the same local average as in Section~\ref{sec:thermaler}
+on the product of two identical unnormalized local vectors
+$(2^{-1/4},0,2^{-1/2},2^{-1/2})$. The coordinates are
+$(1,1/2,s,1/s,1/s)$. Multiply by eight and add $0.31D_Q$.
+Comparing the four nonzero eigenvalues yields
+$S\le G_+\le cS$ throughout the indicated range, as verified in
+\texttt{derived.py}.
+
+For a vector with coefficient matrix $M$ of rank at most two let $P$
+be its squared diagonal mass and $T_0,Q$ the other two masses.
+Write its diagonal entries in the two groups as vectors $u,v$.
+Then $z=\operatorname{Re}(u^\dagger Kv)$ and
+\[
+ |z|\le\norm u_1\norm v_1\le\tfrac14(\norm u_1+\norm v_1)^2
+ \le\tfrac14\norm M_1^2\le (P+T_0+Q)/2 .
+\]
+The matrix norm of subscript one is the trace norm. The diagonal
+sum of moduli is at most this norm by duality. Write
+$P_\pm^{\rm mass}$ for the two expectations. It follows that
+$T_0+Q\ge(s-1)P_-^{\rm mass}-(s+1)P_+^{\rm mass}$.
+Thus $\la S\ra\ge a\la D_P\ra$ on every such vector.
+
+In the tensor expansion keep the all-positive term, discard the other
+even terms and upper bound the magnitude of each odd term. The
+all-positive term dominates $S^{\otimes n}$. For a fixed set of $j$
+negative positions use $P_-\le D_P$ and $G_+\le cS$. Both $D_P$
+and $S$ are separable. Contract all but one copy against product vectors
+in these decompositions. This preserves the rank bound and allows
+each $D_P$ to be replaced by $S/a$ in expectation. Summing proves
+\eqref{eq:ncert}. The filtering implication follows by pulling a
+negative two-qubit direction back through a product Kraus operator.
+The stated key bound is verified on a containing interval.
+\end{proof}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & 3 & 5 & 10 & 20 & 64\\
+\midrule
+Certified width & $0.008$ & $0.00052$ & $10^{-6}$ & $8\,10^{-12}$ & $1.9\,10^{-33}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each width means $t_b-\mathrm{width}\le t<t_b$ with the \emph{exact}
+root $t_b$. The last values have mainly mathematical significance.
+The fixed-$n$ intervals shrink. This construction does not give
+one NPT state with zero $E_D$ for the original coupling.
+
+\subsection{Four operating points of one Hamiltonian}\label{sec:warm}
+At $\kappa=0.16$, increasing $t$ gives the following certified examples.
+The first relies on a specific external rational witness. All the
+other examples and all preceding results are independent of it.
+\begin{enumerate}
+\item For $0.889150\le t\le0.889151$, $\rho$ is NPT with $K_D=0$,
+using the two-qutrit certificate of \cite{faisal} and the conversion
+below.
+\item At $t=2$ the coefficient matrix with diagonal blocks
+$\diag(-3,0)$ and the two-by-two matrix of all entries $2$,
+and zero other blocks, has rank two. Its expectation on $4D\rho^\Gamma$
+is $17V+8-24y<-12$. Local projection gives a distillable two-qubit
+state \cite{two}.
+\item At $t=3.678$ the state is PPT with positive secret key,
+as in Table~\ref{tab:rates}.
+\item At $t=4$ one has $b-X_0<0$. Each antisymmetric signed pair
+in $Q_-$ gives a Schmidt-rank-two negative direction and hence $E_D>0$.
+\end{enumerate}
+These examples do not classify every temperature between them.
+
+\paragraph{The distinct input needed for the warm example.}
+We spell out the dependence on the certificate. Let $F_3$ swap two
+qutrits and $\rho_*=(1579 I-543F_3)/12582$. The shared supplement
+\cite[Theorem~1.1]{seed} reconstructs the rational certificate of
+\cite{faisal}, verifies its data, transports it by deterministic local
+depolarization to $\rho_*$ and proves the zero-key consequence.
+In brief, if $p=-\Tr(F_3\rho_{\rm cert})$ for the supplied Werner
+output, retain Alice's input with probability
+$(25/2097+1/3)/(p+1/3)$ and replace it otherwise by $I/3$.
+The resulting state is $\rho_*$. This carries the full local-map
+certificate through the channel. It also suffices to use LOCC
+monotonicity once zero key is proved for the exact certificate state.
+The block reconstruction is a computer-assisted argument and shares
+the published input data. The checks do not amount to formal proof
+verification. In particular NPT undistillability alone would not
+imply the zero-key conclusion.
+
+For clarity we give the conversion, adapting \cite{previous}.
+Put $A_0=1579,B_0=543,\epsilon_0=1/32$,
+$d_a=(\sqrt{\epsilon_0},1,1/\sqrt{\epsilon_0})_a$ for $a=0,1,2$,
+\[
+ v=(1,\mathrm i,(-1+\mathrm i)/s,(-1-\mathrm i)/s),\quad
+ \lambda_j=\ol v_j/v_j,\quad
+ X_{aj}=d_a\lambda_j^a/2,\quad
+ Y_{aj}=d_a^{-1}\ol v_j\lambda_j^{-a}/2 .
+\]
+Use the successful filters $X^\dagger/\sqrt{32}$ and $Y^{\pt}/\sqrt{32}$.
+The four $\lambda_j$ are the fourth roots of unity, giving orthogonal
+rows and operator norms at most one for the filters. Set
+\[
+ U=1+\epsilon_0+\epsilon_0^{-1},\quad Z=A_0 U^2-3B_0,\quad
+ p_{\rm ex}=Z/(1024\cdot12582).
+\]
+Filter and locally average the successes. The normalized state $\tau$
+has coordinates $(p_0,r_0,2r_0,z_0,w_0)$ given by
+\begin{align*}
+ p_0&=(A_0U^2-9B_0)/(4Z),&r_0&=(A_0U^2-B_0)/(4Z),\\
+ z_0&=s[A_0(\epsilon_0^2+\epsilon_0^{-2}-1)-B_0]/(8Z),&
+ w_0&=(p_0+\Delta)/s,\\
+ \Delta&=(9B_0-3A_0-2A_0\epsilon_0)/(2Z)>0.0000149 .
+\end{align*}
+These identities follow by inserting the entries
+$L_{ij,ab}=\ol X_{ai}Y_{bj}$ into $L(A_0I-B_0 F_3)L^\dagger/Z$.
+The first two masses sum the populations at $(i,i)$ and
+$(i,i\xor1)$, respectively. For $z_0$ sum the real coherences
+between $(i,i)$ and $(2+j,2+j)$ weighted by $K_{ij}$, $i,j=0,1$.
+For $w_0$ do the same after partial transpose.
+The file \texttt{filter\_exact.py} checks these contractions.
+
+Set $\alpha=1/4$. The coordinates of $D\rho-\alpha\tau$ are
+$P=V-\alpha p_0$, $T_0=1-\alpha r_0$, $Q=2b-2\alpha r_0$,
+$z=X_0-\alpha z_0$, $w=y-\alpha w_0$. Throughout the small interval
+the interval verifier gives
+\[
+ 0<s y-V<\alpha\Delta,\quad b>X_0,\quad
+ \alpha<Dp_{\rm ex},\quad 0<P<2T_0,\quad Q/2>w>|z|,\quad P>s w .
+\]
+This residual is separable. Use the product construction of
+Proposition~\ref{prop:ncopy} with weight $s w$, reduce its $z$
+coordinate by a random relative phase keeping $w$ fixed, then add
+the nonnegative diagonal remainders. Try the filters with probability
+$\alpha/(Dp_{\rm ex})$. On joint success return the averaged $\tau$.
+In every other branch prepare the normalized separable residual.
+The unconditional output is exactly $\rho$. Its zero key follows by
+deterministic LOCC monotonicity, and $s y>V$ certifies NPT.
+Also $-\Tr F_3\rho_*=25/2097<3/31$. Thus for one state in the
+warm interval just prepared, even one independent full-rank helper
+of spectral ratio at most three cannot enable extraction of entangled
+qubits by a successful separable operation \cite[Corollary~1.3]{cost}.

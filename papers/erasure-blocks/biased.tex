@@ -1,0 +1,94 @@
+\section{Above half erasure}\label{sec:biased}
+Here $0<\gamma<1/2$ and $r=\gamma/(1-\gamma)$. On each coordinate
+of the biased cube use
+\[
+ K_1=\begin{pmatrix}1-r&r\\1&0\end{pmatrix},\qquad
+ K=K_1^{\ot n},\qquad N=\sum_{i=1}^n(I-E_i),
+\]
+where $E_i$ averages coordinate $i$ with its Bernoulli law.
+The operators $K,N$ are self-adjoint in $\ell^2(\pi)$. On a product
+of $j$ centered one-site functions, constant elsewhere, their
+eigenvalues are $(-r)^j$ and $j$ respectively. The support of $K$
+consists of disjoint pairs. This is the disjointness operator in
+Friedgut's method \cite{fried,fil,w}.
+
+\begin{prop}\label{prop:biased}
+Suppose $q$ is a fixed real polynomial of degree at most $m$,
+$q(0)=1$, and $(-r)^j q(j)\ge-a$ for every integer $j\ge1$.
+For fixed $f>a/(1+a)$ any code of fidelity at least $f$ satisfies
+$M=O(n^m)$.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:filter} to $W=Kq(N)$. The term $KN^j$ is a
+sum of $n^j$ products, each changing at most $j$ of the disjointness
+factors. In every product $|S\cap T|\le j$ on the support and
+the sum of absolute row entries is at most $2^j$. Therefore
+$H(W)=O(n^m)$ while
+$J(W)=O(n^m)\pr\{|S|\le m\}=o(1)$. Now
+$(1+a)f^2-af>0$ and the left side of \eqref{eq:filter} increases
+on $[f,1]$.
+\end{proof}
+
+Taking $q=1$ gives $a=r$, hence bounded $M$ for $f>\gamma$.
+For $f=\gamma$ use $q(j)=1-(1-r)j/2$. Odd negative eigenvalues
+have magnitude at most $r(1-(1-r)/2)$; negative even ones have
+magnitude at most $r/2$ because $j(1-r)r^{j-1}\le1$.
+Thus $a<r$ is possible with degree one and $M=O(n)$.
+
+For any fixed $f>0$ some finite degree suffices. Indeed polynomials
+are dense in $\ell^2(\{0,1,\ldots\},r^{2j})$: if a vector $u$ is
+orthogonal to every polynomial, the series
+$\sum_j\overline{u_j}r^{2j}z^j$ is analytic for $|z|<1/r$ and all
+its derivatives at one vanish. Hence it vanishes identically.
+Approximate the indicator of zero in this norm by real polynomials
+and divide by their value at zero. Then
+$\sup_{j\ge1} r^j|q(j)|$ becomes arbitrarily small. This proves
+the $O(\log n)$ bound on the logarithmic dimension.
+
+\subsection{A sharp range of powers}
+For Theorem~\ref{th:powers} we give the specific polynomial from
+the biased intersection bound \cite[Sec.~3.3, Lemma~3.13]{fil}.
+Put $a=\gamma^h/(1-\gamma^h)$ and interpolate
+\[
+ q(i)=-a(-1/r)^i,\qquad 1\le i\le h,\quad \deg q\le h-1 .
+\]
+At zero, Lagrange interpolation gives
+$q(0)=a[(1+1/r)^h-1]=1$. At integer $j>h$ one has
+\begin{align*}
+ (-r)^j q(j)&=(-1)^{j+h+1}a A_j,\\
+ A_j&=\sum_{i=1}^h\binom{j-1}{i-1}\binom{j-i-1}{h-i} r^{j-i}.
+\end{align*}
+The first negative value outside the interpolation nodes has
+$A_{h+2}=1+(hr-1)(1+r)^h\le1$ for $r\le1/h$.
+The ratio of each summand at $j+1$ to its value at $j$ is
+$rj(j-i)/[(j-h)(j+1-i)]\le rj/(j-h)\le1$ for $j\ge h+2$,
+$h\ge2$. Hence Proposition~\ref{prop:biased} gives $M=O(n^{h-1})$
+for $f>\gamma^h$ under the stated survival restriction. The
+matching construction for $f<\gamma^{h-1}$ follows below.
+
+\subsection{Best constant of this polynomial test}
+For completeness, the best bound of this form at fixed degree
+$h-1$ can be found without the restriction on $r$. For an increasing
+list of positive integers $j_1,\ldots,j_h$ with $j_s\equiv s$
+modulo two, put
+\[
+ D(J)=\sum_{s=1}^h r^{-j_s}
+             \prod_{t\ne s}\frac{j_t}{|j_t-j_s|}.
+\]
+The least $a$ in Proposition~\ref{prop:biased} at this degree is
+$1/\min_J D(J)$. The minimum is finite and attained: the last
+summand is at least $r^{-j_h}/\binom{j_h-1}{h-1}$, which tends
+to infinity and is eventually increasing.
+
+Indeed Lagrange interpolation at any such list gives $1\le aD(J)$.
+For a minimizing list interpolate $Q(j_s)=(-1)^{s+1}r^{-j_s}$.
+Then $Q(0)=D(J)$. Between two consecutive nodes a violation of
+$(-r)^j Q(j)\ge-1$ would allow replacing the endpoint of the same
+parity by $j$. At the modified nodes the interpolation formula for
+$Q(0)$ has all the positive terms of $D(J')$ with one strictly
+increased, contradicting minimality. Outside the extreme nodes
+the same replacement works if parity agrees with the nearer
+endpoint. Otherwise the sign is automatic since the $h-1$ sign
+changes account for all roots. This includes $h=1$ with a
+constant polynomial. Dividing by $D(J)$ gives a feasible $q$.
+This optimality statement is restricted to the polynomial test.

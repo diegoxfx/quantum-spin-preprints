@@ -1,0 +1,92 @@
+\section{Transpose simulation and the exact physical threshold}\label{sec:ad}
+Order the one-qubit Pauli operators as $I,X,Y,Z$, from zero to three,
+and use lexicographic order on their products $P_i$, $0\le i<16$.
+Multiplication modulo phase is bitwise XOR, denoted by $\xor$.
+Let $G_{ij}=\chi_{ij}$ be the commutation sign,
+$P_iP_j=\chi_{ij}P_jP_i$, and $H=G/4$. This is a real symmetric
+orthogonal matrix by character orthogonality. Write
+\[
+ S=\{5,8,3,7,2,11\},\quad Q=\diag(1_{i\in S}),\qquad
+ p_i=\frac{1-t}{16}+\frac{t}{6}1_{i\in S}.
+\]
+The uniform Pauli mixture is $\Delta$. Thus a dilation of
+\eqref{eq:model} is
+\begin{equation}
+ L\psi=\sum_i \sqrt{p_i}P_i\psi\ot\ket i .                              \label{eq:L}
+\end{equation}
+For $\mathcal F$ the simulator of \cite[Eq.~(5.11)]{hirche} sends
+$\ket i\bra j$ to $(P_jP_i)^{\TT}/4$. It embeds $\ket i$ isometrically
+as $(I\ot P_i)\ket{\Phi}$, for the normalized maximally entangled
+vector in dimension four, then traces out the second factor.
+For input $P_a$ the simulated output is
+\[
+ \tfrac16\sum_{i\in S,\ i\xor a\in S}\chi_{ia}P_a^\TT
+ =\tfrac16\sum_{i\in S}\chi_{ia}P_a^\TT=\mathcal F(P_a)^\TT .
+\]
+For $a\ne0$ there are exactly two contributing indices on the left.
+The sixteen finite sign identities are checked in \texttt{verify.py}.
+For $\Delta$ use a constant simulator. A direct-sum dilation of the
+mixture keeps the branch flag at the environment. Measure that flag
+and apply the appropriate simulator. Equivalently embed each
+positive-weight label in \eqref{eq:L} into the two copies of its
+environmental label with amplitudes
+$\sqrt{t\,1_{i\in S}/(6p_i)}$ and $\sqrt{(1-t)/(16p_i)}$.
+This proves transpose-antidegradability on the full interval.
+
+\subsection{Extension obstruction}
+Write $\ket{\Phi_i}=(I\ot P_i)\ket{\Phi}$. The normalized Choi
+state is $\sum_i p_i\proj{\Phi_i}$. Antidegradability is equivalent
+to the existence of a state on $ABC$ with this marginal on both
+$AB$ and $AC$. Indeed a simulator gives the second output from the
+environment. Conversely, purify an extension and compare purifications
+of the same $AB$ state using a minimal environment. The resulting
+isometry on the environment, followed by tracing the extra system,
+reproduces the $AC$ marginal and hence the channel by Choi equality.
+
+Let $J_B$ be the unitary from the basis $(i,k)$ onto
+$\ket{\Phi_i}_{AB}\ot P_i\ket k_C$, with $0\le k<4$. Let
+$J_C$ be its image under the swap of $B,C$. Direct contraction
+gives $J_B^\dagger J_C=H\ot I_4$, since the entry is
+$\la k|P_iP_jP_iP_j|\ell\ra/4$. Let $R_B,R_C$ be the projections
+on the two respective families restricted to $i\in S$. Order
+indices with $S$ first and put
+\begin{equation}
+ G=\begin{pmatrix}A&Z\\Z^{\mathsf T}&Y\end{pmatrix}.
+ \qquad A^2=2A+4I_6 .                                                 \label{eq:G}
+\end{equation}
+The sign identity follows by multiplication, cf.~\cite[Eq.~(5)]{ugh}.
+The largest singular value of $A/4$ is
+$\lambda=(1+\sqrt5)/4$, since $\Tr A=6$. Concatenating the
+orthonormal families and taking their Gram matrix gives
+$\norm{R_B+R_C}_\infty=1+\lambda$.
+In an extension each projection would have expectation
+$\sum_{i\in S}p_i=(3+5t)/8$. Thus
+\[
+ (3+5t)/8\le (1+\lambda)/2=(5+\sqrt5)/8 ,
+\]
+which is equivalent to $t\le\had$.
+
+\subsection{An extension at equality}
+Let $P$ denote the following rank-three projection on the sixteen
+labels, with a zero block outside $S$:
+\[
+ P_{SS}=\tfrac12(I_6+(A-I_6)/\sqrt5).
+\]
+It is a projection by \eqref{eq:G} and $PHP=\lambda P$. Consequently
+\[
+ R_+=\frac{(I+H)P(I+H)}{2(1+\lambda)}
+\]
+is a rank-three projection with $HR_+=R_+$. Its diagonal is
+$(1+\lambda)/4$ on $S$. It is constant also off $S$ because the
+diagonal entries of $Z^{\mathsf T}(A-I_6)Z$ are all $-6$, which
+can be checked from the ten columns in \eqref{eq:G} or by
+\texttt{rates.py}. Therefore the diagonal of $R_+/3$ is exactly
+the probability vector $p$ at $t=\had$.
+
+The density operator
+$J_B[(R_+/3)\ot(I_4/4)]J_B^\dagger$ is swap invariant because
+$HR_+=R_+$. Its $AB$ marginal is the required Choi state, since
+tracing out $C$ removes all off-diagonal terms in the label by
+Pauli orthogonality. This proves existence at equality. Mixing
+with the maximally mixed extension of the depolarizing channel
+covers all smaller parameters.

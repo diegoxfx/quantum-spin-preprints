@@ -1,0 +1,105 @@
+\section{A stronger four-use input and its noise tolerance}\label{sec:noise}
+Let $\Delta(\rho)=\Tr(\rho)I_4/4$,
+$\mathcal F_t=\NN_t=t\mathcal F+(1-t)\Delta$, $0\le t\le1$.
+To vary the auxiliary noise write $g$ for the probability that a
+qubit survives, so that $g=1/2$ is the original case. Each paired
+use still consumes both channels. For $0\le g\le1/2$ both channels
+individually have zero private and quantum capacity: each is a
+postprocessing of its value at $t=1$ or $g=1/2$, respectively.
+
+\begin{theorem}\label{th:fourbest}
+The channel $\mathcal F\ot\qq$ has quantum capacity above
+$0.00013170$ qubits per paired use. Throughout
+$0.999\le t\le1$, $0.499\le g\le0.5$, the corresponding capacity
+of $\mathcal F_t\ot\er_{2,1-g}$ exceeds $0.00002983$. Both
+statements follow from one fixed four-use input.
+\end{theorem}
+\begin{proof}
+Encode a logical qubit in $KLC$ by the isometry $W$ with columns
+\[
+ D_0=(\ket{000}-\ket{101})/\sqrt2,\qquad
+ D_1=(\ket{010}+\ket{111})/\sqrt2 .
+\]
+On the other three auxiliary qubits, using binary order, put
+\begin{align*}
+ U(a,b,c,d)&=(a,0,b,c,-b,c,d,0)^\top,\\
+ V(e,f,g',h)&=(0,e,f,g',f,-g',0,h)^\top .
+\end{align*}
+The following vectors use this local notation for $U,V$ only:
+\begin{align*}
+ a={}&D_0\ot U(-782,63,169,-330)+D_1\ot V(38,-259,122,-222),\\
+ b={}&D_0\ot V(781,25,-397,-197)+D_1\ot U(12,17,129,15).
+\end{align*}
+Normalize separately and mix with probabilities $112/113$ and
+$1/113$. Use fixed pure inputs for the three inactive copies of
+$\mathcal F_t$. The latter contribute zero coherent information.
+
+Here is a second way to evaluate the code, which also handles the
+extra noise. Introduce maps on one qubit
+\[
+ \mathcal D_v(\rho)=v\rho+(1-v)\Tr(\rho)I/2,\qquad
+ \mathcal B_v(\rho)=v\,\frac{\rho^\top+\Tr(\rho)I}{3}
+                         +(1-v)\Tr(\rho)I/2 .
+\]
+Up to reversible output processing and independent redundant labels
+the first paired channel on $W$ is a direct sum of three channels:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Event & Probability & Channel\\
+\midrule
+$C$ delivered, singleton syndrome & $g(3-t)/4$ & $\mathcal D_{2t/(3-t)}$\\
+$C$ delivered, triple syndrome & $g(1+t)/4$ & $\mathcal B_{2t/(1+t)}$\\
+$C$ lost & $1-g$ & $\mathcal B_t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the four matrices $(X^i Z^j\ot I\ot I)W$,
+$i,j\in\{0,1\}$, have orthogonal images. At $t=1$ the six errors
+on $W$ land in these subspaces with multiplicities $1,1,1,3$.
+Invert the known Pauli on each singleton. In the triple the three
+logical actions are $I,X,Z$ up to signs, whose average channel is
+$\mathcal B_1$. When $C$ is missing, the $K$ bit is uniform.
+Correct $L$ by $Z^K$ followed by $Z$ to obtain $\mathcal B_1$ in
+either case. These identities hold on all four logical matrix
+units. A completely depolarized $KL$ leaves no logical information
+in $C$ since $\Tr_{KL}W\rho W^\dagger=\Tr(\rho)I/2$.
+Thus it gives the uniform syndrome with a fully mixed logical
+output on delivery, proving the table by conditioning.
+
+For each pattern of the other three erasures, purify the two-letter
+mixture with a two-level reference $R$. If $B$ includes the received
+auxiliary positions, compute $S(B)-S(RB)$ in each of the three
+rows and average with the indicated probabilities and the independent
+pattern probabilities. The classical label entropies cancel.
+The file \texttt{noise.py} verifies the reduction on matrix units
+and the following inward lower bounds or negative signs:
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$t$ & $g$ & Coherent information per block\\
+\midrule
+$1$ & $0.5$ & $>0.00052680001$\\
+$0.999$ & $0.499$ & $>0.0001193208$\\
+$0.99710$ & $0.5$ & $>1.12\cdot10^{-6}$\\
+$0.99709$ & $0.5$ & $<0$\\
+$1$ & $0.49704$ & $>5.67\cdot10^{-7}$\\
+$1$ & $0.49703$ & $<0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two irrational normalization factors on the reference enter
+as a positive diagonal congruence $DGD$. Replacing it by the similar
+$D^2G$ gives rational matrices, allowing the characteristic-polynomial
+check of Section~\ref{sec:four}. At the first point the full physical
+dilation agrees with the logical calculation. Coherent information
+cannot increase on degrading the receiver by erasing or depolarizing
+more. The second point therefore covers the rectangle. Divide by four
+and apply the coding theorem. Negative signs only constrain this input.
+\end{proof}
+
+A short witness of positive coherent information and a finite-use gain
+in transmission fidelity are different tasks. Parentin, Bergh, Datta
+and Wilde \cite[pp.~1--3]{onset} use the latter criterion for a
+different pair of channels. Our four-use bound concerns the
+asymptotic rate obtained by coding over repeated blocks.

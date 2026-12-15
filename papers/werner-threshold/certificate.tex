@@ -1,0 +1,199 @@
+\section{A finite proof of the component inequality}\label{sec:cert}
+The only non-elementary-looking step in \eqref{eq:target} is the
+average of the two quotients. We first bound the dependence on
+$C-D$, then give two finite checks, one on an interval and one on a
+triangle. Both use rational arithmetic.
+
+\subsection{Isolating one phase}
+At fixed $x$, let $\xi=x^\dagger Ux$, $\nu=x^\dagger Vx$ and
+$\tau=(c-d')/2$. Since $k'=\xi+\nu$, $l=\xi-\nu$, minimizing
+a quadratic in $\nu$ gives, for $g\ge0$,
+\[
+ \frac{a(k')^2+b l^2}{2}+g\nu^2
+ \ \ge\
+ \frac{(1-e)(1-e+ge)-(1+g)\tau^2}
+      {e(1-e+ge)-(1+g)\tau^2}\,\xi^2 .
+\]
+For $e\le1/2$ take $g=0$. The quotient is smallest at $\tau=0$,
+giving $(1/e-1)\xi^2$. For $e>1/2$, take $g=45/16$.
+The loss relative to the same expression is $\Delta(\tau)\xi^2$ with
+\[
+ \Delta(\tau)=\frac{2e-1}{e}\frac{\tau^2}{\ell^2-\tau^2},
+ \qquad
+ \ell^2=\frac{e(1+(g-1)e)}{1+g}.
+\]
+In particular $\ell>1-e$ in this range. Put $s'=\xi'$ for the
+uniform coordinate in the distribution of bases. We have
+$e=[r(1+hs')+(2-3r)z]/2$.
+At $r=1/3$ this is at most $1/3$. At $r=5/6$ the region $e>1/2$
+is $5hs'>1+3z$, contained in
+$\Omega=\{r=5/6,\ s'\ge1/5\}$.
+
+Define $M_b=4\E[\mathbf 1_{\{r=5/6,\ s'\ge b\}}\omega\omega^{\mathsf T}]$.
+For $M_*=M_{1/5}$ and $P=I-\mathbf 1\mathbf 1^{\mathsf T}/3$
+direct integration gives
+\[
+ (M_*)_{12}=44/405,\quad (M_*)_{13}=16/135,\quad
+ (M_*)_{23}=4/135,\quad \Tr(PM_*)=16/81 .
+\]
+Here $\mathbf 1$ in $P$ is the column of ones. Since $\Tr V=0$,
+independent phase averaging gives
+\[
+ 4\E[\mathbf 1_\Omega\nu^2]
+ =\diag(V)^{\mathsf T}M_*\diag(V)
+      +2\sum_{i<j}(M_*)_{ij}|V_{ij}|^2
+ \le(16/81)\Tr V^2 ,
+\]
+where $\diag(V)$ is the column of diagonal entries and
+$\lambda_{\max}(PM_*P)\le\Tr(PM_*)$. Thus $(\alpha-\theta/3)\Tr V^2$
+in \eqref{eq:target} covers $(1-\theta)4\E[\mathbf1_\Omega g\nu^2]$ since
+$(1-\theta)g(16/81)=(1-\theta)5/9\le\alpha-\theta/3$.
+
+When $e>1/2$, fix all data of $x$ except the phase $\phi$ of $x_3$.
+After a phase shift we have $\tau=a_0+b_0\cos\phi$.
+As $c,d'\le1$, we have $|a_0|+|b_0|\le1-e$.
+Averaging $\proj x$ over $\phi$ gives eigenvalues $5/6,1/6,0$,
+so both mean values of $c,d'$ are at most $5/6$. Hence
+$e\le5/6$ and $|a_0|\le5/6-e$.
+Write $\xi_0=\E_\phi\xi$ and put $p_0=93/500$, $p_1=51/100$.
+We claim
+\begin{equation}\label{eq:angular}
+ \E_\phi[\Delta(\tau)\xi^2]\le
+ p_0\xi_0^2+p_1\E_\phi[(\xi-\xi_0)^2].
+\end{equation}
+For fixed $\xi$ the left side is convex in $(a_0,b_0)$ by
+convexity of $\Delta$ on $(-\ell,\ell)$. Its maximum over the
+polygon can be taken at a vertex. We prove \eqref{eq:angular}
+for every real trigonometric polynomial $\xi$ of degree at most one.
+By evenness of $\Delta$ and the shift $\phi\mapsto\phi+\pi$, the
+vertices reduce to $(0,1-e)$ and $(5/6-e,1/6)$.
+
+\subsection{The interval calculation}\label{sec:interval}
+For these two choices define
+\begin{align*}
+ S_\pm&=\sqrt{(\ell\mp a_0)^2-b_0^2},\qquad
+ t_\pm=b_0/(\ell\mp a_0+S_\pm),\\
+ d_0&=(2e-1)/e,\qquad
+ J_j=\tfrac{d_0\ell}{2}
+       \left(t_+^j/S_+ + (-t_-)^j/S_-\right).
+\end{align*}
+The moments of $\Delta$ against $\cos(j\phi)$ for $j=0,1,2$ are
+$J_j-d_0\mathbf1_{j=0}$. Indeed use partial fractions in
+$\Delta=d_0[\ell((\ell-\tau)^{-1}+(\ell+\tau)^{-1})/2-1]$.
+For $a>|b|$ and $s=\sqrt{a^2-b^2}$ the geometric series gives
+\[
+ (a-b\cos\phi)^{-1}=
+ \left[1+2\sum_{j\ge1}\big(b/(a+s)\big)^j\cos(j\phi)\right]/s .
+\]
+In the orthonormal basis $1,\sqrt2\cos\phi,\sqrt2\sin\phi$ the
+left side of \eqref{eq:angular} has diagonal $i,i+k,i-k$
+and only one off-diagonal pair, of value $\sqrt2\,j$ between
+the first two coordinates. Here $i=J_0-d_0$, $j=J_1$, $k=J_2$.
+Both $j,k\ge0$ since $S_+\le S_-$ and $t_+\ge t_-$.
+It suffices to check
+\begin{equation}\label{eq:interval}
+ i<p_0,\quad i+k<p_1,\quad (p_0-i)(p_1-i-k)\ge2j^2 .
+\end{equation}
+The file \texttt{angular.py} encloses $i,j,k$ from above on
+$1/2<e\le5/6$ by rational bisection. At the left endpoint use
+\[
+ S_+^2=(2e-1)
+ \frac{(1-e+g)(\ell-a_0+b_0)}{(1+g)(\ell+1-e)}
+\]
+and cancel $\sqrt{2e-1}$ in $d_0/S_+$. For $a_0=0$ we also have
+$S_-=S_+$ and $j=0$. Otherwise $S_-$ stays positive.
+Square roots are enclosed between consecutive multiples of
+$10^{-12}$ by integer square roots. The two cases require 25 and
+436 intervals respectively, with \eqref{eq:interval} verified on
+their entire union.
+
+\subsection{The polynomial calculation}\label{sec:polynomial}
+For a list of three rational numbers $\mathcal L$ use the polynomial
+\[
+ f_r(e)=\frac{1-\prod_{a\in\mathcal L}(1-a e)^2}{e}-1 .
+\]
+It has degree five and is at most $1/e-1$. In general take the list
+$(2/r,q,q)$ with $q=4,12/5$ for $r=1/3,5/6$, respectively.
+On verification triangles entirely in $z\ge1/8,\ h\le1/2$ use
+$(5,4,3)$ for $r=1/3$. For $r=5/6$ there use
+$(5,7/2,11/4)$ if $s'<0$ and $(5/2,21/10,9/5)$ otherwise.
+Choose $1/5\le b_*\le\min\{1,(1+3z)/(5h)\}$, interpreting the
+upper endpoint as one when $h=0$. We may choose a smaller $b_*$
+even on the line $5h=1+3z$, since the extra penalty is nonnegative
+after phase averaging. Define
+\[
+ N_{ij}=4\E[\omega_i\omega_j f_r(e)]-p_{ij}(M_{b_*})_{ij},\qquad
+ p_{ij}=\begin{cases}
+ p_1&\text{if exactly one of }i,j\text{ is }3,\\
+ p_0&\text{otherwise}.
+ \end{cases}
+\]
+The enlarged integration region in $M_{b_*}$ covers $e>1/2$.
+In \eqref{eq:angular}, $\xi_0$ retains the diagonal and the $12,21$
+entries. The other term retains $13,31,23,32$. Averaging over the
+remaining phases and using the bound on the $V$ term proves
+\begin{equation*}
+ 4\E[(a(k')^2+b l^2)/2]+\tfrac59\Tr V^2
+ \ \ge\ \diag(U)^{\mathsf T}N\diag(U)
+             +2\sum_{i<j}N_{ij}|U_{ij}|^2 .
+\end{equation*}
+
+For $q_i,r_i>0$ put $R_i=2q_i-q_i^2s_i\le1/s_i$ and
+$T_i=2r_i-r_i^2(1-s_i)\le1/(1-s_i)$.
+Substitute \eqref{eq:plane} in \eqref{eq:target}, using the last
+bound with weight $1-\theta$. This leaves the finite list
+\begin{equation}\label{eq:matrix}
+ (1-\theta)N_{ij}+\theta/3-\alpha-w_i-w_j\ge0\quad(i<j),
+ \qquad \mathcal M\succeq0 ,
+\end{equation}
+where
+\begin{align*}
+ \mathcal M_{ij}
+ &= (1-\theta)N_{ij}+T_0+\tfrac32(w_i+w_j)
+     +\tfrac12\sum_{\ell\notin\{i,j\}}w_\ell(1+T_\ell)\\
+ &\quad+\mathbf1_{i=j}
+    \left(\tfrac{\theta}{3}(1+R_i)+\tfrac12w_i(R_i-5)-\alpha\right).
+\end{align*}
+The three scalar conditions control the off-diagonal squares of $U$.
+The matrix is the quadratic form on the diagonal, using $m=\Tr U$.
+
+\paragraph{How to reproduce the certificate.}
+The triangle with vertices $C=(0,0),D=(1/3,0),P=(0,1)$ is split by
+$5h=1+3z$ at $A=(0,1/5)$ and $B=(2/9,1/3)$. Start with $ABC,BCD,PAB$.
+The file \texttt{tree512.txt} encodes three trees
+in preorder. The entry $-1$ splits a triangle by joining the three
+side midpoints. For vertices $A,B,C$ and respective opposite midpoints
+$a,b,c$, the child order is $Acb,Bac,Cba,abc$. At each leaf read three nonnegative integers encoding
+$(\theta,w_2,w_3)$ with common denominator $900\,000$. The code
+checks the allowed ranges, with $\delta=w_2+w_3$.
+Use $q_i=1/\max s_i$ and $r_i=1/\max(1-s_i)$, taking maxima over
+the three vertices. Choose $b_*$ as the
+smallest vertex value of $\min\{1,(1+3z)/(5h)\}$, taking one
+when $h=0$. This works throughout the triangle by affinity of
+$1+3z-5b_*h$.
+
+For fixed choices all entries in \eqref{eq:matrix} have degree at
+most five in $(z,h)$. The code integrates monomials exactly using
+$\int_b^1 x^j\,\dd x=(1-b^{j+1})/(j+1)$. For each triangle with
+vertices $A,B,C$ it substitutes
+$(z,h)=(A+uB+vC)/(1+u+v)$ and multiplies the entries by
+$(1+u+v)^5$. After clearing positive denominators it checks that
+all coefficients of the three scalar polynomials are nonnegative.
+For the matrix, either each coefficient matrix is positive
+semidefinite by its seven nonempty principal minors, or the seven
+principal minor polynomials have only nonnegative coefficients.
+Either test proves the claim for $u,v\ge0$. The remaining edge follows
+by continuity. The trees have $82,94,1429$ leaves, respectively.
+Run both the interval and triangle checks with
+\texttt{python cert512.py}, using Python 3.10 or later and its
+standard library. No search for weights is needed.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:onset}]
+The certificate proves \eqref{eq:target}, hence $G(I-5F_3/12)\ge0$.
+At $t=1/3$ the input is separable by the basis construction in
+Section~\ref{sec:three}. Superadditivity covers every intermediate
+$t$. By \eqref{eq:werner} in dimension three this is $0\le p\le3/31$.
+The embedding in Section~\ref{sec:converse} extends the result to
+every $d\ge3$. Equation~\eqref{eq:smallgain} proves attainability
+above the threshold.
+\end{proof}

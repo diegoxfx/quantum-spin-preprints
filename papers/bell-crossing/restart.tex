@@ -1,0 +1,196 @@
+\section{Restarting the local bound before interference}\label{sec:restart}
+Return to orthogonal flags and the setting of Theorem~\ref{thm:gap}.
+We give a test for arbitrary rounds at all four laboratories. It applies
+while some accumulated cross block is zero, even if the other blocks
+have been filtered many times. We then use it to show that one early
+projective measurement can make the quarter unattainable.
+
+\begin{prop}\label{prop:restart}
+At a stopping node $v$ with at least one $X_j=0$, put
+$H=\E(h\mid v)$ under the reference law. Write $P_s$ for the two
+matching weights at this node and $T_i=1-\rho_i^2$ for the balance
+parameter of edge $i$ as in Section~\ref{sec:moving}.
+For each matching $s$ with edges $e,f$, if $H>0$ then
+$P_sT_e,P_sT_f>2H$ and
+\begin{equation}\label{eq:restart}
+ H^2\left(\frac{1}{P_sT_e-2H}+\frac{1}{P_sT_f-2H}
+                 +\frac{1}{P_s-2H}\right)\le 2(P_{1-s}-2H).
+\end{equation}
+These statements hold for exact finite local protocols. They also
+hold almost surely in the limiting stopped law for confidence
+tending to one, with the stopping condition imposed on the trees.
+\end{prop}
+
+In particular, if $P_0=P_1=1$ at the node and just one edge has
+$\rho_i=2/3$, its matching already gives a bound below $1/4$.
+Indeed at $H=1/4$ the left side is $(18+2+2)/16$ and the right
+side is one. If all four edges are balanced and both weights equal
+one, \eqref{eq:restart} reduces to the original $p_\star$ bound.
+
+\begin{proof}
+Use the regularization and the rank-one failure refinement of
+Section~\ref{sec:gap}, below the recorded node. Retain the original
+node before refining any failure. Work with one matching at a time,
+set $\lambda=1$ and, crucially, use separate constants $b_e,b_f>0$
+in $h_i=b_i r_i-z_i$ in the proof of Lemma~\ref{lem:gramstep}.
+The proof is unchanged. In a step active on $e$, $b_e$ enters the
+square $J$ but the inactive increment is still $-\Delta z_f$.
+The scalar $I_i$ is independent of $b_i$ because $r_i^{\mathsf T}r_i$
+is real. The cycle contractions $C,z_e,z_f$ all vanish at the
+stop since every one uses the zero cross block. This remains true
+after regularization. The initial values $Y_s,I_e,I_f$ are zero,
+whereas $D_s(v)=\sum_i b_i^2\rho_i^2$. Starting the two auxiliary
+martingales there and dropping the nonnegative increment cost
+in \eqref{eq:ports} therefore gives
+\[
+ \E\big[P_s(N)D_s(N)\mid v\big]\ge
+            P_s(v)\sum_i b_i^2\rho_i(v)^2 .
+\]
+Here $N$ denotes termination and all terms are still regularized.
+
+Use now the terminal estimates in the proof of Corollary~\ref{cor:real}.
+With terminal weights denoted by a prime, on a nonzero success the
+limit on the left before integration is
+\[
+ \sum_i (b_i^2+2b_i+1/2)(P_s'-2h).
+\]
+On a refined failure its upper limit is at most
+\[
+ \sum_i(b_i^2P_s'-2b_i\Re C')+P_{1-s}'
+                   +(\Im C')^2/P_s',
+\]
+with zero fraction at zero denominator. This also covers a
+zero-weight answer with $h=0$ and $\Im C'=0$. The projection
+estimate \eqref{eq:phaseproj} involves neither constant.
+The same boundedness argument as there allows the upper limit
+under conditional integration. Since $\Re C'=h-P_s'$ on
+nonzero answers and $\E(C'\mid v)=0$, we obtain
+\begin{equation}\label{eq:restartdual}
+ 0\le\sum_{i=e,f}\big[b_i^2(P_sT_i-2H)-2b_iH\big]
+                         +P_{1-s}-2H+\Xi_s,
+ \qquad
+ \Xi_s=\E\big[\mathbf1_{\rm fail}(\Im C')^2/P_s'\mid v\big].
+\end{equation}
+Unbounded choices of each individual constant force the claimed
+strict inequalities when $H>0$. The answer mass in either matching
+is at least $2H$ and the conditional integral of $\Re C'$ on
+failures is at least $H$. Positivity and Cauchy--Schwarz thus give
+\[
+ \Xi_s\le P_{1-s}-2H-\frac{H^2}{P_s-2H}.
+\]
+Minimize \eqref{eq:restartdual} at $b_i=H/(P_sT_i-2H)$.
+
+For the limit statement record the stopped effects, the zero site,
+any earlier records used to select the stop, and the terminal maps
+and answer bit. Only finite-dimensional compact records are needed
+below. At fixed positive regularization the conditional inequality
+before the terminal estimates passes to any weak limit by testing
+against continuous nonnegative functions of the recorded past.
+The product-effect identities pass in the same way. Take countable
+positive rational constants and a sequence of regularizations
+decreasing to zero. In the limiting law the terminal answer lies
+on the target line almost surely, as in Corollary~\ref{cor:real}.
+The preceding bounded estimates then give \eqref{eq:restartdual}
+and continuity allows all positive constants. When $H>0$ all
+stopped diagonal blocks must be invertible, by the conditional
+effect identities and the full block ranks on positive answers.
+Hence the balances used on these histories have their ordinary
+unregularized values.
+\end{proof}
+
+\begin{theorem}\label{th:31}
+At a stop let two distinct sites have zero cross blocks. Suppose
+one of them acts next with two outcomes of accumulated ranks
+three and one. If every answering path passes through such a stop,
+then
+\begin{equation}\label{eq:31}
+ p\le\frac{901}{250(10+4\sqrt2)}<0.23019 .
+\end{equation}
+The bound also holds for upper limits as $F\to1$ under this
+condition on answering paths. In particular it applies if a site
+starts with a projective split of ranks three and one while
+another site has not yet acted. All later local operations are free.
+\end{theorem}
+
+This restriction allows adaptive choices of site and basis.
+The second zero cross block matters. The proof does not cover a
+last newcomer facing three nonzero cross blocks. A split of ranks
+two and two is a different case, treated in Proposition~\ref{prop:split}.
+
+\begin{proof}
+Condition at the stop. Use physical scales for the two child effects
+relative to their parent. Write $m_s$ for the matching weights at
+the parent and $H$ for the conditional success weight there.
+Only the rank-three outcome can contribute, since rank one at a
+site cannot yield a Bell pair involving that site. Assume $H>0$.
+The acting site's parent effect is block diagonal and positive
+definite. Whiten its two diagonal blocks separately, absorbing
+their transposed square roots into the respective neighbors.
+The two child effects now sum to identity, so they are complementary
+projections. Write the rank-one projection as $\proj{v}$ and let
+$t_0,t_1$ be the squared norms of the two flag blocks of $v$.
+Then $t_0+t_1=1$ and both are positive, since otherwise some
+surviving diagonal block is singular.
+
+For matching $s$ put $t=t_s$. In a basis starting with the normalized
+flag-$s$ block of $v$, the surviving diagonal effect is
+$\diag(1-t,1)$. Let $u\in[0,1]$ be the first diagonal entry of
+the normalized incoming one-qubit reduced density matrix on the
+incident edge in this matching. Set
+\[
+ a=1-tu,\qquad b=\frac{4(1-t)u(1-u)}{1-tu}.
+\]
+The surviving matching weight is $P_s=m_sa$ and the incident edge
+satisfies $P_sT_e\le m_sb$. Indeed its normalized determinant after
+the filter is at most $(1-t)u(1-u)/a^2$ and $T_e$ is four times
+that determinant. The other edge satisfies $P_sT_f\le m_sa$.
+Use subscripts $s$ on $a,b$ when comparing the two matchings.
+
+The second site still has zero cross block after this outcome.
+Apply \eqref{eq:restart} there with physical weights. The inequality
+is homogeneous, so $H$ is exactly the success weight to use.
+By $H^2/d\ge 2qH-q^2d$ for $d>0$, with $q=v_s$ on the first
+fraction and $q=w$ on the other two, we get
+\[
+ 2H(2+v_s+2w+v_s^2+2w^2)
+ \le m_s(v_s^2 b_s+2w^2a_s)+2m_{1-s}a_{1-s}.
+\]
+Take $w=1/\sqrt2$, $v_s=\sqrt2(3+10t_s)/8$.
+Their mean over the two choices of $s$ for $v_s$ is $\sqrt2$,
+so the mean of $v_s^2$ is at least two. The scalar bound
+\begin{equation}\label{eq:31poly}
+ 3a+\frac{(3+10t)^2}{32}b\le 901/250
+                    \qquad (0\le t,u\le1,\quad tu<1)
+\end{equation}
+therefore gives $(10+4\sqrt2)H\le (901/250)(m_0+m_1)/2$
+by adding the two inequalities and dividing by two.
+
+For completeness, multiply the slack in \eqref{eq:31poly} by $a$.
+The result is $q(u)=Au^2+Bu+C$ with
+\[
+ A=-\frac{(2t+1)(50t^2-33t-9)}8,\qquad C=151/250,\qquad
+ B=\frac{12500t^3-5000t^2-3979t-1125}{1000}.
+\]
+On $4/5\le t\le1$, $B+2C$ is positive and increasing, and
+$q(1)=(1-t)(901/250-3(1-t))\ge0$. Expand in
+$(1-u)^2,u(1-u),u^2$. On $0\le t\le4/5$, $D=4AC-B^2>0$.
+Here is a reproducible integer check of this last assertion.
+For $j=0,\ldots,39$ all coefficients in $y$ of
+\[
+ 10^6 50^6(1+y)^6 D\left(\frac{j+(j+1)y}{50(1+y)}\right)
+\]
+are positive, with minimum $12\,437\,500\,000\,000$.
+The substitutions with $y\ge0$ cover the forty intervals, using
+the leading terms at their right endpoints. The supplied
+\texttt{check\_restart.py} gives the full calculation.
+
+Average over the stop, including zero-contribution histories,
+to obtain \eqref{eq:31}. For a limiting law keep the two raw child
+effects and the acting and zero sites. A rank-one answer path
+contributes at most $2p(1-F)$ in probability before the limit.
+The conditions of rank at most three and at most one are closed,
+and invertibility of the parent on positive limiting contributions
+forces the stated ranks. The stopped law after the surviving
+child is covered by Proposition~\ref{prop:restart}. This proves
+the same bound in the limit.
+\end{proof}

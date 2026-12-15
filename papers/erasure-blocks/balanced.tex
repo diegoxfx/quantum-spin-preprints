@@ -1,0 +1,148 @@
+\section{The balanced cube}\label{sec:balanced}
+Suppose $\gamma=1/2$ and $n\ge2$. Let $C$ take a subset to its
+complement and let $A$ be the transition that flips one uniformly
+random coordinate. They commute. The characters
+$(-1)^{|J\cap S|}$ diagonalize $C,A$ with eigenvalues $(-1)^j$
+and $1-2j/n$ at $j=|J|$. Put
+\[
+ \rho=(d+1)/2,\quad R_n=(n\rho+1)/(n-1),\quad
+ \beta_d=\ln d/\asinh\rho .
+\]
+
+\begin{prop}\label{prop:cheb}
+For any $0\le l<n$ let $T_l$ be the Chebyshev polynomial of
+the first kind, and set
+\[
+ D_l=T_l((n+1)/(n-1)),\qquad
+ B_l(x)=\frac{(x+\sqrt{1+x^2})^l+(x-\sqrt{1+x^2})^l}{2}.
+\]
+Every code satisfies
+\begin{equation}
+ (D_l+1)\mu^2-\mu\le B_l(R_n)/M.                                     \label{eq:cheb}
+\end{equation}
+In particular, if $\log_d M/\sqrt n\to c>0$ then
+\begin{equation}
+ \limsup F\le [1+\cosh(2\beta_dc)]^{-1}.                              \label{eq:cosh}
+\end{equation}
+\end{prop}
+\begin{proof}
+Use $W=C T_l((nA+I)/(n-1))$. At $j\ge1$ the polynomial argument
+lies in $[-1,1]$, so one can take $a=1$ in Lemma~\ref{lem:filter}.
+The diagonal vanishes as fewer than $n$ flips follow complementation.
+
+For $CA^i$ condition on the set $U$ of coordinates flipped an odd
+number of times. The output $T$ is $S^c\mathbin{\triangle} U$,
+so $|S\cap T|=|S\cap U|$. With $S$ uniform and independent of
+the walk, the average weight is $\rho^{|U|}\le\rho^i$.
+By the triangle inequality $H(W)$ is at most the absolute-coefficient
+polynomial of $T_l$ at $R_n$. Its value is $B_l(R_n)$ by the
+alternating signs of the coefficients, or by the recurrence
+$B_{l+1}=2xB_l+B_{l-1}$ with $B_0=1,B_1=x$.
+
+For the limit choose $l$ with $l/\sqrt n\to\beta_d c$ and
+$l\asinh R_n\le\ln M-n^{1/4}$, for instance by taking the floor
+of $(\ln M-n^{1/4})/\asinh R_n$. The right hand side vanishes.
+Since $\sqrt n\acosh((n+1)/(n-1))\to2$,
+$D_l\to\cosh(2\beta_d c)$. This proves \eqref{eq:cosh}.
+\end{proof}
+
+At $l=0$, \eqref{eq:cheb} bounds $M$ whenever $f>1/2$.
+At $l=1$ and $\mu\ge1/2$ the left side is at least $1/[2(n-1)]$.
+This gives $M\le2(n\rho+1)$ at equality. For $f<1/2$ one may
+also choose $l=\lceil\acosh((1-f)/f)/\acosh((n+1)/(n-1))\rceil+1$
+for all sufficiently large $n$. Then the left side at $f$ is at
+least a positive constant depending on $f$ times $n^{-1/2}$.
+It is increasing on $[f,1]$. Consequently
+\begin{equation}
+ \log_d M\le\frac{\acosh((1-f)/f)}{2\beta_d}\sqrt n+O_{f,d}(\ln n).
+                                                                         \label{eq:sqr}
+\end{equation}
+
+\subsection{An additional Gaussian-tail bound}\label{sec:christ}
+For large $c$ the following alternative can be stronger:
+\begin{equation}
+ \limsup F\le
+  \left(1+\sqrt{\exp(\beta_d^2c^2)-1}\right)^{-1}
+ \quad\text{if }\log_d M/\sqrt n\longrightarrow c>0.                   \label{eq:gauss}
+\end{equation}
+We give details to control the absolute coefficients of the signed
+average. On the grid $j=1,\ldots,n$ with counting norm, let
+$p_m(j)=\Delta^m[(j-1)_{\underline m}(j-1-n)_{\underline m}]$,
+where $\Delta$ is forward difference and the underlined power is
+falling factorial. For $0\le m<n$ these polynomials are orthogonal
+with leading coefficient $(2m)!/m!$ and
+\[
+ \norm{p_m}^2=(2m)!(m!)^2\binom{n+m}{2m+1},\qquad
+ p_m(0)=(-1)^m m!(n+m)!/n!.
+\]
+Indeed the product inside the difference vanishes on
+$1,\ldots,m$ and $n+1,\ldots,n+m$. Summing by parts $m$ times
+against a polynomial gives zero below degree $m$. Against $p_m$
+the backward difference is $(2m)!$ and the remaining sum, after
+the sign and factorials cancel, is
+$\sum_j\binom{j-1}m\binom{n+m-j}m=\binom{n+m}{2m+1}$.
+At zero only the unshifted term remains.
+
+Let $K_l(x,y)=\sum_{m=0}^l p_m(x)p_m(y)/\norm{p_m}^2$.
+The positive quantity
+\[
+ D^2=K_l(0,0)=\prod_{i=0}^l\frac{n+1+i}{n-i}-1
+\]
+follows by telescoping the summands. The polynomial
+$Q(j)=K_l(0,j)/D$ has counting norm one on the grid and
+$Q(0)=D$. Use $W=CQ(n(I-A)/2)$. The nonconstant eigenvalues
+have absolute value at most one, and $J(W)=0$ for $l<n$.
+
+For the coefficient estimate use $x=(n+1-2j)/n$. Denote by $h_m$
+the monic polynomials in $x$ from the same orthogonal system.
+Symmetry and orthogonality show
+\[
+ h_0=1,\quad h_1=x,\quad h_{m+1}=xh_m-b_m h_{m-1},\qquad
+ b_m=\frac{\norm{h_m}^2}{\norm{h_{m-1}}^2}
+ =\frac{m^2(1-m^2/n^2)}{4m^2-1}.
+\]
+The ratio follows from the displayed norms and leading coefficients.
+For $H_m=2^m h_m$ and $m\le l=O(\sqrt n)$,
+$\norm{H_m}^2=n\prod_{i=1}^m4b_i
+\ge n\exp[-O(m^3/n^2)]$.
+At $R=\rho+1/n$ let $L_m$ be the absolute-coefficient polynomial
+of $H_m$ there. The recurrence gives
+\[
+ L_{m+1}\le 2R L_m+(1+1/(4m^2-1))L_{m-1}.
+\]
+Writing $s=R+\sqrt{1+R^2}$, induction using $s^2=2Rs+1$
+gives $L_m\le s^m\prod_{i=1}^m(1+1/(4i^2-1))\le e^{1/2}s^m$.
+The expansion of $Q$ in normalized $H_m$ has coefficients bounded
+by one. Since $x$ corresponds to $A+I/n$, the same walk estimate
+as above yields $H(W)=O_d(s^l/\sqrt n)$ when $l=O(\sqrt n)$,
+with an implicit constant allowed to depend on the fixed scale.
+Use the previous choice of $l$. Then $H(W)/M\to0$ and
+$\ln(1+D^2)=(l+1)^2/n+o(1)$ by expanding the logarithm of the
+product. Lemma~\ref{lem:filter} proves \eqref{eq:gauss}.
+
+\subsection{Achievable scale}
+For the balanced case the achievable term of
+\cite[Prop.~F.2, Eqs.~(F.25)--(F.28)]{w} gives
+\[
+ \size(f)\ge\sqrt n\log_2 d\,\Phi^{-1}(1-f)-O(1)
+ \qquad (f<1/2),
+\]
+where $\Phi$ is the standard normal distribution function.
+For the order alone, a short proof uses only a qubit subspace.
+Encode $k=\lfloor c\sqrt n\rfloor$ logical qubits by a random
+Clifford applied to them and $n-k$ fresh zeros. For a fixed set
+of $s$ erased qubits the probability of a nontrivial Pauli on
+that set with nonzero code compression is at most $2^{2s+k-n}$:
+among $4^n-1$ nonidentity Pauli labels, $2^{n+k}-1$ can have
+nonzero compression before random conjugation, and a union bound
+over $4^s-1$ labels gives the claim \cite[Eqs.~(165)--(166)]{mao}.
+In its absence the erased subsystem is a replacer on the code,
+so its complement recovers the input perfectly. Explicitly the
+components of the code basis vectors on expanding in an erased
+basis are mutually orthogonal with a common norm, and can be
+decoded by an isometry. Use patterns with
+$2s\le n-k-n^{1/4}$. Their probability tends to $\Phi(-c)$ by the
+central limit theorem and the conditional loss tends to zero.
+Some fixed code has at least the mean fidelity. Taking
+$0<c<\Phi^{-1}(1-f)$ proves the required lower order. The
+transfer to the other tasks follows from Section~\ref{sec:tests}.

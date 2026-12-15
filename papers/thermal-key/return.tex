@@ -1,0 +1,178 @@
+\section{A local test with no clicks on the limiting state}\label{sec:return}
+The state at the PPT readout optimum suggests a different test. A
+click should be impossible on both $P_+$ and $Q_+$, and likely on
+$Q_-$. The latter is the bad phase on matched bits. This requirement
+does not concern the testing problem of Section~3, where the
+alternative is the whole separable set and the measurement is unrestricted.
+
+\subsection{One message, a return message and separable effects}
+Write
+\[
+ r=\sqrt2-1,\qquad b_*=r/\sqrt2,\qquad
+ \alpha=4r^2,\qquad \beta=\alpha/\sqrt2=2r(1-r),\qquad
+ \zeta=\alpha/4 .
+\]
+Here $b_*$ denotes a squared amplitude, independent of the phase bound
+of Section~\ref{sec:finite}. For a binary test let $M$ be its click
+effect, $0\le M\le I$. Require $M(P_++Q_+)=0$.
+A separable or PPT test requires both effects to be separable or PPT,
+respectively. A one-way test allows all local operations with classical
+communication in one direction.
+
+\begin{theorem}\label{th:return}
+The maximum of $\Tr(MQ_-)/4$ over one-way tests in either direction
+is $\beta=0.485281\ldots$, attained by the effect
+\[
+ M_1=\alpha P_-+\beta Q_-+\zeta D_0 .
+\]
+A three-stage LOCC test attains
+$\eta\beta=0.536084\ldots$ with
+$\eta=2/(1+\sqrt{1-4b_*^2})$. A four-stage LOCC test attains
+$\sqrt2\,\beta=0.686291\ldots$. The separable and PPT maxima both
+equal $1/\sqrt2$. We do not claim an optimum for interactive LOCC.
+\end{theorem}
+\begin{proof}
+Number the Bell labels $1,2$ in the first group and $3,4$ in the
+second. Use $K_{ij}$ for the symmetric edge signs in
+Section~\ref{sec:thermaler}. Let $x,y$ be unit local vectors. A
+product $x\otimes y$ in the allowed kernel satisfies
+\[
+ x_i y_j=-K_{ij}x_j y_i \quad(i\le2<j),\qquad
+ v_0=-Kv_1/\sqrt2,\qquad v_{a}=(x_i y_i)_{i\text{ in group }a}.
+\]
+In the second formula $K$ is the two-by-two matrix. If the cross
+products vanish, both supports lie in the same group and are disjoint,
+giving a basis product in $D_0$. Otherwise the first relation forces
+the two supports to coincide and to meet both groups. The product of
+the four signs is $-1$, so all four entries cannot be present. The
+second relation rules out a single edge. Thus the support has a
+center $i$ in one group and the two leaves $j$ of the other.
+For a center in the second group use also $v_1=-K^\top v_0/\sqrt2$.
+The two relations give $y_j^2=y_i^2/\sqrt2$, even for complex
+amplitudes. After removing global phases the possibilities are
+\begin{equation}
+ x_i=y_i=\sqrt r,\qquad x_j=s_j\sqrt{b_*},\qquad
+ y_j=-K_{ij}s_j\sqrt{b_*},\qquad s_j\in\{1,-1\}.                 \label{eq:stars}
+\end{equation}
+In particular either local direction determines the other uniquely.
+Each product in \eqref{eq:stars} has masses $2r^2,\beta,r^2$ on
+$P_-,Q_-,D_0$.
+
+Refine the first party's POVM into rank-one terms $t\proj x$. The
+conditional click effect of the second party is at most $\proj y$
+whenever it contributes to $Q_-$, by positivity and the uniqueness
+just proved. Since $\sum t=4$ this gives the one-way bound, also
+for integrals of outcomes. It is attained by taking all sixteen
+vectors $x$ with weights $1/4$ and testing $\proj y$ on Bob.
+The marginal sum is the identity by sign cancellation and
+$r+2b_*=1$. The sum of joint effects is $M_1$ by the same sign
+average and the masses above. Equivalently one may apply the local
+average of Section~\ref{sec:thermaler}.
+
+For the protocol with a return message let $J$ be the two-by-two
+all-ones matrix and define the real matrices
+\[
+ X=\sqrt r I+\sqrt{b_*}
+ \begin{pmatrix}0&J\\-J^\top&0\end{pmatrix},\qquad
+ Y=\sqrt r I-\sqrt{b_*}
+ \begin{pmatrix}0&K\\-K^\top&0\end{pmatrix}.
+\]
+The paired columns $x_i,y_i$ are of form \eqref{eq:stars}. The matrix
+$Y$ is orthogonal, whereas $XX^\top=I+2b_* W$ for the permutation
+$W=(12)(34)$. Write $g=\Tr\sqrt{XX^\top}/4$ and
+$A=\sqrt{XX^\top}/g$. Its diagonal is one. Alice first uses the
+instrument with Kraus operators $A^{1/2}D/4$ over all sixteen
+diagonal sign matrices $D$. She sends $D$ to Bob, who measures
+the basis $Dy_i$ and returns $i$. Alice tests the unit vector
+$A^{-1/2}x_i/g$. Indeed $X^\top X=XX^\top$, $X$ commutes with $A$,
+and $x_i^\top A^{-1}x_i=g^2$. The resulting effect, summed over
+$D,i$, equals $M_1/g^2=\eta M_1$.
+
+One more step improves this bound. Put $c=1-r$, and let $I_g$
+project onto group $g$, with $\bar g$ the other group. We describe
+cumulative local effects down a tree. A subdivision $B=\sum B_j$
+of an effect can be implemented after its square-root filter by
+measuring $B^{-1/2} B_j B^{-1/2}$ on its support. An isometry
+depending on the outcome restores the square-root convention.
+\begin{enumerate}
+\item Bob starts with the two effects $B_g=rI_g+c I_{\bar g}$
+and announces $g$.
+\item Alice measures $A_s=I_g/2+\proj{w_s}$, where
+$w_s=(1,s)^\top/\sqrt2$ on the opposite group and $s=\pm1$,
+and sends $s$.
+\item For $i$ in group $g$, let $k_i$ have entries
+$K_{ij}(w_s)_j$ on the opposite group. The two $k_i$ are
+orthonormal. Bob splits $B_g$ into four effects
+$\proj{y_{i,h}}/2$, where
+$y_{i,h}=\sqrt r\ket i+h\sqrt c\, k_i$, $h=\pm1$.
+He sends $i,h$.
+\item Alice uses the cumulative click effect
+$\proj{x_{i,h}}/\sqrt2$, where
+$x_{i,h}=\sqrt r\ket i-h\sqrt c\, w_s$. This is bounded by
+$A_s$ since $x_{i,h}^\dagger A_s^{-1}x_{i,h}=2r+c=\sqrt2$ on
+its support.
+\end{enumerate}
+These give each of the sixteen products in \eqref{eq:stars} exactly
+once, with coefficient $1/(2\sqrt2)$. Thus the effect is $\sqrt2 M_1$.
+
+Finally twirl a PPT effect as in Section~\ref{sec:thermaler}. It becomes
+$uP_-+vQ_-+wD_0$. PPT requires $2u\ge 2\sqrt2\,v$ and
+$4v\ge 2\sqrt2\,u$ by the two positivity conditions there. Thus
+$v=u/\sqrt2\le1/\sqrt2$. The separable effect $M_1/\alpha$ attains
+this value. Its complement is the sum of
+$P_++Q_+/\sqrt2+D_0/4$, $(1-1/\sqrt2)D_Q$ and $D_0/2$.
+The first is a local phase conjugate of $M_1/\alpha$ (change the
+sign on one group in one laboratory), and the other terms are
+diagonal in a product basis.
+\end{proof}
+
+\paragraph{An upper bound with restricted interaction.}
+For this paragraph denote $r$ by $a$, set $c=1-a$ and use
+$E_g=I_g$, $h=1-g$, $\ell_s=w_s$, $k_{i,s}=k_i$, and
+$e_i=\ket i$ in the last construction. Index its last sign by
+$\delta$. The value $4a^2$ is optimal in the following restricted class.
+Allow any preliminary exchanges with cumulative local effects
+scalar on each group and block diagonal across groups. On each
+branch, choose the roles. Alice may apply any further instrument
+and fix $g,s$ separately for each outcome. Bob can then use any
+submeasurement of the four $y_{i,\delta}$ rays for this $g,s$,
+including unequal weights and discard. Alice may finally test
+the corresponding $x_{i,\delta}$ ray. Other branches of zero
+$Q_-$ mass do not contribute.
+
+To prove the bound, fix a branch just before Bob's submeasurement
+and write $A$ for Alice's arbitrary cumulative effect and
+$B=vE_g+wE_h$ for Bob's. Write $t_{i,\delta}$ for the weights of
+Bob's rays, $t_i=t_{i,+}+t_{i,-}$ and $d_i=t_{i,+}-t_{i,-}$.
+Positivity of the residual in the basis $e_i,k_{i,s}$ gives
+\[
+ v-a t_i\ge0,\quad w-c t_i\ge0,\quad
+ (v-a t_i)(w-c t_i)\ge ac d_i^2.
+\]
+Set $z_{i,\delta}=(2\sqrt a e_i-\delta\sqrt c\,\ell_s)/\sqrt2$.
+Since $\langle x_{i,\delta}|z_{i,\delta}\rangle=1$, any successful
+Alice weight $\lambda_{i,\delta}$ satisfies
+$\lambda_{i,\delta}\le\langle z_{i,\delta}|A|z_{i,\delta}\rangle$.
+Moreover
+\[
+ \sum_{i,\delta}t_{i,\delta}|z_{i,\delta}\rangle\langle z_{i,\delta}|
+ \le (2a/c)(wE_g+vE_h).
+\]
+Indeed, the difference is $(2a/c)v(E_h-|\ell_s\rangle\langle\ell_s|)$
+plus the sum, on the planes $e_i,\ell_s$, of the positive matrices
+\[
+ \begin{pmatrix}
+ (2a/c)(w-ct_i)&\sqrt{ac}\,d_i\\
+ \sqrt{ac}\,d_i&(a/c)(v-at_i)
+ \end{pmatrix},
+\]
+using $2a^2=c^2$. Consequently the contribution to $\Tr(MQ_-)/4$ is
+\[
+ (2ac/4)\sum_{i,\delta}t_{i,\delta}\lambda_{i,\delta}
+ \le (a^2/2)\operatorname{Tr}((A\otimes B)D_Q).
+\]
+This budget is symmetric in the two parties and additive under
+every preceding local split. Initially $\operatorname{Tr}D_Q=8$,
+giving the asserted bound. The argument does not bound arbitrary
+interactive LOCC, in particular if the final choice of $g,s$ still
+depends on Bob's submeasurement outcome.

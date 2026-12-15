@@ -1,0 +1,73 @@
+\subsection{How large a reference witnesses an entropic reversal?}
+The proof above uses arbitrary finite references. In one important
+direction it also gives a dimension bound, independent of the spectra
+of the channel outputs.
+
+\begin{prop}\label{prop:dimension}
+Suppose a Hermitian test $(\sigma,X)$ with reference dimension $r$
+has SLD values $G_{\MM},G_{\NN}$ with $G_{\NN}>G_{\MM}$.
+Let $\delta=1-G_{\MM}/G_{\NN}$. If $n\ge2$ is even and
+\[
+ \delta\ \ge\ \frac{\pi^2}{4(n+1)(n+2)},
+\]
+there is a binary ensemble violating \eqref{eq:ln} with reference
+dimension at most $r(n+2)$. The ensemble may have the same
+unassisted input state in both branches. The condition also applies
+to a nonfaithful baseline when the direction is supported on the
+baseline and the displayed inequality is strict.
+\end{prop}
+
+\begin{proof}
+Set $a=b=1$ in Lemma~\ref{lem:local} and take the BKM measure.
+Polynomials $\phi$ of degree at most $n$ with $\phi(0)=0$ can
+be approximated using just $n$ further labels. Indeed, with the
+same $n$ nodes $\lambda_k=1+(k-1)h$, the finite differences of
+orders zero through $n-1$ approximate all the required derivatives
+as $h\downarrow0$. For Hermitian $V$ put $z=2u-1$. Pairing the
+two matrix entries in opposite positions gives
+\[
+ G_{1/2}(T,V)\le G_u(T,V)\le\frac{G_{1/2}(T,V)}{1-z^2}
+ \qquad(-1<z<1).
+\]
+The ratio for a pair of eigenvalues $s,t$ is
+$1/(1-z^2((s-t)/(s+t))^2)$. To make the second coefficient of
+the difference $\MM-\NN$ strictly negative it is therefore enough
+to choose $\phi(u)=(1-z^2)p(z)$ with $\deg p\le n-2$ such that
+\[
+ \int_{-1}^1 (1-z^2)(\delta-z^2)p(z)^2\,\dd z>0.
+\]
+
+Let $y$ be the monic polynomial of degree $n$ orthogonal to lower
+degrees with weight $1-z^2$. It is even and satisfies
+$(1-z^2)y''-4zy'+n(n+3)y=0$. To verify the equation, the operator
+$L y=-(1-z^2)y''+4zy'$ preserves degree and is symmetric for this
+weight by integration by parts with factor $(1-z^2)^2$.
+Its leading coefficient gives the eigenvalue. Put $v=(1-z^2)y$.
+Then $v'(0)=0$, $v(0)\ne0$ by uniqueness and
+\[
+ v''+\frac{(n+1)(n+2)}{1-z^2}v=0 .
+\]
+Its first positive zero $\alpha$ is strictly less than
+$\pi/(2\sqrt{(n+1)(n+2)})$. Indeed, choose the sign with $v(0)>0$
+and compare with $c(z)=\cos(\sqrt{(n+1)(n+2)}z)$. While both
+functions are positive, $v'c-vc'$ decreases strictly from zero.
+If $v$ stayed nonnegative up to the first zero of $c$, this
+quantity would be nonnegative there, a contradiction.
+Take $p=y/(z^2-\alpha^2)$. Orthogonality to $p$ gives
+\[
+ \int_{-1}^1(1-z^2)z^2p^2\,\dd z
+ =\alpha^2\int_{-1}^1(1-z^2)p^2\,\dd z,
+\]
+as required.
+
+For a sufficiently close finite approximation the coefficient in
+\eqref{eq:localized} is strictly negative. Choose the perturbation
+parameter in \eqref{eq:gadget} nonzero and small. The BKM comparison
+then fails in direction $D_0=\sigma\ot H$. Taking two nearby states
+with equal probabilities at opposite displacements along this
+direction reverses \eqref{eq:ln} by Taylor expansion. Tracing out
+the added reference kills $D_0$, so the two unassisted inputs agree.
+For a supported singular test, mix the baseline with a faithful state.
+The compressed resolvent converges as in Lemma~\ref{lem:at} below,
+and a strict inequality persists.
+\end{proof}

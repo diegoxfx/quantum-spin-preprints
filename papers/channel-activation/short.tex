@@ -1,0 +1,164 @@
+\section{Explicit coherent inputs for the six-Pauli channel}\label{sec:four}
+The general existence bound can be replaced by small explicit
+inputs. In this section only, use $Y=ZX$ as a real representative
+of the Pauli $Y$ up to phase. A phase change simply rotates the
+error labels at the environment. Write
+$\operatorname{vec}(M)=\sum_{i,j}M_{ij}\ket i_L\ket j_C$ and use
+the unnormalized vectors on $KLC$
+\[
+ U=\ket1\operatorname{vec}(I),\quad
+ S=\ket1\operatorname{vec}(X),\quad
+ V=\ket0\operatorname{vec}(Y-Z),\quad
+ W=\ket0\operatorname{vec}(Y+Z).
+\]
+Send $KL$ through $\mathcal F$ and $C$ through $\qq$.
+Add $m$ further qubit half-erasures. Their joint vacuum is
+$\ket{\varnothing}$ and their one-excitation words are
+$\ket{e_i}$, $1\le i\le m$. Use an incoherent mixture of two
+pure vectors $a,b$, normalized \emph{separately}, with probabilities
+$1-p,p$. That is, the full input is
+$(1-p)aa^\dagger/\norm a^2+pbb^\dagger/\norm b^2$.
+
+\begin{prop}\label{prop:small}
+For $m=1$ and $p=10^{-18}$ the two unnormalized vectors
+\begin{align*}
+ a&=(-48,24,2,-1,48,-24,2,-1,500,0,6,0,500,0,-6,0)^\top,\\
+ b&=(0,0,7,-1,0,0,-7,1,0,0,0,0,0,0,0,0)^\top
+\end{align*}
+in order $K,L,C,C_1$ give $\ic>2.276\cdot10^{-20}$ bits in two
+joint uses. With $m=16$ there is an input giving $\ic>0.00027885$
+bits. In particular
+\[
+ Q(\mathcal F\ot\qq)>1.640\cdot10^{-5}
+ \quad\text{qubits per joint use}.
+\]
+\end{prop}
+
+\paragraph{Why such a small prior?}
+In any fixed flag sector let $\rho$ be the output on the common
+letter and $\sigma$ that on the rare letter. The leading singular
+term in the entropy at small $p$ is
+$p\log_2(1/p)\Tr(\sigma \Pi_{\ker\rho})$. Indeed the linear
+splitting of the zero eigenvalues is the spectrum of the
+compression of $\sigma$ to the kernel, by the Schur complement
+on the positive block. The positive eigenvalues contribute only
+$O(p)$ changes. Averaging the receiver minus environment
+coefficients for the two-use vectors gives a rational number
+between $0.05034$ and $0.05035$, verifiable by the exact rank
+computation below. The finite inputs in
+Proposition~\ref{prop:small} are checked directly, independently
+of the expansion.
+
+\paragraph{The remaining rows.}
+For $m=2$, index components from zero in binary order $K,L,C,C_1,C_2$
+with the last bit fastest. Give the following components in the
+indicated order, setting all other entries to zero:
+\[
+ \begin{array}{ll}
+ a_{(2,7,14,16,21,28)}=(-578,34,-85,-802,26,119),\\
+ b_{(3,15,17,29)}=(-609,-39,-789,66).
+ \end{array}
+\]
+For $m=3$ the following simpler superpositions use just the vacuum
+and one excitation in the extra qubits:
+\begin{align*}
+ a={}&1000S\ot\ket{\varnothing}
+ +(90V+12W)\ot\ket{e_1}+106W\ot\ket{e_2}
+ +(90V-12W)\ot\ket{e_3},\\
+ b={}&1000U\ot\ket{\varnothing}
+ +(-18V+7W)\ot\ket{e_1}+29W\ot\ket{e_2}
+ +(-18V-7W)\ot\ket{e_3}.
+\end{align*}
+For $m=5,8,12,16$ take $b=U\ot\ket{\varnothing}$ and
+$a=\sum_{i=1}^m v_i\ot\ket{e_i}$. For $m=5$ use
+$v_i=200 S+x_iV+y_iW$, with the five pairs
+\[
+ (100,0),\quad(31,95),\quad(-81,59),\quad
+ (-81,-59),\quad(31,-95).
+\]
+For each other $m$ repeat $m/4$ times the four rows $A S+Bz$
+for $z\in\{V,-V,W,-W\}$. Table~\ref{tab:short} gives all
+parameters and strict lower bounds.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Joint uses $m+1$ & $(A,B)$ & $p$ & block $\ic$ & $\ic/(m+1)$\\
+\midrule
+2 & --- & $10^{-18}$ & $2.276\cdot10^{-20}$ & $1.138\cdot10^{-20}$\\
+3 & --- & $1/40\,000$ & $3.328\cdot10^{-7}$ & $1.109\cdot10^{-7}$\\
+4 & --- & $3/10^{10}$ & $2.18\cdot10^{-11}$ & $5.46\cdot10^{-12}$\\
+6 & --- & $1/5\,000\,000$ & $9.57\cdot10^{-9}$ & $1.59\cdot10^{-9}$\\
+9 & $(20,13)$ & $23/100\,000$ & $0.00003565$ & $3.96\cdot10^{-6}$\\
+13 & $(3,2)$ & $9/10\,000$ & $0.00018819$ & $1.44\cdot10^{-5}$\\
+17 & $(40,27)$ & $1/800$ & $0.00027885$ & $1.64\cdot10^{-5}$\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds rounded down separately. Coherent
+information is in bits per block and the asymptotic quantum rate
+is in qubits per joint use. For every row only one copy of
+$\mathcal F$ is active. The other $m$ receive fixed pure inputs.}
+\label{tab:short}
+\end{table}
+
+\begin{proof}[Verification of Proposition~\ref{prop:small} and the table]
+Apply the isometry
+$\ket v\mapsto6^{-1/2}\sum_{P\in\mathcal S}P\ket v\ot\ket P$
+on $KL$, with $\mathcal S$ the six errors specified in
+\eqref{eq:model}. For $m=1,2,3$ use all $2^{m+1}$ patterns of
+the independent erasures, including $C$. At each pattern
+reshape each unnormalized isometry output, omitting $6^{-1/2}$,
+into an integer matrix with receiver rows and environment columns.
+Call the two matrices $L_a,L_b$. The receiver density matrix is
+\[
+ \frac{1-p}{6\norm a^2}L_a L_a^{\mathsf T}
+   +\frac p{6\norm b^2}L_b L_b^{\mathsf T}.
+\]
+Transpose both $L$'s for the environment. Average the two
+entropies with opposite signs over patterns. The flag entropies
+cancel. The rank test for the illustrative expansion uses
+$I-L(L^{\mathsf T}L)^{-1}L^{\mathsf T}$ for a full column basis
+$L$ of the common letter's output range on the respective side.
+
+For the one-excitation-only common letter there is an efficient
+reduction. Define, on unnormalized positive inputs $T$ to
+$\mr=\mathcal F\ot\qq$,
+\[
+ D(T)=S(\mr(T))-S(\mr^c(T)),\qquad S(H)=-\Tr H\log_2 H .
+\]
+This difference is homogeneous because both outputs have equal
+trace. For a subset $J$ of \emph{absent} modes, put
+$T_J=(1-p)\sum_{i\in J}v_i v_i^\dagger/\norm a^2$ and
+$T_*=pUU^\dagger/2$. Then
+\begin{equation}
+ \ic=2^{-m}\sum_{J\subseteq[m]}[D(T_J+T_*)-D(T_J)] .                 \label{eq:exc}
+\end{equation}
+To prove this, use \eqref{eq:paired} for the pure input letters,
+averaging over the extra $m$ flags. For either side of the
+comparison the excitation, if present, identifies the common
+letter with certainty. The binary test for its presence has
+identical information on both sides for the same subset.
+Tracing the absent modes kills coherences between vacuum and
+excitation. Only the vacuum block contributes a difference, and
+there its unnormalized letters are $T_J,T_*$. Subtract the
+conditional entropies in the two Holevo quantities and use
+$D(T_*)=0$ by purity. This proves \eqref{eq:exc}. Repeated rows
+are counted by products of binomial multiplicities.
+
+The companion \texttt{coherent.py} performs these finite checks.
+After clearing the rational denominators it computes integer
+characteristic polynomials. It isolates all roots with
+multiplicities using FLINT, omits exact zeros and evaluates
+$-x\log_2 x$ by ball arithmetic. All matrices are real symmetric
+positive semidefinite by construction. The code also checks
+\eqref{eq:exc} against the full dilation at a small auxiliary
+example. No fitted eigenvalues, numerical differentiation or
+sampled patterns enter the bounds.
+\end{proof}
+
+Two uses suffice for the sign. Whether one suffices remains open here.
+The values in Table~\ref{tab:short} concern a sequence of
+different inputs. A positive coherent information per block gives
+an asymptotic coding theorem, with no specified finite-length
+decoding performance for the physical link.

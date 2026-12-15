@@ -1,0 +1,195 @@
+\subsection{A single half-erased qubit}\label{sec:qubit}
+Let $K,L$ be the two input qubits and $C$ the helper qubit.
+For the remainder of this section use $P_j$ for the \emph{one}-qubit
+Pauli operators in order $I,X,Y,Z$. Let $[k,l]$ denote the projector
+on $\ket k_K\ot(P_l\ot I)\ket{\Phi^+}_{LC}$ with
+$\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. For a uniform bit $u$
+use the state
+\begin{equation}
+ \rho_u=\frac{1-r}{2}\big([0,2]+[0,3]\big)+r[1,u],
+ \qquad 0<r<1.                                                        \label{eq:qubit}
+\end{equation}
+The $KL$ marginal is $\diag(1-r,r)\ot I_2/2$, independent of $u$.
+Send $KL$ through $\NN_t$ and $C$ through the qubit half-erasure
+channel. We use mixed letters, so their purifications are not sent
+to the channel environment.
+
+At $t=1$, put $d_r=\sqrt{1-2r+5r^2}$, $a_\pm=(1+r\pm d_r)/2$.
+Then
+\begin{align}
+ I(U:BC)&=r/3,\nonumber\\
+ I(U:EC)&=(a_+\log_2 a_++a_-\log_2 a_- -r\log_2 r)/3.                 \label{eq:rates}
+\end{align}
+For the receiver order the inputs as $[0,2],[0,3],[1,0],[1,1]$
+and the outputs lexicographically as $[k,l]$. The four rows of
+probabilities multiplied by six are
+\[
+ \begin{pmatrix}
+ 1&1&0&0&0&2&1&1\\
+ 1&1&0&0&2&0&1&1\\
+ 1&1&0&2&0&0&1&1\\
+ 1&1&2&0&0&0&1&1
+ \end{pmatrix}.
+\]
+Only the third and fourth columns differ between the letters,
+revealing the bit perfectly when they occur.
+
+At the complementary output group the six Pauli labels by whether
+the first qubit is flipped, first $(2,3)$ then $(5,7,8,11)$ in the
+two-qubit numbering. Different groups have orthogonal first-qubit
+outputs on each fixed input. Within a group let
+$P_i\ket k=\alpha_i(k)\ket{k\xor f}$ with the same flip $f$.
+Moving the Pauli on the Bell pair to $C$ by transpose gives the
+block between labels $(i,j),(i',j')$ for $[k,l]$:
+\[
+ \frac{\alpha_i(k)\overline{\alpha_{i'}(k)}}{12}
+ P_l^\TT P_j^\TT P_{j'}^\TT P_l^\TT .
+\]
+Conjugating by the controlled $P_j^\TT$ on $C$ leaves the outer
+product of the amplitudes $\alpha_i(k)\chi_{jl}$ divided by six,
+tensored with $I_C/2$. Here $\chi$ is the one-qubit sign matrix.
+Removing a factor $i$ from the last two columns of the flip block
+gives real amplitude arrays
+\[
+ V_0=\begin{pmatrix}1&-1\\-1&1\\1&1\\-1&-1\end{pmatrix},\qquad
+ V_1=\begin{pmatrix}
+ -1&-1&1&-1\\-1&1&1&1\\1&1&-1&-1\\1&-1&-1&1
+ \end{pmatrix}.
+\]
+For input weights $p$, the scalar blocks are
+$V_f^\TT\diag(p)V_f/6$. The first is independent of $u$.
+The second has nonzero spectrum $(1-r,a_+,a_-)/3$ on either
+letter and $(1-r,1,r)/3$ on their mean by taking the weighted
+row Gram matrices. This proves \eqref{eq:rates}.
+
+Let $R$ be the rate \eqref{eq:half} and $g(r)=6(\ln2)R$ at $t=1$.
+Using $a_+a_-=r(1-r)$ yields
+\begin{align*}
+ g'(r)&=\ln 2+\tfrac12\ln\frac{r}{1-r}
+       -\frac{5r-1}{2d_r}\ln\frac{a_+}{a_-},\\
+ g''(r)&=\frac{3-5r}{(1-r)d_r^2}
+        -\frac{2}{d_r^3}\ln\frac{a_+}{a_-}.
+\end{align*}
+Since $\ln(a_+/a_-)=2\operatorname{atanh}(d_r/(1+r))\ge2d_r/(1+r)$,
+we have $g''(r)\le-1/(1-r^2)<0$. The unique maximum in this
+family occurs at $r=1/5$. With $\varphi=(1+\sqrt5)/2$ this gives
+\begin{equation}
+ P(\mathcal F\ot\ER_{2,1/2})\ \ge\
+ \frac{\log_2(5/2)-(4/\sqrt5)\log_2\varphi}{6}
+ =0.0133384009202\ldots .                                             \label{eq:gold}
+\end{equation}
+Here $\ER_{2,1/2}$ is the qubit half-erasure channel. This is about
+$3.935$ times the rate $0.00338974$ of the earlier construction
+\cite[Eq.~(50)]{ugh} as realized with this same erasure helper
+\cite[Eq.~(5.15)]{hirche}. It is an improvement in achievable rate.
+We do not determine the capacity.
+
+\subsection{How much freedom in the letters preserves the optimum?}
+In the basis $\ket j=(I\ot H_2\ot H_2)\ket j_{\rm comp}$, with
+$H_2$ the normalized Hadamard, consider the states
+\begin{align*}
+ \sigma(w)={}&\tfrac{1-r}2(\proj1+\proj2)\\
+       &+\tfrac r2(\proj4+\proj7+w\ket4\bra7+\bar w\ket7\bra4),
+       \qquad |w|\le1 .
+\end{align*}
+Allow any finite prior and any points $w$ in this disk with the
+same $r$. At $t=1$, also optimizing over the common $r$, the
+optimal single-use private information remains \eqref{eq:gold}. This result includes arbitrary mixtures of
+the two signaling states at fixed background weight.
+
+To prove it define $A=(1-r)/(1+r)$, $B=2r/(1+r)$ and
+\begin{align*}
+ f(x)&=\tfrac12((1+x)\ln(1+x)+(1-x)\ln(1-x)),\\
+ F_r(x)&=r f(x)-(1+r)\big[f(\sqrt{A^2+B^2x^2})-f(A)\big].
+\end{align*}
+For a random letter $W$ the rate is
+$R(r)=(\E F_r(|W|)-F_r(|\E W|))/(6\ln2)$.
+Indeed a phase on $C$ removes the argument for each individual
+entropy. At real $w=x\ge0$ the two variable signal weights are
+$r(1\pm x)/2$. The varying receiver probabilities are $r(1\pm x)/6$.
+The second complementary block above has spectrum
+$(1-r)/3$ and $(1+r)(1\pm\sqrt{A^2+B^2x^2})/6$ apart from zeros.
+Apply the entropy formula to the letters and their affine mean.
+
+Differentiating and using
+$\operatorname{atanh}(y)/y=\int_0^1(1-y^2u^2)^{-1}\dd u$ yields
+\begin{align}
+ \frac{F_r''(x)}r&=\int_0^1 (1-w_r(v))
+               \frac{1+x^2v^2}{(1-x^2v^2)^2}\,\dd v,\qquad
+ w_r(v)=\frac{2\,\mathbf1_{\{v\le\sqrt r\}}}
+         {\sqrt{1+((1-r)/(2r))^2v^2}} .                               \label{eq:curv}
+\end{align}
+In the second integral for $F_r'$ use $v=Bu/\sqrt{1-A^2u^2}$.
+For fixed $v$ the weight $w_r(v)$ is nondecreasing in $r$.
+Thus for $r\ge l$ the function $F_r/r-F_l/l$ is concave and
+nonincreasing, since its derivative vanishes at zero. Its radial
+extension is concave by the triangle inequality. Hence
+$R(r)/r\le R(l)/l$ for each distribution.
+Also $F_r''$ can change sign only from negative to positive as
+$x$ increases. Indeed $1-w_r$ is nondecreasing and the ratio of
+the positive kernels in \eqref{eq:curv} at $x_2>x_1$ increases
+in $v$, by differentiation. Weighting by that ratio preserves a
+nonnegative integral, as is seen by subtracting its value at the
+sign change.
+
+At $r=0.28$ we have $F_r''(0)>0$ by interval evaluation. For every
+smaller $r$, $F_r$ is therefore convex and nondecreasing.
+The maximum is attained at opposite equiprobable unit signals,
+which reduces to \eqref{eq:qubit}. For larger $r$ use the intervals
+$[l,u]$ between successive points
+$0.28,0.31,0.36,0.43,0.54,0.75,1$.
+Let $q$ be the zero of $F_l''$ or zero for $l=0.28$. Define $G$
+to be zero up to $q$ and $F_l(x)-F_l(q)-(x-q)F_l'(q)$ afterwards.
+Then $G$ is nonnegative and nondecreasing, and $F_l-G$ is concave
+and nonincreasing. Dropping the nonpositive radial Jensen difference
+of the latter gives $R(r)\le (u/l)G(1)/(6\ln2)$.
+The script \texttt{qubit/extension.py} brackets each zero by
+24 interval bisections and verifies all six bounds below $0.013$.
+This proves optimality within the disk.
+
+\subsection{Coherent letters for the noisy channel}
+One can keep the same helper dimension and change the input in
+the presence of depolarization. In the rotated basis above, let
+$s=\pm1$ be uniform, $z=(1+\mathrm i)/\sqrt2$, $c=brh/(1-r)$
+and $U_s$ have four columns
+\begin{align*}
+ &\ket1+a\ket6+s c z\ket5,\quad
+ \ket2+\mathrm i a\ket5-s c z\ket6,\quad
+ \ket4-\mathrm i b\ket3,\quad \ket7-b\ket0 .
+\end{align*}
+For real parameters $0<r<1$, $0\le h\le1$, $a,b\in\mathbb R$ take
+\[
+ \rho_s=
+ \frac{U_s\big((1-r)I_2\oplus r
+  \begin{pmatrix}1&s h z\\s h\bar z&1\end{pmatrix}\big)U_s^\dagger}
+ {2((1-r)(1+a^2+c^2)+r(1+b^2))}.
+\]
+The middle factor is positive, and the last two columns are
+orthogonal, giving the displayed normalization. In the partial
+trace over $C$ the only sign-dependent entries up to adjoints before
+normalization are those on $\ket{00}\bra{10}$ and $\ket{01}\bra{11}$
+in the rotated $KL$ basis. They are
+$\pm s\bar z((1-r)c-rhb)$, using $\mathrm i z=-\bar z$, and vanish.
+Thus \eqref{eq:half} applies.
+
+At $(r,h,a,b)=(0.04846,0.408,0.26095,0.10777)$ the rate is greater
+than $2.90\,10^{-8}$ at $t=0.97316$. For these fixed letters the
+sign crosses between $0.97315839808$ and $0.97315839809$.
+The rate is nondecreasing in $t$ by receiver and complementary data
+processing. This gives positivity with a qubit helper throughout
+$[0.97315839809,1]$. It does not exclude better letters at lower $t$.
+
+For verification, \texttt{qubit/certify.py} and
+\texttt{qubit/extension.py} build the full isometry, retaining all
+environment coherences. For each density matrix $M$, numerical
+candidate eigenvectors $U$ and diagonal eigenvalues $D$ are tested
+by interval arithmetic. It verifies $\norm D_\infty<2$ and both
+$\norm{M-UDU^\dagger}_\infty,\norm{U^\dagger U-I}_\infty<10^{-45}$
+by the dimension times the maximum entry modulus. The unitary polar
+factor $V$ satisfies
+$\norm{U-V}_\infty\le\norm{U^\dagger U-I}_\infty$ by singular values,
+so $\norm{M-VDV^\dagger}_\infty<10^{-43}$.
+Weyl's inequality bounds the eigenvalues, including repeated ones.
+At zero use positivity and monotonicity of $-x\ln x$ near zero.
+The exact cancellation of the input marginal was established
+algebraically above.

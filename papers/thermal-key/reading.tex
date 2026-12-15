@@ -1,0 +1,150 @@
+\subsection{Complete temperature diagram for the parity data}
+Write $z=X_0/V=u/s$, $r_b=b/V$, and
+\[
+ h_*(t)=\frac{1+1/V}{2x^2},\qquad
+ k_1(t)=\frac1{2t}\ln\frac{V+1}{2\sinh t\,\tanh t}\quad(t>0).
+\]
+Then $B_1=r_b/h_*(t)$, $B_2=z^2/r_b$. Let
+$\kappa_*=\min_{t>0} k_1(t)=0.0762990668808\ldots$.
+When present, write $t_1<t_2$ for the two roots of $B_1=1$,
+and $t_3$ for the unique root of $B_2=1$. With a single crossing
+of the first branch use $t_1$.
+The exact set of inverse temperatures with $\pa>0$ is
+\begin{equation}
+ \begin{array}{c|l}
+ 0\le\kappa\le\kappa_* & (t_3,\infty)\\
+ \kappa_*<\kappa<\kappa_\infty & (t_1,t_2)\ \cup\ (t_3,\infty)\\
+ \kappa\ge\kappa_\infty & (t_1,\infty).
+ \end{array}                                                          \label{eq:windows}
+\end{equation}
+Here the middle line has a nonempty closed interval of zero rate
+even though the state is distillable there.
+
+Indeed $B_1>1$ exactly when $\kappa>k_1(t)$. The numerator
+$2t k_1(t)$ has strictly positive second derivative by the log
+derivative in the proof of Theorem~\ref{th:cold}. It is asymptotic
+to $(s-1)t-\ln2$. Thus the minimum is unique, attained at
+$t_*=2.0159727995\ldots$. The assertion follows by differentiating
+$k_1$, as for $f_0$. The log derivative of $B_2$ is
+\[
+ s(2\coth(st)-\tanh(st))-\tanh t-2\kappa,
+\]
+strictly decreasing to $s-1-2\kappa$. For $\kappa<\kappa_\infty$
+there is one crossing from zero to above one. At equality $B_2$
+increases to $1/2$, and increasing $\kappa$ decreases it pointwise.
+In the middle case $t_2>t_*>2$ and $B_2(t_2)<1$ because
+$B_1B_2=vx^2u^2<1$. This proves the ordering and the diagram.
+On $[t_2,t_3]$ one has $r_b\le h_*(t)<z$ since $t>t_R$.
+Thus $b<X_0$. The following measurement gives an explicit
+two-qubit entangled branch and a positive classical key there.
+
+\subsection{A second readout which fills the entire gap}
+In each laboratory measure the commuting pair $X\otimes X$ and
+$Y\otimes Z$, a four-outcome local projective measurement. Publicly
+compare the $X\otimes X$ signs and discard unequal signs.
+Keep the $Y\otimes Z$ results with Bob's bit flipped.
+Write $K_{\rm sel}$ for the key rate using the retained bits and
+the public signs, per original input, discarding other private data.
+Equivalently, use the $X\otimes X$ result $i$ to select
+$\{e_i,o_i\}$ in each lab, where
+$(e_0,e_1,o_0,o_1)=(\Phi^+,\Psi^-,\Psi^+,\Phi^-)$. On this
+subspace $Y\otimes Z$ is the logical $Y$. These operations use no
+quantum memory between copies.
+
+For either common label, \eqref{eq:gibbs} gives the same two-qubit
+state before the final measurement. Its matrix and total acceptance
+probability are
+\[
+ \frac{1}{2(V+b)}
+ \begin{pmatrix}
+ V&0&0&X_0\\
+ 0&b&y&0\\
+ 0&y&b&0\\
+ X_0&0&0&V
+ \end{pmatrix},\qquad
+ p_{\rm sel}=\frac{V+b}{D}.
+\]
+At $b<X_0$ this is NPT and hence distillable \cite{two}. Its Bell
+probabilities in the order $\Phi^+,\Phi^-,\Psi^+,\Psi^-$ are
+\[
+ (a,c,e,f)=\frac{(1+z,1-z,r_b(1+x),r_b(1-x))}{2(1+r_b)} .
+\]
+For the corrected outcomes, $\Phi^+,\Psi^-$ agree. The match and
+mismatch flags are orthogonal at Eve and the overlaps are the
+absolute differences of the two conditional Bell weights, as can
+be seen by purifying in the Bell basis. Thus
+\[
+ \widehat q=a+f,\qquad \widehat x=\frac{|a-f|}{a+f},\qquad
+ \widehat u=\frac{|e-c|}{e+c}.
+\]
+The rate in \eqref{eq:Y} with these parameters, $v=1$ and the
+additional factor $p_{\rm sel}$ is achievable. The public label
+may be included at Eve. Conditional states are purifications of
+the same projected density operator and are related by an isometry.
+The exact positivity test is
+\begin{equation}
+ 2(a^2+f^2)>a+f\quad\text{or}\quad 2(c^2+e^2)>c+e ,                      \label{eq:select}
+\end{equation}
+by the preceding arbitrary-discussion criterion applied in the
+two orientations.
+
+\begin{theorem}\label{th:union}
+There is a sharp universal threshold for choosing between these
+two readouts. With
+$t_\dagger=1.7457015508\ldots$ defined below,
+\[
+ \big[\ \max(\pa,K_{\rm sel})>0\ \text{for every }\kappa\ge0\ \big]
+ \quad\Longleftrightarrow\quad t>t_\dagger .
+\]
+At $t\ge2$, choosing by the rule $r_b\ge0.64$ for parity and
+$r_b<0.64$ for the second readout, $n=64$ in both cases, guarantees
+more than $4.49\,10^{-6}$ bits per input for every $\kappa\ge0$.
+\end{theorem}
+
+\begin{proof}
+The first inequality of \eqref{eq:select} is equivalent to
+\[
+ M(t,r_b):=(1+z)(z-r_b)-r_b(1-x)(1+r_b x)>0 .
+\]
+This decreases in $r_b$. Unless parity alone works via $B_1>1$,
+one has $r_b\le h_*(t)$. At $t=t_R$, $h_*=z$ and $M(t,h_*)<0$.
+Thereafter $z$ increases, $h_*$ decreases and
+$(1-x)(1+h_*x)$ decreases since $x>1/2$.
+Consequently $M(t,h_*(t))$ increases strictly to a positive limit.
+Its unique zero above $t_R$ defines $t_\dagger$. This proves
+sufficiency and gives positive key on every gap in \eqref{eq:windows}.
+
+For sharpness we can choose any $r_b\ge\cosh(t)/V$ at $t>0$.
+For $0<t\le t_R$ choose $\max(\cosh(t)/V,z)$. This is at most one
+and at most $h_*$, using $\kappa_*>0$ and $z/h_*\le1$.
+Then $B_2\le z<1$ and each Bell weight is at most $1/2$.
+For $t_R<t\le t_\dagger$ choose $r_b=h_*<z<1$. Here $B_1=1$,
+$B_2<1$, $M\le0$ and $c,e\le1/2$ so both tests fail.
+At $t=0$ the state is maximally mixed.
+
+For the quantitative claim let $Q_n(q)=1/(1+((1-q)/q)^n)$ and use
+the lower bound
+\[
+ \frac{2q-1}{n}\big[Q_n(q)d(x^n)-h_2(1-Q_n(q))\big]
+\]
+where the bracket is positive. It increases in both $q>1/2$ and
+$x\ge0$. For parity use their lower bounds at $t=2,r_b=0.64$.
+For the alternative, at that same point one obtains lower bounds
+$a_0,p_0$ for $a,p_{\rm sel}$ and an upper bound $f_0'$ for $f$,
+by monotonicity of $z,x,V$. Subdivide $[0,f_0']$ into 128 equal
+parts $[l,h]$. On each use $q\ge a_0+l$,
+$x_{\rm eff}\ge(a_0-h)/(a_0+h)$ and multiply by $p_0$.
+The interval checks in \texttt{switches.py} give respectively
+$4.49193\,10^{-6}$ and $4.62054\,10^{-6}$ as strict lower bounds.
+\end{proof}
+
+For example, at $\kappa=0.119$, the three crossings are
+$1.3940287119\ldots$, $3.8793636854\ldots$ and $3.9359755870\ldots$.
+On the entire interval $[3.879,3.936]$ the second readout with $n=8$
+gives more than $0.00630$ bits per input by subdivision into 570
+intervals of length $10^{-4}$. At $t=3.9$ the rate is
+$0.0065047294\ldots$. At $\kappa=0.16$ the zero gap is narrower,
+from $7.3565344713\ldots$ to $7.3571954279\ldots$.
+The loss and recovery concern what can be extracted from a specific
+measurement record. They do not imply a vanishing unrestricted
+$K_D$ in either gap.

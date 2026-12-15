@@ -1,0 +1,121 @@
+\section{Constructing a measurement from rational tables}\label{sec:tables}
+A table with parameters $(m,d,\lambda)$, $0<\lambda<d$, consists
+of sector-scalar data operators $T_h,K_{h,A},K_{h,B},K_{h,C}$.
+We permit an additional announcement $*$ with $P_*=0$.
+All four families must be positive before and after each partial
+transpose. For every laboratory $V$ require
+\begin{align}
+ \sum_h T_h=I,\qquad \sum_h K_{h,V}=(d-\lambda)I,\qquad
+ d T_h&\succeq P_h,\nonumber\\
+ K_{h,V}^{\Gamma_V}&\succeq |(P_h-\lambda T_h)^{\Gamma_V}| .             \label{eq:tables}
+\end{align}
+The absolute value is taken in a common eigenbasis.
+For $d\ge2$, the conditions with $\lambda=1$ are also necessary
+after the averaging of Section~\ref{sec:lower}. Indeed take $T_h$
+as there and $K_{h,V}=(d-1)C_{h,V}$. The positive operator
+$dT_h-P_h$ is the partial trace of the compression of $E_h$ to
+the equal-index subspace orthogonal to $\gh$. The other
+inequalities are \eqref{eq:necessary} in commuting tables.
+For the sufficiency argument we allow more general parameters.
+If $\lambda\ge1$, adding $(\lambda-1)T_h$ to each $K_{h,V}$
+reduces the parameter to one by the triangle inequality.
+Adding $(d'-d)T_h$ to each $K_{h,V}$ allows any $d'\ge d$.
+
+\subsection{Measurement and product rule}
+At $\lambda=1$ put $B_h=(dT_h-P_h)/(d-1)$ and
+$C_{h,V}=K_{h,V}/(d-1)$. These are complete positive families.
+On the resource let $\Pi_=$ project onto the span of triples
+with all indices equal, $\Pi_V$ onto those where only index $V$
+differs, and $\Pi_o$ onto triples of distinct indices.
+With $G=\proj{g_d}$ define
+\begin{equation}
+ E_h=P_h\ot G+B_h\ot(\Pi_=-G)+
+ \sum_{V=A,B,C}C_{h,V}\ot\Pi_V+\one_{\{h=*\}} I\ot\Pi_o.               \label{eq:effects}
+\end{equation}
+The effects are positive and complete by direct sum. Their
+compressions are $P_h$, and $*$ has zero probability and can be
+merged with any ordinary announcement. On transposing all of $A$,
+the diagonal at equal triples becomes $T_h^{\ga}$.
+The coherences on those triples move to pairs $\ket{jii},\ket{ijj}$
+with $i\ne j$. Their symmetric and antisymmetric combinations give
+the two operators
+$[K_{h,A}^{\ga}\pm(P_h-T_h)^{\ga}]/(d-1)$.
+The remaining blocks stay positive. This proves PPT on all cuts.
+
+Two tables give one with parameters
+$(m_1+m_2,d_1d_2,\lambda_1\lambda_2)$.
+For each pair of announcements and each cut set
+\[
+ T=T_1\ot T_2,\qquad
+ K=K_1\ot K_2+\lambda_1 T_1\ot K_2+\lambda_2 K_1\ot T_2 .
+\]
+Positivity and sums follow by multiplication. To see the last
+condition of \eqref{eq:tables}, expand $P_1\ot P_2$ using
+$P_i=(P_i-\lambda_i T_i)+\lambda_i T_i$, subtract
+$\lambda_1\lambda_2 T_1\ot T_2$, and use the triangle inequality.
+All announcements involving $*$ can be merged into a single
+auxiliary outcome.
+
+\subsection{What the certificates encode}
+For each edge the index $(u,a,b)$ records the number $u$ of
+announced singlets, the number $a$ of input singlets among their
+positions and the number $b$ among the remaining positions.
+In a transposed edge count $\Phi$ instead of input singlets.
+There are $k=\binom{m+3}{3}$ such indices, numbered from zero in
+lexicographic order for $0\le u\le m$, $0\le a\le u$,
+$0\le b\le m-u$. This exploits simultaneous permutations of input
+and announcement within each edge. In the ordinary representation
+the three indices specify the eigenvalue on the data.
+
+The files are JSON compressed with XZ. Field \texttt{den} gives a
+common positive denominator and \texttt{T}, \texttt{K} list integer
+numerators. For $T$ enumerate $0\le i\le j\le l<k$ lexicographically.
+For $K$ at $A$ enumerate $0\le i<k$, $0\le j\le l<k$.
+Extend by symmetry of all three edges for $T$, and by symmetry of
+the two incident edges for $K$. Obtain the other laboratories'
+tables by permuting both the edges and announcements. The auxiliary
+outcome is the residual obtained from the required sums. All
+positivity and transpose tests include these residuals.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+File & $m$ & $d$ & $\lambda$ & entries of $T$ & entries of $K$\\
+\midrule
+\texttt{ppt\_1.json.xz}&1&5&1&20&40\\
+\texttt{ppt\_2.json.xz}&2&17&1&220&550\\
+\texttt{ppt\_3.json.xz}&3&65&1&1\,540&4\,200\\
+\texttt{ppt\_4.json.xz}&4&257&1&7\,770&22\,050\\
+\texttt{aux\_4.json.xz}&4&256&$1/2$&7\,770&22\,050\\
+\texttt{aux\_5.json.xz}&5&1\,024&2&30\,856&89\,376\\
+\texttt{ppt\_6.json.xz}&6&4\,096&1&102\,340&299\,880\\
+\texttt{ppt\_7.json.xz}&7&16\,384&1&295\,240&871\,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an input with $l$ singlets or $\Phi$ positions the multiplicity
+of an index in the sum over announcements is
+\[
+ W_{l,(u,a,b)}=\one_{\{a+b=l\}}\binom la\binom{m-l}{u-a}.
+\]
+The ideal projector on an edge has table
+$\one_{\{a=u,b=0\}}$. The change of representation is $L/2^m$,
+preserving $u$, where
+\[
+ L_{(u,a,b),(u,c,e)}
+ =[z^c](3-z)^a(1+z)^{u-a}\,
+ [z^e](3-z)^b(1+z)^{m-u-b}.
+\]
+This is obtained by multiplying the rows of $2M_1$ and grouping by
+counts. Transposing $A$ acts on the $Y,Z$ axes, transposing $B$ on
+$X,Y$ and transposing $C$ on $X,Z$. Summing announcements acts
+by $W^{\ot3}$.
+
+The companion verifier checks \eqref{eq:tables} with exact integers
+using these formulas. The certificates directly handle $m=1$
+through $7$. For $m=9$ multiply the two auxiliary tables. Their
+parameters $1/2$ and $2$ give a unit factor at the product dimension.
+The four-copy auxiliary table alone does not implement a measurement
+at $d=256$. For $m=8$ an additional correction is needed.

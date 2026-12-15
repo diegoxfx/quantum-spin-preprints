@@ -1,0 +1,171 @@
+\section{A sharp bound with repeated local actions}\label{sec:repeat}
+Here $m=n=1$, $k=0$ and the weights are equal. A turn is a local
+instrument at a single site. Classical processing, storing a local
+environment, and output unitaries conditioned on the transcript are free.
+A new local readout used to make a decision counts as a turn. Independent
+simultaneous operations can be put in either order.
+
+\begin{theorem}\label{thm:repeat}
+At full visibility the optimal probability of a perfect answer is $1/4$
+if, on each path, at most one site acts more than once. There is no
+common bound on its number of turns. The order and the identity of that
+site can depend on the path. The result holds for conversion as well as
+discrimination and for limiting protocols with $F\to1$.
+In particular, an improvement with an exact finite protocol requires
+a positive contribution from paths with at least six turns and at
+least two sites acting more than once.
+\end{theorem}
+
+\subsection{What an exact outcome fixes}
+Use the reference law of Section~\ref{sec:gap}. Do not refine a
+discarded environment into extra turns. Instead, keep it locally, using
+one linear map per local outcome with an environment register for its
+Kraus index. For discrimination, insert the local reference pairs as in
+Lemma~\ref{lem:op}. Thus in either problem a terminal map at site $i$
+goes from the four-dimensional resource space to a qubit and a local
+environment. No extra readout is required. In the reference construction
+the accumulated effect on the resource is the partial trace of the
+effect on resource and signal over the signal, divided by two, before
+trace normalization. An unvisited site has effect $I_4$.
+The effects $E_i$ have trace four, their tensor product is a martingale,
+and subsequent effects have support contained in the previous support.
+Final Pauli corrections preserve these facts.
+
+On an exact nonzero successful outcome the purified output factors
+as $Y$ times an environment vector. In fact each local map has rank
+two. To see this, fix $i$ and project the other three environments onto
+product bras leaving a nonzero vector at the remaining environment.
+A further projection there can be made with nonzero output. The resulting
+four qubit maps have invertible blocks by Lemma~\ref{lem:leaf}.
+Before applying the map at $i$, the four columns on the other three
+sites are independent by the direct-sum argument in
+Corollary~\ref{cor:oneturn}. Thus the rank of the unprojected map at
+$i$ equals the Schmidt rank of its output across $i$ versus the other
+three after the three projections, namely two. Its image is the output
+qubit tensored with one local vector. After local isometries we may
+therefore write each map as $K_i=[A_i,B_i]$ with invertible blocks.
+
+Define $T_i=A_i^{-1}B_i$ and $d_i=\sqrt{|\det A_i\det B_i|}$.
+A rank-two accumulated effect on a path to such a leaf has the same
+support as at the leaf. It already determines $T_i$, since the kernel
+is exactly $\{(-T_i x,x):x\in\C^2\}$. We call such a site fixed. We have
+\begin{equation}\label{eq:ring}
+ T_A T_D^{\mathsf T} T_C T_B^{\mathsf T}=-I_2,\qquad
+ 2h=\prod_i d_i,\qquad d_i\le \Tr E_i/4=1 .
+\end{equation}
+Indeed put $M=A_A A_B^{\mathsf T}$, $N=A_C A_D^{\mathsf T}$,
+$R=B_A B_D^{\mathsf T}$, $S=B_C B_B^{\mathsf T}$.
+Up to an overall phase $N=\sqrt{2h}\, M^{-\mathsf T}$ and
+$S=\sqrt{2h}\, R^{-\mathsf T}$. The contraction with $x$ and
+$JM^{\mathsf T}x$ in Lemma~\ref{lem:leaf} shows that $R=zMJ$ for a
+nonzero scalar $z$ (two invertible matrices giving the same projective
+map are proportional). Thus $R N^{-1} S M^{-1}=-I_2$. Conjugating
+by $A_A$ gives the first identity. Taking determinants and applying
+the arithmetic--geometric mean inequality gives the other statements.
+
+\subsection{Two conditional tests}
+Suppose two sites are fixed at a stopping node and one of the other
+two still has effect $I_4$. We prove that the conditional expectation
+of $h$ is at most $1/4$, even if the remaining operation is an arbitrary
+complete separable instrument. Under the reference law the conditional
+mean of the product of terminal effects equals its value at the node,
+also for a separable continuation by completeness and trace normalization.
+We use a test linear on the tensor product and nonnegative on product
+effects. It will have conditional mean four and value at least $16h$
+on exact successful leaves. Reflections and rotations of the square, with a
+global exchange of flag names when necessary, reduce the proof to
+the following two configurations. Write $\operatorname{vec}(Z)=
+\sum_{ab}Z_{ab}\ket{a,b}$, and use the unitary polar factor of each
+invertible matrix.
+
+\paragraph{Adjacent remaining sites $A,D$.}
+Set $Q=(T_C T_B^{\mathsf T})^{-1}$ and let $U$ be its polar factor.
+Use the test
+\[
+ \bra w E_A\otimes E_D\ket w,\qquad
+ w=\ket{00}_{\rm flags}\operatorname{vec}(U)
+       -\ket{11}_{\rm flags}\operatorname{vec}(I_2).
+\]
+The two one-site reductions of $\proj w$ equal $I_4$, so the mean is
+four. The omitted fixed sites are evaluated by $\Tr E_i/4$.
+On success the test is
+\[
+ \norm{A_A(U+Q) A_D^{\mathsf T}}_F^2
+ \ \ge\ 2|\det A_A\det A_D|(1+s_1)(1+s_2)
+ \ \ge\ 8d_A d_D ,
+\]
+where $s_1,s_2$ are the singular values of $Q$. We used
+$T_A T_D^{\mathsf T}=-Q$ and $1+s\ge2\sqrt s$.
+
+\paragraph{Opposite remaining sites $A,C$.}
+Let $P=T_D^{\mathsf T}$, $Q=(T_B^{\mathsf T})^{-1}$, with polar
+factors $V,U$, respectively. Now $T_A P T_C=-Q$. Use
+\[
+ \Tr(E_A L E_C L^\dagger),\qquad
+ L=\begin{pmatrix}0&U\\-V&0\end{pmatrix}.
+\]
+This bilinear test is nonnegative on positive factors and has mean
+four since $L$ is unitary. On success its value is
+$\norm{A_A (U-T_A V T_C^{-\dagger}) B_C^\dagger}_F^2$, where
+$Z^{-\dagger}=(Z^\dagger)^{-1}$. Multiplying the middle factor on the
+right by $U^\dagger$ gives
+\[
+ I_2+T_A(VP^\dagger)T_A^\dagger(Q^{-\dagger} U^\dagger).
+\]
+The added term is a product of two positive definite matrices, so
+its eigenvalues are positive. Its determinant is
+$|\det T_A|/|\det T_C|$. The same scalar inequality bounds the
+test below by $8d_A d_C$. Both tests thus dominate $16h$ by
+\eqref{eq:ring}. This proves the conditional bound. If a fixed support
+cannot be written with invertible blocks, no nonzero success is possible.
+
+\subsection{Adaptive choice and closure}
+\begin{proof}[Proof of Theorem~\ref{thm:repeat}]
+Append identity turns at missing sites if necessary. Stop just before
+the last site makes its first visit. On each path there are two sites
+among the first three that never act again. Their effects are unchanged
+after the stop. On any contributing path they have rank two. We need
+not predict their identities. At the stop choose the two among the first
+three with smallest sums of their two smallest eigenvalues, resolving
+ties in a fixed order. If the prefix can succeed these two have rank
+two, since a rank below two precludes success. The conditional tests
+now prove the exact bound. The lower bound is Corollary~\ref{cor:oneturn}.
+The same argument bounds the contribution from paths respecting the
+restriction even if other paths in the tree violate it. Indeed a prefix
+with no two fixed sites contributes zero from the restricted paths,
+and at all other eligible prefixes the test bounds even their total.
+
+For clarity, consider a sequence of trees respecting the restriction
+with $F\to1$. Retain the stopped effects, the last site, the selected
+pair, the terminal maps, the answer bit, and a pair of sites not acting
+after the stop chosen from the first three. All these data range over a
+fixed compact space. In particular a terminal environment can be
+compressed to dimension at most eight by spanning the two qubit
+components of the four columns, preserving effects and the reduced
+output. Pass to a weak limit along a subsequence realizing the upper
+limit of $p$. The error weight has zero integral, hence contributing
+outcomes in the limit are exact. Equalities of the two unchanged
+effects and the inequalities defining the selected pair survive in
+the limit. Moreover, conditional on the stopped effects, the selected
+pair and the last site, the mean terminal tensor product is still the
+stopped product. This follows by testing against each continuous
+function of those prefix data before passing to the limit. Taking
+partial traces gives the same identity site by site. Positivity then
+implies support inclusion almost surely, by testing against the
+projector onto the kernel of the stopped effect.
+
+Consequently a contributing limit outcome has two unchanged rank-two
+effects, and the two selected stopped effects also have rank two by
+the selection inequalities and support inclusion. The tests can be
+constructed \emph{in the limit} from those stopped effects alone.
+Their conditional expectations give the same bound. No continuity
+of a kernel at a rank drop is needed.
+\end{proof}
+
+For $0<\zeta\le1$, the argument of the preceding visibility corollary
+therefore gives the exact response $(2-\zeta)/4$ at maximal confidence
+within this class, also for limits. The unrestricted local optimum
+remains open. Indeed, to improve the exact bound, on some contributing paths
+at least two previously visited sites must have effects of rank at least
+three just before the last first visit, and both must act again
+afterwards. Otherwise the two tests at that stop suffice.

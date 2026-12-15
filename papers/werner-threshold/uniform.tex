@@ -1,0 +1,174 @@
+\section{A dimension-independent threshold by compression}
+
+\begin{theorem}\label{th:uniform}
+There is an absolute constant $K<\infty$ such that the equality of
+Theorem~\ref{th:rate} holds whenever $R\ge K(1+p/s)$, simultaneously
+for all $d\ge3$ and $0<p<1$. Its dependence on $1/(1-p)$ is optimal
+up to absolute factors as $p\uparrow1$.
+\end{theorem}
+We do not evaluate $K$ here. We use the notation in the proof of
+Theorem~\ref{th:rate}, with $t$ below denoting a sector average
+rather than the swap coefficient in \eqref{eq:werner}.
+\begin{proof}
+The key point is a three-dimensional estimate requiring no bound on
+$\Tr Y$ in the hypotheses.
+
+\paragraph{Local geometry.}
+For a unit vector $x$ of one reference and one qubit, choose Schmidt
+coordinates
+$x=\sqrt{1-\ell_x}|a,0\rangle+\sqrt{\ell_x}|b,1\rangle$ with
+$0\le\ell_x\le1/2$. Write $V_x=\operatorname{span}\{x,|a,1\rangle\}$,
+$q_a=(I-|a\rangle\langle a|)\otimes I$ and
+$\chi(x,y)=\langle x,y|C|x,y\rangle$.
+With $x_r,x_q$ the marginals, expansion of the swaps gives
+\[
+ 4\langle x|C|x\rangle=I-x_r\otimes I+I\otimes x_q-|x\rangle\langle x|,
+\]
+where the matrix element on the left leaves the second laboratory.
+In the diagonal Schmidt plane the right side is the projection
+orthogonal to $x$ within that plane. On $|a,1\rangle,|b,0\rangle$
+its eigenvalues are $2\ell_x,2(1-\ell_x)$, and elsewhere at least one.
+Consequently
+\[
+ \chi(x,y)\ge\frac14\|(I-P_{V_x})y\|^2,\qquad
+ \chi(x,y)\ge\frac{\ell_x}{2}(1-|\langle x,y\rangle|^2).
+\]
+Here and below vector norms are Euclidean. In particular
+\[
+ \|q_a y\|\le\sqrt{\ell_x}+2\sqrt{\chi(x,y)},\qquad
+ \|q_a z\|\le\sqrt3\|q_a y\|+2\sqrt{\chi(y,z)}
+\]
+for any unit $z$. The latter follows by projecting onto $V_y$ since
+$\|q_aP_{V_y}\|_{\rm op}^2\le\|q_aP_{V_y}\|_F^2\le3\|q_a y\|^2$
+using the larger Schmidt weight of $y$.
+
+\paragraph{Compactness in dimension three.}
+In this paragraph fix $d=3$ and consider any sequence of PPT
+operators $Y$ with $T/R\preceq Y\preceq T$ with $T$ product and
+\[
+ e=1,\qquad t=\langle T\rangle_C\le1,\qquad u+c\longrightarrow0.
+\]
+We claim $\Tr T$ remains bounded. First, $EYE\to E$.
+Indeed with the previous notation, $G_{00}\succeq0$,
+$\Tr[(I-Q)G_{00}]=(d^2-1)u/4$ and
+$\Tr QG_{00}=dV/2+(d+1)u/4\to d/2$. Thus
+$\sum H_{jj}-X=2G_{00}^{\Gamma_{\rm ref}}\to F_d$.
+The compression of $\sum H_{jj}$ to $P_-$ tends to zero by positivity
+and its trace $3mc$ there. This establishes the claim about $EYE$.
+
+Suppose to the contrary that along a subsequence
+$T=W A\otimes B$, where $A,B$ are states and $W=\Tr T\to\infty$.
+Choose convergent local eigenbases along a further subsequence.
+Let $x,y$ be principal unit eigenvectors of $A,B$ with eigenvalues
+$\alpha,\beta\ge1/6$. Since $\Tr CT\le9$,
+\[
+ \chi(x,y)=O(W^{-1}),\quad
+ \chi(A,y)=O(W^{-1}),\quad\chi(x,B)=O(W^{-1})
+\]
+using linear extension to states. Consider the two possible limits.
+
+If $\ell_x$ has positive limit then $x,y$ have the same entangled
+limit $x_0$ up to phase. The second local inequality and orthogonality
+give $1-\alpha,1-\beta=O(W^{-1})$. Hence outside the principal
+pair the trace of $T$ is bounded, and on the subspace with both
+factors orthogonal to the corresponding principal vectors it tends
+to zero. If $\Tr Y$ diverged along a subsequence, $Y/\Tr Y$ would
+converge to the projection on $x_0\otimes x_0$, which has positive
+$E$ mass $\ell_{x_0}(1-\ell_{x_0})$, contradicting $\Tr EY=m$.
+Thus $Y$ has a convergent subsequence with limit $Y_0$ supported on
+$x_0\otimes\mathcal H+\mathcal H\otimes x_0$, where
+$\mathcal H=\mathbb C^3\otimes\mathbb C^2$.
+PPT forces all matrix elements between
+$x_0\otimes x_0^\perp$ and $x_0^\perp\otimes x_0$ to vanish,
+since in local bases starting at $x_0$ partial transposition
+moves those elements to rows or columns of zero diagonal.
+The projector $C$ annihilates the principal pair and is strictly
+positive in compression to either of these two arms, by the second
+local inequality. Thus $\Tr CY_0=0$ forces $Y_0$ to live on the
+principal pair alone, impossible since $EY_0E=E$ has rank three.
+
+It remains that $\ell_x\to0$. Allow the Schmidt coordinates to vary
+with the sequence. The estimates on $q_a$ and the bounds on $\chi$
+imply
+\[
+ \Tr q_a A,\ \Tr q_a B,\ \|q_a y\|^2=O(\ell_x+W^{-1}).
+\]
+After extracting a subsequence, either $W\ell_x$ remains bounded
+or it tends to infinity. In the first case
+$\Tr[(q_a\otimes q_a)T]=O(W^{-1})$.
+In the second case $|\langle x,y\rangle|\to1$ and
+$\ell_y/\ell_x\to1$. To see the latter, write
+$P_{V_x}y=b_0x+b_1|a,1\rangle$. Its two Schmidt singular values
+have product $|b_0|^2\sqrt{\ell_x(1-\ell_x)}$, by the determinant
+in the indicated coordinates, and the larger tends to one.
+The omitted vector has norm $O(W^{-1/2})=o(\sqrt{\ell_x})$,
+which bounds the change of each singular value.
+The second local inequality on eigenvectors orthogonal to $x,y$
+now yields $1-\alpha,1-\beta=O((W\ell_x)^{-1})$.
+Let $A_1=A-\alpha|x\rangle\langle x|$,
+$B_1=B-\beta|y\rangle\langle y|$. Applying the same estimates
+on $q_a$ to these subnormalized states gives
+\[
+ \Tr q_a A_1=O((1-\alpha)\|q_a y\|^2+\chi(A_1,y))=O(W^{-1}),
+ \quad
+ \Tr q_a B_1=O((1-\beta)\ell_x+\chi(x,B_1))=O(W^{-1}).
+\]
+Consequently all terms except the principal pair contribute
+$o(1)$ to $\Tr[(q_a\otimes q_a)T]$ in this second case.
+Take the rank-one projection $E_a$ on the antisymmetric reference
+line of $a^\perp$ tensored with the qubit singlet. It is dominated
+by both $E$ and $q_a\otimes q_a$. For the principal pair,
+$\|E_a(x\otimes y)\|^2=O(\ell_x/W)$ since $q_a x$ lies along
+$|b,1\rangle$ with norm $\sqrt{\ell_x}$ and $y$ has squared mass
+$O(W^{-1})$ outside the reference plane of $a,b$ by the first
+local inequality. In either case $\Tr E_a T=o(1)$, contradicting
+$EYE\to E$ and $Y\preceq T$. This proves compactness.
+
+\paragraph{Homogeneous comparison and averaging.}
+There are absolute $K_1,R_1$ such that for every dimension-three
+pair $Y,T$ as above, now allowing any $e$, and $R\ge R_1$,
+\[
+ e-t\le K_1(u+r),\qquad
+ t=\langle T\rangle_C,\qquad r=c-t/R .
+\]
+Otherwise take $R\to\infty$ and violations with $K_1\to\infty$.
+Normalize $e=1$, so $t<1$, $u+r=o(1)$ and $c=o(1)$.
+Compactness bounds $\Tr Y\le\Tr T=O(1)$ along this sequence.
+The block estimate of the preceding proof, replacing $10m$ by
+the actual upper bound on $\Tr Y$, gives
+$\eta^2=O(u+B^2)=o(1)$ since $B^2=O(c+R^{-2})$.
+The logarithm argument now gives $Z=T$ eventually and
+$1-t+h^2/9\le25\eta^2$. The improved bound
+$B^2=O(r+h^2/R^2)$ then gives $1-t=O(u+r)$ by absorption,
+a contradiction.
+
+For general $d$, compress both references by a common Haar
+isometry from $\mathbb C^3$ to $\mathbb C^d$, leaving the qubits
+unchanged. This preserves the two product inequalities and PPT. The
+averaged per-vector sector weights of the compressed pair equal
+the original ones, since averaging over common reference unitaries
+replaces each reference sector by its scalar average and compression
+then restricts the same swaps to dimension three. Hence the linear
+bound $e-t\le K_1(u+r)$ holds unchanged in all dimensions.
+In the normalization $e=1$ any branch competing with matching
+satisfies $R(r+\lambda u)\le1-t$ for $R\ge6$.
+Since $\lambda^{-1}\le6p/s$, choosing $R\ge K(1+p/s)$ for a
+sufficiently large absolute $K$ forces $r=u=0$ and $t=1$.
+This yields $c=1/R$ and $w=0$, as claimed.
+
+\paragraph{Sharp order in $p$.}
+For comparison, without a helper, project both inputs onto a
+common two-dimensional subspace. The antisymmetric and symmetric
+multiplicities there are one and three, so the conditional singlet
+fidelity is $v/(v+3ks)$. The identity
+\[
+ (v-3ks)D_\infty-p(v+3ks)=-3s(3k-1)(v+ks)/2
+\]
+shows that this fidelity beats the matching value for
+$R\ge3+4/d$ precisely when $R<4p/[s(3k-1)]-1$.
+Thus the infimum of budgets beyond which the large-ratio matching
+formula always holds is of order $(1-p)^{-1}$ as $p\uparrow1$,
+uniformly in $d\ge3$. In particular the stated normalization of
+$K$ requires $K\ge8$, by taking $d=3$ and $p\uparrow1$.
+
+\end{proof}

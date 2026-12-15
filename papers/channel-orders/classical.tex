@@ -1,0 +1,72 @@
+\subsection{When both channels are classical}
+The following positive result locates one boundary of the
+counterexample. For classical channels the ordinary less-noisy order
+can be tested using $\chi^2$ with scalar priors \cite{mp}. Quantum
+references give the matrix weights used below. The proof adapts
+\cite[Appendix~A.1]{hirche}.
+
+\begin{prop}\label{prop:classical}
+Let $P,Q$ be stochastic matrices with rows $p_i,q_i$ on the same
+input labels, and $m$ the number of outputs of $Q$. The following
+are equivalent:
+\begin{enumerate}[label={\rm(\alph*)}]
+\item $P$ dominates $Q$ in measured $\chi^2$ with a reference of
+dimension $m$.
+\item There exists a real matrix $F$ satisfying
+\[
+ PF=Q,\qquad
+ F^{\mathsf T}\diag(p_i)F\preceq\diag(q_i)\quad\text{for each }i .
+\]
+\item A complete variance-dominating signed lift exists.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Discard impossible outputs. The case $m=1$ is immediate.
+Use a faithful input $\sigma$ with reference and define
+\[
+ q_P(D)=\sup_{X=X^\dagger}
+       \{2\Tr P_R(D)X-\Tr P_R(\sigma)X^2\}.
+\]
+Condition (a) gives $q_P(D)\ge q_Q(D)$ for every traceless
+Hermitian direction by perturbation, and then all Hermitian
+directions by adding a multiple of $\sigma$, which changes both
+sides identically. Rescaling $\sigma$ is allowed.
+
+For any target observable $Y$ there exists $X$ satisfying
+$P_R^\dagger X=Q_R^\dagger Y$ with
+$\Tr P_R(\sigma)X^2\le\Tr Q_R(\sigma)Y^2$. Indeed the inequality
+gives kernel inclusion, hence feasibility. The least cost by
+quadratic duality is $\sup_D(2\Tr Q_R(D)Y-q_P(D))$, bounded above
+by replacing $q_P$ by $q_Q$. Dephase $X$ on the classical output.
+
+Use reference labels $0,\ldots,m-1$ and let
+$Y_j=\ket0\bra j+\ket j\bra0$ for $1\le j<m$, $Y_m=0$.
+Use unnormalized input blocks $\sigma_i=\diag(\epsilon,W_i)$
+where $W_i$ are positive definite real symmetric matrices of size
+$m-1$. At each output $a$ of $P$, put $F'_{aj}=\Re\la0|X_a|j\ra$.
+Then $PF'=Q'$ for the first $m-1$ columns of $Q$. Retaining just
+this row and its real part in the cost of $X$ gives
+\[
+ \sum_i\Tr W_i\left((F')^{\mathsf T}\diag(p_i)F'-
+              \diag(q_i')\right)\le\epsilon\sum_{i,j<m}q_i(j),
+\]
+where the sum on the right ranges over all inputs and $1\le j<m$.
+The infimum over $PF'=Q'$ is nonpositive as $\epsilon\downarrow0$.
+Approximate semidefinite weights by $W_i+\eta I$ to obtain the
+same conclusion, since the added quadratic term is nonnegative.
+
+Apply minimax \cite{sion} with the compact convex set of positive
+semidefinite weights of total trace one. The infimum of the maximum
+is nonpositive and is attained since the maximum bounds the
+coercive cost of using equal scalar weights. Testing rank-one weights
+on a single input gives the inequalities in (b) on the first $m-1$
+columns. Complete the last column by making the row sums one.
+The full defect matrix annihilates the all-ones vector since $PF=Q$.
+Its compression just proved therefore implies (b).
+
+Finally, dephase any target observable and apply $F$ to the list of
+diagonal blocks. Means match and (b) gives \eqref{eq:lift} on
+testing the vectors $Y_j\ket v$ for each pure reference vector $v$.
+Off-diagonal blocks of the target score add only nonnegative costs.
+This proves (c), which immediately implies (a).
+\end{proof}

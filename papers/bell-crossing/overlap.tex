@@ -1,0 +1,227 @@
+\section{Partially distinguishable local flags}\label{sec:overlap}
+We now change the \emph{pure input} in the one-pair problem without
+extra GHZ states. At each site let $f_{i0},f_{i1}$ be two known unit
+vectors, including their phases. Write
+\[
+ F_s=\bigotimes_i f_{is},\quad c=\la F_0|F_1\ra,\quad
+ r=|c|,\quad x=\Re c,\quad y=\Im c,\qquad
+ \psi_z=(F_0 W_++z F_1 W_-)/\sqrt2 .
+\]
+For $|z|=1$, $\norm{\psi_z}^2=1+\Re(zc)/2$ since
+$\la W_+|W_-\ra=1/2$. Use the normalized input
+$\psi_1/\sqrt{1+x/2}$. A relative phase in its preparation can be
+included in $F_1$. A site has no local flag information if its two
+vectors are collinear. No phase is lost to an environment in this model.
+It differs from \eqref{eq:dephase} even when a flag becomes unreadable.
+
+\begin{theorem}\label{th:overlap}
+Let $p_{\rm L},p_{\rm S}$ be the suprema of the probabilities of exact
+conversion to $Y$ by LOCC and SEP, respectively. Equivalently these are
+the probabilities of answering with no error, by Lemma~\ref{lem:op}.
+Put
+\begin{equation}\label{eq:pflag}
+ p_f=
+ \begin{cases}
+ (1-r^2)/[2(1+x)(2+x)] & c\ne-1,\\
+ 1& c=-1 .
+ \end{cases}
+\end{equation}
+There is a finite local protocol achieving $p_f$. If at least two
+sites have no local flag information, adjacent or opposite, then
+$p_{\rm L}=p_{\rm S}=p_f$. For arbitrary flags,
+\begin{equation}\label{eq:factor3}
+ p_f\le p_{\rm L}\le p_{\rm S}\le 3p_f .
+\end{equation}
+The factor can be replaced by two for $x=0$.
+Every SEP upper bound here also holds in the LOCC closure.
+\end{theorem}
+
+For example, with two collinear pairs the three overlaps $c=1/2,i/2,-1/2$
+give optima $1/10,3/16,1/2$. Along $c=-r$ the probability $p_f$
+tends to one as $r\uparrow1$. At any fixed phase other than $\pi$
+the unrestricted optimum instead vanishes to first order in $1-r$.
+With $r=1$ the optimum is zero except at $c=-1$. This discontinuity
+concerns exact conversion. No uniform assertion about small errors
+for varying inputs is intended.
+
+\subsection{A protocol on the flags}
+The identity
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{bc}=J_{ac}J_{bd}$
+shows that $W_+-W_-$ is a unit product of two diagonal singlets.
+Fixed local unitaries convert it to $Y$. This gives the result at
+$c=-1$. For $r<1$ work on the two-dimensional span of the flags.
+Accept the line perpendicular to $F_0+F_1$. Its squared projection
+on $F_0$ is
+\[
+ 1-\frac{|1+c|^2}{2(1+x)}=\frac{1-r^2}{2(1+x)} .
+\]
+The accepted amplitudes on $F_0,F_1$ are opposite. Dividing by
+$2+x$ gives \eqref{eq:pflag}. This is optimal among tests on the
+flags required to leave the data proportional to $W_+-W_-$ on success.
+Indeed the positive accepting effect must annihilate $F_0+F_1$
+and is bounded by identity. For $r=1$, $c\ne-1$ this test never accepts.
+
+To realize the projection on this span, distinguish its two orthogonal
+directions locally as in Walgate et al.~\cite{walgate}. Here is a
+short implementation. Each local span has dimension at most two.
+For two orthogonal vectors the partial trace of their outer product
+onto the first qubit is traceless. Choose a Bloch axis perpendicular
+to both the real and imaginary parts of its Pauli coefficient vector.
+In this basis both diagonal entries vanish. Each announced result
+therefore leaves orthogonal conditional vectors on the other sites.
+Recurse, skipping one-dimensional sites and deciding directly if
+one vector has vanished. Perfect distinction implies that the
+accepting effect on the original span is the desired projector,
+since it kills the rejected direction and is identity on the
+accepted direction. In particular each accepting Kraus map kills
+$F_0+F_1$, as needed for the coherent input.
+
+\subsection{A complex version of the two-path test}
+For analysis only, compose each product map on the right with the
+local matrix $[f_{i0}\otimes I,f_{i1}\otimes I]$.
+This describes a given input and entails no probabilistic preparation
+step. Completeness now starts with these four Gram matrices.
+Thus initially $P_0=P_1=1$, $C=c/2$, and the total success
+weight on $\psi_1$ is $p'=(1+x/2)p$. The successful maps still obey
+\eqref{eq:ring} and \eqref{eq:qsym}, which use only the output
+equation on the coherent sum. We can refine success to product
+maps to qubits by discarding local auxiliary outputs in bases.
+Purity forces each nonzero success to have the same target.
+
+In fact at any node of \eqref{eq:twopath}, with
+$b=\sqrt{w(Z_1)w(Z_2)}$, one has for every real $t$
+\begin{equation}\label{eq:twocomplex}
+ 4\E(h\mid v)\le (1+t^2)b-2\Re\big((1-it)^2 C\big).
+\end{equation}
+Use the original orientation of $C$, replacing $t$ by $-t$ in the
+test if relabeling conjugates $C$. To prove the claim multiply the two
+reciprocally weighted components of the difference in the proof of
+\eqref{eq:twopath} by $\alpha=1+it$ and $\beta=1-it$, respectively.
+The determinant estimate on success persists. For adjacent sites
+each positive eigenvalue $s$ in the estimate gives
+$|\alpha u+\beta s/u|\ge u+s/u$ for $u>0$.
+For opposite sites the middle matrix after right multiplication is
+$\alpha H+\beta G$ with $H,G$ positive definite including the weights.
+Its determinant modulus is at least $\det(H+G)$ by factoring out
+$(H+G)^{1/2}$ on both sides and using $|\det(I+itD)|\ge1$
+for Hermitian $D$. The squared norm remains a positive multilinear
+test of the effects. At the prefix the diagonal costs acquire the
+factor $1+t^2$ and the cross product acquires $\bar\alpha\beta$.
+Balancing the costs gives \eqref{eq:twocomplex}. At a zero-contribution
+node the same expression is nonnegative by $b\ge2|C|$.
+
+In particular, if $b+2\Re C>0$ the minimized right hand side is
+\[
+ \frac{b^2-4|C|^2}{b+2\Re C}.
+\]
+For two collinear pairs of local flags two sites are already fixed at
+the root. The other sites' column blocks are isometries, and the fixed
+blocks are unitaries after compression. Thus each $Z_j$ has two unit
+singular values and $b=1$. We obtain
+\[
+ 4p'\le 1-x+(1+x)t^2-2ty .
+\]
+Taking $t=y/(1+x)$ proves the claimed optimum for $c\ne-1$.
+The argument allows a complete separable instrument right from the
+root. In fixed input and output dimensions separable instruments with
+the two coarse outcomes are closed, by compactness of the normalized
+separable Choi matrices. This also justifies the closure assertions.
+
+The same argument works for arbitrary flags when all four edges
+have equal singular values at a stop as in Proposition~\ref{prop:imbalance},
+including terminal failures. Indeed $b\le\sqrt{P_0P_1}$ at every
+stopped node. Average \eqref{eq:twocomplex} with a common $t$ and use
+$\E C=c/2$, $\E\sqrt{P_0P_1}\le1$. The local flag protocol satisfies
+this condition, since each local block then acts as an isometry
+times a scalar on the data before the final corrections.
+
+\subsection{A test input with a different phase}
+Here is an upper bound requiring no fixed sites. Suppose $r>0$ and
+write $c=r\ee^{i\theta}$. Define
+\[
+ a=\prod_{i=A,C}|\la f_{i0}|f_{i1}\ra|,\quad
+ b=\prod_{i=B,D}|\la f_{i0}|f_{i1}\ra|,\quad
+ u=\frac{1+\cos\theta}{2},\qquad T=\frac{7-a-b-5r}{8}.
+\]
+Thus $ab=r$. For any SEP instrument as above,
+\begin{align}
+ 3p'&\le1-x/2, \label{eq:basicov}\\
+ p'\min(1,3u)&\le T,\qquad
+ p'+(p')^2/4\le T\quad\text{if }u\ge1/2 .
+ \label{eq:tailov}
+\end{align}
+In \eqref{eq:tailov} only the last bound requires $u\ge1/2$.
+On success $P=P_0=P_1\ge2h$ and $\Re C=h-P$, by the
+successful leaf relations. On every outcome $(P_0+P_1)/2-\Re C$
+is nonnegative, with total $1-x/2$. This proves \eqref{eq:basicov},
+also for $r=0$.
+
+To see \eqref{eq:tailov}, apply the same instrument to the auxiliary
+vector $\psi_z$, $z=-\ee^{-i\theta}$. Across $AC:BD$ the squared
+distance to the matrices of rank at most one is the sum of squared
+Schmidt coefficients except the largest. This quantity cannot
+increase on average even for SEP. Apply all product maps to a best
+rank-one approximation. The images have rank at most one and the
+sum of squared errors is preserved by completeness. This argument
+uses unnormalized vectors throughout.
+
+Across that cut $W_+,W_-$ have matrices $I_4/2,S/2$, with $S$
+the swap. On the singlet line $S=-1$. Make the two flag overlaps
+on the two sides real nonnegative by rephasing, so that the second
+coefficient in the auxiliary vector becomes $-1$. The singlet block
+then contains the sum of the two flag products divided by $\sqrt8$.
+Pair it with the normalized sum of the two flags on each side.
+The largest squared Schmidt coefficient is at least $(1+a)(1+b)/8$.
+Subtracting from $1-r/2$ leaves at most $T$.
+
+At each nonzero success on the actual input, \eqref{eq:qsym} gives
+the image of the auxiliary vector up to unitaries and a phase as
+\[
+ \frac{\sqrt h}{2}(I-zS)(M\otimes M),\qquad |\det M|=1 .
+\]
+Indeed the two matching matrices after normalization are
+$-M\otimes M$ and $S(M\otimes M)$. The singular vector rotations
+of $M$ applied on both factors commute with $S$. With
+$s=\norm M_{\rm op}^4\ge1$ the four squared singular values are
+\[
+ h\{us,u,u/s,1-u\},\qquad P=h(s+2+1/s)/2 .
+\]
+If the singlet is largest, the remaining sum is at least $3uh$.
+Otherwise it is $h(1+u/s)$. When $u\ge1/2$ one can always remove
+$hus$ and the remaining sum is at least $h+h^2/(4P)$ since
+$1/s\ge h/(2P)$. Sum and use Cauchy--Schwarz with $\sum P\le1$ on
+the nonzero successes. This proves both bounds.
+
+\subsection{Uniform comparison}
+For $r=1$ the exact case already applies. For $r<1$ write
+$p'_f=(1+x/2)p_f=(1-r^2)/[4(1+x)]$. By \eqref{eq:basicov},
+\[
+ \frac{p'}{p'_f}\le
+ \frac{2(2-x)(1+x)}{3(1-r^2)} .
+\]
+For $r\le1/2$ this is at most two by maximizing the numerator.
+For $r>1/2$ put $\delta=1-r$ and $\eta=1+\cos\theta=2u$.
+Then $1+x=\delta+r\eta$ and
+\[
+ 8T\le \delta\left(5+\frac{2}{1+\sqrt r}\right)
+ \le 6\delta+\delta^2 .
+\]
+If $\eta\ge1$, \eqref{eq:tailov} implies $p'\le3\delta/4$ by
+substitution into the increasing quadratic, and $p'_f\ge\delta/4$.
+If $2/3\le\eta<1$, use $p'\le7\delta/8$ and $x\le0$ to get
+$p'/p'_f\le7/[2(1+r)]\le7/3$. If $\delta\le\eta<2/3$,
+\eqref{eq:tailov} gives $p'/p'_f\le
+7(\delta+r\eta)/[3(1+r)\eta]\le7/3$.
+Finally for $\eta<\delta$ use \eqref{eq:basicov} and
+$1+x\le\delta(1+r)$ to obtain a ratio at most two.
+This proves \eqref{eq:factor3}. For $x=0$, \eqref{eq:basicov}
+suffices up to $r=9/16$, since $4/[3(1-r^2)]\le2$ there.
+For $r\ge9/16$ use $p'\le T$ and
+$5+2/(1+\sqrt r)\le5+8/7<4(1+r)$, finishing the proof.
+
+For instance take all four local overlap moduli equal to $0.98$
+and total phase $\pi/2$. The flag protocol succeeds with probability
+$(1-0.98^8)/4$ and even SEP is bounded by
+$(7-2(0.98)^2-5(0.98)^4)/8$. The orthogonal input of the earlier
+sections has $r=0$ and four readable flags. The two fixed sites
+used for the new equality are absent in that problem.

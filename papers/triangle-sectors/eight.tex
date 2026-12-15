@@ -1,0 +1,180 @@
+\section{The eight-copy certificate}\label{sec:eight}
+Here $D=4^8=65536$ and $n=256$. We construct $T_h$ and
+$G_h=K_{h,A}+T_h$ on the data for ordinary outcomes, and define
+$T_*=I-\sum_h T_h$, $G_*=DI-\sum_h G_h$.
+The four representations are denoted by $0,A,B,C$, with $0$
+the original one. The required inequalities for every outcome,
+including $*$, are
+\begin{align}
+ T_h&\succeq0\quad\text{in all four representations},\qquad
+ DT_h\succeq P_h\quad\text{in the original one},\nonumber\\
+ G_h&\succeq T_h\quad\text{in }0,B,C,\qquad
+ G_h^{\ga}\succeq P_h^{\ga},\qquad
+ G_h^{\ga}+P_h^{\ga}\succeq 2T_h^{\ga}.                                \label{eq:eight}
+\end{align}
+Adding the last two gives $G_h^{\ga}\succeq T_h^{\ga}$.
+The other two families $K_{h,B},K_{h,C}$ are obtained by permutation.
+This gives \eqref{eq:tables} with unit factor.
+
+\subsection{Starting product and possible deficits}
+Use the ordinary outcomes of \texttt{aux\_4.json.xz}. Write $t,k$
+for their two tables, $g=k+t/2$ and $q$ for the ideal projector,
+using the same symbols for eigenvalues in each representation.
+Then $g\ge t/2$ everywhere. In $A$, $k\ge|q-t/2|$ gives
+$g\ge|q|$ and $g+q\ge t$.
+
+On each edge independently, split the eight positions uniformly
+into two ordered groups of four. Restrict the announcement to both
+groups. Let $T$ be the average of $t_1\ot t_2$ and $G^0$ that of
+$g_1\ot g_2$. Permuting the positions is compatible with all four
+representations. The product of ideal projectors is the eight-copy
+ideal projector. We have the conditions on $T$ in \eqref{eq:eight}
+and $\sum_h T_h\preceq I$ in all four representations, by the
+product of the ordinary-outcome sums. In $A$,
+$(G_h^0)^{\ga}\succeq |P_h^{\ga}|$.
+
+Call a four-copy entry at risk when $g+q<4t$ in $A$ or $g<2t$
+in the other three representations. For a four-copy announcement
+$v$ and representation $b$, let $U_b(v)$ be the maximum $t$ at
+such entries, or zero if there are none. Direct checks give
+\begin{equation}
+ \sum_v U_A(v)\le12,\qquad \sum_v U_B(v),\ \sum_v U_C(v)\le18,
+ \qquad \sum_v U_0(v)\le6 .                                           \label{eq:risk}
+\end{equation}
+In $A$ let $a_i=(g_i+q_i)/2\ge t_i/2$. Since
+$g_1g_2+q_1q_2-2a_1a_2=(g_1-q_1)(g_2-q_2)/2\ge0$,
+the product reaches $2t_1t_2$ if either entry is outside risk.
+Otherwise the deficit is at most $3t_1t_2/2$.
+In the other representations the same argument with $a_i=g_i$
+bounds the deficit relative to $t_1t_2$ by $3t_1t_2/4$,
+again only when both entries are at risk.
+
+For an eight-copy announcement $h$ let $R_b(h)$ be the average
+of $U_b(h_1)U_b(h_2)$ over splits. The deficits after averaging
+are bounded by $3R_A(h)/2$ in $A$ and $3R_b(h)/4$ elsewhere.
+Also $\sum_h R_b(h)=(\sum_v U_b(v))^2$ since for each split
+the announcements correspond bijectively to pairs of smaller ones.
+
+\subsection{Corrections on two boundary faces}
+In representation $A$ the $Y$ face consists of the entries with
+$Y$ in $\phi$, and the $Z$ face uses $Z$ in $\phi$. In $B$ use
+only the $Y$ face and in $C$ only the $Z$ face. There are no
+faces in the original representation. These are exactly the zeros
+of the correction operator constructed in the next subsection.
+
+The file \texttt{delta\_8.json.xz} is a list of positive denominators
+paired with lists of four-integer rows $(i,y,j,v)$. A row adds its
+numerator $v$ divided by its denominator to the table $\Delta_Y$
+in representation $A$ at indices $i,(y,y,8-y),j$ of $X,Y,Z$.
+Interchange $Y,Z$ for $\Delta_Z$. The exact checks show that these
+tables vanish on the intersection of the faces, act only where
+$X$ differs from the announcement, and sum to zero over announcements
+at each entry. The zero sum persists in every representation.
+In original coordinates set $G^1=G^0+(\Delta_Y+\Delta_Z)^{\ga}$.
+
+In $A$, all modified entries have $P_h^{\ga}=0$.
+Thus on the $Y$ face it suffices to check
+\[
+ (G_h^0)^{\ga}+\Delta_Y+P_h^{\ga}-2T_h^{\ga}\succeq0.
+\]
+The $Z$ face follows by symmetry. Passing from $A$ to $B$ transforms
+$X,Z$ and leaves $Y$ fixed. On the $Y$ face of $B$ the contribution
+from $\Delta_Z$ is zero since it vanished for $Y=\phi$ before
+the change. The test on that face is
+\[
+ (G_h^0)^{\gb}+(L_X L_Z/D)\Delta_Y-T_h^{\gb}\succeq0 .
+\]
+Here $L_X,L_Z$ act on the indicated indices. The $C$ test follows
+by exchange.
+
+Only modified entries and sums of two at-risk entries require
+checking. To split an edge index $(u,a,b)$ into $(u_1,a_1,b_1)$
+and its componentwise complement, the multiplicity is
+\[
+ \binom a{a_1}\binom b{b_1}
+ \binom{u-a}{u_1-a_1}\binom{8-u-b}{4-u_1-b_1}.
+\]
+This counts choices in each of the four types of positions
+defined by input and announcement. The sum is $\binom84=70$,
+with independent choices on different edges. For an edge in
+$\phi$ only the number of announced singlets in the first group
+is needed. The corrected supports contain 4199 entries in $A$ and
+4549 in $B$. Including the at-risk sums gives 4548 and 4738
+comparisons respectively.
+
+\subsection{Uniform control away from the faces}
+Let $X_h,Z_h$ be the maximum absolute values at announcement $h$ of
+$L_X\Delta_Y/D$ and $L_Z\Delta_Y/D$ respectively, set to zero for
+empty support. Exact arithmetic gives
+\begin{equation}
+ \sum_h X_h\le7,\qquad \sum_h Z_h\le80 .                              \label{eq:xz}
+\end{equation}
+Let $\sigma h$ exchange edges $Y,Z$. In original coordinates
+$\Delta_Y$ changes representation on $Y,Z$. The column of $\phi$
+for $Y$ has modulus $1/n$ in every position. Together with the
+second factor $1/n$ for $Z$ this bounds its contribution by $Z_h$.
+That from $\Delta_Z$ is bounded by $Z_{\sigma h}$. In $B$ off
+the $Y$ face only $\Delta_Z$ contributes, by at most $X_{\sigma h}$
+after transforming $X,Z$. In $C$ the bound is $X_h$.
+
+Use the one-edge operator $O$ with ordinary and transposed
+eigenvalues, for counts $j$ of singlets and $\Phi$ respectively,
+\[
+ o(j)=1-(31/40)^j(37/40)^{8-j},\qquad
+ \widehat o(j)=1-(17/20)^{8-j}.
+\]
+This uses $M_1(31/40,37/40)^\yt=(1,17/20)^\yt$.
+The first value is at least $b=9/20$ and the second vanishes
+only at $j=8$, otherwise being at least $a=3/20$.
+Therefore $F=I_X\ot O_Y\ot O_Z$ is positive in every representation.
+Off the faces its lower bounds are $a^2$ in $A$, $ab$ in $B,C$
+and $b^2$ in the original one. Set
+\begin{align*}
+ \alpha_h&=\frac{3R_A(h)}{2a^2}
+  +\frac{3(R_B(h)+R_C(h))/4+X_h+X_{\sigma h}}{ab}
+  +\frac{3R_0(h)/4+Z_h+Z_{\sigma h}}{b^2},\\
+ G_h&=G_h^1+\alpha_h F .
+\end{align*}
+All ordinary outcomes now satisfy \eqref{eq:eight}. Nothing changes
+on the faces. From \eqref{eq:risk} and \eqref{eq:xz},
+\[
+ \sum_h\alpha_h\le
+ \frac{3\cdot12^2}{2a^2}
+ +\frac{2(3\cdot18^2/4+7)}{ab}
+ +\frac{3\cdot6^2/4+160}{b^2}
+ =\frac{1452400}{81}<18000 .
+\]
+
+\subsection{Completeness and all larger sizes}
+In each representation let $C(j,l)$ be the maximum over the
+input on $X$ of $\sum_v g_v$ for the small table when the inputs
+on $Y,Z$ have counts $j,l$. Only ordinary announcements are
+summed. At large-table counts $J,L'$ on $Y,Z$, an upper bound for
+the sum of $G_h^0$ is
+\[
+ B(J,L')=\sum_{j,l}
+ \frac{\binom Jj\binom{8-J}{4-j}\binom{L'}l
+       \binom{8-L'}{4-l}}{70^2}
+ C(j,l) C(J-j,L'-l),
+\]
+omitting impossible choices. This maximizes $X$ before averaging
+over the splits of the other two edges. For the corresponding
+eigenvalue $f$ of $F$ the verifier checks in each representation
+and all 81 count pairs that
+\[
+ D-B(J,L')\ge18000 f+2\one_{\{f>0\}} .
+\]
+On each relevant face it also checks that the four-copy $t$
+table sums to one. Both halves of an all-$\Phi$ edge are all-$\Phi$.
+Thus $T_*=0$ on the large faces. The $\Delta$ adjustments sum to
+zero. Off the faces $G_*\succeq2 I\succeq2T_*$, and on the faces
+$G_*\succeq0=2T_*$. This proves \eqref{eq:eight} also for the
+residual outcome.
+
+We have now attained $4^m$ at every $m=5,\ldots,9$. Tensor products
+of PPT measurements remain PPT, and a GHZ of dimension $d_1d_2$
+is locally identifiable with the product of two GHZs of dimensions
+$d_1,d_2$. Every integer $m\ge5$ can be reached from one of those
+five sizes by adding copies in groups of five. This and the lower
+bounds prove Theorem~\ref{th:triangle}. For binary GHZ resources
+one may increase the dimension as in Section~\ref{sec:tables}.

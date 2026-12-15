@@ -1,0 +1,104 @@
+\subsection{A second estimate on the separable boundary}
+In any orthonormal basis set $c_i=C_{ii},d_i=D_{ii},s_i=(c_i+d_i)/2$
+and $k_i=K_{ii},l_i=L'_{ii},u_i=U_{ii}$. A second component
+lower bound for $6G(H_0)$ is
+\begin{equation}\label{eq:basis}
+                    \sum_i u_i^2/s_i + 3m^2 .
+\end{equation}
+To see this put $P_i=I-\proj i$. Direct expansion gives
+\[
+ H_0=\tfrac23\sum_i(P_i\otimes P_i)H_2+
+             \tfrac13\sum_{i\ne j}\proj{ij}.
+\]
+Equations~\eqref{eq:product} and \eqref{eq:smallplane} give the
+following component lower bound on $12G(H_0)$:
+\begin{align*}
+ \sum_i (1-d_i)\left(\frac{k_i^2}{c_i}+\frac{(m-k_i)^2}{1-c_i}\right)
+ +\sum_i (1-c_i)\left(\frac{l_i^2}{d_i}+\frac{(m-l_i)^2}{1-d_i}\right)
+ +4m^2 .
+\end{align*}
+The cross terms use $\sum_i(m-k_i)(m-l_i)=m^2+\sum_i k_i l_i$.
+Set $a_i=k_i-mc_i$, $b_i=l_i-md_i$,
+$r_i=(a_i+b_i)/2=u_i-ms_i$. This bound equals
+\[
+ 8m^2+\sum_i\left(
+ \frac{1-d_i}{c_i(1-c_i)}a_i^2+
+ \frac{1-c_i}{d_i(1-d_i)}b_i^2\right).
+\]
+We need the sum to dominate $2\sum_i r_i^2/s_i$.
+
+Write $w_i'=a_i-c_i r_i/s_i$, so $b_i=d_i r_i/s_i-w_i'$,
+and put $v_i=(c_i-d_i)r_i/(2s_i)$. We have
+$\sum_i(v_i+w_i')=0$. Subtracting $2r_i^2/s_i$ from the two
+terms for $i$ leaves exactly
+\[
+ \frac{4(v_i+(1-s_i)w_i')^2}{(1-c_i)(1-d_i)}
+       +\frac{2s_i(1-2s_i)}{c_i d_i}(w_i')^2 .
+\]
+Only $s_i>1/2$ needs consideration. Relabel this coordinate as one.
+By Cauchy--Schwarz the sum of the first squares is at least
+$4(\sum_i s_i w_i')^2/(1+\sum_i c_i d_i)$.
+Apply weighted Cauchy--Schwarz once more to
+$s_1w_1'=\sum_i s_iw_i'-\sum_{i>1}s_iw_i'$.
+The resulting bound and the remaining positive terms cover the
+negative term for coordinate one provided
+\[
+ \frac{1+\sum_i c_i d_i}{4}+
+       \sum_{i>1}\frac{s_i c_i d_i}{2(1-2s_i)}
+      \le\frac{s_1 c_1 d_1}{2(2s_1-1)} .
+\]
+Equivalently $c_1d_1/(2s_1-1)\ge1+\sum_{i>1}c_i d_i/(1-2s_i)$.
+This follows from $c_1d_1=2s_1-1+(c_2+c_3)(d_2+d_3)$ and
+$1-2s_i\ge2s_1-1>0$ for $i>1$. This proves \eqref{eq:basis}.
+
+\subsection{A line and its complementary plane}
+For $H_2$ take two blocks $P_a$, one the line through $\ket i$
+and one its orthogonal complement. Write $c_a,d_a,k_a,l_a$ for
+their traces against $C,D,K,L'$. Use \eqref{eq:smallplane} on the
+blocks $P_a\otimes P_a$. On distinct blocks split the operator as
+\[
+ \tfrac12\sum_{a\ne b}P_a\otimes P_b+
+ \tfrac12\left(\sum_{a\ne b}P_a\otimes P_b\right)(I-F).
+\]
+Both terms are positive. Apply \eqref{eq:product} to the first and
+\eqref{eq:basic} to the second. The component bound for $8G(H_2)$ is
+\[
+ \sum_a(k_a^2/c_a+l_a^2/d_a)+6m^2-4\sum_a k_a l_a
+       -4\sum_{a\ne b}\Tr(P_a K P_b L').
+\]
+For each block use $k_a^2/c_a+l_a^2/d_a\ge
+(k_a+l_a)^2/(c_a+d_a)$. Discard the positive squares of $V$
+in the remaining terms. The lower bound for $2G(H_2)$ becomes
+\begin{align}
+ &\tfrac12\left(\frac{u_i^2}{s_i}+\frac{(m-u_i)^2}{1-s_i}\right)
+   +\tfrac32 m^2-u_i^2-(m-u_i)^2-2\sum_{j\ne i}|U_{ij}|^2
+ \nonumber\\
+ &=2 B_i+\tfrac12\left(1+\frac1{1-s_i}\right)(m-u_i)^2=:D_i',
+ \label{eq:plane}\\
+ &\hspace{1.6em} B_i=\tfrac32m u_i+
+       \left(\tfrac{1}{4s_i}-\tfrac54\right)u_i^2-
+          \sum_{j\ne i}|U_{ij}|^2 .\nonumber
+\end{align}
+
+\subsection{Combining the inputs}
+Use the eigenbasis of $E$ from now on. Choose
+$0\le\delta\le2/9$, $w_1=0$, $w_2,w_3\ge0$ with $\sum w_i=\delta$,
+and $0\le\theta\le1$. Put
+\[
+ \lambda=\frac{1-\delta}{7},\qquad
+ \alpha=\frac13+2\lambda=\frac{13}{21}-\frac{2\delta}{7}
+       \ge\frac59,\qquad T_0=1+2\lambda=\alpha+\frac23 .
+\]
+Then $H_0+\lambda H_1+\delta H_2=(1+\lambda+\delta)(I-5F/12)$.
+Combine \eqref{eq:zero} and \eqref{eq:basis} with weights
+$1-\theta,\theta$, use \eqref{eq:basic} for $H_1$ and
+\eqref{eq:plane} with weights $w_i$ for $H_2$. Rescaling each bound
+to $2G$ and using $\Tr(KL')=\Tr U^2-\Tr V^2$, it suffices to prove
+\begin{align}
+ (1-\theta)4\E[(a(k')^2+b l^2)/2]
+ +\tfrac{\theta}{3}\sum_i u_i^2/s_i
+ +T_0 m^2+\sum_i w_iD_i'
+ \ \ge\ (\alpha-\theta/3)(\Tr U^2-\Tr V^2).
+ \label{eq:target}
+\end{align}
+All weights will depend only on the eigenvalues of $E$.

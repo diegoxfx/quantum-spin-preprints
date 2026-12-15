@@ -1,0 +1,30 @@
+\paragraph{A uniform upper bound.}
+The same test reduction yields, for all three tasks and all
+$0<\gamma\le1/2$,
+\begin{equation}
+ F\le\gamma+(1-\gamma)/M.                                            \label{eq:uniform}
+\end{equation}
+This recovers the entanglement-transmission estimate of
+\cite[Cor.~4]{cl}. For each pattern use $L$ realizations of its
+decoder with distinct fresh receiver ancillas. All tests act on
+the same state, enlarged only by a product of pure receiver
+ancillas. They share the reference and use the same transmitted
+carriers, so the mean $\mu$ is unchanged. This enlargement is
+in the proof only. Index the tests by $(S,i)$
+and average the second index uniformly. On subsets use the
+product transition where a one becomes zero and a zero becomes
+one with probability $r=\gamma/(1-\gamma)$. Independently change
+$i$ to a uniform different index. This reversible transition has
+eigenvalues given by products of $(-r)^j$, $0\le j\le n$,
+with $1$ or $-1/(L-1)$. Choose $L\ge1+1/r$ so the lowest is $-r$.
+All pairs in the support have disjoint receiver systems, including
+when both subsets are empty, because the indices differ.
+For $v_x=P_x\psi$,
+\[
+ |\la v_x,v_y\ra|\le\norm{v_x}\norm{v_y}/M
+\]
+on every such pair by the disjoint overlap estimate and
+$P_xv_x=v_x$. The stationary average of the right side is at
+most $\mu/M$ by Cauchy--Schwarz. The lower spectral estimate of
+Lemma~\ref{lem:filter} gives $(1+r)\mu^2-r\mu\le\mu/M$, proving
+\eqref{eq:uniform}.

@@ -1,0 +1,185 @@
+\section{Eventual optimality of the matching measurement}\label{sec:large}
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+Let $m=d_-$ and $n=d_+$. Work with the untwirled operator $Y$ of
+Section~\ref{sec:branches} and use the sector weights of its average.
+Take any product branch at least as good as the claimed fidelity.
+The gain is positive, so $V>0$ by the PPT conditions. Normalize $e=1$,
+and rescale the product sandwich accordingly, writing
+\[
+ T/R\preceq Y\preceq T,\qquad T\text{ a positive product}.
+\]
+Set $C=P_-\otimes(I-\Pi)$ and $E=P_-\otimes\Pi$.
+For a nonzero projector $J$ use $\langle X\rangle_J=\Tr(JX)/\Tr J$.
+In particular $\langle Y\rangle_C=c$, $\langle Y\rangle_E=1$.
+Let $u=U-V\ge0$, $w=a+b-k(c+1)\ge0$. Then
+\[
+ vV-sU=p(1-3c)-su,\quad
+ D=D_\infty+b_0c+s(u+3w)/2,\quad b_0=3v+3s(k-1)/2.
+\]
+Comparing with the matching measurement ($c=1/R$, $u=w=0$) gives
+\[
+ 6p(v+sk)(1/R-c)
+ \ge s(D_\infty+b_0/R)u+ps(1-3/R)(u+3w)/2
+\]
+since $3D_\infty+b_0=6(v+sk)$. In particular
+\[
+ c+\lambda u\le1/R,\quad w\le8/(sR),\qquad
+ \langle T\rangle_C\le1.
+\]
+Here $R_0\ge\max(6,1/\lambda,8/s)$, using $s\ge1/4$ for
+$p\le1/2$ and $\lambda^{-1}\ge 1/s$ for $p>1/2$.
+Consequently $u,w\le1$ and
+$\Tr Y=n[3(k(1+c)+w)+1-3c+u]/2+m(1+3c)\le10m$
+by $n/m\le2$, $k=m/n$ and $c\le1/6$.
+Indeed $\Tr Y/m$ is at most
+$3(1+c)/2+(n/m)(3+2-3c)/2+1+3c$.
+
+\paragraph{Rigidity from partial transposition.}
+All norms without a subscript in the block argument are Frobenius norms
+divided by $\sqrt m$, also for lists of blocks (sum of squares).
+Define
+\[
+ \eta=\|(Y-I)E\|,\qquad B=\|(Y-I/R)C\|.
+\]
+We show
+\begin{equation}\label{eq:altorrig}
+ \eta\le7\sqrt{10mu}+10B.
+\end{equation}
+Use the qubit basis $|0\rangle$ equal to the singlet and
+$|j\rangle=(\sigma_j\otimes I)|0\rangle$, $1\le j\le3$, with Pauli
+matrices $\sigma_j$. Write $X=Y_{00}$, $Z_j=Y_{j0}$ and $H_{jk}=Y_{jk}$
+for reference blocks. Put $\tau(D)=\Tr_{B_q}D\otimes I_{B_q}-D$
+on the qubits, a partial transpose conjugated by $\sigma_2$ on the second qubit.
+Thus $G=\tau(Y)^{\Gamma_{\rm ref}}\succeq0$, with trace $\Tr Y$.
+For $Q=\proj{\Phi_d}$ put $W=(I-Q)\otimes\proj{0}$.
+The Pauli multiplication rule gives
+\[
+ 2G_{00}^{\Gamma_{\rm ref}}=\sum_jH_{jj}-X,\qquad
+ 2G_{0i}^{\Gamma_{\rm ref}}=Z_i-Z_i^\dagger+
+                {\rm i}\sum_{jk}\epsilon_{jki}H_{jk}=:D_i .
+\]
+Indeed $\tau(|j\rangle\langle k|)=(\sigma_j\sigma_k\otimes I)/2
+-|j\rangle\langle k|$ with $\sigma_0=I$.
+Since $Q^{\Gamma_{\rm ref}}=F_d/d$,
+$\Tr WG=[nU-mV-(nU+mV)/d]/2=(d^2-1)u/4$.
+Hence $A=\|WG\|\le\sqrt{10mu}$ by $G^2\preceq(\Tr G)G$ and
+$(d^2-1)/(4m)\le1$.
+
+Removing $QG_{00}Q$ leaves norm at most $\sqrt2 A$ by Hermiticity.
+Partial transposition preserves the Frobenius norm, so
+$\sum H_{jj}-X$ differs from a scalar multiple of $F_d$ by at most
+$2\sqrt2 A$. On multiplying on the right by $P_-$ we also have
+$\|(\sum H_{jj}-3I/R)P_-\|\le\sqrt3 B$.
+As $\Tr XP_-=m$, the orthogonal projection of $XP_-$ on the line
+of $P_-$ is $P_-$. Thus
+\[
+ \|(X-I)P_-\|\le2\sqrt2 A+\sqrt3 B .
+\]
+
+Next $D_i$ differs from $K_i=2(QG_{0i})^{\Gamma_{\rm ref}}$
+by at most $2A$ in the list norm. Each $K_i$ has form
+$(I\otimes M_i)F_d$ since $Q$ has rank one and is maximally entangled.
+For $K=(I\otimes M)F_d$,
+\[
+ 4\|P_-KP_-\|_F^2=(d-2)\|M\|_F^2+|\Tr M|^2,\quad
+ 4\|P_+KP_-\|_F^2=d\|M\|_F^2-|\Tr M|^2 .
+\]
+These follow by expanding the swaps. Thus the second norm is at most
+$\sqrt3$ times the first for $d\ge3$.
+In $D_iP_-$ the $Z_i^\dagger$ term costs at most $B$ and the
+Levi-Civita sum at most $\sqrt2 B$ as it only uses off-diagonal
+triplet blocks. Also $\|(P_- Z_i)_i\|\le B$ by Hermiticity.
+Consequently
+\[
+ \|(P_- K_iP_-)_i\|\le2A+(2+\sqrt2)B,\quad
+ \|(Z_iP_-)_i\|\le(1+\sqrt3)[2A+(2+\sqrt2)B].
+\]
+For the latter bound use the estimate for $P_+K_iP_-$, add
+$2A+(1+\sqrt2)B$ for the errors on the $+,-$ block and $B$ for
+the $-,-$ block. Combining with the estimate on $(X-I)P_-$ in
+Euclidean norm proves \eqref{eq:altorrig}.
+
+\paragraph{Controlling the product by its logarithm.}
+Initially $B\le\sqrt{30mc}+\sqrt3/R\le6\sqrt{m/R}$ by
+$Y^2\preceq10mY$. Thus
+\[
+ \eta\le68\sqrt{m(1+\lambda^{-1})/R}<1/(30\sqrt d).
+\]
+In particular $T$ is invertible. Otherwise a local rank-one
+projector tensored with the identity would annihilate $Y$ on the
+left, implying $\eta^2\ge1/(2d)$ by the maximally mixed local
+marginal of $E/m$.
+
+Take $0<z\le1$ maximal with $L=z\log T$ of operator norm at most one,
+and write $Z=\exp L$, $h^2=\Tr L^2/(4d^2)$. Since $T$ is a product,
+$L=\alpha I+L_1\otimes I+I\otimes L_2$ with traceless local
+$L_j$. Put $h_j^2=\Tr L_j^2/(2d)$, so $h^2=\alpha^2+h_1^2+h_2^2$.
+The bound on a single eigenvalue of a traceless Hermitian matrix by
+Cauchy--Schwarz on the others gives
+\[
+ \|L\|_{\rm op}\le|\alpha|+\sqrt{2d-1}(h_1+h_2)\le\sqrt{4d-1}\,h.
+\]
+Both $\langle L\rangle_C$ and $\langle L\rangle_E$ equal $\alpha$.
+Moreover
+\[
+ \langle L^2\rangle_{C+E}\ge h^2-2h_1h_2/(d-1)\ge h^2/2.
+\]
+Indeed $\langle L_1\otimes L_2\rangle_{C+E}=
+-\Tr[(\Tr_q L_1)(\Tr_q L_2)]/(8m)$, and partial trace has
+Frobenius norm amplification at most $\sqrt2$.
+
+Jensen gives $\langle Z\rangle_C\le\langle T\rangle_C^z\le1$.
+From $Y\preceq T$ we have $YT^{-1}Y\preceq Y$, and applying
+concavity of the scalar power to the spectral measure of $T^{-1}$
+weighted by $YEY$ gives
+\[
+ \langle Y Z^{-1}Y\rangle_E
+ \le\langle Y T^{-1}Y\rangle_E^z\langle Y^2\rangle_E^{1-z}
+ \le1+\eta^2 .
+\]
+Expanding $Y=I+(Y-I)$, dropping the nonnegative quadratic term,
+and using $\langle Y-I\rangle_E=0$ yields
+\[
+ \langle Z^{-1}\rangle_E-1
+ \le\eta^2+2\eta\sqrt{\langle(Z^{-1}-I)^2\rangle_E}
+ \le\eta^2+4\eta\sqrt{\langle L^2\rangle_E}.
+\]
+For $|x|\le1$ one has $e^x-1-x\ge x^2/3$ by the integral Taylor
+remainder, and $|e^x-1|\le2|x|$. Therefore
+\[
+ \begin{aligned}
+ \langle Z\rangle_C-1
+ &=\langle Z-I-L\rangle_C+\langle Z^{-1}-I+L\rangle_E
+       +1-\langle Z^{-1}\rangle_E\\
+ &\ge h^2/9+\langle L^2\rangle_E/6-\eta^2
+                 -4\eta\sqrt{\langle L^2\rangle_E}\\
+ &\ge h^2/9-25\eta^2 .
+ \end{aligned}
+\]
+Here we used $\langle L^2\rangle_C+\langle L^2\rangle_E
+\ge(4/3)\langle L^2\rangle_{C+E}$. It follows that
+$h\le15\eta$, so $\|L\|_{\rm op}<1$ and $z=1$ by maximality.
+
+\paragraph{Absorbing the errors.}
+Let $r=\langle Y-T/R\rangle_C\ge0$. Because
+$0\preceq Y-T/R\preceq Y$ and $Z=T$ we can improve the bound to
+\[
+ B\le\sqrt{30mr}+\frac{\|T-I\|_F}{R\sqrt m}
+ \le\sqrt{30mr}+7h/R
+\]
+using $4d/\sqrt m\le7$. Substitution in \eqref{eq:altorrig} gives
+\[
+ R(r+\lambda u)+h^2/9
+ \le1-\langle T\rangle_C+h^2/9
+ \le25\eta^2
+ \le36750m u+225000m r+367500h^2/R^2 .
+\]
+The choice of $R_0$ makes each right hand coefficient strictly
+smaller than its counterpart on the left. Hence $r=u=h=0$.
+This forces $T=I$, $c=1/R$ and then $w=0$ by the original
+comparison. Every competing branch therefore has precisely the
+matching fidelity. The construction attains it.
+
+The formula for the limit follows by subtraction, and for smaller
+finite $R$ monotonicity gives $f_R\le f_{R_0}<f_\infty$.
+\end{proof}

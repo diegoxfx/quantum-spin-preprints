@@ -1,0 +1,490 @@
+\section{A lower bound for all inputs separable across the key}
+\label{sec:separablekey}
+We construct a single channel family with two-qubit input $KD$.
+Use one main channel together with $m$ independent half-erased
+qubits, with joint helper input $H$. For every input separable
+across $K:DH$, positive coherent information will require
+$m=\Omega(\log(1/r))$, where $r$ is the private information of
+two specified letters on the main channel. The states on $DH$
+can be entangled, and the key states in a separable decomposition
+need not commute. We also give a class of entangled inputs for
+which the same order is necessary. We make no claim about
+unrestricted activation.
+
+\paragraph{Channel.}
+Give both parties orthogonal flags for the random channel
+choices. With probability $\theta\in(0,1)$ send $K$ through
+$\mathcal B(\rho)=7\rho/8+I\operatorname{Tr}(\rho)/16$
+and give its environment and all of $D$ to the environment.
+Otherwise use with equal probabilities the following two
+choices, called the controlled and measurement choices below.
+In both choices, select uniformly a Pauli $P\in\{I,X,Y,Z\}$,
+flagged to both parties, and denote by $K',D'_P$ the outputs
+of the controlled unitary
+$|u,d\rangle\mapsto |u\rangle P^u|d\rangle$.
+\begin{enumerate}
+ \item In the controlled choice, with probability $1/2$
+ send $K'$ to the receiver and $D'_P$ to the environment.
+ With the remaining probability give both systems to the
+ environment and a fixed pure state to the receiver.
+ \item In the measurement choice, measure $K'$ in the
+ eigenbasis of $X$ or $Y$, chosen uniformly and flagged.
+ Give the outcome to both parties and $D'_P$ to the environment.
+ This is an isometry when the two copies of the outcome are
+ written coherently.
+\end{enumerate}
+On the equiprobable letters $|u\rangle\langle u|\otimes I_D/2$
+the controlled choice has cancelling private differences $1,-1$,
+and the measurement choice reveals no information.
+The depolarizing choice gives the pure-letter private difference
+for the computational basis of $K$ because $D$ is independent.
+This is the coherent information at $I_K/2$. The Pauli
+realization has diagonal environment at this input, giving
+\[
+ r=\theta[1-H(29/32,1/32,1/32,1/32)]>0
+\]
+in bits.
+
+\paragraph{Claim.}
+Take any finite pure-product decomposition
+\[
+ \rho=\sum_i p_i|\kappa_i,\psi_i\rangle\langle\kappa_i,\psi_i|,
+ \qquad \kappa_i\in K,\quad\psi_i\in DH,\qquad
+ b=\sum_{i,j}p_i p_j(1-|\langle\kappa_i|\kappa_j\rangle|^2).
+\]
+We will show
+\begin{equation}
+ I_{\rm c}(\rho)\le b\left[4\theta-(1-\theta)2^{-52-29m}\right].
+ \label{eq:sepkey}
+\end{equation}
+In particular, arbitrary purifications of the two prescribed
+private letters in the qubit helpers, with any prior, remain
+subject to this bound. Here $b=1-\Tr(\rho_K^2)$, independent of the decomposition.
+The logarithmic order is sufficient for those letters by the
+binary purification construction \eqref{eq:pairs} with $k=1$.
+Its state on $KDH$ is separable across $K:DH$, including when
+the purification entangles $D$ with the helpers.
+
+\paragraph{Reduction to pairs.}
+For the depolarizing choice use the label $i$ in the pure-letter
+private difference. The receiver output $B$ is independent of
+the retained subset $S$ of $H$ conditional on $i$. The helper
+subsets at the two parties have the same uniform law, so this
+difference is at most $\mathbb E_S I(i:B|S)\le I(i:B)$.
+Writing $\beta_i=\mathcal B(|\kappa_i\rangle\langle\kappa_i|)$,
+convexity of relative entropy in its second argument gives
+\[
+ I(i:B)\le\sum_{i,j}p_ip_j D(\beta_i\Vert\beta_j)
+ =\tfrac78(\log_2 15)b\le4b ,
+\]
+by the eigenvalues $15/16,1/16$.
+
+For a purification with reference $R$, the coherent information
+of the controlled choice, before its overall weight, equals
+\begin{align*}
+ &\tfrac12\mathbb E_{P,S}
+ \big[S(K'|S)-S(D'_P|S)-S(K'D'_P|S)\big]\\
+ &=-\tfrac12\mathbb E_{P,S} I(R:D'_P|S),
+\end{align*}
+by purity and the equal laws of $S,S^c$.
+It is convex in the input, since the first line is minus half
+the mean of $S(D'_P|S)+S(D'_P|K'S)$.
+The measurement choice is also convex in the input. For fixed
+$P$ and basis its coherent information is
+$-\mathbb E_S S(D'_P|x,S)$, with $x$ the outcome, again by
+the symmetry of patterns. Consequently both choices can be
+bounded above on $\rho$ by averaging their coherent information
+on the equiprobable pairs $i,j$ with weights $p_ip_j$.
+
+Relabel one such pair $0,1$ and denote the uniform label by $U$.
+Put
+\[
+ L_C=\mathbb E_{P,S}I(U:D'_P|S),\qquad
+ L_M=\mathbb E_{P,S,\text{basis}}I(U:D'_P|x,S).
+\]
+The first expression uses the controlled unitary before routing.
+A measurement of $R$ can prepare the given pure ensemble, so the
+controlled choice contributes at most $-L_C/2$ by data processing.
+The measurement choice contributes exactly $-L_M$ by the
+pure-letter identity. We will prove
+\begin{equation}
+ L_C+L_M\ \ge\
+ 2^{-52-29m}\|\mathbf r_0-\mathbf r_1\|^2,
+ \label{eq:keypair}
+\end{equation}
+where $\mathbf r_i$ is the Bloch vector of $\kappa_i$.
+Since $\|\mathbf r_0-\mathbf r_1\|^2
+=4(1-|\langle\kappa_0|\kappa_1\rangle|^2)$, the two choices
+with equal weights give \eqref{eq:sepkey}.
+
+\paragraph{Transverse coordinates.}
+Use $S=\varnothing$. Choose $P\in\{X,Y,Z\}$ so that
+$d_i=\langle\psi_i|P_D|\psi_i\rangle$ satisfies $|d_0|\le1/\sqrt3$.
+The identity flag of the controlled choice permits measuring
+$P$ on $D$ directly. Pinsker's inequality on the two binary
+distributions with equal priors yields
+\begin{equation}
+ (d_0-d_1)^2\le 2^{m+5}L_C .                                      \label{eq:transd}
+\end{equation}
+Let $c_i$ be the $X$ or $Y$ coordinate of $\mathbf r_i$.
+In the measurement choice with this basis and the selected
+controlled $P$, measure $P$ also on $D'_P$, with outcome $j=\pm1$.
+Its joint law with $x=\pm1$ is
+\[
+ \Pr(j,x|i)=\tfrac14(1+j d_i)(1+x j c_i).
+\]
+Indeed the eigenspace of $P$ with sign $j$ applies the phase
+$j$ to the key's $|1\rangle$ component.
+If $|d_0-d_1|\ge1/8$, \eqref{eq:transd} already gives
+$(c_0-c_1)^2\le2^{m+13}L_C$.
+Otherwise $|d_i|\le3/4$. At $x=1$ the conditional mean of
+$j$ is $f(d_i,c_i)=(d_i+c_i)/(1+d_i c_i)$.
+Each weight $w_i=\Pr(i,x=1)$ is at least $1/16$.
+Conditional Pinsker with these unnormalized weights gives
+\[
+ 2^{m+3}L_M\ge
+ \frac{w_0w_1}{2(w_0+w_1)}
+ |f(d_0,c_0)-f(d_1,c_1)|^2
+ \ge \frac{|f(d_0,c_0)-f(d_1,c_1)|^2}{64}.
+\]
+On this range $\partial_c f\ge1/8$ and $|\partial_d f|\le3$,
+the latter by $(1+dc)^2-(1-d^2)(1-c^2)=(d+c)^2$.
+The triangle inequality and \eqref{eq:transd} give
+\begin{equation}
+ (c_0-c_1)^2\le 2^{m+16}(L_M+L_C).                                \label{eq:transbound}
+\end{equation}
+
+\paragraph{A moment that the helper cannot conceal.}
+For each subset $S$ let $\rho_i$ be the reduced state of
+$\psi_i$ on $DS$, and put
+\[
+ A_i=\operatorname{Tr}_D\rho_i,\qquad
+ q_S=\operatorname{Tr}[(I_D/2\otimes A_1)
+               (\rho_0-I_D/2\otimes A_0)^2].
+\]
+The partial-swap argument below, starting at \eqref{eq:swapsmall},
+applies to any two unit vectors on $DH$, choosing separate
+bases with equiprobable outcomes on $D$ if necessary.
+Taking $\eta=4\sqrt{\max_S q_S}$ in that argument gives
+$1\le(1+\sqrt2)^m\sqrt{3\eta}$. Thus there is an $S$ with
+$q_S\ge1/[144(1+\sqrt2)^{4m}]$. For this $S$ set $n=\dim S$,
+$A=A_0+A_1$, and solve
+\[
+ (A L+L A)/2=A_0,\qquad 0\le L\le I
+\]
+on the support of $A$. Positivity follows from the integral
+inverse $X\mapsto2\int_0^\infty e^{-tA}X e^{-tA}\,dt$.
+By the Pauli expansion of $\rho_0$ we can choose $H_0\in\{X,Y,Z\}$
+so that for $B_i=\operatorname{Tr}_D[(H_0\otimes I)\rho_i]$
+we have $\operatorname{Tr}B_0^2 A_1\ge 4q_S/3$.
+In an eigenbasis of $L$ with eigenvalues $l_i$,
+$A_1\le n\operatorname{diag}(A_1)\le2n(I-L)$.
+Also $-A_0\le B_0\le A_0$ gives $\|B_0\|_2\le1$ in
+Hilbert--Schmidt norm. Hence
+\begin{align*}
+ \operatorname{Tr}B_0^2 A_1
+ &\le 2n\sum_{ij}(1-l_i)|(B_0)_{ij}|^2\le2n\mu,\\
+ \mu&=\|2B_0-L B_0-B_0 L\|_2\ge 2^{-8-7m},
+\end{align*}
+by Cauchy--Schwarz, $n\le2^m$ and $(1+\sqrt2)^4<64$.
+
+\paragraph{Longitudinal coordinate.}
+Write $z_i$ for the $Z$ coordinate of $\mathbf r_i$ and fix
+a Pauli $P$ anticommuting with $H_0$. For the two flags $F=I,P$
+of the controlled choice the conditional outputs on $D'_F S$ are
+\[
+ \tau_{i,F}=\tfrac{1+z_i}2\rho_i+
+            \tfrac{1-z_i}2(F\otimes I)\rho_i(F\otimes I).
+\]
+Their $S$ marginals remain $A_i$ and their $H_0$ moments are
+$B_i$ for $I$ and $z_i B_i$ for $P$.
+
+For $0<t,u<1$ set $T_F=t\tau_{0,F}+(1-t)\tau_{1,F}$,
+$V_F=\tau_{0,F}-\tau_{1,F}$, $A_t=tA_0+(1-t)A_1$.
+Write $\mathcal R_{T,u}(Y)=uTY+(1-u)YT$.
+Use Moore--Penrose inverses of the superoperators on the full
+operator space. The optimizer below need not be Hermitian if
+$u\ne1/2$.
+Let $d_F(t,u)$ denote the loss under partial trace of the
+quadratic form $G_u(T_F,V_F)=\langle V_F,\mathcal R_{T_F,u}^{-1}
+V_F\rangle_{\rm HS}$.
+The optimizing matrix after partial trace is the same for
+both flags,
+\[
+ Y=\mathcal R_{A_t,u}^{-1}(A_0-A_1).
+\]
+By completing the square with the lifted matrix $I_D\otimes Y$,
+\[
+ \|V_F-\mathcal R_{T_F,u}(I_D\otimes Y)\|_2^2\le d_F(t,u)
+\]
+since $\|\mathcal R_{T_F,u}\|\le1$. This also holds for a
+singular $T_F$ by using the full operator space, setting the
+inverse to zero on the kernel of the superoperator.
+In particular the losses are nonnegative.
+Taking $H_0$ moments costs at most a factor $\sqrt2$ in norm.
+Subtract $z_1$ times the moment residual for $I$ from the
+one for $P$. The terms involving $B_1$ cancel, giving
+\begin{align}
+ |z_0-z_1|\,\|W(t,u)\|_2
+ &\le2\sqrt{d_I(t,u)+d_P(t,u)},\nonumber\\
+ W(t,u)&=B_0-t\big[u B_0Y+(1-u)YB_0\big].                     \label{eq:subtract}
+\end{align}
+The subtraction is performed at every point before integration,
+so a small $|z_0-z_1|$ does not reduce the integration region.
+
+At $t=u=1/2$, $Y_*=4L-2I$ on the support of $A$ and $\|W(1/2,1/2)\|_2=\mu$.
+We detail a uniform estimate near this point.
+Write $A_*=A/2$ and $\mathcal R_*=\mathcal R_{A_*,1/2}$.
+On the square $|t-1/2|,|u-1/2|\le h\le1/8$ we have
+\[
+ (1-2h)^2\mathcal R_*\le\mathcal R_{A_t,u}\le(1+2h)^2\mathcal R_*.
+\]
+Conjugating by $\mathcal R_*^{-1/2}$ and inverting gives
+\[
+ \|\mathcal R_*^{1/2}(Y-Y_*)\|_2
+ \le8h\|\mathcal R_*^{1/2}Y_*\|_2\le16h,
+\]
+since $\|Y_*\|\le2$.
+The order $-A_0\le B_0\le A_0$ implies $B_0^2\le A_0$
+by contracting between two factors $\sqrt{A_0}$.
+Consequently left or right multiplication of $Y-Y_*$
+by $B_0$ has Hilbert--Schmidt norm at most $32h$.
+Using $t\le5/8$, $\|B_0Y_*\|_2,\|Y_*B_0\|_2\le2$ and
+$|tu-1/4|,|t(1-u)-1/4|\le2h$, we obtain
+$\|W(t,u)-W(1/2,1/2)\|_2\le32h$.
+
+Take $h=\mu/64$, permissible since $\mu\le2$.
+Throughout this square \eqref{eq:subtract} gives
+$d_I+d_P\ge (z_0-z_1)^2\mu^2/16$.
+The conditional information $I(U:D'_F|S)$ in nats is the
+integral of $d_F$ over $0<t,u<1$ with weight
+$\min(t,1-t)/2$. This follows from the Hessian of negative
+entropy and the midpoint Jensen formula, applied before and
+after partial trace. Indeed in an eigenbasis the coefficient
+$(\ln a-\ln b)/(a-b)$ of the entropy Hessian with reversed sign
+equals $\int_0^1(ua+(1-u)b)^{-1}\,du$, with its continuous value
+on the positive diagonal. For singular endpoints first use
+symmetric interior intervals and pass to the limit by
+continuity and monotone convergence of the positive integral.
+The weight on the square is at least $1/8$.
+Returning to bits and averaging the flags and patterns,
+\[
+ L_C\ge 2^{-m-2}\,2^{-17}\mu^4(z_0-z_1)^2
+ \ge 2^{-51-29m}(z_0-z_1)^2 .
+\]
+Together with \eqref{eq:transbound} for the two transverse
+coordinates this proves \eqref{eq:keypair}.
+
+
+\subsection{Coherence between two rank-one blocks}
+We give another bound for the same channel family. Consider
+an input with diagonal blocks of rank at most one in the
+computational basis of $K$, including arbitrary admissible
+off-diagonal blocks. Positivity puts it in the form
+\[
+ \begin{pmatrix}
+   p\,|\psi_0\rangle\langle\psi_0|&
+       \sqrt{pq}\,c\,|\psi_0\rangle\langle\psi_1|\\
+   \sqrt{pq}\,\bar c\,|\psi_1\rangle\langle\psi_0|&
+       q\,|\psi_1\rangle\langle\psi_1|
+ \end{pmatrix}
+\]
+with $p+q=1$, $p,q\ge0$, $|c|\le1$ and unit vectors
+$\psi_u$ on $DH$. Put $p_*=\min(p,q)$ and $a=p_*(1-|c|)$.
+We will show
+\begin{equation}\label{eq:twoclasses}
+ I_{\rm c}\le a\left[40\theta-(1-\theta)2^{-25}(3/8)^{8m}\right].
+\end{equation}
+Again positive coherent information requires $m=\Omega(\log(1/r))$.
+These two input classes do not exhaust the inputs on $KDH$.
+Here is the leakage estimate proved below. For any unit vectors
+$\psi_u$ on $DH$ and prior $(p,q)$ define
+\[
+ L(p)=\mathbb E_{S,P} I(U:D\mid S)_{\omega_P},\qquad
+ \omega_P=\sum_{u=0}^1 p_u |u\rangle\langle u|\otimes
+ P^u |\psi_u\rangle\langle\psi_u| P^u,\qquad (p_0,p_1)=(p,q).
+\]
+Unused factors are traced out. We have
+\[
+ L(p)\ge 2p_* L,\qquad L=L(1/2)\ge2^{-24}(3/8)^{8m}.
+\]
+The first inequality follows from concavity of conditional entropy
+on the mean state and linearity of the averaged conditional
+entropies of the letters.
+
+Choose a purification
+$\sqrt p\,|r_0\rangle|0\rangle|\psi_0\rangle+
+\sqrt q\,|r_1\rangle|1\rangle|\psi_1\rangle$ with
+$\langle r_1|r_0\rangle=c$. Tracing $K'$ removes the cross
+terms, so the joint state of $R,D'_P,S$ is obtained from the
+labelled ensemble by replacing $u$ with $r_u$. A measurement
+of $R$ identifies $u$ without error with probability $1-|c|$
+in either case, reporting failure otherwise. For example the
+two unit vectors can be mapped isometrically to vectors with
+amplitudes $\sqrt{1-|c|}$ in separate orthogonal success modes
+and amplitudes of modulus $\sqrt{|c|}$ in a common failure mode,
+choosing phases to match the inner product. Conditional data
+processing and the chain rule now give
+\[
+ \mathbb E_{S,P} I(R:D'_P|S)\ge(1-|c|)L(p)
+ \ge 2a\,2^{-24}(3/8)^{8m}.
+\]
+
+Thus the controlled choice contributes at most
+$-(1-\theta)a\,2^{-25}(3/8)^{8m}$ after weighting.
+The measurement choice is nonpositive for every input by the
+convexity already proved and its value zero on pure inputs.
+
+\paragraph{The depolarizing choice.}
+For any pure decomposition labelled $Z$ the coherent information
+is the pure-letter private difference. Conditioning on the helper
+flags and using complement symmetry, this is at most
+$\mathbb E_S I(Z:B|S)$, where $B$ is the depolarizing output.
+Now use the spectral decomposition. Its smaller
+eigenvalue obeys
+$\lambda\le2pq(1-|c|^2)\le4a$ by the determinant on the
+span of the two orthogonal key-labelled vectors.
+The conditional entropy $S(B|S)$ has gradient
+$-\log_2\rho_{BS}+\log_2(I_B\otimes\rho_S)$ of norm at most
+four on its support, since
+\[
+ I_B\otimes\rho_S/16\le\rho_{BS}\le 2 I_B\otimes\rho_S.
+\]
+The lower bound comes from depolarization. The upper bound
+holds for any qubit $B$ by pinching in its basis and bounding
+each diagonal block by $\rho_S$. Use operator monotonicity of
+the logarithm. On the open line segment between the two
+outputs the support is fixed. Integrate the derivative along
+the segment and extend by continuity at the endpoints.
+The mean conditional entropy differs from that of the more probable
+letter by at most $8\lambda$, since two states have trace
+distance in trace norm at most two. The weighted mean of
+the two letter entropies differs from the more probable letter
+entropy by at most $2\lambda$, since $|S(B|S)|\le1$.
+This proves $I(Z:B|S)\le10\lambda\le40a$ and completes
+\eqref{eq:twoclasses} given the leakage estimate.
+
+\paragraph{A consequence of small leakage.}
+Set $\epsilon=2^m L$. For each fixed $S$, averaging over $P$
+inside the two-letter ensemble cannot increase its Holevo
+information by joint convexity of relative entropy. The
+$US$ marginal remains fixed. Thus $I(U:D\mid S)\le\epsilon$
+for equiprobable letters
+\[
+ \tau_0=\rho_{0,DS},\qquad \tau_1=\pi_D\otimes\rho_{1,S},
+ \qquad \rho_u=|\psi_u\rangle\langle\psi_u|,\quad \pi_D=I_D/2 .
+\]
+Let $\mathcal D$ replace $D$ by $\pi_D$, and write
+$T=\tau_0+t\tau_1$, $B=\mathcal D(T)$, $\Delta=T-B$,
+$q=\operatorname{Tr}(\tau_1\Delta^2)\ge0$.
+Both $\Delta$ and $q$ are independent of $t$. Set
+$f(t)=\operatorname{Tr}(T\ln T-B\ln B)$.
+Then $f(0)-f(1)=2(\ln 2)I(U:D\mid S)$ in bits, since
+$\mathcal D(\tau_1)=\tau_1$. For $0<t<1$,
+\[
+ -f'(t)=\int_0^\infty
+ \operatorname{Tr}\tau_1\big[(s+T)^{-1}-(s+B)^{-1}\big]\,ds .
+\]
+Both supports are fixed on the open interval and contain
+the support of $\tau_1$. Write $R_X=(s+X)^{-1}$. Since
+$\mathcal D(\Delta)=0$, the trace of $\tau_1 R_B\Delta R_B$
+vanishes. The resolvent identity therefore gives the integrand
+exactly as
+\[
+ \operatorname{Tr}\tau_1 R_B\Delta R_T\Delta R_B
+ \ge\|\Delta R_B\sqrt{\tau_1}\|_2^2/(s+2),
+\]
+where $\|\cdot\|_2$ denotes Hilbert--Schmidt norm.
+For $q>0$ and $s\ge4/\sqrt q$, use $\|T\|,\|B\|\le2$,
+$\|\Delta\|\le1$ and $\|R_B-I/s\|\le2/s^2$ to bound this below by
+$(\sqrt q/s-2/s^2)^2/(s+2)\ge q/(6s^3)$.
+Integrating in $s$ on this ray and in $t$ on $(0,1)$ gives
+$q^2/192\le2(\ln 2)\epsilon$, including $q=0$ by triviality.
+Write
+$|\psi_0\rangle=2^{-1/2}\sum_i |i\rangle |v_i\rangle$ and
+$|\psi_1\rangle=2^{-1/2}\sum_i |i\rangle |w_i\rangle$,
+where all four vectors have norm one. To do this one may choose
+separate bases on $D$ for the two states, each Hadamard-rotated
+from the eigenbasis of its marginal. Orthogonality of the
+vectors on $H$ is unnecessary. Fix $w=w_0$. Let $F_S$ swap
+the two copies of the qubits in $S$ between tensor copies of
+$H$. For all $i,k\in\{0,1\}$,
+\begin{equation}
+ \left\|(\langle v_i|\otimes I)F_S |v_k,w\rangle
+        -\delta_{ik}z_S\right\|\le
+ \eta=4(2^9\epsilon)^{1/4},\qquad
+ z_S=(\rho_{0,S}\otimes I_{S^c})w .                           \label{eq:swapsmall}
+\end{equation}
+Indeed the contraction is
+$[(\operatorname{Tr}_{S^c}|v_k\rangle\langle v_i|)\otimes I]w$.
+The difference equals twice the $(k,i)$ block of $\Delta$
+acting on $w$, with unused factors implicit.
+Expanding $q$ shows that it is $1/16$ times the sum of the
+squared norms on the left over $i,k$ and both choices of $w$.
+
+\paragraph{Using the one-dimensional antisymmetric space.}
+For each site $a$, $P_a^-=(I-F_{\{a\}})/2$ projects onto
+the normalized singlet $\alpha=(|01\rangle-|10\rangle)/\sqrt2$.
+For $J$ a subset of $h$ sites let $v=v_0$ and write
+\[
+ q_J=(\langle\alpha^{\otimes h}|_J\otimes I_{J^c})|v,w\rangle .
+\]
+For arbitrary unit $\beta$ on the two copies of $J$, we claim
+\begin{equation}
+ |\langle v,v|(\beta_J\otimes q_J)\rangle|
+       \le3\eta\,2^{h/2}.                                      \label{eq:singletinv}
+\end{equation}
+Take $M=(|\beta\rangle\langle\alpha^{\otimes h}|)_J\otimes I_{J^c}$
+and let $F$ be the global swap. Each of $N=M,FM$ has the form
+\[
+ (I\otimes A)\left(\prod_{a\in J}P_a^-\right)F_T,\qquad
+ \|A\|\le 2^{h/2},
+\]
+where $T=\varnothing,J^c$ respectively. Indeed $FM$ just replaces
+$\beta$ by $F_J\beta$ and swaps the remaining sites. Either requested
+vector on $J$ is obtainable from the maximally entangled
+$\alpha^{\otimes h}$ by acting on the second copy with an operator
+of Hilbert--Schmidt norm $2^{h/2}$.
+The product of projections times $F_T$ expands into partial
+swaps with absolute coefficients summing to one. Hence
+\eqref{eq:swapsmall} gives
+\[
+ |\langle v_i,v_j|N|v_k,w\rangle-\delta_{ik}c_j(N)|
+       \le 2^{h/2}\eta
+\]
+with $c_j(N)$ independent of $i,k$.
+Taking $i=k\ne j$ for $M$ and interchanging the two bra
+factors for $FM$ gives $|c_j(M)|\le2^{1+h/2}\eta$.
+The case $i=j=k=0$ proves \eqref{eq:singletinv}.
+
+\paragraph{An inversion with exponential cost.}
+Identify $q_J$ with its coefficient matrix $Q$ on the two
+copies of $J^c$. Let $V$ have columns
+$(\langle a|_J\otimes I)v$ for words $a$ on $J$, and define
+$W$ analogously with $w$. Both matrices have Hilbert--Schmidt
+norm one. Contraction with the singlets gives $Q=V X^{\mathsf T}$
+with $\|X\|_2=2^{-h/2}$, since $X$ is $W$ times a unitary
+scaled by $2^{-h/2}$. Maximizing \eqref{eq:singletinv} over $\beta$ yields
+$\|V^\dagger Q\overline V\|_2\le3\eta\,2^{h/2}$.
+Consequently
+\begin{align*}
+ |\langle q_J|F_{J^c}|q_J\rangle|
+ &=|\langle Q^{\mathsf T},Q\rangle_{\rm HS}|
+   =|\langle X,Q\overline V\rangle_{\rm HS}|
+ \le2^{-h/2}\|Q\overline V\|_2,\\
+ \|Q\overline V\|_2^2
+ &=\langle X^{\mathsf T}\overline V,V^\dagger Q\overline V\rangle_{\rm HS}
+ \le3\eta.
+\end{align*}
+Finally expand $I=\prod_a(F_{\{a\}}+2P_a^-)$.
+Taking the expectation on $|v,w\rangle$ gives
+\[
+ 1=\sum_J2^{|J|}\langle q_J|F_{J^c}|q_J\rangle
+ \le (1+\sqrt2)^m\sqrt{3\eta}
+ \le 8\,(8/3)^m L^{1/8}.
+\]
+This proves the leakage estimate. The part starting at
+\eqref{eq:swapsmall} only needs $\eta=4\sqrt{\max_S q_S}$, which
+also proves the moment bound used for \eqref{eq:sepkey}.
+The scripts \texttt{verify\_compact.py} and \texttt{verify\_separable.py}
+check partial swaps and matrix identities on small instances.

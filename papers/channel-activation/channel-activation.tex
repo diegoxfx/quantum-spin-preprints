@@ -1,0 +1,383 @@
+\input{header}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\qq}{\mathcal Z}
+\newcommand{\er}{\mathcal E}
+\newcommand{\ic}{I_{\rm c}}
+\newcommand{\mr}{\mathcal C}
+\newcommand{\ER}{\er}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ot}{\otimes}
+\newcommand{\SD}{\mathrm{SLD}}
+\newcommand{\hl}{t_{\rm lift}}
+\newcommand{\had}{t_{\rm AD}}
+\newcommand{\ha}{t_{\rm act}}
+\newcommand{\one}{\mathbf1}
+
+\begin{abstract}
+For a finite-dimensional quantum channel, positive private capacity
+with some antidegradable helper is equivalent to positive quantum
+capacity with a qubit erasure helper of any prescribed survival
+probability in $(0,1/2]$. We give a sufficient condition on two
+input vectors of a more general helper and a classification for
+antidegradable qubit-input helpers with a pure output. The proof
+amplifies a private information difference before sending a quantum
+reference. It permits very long blocks. We also bound from below
+the necessary size of a block in terms of the symmetric assistance
+dimension. In a separate family with one main use, obtaining positive
+coherent information requires and admits a number of qubit
+half-erasures logarithmic in the inverse private gap when the key
+qubit is separable from the remaining input registers. A second
+lower bound allows coherence between rank-one blocks.
+In a noisy six-Pauli family a rational certificate gives a
+transpose-antidegradable channel outside the antidegradable class
+whose private capacity stays zero with every antidegradable helper.
+The exact thresholds for antidegradability and for a common
+variance-dominating lift are $0.8472135954\ldots$ and
+$0.9304171062\ldots$. Activation is certified from
+$0.94409904743266$ onward. The operational transition between the last
+two bounds is unresolved. At the noiseless end of this parameter
+interval a four-use input with half-erasure certifies more than
+$0.00013170$ qubits per joint use.
+\end{abstract}
+\section{Which auxiliary channel is needed?}
+All systems are finite-dimensional. Uses of a channel are independent.
+The sender and receiver have no auxiliary communication or
+preshared resources. Write $P$ and $Q$ for the private classical and
+quantum capacities, with rates in bits and qubits respectively per
+use. A joint use of two channels consumes one use of each, with
+joint encoding allowed across an arbitrary number of uses.
+Write $\NN:A\to B$ and $\NN^c:A\to E$ for the two outputs of a
+Stinespring isometry. A channel is antidegradable if a channel on
+its environment can reproduce its receiver output.
+
+Let $\er_{d,p}$ be the erasure channel on an input of dimension
+$d$ which delivers that input with probability $1-p$ and returns
+an orthogonal flag otherwise. In the complementary channel the
+input goes to the environment with probability $p$. In particular
+$\qq_g=\er_{2,1-g}$ has survival probability $g$. We reserve
+$\qq=\qq_{1/2}$ for the half-erasure channel, its own complement
+up to relabeling. Say
+$\NN^c\succeq_{\rm ln}^{c}\NN$ if for every classical variable $X$
+encoded by an ensemble of states on $AR$, with arbitrary finite
+reference $R$,
+\begin{equation}
+ I(X:ER)\ge I(X:BR).                                                   \label{eq:order}
+\end{equation}
+Mutual information and entropies use base two.
+
+\begin{theorem}\label{th:main}
+For every $\NN$ and every fixed $0<g\le1/2$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item Inequality \eqref{eq:order} fails for some finite ensemble.
+\item $P(\NN\ot\MM)>0$ for some antidegradable $\MM$.
+\item $P(\NN\ot\qq_g)>0$.
+\item $Q(\NN\ot\qq_g)>0$.
+\item $Q(\NN\ot\MM)>0$ for some antidegradable $\MM$.
+\end{enumerate}
+\end{theorem}
+When $P(\NN)=0$, both factors of $\NN\ot\qq_g$ individually have
+zero private and quantum capacities. In that case the theorem is
+a superactivation statement. The theorem also applies when the
+first channel already has positive private capacity. It gives no
+claim about a single use of $\NN\ot\qq_g$, equality of rates
+or decidability of \eqref{eq:order}. At $g=0$ the helper is a
+replacer. At $g>1/2$ its own coherent information on a maximally
+mixed input is $2g-1>0$.
+
+\paragraph{Prior results and the extra step.}
+Hirche \cite[Prop.~4.3]{hirche} proved the equivalence between (i)
+and positive private capacity with a half-erasure channel of some
+finite dimension. Tensor stability gives the comparison with
+general antidegradable helpers. Smith and Yard
+\cite[supplementary theorem]{sy} convert a private ensemble to
+coherent information with a further half-erasure channel whose
+dimension depends on the purifying spaces. Uthirakalyani G,
+Halder and Elkouss \cite[Eq.~(53)]{ugh} apply this to a Pauli
+example. Xiong et al.\ \cite[Prop.~S2 and Thm.~S2]{magic}
+explicitly use multiple instances of a qubit half-erasure
+restriction of a convolution channel to realize an erasure on
+dimension $32$ with slightly increased erasure probability.
+The balanced constructions in Sections~\ref{sec:sim}--\ref{sec:det}
+give quantitative alternatives for finite signals.
+
+
+Zhu and Wang \cite[Theorem~1]{zwalt} activate private communication
+for a different four-dimensional input channel with a qubit erasure
+helper, including erasure probabilities above one half. Hirche
+\cite[Ex.~5.5, Eq.~(5.10)]{hirche} already proves strictly positive
+private capacity for every such loss below one at the Pauli endpoint
+used here. In another work Zhu and Wang
+\cite[Thm.~S17, Prop.~S19, Lemma~S20 and Cors.~S25--S26]{zw}
+use a fixed qutrit channel to turn private communication into
+quantum communication, and give two individually nonprivate factors
+with positive joint quantum capacity. We use their conversion
+mechanism. Our additional step applies a wiretap code to two
+hypothetical marginals with the reference retained \emph{before}
+transmitting that reference. This allows one prescribed lossy
+helper in both stages, uniformly in the choice of channel as
+regards positivity. The block length and the rate depend on the
+channel and the helper. Section~\ref{sec:length} explains the
+connection with symmetric assistance in \cite{iyer}.
+
+\subsection{Which channels admit activation?}
+A channel is transpose-antidegradable when a channel on the environment
+can reproduce $\TT\circ\NN$, the transpose of the receiver output
+in a fixed basis. Its private capacity vanishes. The simulation on
+a tensor power reproduces the global transpose, which preserves the
+spectra in every Holevo quantity. Data processing then rules out
+positive private information. We use the regularized private-information
+formula \cite[Eq.~(1.1)]{hirche}
+\[
+ P(\NN)=\sup_{m\ge1}\frac1m
+ \max_{\{p_u,\rho_u^{A^m}\}}
+ \big[I(U:B^m)-I(U:E^m)\big],
+\]
+with arbitrary finite classical labels and quantum inputs. This is
+a communication problem. It does not quantify secret key under
+two-way public communication on a bipartite state.
+
+Uthirakalyani G, Halder and Elkouss \cite[pp.~8--9]{ugh} gave
+two zero-private-capacity Pauli channels with a positive joint rate.
+They asked whether every transpose-antidegradable channel outside
+the antidegradable class has some antidegradable partner that
+activates its private capacity. Hirche \cite[Eq.~(6.1), p.~29]{hirche}
+gave the equivalent implication for a channel and its complement
+in the completely less-noisy order. We analyze the following
+single-parameter family.
+\begin{equation}
+ \NN_t=t\mathcal F+(1-t)\Delta,\qquad
+ \mathcal F(X)=\tfrac16\sum_{P\in\mathcal S} PXP,\qquad
+ \Delta(X)=\Tr(X)I_4/4,\quad 0\le t\le1,                              \label{eq:model}
+\end{equation}
+where $\mathcal S=\{XX,YI,IZ,XZ,IY,YZ\}$ and Pauli products here
+denote tensor products. The endpoint $\mathcal F$ is the channel of
+\cite{ugh}. Increasing $t$ reduces the amount of extra depolarization.
+
+\begin{theorem}\label{th:answers}
+All channels in \eqref{eq:model} are transpose-antidegradable.
+They are antidegradable exactly on $[0,\had]$, where
+\[
+ \had=(2+\sqrt5)/5=0.8472135954\ldots .
+\]
+They have a complete variance-dominating signed lift through their
+own complement exactly on $[0,\hl]$, where $\hl=0.9304171062\ldots$
+is given by \eqref{eq:threshold}. For every antidegradable helper
+$\MM$ and every $t\le\hl$ one has
+$P(\NN_t\ot\MM)=0$. Every $t\in(\had,\hl]$ thus disproves the
+activation assertion and its equivalent formulation in Eq.~(6.1)
+of \cite{hirche}. For $0.94409904743266\le t\le1$
+a qubit half-erasure helper gives strictly positive private
+capacity. An ensemble on at most twenty joint uses witnesses
+positive block private information.
+\end{theorem}
+
+The first part is proved in Section~\ref{sec:ad}, the lift threshold
+in Section~\ref{sec:lift}, and the positive-rate statement in
+Sections~\ref{sec:loc}--\ref{sec:rates}. For a small independent
+certificate of the negative answer alone see
+Section~\ref{sec:short}. No tightness of the signed-lift criterion
+for the operational question is assumed.
+
+
+In particular, Theorem~\ref{th:main} identifies the \emph{same}
+transition for private and quantum capacity with every fixed
+$\qq_g$, $0<g\le1/2$. All explicit short block sizes and rate
+claims below use the balanced $\qq$ unless indicated otherwise.
+The bound of twenty joint uses refers only to the private-information
+witness. The short coherent constructions in
+Sections~\ref{sec:four} and \ref{sec:noise} apply in a smaller range.
+We prove the general equivalence first. The channel family then
+provides both an impossibility example and an application with
+explicit block sizes and input states.
+
+\paragraph{Reading the private gap.}
+When the input marginal on $A$ is common to the ensemble, one can
+send $R$ through a half-erasure channel. Both parties see the flag,
+so the achieved private information is
+\begin{equation}
+ \tfrac12\big[I(U:BR)-I(U:ER)\big].                                   \label{eq:half}
+\end{equation}
+The terms from the unassisted marginals vanish. This erasure channel
+is antidegradable by symmetry.
+
+For $t'\ge t>0$, postprocessing $\NN_{t'}$ by
+$(t/t')\mathrm{id}+(1-t/t')\Delta$ gives $\NN_t$. Thus a helper
+and a code that work at $t$ also suffice at $t'$. Strictly positive
+capacity with some fixed finite helper is an open condition relative
+to the parameter interval. A positive finite-block ensemble witnesses
+it and its private information is continuous here using the common
+isometries below. Hence there is a transition $\ha$ such that
+activation occurs precisely for $t>\ha$. Our bounds imply
+$\hl\le\ha<0.94409904743266$.
+
+\input{assist}
+\input{length}
+
+\section{Simulating one large balanced erasure channel}\label{sec:sim}
+We now specialize to $g=1/2$ and derive quantitative alternatives to
+the two coding steps. First we give a simulation whose overhead grows
+polynomially in the number of logical qubits at fixed accuracy.
+Let $L\ge k=\lceil\log_2 d\rceil\ge1$ and put
+\begin{align}
+ b_L&=2^{-L}\binom L{\lfloor L/2\rfloor},\nonumber\\
+ \delta_{L,k}&=\E\min\{1,2^{k-|2X-L|}\},\qquad
+ X\sim{\rm Bin}(L,1/2).                                                \label{eq:def}
+\end{align}
+
+\begin{lemma}\label{lem:sim}
+A fixed isometric encoder into $L$ qubits and a trace-preserving
+decoder transform $\qq^{\ot L}$ exactly into $\er_{d,p_L}$ with
+\begin{equation}
+ 0\le 2p_L-1\le\delta_{L,k}\le(k+2)b_L.                              \label{eq:bound}
+\end{equation}
+In particular $p_L\to1/2$ for every fixed $d$.
+\end{lemma}
+\begin{proof}
+Embed the input in $k$ qubits and append $L-k$ zero qubits.
+Choose a uniformly random Clifford encoder on the $L$ qubits
+(modulo global phase). Conjugation is transitive on nonidentity
+Paulis modulo phases. Indeed local Cliffords reduce the nonidentity
+factors to $Z$, CNOTs reduce their product to one $Z$, and
+permutations choose its position. In the unencoded subspace
+a Pauli compresses to zero if any appended qubit is flipped.
+There are $4^k2^{L-k}-1=2^{L+k}-1$ remaining nonidentity labels.
+
+For a set $T$ of $s$ physical qubits the probability that some
+nonidentity Pauli on $T$ has nonzero compression is bounded by
+\begin{equation}
+ (4^s-1)\frac{2^{L+k}-1}{4^L-1}
+ \ \le\ 2^{2s+k-L}.                                                   \label{eq:union}
+\end{equation}
+This is the stabilizer count of \cite[Eqs.~(165)--(166)]{mao}.
+If all those compressions vanish, the output on $T$ is the
+completely mixed replacer. In fact, writing the encoded logical
+basis as $\ket{v_i}=\sum_a\ket a_T\ket{u_{ia}}_{T^c}$,
+one has $\la u_{jb}|u_{ia}\ra=2^{-s}\delta_{ij}\delta_{ab}$.
+An isometry on their span at $T^c$ recovers $i$ and separates
+the index $a$. It extends to a trace-preserving decoder, with
+perfect recovery on the code even in the presence of a reference.
+
+Pair every survivor set with its complement. Declare ties bad.
+Otherwise call a pair good if the smaller set satisfies the
+zero-compression test. For a good pair decode at its larger
+member and report erasure at its smaller member. At either member
+of a bad pair always report erasure. Complementary patterns have
+equal probability. If the mass of bad patterns is $e$, then the
+resulting channel is exactly $\er_{d,(1+e)/2}$. The decision is a
+function of a fixed code and the observed flags. It is independent
+of the input. By \eqref{eq:union} the mean of $e$ over codes is
+at most $\delta_{L,k}$. Fix a code at least as good as the mean.
+
+Each binomial point mass is at most $b_L$. If $L$ and $k$ have the
+same parity, at most $k+1$ lattice points satisfy $|2X-L|\le k$
+and the two outer geometric sums contribute at most $2/3$.
+At opposite parity the corresponding bounds are $k$ and $4/3$.
+This proves \eqref{eq:bound}. The central mass is
+$O(L^{-1/2})$ by the central binomial estimate.
+\end{proof}
+
+This lemma does not provide a positive rate for arbitrarily
+reliable quantum communication through the helper. Approximately
+one half of the simulated uses still erase. The code is chosen
+once for the desired $L$. There is no shared random choice at
+run time and no discarded trial in the definition of the logical
+channel.
+
+\section{Quantitative private and coherent gaps at half-erasure}\label{sec:qbal}
+The coding theorems \cite{dev} identify positive $P$ with
+positive private information for an ensemble on a finite block,
+and positive $Q$ with positive coherent information on a finite
+block. For $\mr$ with receiver $B$ and environment $E$ write
+\[
+ r=I(U:B)-I(U:E),\qquad
+ \ic(\rho,\mr)=S(B)-S(E).
+\]
+A pure-state ensemble of average $\rho$ has $r=\ic(\rho,\mr)$,
+so $Q\le P$. A completely positive trace-preserving operation at the receiver cannot
+increase either quantity. For the private information this follows
+by data processing and including the discarded system in the new
+environment. For the coherent information use
+$\ic=-S(R_{\rm pur}|B)$ for a purifying reference and strong
+subadditivity. An input isometry can be absorbed into the encoding.
+
+\subsection{Comparison and the first block}
+Take a violating ensemble with difference
+$\Delta=I(X:BR)-I(X:ER)>0$. It can be taken binary: for a partition
+of its alphabet into two groups the chain rule splits the gap into
+the gap for the group label and the average of the two conditional
+gaps. Keep a positive term and recurse if necessary. With a new
+uniform bit $U$, prepare
+\[
+ \sigma_u^{ARK}=\sum_{x=0}^1p_x\rho_x^{AR}\ot\proj{x\xor u}_K .
+\]
+This is the masking step of \cite[Eq.~(4.8)]{hirche}.
+The marginal on $AR$ is common. Given $K$, the old and new labels
+are bijective and the original ensemble has its original prior.
+Hence
+\[
+ I(U:BRK)-I(U:ERK)=\Delta .
+\]
+Send $RK$ through $\er_{d,p}$ where $d=2\dim R$.
+For $A_0=I(U:BRK)$ and $A_1=I(U:ERK)$ the private information is
+\[
+ (1-p)A_0-p A_1
+ =\Delta/2-(2p-1)(A_0+A_1)/2 .
+\]
+Both $A_i\le1$. Lemma~\ref{lem:sim} therefore gives a block of
+$L$ joint uses of $\NN\ot\qq$ with private information at least
+$\Delta/2-\delta_{L,k}$. Only one use of $\NN$ carries data.
+Fill the others with fixed pure inputs independent of the message.
+Choose $L$ with $(k+2)b_L<\Delta/2$ to prove (i)$\Rightarrow$(iii).
+The associated rate lower bound is
+$(\Delta/2-\delta_{L,k})/L$.
+
+\subsection{The second block}
+Suppose now that (iii) holds. Take a finite block
+$\mr=(\NN\ot\qq)^{\ot b}$ and a finite ensemble $(p_u,\rho_u)$
+of private information $r>0$. Denote $H=H(U)$,
+$\chi_B=I(U:B)$, $\chi_E=I(U:E)$ for the outputs of $\mr$.
+Choose purifications $\ket{\psi_u}$ on the block input and a
+register $C$ with orthogonal ancillary supports for different $u$.
+One may take
+\[
+ d=\dim C=\sum_u\rank\rho_u .
+\]
+Use the mixed input $\sum_u p_u\proj{\psi_u}$ and pass $C$ through
+$\er_{d,p}$. Purify the mixed input by keeping the label $u$
+coherently in a further register. Its joint marginal with either
+original output is classical on the label because $C$ contains
+orthogonal supports. By purity the coherent information is
+\begin{align}
+ \ic&=(1-p)(H-\chi_E)+p(\chi_B-H)\nonumber\\
+    &=r/2-(2p-1)\big[H-(\chi_B+\chi_E)/2\big].                       \label{eq:coherent}
+\end{align}
+This is the Smith--Yard computation \cite[Eqs.~(S1)--(S4)]{sy}
+with the erasure probability left variable. Applying the simulation
+and using $L$ more copies of $\NN$ with fixed pure inputs yields
+\begin{equation}
+ Q(\NN\ot\qq)\ \ge\
+ \frac{r/2-\delta_{L,k}H}{b+L},
+ \qquad k=\lceil\log_2 d\rceil.                                      \label{eq:rate}
+\end{equation}
+Any $L$ with $(k+2)b_L<r/(2H)$ gives (iv). Repeating this fixed
+block is allowed in the coding theorem. We have avoided taking a
+rate limit with the helper block tending to infinity.
+This proves the balanced specialization with explicit finite
+bounds on both steps.
+
+\input{deterministic}
+\input{key}
+
+\input{transpose}
+\input{signed}
+\input{localize}
+\input{matrix}
+\input{letters}
+\input{qubit.tex}
+\input{scale}
+\input{short}
+\input{physical}
+\input{discussion}
+\input{refs}
+\end{document}

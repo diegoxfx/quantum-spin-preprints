@@ -1,0 +1,117 @@
+\section{A code in the vacuum and one excitation}\label{sec:modes}
+We now construct the logarithmic regimes. We use a two-level
+subspace of each physical system, for every $d\ge2$. On $N$
+carriers let $\ket{0_*}$ denote the vacuum and $\ket i$ the
+single excitation at site $i$. A matrix $V$ of $N$ rows and
+$r=M-1$ columns consists of the first $r$ normalized Fourier
+columns, so $V^\dagger V=I_r$ and every row has squared norm
+$r/N$. For survivors $S$ put
+\[
+ G_S=V^\dagger\diag(\one_S)V,\qquad
+ B_i=v_i v_i^\dagger,\qquad
+ G_S=\sum_i \xi_i B_i ,
+\]
+where $v_i^\dagger$ is row $i$ and $\xi_i$ are independent
+Bernoulli variables of mean $\gamma$. Let $D=G_S-\gamma I$.
+Then
+\begin{equation}
+ \E\Tr D^2=\gamma(1-\gamma)r^2/N,\qquad
+ \E\Tr D^4=O(r^3/N^2).                                                \label{eq:mom}
+\end{equation}
+Indeed $\sum B_i^2=(r/N)I$. Only quadruples of equal indices
+and two pairs survive the fourth moment expansion. All fourth
+and paired scalar moments are bounded by one. Each pairing is
+bounded by $\Tr(\sum B_i^2)^2$ using
+$|\Tr B_iB_jB_iB_j|\le\Tr B_i^2 B_j^2$.
+
+\subsection{Below the survival fidelity}
+Encode logical basis zero in the vacuum and the other $r$ labels
+in the columns of $V$. In a given pattern, the Kraus operator
+for a vacuum in the erased positions has Gram matrix
+$1\oplus G_S$. The receiver inverts its polar partial isometry
+on the image and completes the decoder by a channel on the
+orthogonal complement. On the first branch the decoded Kraus
+operator is its positive square root. A Kraus operator $L$
+contributes $|\Tr L|^2/M^2$ to entanglement fidelity by contraction
+with the normalized Bell vector. All other contributions are
+nonnegative. Averaging gives
+\begin{equation}
+ F_e\ge \frac{(1+\E\Tr\sqrt{G_S})^2}{M^2}.                            \label{eq:basic}
+\end{equation}
+For $0\le x\le1$ the first-order Taylor lower bound for $\sqrt x$
+at $\gamma$ has a remainder bounded below by
+$-(x-\gamma)^2/(2\gamma^{3/2})$ by rationalizing the square
+roots. Hence
+$\E\Tr\sqrt{G_S}\ge r\sqrt\gamma-C_\gamma r^2/N$.
+For every fixed $f<\gamma$ choose $r=\lfloor cN\rfloor$ with
+sufficiently small fixed $c>0$ and take $N=n$.
+Then $M=\Omega(n)$ and $F_e\ge f$ for all large $n$.
+Taking $h-1$ independent such blocks of lengths $\lfloor n/(h-1)\rfloor$
+with fidelity at least $f^{1/(h-1)}<\gamma$ gives
+$M=\Omega(n^{h-1})$ since Bell-target fidelities multiply.
+This completes Theorem~\ref{th:powers}.
+
+\subsection{At the exact survival fidelity}
+A coherent amplitude in the vacuum gives a surplus of order
+$1/M$. We first permit an announced branch and then include its
+transmission in the physical block. For each $j=1,\ldots,M$,
+use a Kraus operator mapping label $j$ to $a\ket{0_*}$
+and the other labels to $b$ times the $r$ Fourier columns, in
+order. Choose $a,b>0$ with $a^2+rb^2=1$. The operators together
+form a trace-preserving encoder. Use the preceding polar decoder
+conditional on $j$. Summing the contributions from all $M$
+branches gives
+\begin{equation}
+ F_e\ge\frac{(a+b\E\Tr\sqrt{G_S})^2}{M},\qquad
+ \max_{a^2+rb^2=1}\frac{(a+b\E\Tr\sqrt{G_S})^2}{M}
+ =\frac{1+(\E\Tr\sqrt{G_S})^2/r}{M}.                                  \label{eq:announce}
+\end{equation}
+The maximum is over the displayed lower bound. The angle can be
+selected before transmission since the expectation depends only
+on $V$ and $\gamma$.
+
+For fixed $0<\gamma\le1/2$ and $r$ of order $\sqrt N$, Taylor
+expansion and \eqref{eq:mom} give
+\begin{equation}
+ \E\Tr\sqrt{G_S}=
+ r\sqrt\gamma-\frac{1-\gamma}{8\sqrt\gamma}\frac{r^2}{N}+o(1).
+                                                                         \label{eq:expand}
+\end{equation}
+In fact the remainder after the quadratic polynomial for $\sqrt x$
+at $\gamma$ is bounded in absolute value by
+$C_\gamma|x-\gamma|^3$ on $[0,1]$ by continuity away from $\gamma$.
+The expected trace of $|D|^3$ is at most
+$\sqrt{\E\Tr D^2\,\E\Tr D^4}=O(r^{5/2}/N^{3/2})=o(1)$.
+Thus \eqref{eq:announce} gives
+\[
+ F_e\ge\gamma+\frac{1-\gamma}{M}
+           \left(1-\frac{r^2}{4N}\right)+o(1/M).
+\]
+
+Send $j$ as a binary string with each bit repeated
+$\lceil 3\ln n/[-\ln(1-\gamma)]\rceil$ times on separate carriers
+in orthogonal basis states. A missed bit is flagged. The probability
+of any miss is $O((\ln n)n^{-3})=o(1/M)$ and is independent of the
+branch. Use any decoder on that event. The overhead is
+$O_\gamma((\ln n)^2)$ carriers, so for any fixed $0<c<2$ one can
+choose $r=\lfloor c\sqrt n\rfloor$ and $N=n-O_\gamma((\ln n)^2)$.
+The loss from the header is smaller than the positive surplus
+for large $n$. Therefore $F_e\ge\gamma$ with no external message.
+In fact one can take $r=\lfloor(2-n^{-1/8})\sqrt n\rfloor$
+for all sufficiently large $n$. The remainder inside the surplus
+parentheses is $O_\gamma(n^{-1/4})$ by the third-moment estimate.
+This gives $M\ge(2-o(1))\sqrt n$.
+All claims of Theorem~\ref{th:scale} now follow.
+
+\paragraph{No classical header in the restricted sector.}
+To see the exponent for an isometric encoder entirely inside the
+one-excitation and vacuum sector, set $N=n$ and $r\sim c\sqrt n$
+in \eqref{eq:basic} and \eqref{eq:expand}. Then
+\[
+ 1+\E\Tr\sqrt{G_S}-M\sqrt\gamma
+ =1-\sqrt\gamma-\frac{(1-\gamma)c^2}{8\sqrt\gamma}+o(1).
+\]
+This is positive if $0<c^2<8\sqrt\gamma/(1+\sqrt\gamma)$.
+Consequently the exponent $1/2$ is attained without an announcement
+in every restricted sector in the next three sections. This
+calculation by itself does not yield the constant two.

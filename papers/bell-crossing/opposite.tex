@@ -1,0 +1,334 @@
+\section{Arbitrarily many turns at two opposite laboratories}\label{sec:opposite}
+
+In this section keep one pair per diagonal, no additional GHZ bits,
+equal weights and perfect coherence. We strengthen the stopping
+argument by using a symmetry of the two active sites on a successful
+branch. Its matrix ingredient is proved below.
+
+\begin{theorem}\label{thm:opposite}
+Suppose two opposite sites can act arbitrarily many times and the
+other two act at most once each. The sharp probability of a perfect
+answer is $1/4$, including limits with $F\to1$. The order can depend
+on earlier results.
+
+More generally, suppose at a stopping time $B$ has a rank-two effect
+and the cross block $X_D$ at its opposite is zero. The sites may
+already have been visited. Let $D$ act next with an arbitrary
+instrument such that every outcome contributing positive exact
+success fixes its support at rank two. Then even with a complete
+separable continuation at all four sites,
+\begin{equation}\label{eq:opcost}
+ 4\E(h\mid\text{stop})\le
+ \frac{(\sqrt{P_0}+\sqrt{P_1})^2}{4}\le (P_0+P_1)/2 .
+\end{equation}
+The choice of opposite sites can be made from the stopped history.
+The other two sites may have arbitrary accumulated effects.
+\end{theorem}
+
+\subsection{A determinant inequality for a pair of positive matrices}
+
+For positive definite matrices $E,F$ of order four in blocks of order
+two, put
+\begin{align*}
+ U&=(E+F)/2,\quad B=(E-F)/2,\quad P=U_{11},\\
+ Q&=U_{22}+U_{12}^\dagger P^{-1}U_{12}
+          -B_{12}^\dagger P^{-1}B_{12}
+   =U_{22}+\Re(E_{12}^\dagger P^{-1}F_{12}),\\
+ \mathcal D(E,F)&=\det P\,\det Q ,
+\end{align*}
+where $\Re Z=(Z+Z^\dagger)/2$ in a matrix expression.
+Here $Q>0$ by taking the Schur complement of the average of $E$
+and $\diag(I,-I)F\diag(I,-I)$ and adding the nonnegative
+$U_{12}$ term. The geometric mean
+$G=E\# F=E^{1/2}(E^{-1/2}FE^{-1/2})^{1/2}E^{1/2}$
+is the unique positive definite solution of $GE^{-1}G=F$.
+The equation implies symmetry, compatibility with invertible
+congruences and preservation of tensor products. Monotonicity in
+each argument follows from symmetry and operator monotonicity of the
+square root. For the latter, integrate the increasing matrix function
+$I-t(tI+X)^{-1}$ against $\dd t/(\pi\sqrt t)$ on $(0,\infty)$.
+
+\begin{lemma}\label{lem:opdet}
+With the preceding definitions,
+\[
+ \mathcal D(E,F)\ge \mathcal D(G,G)
+ =\det g\,\det(k+j^\dagger g^{-1}j),\qquad
+ G=\begin{pmatrix}g&j\\j^\dagger&k\end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+\emph{The first variation.}
+A common block diagonal congruence changes $P,Q$ by their respective
+congruences, so adds a constant to $\log\mathcal D$. We can compute
+each derivative in coordinates where $P=Q=I$ at the base point.
+Write
+\[
+ U=\begin{pmatrix}I&m\\m^\dagger&I-m^\dagger m+b^\dagger b\end{pmatrix},
+ \quad B=\begin{pmatrix}a&b\\b^\dagger&c\end{pmatrix},\qquad
+ V=\begin{pmatrix}I-mm^\dagger+bb^\dagger&m\\m^\dagger&I\end{pmatrix}.
+\]
+Differentiating before imposing the normalization gives
+\begin{equation}\label{eq:opdiff}
+ \dd\log\mathcal D=\Tr(V\,\dd U)-2\Re\Tr(b^\dagger\dd b).
+\end{equation}
+On the diagonal $E=F$, $b=0$ and $I-2m^\dagger m>0$ by the Schur
+complement of $U$. Thus $V>0$ and $G\mapsto\mathcal D(G,G)$ is
+increasing in the positive semidefinite order.
+
+Suppose now that increasing either $E$ or $F$ along any positive
+direction has nonnegative derivative. By \eqref{eq:opdiff} both
+matrices with diagonal blocks $V_{11},I$ and off-diagonal block
+$m\pm b$ are positive semidefinite. Average their Schur complements
+to obtain $I-2mm^\dagger\succeq0$. In particular $V\succeq0$ and
+\begin{equation}\label{eq:opst}
+ S=I-2mm^\dagger+bb^\dagger\succeq bb^\dagger,\qquad
+ T=I-2m^\dagger m+b^\dagger b\succeq b^\dagger b .
+\end{equation}
+Also $T>0$ by the Schur complement of $U$.
+
+\emph{The key estimate.}
+Under \eqref{eq:opst} we claim
+\begin{equation}\label{eq:opkey}
+ \Tr(V B U^{-1}B)\ge 2\norm b_F^2 .
+\end{equation}
+Let $\Delta=m^\dagger b-b^\dagger m$ and $\Gamma=mb^\dagger-bm^\dagger$.
+Factoring $V$ and $U$ by their Schur complements gives
+\begin{align*}
+ \Tr(V B U^{-1}B)
+ ={}&\Tr(S a^2)+\norm{b^\dagger+m^\dagger a}_F^2\\
+ &+\norm{S^{1/2}(b-am)T^{-1/2}}_F^2
+  +\norm{(c-m^\dagger a m+\Delta)T^{-1/2}}_F^2 .
+\end{align*}
+Drop the first nonnegative term. Choose independent eigenbases of
+$S,T$ with eigenvalues $s_i,t_j$. Write $b_{ij}$ for the entries
+in these bases and $\tau=\Tr S=\Tr T$. In the next two terms
+minimize freely over the entries $z$ of $am$, using
+\[
+ |b_{ij}+z|^2+(s_i/t_j)|b_{ij}-z|^2-2|b_{ij}|^2
+ \ge 2\frac{s_i-t_j}{s_i+t_j}|b_{ij}|^2.
+\]
+For a matrix $X$ write $X_0=X-(\Tr X)I/2$.
+The last squared norm is at least $2\norm{\Delta_0}_F^2/\tau$.
+Indeed in the basis of $T$, adding any Hermitian matrix to the
+skew-Hermitian $\Delta$ costs at least $4|\Delta_{12}|^2/\tau$
+off the diagonal by weighted least squares. The diagonal costs at least
+$\sum_i|\Delta_{ii}|^2/t_i\ge|\Delta_{11}-\Delta_{22}|^2/\tau$.
+
+Here the block size two is essential. Since $\Tr\Delta=-\Tr\Gamma$,
+\[
+ d:=\det S-\det T
+ =\norm{\Delta_0}_F^2-\norm{\Gamma_0}_F^2
+ =-\sum_{ij}(s_i-t_j)|b_{ij}|^2.
+\]
+All three expressions equal
+$2\Tr(mm^\dagger bb^\dagger-m^\dagger m b^\dagger b)$ by expansion,
+using $2d=\Tr(T^2)-\Tr(S^2)$. The two characteristic polynomials give
+$(s_i-t_j)(\tau-s_i-t_j)=d$ for each pair. Consequently, with
+$q=\sum_{ij}|b_{ij}|^2/(s_i+t_j)$,
+\[
+ \sum_{ij}\frac{s_i-t_j}{s_i+t_j}|b_{ij}|^2=(q-1)d/\tau.
+\]
+We have $0\le q\le1$. For $s_i>0$ use
+$1/(s_i+t_j)\le(1/s_i+1/t_j)/4$. A zero $s_i$ gives a zero row of
+$b$. By \eqref{eq:opst} the sums weighted by $1/s_i$ and $1/t_j$
+are each at most two. Thus the left side of \eqref{eq:opkey} minus its
+right side is bounded below by
+\[
+ \frac{2}{\tau}\left(q\norm{\Delta_0}_F^2+
+                     (1-q)\norm{\Gamma_0}_F^2\right)\ge0 .
+\]
+
+\emph{Attaining a minimum away from the boundary.}
+Fix $G_*>0$ and $\epsilon>0$. Minimize $\mathcal D(E,F)$ subject to
+\[
+ E'=E-\epsilon I>0,\quad F'=F-\epsilon I>0,\qquad E'\# F'\succeq G_* .
+\]
+The choice $E'=F'=G_*$ is feasible. In the original coordinates
+$P>\epsilon I$ and
+\[
+ Q\succeq \epsilon I+U_{12}^\dagger P^{-1}U_{12}
+                       +\epsilon B_{12}^\dagger P^{-2}B_{12}.
+\]
+This is the Schur complement estimate for $E',F'$ with the earlier
+sign flip, using $(P-\epsilon I)^{-1}-P^{-1}\succeq\epsilon P^{-2}$.
+On a sublevel set the upper eigenvalues of $P,Q$ are bounded because
+all four eigenvalues are at least $\epsilon$. Then $U_{12},B_{12},U_{22}$
+are bounded, hence $E,F\preceq2U$ are bounded.
+Neither $E'$ nor $F'$ can become singular at a limit, since
+$(x^\dagger G_*x)^2\le(x^\dagger E'x)(x^\dagger F'x)$
+by Cauchy--Schwarz and the defining equation of the geometric mean.
+A minimum therefore exists.
+
+At the minimum each positive increase of $E$ or $F$ is feasible, by
+monotonicity of the mean. Thus \eqref{eq:opdiff}--\eqref{eq:opkey}
+apply after normalization. The common shift $\epsilon I$ becomes a
+common $J_*>0$ in these coordinates. With $G'=E'\# F'$ write
+\[
+ E'=G'^{1/2}\exp(H)G'^{1/2},\qquad
+ F'=G'^{1/2}\exp(-H)G'^{1/2}
+\]
+for a Hermitian $H$. The curve replacing $H$ by $H+t\tanh H$
+preserves $G'$ and is feasible for both signs of $t$.
+Commutativity of functions of $H$ gives, at zero,
+$\dot B=B$ and $\dot U=B(U-J_*)^{-1}B$.
+By minimality,
+\begin{align*}
+ 0&=\Tr(V B(U-J_*)^{-1}B)-2\norm b_F^2\\
+ &\ge\Tr\big(V B[(U-J_*)^{-1}-U^{-1}]B\big)\ge0 .
+\end{align*}
+The matrix in brackets is positive definite. Thus $VB=0$, and the first
+equality forces $b=0$. Now $B$ is block diagonal,
+$V_{11}=I-mm^\dagger\succeq I/2$ and $V_{22}=I$, giving $a=c=0$.
+Hence $E=F$ at the minimum. By diagonal monotonicity its value is at
+least $\mathcal D(G_*,G_*)$ in the original coordinates.
+For the given $E,F$ take $G_*=E\# F$, apply this result to
+$E+\epsilon I,F+\epsilon I$, and let $\epsilon$ decrease to zero.
+\end{proof}
+
+\subsection{Symmetry of a successful continuation}
+\begin{proof}[Proof of Theorem~\ref{thm:opposite}]
+Use the reference law of Section~\ref{sec:gap} with the local
+environments retained as in Section~\ref{sec:repeat}. At histories
+that can contribute, compress the maps at $B$ and, after its turn,
+$D$ to two rows each. All diagonal blocks are invertible there.
+With $M,R,S,N$ as in Section~\ref{sec:repeat}, form the two effects
+\[
+ E=[M,R]^\dagger[M,R],\qquad F=[S,-N]^\dagger[S,-N].
+\]
+These are fixed congruences of the local effects at $A,C$.
+For a terminal outcome $l$ let $E_l,F_l,M_l,R_l$ denote the same
+objects with \emph{only} the maps of $A,C$ changed to their terminal
+values. On positive success the final maps at $B,D$ are given by
+invertible left multipliers $L_B,L_D$ on their compressed maps, by
+support inclusion. Thus to obtain the fully terminal pairs from the
+two pairs defining $E_l,F_l$ one multiplies both on the right by
+$\diag(L_B^{\mathsf T},L_D^{\mathsf T})$.
+
+In corrected output bases, the fully terminal matrices, denoted by
+tildes, satisfy
+\[
+ \widetilde N=c\widetilde M^{-\mathsf T},\qquad
+ \widetilde R=z\widetilde M J,\qquad
+ \widetilde S=z^{-1}\widetilde N J,\qquad |c|^2=2h
+\]
+by the proof of \eqref{eq:ring}. Hence
+$[\widetilde S,-\widetilde N]=
+ cJ[\widetilde M,\widetilde R]/(z\det\widetilde M)$.
+Undoing the common congruence shows that for some $\alpha_l>0$
+\begin{equation}\label{eq:opprop}
+ F_l=\alpha_l E_l,\qquad
+ 2h=\alpha_l|\det M_l\det R_l|\,|\det L_B\det L_D| .
+\end{equation}
+For $i=B,D$ use the positive linear functional
+$\ell_i=\Tr(H_{i0}^{-1}H_{i0}^l)/2$ on the terminal effect, with
+the inverse taken immediately after the turn at $D$. It has value one
+at that time, and on success equals
+$\Tr(L_i^\dagger L_i)/2\ge|\det L_i|$.
+
+Condition on the history just after $D$. By completeness the mean of
+$\ell_B\ell_D E_l\otimes F_l^{\mathsf T}$ is $E\otimes F^{\mathsf T}$
+even for a separable continuation. By \eqref{eq:opprop} the integral
+restricted to positive successes is also dominated by
+$F\otimes E^{\mathsf T}$, by interchanging $E_l,F_l$.
+It is therefore dominated by $G\otimes G^{\mathsf T}$ for $G=E\# F$.
+This follows by monotonicity, applied first with a common positive
+shift if any of the matrices are singular. More precisely, one may
+increase both $E,F$ by $\epsilon I$ throughout the upper estimates
+and take $\epsilon$ to zero after applying Lemma~\ref{lem:opdet}.
+
+Evaluate on $\operatorname{vec} W$ with
+$W=\diag(W_1,W_2)>0$, $\det W=1$. Each success contributes at least
+\[
+ \ell_B\ell_D\alpha_l
+ \Tr\big[(M_l W_1 M_l^\dagger+R_l W_2 R_l^\dagger)^2\big]
+ \ge 8\ell_B\ell_D\alpha_l|\det M_l\det R_l|\ge16h.
+\]
+Here $\Tr Z^2\ge(\Tr Z)^2/2$ and the trace of each positive summand
+is at least twice the square root of its determinant.
+For $G$ as in Lemma~\ref{lem:opdet}, choose unitaries $U,V$ giving
+$U^\dagger g^{-1/2}j k^{-1/2}V=\diag(s_1,s_2)$, $s_i\ge0$.
+Take $W_1=g^{-1/2}U\diag(t_1,t_2)U^\dagger g^{-1/2}$ and
+$W_2=k^{-1/2}V\diag(t_1,t_2)V^\dagger k^{-1/2}$, where
+$t_1t_2=\sqrt{\det g\det k}$. This sets $\det W=1$ and the cost
+$\Tr(GWGW)$ equals $2\sum_i t_i^2(1+s_i^2)$. Equating the two
+summands gives $4\sqrt{\mathcal D(G,G)}$. We conclude that
+\begin{equation}\label{eq:opafter}
+ 4\E(h\mid\text{after }D)\le \sqrt{\mathcal D(G,G)}
+                           \le \sqrt{\mathcal D(E,F)} .
+\end{equation}
+If $E$ or $F$ is singular, increase both by $\epsilon I$ in the
+upper bounds, then take the limit on the right. The upper block $P$
+in that expression is invertible on all contributing histories.
+
+\emph{Averaging the instrument at $D$.}
+The mean $G$ is unchanged by replacing $E,F$ by $tE,t^{-1}F$.
+Before $D$ acts set $m=w(M),\ s=w(S),\ r=w(R),\ n=w(N)$.
+For any $t>0$ fixed at that time set
+\[
+ P^{(t)}=(t M^\dagger M+t^{-1} S^\dagger S)/2,\qquad
+ \mu_t=\Tr P^{(t)}/2=(tm+t^{-1}s)/2 .
+\]
+Only histories with invertible diagonal blocks can contribute, so
+$P^{(t)}>0$ there. Immediately after $D$ acts, write $R',N'$ for
+the resulting edge matrices. In the scaled version of
+Lemma~\ref{lem:opdet} the second factor uses
+\[
+ Q_t=(t (R')^\dagger R'+t^{-1}(N')^\dagger N')/2
+         -\Re((R')^\dagger M (P^{(t)})^{-1} S^\dagger N').
+\]
+Keep $\sqrt{\det P^{(t)}}$ and bound $\sqrt{\det Q_t}$ by
+$\Tr Q_t/2$. For outcomes with no success, the trace bound is still
+nonnegative. In fact the Schur complement argument for $Q_t$
+works for any number of rows of the local map at $D$.
+The conditional mean of this trace equals the corresponding expression
+with $R,N$ in place of $R',N'$, by linearity in $E_D$.
+When $X_D=0$ at the stop, the cross term vanishes in this mean.
+As $\sqrt{\det P^{(t)}}\le\mu_t$, we get
+\[
+ 4\E(h\mid\text{stop})\le (tm+t^{-1}s)(tr+t^{-1}n)/4 .
+\]
+Minimize over $t>0$ and use $P_0=mn,\ P_1=sr$. This gives
+\eqref{eq:opcost}. The last budget in that equation has mean one.
+
+For two opposite sites acting at most once, stop immediately before
+the second of those visits. Append identities at any missing sites.
+On positive success both single visits have fixed rank-two effects.
+The lower bound is the flag protocol. For limits with $F\to1$ retain
+both stopped histories of effects, immediately before and after this
+visit, the site identities, the answer bit and the terminal maps as
+in Theorem~\ref{thm:repeat}. The unchanged effects agree with their
+terminal values also in the weak limit. The two conditional mean
+identities survive by testing against continuous functions of their
+respective prefix data. Positive limiting successes are exact and
+force rank two at both sites. Apply the argument directly to this
+limiting law. If subsequent filters are allowed, the same proof works
+when the two stopped ranks are at most two on responding paths,
+a closed condition. All inverses used in the proof are taken after
+conditioning on a history with positive contribution.
+\end{proof}
+
+For fixed $0<\zeta\le1$, Corollary~\ref{cor:noisy} gives the sharp
+response $(2-\zeta)/4$ at maximum confidence in the class with two
+opposite single visits. The determinant argument uses the opposite
+placement through \eqref{eq:opprop}.
+
+\paragraph{A test with earlier coherence.}
+When $X_D$ is arbitrary at the stop, the same calculation gives
+\[
+ 4\E(h\mid\text{stop})\le
+ \delta_t\frac{(tm+t^{-1}s)(tr+t^{-1}n)}4
+ -\tfrac12\Re\Tr\big(R^\dagger M K_t S^\dagger N\big),
+\]
+where
+\[
+ \delta_t=\frac{\sqrt{\det P^{(t)}}}{\mu_t},\quad
+ K_t=\sqrt{\det P^{(t)}}\,(P^{(t)})^{-1}.
+\]
+It applies also when $B,D$ are already fixed, by taking the identity
+instrument at $D$. For example, suppose $P^{(t)}$ is scalar at
+$t=\sqrt{s/m}$ throughout a complete stopping rule, including
+abstentions, with $B$ fixed, $m,s>0$ and the site labeling fixed.
+Then $K_t=I$, $\delta_t=1$, and the right side is
+$(P_0+P_1)/2-2\Re C$. Its average is one. In this example the
+two normalized matrices $M^\dagger M/m$ and $S^\dagger S/s$ can have
+opposite nonzero traceless parts. The other edges need not be balanced.

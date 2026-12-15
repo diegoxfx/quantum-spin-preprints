@@ -1,0 +1,123 @@
+\section{Checks and scope}
+The optional technical note \href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/bell-crossing/vecinos/README.md}{\emph{Dos retornos en laboratorios vecinos}} (in Spanish)
+studies a restricted continuation after a specified prefix with
+fixed order $C,A,D$. Its bounds use the hypotheses of that note.
+Its separate verifiers are \texttt{certifica\_rango\_tres.py},
+\texttt{certifica\_eje.cpp} and \texttt{certifica\_mezcla.py} in
+\texttt{vecinos/}. None of the main theorems relies on that note.
+
+For Section~\ref{sec:overlap}, \texttt{check\_overlap.py} tests the
+projection, phase, determinant and Schmidt coefficient formulas,
+and checks the scalar estimates on a grid. For
+Section~\ref{sec:restart}, \texttt{check\_restart.py} verifies
+the polynomial certificate and \texttt{check\_space.py} tests the
+fidelity and contraction construction and brackets the thresholds.
+The accompanying \texttt{check\_crossing.py} uses integer calculations
+for the two-qubit pair identity, the finite averages in
+\eqref{eq:twirl}, and Pauli predictions in Lemma~\ref{lem:op}. It also
+uses interval arithmetic for the numerical comparison.
+The coefficient $\mathcal A=3$ in Theorem~\ref{thm:gap} is
+analytic. No numerical optimization enters the separation.
+The scripts \texttt{check\_gram.py}, \texttt{check\_three.py}, \texttt{check\_lineal.py} and
+\texttt{check\_opuestos\_general.py} test the splitting identities,
+the estimates for imperfect answers and the determinant inequality on
+complex matrices. The two matrix estimates are tested by
+\texttt{check\_sharp.py}. The finite-sample claims in
+Sections~\ref{sec:statistics} and \ref{sec:horizon} are checked by
+integer arithmetic in \texttt{check\_trials.py} and
+\texttt{check\_horizon.cpp}.
+The additional \texttt{check\_frontier.py} checks the two conditional
+tests on complex matrices with prescribed cycle relation.
+The script \texttt{check\_paths.py} checks the two path factorizations
+and singular-value bounds, including rectangular and singular examples.
+The script \texttt{check\_phases.py} checks both instruments in
+Section~\ref{sec:phases} exactly by clearing the common square-root
+factors from each flag block. The auxiliary scripts
+\texttt{check\_fase\_global.py} and \texttt{check\_adj.py} check
+the matrix expansions in that section. In Section~\ref{sec:delay},
+\texttt{check\_delayed.py} tests the determinant, averaging and
+filter identities, including nonunitary filters at all sites.
+The script \texttt{check\_records.py} checks the complete counts in
+Section~\ref{sec:records} with integers and rationals and the
+projection from Section~\ref{sec:binary} on complex matrices.
+The script \texttt{check\_balanced.py} checks symbolic identities
+used in Section~\ref{sec:balanced}.
+The exact tests in \texttt{check\_forecast.py} cover the sign
+projections on small integer matrices and the example of
+Section~\ref{sec:forecast} at three noise levels.
+The scripts \texttt{check\_opposite\_phases.py} and
+\texttt{check\_split.py} test the example with only two predictions,
+its complex matrix identities, the postponement of filters and the
+two complementary projections of Section~\ref{sec:projective}.
+These tests check normalizations and finite instances. The spectral
+inequalities, the limit arguments and the separation rely on the
+proofs. No laboratory data or experimental validation are reported.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{eu}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+November 24, 2026. Theorem 1.1 and Fig.~1, PDF p.~2.
+Theorem 4.1 and its attribution, p.~16. Corollary 6.2 and proof, p.~29.
+\bibitem{ar}
+OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
+cover dated December 9, 2026, in the December 11 directory.
+Theorem 1.1 and Corollary 1.2, PDF pp.~2--3. Theorem 5.8, p.~16.
+Theorem 8.3, pp.~31--32, and Corollary 8.4, p.~32.
+\bibitem{khor}
+K.~Khoruzhii, \href{https://lemmata.iol.berlin/crossing-decomposition/}{\emph{Crossing
+Decomposition for Subquadratic Noncommutative Circuits}},
+Sec.~2, Theorem~1, Lemmata, 2026.
+\bibitem{pokutta}
+S.~Pokutta, \href{https://lemmata.iol.berlin/energy-shell-crossings/}{\emph{Exact-energy
+crossing decompositions and balanced fusion}},
+Sec.~1, Theorem~1, Lemmata, 2026.
+\bibitem{bhn}
+S.~Bandyopadhyay, S.~Halder and M.~Nathanson,
+\emph{Entanglement as a resource for local state discrimination
+in multipartite systems}, Theorem 1 and Corollary 1, \arc{1510.02443v3}{3}.
+\bibitem{hk}
+D.~Ha and J.~S.~Kim, \emph{Entanglement witness and nonlocality in confidence
+of measurement from multipartite quantum state discrimination},
+Theorem 1, Eq.~(10), \arc{2405.20586v2}{2}.
+\bibitem{rsg}
+C.~Ritz, C.~Spee and O.~G\"uhne, \emph{Characterizing multipartite
+entanglement classes via higher-dimensional embeddings},
+Theorem 4 and the discussion on pp.~5--7, \arc{1901.08847v2}{5}.
+\bibitem{br}
+S.~Bandyopadhyay and V.~Russo, \emph{Locally distinguishing a maximally
+entangled basis using shared entanglement}, Theorem 1, Eq.~(17),
+\arc{2406.13430v2}{8}.
+\bibitem{jv}
+A.~K.~Jensen and P.~Vrana, \emph{The asymptotic spectrum of LOCC
+transformations}, Theorem 4.1 and its proof, \arc{1807.05130v3}{14}.
+\bibitem{wtype}
+E.~Chitambar, W.~Cui and H.-K.~Lo, \emph{New entanglement monotones for
+W-type states}, Theorems 3--4 and Eqs.~(21)--(22), pp.~7--9,
+\arc{1106.1208v2}{7}.
+\bibitem{hsk}
+M.~Hebenstreit, C.~Spee and B.~Kraus, \emph{The MES of tripartite qutrit
+states and pure state separable transformations which are not possible
+via LOCC}, Lemma 9 and Theorem 10, pp.~8--9,
+\arc{1511.03158v1}{9}.
+\bibitem{locc}
+E.~Chitambar, D.~Leung, L.~Man\v{c}inska, M.~Ozols and A.~Winter,
+\emph{Everything you always wanted to know about LOCC (but were afraid
+to ask)}, instrument classes and closure, pp.~5--7,
+\arc{1210.4583v2}{6}.
+\bibitem{cohen}
+S.~M.~Cohen, \emph{Local approximation of multipartite quantum measurements},
+Theorem 1, \arc{1912.02330v2}{3}.
+\bibitem{ville}
+E.~Knill, Y.~Zhang and P.~Bierhorst,
+\emph{Quantum Randomness Generation by Probability Estimation with Classical
+Side Information}, test factors and Theorem 11, pp.~22--23,
+\arc{1709.06159v2}{23}.
+\bibitem{walgate}
+J.~Walgate, A.~J.~Short, L.~Hardy and V.~Vedral,
+\emph{Local Distinguishability of Multipartite Orthogonal Quantum States},
+Phys.\ Rev.\ Lett.\ \textbf{85}, 4972 (2000), abstract,
+\arc{quant-ph/0007098v1}{1}.
+\end{thebibliography}
+\endgroup

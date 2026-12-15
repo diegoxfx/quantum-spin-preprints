@@ -1,0 +1,179 @@
+\section{A Gibbs state for four spins}\label{sec:gibbs}
+Use Pauli matrices with eigenvalues $\pm1$. Alice holds sites $1,2$
+and Bob holds $3,4$. Set
+\[
+ F=\tfrac12(X_1X_3+X_2X_4),\qquad G=\tfrac12(Z_1Z_4+Z_2Z_3),\qquad H=F+G,
+ \qquad C=Y_1Y_2Y_3Y_4.
+\]
+Our physical Hamiltonian and inverse temperature parameter are
+\begin{equation}
+ \HZ=J(-H+\kappa C),\qquad J>0,\quad \kappa\ge0,\quad
+ t=J/(k_{\rm B}T).                                                     \label{eq:ham}
+\end{equation}
+Cooling increases $t$. The commuting four-spin term is essential to
+the examples. We collect the necessary facts about this model
+\cite{previous} so the proofs below can be read independently.
+
+Put $s=\sqrt2$, $A=X_1X_2X_3X_4$, $B=Z_1Z_2Z_3Z_4$. Then
+$C=AB$, $FG+GF=0$, $F^2=(I+A)/2$, $G^2=(I+B)/2$.
+The spaces $D_P,D_Q,D_0$ of Section~\ref{sec:star} are the joint
+sectors $++$, $\{+-,-+\}$ and $--$ of $A,B$. Indeed, use the same
+real Bell basis $(\Phi^+,\Psi^-,\Psi^+,\Phi^-)$ in each lab, in two
+groups of two. Here $\Phi^\pm=(\ket{00}\pm\ket{11})/s$ and
+$\Psi^\pm=(\ket{01}\pm\ket{10})/s$. Acting on this basis gives
+\begin{equation}
+ K=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad
+ H=s(P_+-P_-)+Q_+-Q_-,\qquad C=I-2D_Q.                                \label{eq:spectrum}
+\end{equation}
+In particular $H^2=I+(A+B)/2$ and $\norm H_\infty=s$.
+Alice records the sign of $Y_1Y_2$ and Bob that of $-Y_3Y_4$.
+Either may map the positive sign to zero, provided they use the
+same convention. They agree precisely on $D_Q$.
+
+Define
+\begin{align}
+ V&=\cosh(st),& X_0&=\sinh(st)/s,& b&=\ee^{2\kappa t}\cosh t,&
+ y&=\ee^{2\kappa t}\sinh t, & D&=V+1+2b.                              \label{eq:pars}
+\end{align}
+Exponentiation gives the normalized Gibbs state
+\begin{equation}
+ 4D\rho=D_P(VI+X_0H)+D_Q(bI+yH)+D_0 .                                  \label{eq:gibbs}
+\end{equation}
+The partial transpose interchanges $X_0,y$ in this formula. Thus
+\begin{equation}
+ \rho\text{ is PPT}\quad\Longleftrightarrow\quad V\ge s y,\quad b\ge X_0 .
+ \label{eq:ppt}
+\end{equation}
+The probabilities and conditional sign biases needed below are
+\[
+ q=2b/D,\quad p=V/D,\quad W=1-q,\quad v=p/W,\quad
+ x=\tanh t,\quad u=\tanh(st).
+\]
+They correspond respectively to agreement, the $P$ sector, disagreement,
+$P$ given disagreement, and the $H$-sign biases within $Q,P$.
+
+\paragraph{Losing one spin.}
+On tracing out any site only the identity and two incident edge
+operators on the remaining three-site path survive. The latter have
+coefficient $\la H\ra/2$ relative to the identity. This follows by
+expanding \eqref{eq:gibbs} in Pauli products. Conditional on the
+single-Pauli eigenstates of the two endpoints, the middle spin has a
+Bloch vector of length $|\la H\ra|/s\le1$ along two perpendicular axes.
+This is an explicit fully separable decomposition. Every proper
+marginal is therefore fully separable. If the missing spin is given
+to Eve before any processing, the remaining independent copies have
+zero distillable key. Eve can realize a product decomposition by a
+measurement of the purification. Conditional on its label the labs
+start independently, and public messages preserve that independence.
+The allocation of the lost spin matters.
+
+\subsection{A reference state for the entire invariant PPT family}
+An operator uniform on the five projections
+$P_+,P_-,Q_+,Q_-,D_0$ is specified by the masses
+\[
+ (P+s z)/2,\quad(P-s z)/2,\quad Q/2+w,\quad Q/2-w,\quad T_0 .
+\]
+Its trace is $P+Q+T_0$. In particular $D\rho$ has coordinates
+$(P,T_0,Q,z,w)=(V,1,2b,X_0,y)$.
+Partial transpose exchanges $z$ and $w$.
+
+\begin{prop}\label{prop:dominates}
+Every normalized PPT state in this family is obtainable by deterministic
+LOCC from one $\omega_K$ of \eqref{eq:spectrum}. Thus the largest
+unrestricted $K_D$ in the invariant PPT family is $K_D(\omega_K)$.
+\end{prop}
+\begin{proof}
+For the reference state $P=p_2$, $Q=q_2$, $T_0=0$ and
+$z=w=q_2/2$. Let $m=\max(|z|,|w|)$ for the desired state.
+Positivity and PPT require $P\ge s m$ and $Q\ge2m$.
+Use the reference with probability $2m/q_2=(s+2)m\le1$.
+Local phases on the two groups multiply the two off-diagonal blocks
+by phases with angles equal to a sum and a difference. They can be
+chosen independently. Mixtures of signs thus reproduce the required
+$z,w$. Complete the two masses and the $D_0$ mass with diagonal
+products of local Bell basis elements. This also handles $m=0$.
+\end{proof}
+
+\subsection{Strong additivity at finite temperature}\label{sec:thermaler}
+The comparison state can be improved at finite temperature. We give
+a formula for the part of the family relevant to the key examples.
+Put
+\[
+ l=1/s,\quad g=\tanh(t/s),\quad r=q(1+x)/2,\quad
+ (\pi_1,\pi_{-1},\pi_0)=\big((1+g)^2/4,(1-g)^2/4,(1-g^2)/2\big).
+\]
+Here $r$ is the $Q_+$ mass, and $\pi$ is the conditional distribution
+of $P_+,P_-,D_0$ given disagreement. The latter identity follows from
+$V+1=2\cosh^2(t/s)$.
+\begin{theorem}\label{th:thermaler}
+For $t$ finite, $g\ge l$ and $r\ge1/2$, the relative entropy of
+entanglement is strongly additive and equals
+\begin{equation}
+ \rel(\rho)=1-h_2(r)+W\sum_{j=-1}^1\pi_j\log_2(1+\theta(j-l)),             \label{eq:gibbser}
+\end{equation}
+where $0\le\theta<1/(1+l)$ is the unique solution of
+$\sum_j\pi_j(j-l)/(1+\theta(j-l))=0$.
+No assumption of PPT is needed here.
+\end{theorem}
+\begin{proof}
+The last sum decreases strictly from $g-l$ to minus infinity.
+Let $\pi'_j=\pi_j/(1+\theta(j-l))$. The equation implies
+$\sum\pi'_j=1$ and $\pi'_1-\pi'_{-1}=l$. Moreover $\pi'_0\le1/4$.
+Indeed $\pi'$ maximizes $\sum_j\pi_j\ln b_j$ among positive distributions
+of mean $l$, by the affine likelihood ratio. At $b_0=1/4$,
+$b_{\pm1}=(1-b_0\pm l)/2$, the derivative in $b_0$ is
+$-8(g-l)^2\le0$. Strict concavity proves the assertion.
+
+Set $W'=W/[2(1-r)]\le1/2$. Choose a comparison state $\sigma$
+uniform within the same sectors, of mass $1/2$ on $Q_+$,
+$1/2-W'$ on $Q_-$ and $W'\pi'_j$ on the three other sectors.
+We show it is separable. First take $W'=1/2$. At $\pi'_0=0$ this is
+$\sigma_K$ above. At $\pi'_0=1/4$ use local vectors with amplitudes
+$1/\sqrt2$ on one element $i$ of group 0, and $K_{ij}/2$ on both
+elements $j$ of group 1 for Alice, with $1/2$ there for Bob. Their
+product has $P=3/8$, $T_0=1/8$, $Q=1/2$, $z=w=1/4$.
+The local averaging described below makes it uniform in the five
+sectors. Interpolate these two constructions. For general $W'$ use this
+mixture with weight $2W'$ and add the normalized $D_Q$ with the
+remaining weight.
+
+The ratio operator of $\rho$ to $\sigma$ is
+\begin{equation}
+ M=b_0 I+(2r-b_0)Q_+
+   +b_0\theta\big(P_+-P_- - l(D_P+D_0)\big),\qquad b_0=2(1-r).
+ \label{eq:thermalM}
+\end{equation}
+All diagonal entries are nonnegative and the two off-diagonal
+supports are disjoint. For nonnegative product vectors as in
+\eqref{eq:abs}, the expectation of the entrywise absolute value of
+the $Q_+$ projection is at most $1/2$. Replacing the entries of
+$P_+-P_-$ by their moduli gives expectation $2c/s\le lW_{\rm prod}$,
+where $W_{\rm prod}$ is the expectation of $D_P+D_0$ on this vector.
+The negative diagonal term in \eqref{eq:thermalM} is retained when
+taking the moduli of $M$. Thus \eqref{eq:sufficient} holds.
+Lemma~\ref{lem:add} applies and direct substitution gives
+\eqref{eq:gibbser}.
+\end{proof}
+
+\paragraph{An explicit local average.}
+Here and below coordinates on a general input are the five projection
+probabilities, transformed linearly as above. First apply the same
+independent random real signs on the four Bell labels in the two labs.
+Only populations, $\ket{ii}\bra{jj}$ and $\ket{ij}\bra{ji}$ can survive.
+Then uniformly permute the four labels in both labs, preserving the
+two groups as a pair (including an exchange of groups). View $K$
+as signs on the unoriented four cross edges. For each permutation
+$\nu$, add signs $d_i$ on Alice so that
+$d_i d_j=K_{ij}/K_{\nu(i)\nu(j)}$ on these edges. A solution exists
+since the product around the four-cycle is one for this ratio.
+The two solutions differ by a global sign. Each unitary preserves
+all five projections. For distinct $i,j$ in one group, interchanging
+the labels of the other group multiplies the two surviving coherences
+by $-1$, hence they average to zero. The three population classes are
+each transitive, as are the oriented cross edges with the indicated
+sign correction. Thus the average has exactly the stipulated uniform
+blocks, with the original masses. All operations are local to the two
+laboratories.
+
+\input{recurrence}
+\input{regimes}

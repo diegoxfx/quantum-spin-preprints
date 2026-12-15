@@ -1,0 +1,225 @@
+\section{A separation from common signed lifts}\label{sec:lift}
+
+In the terminology of \cite[Definition~3.1]{hirche}, a complete
+variance-dominating signed lift of $\NN$ through $\MM$ is a
+complex-linear Hermiticity-preserving map $J$ on output observables
+with $\MM^\dagger J=\NN^\dagger$ and, for every reference, input
+state $\sigma$ and Hermitian observable $Y$ on the target and reference,
+\begin{equation}
+ \Tr\MM_R(\sigma)J_R(Y)^2\le\Tr\NN_R(\sigma)Y^2 .                      \label{eq:lift}
+\end{equation}
+The first identity matches means, hence second-moment domination
+is equivalent to variance domination. Inserting the lift in the SLD
+variational formula proves complete measured-$\chi^2$ comparison.
+This lift is also called complete observable shadowing
+\cite[Definition~S3 and Proposition~S4]{zw}. The converse is posed in \cite[Sec.~6, p.~29]{hirche}.
+
+\begin{theorem}\label{th:nolift}
+There are channels on five classical labels with, respectively, a
+three-dimensional quantum output and a three-symbol classical output
+such that $\MM$ completely dominates $\NN$ in measured $\chi^2$, but
+no complete variance-dominating signed lift exists.
+\end{theorem}
+
+The distinction involves the order of quantifiers. A separate
+unbiased estimator for every state and observable suffices for the
+variational bound. A lift has to serve all of them, including
+all their extensions by an identity channel. We give finite matrices
+and a strictly positive error margin independent of the reference
+dimension. This pair has a common input. We do not impose the
+complementarity hypothesis of Eq.~(6.1) of \cite{hirche}. The
+distinct activation question in that equation is addressed by
+a noisy Pauli channel and its complement in \cite{activation}.
+
+\subsection{The two channels}
+Let $e_1,e_2,f$ be an orthonormal basis and set $a_1=1$, $a_2=-2$,
+$c_i=(1+a_i^2)^{-1/2}$. Four Hermitian operators have only the following
+entries and their adjoints:
+\[
+ Fe_i=c_i f,\qquad Ge_i=-\mathrm i a_i c_i f,\qquad
+ Ke_i=-\mathrm i c_i f,\qquad Le_i=-a_i c_i f
+ \qquad(i=1,2).
+\]
+Each has squared operator norm at most $13/10$. Let $\mathcal V$ be
+the four-real-dimensional space of Hermitian matrices supported
+on those two off-diagonal pairs. Choose a real Hilbert--Schmidt
+orthonormal basis $H_1,H_2$ of $\mathcal V\cap\{K,L\}^\perp$.
+For instance, take the $f$-row coordinates proportional to
+$(a_2c_2,-a_1c_1)$ and $\mathrm i(c_2,-c_1)$ and normalize.
+Set $H_0=0$ and $B=\diag(9/20,9/20,1/10)$.
+Channel $\MM$ prepares
+\[
+ \rho_i=\proj{e_i}\quad(i=1,2),\qquad
+ \rho_{3+j}=B+10^{-3} H_j\quad(0\le j\le2).
+\]
+The last three states are faithful since $\norm{H_j}_\infty\le1$.
+The kernel of $\MM^\dagger$ contains $K,L$. Its orthogonal
+projection onto $\mathcal V$ on the Hermitian part is exactly the
+real span of $K,L$, as follows by subtracting the last three means.
+
+Define $\mu_i=(\Tr\rho_iF,\Tr\rho_iG)$.
+Let $v_1,v_2,v_3\in\mathbb R^2$ have length $\sqrt2$ and angles
+$0,2\pi/3,4\pi/3$. Their mean is zero and their mean outer product
+is $I_2$. For $b\in[1-10^{-14},1]$ the classical target $\NN_b$
+outputs the point $b v_j$ with probability
+\[
+ p_{ij}(b)=\tfrac13(1+v_j\cdot\mu_i/b).
+\]
+The mean vector is $\mu_i$ and $\norm{\mu_i}_2\le 0.002$ by
+Cauchy--Schwarz, since $\Tr(F^2+G^2)=4$. These probabilities are
+strictly positive. Both channels dephase the input in the same basis.
+
+\subsection{Why one lift is impossible}
+Under any unbiased lift, the projections onto $\mathcal V$ of the
+two coordinate images must be $F+xK+yL$ and $G+uK+vL$ with real
+$x,y,u,v$. For each $i=1,2$, put the first coordinate plus
+$\mathrm i a_i$ times the second in the upper-right block of a
+Hermitian score with a qubit reference and zero diagonal blocks.
+Use label $i$ with the reference in the second basis state.
+The target second moment is $b^2(1+a_i^2)$. Keeping only the
+$f$ component of the lifted vector gives the necessary inequality
+\begin{equation}
+ 1+a_i^2+2a_i(u-y)+c_i^2\{a_i^2(u-y)^2+(x+a_i^2v)^2\}
+ \le b^2(1+a_i^2).                                                   \label{eq:opposite}
+\end{equation}
+The two signs of $a_i$ make this impossible for $b<1$.
+
+\subsection{State-dependent estimators}
+Fix any finite reference, input state and Hermitian target score.
+Dephasing the score on the classical output preserves its mean and
+decreases its second moment in operator order after dephasing.
+The three blocks are uniquely of the form
+$T_0+b(v_{j1}T+v_{j2}U)$ for Hermitian reference operators
+$T_0,T,U$. With the reference first, use the estimator
+\[
+ T_0\ot I+T\ot F+U\ot G+Z\ot K+V\ot L,\qquad Z=Z^\dagger,\quad V=V^\dagger .
+\]
+For every $Z,V$ this matches the mean for \emph{all} input states.
+All terms containing $T_0$ therefore cancel in the comparison.
+Let $W_i$ be the positive square roots of the five diagonal input
+blocks on the reference. Use the notation
+\[
+ W=[W_1\ \cdots\ W_5],\quad C=TW,\quad D=UW,\quad
+ C_i=TW_i,\quad D_i=UW_i .
+\]
+Write $\norm\cdot_p$ for Schatten norms. By homogeneity we assume
+$\norm C_2^2+\norm D_2^2=1$. If both matrices vanish,
+$Z=V=0$ suffices.
+
+At $b=1$, let $\Delta$ be the target second moment minus the minimum
+source second moment over $Z,V$. This is a least-squares minimum.
+At $Z=V=0$ the difference at input $i=1,2$ is
+\begin{equation}
+ \norm{C_i}_2^2+\norm{D_i}_2^2-c_i^2\norm{C_i-\mathrm i a_iD_i}_2^2
+ = c_i^2\norm{D_i-\mathrm i a_iC_i}_2^2 .                              \label{eq:slack}
+\end{equation}
+On an auxiliary input $i\ge3$ the target second-moment matrix is
+$I_2+\sum_j(v_j\cdot\mu_i)v_jv_j^{\mathsf T}/3\succeq0.99 I_2$.
+The Gram matrix of $(F,G)$ in $B$ has diagonal $(0.385,0.715)$
+and off-diagonal modulus $0.035$. Its norm is at most $0.75$.
+Replacing $B$ by $\rho_i$ changes it in norm by at most $0.004$,
+since $\Tr[(z_1 F+z_2 G)^\dagger(z_1 F+z_2 G)]\le4$ for $\norm z_2=1$.
+Thus the difference there is at least
+$(\norm{C_i}_2^2+\norm{D_i}_2^2)/5$.
+
+Set $r=\sqrt\Delta$. Let $A$ be diagonal in the five column blocks
+with scalars $a_1,a_2,1,1,1$. The preceding estimates imply
+\begin{equation}
+ \norm{D-\mathrm iCA}_2\le4r,\qquad
+ \sum_{i=3}^5(\norm{C_i}_2^2+\norm{D_i}_2^2)\le5r^2 .                    \label{eq:almost}
+\end{equation}
+In the real inner product $\Re\Tr X^\dagger Y$, let $\Pi$ project
+orthogonally onto $\{ZW:Z=Z^\dagger\}$. For $J=K,L$ let
+\[
+ (B_J)_i=(\Tr\rho_i JF) C_i+(\Tr\rho_i JG)D_i .
+\]
+Adding $Z\ot J$ to the base estimator changes its cost by at most
+$2\Re\Tr(ZW)^\dagger B_J+2\norm{ZW}_2^2$, since $J^2\preceq 2I$.
+Taking $ZW=-\Pi B_J/2$ gives $\norm{\Pi B_J}_2\le\sqrt2 r$.
+On the first two blocks, direct multiplication gives
+\begin{align*}
+ (B_K)_i-\mathrm i C_i &=a_i c_i^2(D_i-\mathrm i a_i C_i),\\
+ (B_L)_i-\mathrm i D_i &=-\mathrm i c_i^2(D_i-\mathrm i a_i C_i).
+\end{align*}
+Each residual has norm at most $r$ on these blocks by
+\eqref{eq:slack}. On the three remaining blocks all the scalar
+coefficients of $B_J$ are bounded by $2$ in absolute value. Hence
+\begin{equation}
+ \max\{\norm{\Pi(\mathrm i C)}_2,\norm{\Pi(\mathrm i D)}_2\}
+ \le (\sqrt2+1+(2\sqrt2+1)\sqrt5)r\le12r .                             \label{eq:project}
+\end{equation}
+
+\subsection{A uniform matrix obstruction}
+Apply a singular value decomposition on the left and right to make
+$W=[\diag(w_j)\ 0]$, $w_j\ge0$, transforming $T,U$ and $A$ by the
+respective unitary conjugations. Pad $C,D$ with zero rows to make
+them square. Their norms, the first inequality in \eqref{eq:almost}
+and $A^2+A=2I$ are preserved. We have
+\begin{equation}
+ \max\{\norm{C-C^\dagger}_2,\norm{D-D^\dagger}_2\}\le24r.               \label{eq:almosther}
+\end{equation}
+Indeed, before padding, on a pair $j<k$ the contribution to
+$\norm{\Pi(\mathrm i C)}_2^2$ is
+$|T_{jk}|^2(w_j^2-w_k^2)^2/(w_j^2+w_k^2)$ by projection onto pairs
+$(z w_k,\bar z w_j)$, with value zero for two zero weights.
+The contribution to $\norm{C-C^\dagger}_2^2$ is
+$2|T_{jk}|^2(w_j-w_k)^2$, at most twice as large.
+The diagonal contributes zero and \eqref{eq:project} applies.
+The proof for $D$ is identical.
+
+Putting $E=D-\mathrm iCA$ yields
+\begin{align}
+ \norm{CD^\dagger+DC^\dagger}_1&\le8r,\nonumber\\
+ \norm{DD^\dagger-2CC^\dagger+\mathrm i CD^\dagger}_1&\le12r.           \label{eq:rel}
+\end{align}
+The second matrix equals $ED^\dagger+\mathrm i C(A+I)E^\dagger$
+and $\norm{A+I}_\infty=2$. Now take $Q=D+\mathrm i\sqrt2 C$.
+Then $\norm Q_2\le\sqrt3$ and
+\begin{equation}
+ \norm Q_2^2\ge1-70r,\qquad
+ \left\|Q^2+\frac{QQ^\dagger-Q^\dagger Q}{4\sqrt2}\right\|_1\le180r .
+                                                                         \label{eq:polar}
+\end{equation}
+For the first bound, use
+$|\Tr(CD^\dagger-DC^\dagger)|\le48r$ by cyclicity and
+\eqref{eq:almosther}. For the second put $Q_-=D-\mathrm i\sqrt2 C$.
+Replacing $Q^2$ by $QQ_-^\dagger$ costs at most
+$24\sqrt3(1+\sqrt2)r\le101r$ in trace norm. Replacing $Q^\dagger Q$
+by $Q_-Q_-^\dagger$ costs at most $202r$ before division by
+$4\sqrt2$. The resulting sum is
+\[
+ DD^\dagger-2CC^\dagger+\mathrm i CD^\dagger+
+ \mathrm i(\sqrt2-1/2)(CD^\dagger+DC^\dagger),
+\]
+bounded in trace norm by $20r$ by \eqref{eq:rel}.
+
+Suppose $r\le10^{-6}$. Write $\eta=180r$ and take $Q=VP$ with
+$P\ge0$ and $V$ unitary, extending on the kernel. After multiplication
+by $(V^\dagger)^2$ and taking the trace, the commutator in
+\eqref{eq:polar} drops out. Hence
+$0\le\delta=\Tr PVPV^\dagger\le\eta$. Schatten H\"older with
+exponents $4,2,4$ applied to $PVP=\sqrt P(\sqrt P V\sqrt P)\sqrt P$
+gives $\norm{Q^2}_1\le\norm Q_2\sqrt\delta\le\sqrt{3\eta}$. Consequently
+\[
+ 2\norm Q_2^2-2\delta
+ =\norm{VPV^\dagger-P}_2^2
+ \le\norm{VP^2V^\dagger-P^2}_1
+ \le 4\sqrt2(\sqrt{3\eta}+\eta)<0.14 .
+\]
+The middle inequality for positive $X,Y$ follows by tracing
+$(X^2-Y^2)\operatorname{sgn}(X-Y)$, whose trace is
+$\Tr|X-Y|(X+Y)\ge\Tr(X-Y)^2$ in an eigenbasis of $X-Y$.
+The left side exceeds $1.99$ by \eqref{eq:polar}, a contradiction.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:nolift}]
+Thus $\Delta>10^{-12}$ uniformly in reference dimension in the stated
+normalization. The target second-moment matrix at input $i$ becomes
+\[
+ b^2 I_2+b\sum_j(v_j\cdot\mu_i)v_jv_j^{\mathsf T}/3 .
+\]
+Its change in norm is at most $3(1-b)$. Choosing $b=1-10^{-14}$
+retains a positive margin, while \eqref{eq:opposite} prohibits a
+common lift. For every input and target observable, the estimator
+constructed above matches all means and costs no more for that input.
+The SLD variational formula proves the claimed complete comparison.
+\end{proof}

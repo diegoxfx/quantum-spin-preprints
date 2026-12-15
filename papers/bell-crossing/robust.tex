@@ -1,0 +1,275 @@
+\subsection{A bound at nonzero error}\label{sec:finiteerror}
+A limit as $F\to1$ alone does not specify how many mistakes suffice
+to hide the separation. The next estimate is uniform in the number
+of turns and is linear in the joint probability of a wrong answer.
+
+\begin{theorem}\label{thm:err}
+Under the hypotheses of Theorem~\ref{thm:gap}, at any confidence
+$F$ every local protocol, including its closure, satisfies
+\begin{equation}\label{eq:score}
+ p\le p_\star+\kappa\,p(1-F),\qquad
+ \kappa=5(1-p_\star).
+\end{equation}
+\end{theorem}
+
+We give two estimates on an individual answering leaf. Use
+$M,N,L,S$ for the edge matrices of that leaf, each now divided by
+$\sqrt2$ so that the Bell-state normalizations are in the matrices.
+In this subsection let
+\begin{align*}
+ m_{abcd}&=M_{ab}N_{cd},\quad n_{abcd}=L_{ad}S_{cb},\\
+ V&=m+n=2\tau Y+D,\qquad
+ \tau\ge0,\quad \langle Y,D\rangle=0,\quad \epsilon=\norm D .
+\end{align*}
+Choose the common phase to make $\tau$ real. Thus $m=m_0,n=m_1$
+and integration over answers, without conditioning, gives
+$\E_{\rm ans}\,2\tau^2=pF$, $\E_{\rm ans}\epsilon^2=2p(1-F)$.
+Write $\mathcal T=\frac12\sum_e P_{s(e)}(1-\rho_e^2)$,
+where $s(e)$ is the matching of the edge.
+
+\begin{lemma}\label{lem:deterr}
+On an answering leaf $\mathcal T\ge8\tau^2-2\epsilon^2$.
+\end{lemma}
+\begin{proof}
+Let $a=\det M\det N$, $b=\det L\det S$. The term for $M$ before the
+factor $1/2$ is $4|\det M|^2\norm N_F^2/\norm M_F^2$ if $m\ne0$.
+Pairing it with the term for $N$, and similarly for $L,S$, gives
+$\mathcal T\ge4(|a|+|b|)$ by the arithmetic--geometric mean inequality.
+In fact we prove the complex estimate
+\begin{equation}\label{eq:magic}
+ \big|2(a+b)-4\tau^2\big|\le\epsilon^2 .
+\end{equation}
+Use the cut $AC:BD$ and the unitary $Q$ with columns given by
+the vectorizations of $I,iZ,iX_{\rm Pauli},J$, divided by $\sqrt2$.
+Then $Q^{\mathsf T}(J\otimes J)Q=I$. Write
+\[
+ X=Q^\dagger V_{AC:BD}\overline Q=H+G,\qquad
+ H=Q^\dagger(M\otimes N)\overline Q,\quad
+ G=Q^\dagger(L\otimes S)\operatorname{SWAP}\,\overline Q .
+\]
+In these coordinates $Y=E_{11}$ and $X_{11}=2\tau$.
+The identity $AJA^{\mathsf T}=(\det A)J$ gives
+$HH^{\mathsf T}=aI$, $GG^{\mathsf T}=bI$. Also
+$\det H=a^2$, $\det G=-b^2$ since $(\det Q)^2=1$.
+Assume $ab\ne0$, with singular cases addressed below.
+With $s^2=ab$, set $O=HG^{\mathsf T}/s$.
+This complex orthogonal matrix has determinant $-1$.
+Its characteristic polynomial is
+$(t^2-1)(t^2-(\operatorname{tr}O)t+1)$ by inversion symmetry.
+Thus
+\[
+ (O-O^{\mathsf T})(O+O^{\mathsf T}-(\operatorname{tr}O)I)=0.
+\]
+If the first factor is nonzero it has rank at least two, being skew.
+Otherwise $O$ is an involution with multiplicities $3,1$.
+In either case the second factor has nullity at least two.
+Hence $XX^{\mathsf T}=(a+b)I+s(O+O^{\mathsf T})$ has an eigenspace
+of dimension at least two for
+$z=a+b+\operatorname{tr}(HG^{\mathsf T})$.
+In particular $\operatorname{tr}(XX^{\mathsf T})-2z=2(a+b)$.
+
+The assertion about the eigenspace holds also if $ab=0$. Indeed
+$z$ is polynomial in the entries and rank at most two for
+$XX^{\mathsf T}-zI$ is a closed condition.
+
+Choose a complex unit vector $v$ in this eigenspace with $v_1=0$.
+For $D'=X-2\tau E_{11}$ we have $v^\dagger D'(D')^{\mathsf T}v=z$.
+Thus
+\[
+ 2(a+b)-4\tau^2
+ =\Tr\!\left[(I-2vv^\dagger)D'(D')^{\mathsf T}\right].
+\]
+Cauchy--Schwarz and unitarity of the reflection give
+\eqref{eq:magic}, since $\norm{D'}_F=\epsilon$. Together with the
+first estimate this proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:projerr}
+For the edge $M$ let $B_M$ project onto $\mathrm{Mat}_2\otimes N$,
+with analogous definitions at the other edges. Then
+\[
+ \sum_e\norm{B_e V}^2\le 4\tau^2+5\epsilon^2 .
+\]
+The bound also holds for the upper limit of this sum when the
+regularized spaces are spanned by the four insertions, including
+the identity.
+\end{lemma}
+\begin{proof}
+If $m$ or $n$ vanishes, $V$ is a product across one cut and
+$2\tau\le\norm V/2$ by the largest Schmidt coefficient of $Y$.
+Thus $\epsilon^2\ge12\tau^2$ and the bound follows from
+$4\norm V^2$. The same trivial estimate suffices for $\tau=0$.
+Otherwise the four matrices are nonzero. For the limiting statement
+use local maps obtained by stacking
+$\sqrt{1-\eta}\,K_i$ and $\sqrt\eta\, I_4$ with $\eta\downarrow0$.
+The subspace of the four regularized insertions lies in the
+space with arbitrary first edge and fixed second edge, and that
+second edge converges to a nonzero vector. Thus the upper limit of
+the projected norm is at most the corresponding full-space norm on
+the original outputs, also at a singular matrix.
+
+For the original spaces the coefficient five is sharp.
+For $M=N=L=S=\proj0$, all four projectors fix $V=2\ket{0000}$,
+with $4\tau^2=1$ and $\epsilon^2=3$.
+
+Let $K$ here denote the sum of the four squared norms in the
+statement. Rebalance by inverse positive
+scalars in each matching so that $\|M\|_F^2=\|N\|_F^2=s$ and
+$\|L\|_F^2=\|S\|_F^2=t$. Write
+\[
+ d=\sum_{E=M,N,L,S}|\det E|^2,\qquad
+ Q=\|M^{\mathsf T}JL\|^2+\|N^{\mathsf T}JS\|^2+
+ \|MJS^{\mathsf T}\|^2+\|NJL^{\mathsf T}\|^2 .
+\]
+Here and below matrix norms are Frobenius norms.
+
+First, $4\|V\|^2-K\ge d+Q$. Indeed let $\rho_i,\sigma_i$ denote
+the normalized single-qubit reductions of $m,n$ at site $i$.
+For the projector fixing $L$ the squared residual equals
+$s^2(1-\langle L/\sqrt t|\rho_A\otimes\rho_D|L/\sqrt t\rangle)$.
+By $2R\otimes S\le R^2\otimes I+I\otimes S^2$ and
+$R^2=R-(\det R)I$ for qubit states, this is at least
+$\frac{s^2}2\sum_{i=A,D}(1-\operatorname{tr}(\rho_i\sigma_i)
++\det\rho_i)$. Summing the four inequalities gives
+$d+\frac{s^2+t^2}2\sum_i(1-\operatorname{tr}(\rho_i\sigma_i))$.
+The sum times $st$ is $Q$. For instance,
+$\|M^{\mathsf T}JL\|^2=st(1-\operatorname{tr}(\rho_A\sigma_A))$
+by the two-dimensional Gram determinant formula applied to each
+pair of columns. This proves the claim.
+
+Use the coordinates from Lemma~\ref{lem:deterr} with
+$X=H+G$, $HH^{\mathsf T}=aI$, $GG^{\mathsf T}=bI$,
+$h=a+b$, $\operatorname{tr}(XX^{\mathsf T})=2(h+z)$, with
+$XX^{\mathsf T}-zI$ and $X^{\mathsf T}X-zI$ of rank at most two
+(apply the same argument to $X^{\mathsf T}$).
+The first two terms in $Q$ sum to at least
+$2\|H^{\mathsf T}G\|$ by AM--GM, since
+\[
+ \|H^{\mathsf T}G\|=\|(M^{\mathsf T}JL)\otimes(N^{\mathsf T}JS)\|.
+\]
+The other two similarly give $2\|HG^{\mathsf T}\|$. Hence
+\[
+ Q\ge \|XX^{\mathsf T}-hI\|+\|X^{\mathsf T}X-hI\|
+ =\|XX^{\mathsf T}-zI\|+\|X^{\mathsf T}X-zI\|.
+\]
+The last equality follows by expanding both squares and using the trace.
+Also $d\ge2|h|$. Thus it suffices to prove
+\[
+ 4|X_{11}|^2\le\|X\|^2+2|h|+
+ \|XX^{\mathsf T}-zI\|+\|X^{\mathsf T}X-zI\|.
+\tag{$\star$}
+\]
+Indeed $X_{11}=2\tau$, so this gives
+$K\le5\|V\|^2-16\tau^2$.
+
+For ($\star$) we may maximize $|X_{11}|$ by real orthogonal changes
+of both bases, preserving all terms on the right. Unless $X=0$,
+rescale by a complex scalar to set $X_{11}=1$ (multiplying $h,z$
+by the square of the scalar). At a maximum the other entries of
+the first row and column have zero real parts, by differentiating
+plane rotations. Write
+\[
+ X=\begin{pmatrix}1&i b_0^{\mathsf T}\\ i c_0&D+iF\end{pmatrix}
+ \quad\text{with } b_0,c_0,D,F\text{ real},\qquad r=\Re z.
+\]
+Put $U=\operatorname{diag}(1,-i,-i,-i)$,
+$P=U(XX^{\mathsf T}-zI)U$ and $A=\Re P$. Directly,
+\[
+ A=pp^{\mathsf T}-CC^{\mathsf T}
+ +r\operatorname{diag}(-1,I_3)+\operatorname{diag}(0,FF^{\mathsf T}),
+ \qquad p=\binom1{c_0},\quad C=\binom{b_0^{\mathsf T}}{-D}.
+\]
+We claim $\|P\|\ge\|p\|^2-\|C\|^2+r$.
+For $r\le0$ use the Rayleigh quotient of $A$ at $p$.
+For $r\ge0$, $A$ has at most two strictly positive eigenvalues:
+otherwise the complexification of a real three-dimensional positive
+subspace would meet $\ker P$ nontrivially, contradicting
+$v^\dagger A v=\Re(v^\dagger P v)$ by symmetry of $P$. On $p^\perp$ the Rayleigh
+quotient is at most $r+\|F\|^2$. Hence
+\[
+ \|P\|\ge\lambda_1(A)\ge\operatorname{tr}A-r-\|F\|^2
+ =\|p\|^2-\|C\|^2+r.
+\]
+Adding the same estimate for $X^{\mathsf T}$ gives a lower bound
+$2-2\|D\|^2+2r$ for the two norms in ($\star$).
+This is $4-\|X\|^2-2\Re h$ by the trace identity, proving ($\star$).
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:err}]
+Use the regularization of Lemma~\ref{lem:gramstep} with $b=2/3$,
+$\mathcal A=3$. In the coordinates of \eqref{eq:pgram}, expansion gives
+\begin{equation}\label{eq:phaseD}
+ D_s=\sum_i [U_i-\rho_i^2/3-\tfrac12\Re(h_i^{\mathsf T}h_i)]
+       +\mathcal J_s .
+\end{equation}
+Here $h_i=b r_i-Z_i$ denotes the Gram vector, distinct from the
+success weight. In each matching write
+\begin{align*}
+ R_i&=\norm{(I-\Pi_i)(m_s-\lambda m_{1-s})}^2,\\
+ L_s&=\sum_i\big[R_i-P_sT_i/3+(P_s/2)\Re(h_i^{\mathsf T}h_i)\big]
+        -P_s \mathcal J_s\\
+    &=2\norm{m_s-\lambda m_{1-s}}^2-2P_s/3-P_sD_s .
+\end{align*}
+The last equality uses \eqref{eq:gramproject}. For
+$\mathcal L=\frac12\sum_s L_s$, the lemma and $\E P=1$, $\E C=0$ under regularization give
+\begin{equation}\label{eq:losserr}
+        \E\mathcal L\le 2(1+\lambda^2)-2/3 .
+\end{equation}
+On a refined failure the terminal upper estimate for $P_s D_s$
+in the proof of Theorem~\ref{thm:gap} applies with $b=2/3$,
+replacing $2P_s-4\lambda\Re C$ by $2b^2P_s-4b\lambda\Re C$
+there. It follows that
+\[
+ \liminf L_s\ge b^2 P_s-2b\lambda\Re C+
+  \lambda^2[P_{1-s}-(\Im C)^2/P_s]\ge0
+\]
+by the Cauchy--Schwarz inequality and the zero convention.
+
+For any answering leaf take $0\le\lambda\le1$ and put
+$B=(1+\lambda)(1+\lambda/2)$. For one edge abbreviate
+\[
+ t=P_sT_i,\qquad v=\norm{B_iV},\qquad
+ z_R+\mathrm i z_I=
+ \langle(I-\Pi_i)m_s,V\rangle/\sqrt t,\qquad V=m_0+m_1.
+\]
+Here $B_i$ uses the four regularized insertions, so
+$z_R^2+z_I^2=v^2-\norm{\Pi_iV}^2$.
+Use $h_i=(b+\lambda)r_i-\lambda V_i^\dagger V/P_s$.
+As $r_i$ is real and $W_i\preceq 2I$, we have
+\[
+ (P_s/2)\Re(h_i^{\mathsf T}h_i)
+ \ge -(P_s/2)\norm{\Im h_i}^2\ge -\lambda^2\norm{\Pi_i V}^2 .
+\]
+The middle expression on the right in \eqref{eq:phaseproj}
+charges at most $\lambda^2 z_I^2$ to this edge. Thus the two
+corrections together subtract at most $\lambda^2(v^2-z_R^2)$.
+In $R_i$ the cross term is $-2\lambda(1+\lambda)\sqrt t\,z_R$.
+Using $2\sqrt t\,z_R\le t/2+2z_R^2$ gives
+\begin{align*}
+ R_i-\lambda^2(v^2-z_R^2)
+ &\ge B t+\lambda^2\norm V^2-2\lambda^2 v^2-2\lambda z_R^2\\
+ &\ge B t+\lambda^2\norm V^2-2\lambda(1+\lambda)v^2 .
+\end{align*}
+The half-sum of $t$ equals $\mathcal T$ by \eqref{eq:pgram}.
+Hence on an answering leaf, in the lower limit as the regularization
+vanishes, the preceding lemmas give
+\begin{align*}
+ \liminf\mathcal L
+ &\ge (B-1/\mathcal A)\mathcal T
+     +(4\lambda^2-4\lambda)\tau^2
+      -[5\lambda(1+\lambda)-2\lambda^2]\epsilon^2\\
+ &\ge 8(1+\lambda+\lambda^2-1/\mathcal A)\tau^2
+      -[2(B-1/\mathcal A)+5\lambda(1+\lambda)-2\lambda^2]\epsilon^2 .
+\end{align*}
+Use Fatou's lemma in \eqref{eq:losserr}, with the uniform
+bounds on $P_s D_s$ and the failure estimate above, and put
+$\lambda=\sqrt{1-1/\mathcal A}$. The coefficient in square brackets
+becomes $8\lambda+6\lambda^2$. We obtain
+\[
+ 2(\lambda+2\lambda^2)pF\le
+ 2\lambda^2+(8\lambda+6\lambda^2)p(1-F).
+\]
+Rearranging proves the claim. The inequality is continuous in the two
+joint probabilities, so it passes to the closure.
+\end{proof}

@@ -1,0 +1,229 @@
+\input{header}
+\newcommand{\ot}{\otimes}
+\newcommand{\one}{\mathbf1}
+\newcommand{\gh}{\ket{g_d}}
+\newcommand{\yt}{\mathsf T}
+\newcommand{\Rk}{\mathrm{R}}
+\newcommand{\ga}{\Gamma_A}
+\newcommand{\gb}{\Gamma_B}
+\newcommand{\gc}{\Gamma_C}
+\newcommand{\sg}{\mathrm S}
+\newcommand{\trp}{\mathrm T}
+\begin{abstract}
+Three laboratories share $m$ qubit pairs on each edge of a triangle.
+Each pair is in a Bell basis state. They must identify exactly which
+pairs are singlets, retaining no information requirement on the
+triplet degeneracy. A uniform GHZ of dimension $d$ is the resource.
+For a complete measurement whose effects remain positive under
+partial transpose at every laboratory, the minimum dimension is
+$4^m+1$ for $1\le m\le4$ and $4^m$ for all $m\ge5$. We obtain the
+lower bound by simultaneous equality constraints in different cuts.
+The upper bound uses finite rational certificates, a product rule
+and a separate construction for eight copies. We also give a
+three-outcome coarsening for which the PPT optimum is strictly
+below the fully separable cost at every size. Its obstruction
+uses completeness even though each output subspace has a basis of
+vectors of low enough tensor rank. We distinguish these results
+from the tensor-rank restriction on exact local protocols.
+\end{abstract}
+
+\section{The resource and the measurement}\label{sec:intro}
+Write $X=BC$, $Y=AB$, $Z=AC$ for the three edges. There are $m\ge1$
+qubit pairs on each edge, and all product Bell labels are allowed.
+On each pair the antisymmetric subspace $\sg$ is the singlet and
+the symmetric subspace $\trp$ is the triplet. Let $h=(x,y,z)$,
+with $x,y,z\in\{\sg,\trp\}^m$, and write $P_h$ for the corresponding
+product projector. The resource is
+\[
+ \gh=\frac1{\sqrt d}\sum_{i=1}^d\ket{iii}.
+\]
+We require a positive operator valued measure $(E_h)$ on data and
+resource, summing to the identity, with certain identification on
+every input. Group any finer outcomes by the announced $h$. Exactly
+equivalently, its compression at $\gh$ is $P_h$. Indeed a positive
+contraction taking expectation zero or one on a vector has that
+vector as an eigenvector. The Bell words form a complete basis.
+
+The PPT requirement is positivity of every effect under transpose
+of any entire laboratory, including its resource register. A fully
+separable effect is a sum of positive products across the three
+laboratories. Every LOCC measurement has fully separable effects
+and these are PPT \cite{cho}. We do not impose preservation of the
+postmeasurement state.
+
+\begin{theorem}\label{th:triangle}
+Let $d_m$ be the least uniform GHZ dimension for this exact PPT
+measurement. Then
+\begin{equation}
+ d_m=\begin{cases}
+  4^m+1,&1\le m\le4,\\
+  4^m,&m\ge5 .
+ \end{cases}                                                         \label{eq:cost}
+\end{equation}
+Consequently the minimum number of binary GHZ states is $2m+1$
+through four copies and $2m$ thereafter.
+\end{theorem}
+
+The formula concerns a relaxation of the physical communication
+constraint. In Section~\ref{sec:three} we show that a strict
+separation from fully separable measurements already occurs for
+three announcements for every $m$. Section~\ref{sec:rank} discusses
+the distinct restriction from the matrix multiplication tensor.
+
+\paragraph{Relation to previous work.}
+The single-edge words already occur in quantum data hiding
+\cite[Sec.~V, Eqs.~(39)--(42)]{dlt}, with one pair per hidden bit.
+Matthews and Winter \cite[Sec.~III]{mw} group by counts and use the
+partially transposed swap eigenvalues to discriminate tensor powers
+of one common label. In entanglement-assisted tests, compare the
+bipartite PPT criterion of \cite[Prop.~5]{zz} and the cost for
+Werner--Holevo channels in \cite[Prop.~5.12]{zkw}. A single cut in
+our problem contains the corresponding symmetric versus
+antisymmetric test. We give its short norm proof below. The same
+diagonal compression of the GHZ must work in \emph{all} cuts.
+This additional consistency will give the obstruction at small $m$.
+
+PPT and separable measurements can have different entanglement
+costs already for bipartite verification of a pure state against
+its complement \cite[Sec.~V.B]{ydy}. At matched Schmidt ranks
+there are also restrictions on the entanglement spectrum of a
+resource for this task \cite[Cor.~1]{amo}. Our three-outcome
+example uses a resource maximally entangled on its support across
+every cut, and the exceptional projector has rank greater than one.
+
+\section{An obstruction at equality}\label{sec:lower}
+Write $n=2^m$, $D=n^2=4^m$. We may average the data on each pair
+under independent common rotations $U\ot U$, acting locally at
+the two endpoints. This preserves the required compressions and
+positivity on all cuts. The spin-zero and spin-one representations
+are inequivalent irreducibles. Thus data operators after compression
+on any resource vectors are scalar on each $P_h$.
+
+\subsection{One lower bound and three simultaneous constraints}
+Subtract the sum of the effects with odd singlet count on $Y,Z$
+from the sum with even count. The resulting operator $H$ compresses
+to the swap $F_{YZ}$ between the data at $A$ and their partners,
+each of dimension $D$, tensored with identity on $X$. The partial
+transpose of $H$ at $A$ is a contraction by positivity and
+completeness. Hence
+\[
+ 1=\Tr H\left(\frac{F_{YZ}}{D^2}\ot\frac{I_X}{D}
+                    \ot\proj{g_d}\right)\le\frac dD .
+\]
+For this inequality transpose both arguments of the trace at $A$.
+The transposed swap is $D$ times a maximally entangled projector
+of trace one and the transposed resource has trace norm $d$,
+since all $d$ Schmidt coefficients are equal. Thus $d\ge D$.
+
+On the data define the operators
+\[
+ T_h=\frac1d\sum_i\bra{iii}E_h\ket{iii},\qquad
+ C_{h,A}=\frac1{d(d-1)}\sum_{i\ne j}\bra{jii}E_h\ket{jii}.
+\]
+These are complete PPT measurements, by compression onto real
+product vectors. Let $\Gamma_A$ denote transpose on the data of
+$A$ only. Then
+\begin{equation}
+ (d-1) C_{h,A}^{\ga}\succeq\pm(P_h-T_h)^{\ga}.                         \label{eq:necessary}
+\end{equation}
+Evaluate the full partial transpose at $A$ on
+$\ket{jii}\pm\ket{ijj}$ and sum over $i<j$. The diagonal terms give
+$d(d-1)C_{h,A}^{\ga}$ and the cross terms give
+$\pm d(P_h-T_h)^{\ga}$. The same construction applies at $B,C$
+with the same $T_h$.
+
+\subsection{Saturation of entire rows}
+Suppose $d=D$. On a transposed pair the two sectors are the
+canonical rank-one Bell projector $\Phi$ and its complement.
+The map from the original eigenvalues in order $\sg,\trp$ to
+those in order $\Phi,I-\Phi$ is
+\[
+ M_1=\tfrac12\begin{pmatrix}-1&3\\1&1\end{pmatrix},
+ \qquad M=M_1^{\ot m},\qquad M^2=I.
+\]
+This follows by transposing the swap. Identify the two alphabets
+in this order when indexing matrices. Let $t$ be the all-triplet
+word and $\phi$ the all-$\Phi$ word. For a word $x$ with $s_x$
+singlets write $\epsilon_x=(-1)^{s_x}$ and $r_x=3^{m-s_x}$.
+
+Fix $Y$ in $\phi$ in both the $A$ and $B$ transpose representations.
+In $A$ the remaining indices $u,v$ of $X,Z$ are ordinary and
+transposed. In $B$ they are transposed and ordinary, written $i,j$.
+Let $g_h,g'_h$ be these two tables of
+$T_h+(D-1)C_{h,A}$. Both are nonnegative and sum to $D$ entrywise
+over $h$. They satisfy $g'_h=M g_h M^\yt$ since the common edge
+is unchanged and all pair projectors are real.
+By \eqref{eq:necessary} and positivity of $T_h$ in both cuts,
+\[
+ g_h(u,v)\ge |q_h(u,v)|,\qquad
+ q_h(u,v)=\one_{\{u=x\}}\epsilon_y r_y M_{v,z}/n ,
+\]
+where $q_h$ is the table of $P_h^{\ga}$.
+
+For every $h$ one has
+$3^{-s_x}\sum_v g_h(x,v)\le\sum_v g_h(t,v)$.
+Indeed, in $g_h=Mg'_h M^\yt$, summing over $v$ selects column
+$j=t$ with factor $n$. Also $3^{-s_x}M_{x,i}\le M_{t,i}=1/n$,
+strict if some singlet position of $x$ carries $\Phi$ in $i$.
+After summing over $h$ the right side is $nD$ while the left is
+at least
+\[
+ \sum_x 3^{-s_x}\sum_y(r_y/n)\sum_{v,z}|M_{v,z}|
+ =(4/3)^m n\,3^m=nD .
+\]
+Thus $g_h(x,v)=|q_h(x,v)|$ on this entire row. Also $g'_h(i,t)=0$
+if some singlet position of $x$ carries $\Phi$ in $i$.
+The table of $T_h^{\gb}$ vanishes there as well. On the announced
+row in $A$, \eqref{eq:necessary} forces $T_h^{\ga}=0$ wherever
+$q_h<0$, since $g_h+q_h$ dominates $2T_h^{\ga}$.
+Repeating with $C_{h,B}$ exchanges $X$ and $Z$.
+
+\subsection{Two extremal columns and the single-singlet rule}
+For each $u$, $\sum_h|q_h(u,\phi)|=D$. Completeness forces
+$g_h(u,\phi)=\one_{\{u=x\}}r_y r_z/D$.
+Denote by $R,H'$ the corresponding tables of $T_h$ in cuts $A,B$.
+Then $H'=MRM^\yt$. The only possible nonzero extremal entries
+are $R(x,\phi)$ and $H'(\phi,z)$, respectively. Evaluating
+$MR=H'M^\yt$ at $(\phi,\phi)$ gives
+\[
+ \epsilon_x r_x R(x,\phi)=\epsilon_z r_z H'(\phi,z).
+\]
+Permuting the three labs shows that a positive extremal entry
+requires all three to be positive and $s_x,s_y,s_z$ to have the
+same parity. If $x=t$, the zeros in the exchanged section require
+$z=t$ as well, and likewise $y=t$.
+
+If an extremal entry is positive and $s_z=1$, we claim that
+$s_x=s_y=1$. Put $a=s_x$, which is odd, and let $\ell_p(q)$ count
+the singlet positions of $p$ carrying $\Phi$ in $q$. Then
+$nM_{p,q}=(-1)^{\ell_p(q)}3^{s_p-\ell_p(q)}$.
+The entries $(t,t),(x,t),(t,z)$ of $MH'=RM^\yt$ and the preceding
+zeros give
+\[
+ A_0=\sum_i H'(i,t)=\sum_v R(t,v),\qquad
+ \sum_v R(x,v)=3^a A_0,\qquad \sum_i H'(i,z)=3 A_0.
+\]
+Since $s_y$ is odd, the announced-row sign rule requires
+$\ell_z(v)$ odd when $R(x,v)>0$ and $\ell_x(i)$ odd when
+$H'(i,z)>0$. The former must be one. The $(x,z)$ entry now reads
+\[
+ 3^a A_0=\sum_i 3^{a-\ell_x(i)} H'(i,z)
+          \le 3^{a-1}\,3 A_0 .
+\]
+Equality holds in every positive term. Taking $i=\phi$ proves
+$a=1$, and permuting $X,Y$ completes the claim.
+
+For $m=1,2,3$, consider an input in cut $A$ with $X$ all singlets
+and both other edges in $\phi$. The parity, zero and single-singlet
+rules leave only the announcement with all three edges all singlets.
+It contributes at most $1/D<1$ to the sum of the $T_h$.
+For $m=4$ take $X$ with three singlets. All counts must be odd
+and one is excluded, so there are at most $\binom43^2=16$
+announcements. Each contributes at most $3^2/4^4$, for a total
+at most $9/16$. This contradicts completeness in all four cases.
+
+\input{construct}
+\input{eight}
+\input{three}
+\input{resource}
+\end{document}

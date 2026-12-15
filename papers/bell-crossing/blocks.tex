@@ -1,0 +1,102 @@
+\subsection{A quantitative test after all four sites have acted}
+The first visit in Theorem~\ref{thm:repeat} is a convenient stopping
+rule, but need not be the last opportunity to apply a sharp test.
+At a node put
+\[
+ g_i=(\det H_{i0}\det H_{i1})^{1/4},\qquad
+ \eta_i=\norm{H_{i0}^{-1/2} X_i H_{i1}^{-1/2}}_{\rm op}\le1 ,
+\]
+with inverses on the supports. The last inequality follows from the
+positive block matrix $E_i$. In particular $\eta_i=0$ when $X_i=0$.
+
+\begin{prop}\label{prop:after}
+At any node with two fixed sites and remaining sites $j,l$, the
+conditional exact response weight obeys
+\begin{equation}\label{eq:post}
+ 4\E(h\mid\text{node})\le \sqrt{P_0P_1}(1+\eta_j\eta_l).
+\end{equation}
+The same holds with a separable continuation. Consequently, if every
+contributing path passes through such a node with $\eta_j\eta_l\le e$,
+then $p\le(1+e)/4$. At $e=0$ the sharp $1/4$ applies even if all sites
+have acted many times. Only one of the two remaining local effects
+needs to be block diagonal at the stopping node.
+\end{prop}
+
+\begin{proof}
+All prefix diagonal blocks can be taken positive definite, since a
+deficiency persists on descendants and precludes exact success. Write
+$a_{is}=\sqrt{\det H_{is}}$, so $g_i=\sqrt{a_{i0}a_{i1}}$.
+At each fixed site $i$ multiply the test on the remaining pair by
+the positive linear functional
+\[
+ D_i(E'_i)=\tfrac12 g_i\Tr(H_{i0}^{-1}H'_{i0}),
+\]
+where the prime denotes a terminal effect. It equals $g_i$ on the
+prefix and dominates the terminal $d'_i$ on success. Indeed
+$H'_{i1}=T_i^\dagger H'_{i0}T_i$, with the same relation at the prefix,
+and $\Tr Z/2\ge\sqrt{\det Z}$ for a positive two-by-two matrix.
+Thus after multiplying, a test of size at least $8d'_j d'_l$ on
+success again dominates $16h$. Its conditional expectation is the
+prefix test times the product of the two fixed $g_i$.
+
+In both configurations we scale the two terms of the test by $u,u^{-1}$
+with $u>0$. If their unscaled squared norms at the prefix are $a,b$,
+the absolute cross term before doubling is at most
+$\eta_j\eta_l\sqrt{ab}$. Indeed write each $X_i$ as
+$H_{i0}^{1/2}Y_i H_{i1}^{1/2}$ with $\norm{Y_i}_{\rm op}=\eta_i$.
+The cross term pairs the two weighted vectors through the tensor
+product of these contractions, up to adjoints or transposes. For the
+trace test use $\Tr(E_A L E_C L^\dagger)=
+\langle\operatorname{vec} L|E_A\otimes E_C^{\mathsf T}|
+\operatorname{vec} L\rangle$. Balancing $u^2a=u^{-2}b$ gives a cost
+at most $2\sqrt{ab}(1+\eta_j\eta_l)$.
+
+For adjacent $A,D$, write $H=H_{A0}$, $G=H_{D0}^{\mathsf T}$,
+$\alpha=(\det H\det G)^{1/4}$ and replace the first matrix $U$ of
+the vector test by
+\[
+ U=\alpha H^{-1/2}\operatorname{pol}(H^{1/2}QG^{1/2})G^{-1/2},
+\]
+where $\operatorname{pol}$ is the unitary polar factor. We have
+$|\det U|=1$ and $U^{-1}Q$ has positive eigenvalues by similarity.
+Thus $|\det(uU+u^{-1}Q)|\ge4\sqrt{|\det Q|}$ as before.
+Now $a=2a_{A0}a_{D0}$ and
+$b=\Tr(H_{A1}H_{D1}^{\mathsf T})$.
+For each edge $ik$ of matching $s$ its weight
+$w_{ik,s}=\Tr(H_{is}H_{ks}^{\mathsf T})/2$ is at least
+$a_{is}a_{ks}$. Since $P_s$ is the product of its two edge weights,
+$g_B g_C\sqrt{ab}/2\le\sqrt{P_0P_1}$, keeping the $AD$ edge exact.
+
+For opposite $A,C$ define
+\[
+ W(H,Z,G)=(\det H\det G)^{1/4}
+ H^{-1/2}\operatorname{pol}(H^{1/2}ZG^{-1/2})G^{-1/2}.
+\]
+Use the two off-diagonal blocks $uU,-u^{-1}V$ of the trace test with
+$U=W(H_{A0},Q,H_{C1})$ and $V=W(H_{A1},P,H_{C0})$.
+Both have determinant modulus one before scaling, and $UQ^\dagger$,
+$VP^\dagger$ are positive definite by the polar factorization.
+At a successful leaf the middle matrix of the test, multiplied by
+$Q^\dagger$ on the right, becomes
+\[
+ uUQ^\dagger+u^{-1}T_A VP^\dagger T_A^\dagger .
+\]
+Here $T_A,T_C$ are terminal. For positive definite two-by-two matrices
+$\det(Z+Z')\ge4\sqrt{\det Z\det Z'}$ by the eigenvalues of
+$Z^{-1/2}Z'Z^{-1/2}$. Dividing by $|\det Q|$ therefore gives the
+same determinant bound $4\sqrt{|\det T_A|/|\det T_C|}$ as before.
+Now $a=2a_{A0}a_{C1}$, $b=2a_{A1}a_{C0}$, so
+$g_Bg_D\sqrt{ab}/2=\prod_i g_i\le\sqrt{P_0P_1}$.
+This proves \eqref{eq:post}.
+
+Stop at the first qualifying node, or at termination if none.
+The nonqualifying paths make zero contribution. Since $P_s$ are
+nonnegative martingales starting at one, the stopped mean of
+$\sqrt{P_0P_1}$ is at most one by Cauchy--Schwarz.
+\end{proof}
+
+The off-diagonal block is a property of the accumulated local
+\emph{effect}. Vanishing of this block does not require reading
+the flag or destroying the superposition. For an improvement,
+on some contributing paths both remaining sites must already
+have nonzero off-diagonal blocks when two sites first become fixed.

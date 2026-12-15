@@ -1,0 +1,102 @@
+\subsection{A necessary imbalance of the four edges}
+The preceding bound tests coherence at the two remaining sites.
+A different obstruction depends only on the marginal blocks along
+the edges. Stop when two sites first have rank-two effects, or at
+termination. More generally one can use any stopping rule for which
+every node with a positive contribution to success has two fixed
+sites. Include the abstaining paths.
+
+At the stop take the two column blocks $[A_i,B_i]$ of any factor of
+the local effect $E_i$, for instance its positive square root. The
+matrices $M,N,R,S$ defined in the proof of \eqref{eq:ring} by these blocks
+can now be rectangular. Each has rank at most two. Write
+\[
+ w(Z)=\norm Z_F^2/2,\qquad
+ r_Z=\frac{s_1(Z)^2-s_2(Z)^2}{s_1(Z)^2+s_2(Z)^2},\qquad
+ r_*=\max_{Z\in\{M,N,R,S\}} r_Z ,
+\]
+where the two singular values are in decreasing order, padded by
+zeros, and $r_0=0$. The singular values are independent of the choice
+of factor. The variable $r_*$ is determined by the history.
+
+\begin{prop}\label{prop:imbalance}
+Let $b=\E[(P_0+P_1)r_*^2/2]$. Any exact protocol as above satisfies
+\[
+ p\le\frac14\sqrt{1+3b}.
+\]
+The same bound holds for a separable continuation after the stop.
+In particular if each edge has equal singular values at the stop
+then the sharp bound is $1/4$ regardless of the number of turns.
+\end{prop}
+
+The weight in $b$ gives precisely the stopping distribution with
+the coherent input replaced by the equally weighted classical
+mixture of the two matchings. Thus a response of $30\%$ on the
+coherent input would require $\sqrt b\ge\sqrt{11/75}\simeq0.3830$.
+The condition on equal singular values holds, for example, if each
+diagonal block $H_{is}$ is scalar at the stop. The simple flag
+protocol attains $1/4$ with that property.
+
+\begin{proof}
+We have $P_0=w(M)w(N)$, $P_1=w(R)w(S)$ and
+$4C=\Tr(M^\dagger R N^\dagger S)$. Define two paths by
+\[
+ (Z_1,Z_2)=
+ \begin{cases}
+   (M S^\dagger N,R),&A,D\text{ remaining},\\
+   (M S^\dagger,R N^\dagger),&A,C\text{ remaining}.
+ \end{cases}
+\]
+Relabeling can conjugate $C$ but preserves its real part.
+At each stopping node $v$ we claim
+\begin{equation}\label{eq:twopath}
+ 4\E(h\mid v)\le\sqrt{w(Z_1)w(Z_2)}-2\Re C .
+\end{equation}
+The right side is nonnegative by Cauchy--Schwarz since
+$\Tr(Z_1^\dagger Z_2)=4C$ in the chosen labeling. Thus at nodes
+with zero contribution we may use either partition, even without
+a fixed pair. In the other cases compress the two fixed maps to
+two rows. Use the tests and linear factors $D_i$ from the proof of
+Proposition~\ref{prop:after}, changing only the test matrices.
+
+For $A,D$ remaining take $U=(X_C X_B^{\mathsf T})^\dagger/(g_Bg_C)$.
+Then $|\det U|=1$ and
+$Q^{-1} U=T_C H_{B1}^{\mathsf T}T_C^\dagger H_{C0}/(g_Bg_C)$
+has positive eigenvalues. This suffices for the same determinant
+bound. The two unscaled test components at the stop are
+$A_A U A_D^{\mathsf T}=Z_1/(g_Bg_C)$ and $Z_2$.
+For $A,C$ remaining take $U=\overline{X_B}/g_B$ and
+$V=X_D^{\mathsf T}/g_D$. These matrices have determinant modulus
+one and $UQ^\dagger=\overline{H_{B0}}/g_B$,
+$VP^\dagger=H_{D1}^{\mathsf T}/g_D$ are positive definite.
+The components are $A_A U B_C^\dagger=Z_1/g_B$ and
+$B_A V A_C^\dagger=Z_2/g_D$. In either case the squared norm of
+the weighted difference times the two fixed $g_i$ dominates
+$16\E(h\mid v)$. Minimizing over the reciprocal weights gives
+$4\sqrt{w(Z_1)w(Z_2)}-8\Re C$, proving \eqref{eq:twopath}.
+
+For compatible matrices $X,Y,Z$ of rank at most two write $x_i,y_i,z_i$
+for their squared singular values, in decreasing order. Then
+\[
+ \norm{XY}_F^2\le x_1y_1+x_2y_2,\qquad
+ \norm{XYZ}_F^2\le x_1y_1z_1+x_2y_2z_2 .
+\]
+For the first inequality, the trace of $X^\dagger X YY^\dagger$
+is maximized by aligning the two ordered spectra, since the squared
+moduli of a change of eigenbasis form a doubly stochastic matrix.
+For the second, apply the first to $XY,Z$ and bound
+$z_2\norm{XY}_F^2+(z_1-z_2)\norm{XY}_{\rm op}^2$ using the first
+inequality and submultiplicativity of the operator norm.
+
+Substitute $x_{1,2}=w(X)(1\pm r_X)$ and likewise for the other
+factors. For a path of length two the upper factor multiplying the
+product of the two $w$ values is $1+r_Xr_Y$. For length three it
+is $1+r_Xr_Y+r_Yr_Z+r_Zr_X$. It follows in both partitions that
+\[
+ w(Z_1)w(Z_2)\le P_0P_1(1+3r_*^2),
+\]
+since $(1+r_*^2)^2\le1+3r_*^2$. Apply \eqref{eq:twopath} and
+$\sqrt{P_0P_1}\le(P_0+P_1)/2$. At the stop $\E C=0$ and
+$\E P_0=\E P_1=1$. Jensen's inequality for the square root
+under the indicated weighted distribution proves the claim.
+\end{proof}

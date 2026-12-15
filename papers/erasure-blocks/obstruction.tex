@@ -1,0 +1,123 @@
+\section{What the pairwise constraints leave open}\label{sec:obstruction}
+Two related statements separate deterministic correctability of
+survival patterns from general Bell-target fidelity.
+
+\subsection{Exact correctability of a pattern}
+Consider entanglement transmission at half erasure. Count only
+patterns on which the channel, after decoding, is the identity for
+every input with certainty. One may choose a different decoder for
+each pattern. There is no postselection within a pattern.
+If $S,T$ are both counted, a Bell input passes both tests with
+probability one. Thus \eqref{eq:tests} gives $|S\cap T|\ge k$ for
+$k=\lceil\log_d M\rceil$ when $S\ne T$. Each such $S$ also has
+$|S|\ge k$ by dimension. The Hamming diameter is at most $n-k$.
+Kleitman's diameter theorem \cite[Thm.~1.1]{hk} bounds the number
+of successful patterns by
+\[
+ \sum_{i=0}^a\binom ni\ \text{ if } n-k=2a,\qquad
+ 2\sum_{i=0}^a\binom{n-1}i\ \text{ if } n-k=2a+1 .
+\]
+Here $1\le k\le n$. For $k>n$ no pattern succeeds, whereas
+$M=1$ is trivial and every pattern can be decoded.
+For $k/\sqrt n\to c>0$ the resulting upper probability tends
+to $\Phi(-c)$. This limit is attainable for every fixed $d$.
+For a prime $d$ use the stabilizer argument in
+Section~\ref{sec:balanced} and the count in \cite{mao}, since
+every good pattern is decoded exactly. In general write
+$d=\prod_i p_i$ in primes with multiplicity and factor each
+physical carrier accordingly. Use an independent code for $k$
+logical $p_i$-level systems in factor $i$. On the patterns
+$2s\le n-k-n^{1/4}$ with $s$ erasures, the probability of any
+code failure over the random choices is at most
+$\sum_i p_i^{-n^{1/4}}$ by a union bound. The physical erasures
+are shared across factors. Select a fixed collection of codes
+by averaging and restrict from logical dimension $d^k$ to $M$.
+Declaring every other pattern lost implements an erasure channel.
+
+\subsection{An obstruction to an overlap-only converse}
+It is tempting to infer $F\le\Phi(-c)+o(1)$ for general decoders
+using only \eqref{eq:tests}. We show that this inference would be
+invalid even if the inequality on overlapping projections were
+replaced by exact orthogonality whenever the bound is below one.
+This is a statement about an abstract relaxation.
+
+\begin{prop}\label{prop:obstacle}
+For each fixed $c>0$ and integers $k/\sqrt n\to c$, there are
+projections $P_S$ and a common unit vector $\psi$ such that
+$P_SP_T=0$ for distinct sets with $|S\cap T|<k$, and
+$P_S\preceq P_T$ for $S\subseteq T$, yet
+\[
+ \liminf 2^{-n}\sum_S\la\psi|P_S|\psi\ra>\Phi(-c).
+\]
+They also satisfy $P_S=0$ for $|S|<k$ at sufficiently large $n$.
+\end{prop}
+\begin{proof}
+Choose a small constant $a>0$, put $s=(n+k)/2$ and use three
+bands. For $|S|\ge s+a\sqrt n$ take the identity. For
+$|S|<s-a\sqrt n$ take zero. Every upper-band set intersects every
+upper- or middle-band set in at least $k$ positions by cardinality.
+Inside the middle band a forbidden pair has Hamming distance
+greater than $n-2a\sqrt n$.
+
+We construct unit vectors indexed by all subsets that are pairwise
+orthogonal at distances greater than $n-t$ for
+$t=\lceil 2a\sqrt n\rceil+1$. Let $L$ be an odd integer in
+$[1/(16a^2),1/(8a^2)]$, with $a$ small enough that $L\ge5$.
+Use a parity-adjusted version of the square nodes of
+Bun and Thaler \cite[Prop.~14]{bun}. For large $n$ the $t+1$
+distinct integer nodes
+\[
+ 0,\quad 1,\quad 1+L i^2\quad(1\le i\le t-1)
+\]
+lie in $[0,n]$ and alternate in parity. Give each node $x$ weight
+$w_x$ proportional to $1/\prod_{y\ne x}|x-y|$, normalized to
+sum one. Comparing top coefficients in Lagrange interpolation
+shows that
+\[
+ \sum_x(-1)^x w_x p(x)=0\qquad(\deg p<t).
+\]
+Moreover
+\[
+ A=\frac{w_1}{w_0}=\prod_{i=1}^{t-1}\frac{1+Li^2}{Li^2},\qquad
+ \frac{w_{1+Li^2}}{w_0}=
+ \frac{2A((t-1)!)^2}{(1+Li^2)(t-1-i)!(t-1+i)!}
+ \le\frac{2A}{1+Li^2}.
+\]
+As $\sum_i(Li^2)^{-1}=O(1/L)$ uniformly in $t$ and $A=1+O(1/L)$,
+we get $w_0\ge1/2-O(a^2)$.
+
+Give $u_S$ coordinates indexed by subsets $J$ with $|J|$ a node:
+\[
+ (u_S)_J=\sqrt{w_{|J|}/\binom n{|J|}}\ (-1)^{|S\cap J|}.
+\]
+These are unit vectors. If the distance of $S,T$ is $n-b$ with
+$b<t$, the mean sign product on the layer $|J|=x$ is
+\[
+ (-1)^x\sum_{j=0}^b(-2)^j\binom bj
+        \frac{x_{\underline j}}{n_{\underline j}} .
+\]
+Indeed expand the product over the $b$ agreeing coordinates.
+The signed moment identity gives $\la u_S,u_T\ra=0$.
+Use the projections on these vectors in the middle band and take
+$\psi$ to be the coordinate vector of the empty index. This yields
+acceptance $w_0$ throughout that band. For monotonicity replace
+each range by the span of ranges indexed by its subsets. This
+preserves the orthogonality conditions: any shared equal subset
+in a forbidden pair has size below $k$ and carries a zero projection.
+
+For the standard normal distribution and density $\Phi,\varphi$,
+the central limit theorem gives a limiting lower bound
+\[
+ \Phi(-c-2a)+\big(\tfrac12-O(a^2)\big)
+                  [\Phi(c+2a)-\Phi(c-2a)]
+ =\Phi(-c)+2c\varphi(c)a^2-O_c(a^3).
+\]
+For fixed $c>0$ this is strictly greater than $\Phi(-c)$ when
+$a$ is sufficiently small.
+\end{proof}
+
+These projectors have no asserted implementation by decoders on
+the stated quantum systems. They explain why pairwise overlap
+bounds and monotonicity alone cannot fix the Gaussian coefficient.
+The exact unrestricted coefficient at $f=\gamma$ and the optimal
+balanced fidelity at $\log_d M\sim c\sqrt n$ remain open here.

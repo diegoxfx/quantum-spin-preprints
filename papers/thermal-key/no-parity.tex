@@ -1,0 +1,99 @@
+\section{A limitation of classical measurements without parity}\label{app:parity}
+For $d=2$ we give an explicit obstruction to extending the method of
+Section~\ref{sec:binary} by measuring Eve's purification. It concerns
+a particular converse quantity. It leaves the actual rate without
+parity open.
+
+\begin{prop}
+There is a full-rank, partial-transpose invariant two-ququart state,
+without symmetry \eqref{eq:parity}, for which every collective
+measurement of the purifying system of $n$ independent copies with
+classical result $U$, including subsequent classical processing before
+discussion, satisfies
+\[
+ n^{-1}I(A^n:B^n\mid U)>C_2+0.000033 .
+\]
+Here $A,B$ are the binary sector labels. This says nothing about
+minimization over quantum outputs at Eve.
+\end{prop}
+\begin{proof}
+In bit order $a,b,i,j$, where Alice holds $a,i$ and Bob holds $b,j$,
+use the integer matrix $X$ given block by block at the start of
+\texttt{check\_no\_parity.py}, and set $\rho=X/1000000047$.
+The accompanying rational calculation checks the trace, positive
+pivots, $X=X^{\Gamma_B}$ by swapping the row and column bits of mask
+$0101$, and $X_{0,4}=-34012467$, coupling opposite parities (indices
+start at zero).
+
+A measurement of a purification prepares an ensemble averaging to
+$\rho$, since the measurement can precede the readout. In a conditional
+state $\tau$ write $y=\Tr Y\tau$, $z=\Tr Z\tau$ for
+\[
+ Y=\diag(1,-1,1,-1)\otimes I_4,\qquad
+ Z=\diag(1,-1,-1,1)\otimes I_4.
+\]
+With $f(x)=1-h_2((1+x)/2)$, the identity
+$H(B\mid A)=H(A\xor B\mid A)$ gives
+$I(A:B)_\tau\ge f(z)-f(y)$. Let $t=3-2\sqrt2$,
+$\delta=z-t$, $\alpha=23/20$. Since $f(t)=C_2$, $f'(t)=1/4$
+and $f''\ge1/\ln2$ in the interior,
+\[
+ f(z)\ge C_2+\delta/4+\delta^2/(2\ln2),\qquad
+ f(y)\le\min\{y^2,[y^2+(2\ln2-1)y^4]/(2\ln2)\}.
+\]
+The second bound follows from the positive power series with
+coefficient $1/[2m(2m-1)\ln2]$ at degree $2m$ and $f(1)=1$.
+
+Use $0.69<\ln2<0.70$ from the series for $2\operatorname{atanh}(1/3)$,
+$t_-=0.171572<t<t_+=0.171573$ and $O=I-\alpha(Z-t_-I)>0$.
+If $|y|\le1/5$, take $h=1+0.4/25$. Then
+\[
+ (hy^2-\delta^2)(1-\alpha\delta)
+ \le hy^2+\alpha^2h^2y^4/4
+ \le(h+\alpha^2h^2/100)y^2 .
+\]
+For $\delta\ge0$ the left side is at most $hy^2$, since
+$1-\alpha\delta>0$. For negative $\delta$ complete the square in
+$\alpha h y^2|\delta|-\delta^2$. The last coefficient divided by
+$2\ln2$ is less than $3/4$ and $0<\Tr O\tau\le1-\alpha\delta$.
+
+Let $\Pi$ project orthogonally onto columns $0,1,2,3,4,7$ of $X$.
+The verifier checks $\norm{\Pi Y\Pi}_\infty\le2/25$. Put
+$e_\tau=1-\Tr\Pi\tau$. Because
+$\tau-\Pi\tau\Pi=(I-\Pi)\tau+\Pi\tau(I-\Pi)$ and both terms have
+trace norm at most $\sqrt{e_\tau}$ by Cauchy--Schwarz,
+$|y|\le2/25+2\sqrt{e_\tau}$. If $|y|>1/5$, then
+$(3/5)|y|\le2\sqrt{e_\tau}$ and $f(y)\le y^2\le12e_\tau$.
+Combining both ranges gives
+\[
+ I(A:B)_\tau\ge C_2+(z-t_+)/4
+ -\frac{3y^2}{4\Tr O\tau}-12e_\tau .
+\]
+
+For a real $M$ with $M+M^{\pt}=2Y$, let $W=MO^{-1}M^{\pt}$. Since
+$W-2sY+s^2O=(M-sO)O^{-1}(M-sO)^{\pt}\succeq0$ for every real $s$,
+we have $\Tr W\tau\ge y^2/\Tr O\tau$. This gives an affine minorant
+that can be averaged over every ensemble. The script solves for the
+skew part of $M$ in each sector so that $XMO^{-1}$ is symmetric
+there. We only need feasibility and the three rational inequalities below.
+\[
+ (\Tr Z\rho-t_+)/4>0.000934,\quad
+ \Tr W\rho<0.001199,\quad 0\le e_\rho<0.00000012 .
+\]
+Subtracting the last two bounds with factors $3/4$ and $12$ leaves
+more than $0.000033$ above $C_2$.
+
+Finally,
+\[
+ I(A^n:B^n\mid U)
+ =\sum_i I(A^n:B_i\mid B_{<i},U)
+ \ge\sum_i I(A_i:B_i\mid B_{<i},U).
+\]
+Each $(B_{<i},U)$ is an effective measurement result on Eve's
+$i$th system. Simulate all other independent copies of Eve's
+marginal, retaining the earlier $B$ labels by sampling their joint
+classical--quantum state with those systems, then perform the
+collective measurement. This reproduces the relevant joint law and
+bounds each summand by the one-copy result from below. Product
+measurements give the reverse inequality for the infima per copy.
+\end{proof}

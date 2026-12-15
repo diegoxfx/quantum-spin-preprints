@@ -1,0 +1,72 @@
+\section{A common state and a weighted average}\label{sec:tests}
+Identify a survival pattern with a subset $S\subseteq[n]$, of
+probability $\pi(S)=\gamma^{|S|}(1-\gamma)^{n-|S|}$. We use the
+following two properties, stated with the same fidelity convention
+as in Section~\ref{sec:problem}.
+\begin{enumerate}
+\item For a given code there are orthogonal projectors $P_S$
+(self-adjoint idempotents, not assumed pairwise orthogonal)
+on a common space and a common unit vector $\psi$ such that the
+achieved fidelity $F$ satisfies
+\begin{equation}
+ F\le \mu=\sum_S\pi(S)\la\psi|P_S|\psi\ra,\qquad
+ \norm{P_S P_T}\le d^{|S\cap T|}/M\quad(S\ne T).                       \label{eq:tests}
+\end{equation}
+\item An entanglement transmission code of fidelity $F_e$ gives
+a private code of the same size with $f_{\rm opt}\ge F_e$.
+\end{enumerate}
+For the private statements we use Wilde
+\cite[Lemma~2.1, Lemmas~4.1--4.3]{w}. In detail, measuring the
+receiver's flag can only improve the optimized private criterion
+after dephasing the correlated environment flag. Optimization over
+its ideal weights gives the average of conditional fidelities by
+Eq.~(4.3a). Each is bounded by a test on one common state by
+Eq.~(4.30a). The general overlap estimate (4.67) holds also for
+different sizes of $S,T$, since the shared receiver factor has
+dimension $d^{|S\cap T|}$. See also Eq.~(F.2) there. The transfer
+of the achievable fidelity is Eq.~(2.26).
+
+For the quantum tasks the argument can be seen directly. Purify
+the initial state and include a separate unitary dilation of every
+decoder with fresh pure ancillas, acting on its surviving inputs.
+Pull the Bell projection back through that unitary. All tests act
+on a single enlarged state. If the receiver inputs are disjoint,
+conjugate both tests by the two commuting decoder unitaries.
+Two Bell projections sharing a reference of dimension $M$ and
+having disjoint partners satisfy $PQP=P/M^2$ by contraction, so
+$\norm{PQ}=1/M$. For a common input factor $C$, replace it in $Q$
+by a fresh copy $C'$ to get $Q'$. With swap $V_{CC'}$ one has
+$PQ=\Tr_{C'}[(P Q')V_{CC'}]$ with identities on unused systems.
+The norm of the partial trace is at most $\dim C$. This proves
+\eqref{eq:tests} for arbitrary quantum encoders. It is the Bell
+case of the overlap argument in \cite[Appendix~A.4]{w}.
+
+\begin{lemma}\label{lem:filter}
+Let $W$ be a real self-adjoint operator on $\ell^2(\pi)$,
+with $W\one=D\one$, $D>0$, and with spectrum at least $-a$
+on the orthogonal complement of constants, $a\ge0$.
+Put
+\[
+ H(W)=\sum_{S,T}\pi(S)|W_{ST}|d^{|S\cap T|},\qquad
+ J(W)=\sum_S\pi(S)|W_{SS}|.
+\]
+Then
+\begin{equation}
+ (D+a)\mu^2-a\mu\le H(W)/M+J(W).                                      \label{eq:filter}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the vector-valued function $v_S=P_S\psi$. Its squared
+$\ell^2(\pi)$ norm is $\mu$. Its mean $\bar v$ has norm at least
+$\mu$ because $\la\psi,\bar v\ra=\mu$. Thus
+\[
+ \la v,Wv\ra\ge(D+a)\norm{\bar v}^2-a\mu
+             \ge(D+a)\mu^2-a\mu .
+\]
+For distinct $S,T$ use
+$|\la v_S,v_T\ra|\le\norm{P_SP_T}$. Use one on the diagonal.
+\end{proof}
+This estimate requires only a lower spectral bound off the constant
+vector. It permits signed coefficients. We keep the diagonal term
+because the overlap estimate for distinct receiver realizations
+cannot be applied to a test paired with itself.

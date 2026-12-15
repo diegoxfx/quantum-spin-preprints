@@ -1,0 +1,229 @@
+\input{header}
+\newcommand{\GHZ}{\mathrm{GHZ}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\sgnset}{\{+,-\}}
+\begin{abstract}
+Four laboratories receive uniformly random Bell labels on the two diagonals of
+a square. They share a coherent superposition of two pairings along the sides,
+with one local flag at each site, and additional four-party GHZ states.
+They can abstain. We compute the rate region for conditional success bounded
+away from zero, including unequal diagonals and unequal branch budgets.
+The proof uses the shifted crossing theorem and the correlation theorem in
+two OpenAI preprints. We derive a partial contraction inequality in Schatten
+quasinorms that sharpens the correlation estimate for two wires. For $m$ pairs
+per diagonal, the threshold is $\sqrt 2\,m+o(m)$ additional GHZ bits.
+At that rate a reliable answer is exponentially rare and requires exponentially
+accurate coherence. For equal weights and budgets we also compute the deterministic score
+without spectral inputs. With equal weights, one pair per diagonal,
+full coherence and no extra GHZ bits, separable instruments answer
+exactly with optimal probability $1/3$. The unrestricted local
+optimum remains open. It is at least $1/4$ and strictly below
+$0.31$, even allowing limits of finite-round local protocols with
+classical communication. We give a linear error bound for tests
+with abstentions and prove the sharp value $1/4$ for several
+classes with repeated interventions. We also bound protocols by
+their ability to predict a success phase, study partial flag
+information and determine the minimum number of complete records
+at probability $1/4$. Exact discrimination needs $2056$ records
+and the corresponding state conversion needs $16$.
+\end{abstract}
+
+\section{Four laboratories and two kinds of success}
+\label{sec:setup}
+Alice, Bob, Carol and David, denoted $A,B,C,D$ in cyclic order, want to
+identify all $m+n$ Bell states on $AC$ and $BD$, with $m,n\ge1$.
+There are $L=4^{m+n}$ equiprobable strings of labels. Let
+\[
+ \Phi_q^{IJ}=q^{-1/2}\sum_{i=1}^q\ket{i}_I\ket{i}_J,\qquad
+ Y=\Phi_{2^m}^{AC}\otimes\Phi_{2^n}^{BD},\qquad M=m+n.
+\]
+The basis $\{Y_j\}$ is obtained from $Y$ by qubit Paulis on $A,B$.
+We regard unit vectors as state vectors and write the projector explicitly
+when needed. An instrument outputs a string or abstains. Its two statistics
+are
+\[
+ p=\Pr(\text{answer})>0,\qquad F=\Pr(\text{all labels correct}\mid\text{answer}).
+\]
+Thus $pF$ is the probability of answering correctly on a fresh trial.
+The local model is finite-round local operations and classical communication
+(LOCC), with arbitrary local ancillas. The separable model (SEP) requires
+product Kraus refinements of \emph{all} outcomes, including abstention.
+No other shared entanglement is free.
+
+Write $d=2^{\min(m,n)}$ and set
+\[
+ W_+=\Phi_d^{AB}\otimes\Phi_d^{CD},\qquad
+ W_-=\Phi_d^{AD}\otimes\Phi_d^{BC}.
+\]
+Let $K_s=2^{k_s}$ with nonnegative integer $k_s$, and let
+$G_K=K^{-1/2}\sum_{i=1}^K\ket{i}^{\otimes4}$.
+Each trial is supplied with the pure resource
+\begin{equation}\label{eq:R}
+ R=\sqrt{w_+}R_+ +\sqrt{w_-}R_-,
+ \qquad R_s=\ket{s}^{\otimes4}\otimes W_s\otimes G_{K_s},
+ \qquad w_\pm>0,\quad w_++w_-=1 .
+\end{equation}
+The flags are orthogonal at each site. Different dimensions use local direct
+sums. When $k_+=k_-=k$, $G_{2^k}$ factors out as $k$ additional four-party GHZ
+states. We count only this additional resource. The supplied coherent state
+of both pairings is itself entangled and may be costly to prepare. There
+is one shared choice for the \emph{entire} block. Giving independent choices
+for different pairs defines a different problem.
+
+We also allow dephasing of the flag, with density operator
+\begin{equation}\label{eq:dephase}
+ \rho_\zeta=\zeta\proj{R}+(1-\zeta)\sum_s w_s\proj{R_s},
+ \qquad 0\le\zeta\le 1 .
+\end{equation}
+The parameter multiplies the off-diagonal blocks. At $\zeta=0$ the choice
+is classical and locally readable. At $\zeta=1$ the phases can interfere.
+Projecting the flags prematurely changes the task.
+
+\paragraph{Main conclusions.}
+In the balanced case $m=n$, $k_s=k$, $w_s=1/2$, the following three
+statements describe different operational regimes.
+\begin{itemize}
+\item With perfect coherence and unrestricted abstention, the asymptotic
+threshold for $F$ bounded away from zero is $k/m=\sqrt{2}$. Exact answers
+with $p>0$ are possible at the threshold with sublinear overhead.
+Strictly below it even $F$ decays exponentially.
+\item If a response must occur on every trial, the best success probability is
+$\min\{1,(1+\zeta)2^{k-2m}\}$ for both models. A subexponential response
+penalty or a fixed loss of coherence forces the rate back to $2$.
+\item At $m=n=1$, $k=0$, the best conditional probability is
+$(1+\zeta)/(4-2\zeta)$. At full coherence a local protocol answers
+perfectly one quarter of the time. A separable instrument does so one
+third of the time, optimally. The general local result, including
+limits of finite-round protocols, is
+\[
+ \frac14\le p_{\rm loc}<0.31<\frac13=p_{\rm sep}
+ \quad\text{for an exact answer at full coherence}.
+\]
+Theorem~\ref{thm:gap} and Proposition~\ref{prop:strict} give the
+upper bound. They do not establish equality on the left.
+\end{itemize}
+The first conclusion uses external spectral and algebraic theorems.
+The reduction in Section~\ref{sec:oper} and the two finite conclusions
+above are independent of them.
+
+\paragraph{Guide to the finite problem.}
+For the response--confidence curve and the general local obstruction
+see Sections~\ref{sec:small}--\ref{sec:gap}. Sections~\ref{sec:repeat}--%
+\ref{sec:binary} isolate restrictions on the returning sites,
+phases and numbers of outcomes. Section~\ref{sec:records} separates
+the costs of keeping complete records in the two tasks.
+Sections~\ref{sec:balanced}--\ref{sec:projective} give additional
+conditions for the quarter bound, including a restriction on
+projective operations in the original local space.
+Section~\ref{sec:overlap} changes the input to partly distinguishable
+flags. Section~\ref{sec:restart} returns to the original input and
+gives bounds conditioned on intermediate measurements.
+
+\paragraph{Context.}
+The relation between entanglement conversion and unambiguous discrimination was
+established in \cite{bhn}. Optimal confidence of a particular outcome under
+local and separable measurements is studied in \cite{hk}. Work on local
+state conversion studies best overlap under product maps \cite{rsg}.
+For a uniformly random complete bipartite maximally entangled basis the
+deterministic problem with a pure resource is treated in \cite{br}. Our use of a complete
+Pauli orbit permits a two-way reduction that retains $p$ as well as $F$.
+The algebraic setting of two crossing wires, including the symmetric
+asymptotic rank, is described in \cite{eu}. For the underlying integral construction
+and refinements by energy levels see \cite{khor,pokutta}. We address the effect of nonzero
+error, the asymmetric costs, and the operational price of retaining
+coherence. We make no priority claim for the underlying crossing identity,
+the spectral theory or the general use of entanglement to read a basis.
+
+\section{A probability-preserving reduction}\label{sec:oper}
+\begin{lemma}\label{lem:op}
+For any shared resource state, the attainable pairs $(p,F)$ equal the
+pairs consisting of a conversion probability $p$ and the squared fidelity
+$\bra{Y}\sigma\ket{Y}$ of the normalized successful output $\sigma$.
+This holds separately under LOCC and SEP.
+\end{lemma}
+\begin{proof}
+Let $E_j$ be the effective effect on the signal for answer $j$, with the
+resource inserted. Each site prepares maximally entangled pairs between
+its input qubits and fresh reference qubits. Performing the instrument on
+the inputs leaves the references in unnormalized state $E_j^{\mathsf T}/L$.
+The total trace of the answering outcomes is $p$ because the uniform signal
+average is $I/L$. Given $j$, apply a product Pauli taking $\overline{Y_j}$ to
+$Y$. The total overlap weight is $\sum_j\bra{Y_j}E_j\ket{Y_j}/L=pF$.
+
+Conversely first prepare the successful output. Locally measure each pair
+of corresponding signal and output qubits in the Bell basis. A tuple of
+outcomes is labeled by a Pauli $U$ on the $2M$ qubits, modulo phase.
+Given signal $Y_j$ its probability is
+$L^{-1}\bra{U\overline{Y_j}}\sigma\ket{U\overline{Y_j}}$ for a consistent
+choice of Bell convention. Predict the unique $j$ for which
+$U\overline{Y_j}$ equals $Y$ up to phase. Each of $L^2$ tuples contributes
+$L^{-2}\bra{Y}\sigma\ket{Y}$ to the conditional score. Unsuccessful
+preparation gives abstention. The constructions use only local preparations,
+classical outcomes, local corrections and the original instrument.
+\end{proof}
+
+For nonzero tensors write
+$\cF(X,Y)=|\langle X,Y\rangle|^2/(\norm{X}_F^2\norm{Y}_F^2)$, where
+$\norm{\cdot}_F$ is the Hilbert space norm of the coefficient array.
+Let $r_+$ denote matrix rank across $AB:CD$ and $r_-$ across $AD:BC$.
+\begin{prop}\label{prop:image}
+For the pure resource \eqref{eq:R}, the supremum of $F$ over positive
+response probabilities, for either model, is
+\begin{equation}\label{eq:sup}
+ \sup_{\substack{X=X_++X_-\ne0\\r_s(X_s)\le K_s}}\cF(X,Y).
+\end{equation}
+An exact answer at positive probability is possible precisely when $Y$
+admits the indicated sum. The supremum need not be assumed attained.
+\end{prop}
+\begin{proof}
+Refine successful separable maps into product Kraus operators, including
+a local basis for any discarded outputs. For pure input the score is an
+average of squared cosines. A nonzero product linear image is realizable
+by local filtering with positive probability after scaling each factor
+to a contraction. This proves the pure-image reduction, including the
+exact case.
+
+Each summand $R_s$ has rank $K_s$ on its indicated cut. Conversely write
+$X_s$ as a sum of at most $K_s$ simple terms across that cut. Each factor of
+such a term is a vector on two sites of dimensions $2^m,2^n$. Its Schmidt
+rank is at most $d$, so it is a product linear image of $\Phi_d$. Use these
+maps on the local input blocks indexed by $s$ and the common GHZ index.
+Add the local blocks linearly into the same output space, absorbing all
+normalization and branch scalars into one site's blocks. This constructs
+the required image exactly.
+\end{proof}
+Optimizing the overall scalar shows that one minus \eqref{eq:sup} is the
+infimum squared relative Frobenius error of the two-term approximation.
+For $m=n$ and $k_s=0$ all individual bipartite rank tests already pass.
+Each one-site rank of $R$ is $2d$, the two indicated ranks are $1+d^2$,
+and the target has rank one on $AC:BD$. These tests miss the joint
+obstruction below.
+
+\input{spectral}
+\input{region}
+\input{response}
+\input{finite}
+\input{statistics}
+\input{frontier}
+\input{blocks}
+\input{imbalance}
+\input{opposite}
+\input{three}
+\input{phases}
+\input{adjphase}
+\input{delayed}
+\input{binary}
+\input{records}
+\input{balanced}
+\input{compatibility}
+\input{forecast}
+\input{twoforecast}
+\input{projective}
+\input{halfreadout}
+\input{overlap}
+\input{restart}
+\input{neighbor_space}
+\input{references}
+\end{document}

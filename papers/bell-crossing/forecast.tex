@@ -1,0 +1,173 @@
+\section{Predicting phases when all four sites may return}\label{sec:forecast}
+We return to the single pair on each diagonal, equal weights,
+full visibility and no extra GHZ bits. There is no restriction on
+the number, order or identity of returning sites here. We allow
+arbitrary local instruments. Use the trace-four effects and
+reference law of Section~\ref{sec:repeat}. At a history $v$ put
+\[
+ T_\phi(v)=\Re\tau\!\left(q_{\phi_A}(X_A)q_{\phi_D}(X_D)^{\mathsf T}
+                          q_{\phi_C}(X_C)q_{\phi_B}(X_B)^{\mathsf T}\right),
+ \qquad \phi\in{\cal P}_1:=\{(\phi_i)\in U(1)^4:\prod_i\phi_i=1\}.
+\]
+Here $\tau=\Tr/2$ and $q_\phi$ is the projection of
+\eqref{eq:qphase}. For fixed $\phi$ this is a bounded real
+martingale. Each update changes just one local factor whose
+conditional mean is its previous value. The root value is zero
+and $|T_\phi|\le1$ by \eqref{eq:qphase} and the trace normalization.
+
+A prediction is a choice of $\phi$ before the next turn, based on
+the history to date. Consider the following rule. Whenever at least
+one $X_i$ vanishes one can replace the prediction arbitrarily.
+At any other history it can be changed from $\phi$ to $\phi'$ if
+$T_{\phi'}(v)\ge T_\phi(v)$. Keep the prediction carried into a
+leaf for scoring. On each positive success let $\lambda$ be the
+terminal tuple of determinant phases of Section~\ref{sec:phases}.
+In particular, only three entries need to be predicted since the
+fourth follows from their product.
+
+\begin{theorem}\label{th:forecast}
+If a rule as above predicts $\lambda$ correctly on every positive
+success of an exact protocol, then $p\le1/4$, sharply. More generally,
+let $e$ be the physical probability of answering with a wrong
+phase prediction, in an exact protocol. Then
+\[
+               4(p-e)\le 1 .
+\]
+If the terminal phases on positive successes and the predictions
+are signs, the sharper bound is
+\begin{equation}\label{eq:forecaster}
+                        4p-2e\le 1 .
+\end{equation}
+It suffices for this last bound that each actual phase equal the
+corresponding prediction up to a sign. The matrices may be complex.
+\end{theorem}
+\begin{proof}
+Let $\hat\phi$ be the final forecast. Telescoping conditional
+expectations gives $\E T_{\hat\phi}(N)\ge0$. Indeed the change of
+prediction has nonnegative increment, and at histories with a zero
+cross block the old and new values both vanish. Thus the nonnegative
+test $1-T_{\hat\phi}(N)$ has mean at most one. On a correct positive
+success this test is at least $4h$ by the three-phase estimate of
+Section~\ref{sec:phases}, since each $\sqrt{w(A_i)w(B_i)}\le1$.
+
+Suppose the prediction differs by signs, with at least one wrong
+sign. There are at least two, say $i,j$, by the product constraint.
+For a positive success write $a_i=\norm{X_i}_1/2$ and use $d_i$
+from \eqref{eq:ring}. The singular values $s_1,s_2$ of $X_i$ give
+\[
+ \norm{q_{-\lambda_i}(X_i)}_{\rm op}^2
+   =(s_1-s_2)^2/4=a_i^2-d_i^2,\qquad
+ d_i^2=|\det X_i|\le a_i^2\le1.
+\]
+Hence
+\[
+ |T_{\hat\phi}|\le
+ \sqrt{(a_i^2-d_i^2)(a_j^2-d_j^2)}
+       \prod_{k\ne i,j}a_k
+ \le (a_i a_j-d_i d_j)\prod_{k\ne i,j}a_k
+ \le 1-2h .
+\]
+The second inequality follows by squaring and the last uses
+$\prod_k d_k=2h$. The test therefore still pays $2h$ on a miss,
+which proves \eqref{eq:forecaster}. In both inequalities the
+physical mass of a set of successful leaves is its integral of
+$h$ under the reference law. The flag protocol gives sharpness.
+\end{proof}
+
+\paragraph{A quantitative form for continuous phases.}
+With arbitrary phase predictions the chordal distances also give
+\[
+  4p\le 1+\E\!\left[
+    \mathbf1_{\{\text{positive success}\}}
+    \min\!\left\{2,\sum_i|\lambda_i-\hat\phi_i|\right\}\right].
+\]
+Indeed the difference of the two projections has norm at most
+$|\lambda_i-\hat\phi_i|\norm{X_i}_{\rm op}/2\le|\lambda_i-\hat\phi_i|$.
+Telescope the product of four contractions. The error term here
+uses the reference law. All three bounds can also allow changes
+of forecast at a cost. Add the expected sum of
+$(T_\phi(v)-T_{\phi'}(v))_+$ over replacements to their right hand
+sides. This follows from the same telescoping argument.
+
+\paragraph{The information required to improve the quarter.}
+For a successful record consider its last history $V$ with at least
+one $X_i=0$ just before a turn. This exists because the root has
+zero cross blocks, whereas on success all are invertible. Although
+$V$ need not be a stopping time, one can make a prediction at
+\emph{every} such history and keep it until the next such history.
+The last prediction is then a function of $V$. For example, if
+the three other blocks at this last history have nonzero
+determinants whose phases survive to the answer, predict their
+current phases and infer the fourth. Earlier histories where the
+recipe is undefined may use an arbitrary tuple. This proves the
+sharp quarter in this case, allowing all four laboratories to
+make further measurements. The history-dependent phases need
+not have been specified at the root.
+
+Now assume the possible success phases are signs. In the physical
+distribution conditioned on success, let $a$ be the best probability
+of guessing the whole sign tuple from $V$. Choose its most likely
+value at each candidate history according to the conditional law
+given that the history is last and success occurs. This defines
+a function of the history alone, with arbitrary tie breaking.
+It is evaluated every time, without testing either future event.
+Then $e=p(1-a)$ and
+\[
+             a\le \frac{1}{2p}-1,\qquad
+ H(\lambda\mid V,\text{success})\ \ge\ 2(1-a)\ \ge\ 4-\frac1p
+                 \quad\text{bits}.
+\]
+For a discrete distribution with largest atom $b\ge1/2$ its entropy
+is at least the binary entropy of $b$, hence at least $2(1-b)$.
+If $b\le1/2$, use $-\log_2 b\ge2(1-b)$ and average over histories.
+At $p=0.28$ the best prediction would thus miss at least $3/14$
+of successes, with conditional entropy at least $3/7$ bits.
+These are necessary conditions in a specified protocol tree.
+They do not measure the number of classical bits transmitted.
+
+\paragraph{An attaining family with all four sites returning.}
+Choose uniformly one of the eight even-parity strings of four
+bits $b_i$ and put $O_i=Z^{b_i}$ with $Z=\diag(1,-1)$.
+The choice can be made one bit at a time at the first three sites,
+setting the fourth bit by parity. The sharp local effects are
+\[
+       F_{i,s}=\tfrac12\begin{pmatrix}I&sO_i\\sO_i&I\end{pmatrix},
+           \qquad s=\pm1 .
+\]
+First have each site announce a noisy sign $u=\pm1$ with effect
+$\sum_s (1+uts)F_{i,s}/2$, $0<t<1$. Its positive square root
+preserves both sign subspaces. Only after these four turns does each
+site resolve $s$, giving the indicated refinement. The orientation
+bit can be included in the first outcome at each of the first
+three sites. The first effects are full rank, with $X_i$ a nonzero
+multiple of $O_i$. The terminal determinant signs are $(-1)^{b_i}$,
+so the prediction rule works even though all eight tuples occur.
+
+To verify attainment, assign a bit to each edge so that the two
+incident bits sum to $b_i$ modulo two at site $i$. This is possible
+by going around the cycle. Apply the Pauli $Z$ to the power of the
+incident matching-zero bit at each output, using sharp compression
+$[I,sO_i]/\sqrt2$. On each matching these corrections and the
+$O_i$ reduce to equal Pauli factors at the two endpoints of each
+Bell pair. The remaining sign is $\prod_i s_i$ on matching one.
+Odd sign parity yields the two diagonal singlets up to local
+corrections, exactly as in the flag protocol. Summing over the
+noisy signs restores the sharp instrument and gives $p=1/4$.
+
+\paragraph{Limits.}
+For a sequence with confidence tending to one, retain the terminal
+effects, purified local maps as in Section~\ref{sec:repeat}, answer
+bit and terminal forecast. Their laws have a weakly convergent
+subsequence. The inequality $\E T_{\hat\phi}(N)\ge0$ passes to
+the limit by continuity. At every positive limiting answer the
+determinants are nonzero and their phases are continuous there.
+Consequently the quarter still holds if the forecast errors tend
+to zero in physical probability on answers, measuring distances
+only where determinants are nonzero and counting an undefined
+phase as an error. Indeed any positive limiting mass separated
+from the forecast would already have positive mass in an open
+neighborhood with answer weight bounded away from zero. The same
+argument and the test on misses give \eqref{eq:forecaster} in the
+limit for sign forecasts and real effects, using the lower limit
+of the joint miss probabilities along a subsequence on which the
+responses converge. No regularity of a last-visit time is needed.

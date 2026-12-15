@@ -1,0 +1,195 @@
+\section{Arbitrary returns at two adjacent sites}\label{sec:balanced}
+The binary assumption of Section~\ref{sec:binary} can also be
+removed under a condition on the edges. An edge is balanced if
+its two nonzero singular values agree. All conditions on the
+edge weights in this section are imposed at a single stop.
+
+\begin{theorem}\label{th:balanced}
+For an exact protocol in the setting of Section~\ref{sec:binary},
+without the restrictions on turns or numbers of outcomes, let $B$
+have rank two and $X_C=0$ at a stop. Let $C$ act next
+with any number of outcomes, followed by arbitrary operations of
+$A,D$, even a complete separable instrument on these two sites.
+Apart from output unitaries, $B,C$ do not filter after the turn
+at $C$. Suppose the edges $A_0B_0^{\mathsf T}$ and
+$A_1D_1^{\mathsf T}$ are balanced at the stop. Then
+\[
+           4\E(h\mid\text{stop})\le\sqrt{P_0P_1}.
+\]
+In particular the optimal probability of an exact answer is $1/4$
+if all contributing paths admit this stopping rule. The same upper
+bound holds for sequences with confidence tending to one when each
+protocol satisfies the stopping conditions on its answering paths.
+
+More generally, keeping $AD$ balanced, let
+$H=(A_0B_0^{\mathsf T})^\dagger(A_0B_0^{\mathsf T})$,
+$B_*=\ol B_1 H_{C1}B_1^{\mathsf T}$, using the two-row compression
+of $B$. At histories of positive contribution the bound on
+$4\E(h\mid\text{stop})$ holds with an additional factor
+\begin{equation}\label{eq:balextra}
+        \left(\frac{\Tr H\,\Tr(H^{-1}B_*)}{2\Tr B_*}\right)^{1/2}.
+\end{equation}
+Thus a sufficient replacement for balance of $AB$ is that this
+factor is at most one, for instance when $B_*$ is proportional to $H$.
+\end{theorem}
+
+This includes arbitrary earlier cross blocks at $A,D$ when all
+diagonal blocks are identity. The two returns can be ordered after
+the outcome of $C$, and can alternate.
+
+\subsection{Using a scalar matrix and the trace}
+Here $\norm{\cdot}$ denotes Frobenius norm. Let $U,V$ be two-by-two
+contractions, $D=UV$, and $Q$ invertible. Let $R,\Gamma>0$ have order
+two with $\Tr R=2$. Put $g=\det R,\ \eta=\det\Gamma$ and
+$b=\Tr(R\Gamma)/2$. Suppose $\lambda\ge0$ and
+\[
+  F(Z,W)=\norm Z^2+\norm W^2-2\Re\Tr(Z^\dagger U W V)
+\]
+satisfy for all complex matrices $Z,W$ of order two and $c>0$
+\begin{align}
+ F(Z,cI)&\ge\lambda\norm{R^{1/2}(ZQ^{-1}+cI)\Gamma^{1/2}}^2,\label{eq:balscal}\\
+ F(Z,W)&\ge\frac{\lambda g\eta}{2b}|\Tr(ZQ^{-1})+\Tr W|^2.
+ \label{eq:baltrace}
+\end{align}
+Write $G=QQ^\dagger$, $N=QD^\dagger$ and
+$H_c=c^2I+G-c(N+N^\dagger)$. We claim
+\begin{equation}\label{eq:balgoal}
+  8\lambda g\eta\le\frac{\Tr\Gamma}{2c}\Tr(RH_c).
+\end{equation}
+
+For the scalar test work in an eigenbasis of $R$. Let $E$ be
+the off-diagonal part of $(N-N^\dagger)/2$. There is an off-diagonal
+skew-Hermitian unitary $J$ with $j^2=2\norm E^2$ for $j=\Re\Tr JN$.
+Take $J=\sqrt2 E/\norm E$ if $E\ne0$, and the real skew-symmetric
+unitary otherwise. Let $B_0$ be the real Gram matrix of
+$R^{1/2}\Gamma^{1/2}$ and $R^{1/2}J\Gamma^{1/2}$ in the inner
+product $\Re\Tr(X^\dagger Y)/2$. Its diagonal is $b,\Tr\Gamma-b$
+because $J$ exchanges the two eigendirections of $R$. Every real
+linear combination $xI+yJ$ is a unitary times $\sqrt{x^2+y^2}$
+unless zero. Hence $B_0\succeq\lambda_{\min}(\Gamma)I$. Equality
+of the two traces implies $\det B_0\ge\eta$.
+
+Put $v=(2,j/c)^{\mathsf T},\ p=\norm v,\ e=(1,0)^{\mathsf T}$ and
+$w=(cp e+2v/p)/4$. Take $(x,y)^{\mathsf T}=2v/p^2$ and
+$Z=(xI+yJ)Q$ in \eqref{eq:balscal}. Multiplication by $p^2/2$ gives
+\[
+ 2\Tr G+4c^2+j^2-4c\Re\Tr N-2j^2\ge16\lambda w^{\mathsf T} B_0 w .
+\]
+The Schur complement and $w_1=(cp+4/p)/4\ge\sqrt c$ yield
+\begin{equation}\label{eq:balskew}
+ \norm E^2\le\Tr H_c-8\lambda w^{\mathsf T} B_0 w
+       \le\Tr H_c-\frac{8\lambda c\eta}{\Tr\Gamma-b}.
+\end{equation}
+
+For a matrix $X$ write $X^\circ=X-(\Tr X)I/2$. Put
+$A=R^{1/2}N R^{1/2}$ and $B=U^\dagger R Q V^\dagger$.
+These have equal traces and determinants by cyclic permutation.
+The trace sum in \eqref{eq:baltrace} for $Z=RQ,\ W=cI+B^\circ$
+is $2(1+c)$. Expanding the cost yields
+\begin{align*}
+ \frac{2\lambda g\eta(1+c)^2}{b}
+ &\le \Tr(R^2G)+2c^2-2c\Re\Tr(RN)-\norm{B^\circ}^2\\
+ &=\Tr(R^2H_c)-c^2\norm{R-I}^2
+    +2c\Re\Tr((R-I)A^\circ)-\norm{B^\circ}^2 .
+\end{align*}
+Choose a basis of traceless Hermitian matrices orthonormal for
+the Frobenius product. Start with $\diag(1,-1)/\sqrt2$ in the
+eigenbasis of $R$. Write $R-I$ in these coordinates as $(z,0,0)$
+and $A^\circ$ as $x+\mathrm i y$ with real triples $x,y$. Then
+\[
+ \norm{B^\circ}^2\ge|\Tr((B^\circ)^2)|=|\Tr((A^\circ)^2)|
+ =\Big|\sum_j (x_j+\mathrm i y_j)^2\Big|\ge x_1^2-y_2^2-y_3^2.
+\]
+For the last inequality the real part gives the displayed lower
+bound plus $x_2^2+x_3^2-y_1^2$, while reverse triangle at the first
+summand gives that lower bound minus the same quantity. The
+off-diagonal entries of $A$ are those of $N$ multiplied by $\sqrt g$.
+Thus, by \eqref{eq:balskew} and $R^2=2R-gI$,
+\begin{align*}
+ \frac{2\lambda g\eta(1+c)^2}{b}
+ &\le\Tr(R^2H_c)-(cz-x_1)^2+g\norm E^2\\
+ &\le2\Tr(RH_c)-\frac{8\lambda gc\eta}{\Tr\Gamma-b}.
+\end{align*}
+Now $(1+c)^2\ge4c$ and $1/b+1/(\Tr\Gamma-b)\ge4/\Tr\Gamma$,
+proving \eqref{eq:balgoal}.
+
+\subsection{From the two inequalities to a protocol bound}
+\begin{proof}[Proof of Theorem~\ref{th:balanced}]
+Use physical scales in the instruments following the stop. Sums of
+terminal weights in these scales are conditional expectations in
+the reference law. At the stop let $m,r$ be the weights of $AB,AD$
+on matchings zero and one, respectively, thus half the squared
+Frobenius norms. Assume all diagonal blocks invertible. Put
+$\Delta=(H_{D0}^{\mathsf T})^{1/2}$, $\Gamma=H/r$, and choose
+an invertible $S$ with $S^\dagger H_{A1}S=I$. Use
+\[
+ M=A_0 B_0^{\mathsf T}\Gamma^{-1/2}/\sqrt r,\qquad L=A_1 S,\qquad
+ J=\Delta^{-1}D_0^{\mathsf T},\qquad K=S^{-1}D_1^{\mathsf T}/\sqrt r.
+\]
+At the stop $M^\dagger M=L^\dagger L=JJ^\dagger=KK^\dagger=I$.
+For the last equality use the two equal singular values of
+$A_1D_1^{\mathsf T}=\sqrt r\,LK$. Thus $U=M^\dagger L$ and
+$V=KJ^\dagger$ are contractions at the stop. They are held fixed below.
+
+For each result at $C$ put
+$P=C_1 B_1^{\mathsf T}\Gamma^{-1/2}$ and $T=C_0\Delta$.
+On a contributing outcome $C$ can be compressed to two rows with
+$P,T$ invertible, since its effect will not change. Put $Q=P^{-1}T$.
+At a positive terminal success, updating the blocks of $A,D$,
+there are $a,d>0$ and an invertible $Y$ such that in suitable output
+bases at $A,D$,
+\begin{align}
+ M&=\sqrt a\,P,\qquad J=\sqrt d\,Q^{-1}\Gamma^{1/2},\qquad
+ L=\sqrt a\,P Y,\nonumber\\
+ K&=-\sqrt d\,Y^{-1}\Gamma^{1/2},\qquad
+ 2h=r ad|\det P|^2\det\Gamma. \label{eq:balform}
+\end{align}
+Indeed the right Gram matrix of $A_0 B_0^{\mathsf T}$ is
+proportional to that of $C_1 B_1^{\mathsf T}$, and the left Gram
+matrix of $C_0D_0^{\mathsf T}$ is proportional to that of the same
+matrix $C_1 B_1^{\mathsf T}$, by the leaf identities in
+Section~\ref{sec:opposite}. These give the first two forms up to
+output unitaries. Define $Y$ by the third. The loop identity fixes
+the fourth and the product of the two matching-zero determinants
+gives the last formula.
+
+The nonnegative test $\norm{MZJ-LWK}_F^2$ is linear separately
+in the two local effects at $A,D$. Its value at the stop is
+$F(Z,W)$ above. By completeness and \eqref{eq:balform},
+with $t=\Tr(P^\dagger P)/2,\ R=P^\dagger P/t$,
+\[
+  F(Z,W)\ge t\sum_{\rm success}ad\,
+              \norm{R^{1/2}(ZQ^{-1}+Y W Y^{-1})\Gamma^{1/2}}_F^2 .
+\]
+This gives \eqref{eq:balscal} for $\lambda=t\sum ad$ by setting
+$W=cI$. Projection against $R^{-1/2}\Gamma^{-1/2}$ of squared norm
+$\Tr(R^{-1}\Gamma^{-1})=2b/(g\eta)$ gives \eqref{eq:baltrace} by
+invariance of trace under similarity.
+Multiplying \eqref{eq:balgoal} by $rt$ therefore gives
+\[
+ 16\sum_{\rm success}h\le
+ \frac{r\Tr\Gamma}{2c}\big[c^2\norm P_F^2+\norm T_F^2
+       -2c\Re\Tr(P^\dagger T (UV)^\dagger)\big].
+\]
+This right side is nonnegative also for rectangular $P,T$ on
+outcomes with no successes. Summing over the turn at $C$ removes
+the cross term because $X_C=0$ at the stop. With
+$u=\Tr(\Gamma^{-1}B_*)$ and $v=\Tr(H_{C0}H_{D0}^{\mathsf T})$
+at the stop the sum is at most $r\Tr\Gamma(c^2u+v)/(2c)$.
+Take $c=\sqrt{v/u}$ to get $r\Tr\Gamma\sqrt{uv}$. Since
+$P_0=mv/2$ and $P_1=r\Tr B_*/2$, this proves the bound with
+\eqref{eq:balextra}, which is one when $AB$ is balanced.
+
+Averaging works with adaptive choices at the stop because
+$\sqrt{P_0P_1}$ is invariant under the flag exchange. The flag
+protocol attains the bound. For limits use the two records just
+before and after the turn at $C$ as in Section~\ref{sec:binary}.
+Balance is a closed condition when written as equality of the
+two largest singular values, allowing both to be zero. The condition
+on \eqref{eq:balextra} is closed after clearing denominators.
+The terminal effects of $B,C$ agree with their effects just before
+and just after the turn at $C$, respectively, also a closed condition. Conditional completeness of the two-site continuation passes
+to the limit, and on positive successes all required blocks are
+invertible after compression. This gives the same proof in the
+limiting law.
+\end{proof}

@@ -48,14 +48,14 @@ pdftitle={Full separability and the first entangled cut of the four-site SU(4) e
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
+\markright{\small\itshape Separability of the SU(4) square\hfill\upshape\footnotesize PREPRINT\quad v1.3\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Full separability and the first entangled cut\\of the four-site SU(4) exchange ring}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -68,9 +68,9 @@ separable across every fixed bipartition. Above that threshold the
 alternating cut first acquires fifteen negative partial-transpose
 eigenvalues. We give a deterministic preparation across that cut
 from a specified two-qutrit Werner state on a nonempty temperature
-interval. The implication for bound entanglement and zero secret
-key uses an external all-copy result. The separability thresholds
-and the preparation do not depend on that result.
+interval. On this interval the alternating cut has zero distillable
+entanglement and zero distillable secret key. A shared supplement
+verifies the input certificate and its all-copy implications.
 \end{abstract}
 
 \section{Model and conclusions}
@@ -494,15 +494,14 @@ $t_{\rm P}<t\le3029/2000$, by the polynomial certificate. This
 finishes the proof of Theorem~\ref{th:main}.
 
 \begin{cor}
-Assume for $\rho_*$ the undistillability result of
-\cite[Theorem~2(c)]{Fa} and the zero-key conclusion of
-\cite[Proposition~6 and Sec.~IX]{Fa}.
-Then on $x_{\rm P}<x\le x_{\rm B}$ the alternating cut has zero
+On $x_{\rm P}<x\le x_{\rm B}$ the alternating cut $13|24$ has zero
 distillable secret key and zero distillable entanglement despite
 its negative partial transpose.
 \end{cor}
 \begin{proof}
-Any protocol on independent copies of the ring across this cut
+Theorem~1.1 of \cite{seed} verifies the two-qutrit construction of
+Faisal \cite{Fa} at the specified $\rho_*$, including the all-copy
+argument for both rates. Any protocol on independent copies of the ring across this cut
 can be preceded by the deterministic preparation on independent
 copies of the input. The preparation allows joint operations within
 each laboratory and public communication between them. Eve's original
@@ -510,16 +509,14 @@ purifying system and the public transcript give an extension of the
 prepared copies. It can be obtained from a purification of those copies
 by a channel on Eve's system, preserving trace-distance security.
 \end{proof}
-The two external statements are distinct. Proposition~6 of \cite{Fa}
-requires positivity of the reversed block matrix for every vector and
-copy number. It applies to the certified state of Sec.~VII~A. By
-Lemma~1 the specified $\rho_*$ is obtainable from that state
-(PDF p.~16). The argument after Proposition~6 transfers the zero-key
-conclusion to this entry of Table~I, as summarized in Sec.~IX.
-The finite checks below establish neither external statement.
+Since $-\operatorname{Tr}(F\rho_*)=25/2097<3/31$ for the qutrit
+swap $F$, \cite[Corollary~1.3]{cost} excludes entangled two-qubit
+outputs across $13|24$ even by postselected separable operations on
+one such ring and one independent full-rank helper of spectral ratio
+at most three. Sufficiency above three need not transfer.
 
 \section{Finite verification}\label{sec:verify}
-The only supplement is \texttt{check.py}. Run it with Python 3.12
+The ring-specific verifier is \texttt{check.py}. Run it with Python 3.12
 and \texttt{python-flint} 0.9.0, with assertions enabled.
 For a scalar or symmetric matrix polynomial $p$ of degree at most $k$
 on $[a,b]$, expand
@@ -551,7 +548,7 @@ is needed.
 
 \small
 \begin{thebibliography}{9}
-\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
 \bibitem{FK} N. Fukushima and Y. Kuramoto, High temperature expansion
 for the SU($n$) Heisenberg model in one dimension, \arx{cond-mat/0110550v1}.
 Equations (1)--(2)
@@ -583,5 +580,11 @@ and Sec.~VII~A \href{https://arxiv.org/pdf/2611.34921v2\#page=15}{\mbox{PDF~pp.~
 \href{https://arxiv.org/pdf/2611.34921v2\#page=8}{PDF~p.~8}, its proof and the LOCC argument
 \href{https://arxiv.org/pdf/2611.34921v2\#page=9}{PDF~p.~9}, and Sec.~IX
 \href{https://arxiv.org/pdf/2611.34921v2\#page=19}{PDF~p.~19}.
+\bibitem{seed} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/supplements/werner-certificate/werner-certificate.pdf}{\emph{Verifying a two-qutrit Werner certificate for zero distillable key and entanglement}},
+v1.0 (15 December 2026), Theorem~1.1 and accompanying verifier.
+\bibitem{cost} D. Cifuentes and ChatGPT,
+\href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/werner-threshold/werner-threshold.pdf}{\emph{Spectral cost of activating a Werner pair with arbitrary local filters}},
+v1.0 (15 December 2026), Theorems~1.1--1.2 and Corollary~1.3.
 \end{thebibliography}
 \end{document}

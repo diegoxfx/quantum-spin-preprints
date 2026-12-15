@@ -1,0 +1,214 @@
+\section{Prescribing the phases of successful product maps}\label{sec:phases}
+There is a further exact distinction within the separable model.
+We describe it for the conversion to $Y$, with one pair on each
+diagonal, equal weights, no extra GHZ state and full visibility.
+Use a decomposition into product Kraus maps, with local flag blocks
+$[A_i,B_i]$ as in Section~\ref{sec:repeat}. On a nonzero exact
+success define
+\[
+ \lambda_i=\det X_i/|\det X_i|,\qquad X_i=A_i^\dagger B_i .
+\]
+This phase is invariant under output unitaries. Once the support at
+$i$ is fixed, $\lambda_i$ is known, since
+$X_i=H_{i0}T_i$. In particular $\prod_i\lambda_i=1$
+by \eqref{eq:ring}. The condition below concerns a specified
+realization in product maps. It does not require that phases be
+measurable from a coarse record of the instrument.
+
+\begin{theorem}\label{th:phases}
+Specify phases at any subset of sites, in advance. The largest total
+probability of exact successful product outcomes with the specified
+phases, over complete separable instruments, is
+\[
+\begin{array}{lc}
+ \toprule
+ \text{Specified sites}&\text{Probability}\\ \midrule
+ \text{None, one, or two opposite}&1/3\\
+ \text{Two adjacent}&1-1/\sqrt2\\
+ \text{Three, or four with product one}&1/4\\
+ \text{Four with product different from one}&0\\
+ \bottomrule
+\end{array}
+\]
+No condition is imposed on any other outcome. When the specified
+phases are signs, the same optima hold even when all local maps,
+including those on failure, must be real.
+\end{theorem}
+
+It suffices to work with unit phases and then multiply the flag-one
+input blocks by local phases of product one. Their squares change
+the determinant phases. The required square roots can be chosen
+with product one by changing a sign. The input vectors are unchanged.
+The upper bound $1/3$ is Theorem~\ref{thm:small}, with uncounted
+outcomes treated as failures. The flag construction attains $1/4$
+with all phases one. We prove the two sharper bounds and give
+complete instruments for the first two rows.
+
+For the real statement, complete any prescribed signs to four signs
+of product one when possible. On each edge choose an orthogonal
+matrix of determinant $+1$ or $-1$ and apply it at both endpoints
+in that edge's flag block. This preserves $u_0,u_1$ and multiplies
+each determinant phase by the product of the two incident edge
+signs. All patterns of product one are realized by propagating
+edge signs around the cycle. Thus we can again prescribe $+1$.
+The flag protocol and its local corrections can all be taken real.
+
+\subsection{Projection and normalization of a successful leaf}
+Let $\tau=\Tr/2$, $w(Z)=\Tr(Z^\dagger Z)/2$ and
+\[
+ q(Z)=(Z+\operatorname{adj}(Z)^\dagger)/2,\qquad
+ q_\lambda(Z)=(Z+\lambda\operatorname{adj}(Z)^\dagger)/2 .
+\]
+The adjugate is linear in order two. These projections are real
+linear, $q_\lambda(zZ)=zq(Z)$ for $z/\bar z=\lambda$, and
+\begin{equation}\label{eq:qphase}
+ \norm{q_\lambda(A^\dagger B)}_{\rm op}
+ \le \tfrac12\norm{A^\dagger B}_1\le\sqrt{w(A)w(B)} .
+\end{equation}
+For the first inequality take a singular value decomposition. In
+those coordinates the two diagonal entries combine the two singular
+values in reversed order, up to a phase. The second is Schatten
+Hölder. Completeness gives the reference-law expectation of every
+real multilinear function of the local effects by evaluating it on
+$I,I,I,I$. In particular any cycle term using one cross block or
+its projection at each site has mean zero.
+
+Here is a common normalization for the estimates on exact success.
+Choose the global phase with $c=\sqrt{2h}$ in the edge relations of
+Section~\ref{sec:opposite}. Divide each local block by a square root
+of its determinant. If $a^2=\det M$ before rescaling, choose the
+four products of roots on $M,R,N,S$ to be respectively
+$a,za,c/a,c/(za)$. These are square roots of the edge determinants
+by the exact leaf relations, and each block occurs in just one
+product. The two products over a whole matching agree. Hence the
+cycle terms and the positive bounds below are divided by
+$\prod_i d_i=2h$. The projections at the specified phases reduce to
+$q$. In the new coordinates $R=MJ$, $N=M^{-\mathsf T}$,
+$S=JM$. By multiplying on the left at $C$ and on the right of
+the products involving $D$ by $J^\dagger$, we obtain
+\[
+            R=S=M,\qquad N=-M .
+\]
+These output unitaries have no effect on $X_i$. Put
+$K_1=A_A,K_2=B_A,K_3=A_C,K_4=B_C$ in these coordinates and
+$G=(MM^\dagger)^{-1}$. All these matrices have determinant one.
+The other four blocks now satisfy
+\begin{equation}\label{eq:qsym}
+ A_B^{\mathsf T}=K_1^{-1}M,\quad
+ B_B^{\mathsf T}=K_4^{-1}M,\quad
+ A_D^{\mathsf T}=-K_3^{-1}M,\quad
+ B_D^{\mathsf T}=K_2^{-1}M .
+\end{equation}
+
+\subsection{Three prescribed phases}
+Use the implied fourth phase and let $Y_i=q_{\lambda_i}(X_i)$,
+where every projection uses the specified value even on uncounted
+outcomes. The test
+\[
+  \prod_i\sqrt{w(A_i)w(B_i)}-
+  \Re\tau(Y_A Y_D^{\mathsf T}Y_C Y_B^{\mathsf T})
+\]
+is nonnegative by \eqref{eq:qphase} and has mean at most one
+by completeness and Cauchy--Schwarz on the two products of weights.
+On counted success we claim that it is at least $4h$.
+For matrices of determinant one $q(Z)=q(Z^{-\dagger})$ and
+$w(Z)=w(Z^{-1})$. By \eqref{eq:qsym} the required statement
+after division by $2h$ is
+\begin{equation}\label{eq:fourq}
+ \prod_{i=1}^4\sqrt{n_i m_i}+
+      \Re\tau(Q_{12}R_{23}Q_{34}R_{41})\ge2 ,
+\end{equation}
+where
+\[
+ n_i=w(K_i),\quad m_i=\tau(K_i^\dagger G K_i),\quad
+ Q_{ij}=q(K_i^\dagger K_j),\quad R_{ij}=q(K_i^\dagger G K_j).
+\]
+The minus sign in $A_D^{\mathsf T}$ gives the plus sign in
+\eqref{eq:fourq}. Independent right multiplications of the $K_i$
+by special unitaries leave the expression invariant, since $q$
+commutes with left and right multiplication by such unitaries.
+We may take $K_i$ positive by polar decomposition.
+
+We need a scalar estimate. For real vectors $x,y$ of length less
+than one, $\gamma\ge1$ and $d=\sqrt{\gamma^2-1}$,
+\begin{align}
+ \gamma(1+x\cdot y)-d|x+y|&+
+ \tfrac d6\sqrt{(1+|x|^2)(1+|y|^2)}\,|x-y|\nonumber\\
+ &\ge \sqrt{1+d^2/18}\,(1-|x|^2)(1-|y|^2).
+ \label{eq:realq}
+\end{align}
+To prove it write $a=|x|, b=|y|$, $A=1+x\cdot y$,
+$D=(1-a^2)(1-b^2)$, $B=\sqrt{A^2-D}$. We first have
+\[
+ |x+y|-B\le\tfrac16\sqrt{(1+a^2)(1+b^2)}\,|x-y|.
+\]
+Indeed for $ab>0$ let $u$ be the cosine of half the angle and
+$c=ab$. The squares of $|x+y|, B, |x-y|$ are respectively
+$(a-b)^2$ plus
+$4cu^2,\ 4cu^2[1-c(1-u^2)],\ 4c(1-u^2)$.
+Removing $(a-b)^2$ increases the difference of the first two roots
+and decreases the third. Using $\sqrt{(1+a^2)(1+b^2)}\ge1+c$,
+the ratio of the left to the right without $1/6$ is at most
+\[
+ \frac{cu\sqrt{1-u^2}}{(1+c)(1+\sqrt{1-c(1-u^2)})}
+ \le\frac u2\sqrt{\frac{1-u}{1+u}}\le\frac16 .
+\]
+The last step follows by maximizing $u^2(1-u)/(1+u)$ at
+$(\sqrt5-1)/2$. Degenerate cases follow by continuity.
+
+Put $t=d/\gamma$, $k=17/18$. It remains to bound
+$(A-Bt)/\sqrt{1-kt^2}$ below by $D$ on $[0,1]$.
+For $B\ge kA$ its minimum is at one and equals
+$\sqrt{18}D/(A+B)\ge D$ since $A+B\le4$.
+Otherwise the squared minimum, at $t=B/(kA)$, is $D-B^2/17$.
+For $D\le1/2$ we have $B^2\le(289/35)D\le17D(1-D)$ by
+$B\le kA$. For $D\ge1/2$, use
+$B^2\le |x+y|^2\le4(1-\sqrt D)\le17D(1-D)$.
+This proves \eqref{eq:realq}.
+
+The image of $q$ consists of the quaternion matrices
+$\left(\begin{smallmatrix}z&w\\-\bar w&\bar z\end{smallmatrix}\right)$.
+Their real inner product is $\Re\tau(U^\dagger V)$ and their norm is
+the operator norm, with square equal to the determinant. Write
+$K_i=u_i+\mathrm i v_i$ where $u_i=q(K_i)$ and
+$v_i=q(-\mathrm i K_i)$. The quaternionic column $z_i=(u_i,v_i)^{\mathsf T}$
+obeys $z_i^\dagger z_j=Q_{ij}$ and $\norm{z_i}^2=n_i$.
+For $(i,j)=(2,3),(4,1)$ form
+\[
+ L_{ij}=z_i R_{ij}z_j^\dagger,\quad
+ b_{ij}^2=m_i m_j-\norm{R_{ij}}_{\rm op}^2,\quad
+ s_{ij}=\sqrt{n_i n_j}\,b_{ij}.
+\]
+For determinant one, $\norm{q(Z)}_{\rm op}^2=(w(Z)+1)/2$.
+Writing $H_i=G^{1/2}K_i^2G^{1/2}$ and expanding
+$2m_i m_j=\tau(H_iH_j)+\tau(H_i^{-1}H_j)$ gives
+$b_{ij}^2=[\tau(K_i^{-2}K_j^2)-1]/2\ge0$.
+
+With Pauli matrices write $K_i=a_i(I+x_i\cdot\sigma)$,
+$a_i=(1-|x_i|^2)^{-1/2}$ and $G=\gamma I+g\cdot\sigma$,
+$d=|g|$. Then $u_i=a_i I$, $n_i=a_i^2(1+|x_i|^2)$ and
+$b_{ij}=a_i a_j|x_i-x_j|$. The real part of the top left entry
+of $L_{ij}$ is
+\[
+ a_i^2 a_j^2[\gamma(1+x_i\cdot x_j)+g\cdot(x_i+x_j)].
+\]
+Equation~\eqref{eq:realq} gives
+$\Re(L_{ij})_{11}+(d/6)s_{ij}\ge\sqrt{1+d^2/18}$,
+where the real part of a quaternion is its scalar part.
+
+In the real Frobenius space of quaternionic matrices augmented by
+two orthogonal real coordinates, set
+\[
+ U=(L_{23}^\dagger,s_{23},0),\quad
+ V=(L_{41},0,s_{41}),\quad
+ e=\frac{(\diag(1,0),d/6,d/6)}{\sqrt{1+d^2/18}} .
+\]
+The projections of $U,V$ on the unit vector $e$ are at least one.
+Their norms are $\sqrt{n_2 n_3 m_2 m_3}$ and
+$\sqrt{n_4 n_1 m_4 m_1}$, and their inner product is
+$\Re\tau(Q_{12}R_{23}Q_{34}R_{41})$ by cyclicity of the real trace.
+By Cauchy--Schwarz on the orthogonal parts and then on the two
+pairs of lengths,
+$\norm U\norm V+\langle U,V\rangle\ge
+2\langle U,e\rangle\langle V,e\rangle\ge2$.
+This proves \eqref{eq:fourq} and the $1/4$ bound.

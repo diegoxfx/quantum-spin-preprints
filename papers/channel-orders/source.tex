@@ -1,0 +1,158 @@
+\section{A sharp auxiliary bound for secret key}\label{sec:key}
+Alice and Bob observe bits $A,B$ with table
+$(q/2,\delta/2,\delta/2,q/2)$ in lexicographic order, where
+$q\ge1/2$ and $\delta=1-q$. Eve has a channel $\MM$ with classical
+input $(A,B)$. The match and mismatch sectors are orthogonally
+flagged at Eve. On a match, a further flag $i$ of probability $w_i$
+independent of the bit gives two pure signals of overlap $x_i$.
+A common independent factor in each flag is allowed. Eve's
+information on mismatches is arbitrary. We use independent copies of
+this classical--quantum source. For the asymptotic key statement
+there is no preshared secret and abort probability tends to zero.
+Define
+\begin{align*}
+ \gamma&=\sum_i w_i x_i^2,\\
+ C(a,b)&=\begin{cases}
+ (a+b)[1-h_2(a/(a+b))], &a>b,\\
+ 0,&0\le a\le b .
+ \end{cases}
+\end{align*}
+For a finite classical auxiliary $J$ produced from $(A,B)$, write
+$J\preceq_c E$ if its channel is completely dominated in
+\eqref{eq:ln}. This quantifies over all input laws, even though the
+following information is evaluated on the stated symmetric source.
+
+\begin{theorem}\label{th:aux}
+For every $n\ge1$ the infimum over all finite classical auxiliaries
+of the indicated type, including collective channels, is
+\begin{equation}
+ \inf_{J\preceq_c E^n} I(A^n:B^n\mid J)=n C(q\gamma,\delta).
+ \label{eq:aux}
+\end{equation}
+The infimum is attained by a product of ternary channels.
+The secret-key rate with arbitrary authenticated public discussion
+and private coins is at most $C(q\gamma,\delta)$. It is positive
+if and only if $q\gamma>\delta$.
+\end{theorem}
+
+\begin{proof}
+\emph{Attainment.} On a match, reveal the common bit with probability
+\[
+ w=\min\{1-\gamma,(2q-1)/q\},
+\]
+and output an erasure in all other cases. Within each flag
+Theorem~\ref{th:two} allows reveal probability $1-x_i^2$. The direct
+sum of the corresponding signed observables and the always-erase
+choice on mismatches satisfy the same moment bounds on the full
+source. Indeed expectation and second moments are linear in the
+input signal state. Forget the flag and independently erase some
+extra fraction of reveals to obtain $w$. Each reveal has zero
+mutual information conditioned on the value. The erasure branch
+has equal diagonal entries of total weight $q(1-w)$ and equal
+off-diagonal entries of total weight $\delta$. Its weighted
+information is $C(q\gamma,\delta)$, since $q(1-w)=\max(q\gamma,\delta)$.
+An erasure of zero mass contributes zero by continuity.
+
+\emph{Optimality on one copy.} Restrict any admissible auxiliary to
+the two matching inputs. Write its conditional laws as
+$\tau_j(1\pm z_j)$ with $\sum\tau_j=1$ and set
+$z_j=0$ when $\tau_j=0$. Such indices are omitted only from the
+SLD calculation and may carry mismatch mass.
+By Lemma~\ref{lem:at} at $t=1/2$, the sum
+$\sum_j\tau_j(1-z_j^2)$ is at least $\gamma$.
+Indeed the source has orthogonal flags with equal weights under
+both bit values, so \eqref{eq:at} averages the squared overlaps.
+A common factor may be discarded or supplied by a channel.
+The comparison restricts to the two labels by precomposition.
+For the unnormalized table at output $j$, let $Q_j=q\tau_j$ be
+the matching mass, $v_j=Q_j z_j$ its signed imbalance, and $d_j$ the
+mismatch mass. Then
+\[
+ b_j=Q_j-v_j^2/Q_j,\qquad \sum_j b_j\ge q\gamma,\qquad
+ \sum_j d_j=\delta ,
+\]
+where $b_j=0$ if $Q_j=0$.
+
+We claim that each table contributes at least $C(b_j,d_j)$. Drop
+the subscript. It suffices to consider $b>d$, so $Q^2-v^2=Qb>d^2$.
+By transposing this probability table if necessary, which preserves
+mutual information, we may write the mismatching entries as
+$d(1\pm\xi)/2$ with $0\le\xi\le1$. Set $m=Q+d$. For $d>0$
+the derivative in $\xi$ of the
+mass-weighted mutual information in nats is
+\[
+ d\left(\operatorname{atanh}\xi-
+ \operatorname{atanh}\frac{v+d\xi}{m}+
+ \operatorname{atanh}\frac{v-d\xi}{m}\right).
+\]
+It is nonnegative since $m^2-v^2+d^2\xi^2\ge2dm$.
+The minimum is at $\xi=0$. Denote this weighted value in bits by
+$I_*(Q,v,d)$. For $0<d<b$,
+\[
+ (\ln2)\partial_d[I_*(Q,v,d)-C(b,d)]
+ =\ln\frac{(Q+d)(b+d)}{(Q+d)^2-v^2}\le0 .
+\]
+The denominator exceeds the numerator by $dv^2/Q$.
+At $d=b$ the difference is nonnegative. Integrating back and
+using continuity at zero proves the claim. Now $C$ is homogeneous,
+convex and nondecreasing in its first argument. This follows
+by taking the perspective of
+$1-h_2$ extended by zero to the left
+of $1/2$. Summation gives the desired lower bound.
+
+\emph{Collective auxiliaries.}
+The complete comparison tensorizes by replacing one output at a time,
+keeping the other outputs as part of the reference. Thus product
+auxiliaries attain the upper bound. Conversely,
+\[
+ I(A^n:B^n\mid J)\ge\sum_i I(A_i:B_i\mid J,B_{<i}).
+\]
+For fixed $B_{<i}$ feed the other positions with their independent
+law conditional on those labels. These inputs are independent of
+the test ensemble on the current position and reference. Their
+quantum outputs are consequently independent additional factors.
+The collective comparison implies the single-position comparison for
+this conditioned classical channel. Averaging with the independently
+prepared $B_{<i}$ gives $(J,B_{<i})\preceq_c E_i$. This proves
+\eqref{eq:aux}.
+
+\emph{Operational upper bound.}
+Let $T$ be the transcript and $K_A,K_B$ the outputs. For fixed $T$
+the conditional joint distribution of the original bits and $K_A$
+is a valid input ensemble for the product comparison, since the
+protocol acts only on the honest records and private randomness.
+Thus $I(K_A:J^n\mid T)\le I(K_A:E^n\mid T)$ for the product auxiliary.
+A secret, nearly uniform $\ell$-bit key has
+$H(K_A\mid J^n,T)\ge \ell-o(\ell)-o(1)$ by continuity.
+Agreement bounds $H(K_A\mid K_B,T,J^n)$ by $o(\ell)+o(1)$.
+Include private coins in the initial records. Each public message
+is a function of one current record and cannot increase the conditional
+mutual information of the two records given $J^n$ and earlier messages,
+by the chain rule. Thus $\ell-o(\ell)-o(1)\le nC(q\gamma,\delta)$.
+Here an asymptotically negligible abort can be replaced by a fixed
+output. There is no lower bound on a rate with an arbitrarily small
+probability of success implicit in the theorem.
+
+\emph{Positivity.}
+If $0<\delta<q$ retain blocks of length $k$ with constant error
+pattern by announcing the relative XORs to the first bit on both
+sides. The probability of success is $q^k+\delta^k$. On the matched
+branch the pure signals for the root have overlap $\prod_{r=1}^k x_{i_r}$
+given the flags. The public shifts do not change its modulus.
+Their average conditional entropy in bits is at least
+$\gamma^k/(2\ln2)$ since $1-h_2((1+z)/2)\ge z^2/(2\ln2)$.
+We may discard the nonnegative contribution on the other branch.
+Hence the one-way coding theorem \cite{dw} gives a positive rate
+for some finite $k$ if $q\gamma>\delta$, since
+$h_2(\delta^k/(q^k+\delta^k))=O(k(\delta/q)^k)$.
+At $\delta=0$ the same statement follows from a single position,
+and at $q=1/2$ the upper bound is zero.
+\end{proof}
+
+For a single pure overlap, the zero-rate argument uses precisely the
+erasure principle behind the recent threshold results
+\cite{sun,mishra,shi}. Equation~\eqref{eq:aux} also treats the
+positive-rate side and optimizes over the stated class of auxiliary
+channels. The classical auxiliary that attains the bound need not
+be a measurement of Eve. We make no identification of this bound
+with the positive operational rate.

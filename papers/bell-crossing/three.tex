@@ -1,0 +1,88 @@
+\section{A two-dimensional support before the last first visit}
+\label{sec:three}
+We keep the setting of Section~\ref{sec:repeat}, with perfect coherence.
+
+\begin{theorem}\label{thm:three}
+Suppose that on every answering path, just before the last previously
+untouched site acts, another site already has an effect of rank at
+most two. Then $p\le 1-1/\sqrt2$ for exact local answers.
+The order and site identities may be adaptive. The bound applies to
+upper limits along sequences with $F\to1$ under the same restriction.
+Missing visits can be padded by identity operations after the protocol.
+\end{theorem}
+
+\begin{proof}
+Condition on a node with one site fixed, called $B$ after a
+possible relabeling and flag exchange. Use its compressed map
+at this node in $M,S$ throughout the continuation, even if $B$
+later applies a filter $L_B$. In $M,S,R,N$ update the maps of
+$A,C,D$ normally. Let $\tau=\Tr/2$, $w(Z)=\Tr(Z^\dagger Z)/2$ and
+$c=1/\sqrt2$. For any fixed complex two-by-two matrix $W$ define
+\begin{equation}\label{eq:triangle}
+ U=M W S^\dagger,\qquad
+ \mathcal F(W)=\sqrt{w(U)w(R)w(N)}-c\Re\tau(R^\dagger U N).
+\end{equation}
+This is nonnegative by $\norm U_{\rm op}\le\sqrt{2w(U)}$ and
+Cauchy--Schwarz. It is a supermartingale. At each of $A,C,D$
+only two weights change, each linearly in the changing effect,
+and their geometric mean is concave. The cross term is separately
+linear. Actions at $B$ leave the expression unchanged. We may
+therefore multiply it by any positive linear functional of the
+current effect at $B$ with initial value one.
+
+In a positive exact leaf write $L=L_B$ for the final multiplier,
+$H_0=M^\dagger M$ and $D_0=L^{\mathsf T}\bar L$. By
+\eqref{eq:ring} and its proof,
+\begin{align}
+ R&=z M L^{\mathsf T}J,\qquad N=-z S L^{\mathsf T}J,\qquad
+ S^\dagger S=\alpha H_0,\nonumber\\
+ 2h&=|z|^2\alpha\det H_0\,|\det L|^2,\quad \alpha>0 . \label{eq:tleaf}
+\end{align}
+The proportionality follows by undoing the common congruence
+in the two fully terminal matrices. For $W>0$ of determinant
+one the square root and the negative of the unweighted cross term
+in \eqref{eq:triangle} are each at least $2h/|\det L|$.
+For the first use $w(Z)\ge|\det Z|$ on the three square matrices.
+For the second use
+$-\tau(R^\dagger U N)=\alpha |z|^2\tau(D_0 H_0 W H_0)$
+and the arithmetic-geometric mean bound on the two eigenvalues.
+The functional $\tau(D_0)$ on the effect at $B$, obtained by
+the fixed congruence of Section~\ref{sec:opposite}, dominates
+$|\det L|$. Thus at the conditioning node
+\begin{equation}\label{eq:tri0}
+                  2(1+c)\E h\le \mathcal F(W).
+\end{equation}
+Here and below $h$ is zero on unanswered paths, and expectations
+within a continuation are conditional.
+
+If another site has zero cross block at this node, the cross term
+vanishes. For the current $H_0=M^\dagger M$, $K_0=S^\dagger S$
+choose the positive solution of
+$W K_0 W=\sqrt{\det H_0\det K_0}\,H_0^{-1}$.
+It exists by taking a positive square root after congruence
+by $K_0^{1/2}$ and has determinant one. Then
+$w(U)=\sqrt{\det H_0\det K_0}\le w(M)w(S)$.
+Missing diagonal ranks preclude success altogether. Hence
+\begin{equation}\label{eq:trimissing}
+          2(1+c)\E h\le\sqrt{P_0 P_1}.
+\end{equation}
+Stop before the last first visit, choosing the earlier site from
+the history when there is more than one. A history that lacks such a
+site cannot lead to an answer. Averaging \eqref{eq:trimissing} proves
+the bound since $\sqrt{P_0P_1}$ is a supermartingale.
+
+For limits keep the site identities, the effects at this stopping node,
+the terminal maps and the answer bit. Apply the compactness and
+support argument of Section~\ref{sec:repeat}. With the frozen map
+taken to be a four-row positive square root before compression,
+\eqref{eq:triangle} works for every four-by-four $W$. Multiply it
+by any positive linear functional of the frozen site's later effect.
+The conditional inequalities pass to the weak limit by testing
+against continuous nonnegative functions of the recorded past.
+Take a countable dense set of parameters and then use continuity.
+Rank at most two at the recorded site is a closed condition on
+answering paths. Thus after conditioning in the limit we may
+compress that map and extend a two-dimensional test $W$ by zero.
+The preceding argument applies without choosing a site using
+future information.
+\end{proof}

@@ -1,0 +1,227 @@
+\input{header}
+\begin{abstract}
+We give a reproducible verification of the two-qutrit input used in
+several companion papers. The construction and rational witness are
+due to Islam Faisal. We rebuild the symmetry blocks without using the
+author's verification software, test their positivity exactly, transfer
+the witness to our rational input and give the argument for all finite
+tensor powers. The operational step treats private local records and
+public communication explicitly. This supplement documents one
+certificate. It makes no optimality claim about the Werner boundary.
+\end{abstract}
+
+\section{Statement and dependencies}
+For the swap $F$ on $\C^3\otimes\C^3$, write
+$p(\rho)=-\Tr F\rho$. Transposition is in the computational basis.
+Throughout, public discussion is authenticated, local laboratories
+are trusted and the adversary can hold a purification.
+\begin{theorem}\label{th:seed}
+The state
+\[
+ \rho_*=\frac{1579I-543F}{12582},\qquad p_*=\frac{25}{2097},
+\]
+has negative partial transpose (NPT) and $K_D(\rho_*)=E_D(\rho_*)=0$.
+Here $K_D$ denotes distillable secret key and $E_D$ distillable
+entanglement under local operations and public classical communication
+(LOCC). Both zero-rate statements extend to every fixed state prepared
+from finitely many copies by LOCC, including a heralded state of strictly
+positive success probability.
+\end{theorem}
+This is a verification and specialization of Faisal's
+construction \cite[Theorem 2(c), Lemmas 1--3 and Proposition 6]{f}.
+Section~\ref{sec:check} specifies the external data and deterministic
+finite computation used here. Sections~\ref{sec:powers}--\ref{sec:key}
+give the analytic implications. The operational argument also draws on
+the public transcript model and product-effect proof of \cite{oa}.
+No assumption about a tensor asymptotic spectrum is involved.
+
+\section{Maps, data and conventions}\label{sec:check}
+Write $C=L\otimes M$ for the product of two completely positive (CP)
+maps and $J$ for its input-first Choi matrix,
+$J_{ij}=C(\ket i\bra j)$. With $u$ a real bipartite vector on the
+input, $V=u\otimes I_9$ and $Q$ Hermitian, the tests are
+\begin{equation}\label{eq:test}
+ J+Q\succeq0,\qquad J-Q\succeq0,\qquad Q^{\Gamma_{\rm in}}\succeq0,
+ \qquad (J-Q)V=0 .
+\end{equation}
+Here $\Gamma_{\rm in}$ transposes the entire input, leaving both
+outputs untouched. We will use $R=C(\proj u)$.
+The first step uses the stronger Werner state in the data file.
+Section~\ref{sec:convert} converts the entire witness.
+
+The local input is the direct sum of two copies of
+$\operatorname{Sym}^m(\C^3)$ at each $m=80,17,8,6$, of total dimension
+$7130$. Each local map discards inter-sector coherences. In a matched
+pair the two maps are, in one order or the other according to the flag,
+\[
+ D(X)=b\Tr(X)I+A(X),\qquad
+ T_g(X)=g\big(a\Tr(X)I-A(X)^{\pt}\big)
+\]
+up to the positive rescaling below. Here $A$ is one-site reduction.
+The parameters are the exact decimals of Table II of \cite{f}, checked
+against the file in \texttt{output.py}. We have $b,g>0$, $a>1$.
+The Choi matrix of $A$ is positive and that of $X\mapsto A(X)^{\pt}$
+is a compression of a swap, hence bounded above by $I$. Both local Choi
+matrices are positive definite. Trace preservation is unnecessary.
+
+In the orthonormal occupation basis $u$ is the sum of equal occupation
+pairs in each matched sector, with amplitude $c$ per pair. The table
+uses $c^2=376/1107$ at degree 80 and $1/16$ elsewhere. The file uses
+$c=376/1107$ and $1/4$ respectively, multiplying Alice's maps at
+degree 80 by $1107/376$. This is the input congruence by
+$\sqrt{1107/376}\,I$ on that direct summand of Alice and the identity
+elsewhere, with inverse action on $u$. The same real diagonal
+congruence on $J,Q$ preserves \eqref{eq:test}. We work directly with
+the file's real $u$.
+
+\subsection{Block construction}
+$Q$ is supported on the sum of eight matched sector pairs, including
+their off-diagonal couplings. $J$ is diagonal in the sector pair, so
+outside this sum the first two tests reduce to positivity of $J$.
+For each pair let $x$ denote the input of the transposed reduction
+and $y$ that of the direct reduction. By covariance and conjugation
+of the input in the Choi convention they carry symmetric powers of
+the defining and conjugate representations of $U(3)$, respectively.
+Both outputs carry the defining representation. The unnormalized sum
+of words of occupation $r$ corresponds to $(m!/r!)x^r$, with
+$r!=\prod_i r_i!$. Distinct monomials are orthogonal and the squared
+physical norm of $x^r y^s$ is $r!s!/(m!)^2$. The unweighted equal-pair
+vector is $h^m$ with $h=x\cdot y$.
+
+In Fischer norm, omitting the denominator, multiplication by $h$ has
+adjoint $\Delta=\sum_i\partial_{x_i}\partial_{y_i}$. Splitting off
+its range recursively gives the orthogonal decomposition
+$\bigoplus_{l=0}^m h^{m-l}H_l$, with $H_l=\ker\Delta$ in bidegree
+$(l,l)$. Injectivity of multiplication gives
+$\dim H_l=\binom{l+2}2^2-\binom{l+1}2^2=(l+1)^3$. For $f\in H_l$,
+$\Delta h^r f=r(2l+r+2)h^{r-1}f$ by differentiation, so the physical
+Gram matrix on level $l$ is the Fischer Gram matrix on $H_l$ times
+\[
+ \frac{(m-l)!(m+l+2)!}{(2l+2)!(m!)^2}.
+\]
+
+Including the two outputs, we find highest vectors by simultaneous
+kernels of $\Delta$ and the raising operators $E_{01},E_{12}$.
+Here $E_{ij}$ acts by $x_i\partial_{x_j}-y_j\partial_{y_i}$ and the
+two output actions. The candidates are dominant weights
+$w=(l,0,-l)+e_i+e_j$. Completeness is checked independently of this
+choice. At every level $0\le l\le80$ we check weights, independence,
+raising and contraction equations, and that multiplicities times
+the Weyl dimensions
+\[
+ (w_1-w_2+1)(w_2-w_3+1)(w_1-w_3+2)/2
+\]
+sum to $9(l+1)^3$. Complete reducibility then exhausts each level.
+Schur's lemma reduces positivity to the forms on these highest vectors,
+without orthonormalization. Their ranks count with Weyl multiplicity.
+
+For clarity, let $P$ contain the coordinates of the highest columns
+on the first independent rows in the data convention. These are
+obtained by multinomial expansion of $h^{m-l}$ and conversion to word
+sums. Keys are ordered by pair, decreasing Alice and Bob occupations
+and then increasing output indices. For fixed outputs and weight the
+two occupations change by the same increment, including when $x,y$
+are interchanged. Right multiplication of the columns by $P^{-1}$
+gives the canonical pivot basis. Thus the file form becomes
+$P^{\pt}F_{\rm file}P$. If $W$ contains the same rows after applying
+$J$, its form is $G P^{-1}W$, with $G$ the physical Gram matrix.
+In addition to the scalar trace term on the diagonal, the output
+transition $j\to i$ acts on the occupation by the reduction coefficient
+times $E_{ji}/m$ for transposed reduction or $E_{ij}/m$ for direct
+reduction, here using ordinary one-particle matrix units on the
+physical input. This follows by symmetrizing the swap or the
+unnormalized maximally entangled projector over the $m$ input sites.
+The sum of single-site matrix units acts by monomial differentiation.
+
+To test the columns in \eqref{eq:test} it suffices to take output
+vectors $\ket{00}$ and $\ket{01}-\ket{10}$. The input $u$ is invariant,
+and these vectors generate the two irreducible output summands.
+The second squared norm is two, which accounts for the factor in
+recovering the antisymmetric eigenvalue.
+
+\subsection{Transpose and exact decisions}
+We use $Q^{\Gamma_{\rm in}}=(Q^{\Gamma_{\rm out}})^{\pt}$.
+Transposing the outputs replaces their defining representations by
+conjugates. To form highest vectors for this action, interchange $x,y$
+and reverse the three labels in both inputs and both outputs.
+This realizes duality followed by reversal, taking simple raising
+operators to the opposite-index simple raising operators up to sign.
+For a bra term with output $o$ and a ket term with output $p$, evaluate
+the original form with outputs $p,o$ in that order, preserving their
+input monomials. This transposes the physical output indices before
+compression.
+
+The resulting terms are expanded in descendants generated by
+$E_{10},E_{20},E_{21}$ and checked monomial by monomial. For lowering
+words $U,W$ on copies of the same type, the multiplier of the
+highest-vector form is $\la Uv,Wv\ra/\la v,v\ra$ on any nonzero highest
+vector $v$ of that type. Indeed, identify the copies by intertwiners
+and apply Schur's lemma on a single copy. Unlike types have zero pairing.
+The factors $h^{m-l}$ are invariant. Input levels absent on either side
+of the support stay absent under output transpose because their
+projections act only on the input.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Form & Tested blocks & Dimension tested & Rank there\\
+\midrule
+$J+Q$ & 139 & 24\,779\,268 & 24\,779\,268\\
+$J-Q$ & 139 & 24\,779\,268 & 24\,779\,259\\
+$Q^{\Gamma_{\rm out}}$ & 145 & 27\,588\,150 & 23\,479\,812\\
+\bottomrule
+\end{tabular}
+\end{center}
+Of the $457\,532\,100$ total dimensions, the respective untested
+complements have forms $J,J,0$. The computation checks zero residual
+in all nine columns by the two generators above, and equality of trace
+and Hilbert--Schmidt norm before and after partial transpose.
+On each of the 423 real symmetric forms $M$ we require nonnegative
+Schur pivots with zero residual at zero rank, and independently
+nonnegative coefficients of $\det(xI+M)$. A negative eigenvalue would
+give a positive root, and nonnegative eigenvalues give nonnegative
+coefficients. The multiplicity of zero must match the Schur nullity.
+These decisions share one block reconstruction. A separate dense
+control at degree one with both flags compares 92 entries each for
+$J$ and a transposed test form against matrices of order 162.
+
+\section{Output and conversion}\label{sec:convert}
+In each matched sector let $(\alpha,\beta)$ be the trace and reduction
+coefficients of the direct map and $(\gamma,\delta)$ those of the
+transposed map, including all signs and scales. Let $N$ count
+occupations $(r,s,m-r-s)$. The two reductions with one transpose on
+the equal-pair vector give $h_0I+k_0F$ by invariance. Entry
+$(01,01)$ counts occupations and $(01,10)$ counts one-particle
+transfers with amplitude $\sqrt{r(s+1)}$ in orthonormal coordinates.
+Thus $h_0=\sum rs/m^2$ and $k_0=\sum r(s+1)/m^2$. Single reductions
+of the sector identity give $(N/3)I$ by invariance and trace.
+Summing over sectors gives $R=A_0I-B_0F$ with
+\[
+ A_0=\sum c^2\big[N\alpha\gamma+N(\alpha\delta+\beta\gamma)/3
+          +\beta\delta h_0\big],\qquad
+ B_0=-\sum c^2\beta\delta k_0 .
+\]
+This direct count agrees with the output ratio from the block test.
+We get $A_0>B_0>0$ and, writing $t=B_0/A_0$,
+\[
+ p_{\rm data}=\frac{3t-1}{3-t}
+ =\frac{3927694585083792264825400974510756085913089557}
+ {329451071250677375490023797076467731742260731329}
+ >\frac{25}{2097}.
+\]
+Depolarize Alice by $D_s(X)=sX+(1-s)\Tr(X)I/3$ with
+$s=(p_*+1/3)/(p_{\rm data}+1/3)$. The replacement term gives $I/9$
+after normalization, since Bob's marginal is maximally mixed.
+Consequently the normalized output is exactly $\rho_*$ by affinity
+and injectivity of $p$ on the Werner line.
+For $\Lambda=D_s\otimes\mathrm{id}$, replace $C,J,Q$ by
+$\Lambda C,(\mathrm{id}\otimes\Lambda)J,(\mathrm{id}\otimes\Lambda)Q$.
+The three inequalities survive by complete positivity and commutation
+with input transpose. Applying $\Lambda$ to every block of the column
+identity preserves it as well. We use the converted symbols below,
+so $R/\Tr R=\rho_*$. With $\Omega_3=\sum_i\ket{ii}$,
+$\rho_*^{\Gamma_B}=(1579I-543\proj{\Omega_3})/12582$ has eigenvalue
+$-25/6291$ on $\Omega_3$.
+
+\input{operational}
+\end{document}

@@ -1,0 +1,47 @@
+\subsection{An unbalanced edge and a compatible return}
+One can drop balance of $AD$ in another exact case. Use the same
+stop, turn and continuation as in Theorem~\ref{th:balanced}.
+Keep all the definitions in its proof, except that
+$B=KK^\dagger$ at the stop may now be any positive matrix of trace
+two. In this subsection $B$ in a matrix expression denotes this
+matrix, and the fixed laboratory enters only through the earlier
+definitions. Suppose $U=u_0 O$ for a scalar $u_0$ and a unitary $O$.
+This says that the two singular values of the normalized overlap at
+$A$ are equal. Define
+\[
+ C_*=O B O^\dagger,\quad
+ u=\Tr(\Gamma^{-1/2} C_*\Gamma^{-1/2}B_*),\qquad
+ v=\Tr(H_{C0}H_{D0}^{\mathsf T}).
+\]
+Then
+\begin{equation}\label{eq:compat}
+ 16\E(h\mid\text{stop})\le 4r\sqrt{\det\Gamma}\frac{uv}{u+v}
+                      \le 2r\sqrt{\det\Gamma\,uv}.
+\end{equation}
+In particular the $1/4$ upper bound follows if
+$2\det(\Gamma)u\le\Tr\Gamma\,\Tr B_*$ on the contributing
+histories. This includes $B_*$ proportional to $\Gamma$.
+It also includes $B=I$ and $B_*$ scalar with arbitrary $H$.
+If $U=0$ any unitary $O$ may be chosen at the stop.
+
+Indeed $F$ now has $\Tr(W B W^\dagger)$ instead of $\norm W^2$,
+with $VV^\dagger\preceq B$. Put $H_c=c^2 C_*+G-c(N+N^\dagger)$.
+The scalar choice $Z=Q,\ W=cI$ costs $\Tr H_c$ and by
+\eqref{eq:balscal} this is at least $2\lambda b(1+c)^2$.
+For $Z=RQ,\ W=c O^\dagger R O$ one has $U W=c R U$, so the
+cost equals $\Tr(R^2 H_c)$. The trace bound \eqref{eq:baltrace}
+makes it at least $2\lambda g\eta(1+c)^2/b$.
+Adding $g$ times the first inequality to the second gives
+\[
+ \Tr(R H_c)\ge\lambda g(1+c)^2(\eta/b+b)
+              \ge 2\lambda g(1+c)^2\sqrt\eta .
+\]
+After multiplication by $t$ the left side is
+$c^2\Tr(P^\dagger P C_*)+\norm T_F^2-2c\Re\Tr(P^\dagger T D^\dagger)$,
+where $D=UV$. This is nonnegative for all outcomes because
+$DD^\dagger\preceq C_*$. Summing over $C$ and choosing $c=v/u$
+proves \eqref{eq:compat}. More generally the same proof works if
+$U=(UU^\dagger)^{1/2}O$ with $O$ unitary, the matrices $R$ on
+contributing outcomes commute with $UU^\dagger$, and
+$DD^\dagger\preceq C_*$. In fact these conditions give the same
+identity $U W=c R U$ and the required nonnegativity.

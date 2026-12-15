@@ -1,0 +1,206 @@
+\section{The measured source and the role of two-way discussion}
+The observable $Z_L=Y_1Y_2$ commutes with $H^2$ and anticommutes with
+$H$. On a sector $|H|=\lambda>0$ set $X_L=H/\lambda$.
+On the zero sector use $X_L=Z_1Z_3$. In each sector these are
+anticommuting involutions. A basis of one $Z_L$ eigenspace and its
+image under $X_L$ identify the sector with a qubit and a multiplicity
+space. This identification can be joint across the labs. It is used
+only for the proof. No application of $X_L$ as a gate is required.
+Within each sector the Gibbs state is a qubit of the form
+$(I+zX_L)/2$ times a maximally mixed multiplicity state, for
+$z=x,u,0$ on $Q,P,D_0$, respectively.
+
+In a purification, Eve can distinguish these three flags because
+they commute with the readout and the state is block diagonal.
+The measurement of $Z_L$ gives a fair Alice bit. Bob's complement
+relative to Alice is determined by the flag. Conditional on the flag,
+Eve's two normalized bit states are pure states of overlap $z$ tensored
+with a common independent state. Indeed, purify the logical qubit in
+its $X_L$ basis. The two normalized conditional vectors are
+$\sqrt{(1+z)/2}\ket0\pm\sqrt{(1-z)/2}\ket1$. Any other purification
+gives the same description up to an isometry.
+
+\subsection{An exact information bound for classical measurements of Eve}
+Define $I_{\rm cl}$ as the infimum of $I(A:B\mid U)$ over measurements
+of Eve's system with classical output $U$, where $A,B$ now denote
+the two bits. This is a bound on $\pa$ by Section~\ref{sec:binary}.
+Classical processing of the measurement outcome is already included.
+It is important to distinguish this quantity from the operational key
+rate \cite{bound}.
+
+\begin{theorem}\label{th:intrinsic}
+For the source above with $q\ge1/2$ let $f=qx$, $\delta=1-q$ and
+$w=\sqrt{q^2-f^2}$. If $f\le\delta$, then $I_{\rm cl}=0$. Otherwise
+\begin{equation}
+ I_{\rm cl}
+ = 2h_2((1+w)/2)-h_2(q)-q h_2((1+w/q)/2)-\delta.                       \label{eq:hel}
+\end{equation}
+For $n$ independent copies the infimum with an arbitrary collective
+classical-output measurement is $n I_{\rm cl}$.
+\end{theorem}
+
+\begin{proof}
+On the matching sector Eve can obtain a symmetric bit estimate of
+correlation $\sqrt{1-x^2}$ by measuring the two displayed pure states
+in the sum and difference basis. On a mismatch she outputs a fair coin.
+The resulting two conditional tables are related by complementing
+both bits, with matching mass $q$, matching imbalance $\pm w$ and
+zero mismatch imbalance. This yields \eqref{eq:hel}. If $f\le\delta$,
+degrade the estimate to correlation $\sqrt{1-(\delta/q)^2}$ instead.
+Both tables then factorize.
+
+Here is a lower bound for any measurement. For an arbitrary normalized
+binary table with entries $(a,b,c,e)$ as in Theorem~\ref{th:binary},
+temporarily write $q=a+b$, $\delta=c+e$, $f=2\sqrt{ab}$ and
+$w=|a-b|$. Let $J(q,f)$ be the right side of \eqref{eq:hel} for
+$f>\delta$ and zero otherwise, on $0\le f\le q\le1$.
+The mutual information of the table is at least $J(q,f)$.
+To see this for $f>\delta$, set $\xi=|c-e|/\delta$ and use nats.
+Differentiating the information with respect to $\xi$ gives
+\[
+ \delta\{\operatorname{atanh}\xi-
+   \operatorname{atanh}(w+\delta\xi)+\operatorname{atanh}(w-\delta\xi)\}.
+\]
+This is nonnegative because $1-w^2+\delta^2\xi^2\ge2\delta$.
+The minimum is thus attained at $\xi=0$.
+
+We verify joint convexity. In the open region $\delta<f<q<1$ put
+$L=2\operatorname{atanh}w-\operatorname{atanh}(w/q)>0$.
+In $(q,w)$ coordinates the first derivatives of $(\ln2)J$ are
+$\ln(f/\delta)$ and $-L$. In $(q,f)$ coordinates its Hessian,
+expressed as a quadratic form in the independent differentials
+$\dd q,\dd w=(q\,\dd q-f\,\dd f)/w$, is
+\[
+ \begin{pmatrix}
+ q/f^2+1/\delta &-w/f^2\\
+ -w/f^2&q/f^2-2/(1-w^2)
+ \end{pmatrix}
+ +\frac{L}{w f^2}
+ \begin{pmatrix}w^2&-wq\\-wq&q^2\end{pmatrix}.
+\]
+The first diagonal element is positive. The determinant equals
+\[
+ \frac{q-(2-q)w^2}{w\delta f^2(1-w^2)}(L-\tanh L)\ge0,
+ \qquad
+ \tanh L=\frac{w(f^2-\delta^2)}{q-(2-q)w^2}.
+\]
+The prefactor is positive since $w^2\le q^2$ and $0<q<1$.
+At $f=\delta$ the value and first derivatives vanish away from
+the endpoints. Extension by zero and continuity on the triangle
+give convexity. The function is nondecreasing in $f$ since
+$\partial_f((\ln 2)J)=Lf/w$ in the open region.
+
+For a measurement on Eve, the average conditional $q$ is the initial
+$q$ and the average of $2\sqrt{ab}$ is at least $qx$ by fidelity
+monotonicity, also immediate from the Cauchy--Schwarz inequality for
+each effect. Jensen's inequality proves the single-copy claim.
+Finally
+\[
+ I(A^n:B^n\mid U)\ \ge\ \sum_i I(A_i:B_i\mid U,B_{<i}).
+\]
+On independent copies $(U,B_{<i})$ is the output of a measurement
+on the single Eve system $E_i$ with independent ancillary systems
+prepared along with their classical labels. Each term is therefore
+at least $I_{\rm cl}$. Product measurements attain equality.
+\end{proof}
+
+\subsection{Pair comparisons}
+Write $d(z)=1-h_2((1+z)/2)$. Pair independent positions and announce
+the XOR of the two Alice bits and the XOR of the two Bob bits.
+Keep the first bit on each side when the two reports coincide.
+Regroup the retained positions and repeat. After $j$ rounds set
+\[
+ n=2^j,\quad q_n=\frac{q^n}{q^n+(1-q)^n},\quad e_n=1-q_n,\quad
+ Y_n=\frac{2q-1}{n(2q_n-1)} .
+\]
+At $q=1/2$ the continuous value of $Y_n$ is $1/n^2$.
+\begin{prop}\label{prop:rate}
+A lower bound in bits per input is the positive part of
+\begin{equation}
+ R_n=Y_n\{q_n d(x^n)+e_n v^n d(u^n)-h_2(e_n)\}.                        \label{eq:Y}
+\end{equation}
+\end{prop}
+\begin{proof}
+At each pairing the retention probability is $q_n^2+e_n^2$ and
+the next agreement probability is $q_n^2/(q_n^2+e_n^2)$. The factors
+$(q_n^2+e_n^2)/2$ telescope to $Y_n$. Pairing the survivors between
+rounds matters for this yield. Conditional on survival, all original
+error flags of a block coincide. Public parities give each Alice bit
+as the root bit plus a known shift. They reveal no root bias.
+Eve's overlap for the two root alternatives is $x^n$ for a matched
+block and $u^n$ for an all-$P$ block. Any zero sector gives zero
+overlap. For two equiprobable pure states of overlap $w$ the average
+has nonzero eigenvalues $(1\pm w)/2$, hence the bit's conditional
+entropy is $d(w)$. The one-way theorem of \cite{dw} now gives
+\eqref{eq:Y}. For fixed $n$ the independent successes can be retained
+up to quotas just below their means, with abort probability tending
+to zero by the law of large numbers.
+\end{proof}
+
+Optionally Alice flips each surviving root privately with probability
+$(1-z)/2$, $0\le z\le1$. The information with Bob becomes
+$d((2q_n-1)z)$. For a flag with overlap $w$ the Holevo information
+with Eve becomes
+\[
+ \chi(w,z)=d(\sqrt{w^2+(1-w^2)z^2})-d(w).
+\]
+This follows from the two eigenvalues of the biased binary mixture.
+Subtract the average with weights $q_n,e_n v^n,e_n(1-v^n)$ at
+$w=x^n,u^n,0$ respectively and multiply by $Y_n$.
+
+\begin{theorem}\label{th:xor}
+Let $1/2\le q<1$. In a first stage each public message is an XOR of
+two of the sender's original bits. The sender, pair and stopping rule
+may depend on the previous public messages and independent public
+randomness. A second stage allows any one-way classical protocol, in
+either direction fixed by the public history, with private coins.
+Positive key is possible in this class exactly when
+\begin{equation}
+ \mathcal B=\frac{q x^2}{1-q}>1.                                       \label{eq:threshold}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Sufficiency follows from \eqref{eq:Y}, since $d(z)\ge z^2/(2\ln2)$
+and for fixed $q>1/2$, $h_2(e_n)=O(n((1-q)/q)^n)$.
+The sufficient overlap criterion is consistent with
+\cite[Eq.~(29)]{ph}. Compare the repetition-code results
+\cite[Eq.~(25)]{bae} and \cite[Theorems~1--2]{st}.
+
+For necessity suppose $\mathcal B\le1$ and put $R=q/(1-q)$.
+Eve knows the complete error word. On an edge announced by only one
+lab she can reconstruct the other lab's parity. Reveal all those
+parities at the end of the first stage. This helps the labs and gives
+Eve no additional information. Conditional on the public coins and
+the augmented transcript, the graph of comparisons is fixed.
+There are no constraints in addition to its labeled edges, since all
+adaptive decisions were made from the public history. Each connected
+component leaves one unbiased Alice root and one Bob root. The two
+possible error patterns on a component are complementary, and
+different components are conditionally independent.
+
+On a component of size $m$, let the more probable pattern have
+$j\ge m/2$ matches and posterior probability $P$. The prior Alice
+word was fair independently of the errors, so
+$P/(1-P)=R^{2j-m}$. Relabel the Bob root for the more probable
+pattern. The resulting bit channel has correlation $2P-1$.
+On that pattern Eve's pure-state overlap, conditional on her flags,
+is at most $x^j$. The two alternatives are equiprobable and she
+can estimate the Alice root symmetrically with correlation at least
+$\sqrt{1-x^{2j}}$. On the other pattern output a fair coin. Since
+$x^{2j}\le R^{-j}\le(1-P)/P$, the average correlation is at least
+\[
+ P\sqrt{1-(1-P)/P}=\sqrt{P(2P-1)}\ge2P-1 .
+\]
+Randomization now simulates the Bob channel from the Alice root.
+The reverse direction follows by using the error pattern to translate
+the bit labels. Taking these simulations independently across components
+reproduces the receiver's full conditional distribution given the
+sender, including any fresh independent coins. Eve can therefore run
+the receiver's algorithm after all one-way messages, matching its
+success probability. Agreement and secrecy preclude positive rate.
+\end{proof}
+This direct simulation proof uses only the comparison graph and binary
+state discrimination. We next extend the result to arbitrary functions
+and private preprocessing.
+
+\input{converse}

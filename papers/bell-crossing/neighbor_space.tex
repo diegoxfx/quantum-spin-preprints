@@ -1,0 +1,146 @@
+\subsection{How distinguishable must the other laboratories be?}
+Let $\alpha=901/[250(10+4\sqrt2)]$ and $\beta=1-1/\sqrt2$.
+The remaining results in this section concern exact finite trees
+with finitely many outcomes. Before a three-and-one split at a
+site with zero cross block, the other three cross blocks need
+not vanish. Put $P=(P_0+P_1)/2$ and write
+\[
+ L_j=\norm{\sqrt{\rho_{j0}}\sqrt{\rho_{j1}}}_1,\qquad
+ \rho_{js}=\Tr_{\ne j}\proj{m_s},
+\]
+where $m_s=K u_s$ are the two matching vectors at this node.
+Thus $L_j/\sqrt{P_0P_1}$ is the root fidelity of the normalized
+local states at $j$ when both weights are positive. In particular
+$0\le L_j\le\sqrt{P_0P_1}\le P$.
+
+\begin{prop}\label{prop:eraseother}
+For such a split at $i$ the conditional exact success weight satisfies
+\[
+ H\le \alpha\big(P+\min_{j\ne i}L_j\big).
+\]
+\end{prop}
+\begin{proof}
+Fix another site $j$. Write $A,B$ for its two local blocks.
+With the other sites held fixed, let $G_0,G_1$ be the two
+positive semidefinite reduced matrices on the data at $j$
+before applying these blocks. Then $\rho_{j0}=A G_0 A^\dagger$
+and $\rho_{j1}=B G_1 B^\dagger$. By polar decomposition
+$L_j=\norm{\sqrt{G_0}X_j\sqrt{G_1}}_1$, $X_j=A^\dagger B$.
+
+Enlarge the accumulated effect at $j$ to a block diagonal effect
+by adding a positive matrix with off-diagonal block $-X_j$.
+The least possible increase of $P$, interpreted as an infimum,
+is $L_j$. Indeed after congruence by the two square roots of
+$G_s$ the increase is half the sum of the diagonal traces, at
+least the trace norm of the off-diagonal block by factorization
+and Cauchy--Schwarz. For an off-diagonal block $U\Sigma V^\dagger$
+in singular value form, diagonal blocks $U\Sigma U^\dagger$ and
+$V\Sigma V^\dagger$ attain it. Undo the congruence. For singular
+$G_s$ use $G_s+\epsilon I$ and take the limit, since the costs
+with $G_s$ are bounded above by the perturbed ones.
+
+With this larger local effect the next split at $i$ is unchanged.
+On the surviving child the original map at $j$ can be recovered
+by a local contraction, completed by an abstention. Indeed, if
+$K_j^\dagger K_j\preceq \widetilde K_j^\dagger\widetilde K_j$,
+the map sending $\widetilde K_j x$ to $K_j x$ is a well-defined
+contraction on its range. Thus the original success weight can
+be retained. Apply the conditional proof of Theorem~\ref{th:31}
+to the enlarged node and let the cost decrease to the infimum.
+All estimates are homogeneous in the local effects, so an
+enlargement can first be scaled down to a physical filter.
+\end{proof}
+
+\subsection{Two adjacent laboratories confined to four dimensions}
+Take any two designated neighbors in the conversion task. They
+use only unitaries and projective measurements within the four
+local input dimensions, as in Theorem~\ref{th:projective}. The other
+two are unrestricted. A proper measurement has at least two
+nonzero projectors. Ignore deterministic unitary steps when locating
+each designated site's first proper measurement.
+
+\begin{theorem}\label{th:neighbor_space}
+Let $w_E$ be the physical probability of reaching the earlier of
+these two first measurements with a split other than two and two.
+Let $w_R$ be the probability of reaching the later first measurement
+with all of the following properties, assessed before its outcome.
+\begin{enumerate}
+\item The earlier split was two and two. The later split is three and one.
+\item Both unrestricted sites still have accumulated rank at least three.
+\item At each of the three sites other than the later one,
+$L_j/P>1/(4\alpha)-1=0.08607\ldots$.
+\end{enumerate}
+Histories of zero physical weight need not be counted. Then
+\[
+ p\le \tfrac14-(\tfrac14-\alpha)w_E+(\beta-\tfrac14)w_R.
+\]
+Moreover, if $p>1/4$, successes of probability at least $p-1/4$
+pass through the histories counted by $w_R$ and also have the
+following property. The later site, after its three-and-one split,
+makes a two-and-two measurement on an image of dimension three.
+Both outcomes can lead to positive successes and their two
+accumulated cross blocks have different determinant phases.
+\end{theorem}
+
+Thus $p=0.28$ would require $w_R\ge0.6994$. In particular the
+sharp value is $1/4$ if subsequent projectors at the designated
+sites always preserve the current image subspace, rotated along
+with any applied unitary. In that model a three-dimensional image
+cannot give two outcomes of rank two. The flag protocol stays
+within this class. The theorem leaves open unrestricted reuse of
+the four-dimensional space by both neighbors.
+
+\begin{proof}
+When a designated site has not yet measured, its effect is identity.
+Consequently $C=0$ and the physical density is $P$ at both first
+measurements just before observing the outcome. A path with no
+proper measurement at one of these sites cannot contribute positive
+success, since the terminal accumulated maps have rank two by
+Section~\ref{sec:repeat}. Here any discarded systems are retained
+as local environments.
+
+At the earlier measurement, any proper split other than two and
+two includes a one-dimensional projector. Read that projector
+against its complement first, then refine the complement.
+Its rank-one outcome cannot contribute, and the other designated
+site still has zero cross block. Thus Theorem~\ref{th:31} gives
+$\alpha P$ as a conditional bound. Otherwise the earlier site
+is fixed from its first outcome onwards on every positive success.
+
+At the later first measurement a two-and-two split gives the quarter
+by \eqref{eq:binpred}. A split into two, one and one has at most one
+viable outcome, hence a predictable determinant phase and the same
+bound. Four rank-one outcomes cannot contribute. For a three-and-one
+split the quarter follows from Proposition~\ref{prop:after} if another
+site besides the earlier one is already fixed, or from
+Proposition~\ref{prop:eraseother} if the third condition fails.
+A rank below two precludes success. On the remaining histories
+\eqref{eq:trimissing} bounds the contribution by $\beta P$.
+These are disjoint stopping alternatives. Terminations before the
+relevant measurement contribute zero. Averaging proves the inequality.
+
+It remains to isolate successful paths within the last alternative.
+There the later site's rank-three outcome is its only viable one.
+Postpone this local map and all further turns at that site with
+a unique viable outcome as in Theorem~\ref{th:projective}.
+Here viability means admitting some positive success. Stop just
+before the first turn there with two viable outcomes, or before
+executing the postponed composition at the end. All other sites
+act on the simulated history, with the earlier site still fixed
+on contributing histories. At the chosen turn the later site is
+untouched in the simulation. Its instrument consists of the
+composed viable maps and an abstention completion.
+
+A turn with two viable outcomes must use projectors of ranks two
+and two, with both accumulated ranks two. If their determinant
+phases agree, \eqref{eq:binpred} applies. If the entering image has
+dimension two, both viable effects have the same support, so
+their phases necessarily agree by \eqref{eq:ring} and
+$X_i=H_{i0}T_i$. A sole final execution also has a predictable
+phase. The only cases left have entering dimension three and two
+different determinant phases. Count zero successes at these
+exceptional stops. All other stops pay at most one quarter of
+their $P$ weight. Since $P$ is a martingale and the simulated
+success products are unchanged, the successes outside the stated
+exceptional paths have total probability at most $1/4$.
+\end{proof}

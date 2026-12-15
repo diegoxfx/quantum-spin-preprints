@@ -1,0 +1,117 @@
+\section{A local dimension requirement for an improvement}\label{sec:projective}
+The number of turns alone does not describe what a site must
+be able to do. Here we study finite trees with finitely many
+outcomes per turn. Use the same resource as in
+Section~\ref{sec:forecast}. In conversion, consider a laboratory
+that uses arbitrary unitaries and projective measurements within
+its four-dimensional local input space. The projectors can change
+at every turn, conditional on all preceding classical results.
+There is no extra quantum space at this laboratory.
+
+\begin{theorem}\label{th:projective}
+If two opposite laboratories operate this way, with unrestricted
+local instruments at the other two, the sharp probability of
+exact conversion is $1/4$, also for limits of fidelity tending to
+one. All four sites can act repeatedly.
+
+More generally, in any finite exact conversion tree, consider at
+each site on a positive success path the first local turn with
+at least two outcomes each admitting positive subsequent success.
+If $p>1/4$, on a set of successes of physical probability at least
+$p-1/4$, two adjacent sites each have such a first turn and at
+each of them the sum of the ranks of the accumulated effects
+over these viable outcomes is at least five.
+\end{theorem}
+
+The second assertion is a requirement on two different turns
+on the same path. A rank sum of five is possible, for example,
+with ranks three and two. It is not a sufficient condition for
+an improvement. If a turn is realized by an isometry followed by
+an orthogonal readout, the total dimension of the readout
+subspaces must be at least the indicated sum. This is a dimension
+including the local input and any ancillary space used in that
+realization.
+
+\begin{proof}
+Keep local environments as in Section~\ref{sec:repeat}. The
+ranks refer to the accumulated effects on the original resource
+space. A rank below two cannot occur on a positive success path.
+Indeed local maps cannot restore a lost Schmidt rank across that
+site versus the rest. At positive exact success the rank is two.
+
+Call an outcome viable if some positive success follows it,
+including at that very outcome. Postpone, independently at each
+site, the turns with a unique viable outcome until the first turn
+there with at least two viable outcomes. Until this first choice,
+execute the other sites' operations as if each postponed outcome
+had occurred. The simulated values are determined by the history.
+At the first choice compose the postponed local maps, in order,
+with the viable maps of the current instrument. The resulting
+instrument is trace nonincreasing in sum. Complete it by a single
+abstention effect equal to the unused part of identity. This is
+a local operation because the site has not yet actually acted.
+At histories with no viable continuation one can simply abstain.
+If a site never has a choice on a path to an answer, execute its
+postponed composition at the end, again with an abstention
+completion. Use a fixed order for these final turns, including
+identities if necessary. All positive success products and their
+weights have been preserved, since operators on different sites
+commute on each specified path. The transformation is only used
+for a probability bound, without preserving depth or the original
+implementation of the instruments.
+
+Consider the resulting first actual turns. Mark a turn before
+reading its outcome if all its viable effects have rank at most
+two. Also mark a final execution of a postponed composition.
+The latter has an unchanged effect thereafter, so its rank on an
+exact positive answer is two as well. If both ends of some diagonal
+have marked first turns, stop just before the first marked turn
+that completes such a diagonal. This choice is predictable from
+the history and the instrument about to be used. The site acting
+next is untouched and its opposite has rank two on any contributing
+history. The new site has rank two after the turn on all positive
+successes. Thus Theorem~\ref{thm:opposite} applies, including if
+either of the two sites will act again. If no diagonal qualifies,
+stop at termination and count zero on that history. The mean of
+$(P_0+P_1)/2$ at the stop is one, so the total probability of
+successes with a qualifying diagonal is at most $1/4$.
+
+On each remaining positive success, at least one site on each
+diagonal has an unmarked first turn. These two sites are adjacent.
+Each has a viable outcome of rank at least three and at least one
+more of rank at least two. These are exactly the accumulated
+effects at the respective first choices in the original tree.
+This proves the second assertion.
+
+For projective measurements within dimension four each such sum
+is at most four. If $K$ is the preceding accumulated map, the
+ranks of $K^\dagger \Pi_j K$ are at most the ranks of the mutually
+orthogonal projectors $\Pi_j$. This holds also after a unitary
+change of basis. Hence the two specified opposite sites have marked
+first turns on every positive success. The flag protocol uses
+complementary rank-two projectors and attains the bound. To see
+that it fits the local dimension, map each measured two-dimensional
+subspace unitarily into the designated output qubit with the other
+qubit fixed, conditional on the outcome.
+
+For the limit claim first delete answers with accumulated rank
+below two at any site. Their total probability is at most
+$2p(1-F)$ since a normalized output product across such a cut has
+squared overlap at most $1/2$ with the target, also after local
+environments are traced out. Use positive probability of a
+remaining answer in place of viability. The same postponement
+works. At the two specified sites first choices have rank at most
+two on answers. For a postponed composition executed at the end,
+keep the indicator of this case and the unchanged terminal effect.
+In the weak limit at the two recorded first turns the first rank
+condition is closed, and the second case has rank two on positive
+answers by equality with the terminal effect. The limiting argument
+of Theorem~\ref{thm:opposite} gives the asserted upper bound.
+\end{proof}
+
+For discrimination the same argument applies to the accumulated
+resource effects after local reference preparation. A restriction
+to dimension four in the conversion task should not be read as a
+restriction to projectors on the eight-dimensional joint input of
+signal and resource. Partial trace over the signal can change the
+ranks being counted.

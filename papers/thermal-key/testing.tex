@@ -1,0 +1,190 @@
+\section{Exact tests with quantum access to the state}\label{sec:test}
+We now keep both shields and allow an arbitrary joint measurement for
+a mathematical test of entanglement. The alternative is the entire
+set of separable states across the two laboratories, including locally
+correlated copies. For an effect $0\le T\le I$, write
+$\hsep(T)=\max_{\sigma\ {\rm sep}}\Tr T\sigma$.
+For a prescribed acceptance probability $s$ under the target define
+\[
+ \beta_s(\rho)=\min_{0\le T\le I,\ \Tr T\rho\ge s}\hsep(T).
+\]
+These joint effects need not be implementable by LOCC. Their tradeoff
+also bounds any LOCC protocol whose success implies such a test.
+
+\begin{theorem}\label{th:test}
+Put $a_d=(1+1/\sqrt d)/4$. For every $n\ge1$ and $0\le s\le1$,
+$\beta_s(\omega_K^{\otimes n})$ is the minimum of
+\begin{equation}
+ \sum_{j=0}^n \binom nj a_d^{\,n-j}2^{-j} t_j
+ \quad\text{subject to}\quad
+ \sum_{j=0}^n \binom nj p_d^{\,n-j}q_d^j t_j\ge s,\qquad 0\le t_j\le1 .
+ \label{eq:betaprofile}
+\end{equation}
+One fills the largest values of $j$ first and can randomize at one
+boundary value. The same i.i.d. separable alternative $\sigma_K^{\otimes n}$ is least
+favorable at every $s$.
+\end{theorem}
+
+\begin{proof}
+For each $i,j$ choose two unit local vectors, each with amplitudes of
+modulus $1/\sqrt2$ on $\ket{0i},\ket{1j}$ only. Choose the two phase
+differences so that the $00,11$ and $01,10$ matrix elements of the
+product projector are both $K_{ij}/4$. Explicitly use
+$(\ket{0i}+\overline{K}_{ij}\ket{1j})/\sqrt2$ on Alice and
+$(\ket{0i}+\ket{1j})/\sqrt2$ on Bob. Randomize the joint parity and
+average uniformly over $i,j$. The resulting separable $\sigma_K$ is
+uniform within each of $P_+,P_-,Q_+$ with respective masses
+$a_d,\,1/2-a_d,\,1/2$. It commutes with $\omega_K$.
+
+For the single alternative $\sigma_K^{\otimes n}$ the problem is
+classical in a common eigenbasis. Discard all words containing a
+zero-target subspace. Among the others, the likelihood ratio increases
+with the number $j$ of $Q_+$ factors because $2q_d\ge p_d/a_d$.
+Moving probability mass from a smaller ratio to a larger one proves
+the threshold rule and gives the lower bound in \eqref{eq:betaprofile}.
+
+For the reverse inequality write $|T|_{\rm ent}$ for entrywise absolute
+values in the indicated product basis. These need not form a positive
+matrix. If $x,y$ are local nonnegative unit vectors, split them into
+groups $0,1$ and put
+\[
+ W=\norm{x_0}^2\norm{y_0}^2+\norm{x_1}^2\norm{y_1}^2,\qquad
+ c=\Big(\sum_i x_{0i}y_{0i}\Big)\Big(\sum_j x_{1j}y_{1j}\Big).
+\]
+Then $2c\le\min(W,1-W)$ by Cauchy--Schwarz and arithmetic--geometric
+mean in the two pairings. The expectations on $x\otimes y$ satisfy
+\begin{equation}
+ \la |P_+|_{\rm ent}\ra\le W/2+c/\sqrt d,\qquad
+ \la |Q_+|_{\rm ent}\ra=(1-W)/2+c.                                    \label{eq:abs}
+\end{equation}
+Consequently for $0\le u\le v$ the weighted sum is at most $u a_d+v/2$.
+Indeed substituting the bound on $c$ gives two linear pieces maximized
+at $W=1/2$.
+
+Consider any test with weights on $\{P_+,Q_+\}^n$ in $[0,1]$ that
+increase weakly under any replacement of $P_+$ by $Q_+$. Write it
+$P_+\otimes T_P+Q_+\otimes T_Q$, where $0\le T_P\le T_Q$.
+For a product across the labs, expand the local vectors on their
+first systems. Set $x_i,y_j$ to the norms of their remaining coefficient
+vectors, with sector and shield indices combined. Each matrix element
+of $T_P$ on two such product vectors is bounded in modulus by
+$\hsep(T_P)$ times the product of the four norms, by positivity and
+Cauchy--Schwarz. The same holds for $T_Q$. Equation~\eqref{eq:abs}
+therefore gives
+\[
+ \hsep(T)\le a_d\hsep(T_P)+\tfrac12\hsep(T_Q).
+\]
+Iterating gives at most the acceptance on $\sigma_K^{\otimes n}$.
+This alternative attains the bound. The threshold effects have the
+required monotonicity.
+\end{proof}
+
+In particular a zero-rejection test has optimal false-acceptance
+probability $(a_d+1/2)^n$. The argument of
+\cite[Theorem~5]{zhu} for the geometric measure uses nonnegative matrix
+entries. Here the projections have phases. Bounds on the pair of
+entrywise absolute values suffice, even though they need not be positive.
+
+\subsection{Strong additivity of relative entropy}
+Write $\rel(\rho)=\min_{\sigma\ {\rm sep}}D_2(\rho\Vert\sigma)$.
+We record an optimality argument also used below for full-rank Gibbs
+states. It is a version of the supporting-hyperplane method of
+\cite[Theorem~1]{fried}.
+
+\begin{lemma}\label{lem:add}
+Let $\sigma$ be separable and commute with $\rho$, with
+$\supp\rho\subseteq\supp\sigma$. In their common product-of-systems
+Hilbert space set $M=\rho\sigma^+$ using the inverse on the support.
+Suppose in some local product basis
+\begin{equation}
+ \la x\otimes y, |M|_{\rm ent}\,x\otimes y\ra\le1
+ \quad\text{for all nonnegative unit }x,y.                           \label{eq:sufficient}
+\end{equation}
+Then $\rel(\rho)=D_2(\rho\Vert\sigma)$ and
+$\rel(\rho\otimes\eta)=\rel(\rho)+\rel(\eta)$ for every finite-dimensional auxiliary
+bipartite state $\eta$ with the labs grouped together.
+\end{lemma}
+\begin{proof}
+First let $\eta$ be full rank and let $\xi$ be its minimizing separable
+state, necessarily full rank. In natural units put
+\[
+ N=\int_0^\infty (\xi+tI)^{-1}\eta(\xi+tI)^{-1}\,\dd t.
+\]
+Differentiation of $\Tr\eta\ln\xi$ along a segment to any separable
+state gives $N\ge0$, $\Tr N\xi=1$ and $\hsep(N)=1$.
+By expansion in coefficient vectors as above,
+$\hsep(M\otimes N)\le1$. For any separable comparison $\zeta$ on the
+combined systems, pinch the first bipartite factor in a common
+eigenbasis of $\rho,\sigma$. Data processing gives a lower bound on
+the relative entropy since the target is fixed. Write $\zeta_i$ for
+the resulting unnormalized diagonal blocks and $r_i,s_i$ for the
+eigenvalues of $\rho,\sigma$. Concavity and the derivative of the
+logarithm imply, for $r_i>0$,
+\[
+ \Tr\eta\ln\zeta_i\le
+ \Tr\eta\ln(s_i\xi)+\Tr N\zeta_i/s_i-1 .
+\]
+The correction terms sum with weights $r_i$ to
+$\Tr(M\otimes N)\zeta-1\le0$. This proves optimality of $\sigma\otimes\xi$,
+including the trivial auxiliary system. Singular blocks follow by a
+positive regularization. For arbitrary $\eta$ approximate it by full
+rank states. In fixed dimension $\rel$ is continuous by lower
+semicontinuity and compactness, with the reverse bound obtained by
+mixing the optimizer with arbitrarily little maximally mixed noise.
+\end{proof}
+
+\begin{cor}\label{cor:er}
+For the state \eqref{eq:omega}, $\rel$ is strongly additive and
+\begin{align}
+ \rel(\omega_K)
+ &=p_d\log_2(p_d/a_d)+q_d\log_2(2q_d) \notag\\
+ &= C_d+p_d\log_2(2q_d).                                              \label{eq:starer}
+\end{align}
+For $d=2$ this gives $0.1159656357\ldots$ bits. The measured rate
+is $0.0213399156\ldots$ bits.
+\end{cor}
+\begin{proof}
+Use $\sigma_K$ in Lemma~\ref{lem:add}. Its ratio operator is
+$(p_d/a_d)P_++2q_d Q_+$. Apply \eqref{eq:abs} with these two
+coefficients to obtain \eqref{eq:sufficient}.
+\end{proof}
+
+\subsection{What the test says about unrestricted secret key}
+For an LOCC protocol on $n$ copies producing an $m$-symbol classical
+key within trace distance $\eps$ of ideal, with no abort, one has
+\begin{equation}
+ \beta_{(1-\eps)^2}(\rho^{\otimes n})\le 1/m .                           \label{eq:keytest}
+\end{equation}
+Here is a reminder of the private-state argument
+\cite{paradigm,wilde}. Purify all local operations, keep their local
+environments, and copy every public message to Eve as well as to both
+labs. This leaves an LOCC output before the final readout. If the
+original protocol also allowed local records to be discarded, the
+honest parties retain those records for this argument. The squared
+fidelity of the measured output with the ideal key is at least
+$(1-\eps)^2$. Equivalently, write the global vector as
+$\sum_{ij}\ket{i,j}\ket{\psi_{ij}}_{SE}$ with the two labs' retained
+shields $S$. For each diagonal branch choose a purification of the
+same ideal Eve state whose overlap with $\psi_{ii}$ is the root
+fidelity of their Eve marginals, by the polar decomposition. Enlarge
+local shields by pure ancillas if needed. Those purifications are
+$U_i\ket{\phi}_{SE}$ for shield unitaries $U_i$. Thus the projection
+onto the range of the isometry
+$\ket v\mapsto m^{-1/2}\sum_i\ket{i,i}U_i\ket v$ accepts with at
+least the stated probability. On a product with local key components
+$x_i,y_i$ its expectation is bounded by
+$(\sum_i\norm{x_i}\norm{y_i})^2/m\le1/m$. Pulling the test back
+through LOCC proves \eqref{eq:keytest}. For a protocol with abort,
+substitute a fixed publicly known common key on abort. Its error
+in the no-abort convention is at most the original weighted error
+plus the abort probability.
+
+For $\omega_K$, \eqref{eq:betaprofile} therefore bounds the finite
+key length. The law of large numbers for the log likelihood ratio
+gives the strong converse above \eqref{eq:starer}: at a rate strictly
+above this value the acceptance on the target tends to zero. Indeed
+below a likelihood threshold $2^{n(\rel+\delta)}$ it is at most that
+threshold times $1/m$, and the target mass above the threshold
+vanishes. The same upper-bound argument applies to any commuting
+separable comparison. Optimal joint testing does not imply that a key
+protocol can attain this bound.

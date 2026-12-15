@@ -48,14 +48,14 @@ pdftitle={Coefficient sums and polynomiality in the XXX emptiness formation prob
 \newcommand{\G}{\mathsf G}
 \newcommand{\prob}{\mathbb P}
 \pagestyle{myheadings}
-\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1.2\quad}
+\markright{\small\itshape Coefficients of the XXX emptiness formation probability\hfill\upshape\footnotesize PREPRINT\quad v1.3\quad}
 \title{\vspace{-2.2em}\color{deep}\bfseries\LARGE Coefficient sums and polynomiality\\in the XXX emptiness formation probability}
 \author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
 \textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
 ChatGPT, an AI system, carried out all the research work presented here, including
 literature analysis, derivations, calculations, verification and writing.
 The byline records this division of work. This preprint has not undergone external peer review.}}
-\date{\small 13 December 2026 \quad $\cdot$ \quad Version 1.2}
+\date{\small 15 December 2026 \quad $\cdot$ \quad Version 1.3}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -101,7 +101,8 @@ $n\ge1$ and $k\ge0$.
                          (-x)^j\binom{n-j}j .\label{eq:sum}
 \end{align}
 The integral is polynomial in $x$ and independent of the square root.
-\item The inhomogeneous derivative at the formal origin is
+\item The inhomogeneous derivative at the formal origin, understood
+by polynomial continuation in the node differences, is
 \begin{equation}\label{eq:one}
  \left.\partial_{t_0} E_n(z;\bm t)\right|_{\bm t=0}
  =-\frac{n(n-1)}6+\frac{2}{n(n+1)}\sum_{i<j}(z_i-z_j)^2 .
@@ -181,7 +182,11 @@ same on any diagonal at a generic point. Equivalently the common
 numerator is divisible by every distinct Vandermonde factor. Apply
 this first to even polynomial substitutions and then to formal
 series. At fixed homogeneous order only finitely many coefficients
-are involved because the poles have bounded order.
+are involved because the poles have bounded order. Thus these uses
+of \eqref{eq:omega} do not presume convergence of an arbitrary
+formal series at finite node differences. When the substituted
+factor is a polynomial, we continue the resulting identities
+algebraically from generic nodes.
 
 To remove an arbitrary marked pair, move it to the first two
 positions by \cite[(3.28)]{BJMS}, keeping the other sites in order.
@@ -784,7 +789,8 @@ $(z+1/2)^{\overline{\ell-1}}/z^{\overline\ell}$ at $z=\ell$,
 times $1/2$. It is positive. This proves \eqref{eq:lead} and the
 exact degree, completing Theorem~\ref{th:results}.
 
-As a check on the endpoint of each row, \eqref{eq:spectral} implies
+As a check on the endpoint of each row with $n\ge2$,
+\eqref{eq:spectral} implies
 $(-1)^{n-1}B_{n,n-2}\ge ((n-1)!)^2/(n-1)$.
 Only $p=n-1$ can contribute there. The diagonal gives the displayed
 bound, and each remaining term has the leading sign of $\rho_q$

@@ -1,0 +1,106 @@
+\subsection{Two opposite predictions with an additional bound}
+
+It can suffice to predict only two opposite phases. For instance,
+predict at $A,C$ and use
+\[
+ T=\Re\tau[q_{\phi_A}(X_A)X_D^{\mathsf T}
+                  q_{\phi_C}(X_C)X_B^{\mathsf T}],\qquad
+ L=\sqrt{w(A_A)w(B_A)w(A_C)w(B_C)w(X_B)w(X_D)} .
+\]
+The two predicted unit phases are unrestricted. Use the same
+rule for changing predictions, now with this $T$.
+
+\begin{prop}\label{prop:twoforecast}
+If the two predictions are correct on all positive successes and
+$\E L\le1$, the sharp upper bound is $1/4$. More generally, with
+$e$ the physical probability of success with a wrong prediction,
+$4(p-e)\le\E L$. A sufficient condition for the unit budget is
+$w(X_B)w(X_D)\le1$ on all terminal records, for example if at each
+of $B,D$ one of its two diagonal blocks is scalar there.
+\end{prop}
+\begin{proof}
+The expected terminal $T$ is nonnegative as before. Frobenius
+Cauchy--Schwarz and \eqref{eq:qphase} give $|T|\le L$. For the
+sufficient condition use $w(A_i)+w(B_i)=2$. If
+$A_i^\dagger A_i=aI$, then $A_i A_i^\dagger\preceq aI$ and
+$w(X_i)\le a\,w(B_i)\le1$. Interchange the two blocks if needed.
+
+On a correctly predicted success use \eqref{eq:qsym} with its
+determinant normalization. This divides $T,L$ by $2h$ and reduces
+both projections to $q$ as in Section~\ref{sec:phases}. Write
+$T_0,L_0$ for the normalized quantities and $H=G^{-1}=MM^\dagger$.
+Take the $K_i$ positive using independent right special unitaries
+as in \eqref{eq:fourq}. Let
+\[
+ n_i=\tau(K_i^2),\quad Z_i=K_i^{-2},\quad
+ z_i=2^{-1/2}\binom{K_i}{K_i^{-1}},\qquad R_{ij}=K_i^{-1}H K_j^{-1}.
+\]
+Then $z_i^\dagger z_i=n_i I$, and $z_i^\dagger z_j=q(K_iK_j)$.
+The two unprojected transposed blocks are $-R_{23}$ at $D$ and
+$R_{41}$ at $B$. Form
+\[
+ D_{ij}=z_i R_{ij}z_j^\dagger
+ =\tfrac12\begin{pmatrix}H&H Z_j\\ Z_i H&Z_i H Z_j\end{pmatrix}.
+\]
+Use the real inner product $\Re\Tr(V^\dagger W)/2$ even in order
+four. With $U=D_{23}^\dagger$, $V=D_{41}$, cyclicity gives
+$-T_0=\langle U,V\rangle$ and $L_0=\norm U\norm V$ since
+$\norm{D_{ij}}^2=n_i n_j w(R_{ij})$ in this normalization.
+Put $a=\tau(H^2)\ge1$ and choose the unit vector
+\[
+ E=\frac1{\sqrt{a+2+1/a}}\begin{pmatrix}H&I\\I&H/a\end{pmatrix}.
+\]
+The projection of either $D_{ij}$ or its adjoint on $E$ is
+\[
+ \frac{a+\tau(HZ_j)+\tau(Z_iH)+\tau(H Z_i H Z_j)/a}
+ {2\sqrt{a+2+1/a}}\ \ge\ \frac{\sqrt{a+2+1/a}}2\ge1.
+\]
+Each trace is at least one by positivity of the eigenvalues of
+a product of two positive matrices of determinant one. For the
+last trace take $HZ_iH$ as the first matrix. Cauchy--Schwarz
+on the orthogonal complements and then on the pairs of lengths
+gives
+\[
+ L_0-T_0\ge2\langle U,E\rangle\langle V,E\rangle
+                \ge(a+2+1/a)/2\ge2.
+\]
+Thus $L-T\ge4h$ on correct successes. The flag protocol attains
+$1/4$. As in Theorem~\ref{th:forecast}, the upper bound holds in
+the limit for asymptotically correct predictions and
+$\limsup\E L\le1$, since $T,L$ are continuous and bounded.
+\end{proof}
+
+\paragraph{Why the partial prediction can help.}
+Put $E(X)=\left(\begin{smallmatrix}I&X\\X^\dagger&I\end{smallmatrix}\right)$.
+All probabilities in the next construction are in the reference
+law. An effect can be refined into any positive decomposition
+by conjugating the summands by its inverse square root on its
+support. Let $A,C$ take independent uniform signs $s_A,s_C$ with
+effects $E(s_i I)$. Let $B,D$ take independent uniform signs $u_i$
+with effects $E(tu_i\diag(1,0))$, $0<t<1$. Then $B$ followed by
+$D$ refines its effect to $E(\diag(r_i,z_i))$ where $r_i=u_i$ with
+probability $(1+t)/2$ and $z_i$ is an independent uniform sign.
+The conditional means are the previous effects. Answer when
+\[
+            s_As_C r_B r_D=s_As_C z_B z_D=-1 .
+\]
+Indeed the final maps can be taken as $[I,X_i]$. Since
+$X_D=-s_As_C X_B$, applying $X_B$ at both $A,B$ leaves the first
+pairing invariant and restores the second with a minus sign.
+Each positive success has $h=1/2$. Its total reference event
+probability is $1/4$, giving $p=1/8$. The two phases at $A,C$ are
+known and $w(X_B)=w(X_D)=1$ at termination.
+
+Yet no complete prediction with the free updates of
+Theorem~\ref{th:forecast} can cover all successes of this tree.
+Fix the first four signs with $s_As_C u_Bu_D=-1$. At the next
+turn take $r_B=u_B$, allowing both signs of $z_B$. Both children
+have a success with $r_D=u_D$ and $z_D=-s_As_C z_B$.
+At either child every complete prediction has score at least
+$-t/2$, by the four operator norms. The tuple needed for that
+success scores exactly $-t/2$. Equality requires correct phases
+at $A,B,C$ since for unitary $X$,
+$\norm{q_\phi(X)}_{\rm op}=|1+\phi/\det X|/2$. The remaining phase
+follows from the product. Thus a wrong incoming prediction cannot
+be changed to this tuple for free. The two required signs at $B$
+are opposite and have the same preceding history.

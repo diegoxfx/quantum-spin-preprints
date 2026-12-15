@@ -1,0 +1,178 @@
+\section{A converse with two excitations}\label{sec:two}
+\begin{theorem}
+For either quantum task, allow arbitrary coherent superpositions of the
+vacuum, single and double excitations in $n$ qubits and a free classical
+announcement of a pure branch. At survival and fidelity $1/2$, we claim
+$M=O(\sqrt n)$.
+\end{theorem}
+\begin{proof}
+We prove this by excluding a sequence with
+$M/\sqrt n\to\infty$. Work with a normalized pure branch attaining
+at least the average fidelity. The reference need not be uniform.
+The announcement allows a normalized conditional state for a
+Bell input or a pure-state component of a generation protocol.
+For each pattern use the Bell tests of Section~\ref{sec:tests}.
+Within this proof $\|\cdot\|_{\rm HS}$ denotes Hilbert--Schmidt
+norm and the unmarked matrix norm is the operator norm.
+Write the branch as $\sum_{|I|\le2} x_I\otimes\ket I$, $x_I\in\C^M$,
+and put $w_a=\sum_{|I|=a}\|x_I\|^2$.
+
+\paragraph{A random matrix observation.}
+Suppose $B_i=u_i u_i^\dagger$ on a space of dimension $m\asymp M$,
+with at most $n$ terms, and $cI\le\sum B_i\le CI$ for fixed positive
+$c,C$. For independent uniform signs, $R=\sum\epsilon_i B_i$
+cannot satisfy
+\[
+ R=zA+K+D,\qquad \rank K\le k=o(m),\qquad
+ \E\|D\|_{\rm HS}^2=O(1)
+\]
+for any deterministic matrix $A$, even with arbitrary random $z,K,D$.
+
+Indeed set $\lambda=m/n$. Minimize
+$\tfrac12\sum_i(\Tr Q B_i)^2-\lambda\log\det Q$
+over $0<Q\le I$. A minimum exists since the objective diverges at
+singular $Q$. Put $C_i=Q^{1/2}B_iQ^{1/2}$ and $V=\sum_i C_i^2$.
+Differentiating in directions $-Q^{1/2}hh^\dagger Q^{1/2}$
+gives $V\le\lambda I$, with equality in quadratic form for $h$
+in the spectral subspace $Q<1$, where either sign is feasible.
+Thus $L=\Tr V\gtrsim m\lambda$: if that subspace has dimension
+at least $m/2$ this follows by equality, and otherwise
+$L\ge(\Tr Q\sum B_i)^2/n\ge c^2m^2/(4n)$, where the trace
+in the middle expression is of the product.
+Write $R',A',K',D'$ for the congruences by $Q^{1/2}$.
+Then $\E\|R'\|_{\rm HS}^2=L$ and
+$\E\Tr[(R')^4]\le3\Tr V^2\le3\lambda L$ by pairing signs and
+Cauchy--Schwarz on the crossed pairing. Also for deterministic $B$,
+\[
+ \E|\Tr(B^\dagger R')|^2
+ =\sum_i |\Tr(B^\dagger C_i)|^2
+ \le\Tr(B^\dagger B V)\le\lambda\|B\|_{\rm HS}^2,
+\]
+using rank one. Let $B$ be the tail of $A'$ after removing its
+largest $k$ singular values. Best rank-$k$ approximation gives
+$|z|\|B\|_{\rm HS}\le\|R'-D'\|_{\rm HS}$. Hence in
+$R'=zB+H+D'$ one has $\rank H\le2k$ and
+$\E\|H\|_{\rm HS}^2=O(L+1)$. Taking the expected inner product
+with $R'$ and applying Cauchy--Schwarz yields
+\[
+ L\le O(\sqrt{\lambda(L+1)})
+   +O\big((k\lambda L)^{1/4}\sqrt{L+1}\big)+O(\sqrt L).
+\]
+Here the sum of squares of the top $2k$ singular values of $R'$
+is at most $(2k\Tr[(R')^4])^{1/2}$, and the first term is zero
+if $B=0$. This contradicts $L\gtrsim m\lambda\to\infty$.
+
+\paragraph{The two Bell components.}
+Use the decoder dilations on complementary sides $S,T$ of a uniform
+cut, with their own ancillas. With $L=P_S\psi$, $K=P_T\psi$,
+\[
+ \E\|\psi-L-K\|^2=1-2F+2\E\Re\langle L,K\rangle\le 2/M .
+\]
+Here $F$ is the branch fidelity. In either receiver space let $P_a$
+project onto the physical $a$-excitation sector with ancillas in the
+initial state, and denote the other projections by the indicated
+orthogonal complements. For any two local contractions $U,W$,
+$|\langle L|(U\otimes W)|K\rangle|\le\|L\|\|K\|/M$:
+in decoded coordinates $L$ is a Bell state on the reference and the
+first receiver tensored with residual state, and $K$ is the analogous state
+on the second receiver. The local contractions can be applied
+on the side opposite each Bell partner before using the Bell overlap.
+Consequently on any product projection on which $\psi$ vanishes,
+the expected sum of the two projected squared norms is $O(1/M)$.
+Also projecting a Bell partner onto a one-dimensional physical
+subspace has probability at most $1/M$.
+
+On the $(1,1)$ sector, write $X=(P_1\otimes P_1)\psi$.
+The state $L_1=(I\otimes P_1)L$ retains the Bell factor, and
+$\E\|[(I-P_1)\otimes I] L_1\|^2=O(1/M)$ by the preceding
+observations (separate $P_0$ from the remaining complement).
+The symmetric statement holds for $K_1=(P_1\otimes I)K$.
+Thus $\E\|X-L_1-K_1\|^2=O(1/M)$ and
+$\E\|L_1\|^2=w_2/4+o(1)$ by symmetry, the local contraction
+estimate and $\E\|X\|^2=w_2/2$.
+Furthermore we can truncate the residual state of $K_1$ to Schmidt rank
+$h=\lceil n/M\rceil$ across the two sides at expected squared cost
+$O(1/M)$. Indeed on its Bell side the reduced eigenvalues equal
+the squared Schmidt coefficients of the residual state divided by $M$, each repeated $M$ times,
+and a physical projection of rank at most $n$ already captures all but that
+cost. Denote the result by $\widetilde K_1$.
+
+\paragraph{If $w_2$ stays bounded below.}
+Fix $j\in T$ and contract with the physical single excitation $j$
+on that side. Regard the result as a matrix with $M$ columns
+indexed by the reference and rows in the enlarged first receiver.
+We get
+\[
+ X_j=L_j+K_j+D_j,\qquad L_j^\dagger L_j=\ell_j I/M,
+ \qquad \rank K_j\le h,\qquad
+ \E\sum_{j\in T}\|D_j\|_{\rm HS}^2=O(1/M).
+\]
+Here $K_j$ is from $\widetilde K_1$, so its first receiver lies
+in a space of dimension at most $h$. The nonzero rows of $X_j$
+are $x_{\{i,j\}}^\top$ for $i\in S$.
+Put $t_j=\sum_{i\ne j}\|x_{\{i,j\}}\|^2$ and let $\E_j$
+condition on $j\in T$. Some $j$ has $t_j>0$,
+$\E_j\ell_j\gtrsim t_j$ and
+$\E_j\|D_j\|_{\rm HS}^2=O(t_j/M)$.
+Indeed $(1-h/M)\ell_j\le2(t_j+\|D_j\|_{\rm HS}^2)$
+by best rank approximation. Discarding indices with expected
+error above $A t_j/M$ loses $O(1/A+1/M)$ total expected
+$\ell_j$, so take a large fixed $A$ and use $\sum t_j=2w_2$.
+
+Scale these matrices by $\sqrt{M/t_j}$, calling the results
+$Y,U,W,E$ respectively. Thus $U^\dagger U=aI$ with
+$\E_j a\gtrsim1$, $a\le 4(1+\|E\|_{\rm HS}^2/M)$ for large
+$M$, and $\E_j\|E\|_{\rm HS}^2=O(1)$.
+The deterministic full column Gram $G$ of $Y$ (all $i\ne j$)
+has trace $M$. It has at least $M-o(M)$ eigenvalues above some
+fixed $c>0$: take a sample with $a$ bounded below and
+$\|E\|_{\rm HS}^2\le\sqrt M$, which exists by the bounds just
+given. Restrict to the kernel of $W$ and discard the $O(\sqrt M)$
+large singular directions of $E$, then use $G\ge Y^\dagger Y$.
+Thus a deterministic spectral projection $P$ of dimension
+$m\asymp M$ has $cP\le PGP\le4P$.
+
+On this subspace $P Y^\dagger YP$ differs from a scalar multiple of $P$ by rank
+at most $2h$ plus error of expected squared Hilbert--Schmidt
+norm $O(1)$. To see this, compress to the kernel of $WP$ there,
+on which $Y-U=E$. When $a\le 8$ both $YP,UP$ have bounded norm,
+so the compressed Gram error has norm at most a constant times
+$\|E\|_{\rm HS}$ in Hilbert--Schmidt norm. Restoring the other
+rows and columns costs rank at most $2h$. When $a>8$, use zero
+as scalar and charge the bounded Gram's $O(M)$ squared norm to
+$\|E\|_{\rm HS}^2$. Subtract the same representation on the
+complementary sample of rows among $i\ne j$. This gives precisely
+the impossible random matrix representation above with $A=P$,
+$k=4h=o(M)$ and $B_i$ the compressed individual full row Grams.
+
+\paragraph{If $w_2\to0$.}
+Project onto vacuum on the second side only. The $K$ component
+there has squared norm at most $1/M$, so after contraction the
+matrix $Y$ of the state scaled by $\sqrt M$ differs from a matrix
+$U$ with $U^\dagger U=aI$, $0\le a\le1$, by expected squared
+Hilbert--Schmidt norm $O(1)$. Its rows are
+$\sqrt M x_I^\top$ for $I\subseteq S$.
+Also $w_0=O(1/M)$ by projecting both sides onto vacuum, so
+$w_1\to1$ and $\E a\to1/2$. The full Gram of all rows has trace
+$M$. As above take a sample with $a$ bounded below and squared
+error $\le\sqrt M$. All but $o(M)$ eigenvalues of the full Gram
+are then above a fixed $c>0$. On a deterministic spectral
+subspace $P$ of dimension $m\asymp M$ with full Gram between
+$c$ and $4$, the compressed Gram differs from $aP$ by expected
+squared Hilbert--Schmidt norm $O(1)$.
+
+Subtract the complementary sample. Write $B_I$ for the compressed
+individual row Grams and $D_i=B_{\{i\}}+\tfrac12\sum_{j\ne i}
+B_{\{i,j\}}$. Since $\xi_i\xi_j-(1-\xi_i)(1-\xi_j)
+=(\epsilon_i+\epsilon_j)/2$ for $\epsilon_i=2\xi_i-1$,
+the difference is $\sum_i\epsilon_i D_i$. Projecting away the
+scalar direction thus gives
+\[
+ O(1)\ge\sum_i\big(\Tr D_i^2-(\Tr D_i)^2/m\big)
+ \ge \sum_i(\Tr B_{\{i\}}-\Tr D_i/m)_+^2
+ \gtrsim M^2/n.
+\]
+Indeed $\lambda_{\max}(D_i)\ge\Tr B_{\{i\}}$, $\sum_i\Tr D_i/m\le4$, and the single rows contribute trace
+at least $cm-M(w_0+w_2)\gtrsim M$. This is the final contradiction.
+Every sequence has a subsequence in one of the two cases.
+\end{proof}

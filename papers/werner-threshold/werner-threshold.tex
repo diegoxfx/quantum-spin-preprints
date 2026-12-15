@@ -1,0 +1,225 @@
+\input{header}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\begin{abstract}
+Two laboratories share a Werner pair with swap expectation $-p<0$,
+and an auxiliary state with positive partial transpose. How flat can
+the spectrum of the auxiliary state be if a successful local filter
+is to produce two qubits with singlet fidelity above $1/2$? For
+$0<p\le3/31$ in every local dimension $d\ge3$, the ratio of largest
+to smallest eigenvalue must exceed three, and every larger budget
+suffices. The obstruction holds for arbitrary finite auxiliary
+dimensions, even without the partial transpose constraint. Its proof
+reduces the problem to a trace-norm inequality in dimension three
+and uses a finite certificate in rational arithmetic. For every
+$0<p<1$ we prove the exact optimum at all sufficiently large ratios $R$.
+A fixed measurement is optimal there and we compute the leading
+coefficient of the fidelity loss. A second bound on the start of
+that interval is uniform in the input dimension. We characterize the
+leading constant for its onset as $p$ tends to one by a finite-dimensional
+maximum. For $0<p\le3/31$ a freely designable PPT thermal helper
+permits a fidelity above $1/2$ exactly when the available total spectral
+width exceeds $k_{\rm B}T\log 3$.
+\end{abstract}
+
+\section{One pair, one auxiliary state and unrestricted postselection}
+Let $F_d\ket{x,y}=\ket{y,x}$ on $\C^d\otimes\C^d$.
+Write $P_\pm=(I\pm F_d)/2$, $d_\pm=d(d\pm1)/2$, and put
+\begin{equation}\label{eq:werner}
+ \rho_p=s\frac{P_+}{d_+}+v\frac{P_-}{d_-}
+ =\frac{I-tF_d}{d^2-dt},\quad
+ s=\frac{1-p}{2},\quad v=\frac{1+p}{2},\quad t=\frac{1+dp}{d+p}.
+\end{equation}
+Thus $\Tr(\rho_p F_d)=-p$. Throughout, $d\ge3$ and $0<p<1$.
+The input has negative partial transpose (NPT), since
+$F_d^\Gamma=d\proj{\Phi_d}$ with
+$\ket{\Phi_d}=d^{-1/2}\sum_j\ket{j,j}$ and $dt>1$.
+Here $\Gamma$ transposes the second laboratory in a product basis.
+
+The laboratories may use local operations and classical communication
+(LOCC) on one copy of $\rho_p$ and an independent finite-dimensional
+helper $\sigma$ with positive partial transpose (PPT). Local ancillas
+are free. For $R\ge1$ write $f_R=f_R(d,p)$ for the supremum of
+conditional singlet fidelity over such helpers satisfying
+\[
+       \ell I\preceq\sigma\preceq R\ell I\quad\text{for some }\ell>0
+\]
+and protocols with any positive success probability. The successful
+output consists of two qubits, one per laboratory, with singlet
+projector $\Pi=(I-F_2)/2$. The budget applies to the entire shared
+helper. We write $f_\infty$ when the spectral restriction is removed,
+allowing singular PPT helpers. We ask whether one successful output can exceed $1/2$. Preparing $\ket{0,1}$
+locally attains $1/2$ at every budget.
+
+\begin{theorem}[Onset]\label{th:onset}
+For $0<p\le3/31$,
+\[
+ \boxed{\quad f_R=1/2\quad(1\le R\le3),\qquad
+              f_R>1/2\quad(R>3).\quad}
+\]
+For the upper bound at $R\le3$, the helper need not be PPT.
+The construction at $R>3$ works for every $0<p<1$.
+\end{theorem}
+
+\begin{theorem}[Exact high-ratio regime]\label{th:rate}
+Put $k=(d-1)/(d+1)$, $D_\infty=v+s(3k+1)/2$ and
+\[
+ \lambda=\frac{sD_\infty}{6p(v+sk)},\qquad
+ R_0=5\,000\,000\,d d_- (1+\lambda^{-1}).
+\]
+For every $0<p<1$ and $R\ge R_0$,
+\[
+ \boxed{\quad f_R=\frac12+
+ \frac{p}{2[D_\infty+6(v+sk)/(R-3)]} .\quad}
+\]
+In particular $f_\infty=1/2+p/(2D_\infty)$ and
+\[
+ \lim_{R\to\infty} R(f_\infty-f_R)=
+       \frac{3p(v+sk)}{D_\infty^2}.
+\]
+\end{theorem}
+
+All converse bounds hold also for separable operations. In particular
+they allow arbitrary local filters and multiple rounds of classical
+communication. No hypothesis about distilling many copies enters
+either theorem. The restriction $p\le3/31$ in Theorem~\ref{th:onset}
+is a certified range. We make no claim of maximality. The sufficient $R_0$ in
+Theorem~\ref{th:rate} is conservative. Theorem~\ref{th:uniform} also gives a
+bound independent of $d$. Theorem~\ref{th:boundary} reduces the
+leading constant as $p\uparrow1$ to an optimization over a product
+operator and a dominated PPT operator. Whether the two-dimensional
+projection fixes that constant is open. The intervening
+finite-ratio curve remains open.
+
+\begin{cor}[One-copy preparations]\label{cor:images}
+Let $0<p\le3/31$. Suppose a fixed bipartite state $\omega$ can be
+prepared with positive probability by LOCC from one $\rho_p$.
+Given one $\omega$ and one independent full-rank helper of any finite
+dimension with spectral ratio at most three, no successful separable
+operation can produce entangled two-qubit output. The helper need
+not be PPT.
+\end{cor}
+\begin{proof}
+If a two-qubit output $\tau$ were entangled, its partial transpose
+would have a negative direction $v$ by the two-qubit PPT criterion \cite{hhh}.
+Let $\Phi_2$ here denote the projector on the normalized maximally
+entangled vector. Since $(I/2-\Phi_2)^\Gamma=\Pi$, one can choose
+local matrices $A,B$ such that
+$(A^\dagger\otimes B^{\pt})\ket{\psi^-}$ is a nonzero multiple of
+$v$, where $\Pi=\proj{\psi^-}$. Indeed the singlet coefficient
+matrix is invertible. Rescale the matrices to contractions.
+The filtered output has negative expectation against $I/2-\Phi_2$
+by transposing the second subsystem, so it has positive trace
+and normalized Bell overlap above $1/2$. Rotate the Bell target
+locally to the singlet. Composing preparation, successful operation
+and filtering contradicts the separable converse of
+Theorem~\ref{th:onset}. Only the obstruction is inherited. The
+construction above threshold uses the Werner input itself.
+\end{proof}
+\paragraph{Relation to earlier work.}
+Vollbrecht and Wolf \cite{vw} used local maximally entangled projections
+for activation. For the matching measurement of \cite{prior},
+the threshold three and the optimizing weights are already given
+by Theorem~2.1 there. That paper also gives the unrestricted value
+and excludes attaining it at finite spectral ratio. Here we show that
+allowing arbitrary local filters leaves the onset unchanged in a uniform range of $p$, and
+we prove optimality of the matching measurement among all filters
+for a second, high-ratio interval. The onset converse also
+covers a second Werner state of ratio at most three as a special
+helper. Separate work treats the two-identical-copy problem on its
+full one-copy undistillable interval \cite{fgp,bgh,fhpv}. We do
+not rely on the two-copy results or an asymptotic nondistillability
+claim.
+
+\section{Product branches and attainable fidelities}\label{sec:branches}
+Refine a success operation into product Kraus maps. If their joint
+output has fidelity above a given level, at least one branch of
+positive probability exceeds that level. Let $K_A,K_B$ be the two
+local maps from input and helper to output qubits on such a branch.
+For an auxiliary vector $u$ define
+\[
+ Lu=\sum_{j=1}^d\ket j\otimes K_A(\ket j\otimes u),
+ \qquad Mu=\sum_{j=1}^d\ket j\otimes K_B(\ket j\otimes u).
+\]
+The first factor in each local output of $L,M$ is called the
+reference. Reorder tensor factors when grouping the two references
+and the two qubits. The branch Choi operator and its output are
+\[
+  Y=(L\otimes M)\sigma(L\otimes M)^\dagger,\qquad
+  \Tr_{\rm ref}[(\rho_p^{\mathsf T}\otimes I)Y].
+\]
+The full transpose leaves $\rho_p$ unchanged. These identities follow
+by expanding the input in matrix units. PPT of $\sigma$ implies PPT
+of $Y$ by conjugating the second local map. If the helper has finite
+ratio, $S\preceq Y\preceq RS$ for the positive product
+$S=\ell LL^\dagger\otimes MM^\dagger$. One may scale $S,Y$ together
+to give $Y$ trace one.
+
+The averages over identical unitaries on the two references and,
+independently, on the two qubits preserve PPT, the branch fidelity
+and the masses in the four joint swap sectors. These averages project
+onto the symmetric and antisymmetric representations with scalar
+weights in each sector. Write the eigenvalues after averaging, up to a
+common scale, as
+\[
+ \begin{array}{c|cc}
+      & I-\Pi&\Pi\\\hline P_+&a&b\\ P_-&c&e
+ \end{array}
+ \qquad
+ \begin{gathered}
+ U=3a-b,\qquad V=e-3c,\\
+ W_+=3a+b,\qquad W_-=3c+e,\qquad D=sW_++vW_-.
+ \end{gathered}
+\]
+The product bound on $Y$ will be used \emph{before} averaging.
+In addition to nonnegative weights, PPT requires exactly
+\begin{equation}\label{eq:ppt}
+ U\ge V,\qquad U+kV\ge0,\qquad a+b\ge k(c+e).
+\end{equation}
+Indeed, after transposing the qubit swap the two reference sectors
+have weights $(a+b)/2,(c+e)/2$ off the maximally entangled qubit
+line and $U/2,-V/2$ on it. Now use $F_d^\Gamma=d\proj{\Phi_d}$.
+The branch fidelity satisfies
+\begin{equation}\label{eq:gain}
+ f-\tfrac12=\frac{v V-s U}{2D}.
+\end{equation}
+
+\paragraph{Construction.}
+The matching measurement realizes \eqref{eq:gain} with $Y$ replaced
+by the helper itself, of local dimension $2d$. Each side measures
+the input and reference in a common maximally entangled basis
+$(I\otimes U_j)\ket{\Phi_d}$, for instance the shift and phase basis.
+Keep the qubits for identical outcomes. The two identity outcomes
+give the stated contraction divided by $d^2$. Every other equal pair
+gives the same output by the $U\otimes U$ symmetry. The total
+success probability is $D/(d_+W_+ + d_-W_-)$.
+
+For $R>3$ choose $\epsilon=\min\{R-3,4/d\}$ and helper weights
+$(1,3-\epsilon,1,3+\epsilon)$ as in \cite{prior}.
+They meet \eqref{eq:ppt} with $U=V=\epsilon$ and have spectral
+ratio $3+\epsilon\le R$. Their gain is
+\begin{equation}\label{eq:smallgain}
+ f-\tfrac12=\frac{p\epsilon}{2(6+p\epsilon)}>0 .
+\end{equation}
+For $R\ge3+4/d$ set $x=1/(R-3)$ and take instead
+\[
+ c=x,\quad e=1+3x,\quad a=\frac{k(1+4x)+1}{4},\quad
+ b=\frac{3k(1+4x)-1}{4}.
+\]
+Here $U=V=1$ and $a+b=k(c+e)$. Using $x\le d/4$ and $k\ge1/2$
+gives $x\le a,b\le1+3x$ and the ratio is $R$.
+This proves the lower bound in Theorem~\ref{th:rate}.
+The same construction at $x=0$ attains the indicated unrestricted
+value. For unrestricted PPT helpers, positive gain requires $V>0$
+by \eqref{eq:ppt}. Scale to $V=1$. Then $U\ge1$, $W_-=1+6c$ and
+$W_+=[3(a+b)+U]/2\ge[3k(1+4c)+1]/2$. Thus $D\ge D_\infty$
+and $vV-sU\le p$, proving optimality in the unrestricted case.
+\input{converse}
+\input{certificate}
+\input{compression}
+\input{large}
+\input{uniform}
+\input{boundary}
+\input{thermal}
+\end{document}

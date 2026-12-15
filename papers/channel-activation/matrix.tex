@@ -1,0 +1,154 @@
+\section{A matrix witness and smaller helpers}\label{sec:matrix}
+Our strongest activation bound uses coherent inputs. Put
+$g_j=\sum_i p_i\chi_{ij}$, $v=(g_j)_{j=1}^{15}$,
+$\Gamma_{jk}=g_{j\xor k}$ for $j,k=1,\ldots,15$.
+The vector $e$ below consists of fifteen ones.
+For a positive matrix $D_0$ on sixteen labels, use the input
+\begin{equation}
+ \mathcal A(D_0)=\frac14\sum_{j,k=0}^{15}
+       (D_0)_{jk}P_jP_k\ot\ket j\bra k .                               \label{eq:controlled}
+\end{equation}
+This is a controlled unitary applied to $I_4/4\ot D_0$, so its
+unassisted input is maximally mixed after normalization.
+
+The receiver can undo the controlled unitary. Up to an independent
+maximally mixed factor the result has entries
+$g_{j\xor k}(D_0)_{jk}$. For the complementary output, including
+the reference, the matrix element on labels $(i,j),(i',k)$ is
+\[
+ \sqrt{p_i p_{i'}}(D_0)_{jk}\Tr(P_iP_jP_kP_{i'})/4 .
+\]
+It vanishes unless $w=i\xor j=i'\xor k$. On such a block the trace
+factor is $\gamma(i,j)\overline{\gamma(i',k)}$. Removing fixed phases
+gives blocks $T_w D_0 T_w$ for $T_w=\diag_j\sqrt{p_{w\xor j}}$.
+These descriptions also apply to directions.
+
+Use $D_0=1\oplus M$ with $M=aP+cF$, $P=ee^{\mathsf T}/15$,
+where $F$ is a rank-five projection orthogonal to $P$ and $a,c>0$.
+Take $X=\ket0\bra e+\ket e\bra0$ on the same labels. Divide both
+by $m=1+a+5c$. The direction is supported since $Me=ae$ and the
+two perturbations are positive for $15h^2\le a$.
+For a state $s\oplus A$ and a direction with off-diagonal vector $z$
+the SLD value is $4z^\dagger(sI+A)^{-1}z$. The preceding output
+calculations therefore give
+\begin{align}
+ \frac{mG_B}{4}&=v^{\mathsf T}(I+\Gamma\odot M)^{-1}v,\nonumber\\
+ \frac{mG_E}{4}&=\sum_w p_w e^{\mathsf T}
+ \left(M+\diag_{j\ne0}\frac{p_w}{p_{w\xor j}}\right)^{-1}e .             \label{eq:matrix}
+\end{align}
+All inverses are positive definite for $0<t<1$.
+
+\paragraph{Rational specification.}
+The following array of digits is in increasing order of nonzero
+Pauli labels, in both rows and columns. Define $H_0,N,L_0,K,I$
+as the indicator matrices of digits $0,1,2,3,4$, respectively.
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\texttt{411223322330011}&\texttt{141232301012323}&\texttt{114011023322332}\\
+\texttt{220422031133113}&\texttt{231241313203102}&\texttt{321214330121230}\\
+\texttt{330033412211221}&\texttt{202313142023131}&\texttt{213130224313120}\\
+\texttt{303121203431212}&\texttt{312302121341203}&\texttt{022331133114022}\\
+\texttt{033112211220433}&\texttt{123103232102341}&\texttt{132320110232314}
+\end{tabular}
+\end{center}
+Read each group of fifteen digits as one row, left to right and then
+top to bottom. Put
+\begin{align*}
+ Q_0&=I-(I+H_0)/3,\qquad V=KQ_0/2,\qquad W=(N-L_0)/2,\\
+ F&=\tfrac12\left(Q_0+\frac{(1-3r^2)V+2rW}{1+3r^2}\right),\\
+ (a,c,r)&=(9.876906,\ 27.424134,\ -0.011472455).
+\end{align*}
+The decimals here are exact. Multiplication verifies $F^2=F=F^{\mathsf T}$,
+$\Tr F=5$ and $PF=0$. At $t=0.94409904743266$, exact rational solution
+of the sixteen-plus-one linear systems in \eqref{eq:matrix} gives
+\[
+ 9.59\,10^{-13}<m(G_B-G_E)/4<9.61\,10^{-13}.
+\]
+The verifier \texttt{matricial/verify\_matrix.py} uses rational
+arithmetic for the sign. As a less sensitive check, at $t=0.9441$
+using $(9.88,27.42,-0.0115)$ gives $m(G_B-G_E)/4>7.05\,10^{-6}$.
+Proposition~\ref{prop:loc} and monotonicity now give positivity
+throughout the claimed interval. The twenty-use bound in
+Theorem~\ref{th:answers} additionally uses the reduced label space
+and two-moment estimate below.
+
+\subsection{Only the anchor label has to be repeated}
+The helper-size bound in Proposition~\ref{prop:loc} can be sharpened
+for \eqref{eq:matrix}. Use an enlarged label space consisting of
+the fifteen nonzero labels and $n+1$ copies of label zero, indexed
+by $0,1,\ldots,n$. Apply the same controlled encoding, with identity
+on every copy of label zero. On this enlarged space take the baseline
+and direction before encoding to be
+\[
+ \begin{pmatrix}
+ M & \epsilon e b^{\mathsf T}\\
+ \epsilon b e^{\mathsf T}&\diag(1,\lambda_1,\ldots,\lambda_n)
+ \end{pmatrix},
+ \qquad 0_{15}\oplus H_0',\qquad b=(0,1,\ldots,1)^{\mathsf T},
+\]
+where $H_0'$ is the Hermitian matrix with entries $h_j$ at $(0,j)$
+and $(j,0)$ only. Use a common trace normalization. Positivity for
+small perturbations follows from $e\in\operatorname{im}M$. Each output block has
+the form
+\[
+ \begin{pmatrix}A&\epsilon z b^{\mathsf T}\\
+ \epsilon b z^\dagger & s\diag(1,\lambda_1,\ldots,\lambda_n)
+ \end{pmatrix},\qquad\text{direction }0\oplus sH_0'.
+\]
+For Bob, $(A,z,s)=(\Gamma\odot M,v,1)$.
+At Eve's index $w$ take $D_w=\diag_{j\ne0}\sqrt{p_{w\xor j}}$ and
+$(A,z,s)=(D_w M D_w,\sqrt{p_w}D_w e,p_w)$.
+The grouping rule uses XOR with zero for every repeated label.
+All tangents are supported, and $\sum s=1$ for each side.
+
+Apply the same inverse expansion as in Proposition~\ref{prop:loc}.
+At order zero the costs agree, the linear terms vanish and the
+integrated second coefficient per block, up to the common
+normalization, is
+\[
+ 2\int_0^1\psi(u)^2 z^\dagger[u A+(1-u)s I]^{-1}z\,\dd u .
+\]
+For symmetric $\phi$ one may average the resolvents at $u$ and
+$1-u$. The same two-sided bound by the value at $1/2$ and that
+value divided by $4u(1-u)$ applies to each eigenvalue of $A$.
+At $1/2$ the sums have the ratio $G_E/G_B$ in \eqref{eq:matrix}.
+Thus the entire argument requires only $16+n$ dimensions.
+
+\input{envelope}
+
+\subsection{A limitation specific to this witness}
+For the split $D_0=1\oplus M$ with arbitrary complex positive
+semidefinite $M$ and Hermitian direction supported only on the
+off-diagonal blocks, no SLD violation occurs for $t\le0.9440989$.
+This excludes a substantial improvement from varying $M$ alone.
+It does not imply an operational nonactivation result.
+
+At the stated rational endpoint write the off-diagonal column as $x$.
+The right sides of \eqref{eq:matrix} then use $v\odot x,x$ in place
+of $v,e$, with the corresponding conjugate transposes on the
+left. For physical two-sided perturbations take $x\in\operatorname{im}M$
+when $M$ is singular. The algebraic estimate holds for every $x$.
+Sufficient conditions for Bob's term to be no larger than
+Eve's are real vectors $z_i$ obeying
+\begin{equation}
+ \sum_i p_i z_i=v,\quad
+ \sum_i p_i z_i z_i^{\mathsf T}\preceq\Gamma,\quad
+ \sum_i p_i^2 z_{ij}^2/p_{i\xor j}\le1\quad(j\ne0).                     \label{eq:dual}
+\end{equation}
+Indeed in the variational formula for the inverse on Eve's side,
+test each term with $z_i\odot y$ for a common vector $y$. The linear
+terms match Bob's and the quadratic penalties are no larger by
+\eqref{eq:dual} and the Schur product theorem. Maximize over $y$.
+
+To specify the certificate use the fixed rational matrix $M_*$ above
+and $y=(I+\Gamma\odot M_*)^{-1}v$. Let $l_i$ be the componentwise
+quotient of $(M_*+\diag_j(p_i/p_{i\xor j}))^{-1}e$ by $y$.
+Take $z_i=v+(1-0.0000025)(l_i-\sum_k p_k l_k)$.
+The script \texttt{matricial/verify\_dual.py} checks all leading
+principal minors of the matrix slack and each scalar inequality
+exactly. The same conclusion holds at lower $t$ by receiver
+postprocessing and complementary data processing. For the latter,
+the old environment is recovered from an environment of the
+postprocessed channel simply by discarding the extra dilation
+output. SLD monotonicity follows directly from its variational form.

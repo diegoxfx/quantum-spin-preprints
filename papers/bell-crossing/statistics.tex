@@ -1,0 +1,185 @@
+\subsection{An observable score with abstentions}\label{sec:statistics}
+Write $F_\zeta=(1+\zeta)/(4-2\zeta)$. At fixed visibility
+$0<\zeta\le1$ the local bound extends to
+\begin{equation}\label{eq:vis}
+ p\le(2-\zeta)p_\star+
+ K_\zeta\,p(F_\zeta-F),\qquad
+ K_\zeta=\frac{[(2-\zeta)(\kappa-1)+\zeta](4-2\zeta)}
+ {(1+\zeta)\zeta}.
+\end{equation}
+Indeed $y+e\le p_\star+\kappa e$ in the preceding proof. Substitute
+for $y$ in the formula for $p$. The coefficient of $e$ is then
+$(2-\zeta)(\kappa-1)+\zeta$. The coefficients of $bw$ and $bD$ are
+covered by the second identity since $K_\zeta/(4-2\zeta)$ is at
+least both $2/(3\zeta)$ and $1/(1+\zeta)$.
+For instance, at $\zeta=1$, a response rate of $1/3$ requires
+$F\le 1-(1-3p_\star)/\kappa<0.979796$ in the local model.
+
+Here is one way to use the bound without estimating a conditional
+ratio. Suppose an experimenter supplies fresh ideal instances at
+$\zeta=1$ with independent, hidden, uniform labels and checks all
+answers. Each trial may use a local protocol chosen on the basis of
+the past classical record. No quantum system is carried across trials
+and no other shared entanglement is supplied. Count every trial,
+including abstentions. Put
+\[
+ X=\begin{cases}
+ 1&\text{correct},\\
+ -49/20&\text{wrong},\\
+ 0&\text{abstention},
+ \end{cases}\qquad
+ p_0=0.310103,\quad r=1/3,\quad
+ \eta=\frac{r-p_0}{p_0(1-p_0)} .
+\]
+By \eqref{eq:score}, $\E(X\mid\text{past})\le p_0$, using the deliberately rounded penalty $69/20>\kappa$. More generally the same test works with $p_0$ increased
+by $69\delta/20$ and $\eta$ recomputed, as long as $p_0<r$, if the
+conditional classical--quantum input, including the hidden label and
+every accessible input register, is within trace distance $\delta$ of the specified state. Indeed the
+score range has width $69/20$ and the output total variation distance
+is at most $\delta$. Throughout both tests condition on the full classical history,
+including all earlier scores even if known only to the verifier,
+and all prior information available to the laboratories. Fix the calibration bound before examining the outcomes.
+The trace distance uses half the trace norm.
+
+For $f(x)=1+\eta(x-p_0)$ the three factors are positive and
+$T_n=\prod_{j=1}^n f(X_j)$ is a nonnegative supermartingale with
+$T_0=1$. The probability under the local model that $T_n$ ever reaches
+$100$ is at most $0.01$. Stop the process at the first crossing
+or a fixed horizon. Its expected stopped value is at most one, so
+the result follows by taking horizons to infinity. This is the usual
+test-factor argument \cite{ville}.
+
+At the ideal separable benchmark $\Pr(X=1)=r$, $\Pr(X=0)=1-r$,
+the factors are $r/p_0$ and $(1-r)/(1-p_0)$. In fact $f$ maximizes
+expected log growth for this benchmark among nonnegative factors $g$
+valid for every distribution satisfying the single mean constraint.
+To see this, Jensen's inequality gives
+\[
+ \E_{\rm bench}\log(g/f)
+ \le\log[p_0g(1)+(1-p_0)g(0)]\le0,
+\]
+since the two-point distribution with correct probability $p_0$
+and no errors satisfies that constraint. The assertion concerns the
+relaxation by one mean bound.
+
+For $\delta=0$ and $12\,000$ trials with no wrong answers,
+$T_{12000}\ge100$ exactly when there are at least $3903$ correct
+answers. With exactly $4000$ answers the final product reaches
+$100$ precisely for at most $24$ wrong answers. At the ideal
+independent separable benchmark, the probability of reaching
+that final value is
+\[
+ \sum_{j=3903}^{12000}\binom{12000}{j}\frac{2^{12000-j}}{3^{12000}}
+ \in(0.97068,0.97069).
+\]
+The probability of ever crossing by that horizon is at least this large.
+
+
+\subsection{How many trials suffice at a fixed horizon?}
+\label{sec:horizon}
+Let $C_n,W_n$ count correct and wrong answers in $n$ trials. Choose
+one row of the following table before the experiment. Reject the
+local model when $C_n-jW_n\ge k$ at that horizon. The last two
+columns bound the probability of rejection from above under the
+local model and from below under the separable benchmark,
+respectively. The first three rows use ideal inputs. The last
+row permits a specified conditional deviation in both models.
+\[
+\begin{array}{rrrrrr}
+ \toprule
+ \delta&n&j&k&\text{Size at most}&\text{Power at least}\\
+ \midrule
+ 0&6440&8&2085&0.009999&0.95010\\
+ 0&6600&3&2137&0.009976&0.95161\\
+ 0&7800&3&2517&0.009756&0.97777\\
+ 0.001&15000&3&4838&0.009943&0.95865\\
+ \bottomrule
+\end{array}
+\]
+For example at $6600$ trials with $2200$ answers this permits
+$15$ wrong ones. At $15000$ with $5000$ answers it permits $40$.
+Counting only trials with an answer would invalidate these tests.
+
+\begin{prop}\label{prop:horizon}
+For the ideal benchmark, $6440$ is the shortest fixed horizon
+with size at most $1\%$ against the relaxed adaptive null
+\eqref{eq:nullpolygon} at $\delta=0$ and power at least $95\%$,
+among deterministic tests of the counts whose rejection rule is
+nondecreasing in $C_n$ when $W_n=0$.
+\end{prop}
+
+\begin{proof}[Proof of the table and Proposition~\ref{prop:horizon}]
+Condition on the entire classical past. For the local model assume
+the three-outcome distribution differs in total variation by at
+most $\delta$ from that of an allowed local instrument on an ideal
+instance. The trace-distance hypothesis above suffices. Denote the
+conditional probabilities of correct and wrong answers by $c,w$.
+By \eqref{eq:score} and \eqref{eq:frontier} they belong to the polygon
+\begin{equation}\label{eq:nullpolygon}
+ c,w\ge0,\quad c+w\le1,\quad
+ c\le p_0+2.45w+3.45\delta,\quad 3c-w\le1+4\delta .
+\end{equation}
+Both shifts follow from the ranges of the scores.
+The relaxed null allows every adaptive choice in this polygon.
+For the comparison model assume that at each history the outcome law
+is within $\delta$ in total variation of $(1/3,2/3,0)$, in the order
+correct, abstention, wrong. This hypothesis is independent of the
+calibration requirement under the null.
+
+For the relaxed null let $V_l(z)$ be the maximal chance of scoring
+at least $z$ in the remaining $l$ trials. Starting at
+$V_0(z)=\mathbf1_{z\le0}$, the exact recursion is
+\[
+ V_l(z)=\max_{(c,w)}
+ \{cV_{l-1}(z-1)+(1-c-w)V_{l-1}(z)+w V_{l-1}(z+j)\}.
+\]
+The functions decrease weakly in $z$. The recursion follows by
+conditioning on the next outcome and optimizing each continuation
+separately. Only the three vertices on the upper boundary for $c$
+before or at $c+w=1$ are needed. The other vertices are dominated by
+them in stochastic order. For $\delta=0$ or $0.001$ these three
+triples, with $c$ first and $w$ last, are
+\[
+ \begin{gathered}
+ (p_\delta,1-p_\delta,0),\qquad p_\delta=p_0+3.45\delta,\\
+ \frac{(2139897,4140412,69691)}{6350000}+(\delta,0,-\delta),
+ \qquad (1/2+\delta,0,1/2-\delta).
+ \end{gathered}
+\]
+The middle vertex solves both score inequalities at equality.
+We can put $V_l(z)=1$ for $z\le0$ since permanent abstention
+is allowed, and $V_l(z)=0$ for $z>l$.
+For power, the fixed triple $(1/3-\delta,2/3,\delta)$ is
+stochastically smallest among the allowed distributions. Use the
+same recursion without the maximum and with that triple. For
+$\delta>0$ negative thresholds must be computed down to $-jl$
+because future losses are possible.
+
+To exclude shorter horizons, on trials with no mistakes an admissible
+nontrivial rule has an integer threshold $k$ for $C_n$. This is the only
+part of its rejection set that contributes to ideal power. Delete all
+rejections with $W_n>0$ to minimize size at that threshold. In the null
+recursion replace the final term $wV_{l-1}(z+j)$ by zero. After reaching
+the threshold without errors one can still abstain forever. For
+$1\le n<6440$ and every $1\le k\le n$ the size exceeds $0.01$ or the
+ideal power is below $0.95$. Rejecting the null on every error-free record would
+have size one, and rejecting none would have power zero.
+
+The finite verification in \texttt{check\_horizon.cpp} rounds down
+after each convex combination on a grid of spacing $10^{-12}$.
+Every entry lies between the recorded value and that value plus
+$l\,10^{-12}$, by induction and the Lipschitz property of the maximum.
+No integer numerator exceeds $6350000\cdot10^{12}<2^{64}$. The
+exclusion uses the lower endpoint for size and the upper endpoint
+for power. The displayed table uses the opposite endpoints.
+\end{proof}
+
+The minimum in the proposition concerns the specified relaxation
+and testing class. It need not be minimal for the actual LOCC
+set. The separate guarantees for the table and the test that can
+be stopped early do not apply if the test is selected after
+examining the data.
+
+These are predictions under specified models. The separable
+instrument is an abstract comparator. Rejection alone does not
+identify which physical assumption failed.

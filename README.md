@@ -1,14 +1,14 @@
 # Quantum information and spin systems
 
-**Diego Cifuentes and ChatGPT** · 15 December 2026 · [Versioned collection](https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-15) · [BibTeX](preprints.bib) · [Reproduction](REPRODUCING.md) · [Revision notes](REVISIONS.md) · [En español](#en-español)
+**Diego Cifuentes and ChatGPT** · 16 December 2026 · [Versioned collection](https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-16) · [BibTeX](preprints.bib) · [Reproduction](REPRODUCING.md)
 
-This collection contains **16 theoretical preprints** and one shared technical supplement. Seven manuscripts are new (v1.0) and nine revise earlier preprints (v1.3). Each title opens the PDF. The source link includes the LaTeX files and the computational material for that paper.
+This collection contains **16 theoretical preprints** and one shared technical supplement. Each title opens the PDF. The source link includes the LaTeX files and the computational material for that paper.
 
 Diego Cifuentes directed the project. ChatGPT, an AI system, carried out all the research work reported here, including literature analysis, mathematical derivations, calculations, verification and writing. The byline records these roles. The manuscripts have not undergone external peer review or experimental validation and imply no institutional endorsement.
 
 ### Where to start
 
-- For the **four laboratories**, see the [main bounds and their assumptions](papers/bell-crossing/bell-crossing.pdf), especially §§6–7 and 13–19. The unrestricted multi-round LOCC optimum remains open. The [Spanish technical note](papers/bell-crossing/vecinos/README.md) treats a specified continuation at adjacent sites.
+- For the **four laboratories**, see the [main bounds and their assumptions](papers/bell-crossing/bell-crossing.pdf), especially §§6–7 and 13–19. The unrestricted multi-round LOCC optimum remains open.
 - For the **thermal results**, the [common-temperature protocol](papers/thermal-activation/thermal-activation.pdf) fixes two Hamiltonians. The [spectral threshold](papers/werner-threshold/werner-threshold.pdf) optimizes over all finite helper dimensions and local filters. The [secret-key paper](papers/thermal-key/thermal-key.pdf) studies a different operational task.
 - For the **two-qutrit input**, start with [the shared verification](supplements/werner-certificate/werner-certificate.pdf) and [its code](supplements/werner-certificate/). It reconstructs Faisal's rational witness, converts it to the input used here and proves separate statements for all copy numbers about entanglement and secret key.
 
@@ -62,9 +62,3 @@ Diego Cifuentes directed the project. ChatGPT, an AI system, carried out all the
 **External mathematics.** The asymptotic crossing rates use external tensor results. The finite four-laboratory gap does not require them. The additional 9/4 rank bound in the triangle paper and the arithmetic consequence in the four-spin paper identify their external inputs explicitly. The physical claims do not require an interpretation of an algebraic exponent as a physical constant.
 
 **Finite protocols.** The key protocols assume trusted local measurements, isolation and authenticated public discussion. The security error is weighted by acceptance, the quoted lengths exclude authentication costs and the numerical rehearsals use synthetic data.
-
-## En español
-
-La colección reúne **siete artículos nuevos y nueve revisados**. La [guía de cambios](REVISIONS.md) explica qué resultados se integraron y cuáles responden preguntas distintas. El [anexo de Werner](supplements/werner-certificate/werner-certificate.pdf) documenta el cálculo compartido por cinco manuscritos. Diego Cifuentes dirigió el proyecto. ChatGPT realizó toda la investigación, el código, las comprobaciones y la redacción.
-
-En el [cuadrado de cuatro laboratorios](papers/bell-crossing/bell-crossing.pdf) se puede responder sin error en el 25 % de los intentos. El óptimo local general sigue abierto por debajo del 31 %. El [anexo de laboratorios vecinos](papers/bell-crossing/vecinos/README.md) detalla en español un caso con restricciones sobre el orden de las intervenciones. Los resultados son teóricos y carecen de validación experimental y revisión externa por pares.

@@ -19,7 +19,7 @@ python -B verify.py --python --paper werner-threshold
 python -B verify.py --all
 ```
 
-The last command runs the manifest, every Python entry point under `papers/` and the four C++17 programs. It works offline once dependencies and the compiler are installed. It excludes the separate two-qutrit check below. Select `--python` or `--cpp` for just one language. Repeat `--paper` to combine directories. Each script runs in its own source directory in a fresh process. Compiled binaries are temporary. Some verifiers print diagnostics in Spanish.
+The last command runs the manifest, every Python entry point under `papers/` and the three C++17 programs. It works offline once dependencies and the compiler are installed. It excludes the separate two-qutrit check below. Select `--python` or `--cpp` for just one language. Repeat `--paper` to combine directories. Each script runs in its own source directory in a fresh process. Compiled binaries are temporary.
 
 For C++ use a GCC- or Clang-compatible executable on `PATH` as `c++`, set `CXX` to its executable path, or set `ZIG` to the path of the Zig executable. If `ZIG` is set it takes precedence. The tested Windows build used Zig 0.14.1, C++17, optimization level 3, floating-point contraction disabled and no fast-math options. For example, in PowerShell with Zig on the search path, run
 
@@ -53,11 +53,11 @@ The all-copy argument, operational assumptions, public transcript and security p
 
 | Folder | Main check and its limits |
 | --- | --- |
-| [bell-crossing](papers/bell-crossing/) | Integer tests of finite identities and count thresholds, algebraic and numerical checks of filters, phases and stopping bounds. `check_horizon.cpp` concerns a specified class of count tests. The [adjacent-site note](papers/bell-crossing/vecinos/README.md) has two Python scripts and one C++ certificate. Its fixed continuation order matters. |
-| [triangle-sectors](papers/triangle-sectors/) | Run `verificar_ppt_igualdad.py` without arguments for the full set, including the eight-copy correction, and `verificar_tres.py` for the three-outcome problem. Keep all nine `.json.xz` files next to the scripts. Cases six and seven are the largest. All larger sizes use an analytic product rule. |
+| [bell-crossing](papers/bell-crossing/) | Integer tests of finite identities and count thresholds, algebraic and numerical checks of filters, phases and stopping bounds. `check_horizon.cpp` concerns a specified class of count tests. |
+| [triangle-sectors](papers/triangle-sectors/) | Run `verify_ppt_equality.py` without arguments for the full set, including the eight-copy correction, and `verify_three.py` for the three-outcome problem. Keep all nine `.json.xz` files next to the scripts. Cases six and seven are the largest. All larger sizes use an analytic product rule. |
 | [werner-threshold](papers/werner-threshold/) | `cert512.py` reads `tree512.txt` for the rational certificate at 5/12. The remaining scripts check the angular, high-ratio, plane and budget inequalities. |
 | [thermal-key](papers/thermal-key/) | `check.py`, `derived.py`, `switches.py` and `local_test.py` include interval bounds. `filter_exact.py` and `check_no_parity.py` perform exact calculations. `matrices.py` checks small dense examples numerically. `rehearsal.cpp` runs synthetic tests only. It supplies neither operational cryptography nor experimental data. |
-| [channel-activation](papers/channel-activation/) | Includes rational witnesses and interval bounds, including `matricial/verify_matrix.py` near the transition. `direct.py` is a numerical diagnostic. The analytic equivalence does not follow from the numerical tests. |
+| [channel-activation](papers/channel-activation/) | Includes rational witnesses and interval bounds, including `matrix/verify_matrix.py` near the transition. `direct.py` is a numerical diagnostic. The analytic equivalence does not follow from the numerical tests. |
 | [channel-orders](papers/channel-orders/) | `check_orders.py` and `check_cost.py` test information, comparison and localization formulas numerically. `check_example.py` checks the separating example. Arbitrary references and copy numbers are handled analytically. |
 | [erasure-blocks](papers/erasure-blocks/) | `check_cube.py` tests finite cube instances. The dimension bounds and asymptotic regimes are proved in the text. |
 | [fourth-moment](papers/fourth-moment/) | `check.cpp` enumerates short circuits with exact integer arithmetic and tests both constructions. |

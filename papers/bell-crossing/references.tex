@@ -1,11 +1,4 @@
 \section{Checks and scope}
-The optional technical note \href{https://github.com/diegoxfx/quantum-spin-preprints/blob/preprints-2026-12-15/papers/bell-crossing/vecinos/README.md}{\emph{Dos retornos en laboratorios vecinos}} (in Spanish)
-studies a restricted continuation after a specified prefix with
-fixed order $C,A,D$. Its bounds use the hypotheses of that note.
-Its separate verifiers are \texttt{certifica\_rango\_tres.py},
-\texttt{certifica\_eje.cpp} and \texttt{certifica\_mezcla.py} in
-\texttt{vecinos/}. None of the main theorems relies on that note.
-
 For Section~\ref{sec:overlap}, \texttt{check\_overlap.py} tests the
 projection, phase, determinant and Schmidt coefficient formulas,
 and checks the scalar estimates on a grid. For
@@ -18,8 +11,8 @@ for the two-qubit pair identity, the finite averages in
 uses interval arithmetic for the numerical comparison.
 The coefficient $\mathcal A=3$ in Theorem~\ref{thm:gap} is
 analytic. No numerical optimization enters the separation.
-The scripts \texttt{check\_gram.py}, \texttt{check\_three.py}, \texttt{check\_lineal.py} and
-\texttt{check\_opuestos\_general.py} test the splitting identities,
+The scripts \texttt{check\_gram.py}, \texttt{check\_three.py}, \texttt{check\_linear.py} and
+\texttt{check\_opposite\_general.py} test the splitting identities,
 the estimates for imperfect answers and the determinant inequality on
 complex matrices. The two matrix estimates are tested by
 \texttt{check\_sharp.py}. The finite-sample claims in
@@ -33,7 +26,7 @@ and singular-value bounds, including rectangular and singular examples.
 The script \texttt{check\_phases.py} checks both instruments in
 Section~\ref{sec:phases} exactly by clearing the common square-root
 factors from each flag block. The auxiliary scripts
-\texttt{check\_fase\_global.py} and \texttt{check\_adj.py} check
+\texttt{check\_global\_phase.py} and \texttt{check\_adj.py} check
 the matrix expansions in that section. In Section~\ref{sec:delay},
 \texttt{check\_delayed.py} tests the determinant, averaging and
 filter identities, including nonunitary filters at all sites.

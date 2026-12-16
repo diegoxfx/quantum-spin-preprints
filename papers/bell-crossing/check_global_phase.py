@@ -47,4 +47,4 @@ def trial(N):
  assert np.min(product+disc)>=2-1e-8
  return np.min(product+disc)
 if __name__=='__main__':
- print('mínimo en 10000 ensayos',trial(10000))
+ print('minimum over 10000 trials',trial(10000))

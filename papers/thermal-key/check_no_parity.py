@@ -1,9 +1,9 @@
-"""Certificado racional para cualquier POVM de Eve sobre una copia.
-Orden de los bits de cada fila x,y,i,j donde i,j son los escudos.
+"""Rational certificate for any single-copy POVM by Eve.
+Each row has bit order x,y,i,j with shield bits i,j.
 The proof is in the appendix on the parity assumption.
 """
 from fractions import Fraction as F
-sectores = [
+sectors = [
     ([0, 4, 7, 8, 11, 12], [
         [78255645, -34012467, -8881985, -8587220, -8784983, 67563794],
         [-34012467, 102215701, -1092652, 67563794, 71482327, 8595847],
@@ -55,7 +55,7 @@ def positive(A):
     solve(A,ident(len(A)),True)
 n=16
 X=[[F(0)]*n for _ in range(n)]
-for ids,block in sectores:
+for ids,block in sectors:
     for i,row in zip(ids,block):
         for j,v in zip(ids,row):
             X[i][j]=F(v)
@@ -72,12 +72,12 @@ assert (3-tp)**2<8<(3-tm)**2
 alpha=F(23,20)
 O=[1-alpha*(z-tm) for z in Z]
 assert min(O)>0
-# Cota escalar. Usamos 0.69 < log(2) < 0.70.
+# Scalar bound using 0.69 < log(2) < 0.70.
 assert F(69,100)<2*(F(1,3)+F(1,81))
 assert 2*(F(1,3)+F(1,81)+F(1,5*3**5)*F(9,8))<F(7,10)
 h=1+F(2,5)*F(1,25)
 assert (h+alpha**2*h**2/100)*F(100,138)<F(3,4)
-# Proyector ortogonal sobre el espacio generado por seis columnas de X.
+# Orthogonal projector onto the span of six columns of X.
 B=[[row[i] for i in [0,1,2,3,4,7]] for row in X]
 BT=trans(B)
 G=mul(BT,B)
@@ -86,13 +86,13 @@ assert mul(Pi,Pi)==Pi==trans(Pi)
 for sign in [-1,1]:
     positive(mul(BT,[[x*(F(2,25)+sign*y) for x in row] for row,y in zip(B,Y)]))
 e=1-tr(mul(X,Pi))/T
-# Minimizamos tr X M O^{-1} M^T en M=Y+K, con K antisimetrica.
+# Minimize tr X M O^{-1} M^T over M=Y+K with skew-symmetric K.
 M=[[F(y*(i==j)) for j in range(n)] for i,y in enumerate(Y)]
-for ids,_ in sectores:
+for ids,_ in sectors:
     pairs=[(i,j) for i in ids for j in ids if i<j]
     A=[]; R=[]
     for i,j in pairs:
-        # El gradiente se anula si X M O^{-1} es simetrica.
+        # The gradient vanishes when X M O^{-1} is symmetric.
         A.append([((b==j)*X[i][a]-(a==j)*X[i][b])/O[j]
                   -((b==i)*X[j][a]-(a==i)*X[j][b])/O[i] for a,b in pairs])
         R.append([X[i][j]*(Y[i]/O[i]-Y[j]/O[j])])
@@ -109,5 +109,5 @@ gap=g-F(3,4)*v-12*e
 assert g>F(934,10**6) and v<F(1199,10**6) and 0<=e<F(12,10**8)
 assert gap>F(33,10**6)
 print('T =',T)
-for name,u in [('g',g),('v',v),('e',e),('cota del exceso',gap)]:
+for name,u in [('g',g),('v',v),('e',e),('lower bound on the excess',gap)]:
     print(name, float(u))

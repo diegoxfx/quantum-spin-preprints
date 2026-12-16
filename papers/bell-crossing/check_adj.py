@@ -1,4 +1,4 @@
-from check_fase_global import *
+from check_global_phase import *
 def trial_adj(N):
  x=rng.normal(size=(N,4,3))
  x=x/np.maximum(1,norm(x,axis=-1,keepdims=True)/.93)
@@ -27,5 +27,5 @@ def trial_adj(N):
  assert np.min(cross-(3+k*(1-h*z-z*w0-w0*h))/4)>-1e-6
  assert np.min(budget-L*prod)>-1e-6
  assert np.min(budget+cross)>1+np.sqrt(2)-1e-6
- print('mínimo observado',np.min(budget+cross))
+ print('observed minimum',np.min(budget+cross))
 if __name__=='__main__':trial_adj(10000)

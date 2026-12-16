@@ -1,12 +1,12 @@
-"""Comprobación racional de la tabla PPT para los tres anuncios."""
+"""Exact rational check of the PPT table for three announcements."""
 from fractions import Fraction as Q
 from itertools import product
 
 if not __debug__:
-    raise RuntimeError('Ejecute sin optimización de aserciones')
+    raise RuntimeError('Run with assertions enabled')
 
 
-def tabla(n):
+def table(n):
     d = n * n
     if n == 2:
         return [
@@ -24,25 +24,25 @@ def tabla(n):
             [(m,0,0,0) for m in M]], 1
 
 
-def comprobar(n):
+def verify(n):
     d = n*n
-    tablas, den = tabla(n)
-    casos = [([0,1],[-1,1]), ([0,1],[0,d]), ([Q(-1,n),Q(1,n)],[0,-n,n])]
-    for bloque, (xs, fs) in enumerate(casos):
+    tables, den = table(n)
+    cases = [([0,1],[-1,1]), ([0,1],[0,d]), ([Q(-1,n),Q(1,n)],[0,-n,n])]
+    for block, (xs, fs) in enumerate(cases):
         for x, f in product(xs,fs):
             p = [Q(1+f,2), (1-x)*Q(1-f,2), x*Q(1-f,2)]
-            vals = [[Q(a+b*x+c*f+e*x*f,den) for a,b,c,e in filas] for filas in tablas]
+            vals = [[Q(a+b*x+c*f+e*x*f,den) for a,b,c,e in rows] for rows in tables]
             assert [sum(row) for row in vals] == [1,d-1,d-1]
             assert all(z >= 0 for row in vals for z in row)
             for h in range(3):
                 t = vals[0][h]
-                if bloque == 0:
+                if block == 0:
                     assert d*t >= p[h]
                 else:
-                    assert vals[bloque][h] >= abs(p[h]-t)
+                    assert vals[block][h] >= abs(p[h]-t)
 
 
 if __name__ == "__main__":
     for n in [*range(2,130), 256, 1024, 65536, 10**30]:
-        comprobar(n)
-    print("Tabla n=2 y muestras de la fórmula general verificadas con fracciones.")
+        verify(n)
+    print("Verified the n=2 table and samples of the general formula with rational numbers.")

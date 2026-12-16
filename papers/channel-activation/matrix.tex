@@ -65,7 +65,7 @@ of the sixteen-plus-one linear systems in \eqref{eq:matrix} gives
 \[
  9.59\,10^{-13}<m(G_B-G_E)/4<9.61\,10^{-13}.
 \]
-The verifier \texttt{matricial/verify\_matrix.py} uses rational
+The verifier \texttt{matrix/verify\_matrix.py} uses rational
 arithmetic for the sign. As a less sensitive check, at $t=0.9441$
 using $(9.88,27.42,-0.0115)$ gives $m(G_B-G_E)/4>7.05\,10^{-6}$.
 Proposition~\ref{prop:loc} and monotonicity now give positivity
@@ -145,7 +145,7 @@ To specify the certificate use the fixed rational matrix $M_*$ above
 and $y=(I+\Gamma\odot M_*)^{-1}v$. Let $l_i$ be the componentwise
 quotient of $(M_*+\diag_j(p_i/p_{i\xor j}))^{-1}e$ by $y$.
 Take $z_i=v+(1-0.0000025)(l_i-\sum_k p_k l_k)$.
-The script \texttt{matricial/verify\_dual.py} checks all leading
+The script \texttt{matrix/verify\_dual.py} checks all leading
 principal minors of the matrix slack and each scalar inequality
 exactly. The same conclusion holds at lower $t$ by receiver
 postprocessing and complementary data processing. For the latter,

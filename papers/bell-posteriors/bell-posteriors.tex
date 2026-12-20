@@ -3,7 +3,7 @@
 We bound the probability of producing two diagonal Bell pairs from a
 single coherent superposition of the two nearest-neighbour matchings
 of a square. Under local operations and classical communication,
-the probability of a heralded answer is strictly below $0.3003$ at
+the probability of a heralded answer is strictly below $0.297799$ at
 unit conditional fidelity. The bound is uniform in the number of
 rounds and applies to sequences with vanishing conditional error.
 A pair of simultaneous Pauli insertions gives an analytic bound
@@ -13,7 +13,9 @@ pair states. The conditional mean charges the cost of reconciling
 the information acquired on different edges. A matrix concavity
 argument retains some of the cost of growing the singular values
 when the Schmidt imbalance recedes after a large excursion.
-A short rational certificate verifies the final scalar inequalities.
+A second charge for reaching an imbalance level accounts for the cost
+of continuing from the first visit. A rational certificate verifies
+the scalar inequalities.
 The known success probability $1/4$ leaves an open gap.
 \end{abstract}
 
@@ -41,7 +43,7 @@ Denote the supremum at $F=1$ by $p_{\rm ex}$.
 For the conversion in \eqref{eq:task},
 \[
  \boxed{\quad \tfrac14\le p_{\rm ex}\le p_{\rm lim}
-       <\tfrac{3003}{10000}.\quad}
+       <\tfrac{297799}{1000000}.\quad}
 \]
 This also bounds exact conversion in the closure of finite-round LOCC.
 \end{theorem}
@@ -82,6 +84,13 @@ a different phase correction and a process measuring the second
 singular values of projected states. All estimates needed for the
 new upper bound are proved below. The comparison with separable
 operations is contextual and plays no role in the proof.
+
+\deephead{Changes in version 1.1}
+Version 1.0 gave $p_{\rm lim}<0.3003$. Starting from the same two-edge
+inequality, we now use a longitudinal projection, independent parameters
+in the phase correction, and two estimates for visits to large
+imbalances. The current proof and its certificate replace the previous
+numerical argument.
 
 \section{Effects, exact answers and changes of measure}
 Use $I/256$ as a reference input. Refine each local instrument into

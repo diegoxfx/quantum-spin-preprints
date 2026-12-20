@@ -1,0 +1,65 @@
+\section{The opposite laboratory acts fifth}\label{sec:opposite}
+Fix an outcome at $D$ and write $b_D=r\theta$ with $r>0$ and
+$|\theta|=1$. Take $E=\diag(1,\bar\theta)$. The block determinant
+\[
+ \det\begin{pmatrix}I&QF_0-W\\-E&F_0+EW\end{pmatrix}
+ =\det((I+EQ)F_0)=2(1+r)\det F_0
+\]
+gives the required magnitude after multiplication by $2r/(1+r)$.
+Laplace expansion in the first two rows pairs their minors with
+signed complementary minors of the last two. These are affine in
+$\ell$, since only the last column changes. Restoring $\det P$ and
+$\det C'$ therefore gives a bilinear functional.
+
+The first column $k$ of $QF_0-W$ is fixed. The rows at $A$
+annihilate $(-k^\top,1,0)^\top$ and hence lie in a common
+three-space. For the constant part of the functional, the squared
+coefficient norm before restriction is
+$\det(I+(Y_0+EW)^\dagger(Y_0+EW))$ by Cauchy--Binet.
+For the two linear coefficients only the minors of the first
+three columns at $A$ occur. They are proportional to the minors
+of $[I,k]$, of norm $\sqrt{1+\norm{k}^2}$. Project their
+coefficients onto the dual of this line. If $p_1$ is the first
+column of $Y_0+EW$, evaluating the determinants with last column
+$\sigma e_i$ in the lower block gives the sum of squared norms
+\[
+ \sigma^2\frac{\norm{p_1+Ek}^2}{1+\norm{k}^2}
+ \le \sigma^2(1+\norm{p_1}^2).
+\]
+The inequality uses the operator norm of $[E,p_1]$. By
+Lemma~\ref{lem:area} the conditional contribution to
+\eqref{eq:charge} is at most $|\det J'|\frac{2r}{1+r}f(\theta)$,
+where
+\[
+ f(\theta)^2=\det\big(I+(Y_0+EW)^\dagger(Y_0+EW)
+                                  +\sigma^2 e_2e_2^\dagger\big).
+\]
+
+There are fixed vectors $a,d$ with $f(\theta)=\norm{a+\bar\theta d}$.
+Take the minors of the matrix with stacked rows $I,Y_0+EW$ and
+$\sigma e_2^\top$. Only one row involves $\bar\theta$. Now
+\begin{equation}\label{eq:phase}
+ \left(\frac{2r}{1+r}\right)^2 f(\theta)^2\le
+ \tfrac12\left(\norm{a+\overline{b_D}d}^2+\norm{b_D a+d}^2\right).
+\end{equation}
+Multiply the second vector by $\bar\theta$ and take the norm of
+the average. Its prefactor $(1+r)/2$ dominates $2r/(1+r)$.
+
+Conjugate the first vector in the bound. As $b_D=v+g\rho_2$,
+the square root of the right side multiplied by $|\det J'|$
+is a norm of a linear function of the minors at $D$.
+Lemma~\ref{lem:area} sums these costs, including by homogeneous
+extension at excluded outcomes. The squared coefficient norm is
+\[
+ \tfrac12\left(\norm{a+vd}^2+g^2\norm{d}^2+
+        \norm{va+d}^2+g^2\norm{a}^2\right)=\E f(\Theta)^2
+\]
+for a random sign $\Theta$ of mean $v$. Write $l_2$ for the second
+row of $Y_0+VW$. The fluctuating row is
+$l_2+(\Theta-v)w_2$. In Cauchy--Binet, replacing it by the two rows
+$l_2,g w_2$ reproduces the expected squares and adds just their
+mutual minor. Thus
+\[
+ \E f(\Theta)^2=\det T-g^2\left|\det\binom{l_2}{w_2}\right|^2\le\det T.
+\]
+This proves \eqref{eq:charge} for $D$ fifth.

@@ -1,0 +1,97 @@
+\subsection{Terminal budget}
+Use the law of Section~\ref{sec:ends}, with one matching fixed. Write
+\[
+ A_D=2b_D^2+4b_D+1,\quad C_4=\alpha(1+b)^2-B_2^2,\quad
+ C_Q=C_4-B_2^2J(1).
+\]
+Let $z$ be the regularized terminal variable of \eqref{eq:z} below.
+On positive exact answers it tends to $\rho$, and on zero-weight
+answers with $P>0$ to one. With subscript $\mathrm{end}$ marking
+terminal values, we claim
+\begin{align}
+ \E_s D_{*,{\rm end}}
+ &\le U_0+\lambda C_Q Q+
+ \lambda\E_s[\evt_\ans(C_4z^4-B_2^2 J(z))]+o(1),\label{eq:upper}\\
+ U_0&=L+\gamma p-2p^2/L+2L(1-v)(B_2-b)^2-2\lambda\alpha b(1-p).
+ \nonumber
+\end{align}
+
+\deephead{Positive answers}
+In the limit $z_i=-r_i$, $c=-(1+\rho^2)/2$, $V-|c|^2=h/P$.
+The phase and $R_i^\circ$ terms are zero. The two terminal
+predictands agree, so the posterior equals both. The terms
+$\ell_0(s)L_e,\ell_0(t)L_f$ vanish as well. Indeed the
+undifferenced identity \eqref{eq:null} gives $Z z_f=c z_e$ and
+$Z^\top z_e=c z_f$ by comparing signs. For $\rho>0$ the squared
+inverse Gram norm of the contraction of $Z$ in the longitudinal
+direction of $f$ is $|c|^2$, and $U_e(0)=|z_{f,\parallel}|^2=\rho^2$.
+The two contributions to $L_e$ cancel. Exchange the two edges for
+$L_f$. At $\rho=0$ use $\ell_0(0)=0$. Thus
+\begin{equation}\label{eq:termplus}
+ D_{*,{\rm end}}\longrightarrow
+ (A_D+2\zeta)\rho^2+\gamma h/P+\lambda(C_4\rho^4-B_2^2J(\rho)).
+\end{equation}
+
+\deephead{Failures of positive matching weight}
+We have $t,s\to1$, $n-cm\to0$, $X_i\to\Re c$ and
+$R_i^\circ\to2(\Im c)^2$. Also $L_e,L_f\to0$ because
+$\bra{m_i}D_i^\circ\ket{m_i}=t_i-1$. Near this corner the
+denominator of the fraction in \eqref{eq:phase2} is comparable to
+$(1-t)+(1-s)$ and $g(s)/(s g_1)=1+O(1-s)$. By contracting against
+$(I-\Pi_i)m_i$,
+\[
+ |I_i+\Im c|\le(1-t_i)|c|+\sqrt{1-t_i}\norm{n-cm}.
+\]
+The fraction tends to zero, so $\Gamma_B\to-(\Im c)^2/(B g_1)$.
+Using $P|c|^2=P'$ at the limit, the coefficient of $P(\Im c)^2$
+left over is
+\[
+ 2-4\gamma+4r(1)-1/(Bg_1)-\lambda\alpha=h_1-\lambda\alpha\le0
+\]
+by $1/(Bg_1)=1/B+2r(1)$ and $d_*>\delta$.
+The posterior tends to $\Re c-b$ on either edge. Consequently,
+writing unregularized quantities on the right,
+\begin{align}
+ \limsup_{\eps\downarrow0}P D_{*,{\rm end}}
+ &\le(2b_D^2+2\zeta)P-4b_D\Re C+P'\nonumber\\
+ &\quad+\lambda\big[\alpha P'-2\alpha b\Re C+
+    \{\alpha b^2-B_2^2(1+J(1))\}P\big].\label{eq:termminus}
+\end{align}
+The same limits with $c=-1$ give \eqref{eq:termplus} for
+zero-weight answers with $P>0$ at $\rho=1$.
+
+\deephead{Zero matching weight}
+When $P=0<P'$ the outcome is a failure. If $e$ vanishes then
+$c=z_f=0$ and $z_e^\top z_e=0$ as in Section~\ref{sec:ends}.
+Also $r_e^\top z_e=0$. If one local block vanishes its cross block
+vanishes. Otherwise the two rank-one input lines are orthogonal after
+conjugating one. Use conjugate link bases to put the two Grams on
+different diagonal entries. Regularization keeps them diagonal.
+Only the diagonal Pauli overlaps the pair, and it cannot connect
+the two cross-block lines. Thus $\Gamma_B=0$ and the real posterior
+terms stay bounded. The terms $(1-\gamma)U_e(0)+\gamma V$ cost
+at most $P'$ after weighting, and the $R_i^\circ$ terms cost at most
+$r(1)P'$. For a unit product of four local vectors the expectation
+of $D_i^\circ$ is nonnegative by its positive partial transpose and
+is at most $1-p_i$ with $p_i$ the expectation of $P_i$. Hence on
+such a product
+\[
+ L_e+L_f\le[(1-p_e)(1+p_f)+(1-p_f)(1+p_e)]/2\le1 .
+\]
+The normalized other matching tends to a product on a rank-one
+failure. The uniform operator bounds therefore add at most
+$\ell_0(1)P'$. The total is at most $(1+\lambda\alpha)P'$,
+as needed for \eqref{eq:termminus}.
+
+\deephead{Passage to the limit}
+At fixed regularization the terminal posterior is the chosen $F_i$,
+so all weighted terminal functions are continuous. Uniform domination
+of $|P D_{*,{\rm end}}|$ by a constant times $P+P'$ follows from the
+projection bounds, $d_*>\delta$ and \eqref{eq:R} in \eqref{eq:phase2}
+near the corner. Away from it $M_B^{-1}$ is bounded. This also handles
+$P=P'=0$ and justifies the order of limits and reverse Fatou.
+Finally use $\E[\evt_\fail\Re C]=1-p-Q$,
+$\E_s[\evt_\ans z^2]=L-Q+o(1)$ and $b=p/L$ in
+\eqref{eq:termplus}--\eqref{eq:termminus}. The terms in $Q$ outside
+the square brackets of \eqref{eq:termminus} cancel, and those inside
+give $\lambda C_Q Q$. This proves \eqref{eq:upper}.

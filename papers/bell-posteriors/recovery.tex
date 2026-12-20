@@ -1,13 +1,9 @@
 \section{A weight that increases when imbalances recede}\label{sec:recovery}
-Write $D_*=\widehat D$ from \eqref{eq:post} at $b=b_*$,
-$\beta=\beta_0$ and $\mu=-\beta'$. Use $a=0$, so $q=3$.
-Lemma~\ref{lem:post} leaves the same residual as
-Lemma~\ref{lem:step}, so Proposition~\ref{prop:cost} applies to
-$D_*$ with these parameters. Proposition~\ref{prop:cost} has
-a cost coefficient $\beta$ evaluated at the inactive edge. A first
-use would be to stop as soon as either imbalance reaches $r$, paying
-only $\beta(r)$ for all earlier growth of $H$. We give a stronger
-weight in the interior of the same region.
+The one-step estimate depends on the passive imbalance. We now construct
+a weight that keeps some of the cost when both imbalances fall after
+a large excursion. The same argument will be used twice. Let
+$(D_0,\beta,\gamma_0)$ stand either for $(D_*,\beta,\gamma)$ or
+for $(D(b'),\beta_{\rm v},1/4)$ in this section, and put $\mu=-\beta'$.
 
 \subsection{An elementary matrix concavity fact}
 Set $\omega(u)=u/(1-u)$ for $0\le u<1$. For a Bloch vector $x$
@@ -36,71 +32,72 @@ of $(\omega-d)G$. This proves \eqref{eq:matrix} for continuous $g$,
 which is all we use.
 
 \subsection{Choice of weight}
-Take $r_0=0.55$, $r_0\le r<1$, $R=\omega(r)$, and put
+Take $r_0=.44$, $r_0\le r<1$, $R=\omega(r)$ and set
 \[
- B=\beta(r),\qquad k=\mu(r)(1-r)^2,\qquad
- \delta=\frac1R-\frac{k}{1-B}.
+ P(l)=\beta(\omega^{-1}(R-l))-\beta(r),\quad
+ k=P'(0)=\mu(r)(1-r)^2,\quad
+ \vartheta(l)=\frac{k}{P(l)}-\frac1l \quad(0<l\le R).
 \]
-For $0\le u\le r$,
-\begin{equation}\label{eq:tangent}
- \beta(u)-B\ge \frac{k(R-\omega(u))}{1-\delta(R-\omega(u))}.
-\end{equation}
-Indeed $h(s)=s/(1-\beta(s/(1+s)))$ is convex for $s>0$.
-On the lower branch of \eqref{eq:beta} it is
-$(q-1)(1+s)(1+s+\sqrt{1+2s})/(qs)$.
-With $y=\sqrt{1+2s}$ its second derivative is
-\[
- \frac{q-1}{q}\frac{(y+1)(4y-1-y^2)}{y^3(y-1)^3}\ge0
- \qquad(1<y\le q<2+\sqrt3).
-\]
-On the upper branch, with $c=(q+1)/2$, it is
-$s+c+c(c-1)/(s+1-c)$. The derivatives agree at the join.
-Using its tangent at $R$ proves \eqref{eq:tangent} after clearing
-positive denominators, with equality at $u=0$ by substitution.
-In particular $\delta R<1$. Also
-\begin{equation}\label{eq:delta}
- d_r=\frac{\delta}{1-r}
-  =\frac1r-\frac{\mu(r)(1-r)}{1-\beta(r)}
-  =\begin{cases}
-  1-\dfrac1r\sqrt{\dfrac{1-r}{1+r}},&r\le(q^2-1)/(q^2+1),\\[5pt]
-  1/r-\beta(r)/(1-\beta(r)),&r\ge(q^2-1)/(q^2+1).
-  \end{cases}
-\end{equation}
-This is nonnegative and increasing on $[r_0,1]$. The first branch
-has those properties directly. For the second use
-$c r^2\ge(1-c(1-r))^2$, since $0<1-c(1-r)\le r$.
-
-Fix $\eta=1$. For $0\le u,v\le r$ put $l=R-\omega(u)$,
-$m=R-\omega(v)$ and define
+Here $P(l)$ denotes a weight difference, distinct from the density $P$.
+For $u,v\in[0,r]$, $l=R-\omega(u)$, $m=R-\omega(v)$, define
 \begin{equation}\label{eq:weight}
- W_r(u,v)=B+\eta\,\frac{k l m}{l+m-\delta l m}.
+ W_r(u,v)=\beta(r)+\frac{k}{1/l+1/m+\max\{\vartheta(l),\vartheta(m)\}}.
 \end{equation}
-Use zero for the fraction at $l=m=0$, and $W_1=0$.
-This is symmetric, nonincreasing in each imbalance and equals $B$
-on the outer faces. By \eqref{eq:tangent},
-\begin{equation}\label{eq:between}
- B\le W_r(u,v)\le B+\eta(\beta(u)-B)
+Use zero for the fraction if $l m=0$ and put $W_1=0$.
+
+\begin{lemma}\label{lem:W}
+The weight decreases weakly in each imbalance, lies between $\beta(r)$
+and $\min(\beta(u),\beta(v))$, and for $v<r<1$ the function
+$1/[\beta(v)-W_r(u,v)]$ is nonincreasing and concave in $\omega(u)$.
+\end{lemma}
+\begin{proof}
+Let $q(l)=1/\sqrt{P'(l)}$ for $0\le l<R$. This function is convex,
+being the perspective of $1/\sqrt\mu$ at $(R-l,1+R-l)$.
+Integrating the inverse square of the chord of $q$ gives
+\[
+ P(l)=\int_0^l q(x)^{-2}\,\dd x\ge l/[q(0)q(l)] .
+\]
+Hence $\vartheta'(l)=1/l^2-kP'(l)/P(l)^2\ge0$.
+Also $1+Pq q'\ge q(l)/q(0)$. If $q'\ge0$, use the chord bound and
+$lq'\ge q(l)-q(0)$. If $q'<0$, the tangent at $l$ is positive on
+$[0,l]$, and integration gives $P(l)\le l/[q(l)(q(l)-lq'(l))]$.
+Thus $1+Pq q'\ge q(l)/(q(l)-lq'(l))\ge q(l)/q(0)$. Multiplying by $P$
+and using the chord bound yields
+\begin{equation}\label{eq:chord}
+ P+P^2 q q'\ge kl,\qquad
+ P[2(P')^2-PP'']\ge2kl(P')^2 .
 \end{equation}
-and the same holds with $v$ in place of $u$. Continuity at the last
-level follows from the maximum at $u=v=0$, since $kR\to0$.
+
+For $m>0$ the fraction in \eqref{eq:weight} is strictly less than
+$P(m)$ and at most $P(l)$. Its associated reciprocal is
+\[
+ \frac1{\beta(v)-W_r(u,v)}
+ =\frac1{P(m)}+\frac{k}{P(m)^2}
+ \begin{cases}
+  l,&l\le m,\\
+  P(l)/(k-\vartheta(m)P(l)),&l\ge m.
+ \end{cases}
+\]
+The second branch inside the cases is increasing and has right
+derivative $km^2 P'(m)/P(m)^2\le1$ at the join. Its second derivative
+has the sign of $kP''+\vartheta(m)[2(P')^2-PP'']$. The bracket is
+positive by \eqref{eq:chord}, so replacing $\vartheta(m)$ by
+$\vartheta(l)$ bounds this above by zero, using \eqref{eq:chord}
+again. Continuity at $R$ and the substitution $l=R-\omega(u)$
+finish the proof.
+\end{proof}
 
 \begin{lemma}\label{lem:weighted}
-Within a step whose parent and children have both imbalances at
-most $r$,
+In any step whose parent and children have both imbalances at most $r$,
 \[
- 4\,\E_s\Delta D_*\ \ge\ \E_s\Delta[W_r(\rho_e,\rho_f)H].
+ \E_s\Delta D_0\ \ge\ \gamma_0\E_s\Delta[W_r(\rho_e,\rho_f)H].
 \]
 \end{lemma}
 \begin{proof}
-Let $v=\rho_f$ be fixed. For $v=r$ or $r=1$ this follows from
-Proposition~\ref{prop:cost}. Otherwise set $J=\beta(v)-B>0$ and
-\[
- g(\omega(u))=\frac1{\beta(v)-W_r(u,v)}
- =\frac{m+(1-\delta m)l}{Jm+[J(1-\delta m)-\eta km]l}.
-\]
-The coefficient of $l$ in the denominator is nonnegative by
-\eqref{eq:tangent}. This ratio is increasing and concave in $l$,
-so $g$ is decreasing and concave in $\omega(u)$.
+Let $v=\rho_f$ be fixed. At $v=r$ use Proposition~\ref{prop:cost}
+and at $r=1$ use the nonnegative drift. Otherwise
+$g(\omega(u))=1/(\beta(v)-W_r(u,v))$ has the properties required
+by \eqref{eq:matrix} by Lemma~\ref{lem:W}.
 
 Use the frame of \eqref{eq:bloch} with passive endpoint isometric.
 For clarity suppose $A$ acts. Normalize its first map to
@@ -133,5 +130,5 @@ $\beta(v)\E_s[(\delta M)^\dagger\delta M/P^+]$ in matrix order.
 Test on a minimizing unit direction of the parent in the fixed
 two-dimensional right support used in Proposition~\ref{prop:cost}
 and multiply by $\ell(N')$. The smaller-rank case has $H=0$
-throughout the step. The result follows from \eqref{eq:cost}.
+throughout the step. The result follows from Proposition~\ref{prop:cost}.
 \end{proof}

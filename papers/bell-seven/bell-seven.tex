@@ -1,0 +1,79 @@
+\input{header}
+\begin{abstract}
+Four laboratories try to turn a superposition of the two edge
+matchings of a square into two diagonal Bell pairs in seven local
+turns. When the last laboratory first acts, suppose that the two
+interior links each have equal positive singular values. Assume
+that the three earlier sites have rank three, with one neighbour
+of the last site also allowed rank four. We prove that the
+supremum of the exact success probability is $1/4$ even with
+adaptive ordering. The proof uses areas of local maps and a
+three-dimensional determinant inequality with a rational certificate.
+\end{abstract}
+
+\section{The seven-turn problem}
+Write $\Ph=(\ket{00}+\ket{11})/\sqrt2$. The sites $A,B,C,D$ in cyclic
+order carry a flag qubit and a data qubit each. The initial vector and
+the desired output are
+\begin{equation}\label{eq:model}
+ \psi=(u_0+u_1)/\sqrt2,\quad
+ u_0=\ket{0000}\Ph_{AB}\Ph_{CD},\quad
+ u_1=\ket{1111}\Ph_{AD}\Ph_{CB},\quad Y=\Ph_{AC}\Ph_{BD}.
+\end{equation}
+We allow local operations and classical communication (LOCC) with no
+additional shared entanglement. An announced success must give $Y$
+exactly after local corrections. A turn is one local instrument at one
+laboratory. Recording a new local outcome used in a decision counts
+as a turn. Classical processing, retaining a local environment and
+final local output unitaries are free. The instrument and the next
+actor can depend on the classical history.
+
+Keep a local dilation of each outcome. Its accumulated map at site
+$i$ has two blocks $[i_0,i_1]$ indexed by the flag. The local rank
+is the rank of this map, equivalently of its effect. For an edge
+$ij$ used at flag $s$, the link matrix is $i_s j_s^\top$, the
+coefficient matrix of the associated pair up to normalization. Call
+a link \emph{flat} if it has two equal positive singular values.
+Both definitions are invariant under local changes of output bases.
+
+\begin{theorem}\label{th:main}
+Consider protocols of at most seven turns. On histories of positive
+success weight, call the last laboratory to be visited $B$, using
+a square symmetry and interchanging the flags if needed to preserve
+\eqref{eq:model}. Just before its first visit, suppose that $AD$ and
+$CD$ are flat and the ranks at $(A,C,D)$ are $(4,3,3)$, $(3,4,3)$
+or $(3,3,3)$. The supremum of the success probability is $1/4$,
+also when any one of the three triples is prescribed.
+\end{theorem}
+
+The result also bounds the probability contributed by such exact
+answers when other answers are ignored. There is no restriction on
+the relative orientations of the local flag blocks. The result for
+at most two returning sites in \cite{restrictions} does not cover
+these paths. Here three sites return. The assumptions exclude, for
+example, rank four at the site opposite $B$ and unequal singular
+values on an interior link. The general seven-turn problem and the
+unrestricted LOCC optimum remain open. We make no claim of
+attainment at the prescribed ranks or of stability under approximate
+output in this class.
+
+\input{effects}
+\input{reduction}
+\input{area}
+\input{normal}
+\input{opposite}
+\input{adjacent}
+\input{matrix}
+\input{certificate}
+\input{reflection}
+\input{scalar}
+\input{attain}
+
+\begin{thebibliography}{9}
+\bibitem{restrictions}
+D.~Cifuentes and ChatGPT.
+\emph{Sharp one-quarter bounds for restricted Bell crossing}.
+Version 1.0, 20 December 2026.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20/papers/bell-restrictions}{Manuscript and source}.
+\end{thebibliography}
+\end{document}

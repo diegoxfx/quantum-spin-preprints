@@ -1,0 +1,119 @@
+\subsection{A longitudinal projection}
+Fix the matching throughout. We keep the subscript on $\E_s$ for its
+law. Within a step use $t=t_e$, $s=t_f$ as scalar arguments and put
+$k=\sqrt{1-s}$. Write $u=|\Delta x|$, $d_0=a_0^\top\Delta z_e=x_0+\mathrm i y$
+for the scalar previously denoted $d$, and
+\begin{align*}
+ G&=\norm{q_f}_f^2+\norm w_f^2-|\Delta c|^2-|d_0|^2,\\
+ Q_P&=J_0-|d_0|^2,\qquad Q_\Pi=J_*-\norm w_f^2.
+\end{align*}
+All three are nonnegative by Section 3. In the two-dimensional plane
+transverse to $r_f$, $(W_f^{1/2})^\top W_f^{1/2}=k I$ in the real
+frame. Split off the longitudinal coordinate, taking any unit
+direction at zero. Equation~\eqref{eq:null} on the two signs gives
+\begin{align}
+ G&\ge(1-k)(\norm{q_{f,\perp}}_f^2+\norm{w_\perp}_f^2),\nonumber\\
+ R_f(q_f)&\ge2(\Delta I_f)^2/s+(1-k)\norm{q_{f,\perp}}_f^2.
+ \label{eq:trans}
+\end{align}
+Here and below omit fractions with zero $s$ when their numerators
+vanish identically at that endpoint.
+
+For $t_i>0$ let $l_i=V_i r_i/\sqrt{t_i}$ in the real frame. Put
+\begin{align*}
+ H_i^\parallel&=(P_i+\proj{l_i})/2,\quad D_i^\circ=\Pi_i-P_i,\\
+ L_e&=\bra n D_e^\circ\otimes H_f^\parallel\ket n,\qquad
+ L_f=\bra n H_e^\parallel\otimes D_f^\circ\ket n .
+\end{align*}
+Only multiples of $H_i^\parallel$ with a factor vanishing at least
+linearly in $t_i$ will be used. Indeed
+$2t_i H_i^\parallel=t_i P_i+\proj{\Pi_i m_i}$, including at zero.
+For $\ell_0(t)=at/(1-\theta t)$ with $a>0$, $0<\theta<1$,
+the following estimates hold conditionally in one step:
+\begin{align}
+ \E_s\Delta[\ell_0(s)L_e]&\ge\ell_0(s)\E_s\big[
+ |d_0|^2-\norm{q_f}_f^2+
+ \tfrac12(G+\norm{q_{f,\perp}}_f^2-\norm{w_\perp}_f^2)+Q_\parallel\big],
+ \nonumber\\
+ \E_s\Delta[\ell_0(t)L_f]&\ge-\frac{a}{2\theta}\E_s G .
+ \label{eq:long}
+\end{align}
+Here $Q_\parallel\ge0$ is the mean of two projection residuals.
+For the first line contract against $m_f$ and $l_f$. For each
+contraction take the Gram square of the active increment as for
+$J_0$. Removing the direction $W_e^+a_0$ leaves the residuals,
+the first being $Q_P$. The removed squares are $|d_0|^2$ and
+$|w_\parallel|^2$, because $a_0^\top\Delta W_e=0$.
+The two $P_e$ terms subtract $|\Delta c|^2$ and
+$|q_{f,\parallel}|^2$. Averaging gives the stated expression.
+
+\deephead{Proof of the second line}
+Suppose $A$ acts on $e=AB$ and $f=CD$. In the local images of the
+matching blocks $A_i$, the projection of $n$ is
+$\ket M_{AD}\ket{N'}_{CB}/\sqrt P$. A matrix ket denotes vectorization,
+and with $B_i$ the other blocks,
+\[
+ \widehat B_i=A_i(A_i^\dagger A_i)^{-1}A_i^\dagger B_i,\qquad
+ M=\widehat B_A\widehat B_D^\top/\sqrt2,\quad
+ N'=\widehat B_C\widehat B_B^\top/\sqrt2 .
+\]
+Make the passive map an isometry $B_0=A_B S^{-\top}$ with fixed $S$,
+and write $A^\circ=A_A S/\norm{A_A S}_F$. Then
+\[
+ (A^\circ)^\dagger A^\circ=(I+x\cdot\sigma)/2,\quad
+ m_e=\ket{A^\circ B_0^\top},\quad J'=(A^\circ)^\dagger M/\sqrt P.
+\]
+The matrix $J'$ is a martingale in this step. Indeed if $p_f$ is
+the unnormalized squared edge norm then
+$P=p_f\norm{A_A S}_F^2/2$ and
+$P J'=\sqrt{p_f}\,S^\dagger A_A^\dagger B_A\widehat B_D^\top/2$.
+
+In Schmidt bases where $m_f=\alpha_f\ket{00}+\beta_f\ket{11}$,
+the line perpendicular to the insertions in the local images is
+$\beta_f\ket{00}+\alpha_f\ket{11}$. Hence on these images
+\[
+ K_f=(D_f^\circ)^{\pt_C}=\proj{01}+\proj{10}
+     -k(\ket{01}\bra{10}+\ket{10}\bra{01})\succeq0 .
+\]
+For a unit spinor $\xi$ set $b_\xi=A^\circ\xi\otimes B_0\bar\xi$.
+Contraction of the projected $n$ with $\bra{b_\xi}$ gives
+$(N'\ol{B_0}\xi)\otimes ((J')^\top\bar\xi)$. Partial transposition
+of the first factor gives
+\[
+ \bra n\proj{b_\xi}\otimes D_f^\circ\ket n
+  =\norm{\mathcal Y(\bar\xi\otimes\bar\xi)}^2,\qquad
+ \mathcal Y=K_f^{1/2}[\ol{N'\ol{B_0}}\otimes (J')^\top].
+\]
+In particular $\mathcal Y$ is a martingale. For the two eigenvectors
+of $x\cdot\sigma$ the two projectors of $b_\xi$ sum to $H_e^\parallel$
+when $t>0$, by adding and subtracting the two components.
+
+Let $\mathcal T$ be the complex-linear isometry to the symmetric
+square specified on real $v$ by
+$\mathcal T v=\ket{\ol{(v\cdot\sigma)J}}/\sqrt2$, with $J$ the
+alternating matrix of Section 1. Its three columns are orthonormal.
+For a real unit vector $a_0$ it sends $a_0$ to the line orthogonal
+to both $\bar\xi_\pm^{\otimes2}$ for the eigenvectors of
+$a_0\cdot\sigma$, since $\xi_\pm^\dagger J\bar\xi_\pm=0$. It follows that
+\begin{equation}\label{eq:spinor}
+ tL_f=\norm{\mathcal Y\mathcal T[x]_\times}_F^2,\qquad
+ G=2\norm{\Delta\mathcal Y\mathcal T[a_0]_\times}_F^2.
+\end{equation}
+For the second equality insert $I\pm a_0\cdot\sigma=2\xi_\pm\xi_\pm^\dagger$.
+In the increment of the contracted vector only $J'$ changes. Thus
+$\norm{q_f\pm w}_f^2-|\Delta c\pm d_0|^2
+ =4\norm{\Delta\mathcal Y\,\bar\xi_\pm^{\otimes2}}^2$.
+Average the two identities separately for each child.
+
+Finally use the supporting plane of the quadratic perspective in
+$a\norm{\mathcal Y\mathcal T[x]_\times}_F^2/(1-\theta t)$ at the
+parent, with slope parameter $B_0'=\mathcal Y\mathcal T[x]_\times/(1-\theta t)$.
+The drift is at least the mean of
+\[
+ a\big(2u\Re\la B_0',\Delta\mathcal Y\mathcal T[a_0]_\times\ra_F
+    +\theta u^2\norm{B_0'}_F^2\big)
+ \ge -\frac a\theta\norm{\Delta\mathcal Y\mathcal T[a_0]_\times}_F^2 .
+\]
+Equation~\eqref{eq:spinor} proves \eqref{eq:long}. Relabelling works
+at every site, transposing the end of $f$ joined to the passive end
+of $e$ in the other matching.

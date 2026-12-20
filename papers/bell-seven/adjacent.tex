@@ -1,0 +1,123 @@
+\section{The rank-three neighbour acts fifth}\label{sec:adjacent}
+For $C$ fifth, the first row of the graph $[I,QF_0-W]$ is
+fixed after that outcome. The wedge at $A$ thus lies in a space
+$x_0\wedge\C^4$ as required by Lemma~\ref{lem:area}. We first
+give a bound for summing the resulting costs at $C$.
+
+\subsection{A trace estimate}
+For a positive semidefinite $3\times3$ matrix $\Psi$ with eigenvalues
+$A\ge B\ge C\ge0$, define
+\begin{equation}\label{eq:Theta}
+ \Theta(\Psi)=
+ \begin{cases}
+ A+B,& C(A+B)\le AB,\\[2pt]
+ (AB+AC+BC)^2/(4ABC),& C(A+B)>AB .
+ \end{cases}
+\end{equation}
+If $L_i$ are two-row, three-column maps with
+$\sum L_i^\dagger L_i\le I$, then
+\begin{equation}\label{eq:tracetest}
+ \left(\sum_i\sqrt{w(L_i)^\dagger\Psi w(L_i)}\right)^2\le\Theta(\Psi).
+\end{equation}
+We can diagonalize $\Psi$ as in Lemma~\ref{lem:area}, with
+$A,B,C$ on minors $23,31,12$. For positive eigenvalues take
+$C'\ge C$ and $Q'$ diagonal with entries
+$\sqrt{BC'/A},\sqrt{AC'/B},\sqrt{AB/C'}$. Each summand is at
+most $\sqrt{\det(L_i Q'L_i^\dagger)}$ by Cauchy--Binet, hence
+at most $\Tr(L_i Q'L_i^\dagger)/2$. Squaring the summed bound
+gives $(AB+(A+B)C')^2/(4ABC')$. Choose
+$C'=\max(C,AB/(A+B))$. The formula is continuous at singular
+matrices, as is seen by letting $B\to0$ with $C\le B$ in the
+two cases. This proves \eqref{eq:tracetest} by limits.
+
+\subsection{A family of coefficient matrices}
+Use the coordinates of \eqref{eq:normal} and write
+\[
+ Y_0=\begin{pmatrix}x&y\\c&d_0\end{pmatrix},\qquad
+ W=\begin{pmatrix}q&p_0\\t&r_0\end{pmatrix},\qquad
+ \ell=(\xi,\epsilon)^\top,\quad y'=y+\sigma\xi,\quad d'=d_0+\sigma\epsilon.
+\]
+Choose phases so $x,c\ge0$. The first two coordinates at $C$ can
+be rephased independently, compensated by the opposite phases at
+$D$ (its third phase equal to its second) and the corresponding
+phases in the top plane at $A$. Assume first $x,c>0$.
+For this argument use the following local notation, including
+a scalar $M$ and a column $N$ in place of the earlier link names.
+\begin{align*}
+ b&=(v,g)^\top,\quad e=(1,0)^\top,\quad N=cb+te,\quad
+ V_0=d_0 b+r_0 e,\quad u=y+p_0,\\
+ s&=x-q,\quad l=x+q,\quad z=1+|s|^2,\quad L=1+|l|^2,\quad
+ M=L+\norm{N}^2,\quad a=1-\bar s l,\\
+ \eta&=\binom{-a}{\sqrt z N},\quad
+ F=\begin{pmatrix}1&0\\-N/\sqrt z&2xb/\sqrt z\end{pmatrix},\quad
+ U=\frac{4x^2 I+\eta\eta^\dagger}{zM},\quad d=\binom{\sqrt z}{cb-te},\\
+ Z&=\binom{u}{(2xV_0-uN)/\sqrt z}.
+\end{align*}
+Then
+\begin{equation}\label{eq:TU}
+ \det T=M(1+\sigma^2)+Z^\dagger U^{-1}Z .
+\end{equation}
+Indeed rotate the second row of $Y_0+VW$ and the row $g w_2$ by
+$\left(\begin{smallmatrix}v&g\\g&-v\end{smallmatrix}\right)$.
+The two columns in the three resulting rows are
+$(l,N^\top)^\top,(u,V_0^\top)^\top$. Thus the excess above
+$M(1+\sigma^2)$ is
+\[
+ |u|^2+\norm{V_0}^2+\norm{lV_0-uN}^2+\norm{N\wedge V_0}^2.
+\]
+Since $\norm{\eta}^2=zM-4x^2$ (with $\norm{\eta}$ denoting the
+Euclidean norm),
+$Z^\dagger U^{-1}Z=\norm{Z}^2+\norm{\eta\wedge Z}^2/(4x^2)$.
+Here $\eta\wedge Z$ has components
+$2x(-(aV_0+\bar s uN)^\top/\sqrt z,N\wedge V_0)^\top$ by
+$a+2x\bar s=z$. The transformation from $(V_0,lV_0-uN)$ to
+$(2xV_0-uN,aV_0+\bar s uN)/\sqrt z$ is unitary with matrix
+$\left(\begin{smallmatrix}s&1\\1&-\bar s\end{smallmatrix}\right)/\sqrt z$.
+This proves \eqref{eq:TU}.
+
+For a real $\mu$, let $\lambda=1+\mu,\ \kappa=1-\mu$ and put
+\[
+ K=\diag(\lambda,K_2),\qquad K_2 e=\lambda e,\quad K_2 b=\kappa b,
+ \qquad G=K^\dagger\left(I-\frac{dd^\dagger}{\norm{d}^2+g^2x^2}\right)K .
+\]
+This $G$ is local to the present argument. For the minors $U_{ij}$
+of $[I,QF_0-W]$, set $U_0=(U_{12}-\bar s U_{23})/\sqrt z$.
+On the graph,
+\[
+ U_{12}=1,\quad U_{23}=-s,\quad U_{13}=xm+cb_D-t,\quad
+ U_{24}=-(y'-p_0),\quad U_{14}=my'+b_Dd'-r_0.
+\]
+The following identity defines a trilinear functional after
+restoring the three local determinants.
+\begin{align}
+ 4b_D\det F_0
+ &=\lambda(U_{34}+l U_{14})+(\kappa cb_D+\lambda t)U_{24}
+                 -\lambda(y'+p_0)U_{13} \notag\\
+ &\quad+\frac{U_0}{\sqrt z}
+  \left[\kappa(2xd'-(y'+p_0)c)b_D+
+                        \lambda(2xr_0-(y'+p_0)t)\right].\label{eq:form}
+\end{align}
+Substitute $U_{34}=sU_{14}-(y'-p_0)U_{13}$ and $U_0=\sqrt z$
+to check it, using $\lambda+\kappa=2$. In the minor coordinates
+at $D$, the functions $1,b_D$ have coefficient vectors $e,b$
+in a plane and $m$ uses the orthogonal coordinate with coefficient $g$.
+Use the coefficient of $-U_{13}$ times the constant at $D$, and
+the three coefficients of $U_0$ at $D$. These four slots are
+orthonormal, and the graph relation
+$-\sqrt z U_{13}+U_0(xm+cb_D-t)=0$ has coefficient vector
+$(d^\top,gx)^\top$ in them. Project each coefficient column off
+this vector in the Hermitian norm. This preserves its value on
+the graph since it subtracts a multiple of the relation.
+Before projection the four slots have first three components
+$K(Z+\sigma F\ell)$ and last component zero. The remaining
+slots of \eqref{eq:form} involve only the constant minor at $C$.
+Hence the Gram matrix on $(1,\xi,\epsilon)$ is
+\begin{equation}\label{eq:Psi}
+ \Psi(\mu)=\diag(\lambda^2 L+\norm{\kappa cb+\lambda te}^2,0,0)
+            +[Z,\sigma F]^\dagger G[Z,\sigma F].
+\end{equation}
+On each rank-two outcome at $C$, Lemma~\ref{lem:area} bounds the
+continuation by the norm of the contracted coefficients, using
+the fixed first row at $A$. Equation~\eqref{eq:tracetest} now
+shows that $\inf_\mu\Theta(\Psi(\mu))\le\det T$ suffices for
+\eqref{eq:charge}.

@@ -1,0 +1,111 @@
+\section{A uniform bound for any two patterns}\label{sec:uniform}
+The preceding polynomial is stable under angular perturbations. The
+estimate must be relative to the determinant weight because a local
+filter may bring one of the masses arbitrarily close to zero.
+
+\subsection{From four angles to three}
+If $\delta\le\pi/2-2/5$, the separable test already gives
+\[
+ p\le\frac1{2(1+\cos(\pi/4-1/5))}<\frac3{11}.
+\]
+Indeed, at $z=1/5$ one has
+$1-z^2/2+z-z^3/6>5\sqrt2/6$.
+Otherwise $\delta>\pi/3$ and the two intervals of Section~\ref{sec:angles}
+are nested. Let $a,b$ be the angles of the outer pair, with interval
+$[p_0,\pi-q_0]$. Either endpoint $e$ of the inner interval satisfies
+\[
+ p_0+\delta\le e\le\pi-q_0-\delta,\qquad
+ \max(|a-\pi/2|,|b-\pi/2|)=(p_0+q_0)/2\le\pi/2-\delta .
+\]
+Choose the lower endpoint $e$, the absolute difference of the two
+inner angles. Combine the two inner sites componentwise, swapping
+the entries and their masses at the site with the smaller angle.
+This gives three cone points with angles $\lambda_1,\lambda_2,\lambda_3$
+equal to $a,b,e$, in some order. For the first pattern the two
+local phases are $u_i,u_i$. For the second they are
+$u_i\exp(\pm\mathrm i\lambda_i)$. In either case $\prod_i u_i=-1$.
+
+Rotate the two cross entries in each cone by the fixed factors
+$\exp(\pm\mathrm i\theta_i)$ with
+$\theta_i=(\pi/2-\lambda_i)/2$. Now $|\theta_i|\le z=1/5$.
+On either pattern the normalized data have the form
+\[
+ f_i=u_i(c_i+\mathrm i r_i s_i),\qquad
+ w_i=u_i(r_i c_i+\mathrm i s_i).
+\]
+For the first pattern $c_i=\cos\theta_i$, $s_i=\sin\theta_i$.
+For the second, $\theta_i+\lambda_i=\pi/2-\theta_i$, so all $c_i$
+and $s_i$ are exchanged. This common rotation is fixed before the
+protocol. It need not be chosen from the accepted outcome.
+
+\subsection{Evaluation and estimates}
+In the following formula use $c_i=\cos\theta_i$, $s_i=\sin\theta_i$
+and $t_i=s_i^2$. Write $D=\sum_i d_i$, $E=\sum_{i<j}d_i d_j$,
+$G=\sqrt{d_1d_2d_3}$, so $N=(D+E)/6$. The value for either pattern is
+\begin{equation}\label{eq:angle}
+\begin{aligned}
+12F={}&12N(1+\textstyle\prod_i c_i+\prod_i s_i)\\
+ &+\sum_{i<j}d_i d_j(2t_i t_j-t_i-t_j)\\
+ &+G^2\Big(\sum_{i<j}t_i t_j-\sum_i t_i
+                           +2\prod_i c_i s_i\Big)\\
+ &-2\sum_{\rm cyc}d_i r_j r_k
+             (c_i s_i+c_i s_j s_k+s_i c_j c_k).
+\end{aligned}
+\end{equation}
+For example, $A_i=1-d_i t_i$, $B_i=1-d_i(1-t_i)$, $R_i=r_i$
+and $S_i=-d_i c_i s_i$. For the phase terms in \eqref{eq:poly} use
+$f_i-r_i w_i=u_i d_i c_i$ and $w_i-r_i f_i=\mathrm i u_i d_i s_i$.
+More explicitly, the contribution built from the $f_i$ in the
+last three lines of \eqref{eq:poly} is
+\[
+ -2\Re\sum_{\rm cyc}\big[
+ (f_i-r_i w_i)f_j f_k+(f_i-r_i w_i)(f_j-r_j w_j)f_k\big].
+\]
+Add its counterpart with $f,w$ exchanged and an extra factor
+$\mathrm i$ inside the real part. This yields \eqref{eq:angle}
+after using $\prod_i u_i=-1$. The expression is invariant under
+exchanging $c_i,s_i$ at all sites, since each $t_i$ becomes $1-t_i$.
+
+We have $D\ge E\ge3G^2$, $DE\ge9G^2$ by Cauchy--Schwarz, and
+\[
+ \sum_{\rm cyc}d_i|r_j r_k|
+ \le \tfrac12\sum_{\rm cyc}d_i(2-d_j-d_k)=D-E .
+\]
+The first line of \eqref{eq:angle} is at least
+$12N(2-3z^2/2-z^3)$, using $\prod c_i\ge1-\sum_i\theta_i^2/2$.
+The next two lines are bounded below by
+$-2Ez^2-(E/3)(3z^2+2z^3)$ and $E\le3N$.
+The last parenthesis has modulus at most $2z+z^2$. Thus with
+\[
+ M=2-\tfrac94 z^2-\tfrac76 z^3,\qquad H=2z+z^2
+\]
+we obtain
+\[
+ F\ge\frac{(M-H)D+(M+H)E}{6}
+ \ \ge\ G\sqrt{M^2-H^2}.
+\]
+At $z=1/5$ we have $M>H$ and $M^2-H^2>(11/6)^2$ by direct
+rational comparison. Restoring the masses gives
+$\mathcal P\ge 2h\sqrt{M^2-H^2}$ on the counted answers. The root
+value is one, so the upper bound is strictly below $3/11$, uniformly
+in the two patterns. At $\delta=\pi/2$ the same reduction permits
+$z=0$, giving $F\ge2G$ and the exact quarter. This proves
+Theorem~\ref{th:patterns}.
+
+\subsection{Scope and verification}
+The upper bounds cover arbitrary finite depth and successes announced
+on finite prefixes by truncation. They also apply to limiting laws
+whose positive counted mass consists of exact answers in the specified
+patterns. Indeed, the terminal effect space with local trace four
+is compact and the nonnegative functional is continuous. Its expectation
+is at most one in every weak limit. The squared norm of the filtered
+input is continuous in the effects. With a binary marker for counted
+answers one can therefore apply the same pointwise inequality almost
+surely on the limiting counted mass. This statement requires the pattern
+hypothesis on that mass. A fidelity condition by itself does not imply it.
+
+The companion program \texttt{check\_patterns.py} checks the quadratic
+identity \eqref{eq:squares}, the evaluations \eqref{eq:two} and
+\eqref{eq:angle}, and the two rational comparisons. It uses polynomial
+expansion in real coordinates, reducing $c_i^2$ to $1-s_i^2$ in
+\eqref{eq:angle}. No optimization or sampling is used.

@@ -1,0 +1,77 @@
+\section{Areas and fixed supports}\label{sec:area}
+At a rank-two outcome choose orthonormal output coordinates on
+the range and call this site's support fixed. A later accumulated
+filter $L$ on that range contributes a factor $|\det L|$ to the
+magnitude of the product of determinants on either matching at an
+answer. It is bounded by $\tau(L^\dagger L)$, additive over local
+outcomes and initially one. We can thus hold that site's map fixed
+in all determinant computations below. More precisely, on positive
+answers we may remove these invertible filters in the ring equation
+and use
+\begin{equation}\label{eq:price}
+ RN^{-1}SM^{-1}=-I,\qquad
+ 4h=2|\det M\det N|\prod_{\rm fixed}|\det L| .
+\end{equation}
+Here links on the right use the frozen maps and the final two-row
+maps at the other sites. The ring transforms by conjugation at $A$
+and is unchanged at the other sites. The formula for the weight
+follows from \eqref{eq:ring} before removing filters.
+
+For a two-row matrix $L$ let $w(L)$ be the column of its order-two
+minors. We may permute these coordinates and change signs. Use the
+ordinary Euclidean norm in the exterior power.
+
+\begin{lemma}\label{lem:area}
+Suppose the remaining sites have three input dimensions each.
+For a linear or multilinear functional of their $w(L)$, the sum of
+the norms of its values on selected two-row outcomes of a finite
+LOCC tree is at most the Frobenius norm of its coefficient tensor.
+Vector values and the additional fixed-site factors of
+\eqref{eq:price} are allowed. A site may instead have dimension
+four if its relevant row wedges all lie in a fixed subspace of
+one of the forms
+\[
+ \bigwedge\nolimits^2 V\quad(\dim V=3),\qquad x\wedge\C^4
+ \quad(x\ne0).
+\]
+In this case one may first restrict the functional orthogonally
+to this subspace.
+\end{lemma}
+
+\begin{proof}
+At intermediate nodes, propagate each input index of the coefficient
+tensor by $\bigwedge^2 L$, the matrix of all order-two minors of the
+current map, with output row-pair indices retained. Use the Frobenius
+norm of the resulting tensor times the semitraces at fixed sites.
+With one map varying, the squared tensor norm has the form
+$\Tr(K\bigwedge^2 E)$ with $E=L^\dagger L$ and $K\ge0$.
+Indeed group the other indices as columns and take the Gram matrix
+on the varying index. If the functional was precomposed with a
+projection on row wedges, the support on the coefficient side
+is the conjugate subspace, of the same type.
+
+For dimension three the exterior matrix is the transpose of the
+adjugate in signed complementary coordinates. A unitary change of
+input basis induces, up to a phase, its conjugate on these
+coordinates, so diagonalize $K$ with weights $d_i>0$. For diagonal
+entries $u_i$ of $E$ the diagonal part is
+$d_1u_2u_3+d_2u_1u_3+d_3u_1u_2$. Substitution $u_i=d_i y_i$
+exhibits one positive direction and two negative ones. The other
+terms are $-d_i|E_{jk}|^2$ in cyclic order. The positive definite
+cone lies in a single positive component of this quadratic form.
+The square root is concave there by reverse Cauchy--Schwarz for
+a Lorentz form. Continuity handles singular weights and effects.
+
+For $\bigwedge^2 V$ compress $E$ to the corresponding three-space.
+For $x\wedge\C^4$ use its distinguished direction as the first
+coordinate and write
+$E=\left(\begin{smallmatrix}a&b^\dagger\\b&C\end{smallmatrix}\right)$.
+The form is $a\Tr(K' C)-b^\dagger K'b$ with $K'\ge0$.
+It is nonnegative by the Schur complement. Its root is concave by
+the same argument using time coordinate $(a+\Tr(K'C))/2$ and
+spatial coordinates $((a-\Tr(K'C))/2,(K')^{1/2}b)$.
+In all cases the root is homogeneous of degree one in the effect.
+Child effects sum to the parent effect, so the potential cannot
+increase in sum. At the root it is the coefficient norm and at
+the selected leaves it dominates the claimed payment.
+\end{proof}

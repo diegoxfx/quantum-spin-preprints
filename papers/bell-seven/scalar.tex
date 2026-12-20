@@ -1,0 +1,153 @@
+\section{The scalar product inequality}\label{sec:scalar}
+This section uses independent notation. The script
+\texttt{check\_scalar.py} checks the polynomial expansions below.
+
+\begin{lemma}\label{lem:scalar}
+Let $0<t\le1$, $r=1-t$, $s=\sqrt r$ and
+$\alpha,\beta,X,Y,z\in\C$. Define
+\begin{align*}
+ A&=|\alpha|^2,\quad B=|\beta|^2,\quad L=(1+A)(1+B),\quad
+ P=L-1,\quad S=A+B,\\
+ W&=XY,\qquad V=(X-s\alpha)(Y-s\beta)-\alpha\beta/2,\\
+ C&=|X-s\alpha/2|^2+|Y-s\beta/2|^2+(1+t)^2/4,\quad
+ h=t\left(\frac{|X|^2}{1+A}+\frac{|Y|^2}{1+B}+t\right).
+\end{align*}
+Then
+\begin{equation}\label{eq:scalar}
+ (|z+V|^2+C)(|z-W|^2+Lh)\ge4h|z|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Remove the phases of $\alpha,\beta$ from $X,Y$ respectively and
+their product phase from $z$. By continuity assume $\alpha,\beta>0$
+and $0<r<1$. Cauchy gives $|X|^2/(1+A)\le |X-s\alpha/2|^2+r/4$
+and the corresponding bound for $Y$. Thus
+$h\le t[C+(1-t^2)/4]\le C$.
+
+\deephead{One real parameter}
+It suffices to find $\tau>0$ with
+\[
+ R(\tau)=|\tau V-W|^2-(L-\tau)(\tau C-h)\le0 .
+\]
+Indeed $h/C\le\tau\le L$. Set $\lambda=2\tau/(1+\tau)$,
+$\mu=2/(1+\tau)$. The inequalities $\lambda^2\le\tau$ and
+$\mu^2\tau\le1$ give
+$|\mu W-\lambda V|^2\le(L-\lambda^2)(C-\mu^2 h)$.
+Consequently
+\[
+ \begin{pmatrix}
+ 0&\lambda/\sqrt L\\
+ \mu\sqrt{h/C}&(\mu W-\lambda V)/\sqrt{LC}
+ \end{pmatrix}
+\]
+is a contraction, by the two-by-two positivity test on identity
+minus its Gram matrix. Between row $(z+V,\sqrt C)$ and column
+$((z-W)/\sqrt h,\sqrt L)^\top$ it gives $2z$, proving
+\eqref{eq:scalar}.
+
+Write $d=R(1)=|W-V|^2-P(C-h)$. Assume $d>0$ since otherwise
+$\tau=1$ works. Put
+\[
+ M^2=C+|V|^2,\quad N^2=Lh+|W|^2=D_XD_Y,\qquad
+ D_X=|X|^2+t(1+A),\quad D_Y=|Y|^2+t(1+B)
+\]
+with $M,N>0$. The quadratic $R$ has constant term $N^2$ and
+leading coefficient $M^2$, hence $R(N/M)/(N/M)=d-(N-M)^2$.
+We will show $N\ge M+\sqrt d$.
+
+\deephead{Two disks}
+Let
+\begin{align*}
+ D&=P+2r-r^2,\qquad \omega=r(1+A)(B+r)/D,\\
+ U&=2s\alpha X-r(1+A),\quad x=tA/2+\Rea U,\\
+ J&=2s\beta Y-r(1+B),\quad y=tB/2+\Rea J .
+\end{align*}
+Maximizing $d$ over $Y$ gives
+\begin{equation}\label{eq:disk}
+ d\le\frac{PD}{4r(1+A)(P+r)}(2t\omega x-|U|^2).
+\end{equation}
+Indeed $W-V=s(\alpha Y+\beta X)+(1/2-r)\alpha\beta$.
+The coefficient of $|Y|^2$ in $d$ is $-B(P+r)/(1+B)$ and
+the linear term is $2\Rea(\bar Y q)$ with
+$q=s\alpha[s\beta X+(1/2-r)\alpha\beta]+Ps\beta/2$.
+The value at zero plus $(1+B)|q|^2/(B(P+r))$ expands to the
+right side of \eqref{eq:disk}. Interchanging the two variables
+gives the other disk. Since $0<\omega\le r$,
+\[
+ x,y>0,\qquad |U|^2\le2tr x,\qquad |J|^2\le2tr y.
+\]
+Also $2t\omega x-|U|^2=t^2\omega(A+\omega)-|U-t\omega|^2$
+and $A+\omega=(A+r)(P+r)/D$. Thus
+\begin{equation}\label{eq:d0}
+ d\le d_0=\frac{t^2P(A+r)(B+r)}{4D},\qquad
+ x\ge\frac{2(P+r)d}{tP(B+r)},\quad
+ y\ge\frac{2(P+r)d}{tP(A+r)} .
+\end{equation}
+
+\deephead{The excess}
+For $p=\max(0,4d/t^2-AB)/S$ we need
+\begin{equation}\label{eq:p}
+ x\ge tp/2,\qquad y\ge tp/2,\qquad
+ p\le\frac{S+2r}{S+2(1+t)} .
+\end{equation}
+By \eqref{eq:d0}, $p\le p_0=rZ/(SD)$ with
+$Z=P(S+r)-AB(2-r)\ge0$ since $P\ge S$ and $S^2\ge4AB$.
+For the first inequality, $p/d$ is nondecreasing in $d>0$, so
+compare $tp_0/2$ with $2(P+r)d_0/(tP(B+r))$. Clearing denominators
+leaves
+\[
+ (P+r)S(A+r)-rZ
+ =A[A^2B+A^2+AB^2+2AB+Ar+B^2+Br(3-2r)]\ge0 .
+\]
+The second follows by symmetry. For the third,
+\[
+ p_0\le\frac{r(S+r)}{S+r(1+t)}\le\frac{S+2r}{S+2(1+t)} .
+\]
+The first comparison uses
+$SD(S+r)-Z[S+r(1+t)]=AB(S+2r)(2-r)(1-r)$.
+For the second the difference of cross products is $tS^2$.
+
+\deephead{Final identity}
+Define
+\[
+ F=4r\left[N^2-M^2-\frac t2((A+p)D_Y+(B+p)D_X)
+                                  +\frac{t^2}4(A+p)(B+p)\right].
+\]
+Expansion gives
+\begin{align}
+ F={}&(y-tp/2)|U|^2/A+(x-tp/2)|J|^2/B+\Rea(UJ)\notag\\
+    &+2r(1/A+1/B)xy-tpr(x/A+y/B)\notag\\
+    &+r(2-r-tp)(x+y)+r^2[(y-tp/2)/A+(x-tp/2)/B]\notag\\
+    &+tr[(1-p)S/2+r-(2+t)p+tp^2].\label{eq:finalexp}
+\end{align}
+Here $tr$ is the product of $t$ and $r$. To check the identity take
+$Z_X=tA+U$, $Z_Y=tB+J$. Then
+\[
+ 4rD_X=|Z_X+r+(2r-1)A|^2/A+4rt(1+A),\qquad
+ 1+|X-s\alpha|^2=D_X-\Rea Z_X,
+\]
+and likewise for $Y$. The expansion of $M^2$ reads
+\[
+ 4rM^2=4r(D_X-\Rea Z_X)(D_Y-\Rea Z_Y)
+       +r(A+r)(B+r)-\Rea[(A+r-Z_X)(B+r-Z_Y)] .
+\]
+Substitute and use $\Rea Z_X=x+tA/2$, $\Rea Z_Y=y+tB/2$.
+
+The first two terms, the second line and the terms with factor $r^2$
+in \eqref{eq:finalexp} are nonnegative by \eqref{eq:p}. The disk
+bounds imply $\Rea(UJ)\ge-tr(x+y)$. Hence
+\begin{align*}
+ F&\ge r(1-tp)(x+y)+tr[(1-p)S/2+r-(2+t)p+tp^2]\\
+  &\ge tr[(1-p)S/2+r-(1+t)p]\ge0 ,
+\end{align*}
+using $x+y\ge tp$ and then the last bound in \eqref{eq:p}.
+Set $u=t\sqrt{(A+p)(B+p)}/2$. Applying the arithmetic--geometric
+mean inequality to the two terms involving $D_X,D_Y$ now gives
+$M^2\le N^2-2uN+u^2$. As $D_X\ge t(1+A)$,
+$D_Y\ge t(1+B)$ and $p\le1$, we have $N\ge2u$. Also $u^2\ge d$
+by definition of $p$. Thus $N\ge M+\sqrt d$, as required.
+\end{proof}
+
+Lemma~\ref{lem:scalar} proves \eqref{eq:prod} for the remaining
+range $c>0$. This concludes Proposition~\ref{prop:conditional}
+and the upper bound in Theorem~\ref{th:main}.

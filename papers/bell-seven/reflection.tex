@@ -1,0 +1,169 @@
+\section{The remaining neighbour acts fifth}\label{sec:reflection}
+For $A$ fifth in the original labels, reflect $A\leftrightarrow C$
+and interchange the flags. The waiting sites, now called $A,D$,
+have rank three. The fifth actor, now $C$, has rank four. The new
+links $R,N$ are the old $N,R$, respectively, and $M,S$ are
+interchanged. This preserves $H,X$.
+
+\subsection{A cost per fifth outcome}
+In this section factor the four links at the start of the turn as
+\[
+ A_0B_0^\top=M_0 M,\qquad A_1D_1^\top=wL_0 O K_0,\qquad
+ C_0D_0^\top=NJ_0,\qquad S=w C_1 B_1^\top .
+\]
+Here $w>0$ is the common singular value of the second link,
+$M_0,L_0$ are isometries, $J_0,K_0$ coisometries and $O$ unitary.
+On both waiting sites use a shared first vector of the two planes
+and complete orthonormally. Take phases to obtain
+\[
+ M_0^\dagger L_0=\diag(1,u),\quad K_0 J_0^\dagger=\diag(1,v),\quad
+ O^{-1}=\begin{pmatrix}c&s\\-s&c\end{pmatrix},
+\]
+where $0\le u,v<1$, $c,s\ge0$ and $c^2+s^2=1$.
+Indeed one can rephase the rows and columns of the two-dimensional
+unitary and apply matching phases to the companion frames, absorbing
+the other changes in $M,N$. Set $f=\sqrt{1-u^2},\ g=\sqrt{1-v^2}$.
+Use independent random signs $\eta,\theta$ of means $u,v$ and write
+\[
+ R(\eta,\theta)=\diag(1,\theta)O^{-1}\diag(1,\eta).
+\]
+For each outcome at $C$ we claim the bound, with $S,N$ updated,
+\begin{equation}\label{eq:neighbour}
+ 4\sum h\le\tfrac14\E\norm{S-N R(\eta,\theta)M}_F^2.
+\end{equation}
+Its right side is nonnegative even for rectangular outcomes and
+sums by completeness. Before the turn, $N^\dagger N$ is scalar by
+flatness. Thus the two squared terms contribute
+$(|S|^2+|N|^2|M|^2)/2=H$. Since
+$\E R(\eta,\theta)=(M_0^\dagger L_0 O K_0 J_0^\dagger)^\dagger$,
+the cross term gives $-X$.
+
+\subsection{Distance in the tensor product of two minor spaces}
+Fix a rank-two outcome that can contribute and freeze $B,C$.
+All of $M,N,S$ are now invertible. At a successful leaf, primes
+denote the frames after the maps at $A,D$. The shared directions give
+\[
+ T=(M_0')^{-1}L_0'=\begin{pmatrix}1&l\\0&a_1\end{pmatrix},\quad
+ Q=K_0'(J_0')^{-1}=\begin{pmatrix}1&0\\m&b_1\end{pmatrix}.
+\]
+By the ring equation,
+\[
+ K=-N^{-1}SM^{-1}=Q^{-1}O^{-1}T^{-1}
+     =\begin{pmatrix}c&x\\y&z\end{pmatrix},\qquad k=\det K .
+\]
+Hence $a_1 b_1=1/k$, $cl=s-xa_1$, $cm=-s-yb_1$. The payment
+in \eqref{eq:price} before fixed-site factors is
+$2|\det M\det N\det M_0'\det J_0'|$.
+
+First let $c>0$, $t=c^2$. Put
+\begin{align*}
+ A&=(x-su)/f,\quad B=(y+sv)/g,\quad p=u+sfA,\quad q=v-sgB,\quad
+ L=(1+|A|^2)(1+|B|^2),\\
+ H_0&=t f^2(1+|A|^2)|q|^2+t g^2(1+|B|^2)|p|^2+t^2 f^2g^2 L,\qquad
+ \Delta=\frac L{|k|^2}\left(1+\frac{|k-pq|^2}{H_0}\right).
+\end{align*}
+Up to order and signs the minor vectors after removing $\det M_0'$
+and $\det J_0'$ are
+\[
+ (1,l/f,(a_1-u)/f)^\top=P_0+a_1P_1,\qquad
+ (1,m/g,(b_1-v)/g)^\top=Q_0+b_1Q_1 .
+\]
+For example, at $A$ the nonshared vector of $L_0$ has components
+$u,f$ along the second vector of $M_0$ and its orthogonal complement.
+The two Grams in these affine coordinates are
+\[
+ \frac1{t f^2}\begin{pmatrix}1&-p\\-\bar p&t+|x|^2\end{pmatrix},
+ \qquad
+ \frac1{t g^2}\begin{pmatrix}1&-q\\-\bar q&t+|y|^2\end{pmatrix}.
+\]
+The tensor product vector has base $P_0\otimes Q_0+k^{-1}P_1\otimes Q_1$
+and varying directions $P_1\otimes Q_0,P_0\otimes Q_1$. Its base
+has squared distance $\Delta$ from their span. Indeed the tensor
+product of the inverse Grams, restricted to indices $00,11$, is
+\[
+ \frac1L\begin{pmatrix}H_0+|pq|^2&pq\\\overline{pq}&1\end{pmatrix}.
+\]
+Invert this block and evaluate on $(1,1/k)^\top$ to get the
+squared distance by the Schur complement. A linear functional of
+norm $1/\sqrt\Delta$ can therefore return one on all these vectors
+by projection onto the residual direction. Lemma~\ref{lem:area} gives
+\begin{equation}\label{eq:dist}
+ 4\sum h\le2|\det M\det N|/\sqrt\Delta .
+\end{equation}
+
+\subsection{A nuclear norm estimate}
+Expand the determinant
+\[
+ \det(K+R(\eta,\theta))=2k+xy+s x\theta-s y\eta+(1+t)\eta\theta .
+\]
+In the orthonormal functions $1,\xi,\zeta,\xi\zeta$ with
+$\xi=(\eta-u)/f,\ \zeta=(\theta-v)/g$, its coefficients are
+\[
+ a=2(k+uv)+fg AB,\quad b=f(v+q),\quad d=g(u+p),\quad h_0=(1+t)fg .
+\]
+Writing $K+R$ in the same basis with coefficient matrices $F_i$,
+$i=0,1,2,3$, the symmetric matrix of $2\det(\sum_i z_i F_i)$ is
+\[
+ \mathcal J=
+ \begin{pmatrix}2a&b&d&h_1\\ b&0&h_2&0\\d&h_2&0&0\\h_1&0&0&0\end{pmatrix},
+ \qquad h_1=2tfg,\quad h_2=(1-t)fg,\quad h_1+h_2=h_0 .
+\]
+To see the split of the mixed term, $F_3$ has just the bottom right
+entry $cfg$ and $(F_0)_{11}=2c$. The matrices $F_1,F_2$ have only
+the second column and the second row, respectively.
+Let $\mathcal L$ have columns $\vc(N F_i M)$ and let $J_*$ be the
+signed permutation representing $2\det$ on vectorized matrices.
+Then $\mathcal L^\top J_* \mathcal L=(\det N\det M)\mathcal J$.
+By the Frobenius bound for the nuclear norm of a product,
+\[
+ \E\norm{N(K+R)M}_F^2=\norm{\mathcal L}_F^2
+  \ge|\det N\det M|\,\norm{\mathcal J}_* .
+\]
+We claim the last norm is at least
+$2\sqrt{|a|^2+|b|^2+|d|^2+h_0^2}$.
+
+Indeed any unit row $(a,b,d,h)$ can be completed to a symmetric
+contraction with entry $(1,2)$ equal to $h$ using zero-based
+indices. This gives the claim by nuclear norm duality, using
+the conjugated normalized row in the entrywise bilinear pairing.
+To prove the completion let $w=(b,d,h)^\top$, $D=w^\dagger w$.
+If $D=0$ use zeros elsewhere. Otherwise take the lower right block
+\[
+ -\bar a\,ww^\top/D+V Z V^\top
+\]
+where $V$ is an isometry onto $w^\perp$ and $Z$ any symmetric
+two-dimensional contraction. Unitary congruence gives a direct
+sum of $\left(\begin{smallmatrix}a&\sqrt D\\\sqrt D&-\bar a\end{smallmatrix}\right)$
+and $Z$. The required entry varies over a disk of centre
+$-\bar a b d/D$ and radius
+$\sqrt{(D-|b|^2)(D-|d|^2)}/D$. Indeed the bilinear pairing of
+two rows of $V$ through $Z$ fills a disk of radius the product of
+their norms. After normalizing nonzero rows, change basis to turn
+the first into $(1,0)$. A symmetric unitary of size two can have
+any unit first row by orthogonal completion. Then scale and undo
+the change of basis. The disk contains $h$ since
+\[
+ (D-|b|^2)(D-|d|^2)-|hD+\bar a b d|^2=D|a h-b d|^2.
+\]
+This proves the claim.
+
+Combining the norm bound and \eqref{eq:dist}, it suffices for
+\eqref{eq:neighbour} that
+\begin{equation}\label{eq:prod}
+ (|a|^2+|b|^2+|d|^2+h_0^2)\Delta\ge16 .
+\end{equation}
+For $c>0$ this is the scalar inequality of the next section with
+$X=p/f,\ Y=q/g,\ \alpha=A,\ \beta=-B,\ z=k/(fg)$.
+Indeed the first factor is $4f^2g^2(|z+V|^2+C)$ in its notation,
+and $H_0=f^2g^2 L h$.
+
+For $c=0$ one has $x a_1=1$, $y b_1=-1$. Ignore the shear
+coordinates of the minor vectors and use
+$\Delta=(1+|1/x-u|^2/f^2)(1+|-1/y-v|^2/g^2)$ in
+\eqref{eq:dist}. The determinant is $-(x+\eta)(y-\theta)$,
+so the squared coefficient norm in \eqref{eq:prod} is
+$(1+|x|^2+2u\Rea x)(1+|y|^2-2v\Rea y)$. Multiplying the first
+factors gives
+$((1+|x|^2)^2-4u^2(\Rea x)^2)/(f^2 |x|^2)\ge4$,
+and the second factors give at least four as well. The nuclear
+norm argument applies unchanged. This handles the endpoint.

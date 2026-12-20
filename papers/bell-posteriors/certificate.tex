@@ -1,95 +1,147 @@
-\section{A rational certificate}
-\begin{proof}[Completion of Theorem~\ref{th:main}]
-It suffices to exclude a limiting probability $p=0.3003$.
-A larger limit would give this one by discarding a fixed fraction
-of answers independently. Take $h_0=6.212$, $K_0=0.7840$ and the
-16 intervals of equal width $0.028125$ starting at $r_0=0.55$.
-For each interval with midpoint $m_0$ set
+\section{A rational certificate}\label{sec:cert}
+Write
 \[
- b=\min\{0.71,\ 0.698-0.44(m_0-0.8)\},\qquad
- f(r)=\frac{1-m_0}{m_0}-\frac{r-m_0}{m_0^2},
+ K=.90767,\qquad H_*=K+S_*+4\lambda C_Q/\gamma,\qquad
+ F_4=4\lambda C_4/\gamma .
 \]
-except that $f(r)=1-r$ on the last interval. The affine functions
-are nonnegative on their intervals and lie below $(1-r)/r$ by
-convexity. Use the following data for $t,e$. All decimal inputs
-are rational.
-\begin{table}[htbp]
-\centering
-\caption{The two columns after the index are in units of $10^{-6}$.
-Interval $i$ starts at $0.55+0.028125 i$.}\label{tab:params}
-\makeatletter\def\readtable{\@@input table.tex }\makeatother
-\begin{tabular}{rrr}\toprule
-$i$&$t$&$e$\\\midrule
-\readtable
-\bottomrule\end{tabular}
-\end{table}
+We prove the following scalar inequality on the whole rectangle
+$r_0\le r\le1$, $0\le z\le1$:
+\begin{equation}\label{eq:env}
+ \mathcal P(r,z)+\mathcal V(r,z)+H_*z^2-F_4z^4+
+        (4\lambda B_2^2/\gamma)J(z)\ge K.
+\end{equation}
+The comparisons in one variable below are rational polynomial signs.
+The last subsection specifies the verification method.
 
-The script \texttt{check\_bound.py} reads Table~\ref{tab:params}
-and checks the constants in \eqref{eq:constants}, the sign of
-$\xi$, \eqref{eq:env} and the contradiction in \eqref{eq:finish}
-using rational arithmetic. For the last inequality of
-\eqref{eq:constants}, split $[0,1]$ into 128 equal intervals.
-On each evaluate the cubic difference at the four equally spaced
-points including endpoints, obtaining $X,Y,Z,T$. Its cubic Bernstein
-coefficients are
+\subsection{Lower estimates for the recovery terms}
+For $0\le z\le.2$ the auxiliary version of \eqref{eq:rec} obeys
 \[
- X,\quad (18Y-9Z-5X+2T)/6,\quad (18Z-9Y-5T+2X)/6,\quad T.
+ \mathcal P_{\rm v}(r,z)\ge P_{\rm v}(r)(1-2.4z+z^2),\quad
+ P_{\rm v}(r)=1-r^2+\frac{2r^3(1-r)}{Q_{\rm v}},\quad
+ Q_{\rm v}=r(3-2r)+.2(1-r).
 \]
-They are positive. For a square root use
-$\sqrt{x}_-=\lfloor 10^{12}\sqrt{x}\rfloor/10^{12}$
-by integer square root and $\sqrt{x}_+=\sqrt{x}_-+10^{-12}$.
+Indeed the increment over $1-r^2$ before multiplying by $(1-z)^2$
+is $2r(1-r)(r^2-z^2)/[(1-z)(r+z)+2r(1-r)]$. Its denominator
+is at most $Q_{\rm v}$. The loss from replacing $r^2$ by $r^2-z^2$
+in the numerator with this denominator is at most $2P_{\rm v}z^2$,
+since $P_{\rm v}Q_{\rm v}\ge r(1-r)$ by the certificate. Use
+$2z^2\le.4z$ and $(1-z)^2\le1$.
+Define
+\begin{align*}
+ D_{\rm v}&=J_0 P_{\rm v}/16,\qquad
+ U=Z_1+Y_1+I/8+D_{\rm v},\\
+ V_0&=Z_0+2Y_0+2.4D_{\rm v},\qquad W=Y_0+c_* I+D_{\rm v}.
+\end{align*}
+Thus $\mathcal V\ge U-V_0z+Wz^2$ in this range and
+$0\le D_{\rm v}\le.02$.
 
-To check \eqref{eq:env}, divide each interval into sixteen equal
-subintervals $[l,h]$. Lower bound $\beta(R)$ and
-$G(R)=\mu(R)(1-R)$ by their chords, rounding down endpoint square
-roots. Indeed $G$ is the minimum of
-$\tfrac32 R\sqrt{(1-R)/(1+R)}$ and $2(1-R)$, both concave.
-The second derivative of the former has the sign of $R-2$.
-Let the lower chords be $\underline\beta,\underline G$.
-Use a lower bound $d_*$ on $d_R$ from \eqref{eq:delta} at $l$,
-rounding its square root up. It lies in $[0,1]$. Put
+For the main term abbreviate $G=G(r)=(1-r)\mu(r)$, $g_*=G(1-r)$,
+the latter denoting multiplication. Put
 \[
- y_0=\frac{(l+h)/2-0.134}{1-0.134},\qquad
- a_0=-\frac{d_* y_0^2}{(2-d_*y_0)^2},\qquad
- a_1=\frac{2}{(2-d_*y_0)^2}.
+ A=1-\beta(r),\quad C=rG,\quad R=A+C,\qquad
+ A_*=\beta(r)+AC/R,\qquad D_0=2A_*+g_* A^2/R^2 .
 \]
-The tangent to $y/(2-d_*y)$ at $y_0$ is $a_0+a_1 y$. By convexity
-on $[0,1]$ and monotonicity in $d_*$, \eqref{eq:rec} is at least
+The certificate checks
 \[
- \underline\beta(R)(1-z)^2+
- \underline G(R)(1-z)[a_0(1-z)+a_1(R-z)].
+ A\ge.10,\quad C\le1.25A,\quad g_*\le.8R,\quad AC/R\le.2 .
 \]
-For $z\le R$ and $z<1$ apply the tangent at $(R-z)/(1-z)$.
-If the bracket is negative, use the nonnegative extra term in
-\eqref{eq:rec}. This also covers $z>R$ and $z=1$.
-
-After the substitution, temporarily omit $-16\lambda C_4 z^4$
-from the margin over $K_0$ in \eqref{eq:env}. The resulting
-expression is quadratic in each of $R,z$ separately. For fixed $z$
-let $A,M,B$ be the values at the left endpoint, midpoint and right
-endpoint in $R$. The quadratic Bernstein coefficients are
-$A,2M-(A+B)/2,B$. Every value in $R$ is a convex combination of
-these three. Recover each coefficient as a quadratic in $z$ by
-evaluating at $0,1,-1$. Restore the omitted quartic in each.
-On each of 32 equal intervals $[u,v]$ in $z$, use
+For $z\le.2$ put $b_z=1-\beta(z)\le.53z^2\le.22A$,
+$C'=C-g_* z/(1-z)\ge0$ and $f(C,A)=CA/(C+A)$. The loss from
+$f(C,A)$ to $f(C',A-b_z)$ can be split as follows:
+\begin{align*}
+ (1-z)^2[f(C,A)-f(C',A)]
+   &=\frac{(1-z)g_* z A^2}{R(A+C')}\le\frac{g_*z A^2}{R^2},\\
+ f(C',A)-f(C',A-b_z)
+   &=\frac{b_z {C'}^2}{(A+C')(A+C'-b_z)}
+    \le .53 z^2\frac{1.25^2}{2.25\cdot2.03}\le.19z^2 .
+\end{align*}
+The first inequality follows from $A+C'\ge(1-z)R$ and the second
+uses monotonicity of the displayed ratio in $C'$. Consequently
 \[
- z^4\le (u^2+v^2)z^2-u^2v^2,
+ \mathcal P(r,z)\ge A_*-D_0z+(A_*-.19)z^2 .
 \]
-which follows from $(v^2-z^2)(z^2-u^2)\ge0$. This yields a
-quadratic lower bound. Check both endpoints and any interior
-minimum. All $16\cdot16\cdot3\cdot32=24\,576$ minima exceed $0.000265$.
+When $z\le.1$, replace the quadratic coefficient by the stronger
+\begin{equation}\label{eq:k2}
+ K_2=A_*+\frac{g_* A^2}{R^2}\left(1-\frac{g_*}{.9R}\right)
+ -\frac{.52 C^2}{R(.945A+C)}\ \ge-.19 .
+\end{equation}
+Indeed $b_z\le.52z^2\le.055 A$ by the certificate. The first
+difference gains the factor
+\[
+ 1-\frac{(1-z)R}{A+C'}
+ =\frac{z[R-g_* /(1-z)]}{A+C'}\ge z\left(1-\frac{g_*}{.9R}\right).
+\]
+The second uses $C'\le C$ as before. Use $C/A\le1.25$ for the last
+inequality in \eqref{eq:k2}.
 
-Finally, \eqref{eq:qmin} gives $Q\ge Q_0(p)$ independently of the
-posterior process. At $Q=Q_0(p)$ the left side of \eqref{eq:finish}
-is less than $0.012532$, while the right side exceeds $0.012560$.
-The right side is affine in $Q$. Its slope exceeds the largest
-possible slope of the left side,
-$\xi(1-p)^2/Q_0(p)^2+\lambda C_4$, by more than $0.000141$.
-This contradicts \eqref{eq:finish} throughout the permitted range.
-\end{proof}
+\subsection{Reduction to one-dimensional signs}
+Put $z_0=.065$ and define
+\[
+ M=A_*+U-K,\quad N=D_0+V_0,\quad D=H_*+K_2+W-z_0^2F_4 .
+\]
+For $r_0\le r\le1$ the certificate gives
+\begin{align}
+ &0\le N\le2.04,\quad 0<D\le17.5,\quad 4DM\ge N^2,\nonumber\\
+ &2z_0[D-F_4(2\cdot.1^2-z_0^2)]\ge N.\label{eq:signs}
+\end{align}
+Here positivity of $D$ also follows from $H_*-z_0^2F_4>.19$.
+In particular $M\ge N^2/70$. We may drop the nonnegative term
+containing $J(z)$ until the last interval.
 
-\deephead{Scope}
-The finite checks cover the continuum of level and terminal
-parameters. They impose no restriction on the local instruments
-or common upper bound on the number of rounds. The argument leaves
-open whether a local protocol can improve on $1/4$.
+\begin{enumerate}
+\item For $0\le z\le z_0$ the excess over $K$ in \eqref{eq:env}
+is at least $M-Nz+Dz^2\ge0$.
+\item For $z_0\le z\le.1$ use
+$M-Nz+(H_*+K_2+W)z^2-F_4z^4$. Its derivative is nonnegative by
+the second line of \eqref{eq:signs}.
+\item For $.1\le z\le.2$ use
+$N^2/70-Nz+(H_*-.19)z^2-F_4z^4$.
+It decreases in $N$ and increases in $z$ because $2.04/35<.1$ and
+$2\cdot.1(H_*-.19-2F_4\cdot.2^2)>2.04$. At $N=2.04,z=.1$ it is positive.
+\item For $.2\le z\le.32$ retain only $\beta(r)(1-z)^2$ in the
+main recovery and discard the auxiliary recovery. The loss in
+the constant part of $\mathcal V$ is $D_{\rm v}\le.02$. Use
+$M\ge0$, $A_*-\beta(r)\le.2$ and $2A_*+Z_0+2Y_0\le N\le2.04$.
+It suffices that
+\[
+ -.2(1-2z)-.02+z[(H_*-F_4\cdot.32^2)z-2.04]>0.
+\]
+This holds at $.2$ and the polynomial is increasing from there.
+\item For $z\ge.32$ use $\mathcal V\ge-S_*$ by
+$r-z\ge r-1$ and $r-2z+z^2\ge r-1$. The function
+$H_*w-F_4w^2+(4\lambda B_2^2/\gamma)J(\sqrt w)$ is concave in
+$w=z^2$ since $2F_4>(4\lambda B_2^2/\gamma)\sum_{j=1}^{16}2(j+1)f_j$.
+It exceeds $K+S_*$ at $.32^2$ and equals it at one.
+\end{enumerate}
+
+\subsection{Exact arithmetic and conclusion}
+Run \texttt{python -B check\_bound.py} with Python 3.10 or later,
+assertions enabled. All comparisons use fractions. For a sign on
+$[l,h]$ substitute $x=l+(h-l)y$. For monomial coefficients $a_k$
+through degree $n$ in $y$, the Bernstein coefficients on $[0,1]$ are
+$\sum_{k\le j}a_k\binom jk/\binom nk$ for $0\le j\le n$.
+Nonnegative coefficients suffice since the basis is nonnegative
+and sums to one. If needed the program bisects by repeated adjacent
+averaging, checking both children. The strict check for $\mu/r$ also
+requires positive endpoint coefficients in each accepted interval.
+For the main projection test use $\kappa$ in the first branch and
+$r$ in the second, clearing powers of the positive denominator
+$\gamma(1-\theta s)(1-\tau s)$. For \eqref{eq:signs} put
+$Z=R^2Q_{\rm v}$ and $R_2=R(.945A+C)$. The program's
+\texttt{Const}, \texttt{Linear}, \texttt{Quadratic} are
+$ZM,ZN,ZR_2D$ respectively. Thus the discriminant uses the
+positive multiplier $Z^2R_2$, and the derivative test uses $ZR_2$.
+
+Taking the expectation of \eqref{eq:env} on answers and using
+\eqref{eq:upper}, \eqref{eq:stop}, \eqref{eq:vis} and
+$\E_s[z^2\,;\,\ans]=L-Q+o(1)$ cancels the fourth powers and
+the $J$ terms. The choice of $H_*$ cancels $Q$. Taking limits gives
+\[
+ U_0\ge\frac\gamma4\big[K-H_*L-J_1 B_0(b')\big].
+\]
+The right side exceeds the left by more than $10^{-8}$, with
+difference approximately $3.32816\cdot10^{-7}$. This excludes the
+candidate limiting probability. If a larger limiting probability
+were possible, independent random discarding of answers would yield
+the excluded one, preserving conditional fidelity. This proves
+Theorem~\ref{th:main}.

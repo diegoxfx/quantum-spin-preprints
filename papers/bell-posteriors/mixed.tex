@@ -1,0 +1,176 @@
+\subsection{Choice of parameters}
+For the rest of the proof take the candidate $p=.297799$, with
+$L=1-2p$ and $b=p/L$ as above. All finite decimals are exact rationals.
+Use the constants and functions
+\begin{align*}
+ a&=.083735,\quad \theta=.48355,\quad \tau=.11101,\quad
+ 1/B=1.233605,\quad B_2=.8547,\\
+ b_R&=\tau/(2B),\quad g(s)=1-\tau s,\quad g_1=1-\tau,\quad
+ \ell_0(s)=\frac{as}{1-\theta s},\quad r(s)=\frac{b_R s}{g(s)},\\
+ h_*(s)&=\ell_0(s)+r(s),\qquad h_1=h_*(1),\quad
+ \lambda=a+b_R,\quad \delta=1-\lambda/h_1,\\
+ d_*&=\delta+.0000001,\quad \alpha=1/(1-d_*),\quad
+ v=\lambda/\delta,\quad 4\gamma=2-1/B-\ell_0(1)+r(1),\\
+ b_D&=(1-v)B_2+vb,\qquad \zeta=v(1-v)(B_2-b)^2 .
+\end{align*}
+Here $v$ is a scalar, replacing the increment notation in Section 3.
+We have $0<\lambda<\delta<d_*<1$, $a\ge b_R>0$ and
+$0<\tau\le\theta\le1/2$. On $[0,1]$,
+\begin{equation}\label{eq:hupper}
+ h_*(s)\le\frac{\lambda s}{1-\delta s}.
+\end{equation}
+Indeed $\lambda s/h_*(s)$ is the weighted harmonic mean of
+$1-\theta s$ and $1-\tau s$ with weights $a/\lambda,b_R/\lambda$.
+This mean is concave by minimizing the weighted sum of those two
+numbers times $x^2,y^2$ respectively, with the weighted mean of
+$x,y$ equal to one. Use the chord between its endpoint values.
+
+For a polynomial $A(s)=\sum_{j=0}^{16}f_j s^{j+1}$ take
+\begin{align*}
+ (f_j)={}&(1,.05414864,.03727965,.01344776,.00519279,.00198692,\\
+ &.00076116,.00029154,.00011167,.00004277,.00001638,.00000627,\\
+ &.00000240,.00000092,.00000035,.00000013,.00000005).
+\end{align*}
+For $m=\max(t,s)$, $n_0=\min(t,s)$ define
+\[
+ \Psi(t,s)=(n_0-m)A(m)+2\int_0^m A(y)\,\dd y,\qquad
+ J(z)=\sum_{j=1}^{16}\frac{2f_j}{j+2}z^{2j+4}.
+\]
+Thus $\Psi(z^2,z^2)=z^4+J(z)$. The function $\Psi(t,s)-tA(s)$
+is constant for $t\le s$. For $t\ge s$ its derivative in $t$ is
+$A(t)+(s-t)A'(t)-A(s)\le0$ and its second derivative is
+$(s-t)A''(t)\le0$. The first derivative agrees at the join. Composition
+with $t=|x|^2$ is concave, whence
+$\E_s\Delta\Psi\le A(s)\E_s u^2$.
+
+\subsection{A common posterior and a modified phase term}
+Define
+\begin{align*}
+ M_B&=\begin{pmatrix}
+ -B t g(s)&-(B/g_1)g(t)g(s)\\
+ -(B/g_1)g(t)g(s)&-B s g(t)
+ \end{pmatrix},&
+ \Gamma_B&=\mathfrak I^\top M_B^{-1}\mathfrak I .
+\end{align*}
+The matrix is invertible since $g(t)g(s)>stg_1^2$ under
+regularization. Write $X_i=\Re(r_i^\top z_i)$ in this calculation.
+With the same posterior $N$ for both edges, set
+\begin{equation}\label{eq:post}
+\begin{aligned}
+ D_*={}&\sum_{i=e,f}\big[(1-\gamma)U_i(0)
+   -(1/2-\gamma)\Re(z_i^\top z_i)-2b_D X_i+b_D^2 t_i\big]\\
+ &+\gamma(V-|c|^2)+\Gamma_B+\zeta(t+s)\\
+ &+\ell_0(s)L_e+\ell_0(t)L_f+r(s)R_e^\circ+r(t)R_f^\circ
+    -\lambda B_2^2\Psi(t,s)\\
+ &+\lambda\left[\alpha N^2+\frac{(F_e-N)^2}{d_*-\delta t}
+                         +\frac{(F_f-N)^2}{d_*-\delta s}\right].
+\end{aligned}
+\end{equation}
+Its initial value is nonnegative.
+
+\begin{lemma}\label{lem:post}
+Conditionally on each parent we have
+\begin{equation}\label{eq:mainres}
+ \E_s\Delta D_*\ge
+ \E_s\big[(1-\gamma+r(s))Q_P+\gamma Q_\Pi+\ell_0(s)Q_\parallel\big].
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the square expansions of Lemma~\ref{lem:step} and
+\eqref{eq:cyclic}, the drift of the first two lines of
+\eqref{eq:post} without $\Gamma_B+\zeta(t+s)$ is the conditional mean of
+\[
+ (1-\gamma)Q_P+\gamma Q_\Pi+\gamma G
+ +(x_0-b_Du)^2+y^2+(1-2\gamma)R_f(q_f).
+\]
+Indeed the terms before splitting off the longitudinal direction are
+$(1-\gamma)(J_0+\norm{q_f}_f^2)-(1-2\gamma)\Re(q_f^\top q_f)
+-2b_Du x_0+b_D^2u^2+\gamma(J_*-|\Delta c|^2)$.
+Throughout the proof comparisons of increments mean comparisons
+after conditional averaging.
+
+Apply \eqref{eq:long}. We have $\gamma-a/(2\theta)\ge a$.
+The remaining multiple of $G$ pays the negative term in
+$\norm{w_\perp}_f^2$ by \eqref{eq:trans}, since
+$(a+\ell_0(s)/2)(1-k)\ge\ell_0(s)/2$ by
+$k(1+k)\le2(1-\theta s)$. Keep the residual $Q_\parallel$.
+
+The drift of $r(s)R_e^\circ$ is the mean of
+$r(s)[J_0-\Re(q_f^\top q_f)]$. Keep $r(s)Q_P$ from $J_0$.
+In the other correction split
+\[
+ R_f^\circ=2I_f^2/s+R_f^\perp(z_f),\qquad
+ R_f^\perp(q_f)\ge(1-k)\norm{q_{f,\perp}}_f^2 .
+\]
+The transverse form is positive semidefinite. At $s=0$ use $R_f$
+itself. With $c_*=3/(1+3\tau)$, the drift of
+$r(t)R_f^\perp(z_f)$ is at least the mean of $-b_Rc_* R_f^\perp(q_f)$.
+Indeed $1/(c_*+t/g(t))$ is decreasing in $t$ and concave in the
+Bloch vector. Its radial second derivative has the sign of
+$3(1-c_*\tau)t-c_*\le0$. Apply the convex quadratic perspective
+to each component of the form with this denominator, then subtract
+the constant multiple $b_Rc_*R_f^\perp$.
+
+The transverse cost of $q_f$ from the active terms is at most
+\[
+ (\ell_0(s)/2+k r(s))\norm{q_{f,\perp}}_f^2
+ \le [a/(1-\theta)+2b_R]R_f^\perp(q_f).
+\]
+Here $k(1+k)\le2-s\le2g(s)$.
+Since $1-2\gamma-b_Rc_*\ge a/(1-\theta)+2b_R$, all transverse
+costs are covered.
+
+\deephead{Phase}
+Put $j=\Delta I_f$. The available imaginary terms are
+\[
+ (1+h_*(s))y^2+[2-4\gamma-\ell_0(s)+r(s)]j^2/s
+ \ \ge\ (1+h_*(s))y^2+j^2/(Bs).
+\]
+This uses monotonicity of $\ell_0-r$ and the choice of $\gamma$.
+For $s>0$ the exact identity
+\begin{equation}\label{eq:phase2}
+ \Gamma_B+2r(t)I_f^2/s
+ =-\frac{I_f^2}{Bs}+
+ \frac{[I_e-g(s)I_f/(s g_1)]^2}{B g(t)g(s)^2/(s g_1^2)-B t g(s)}
+\end{equation}
+follows by inversion and $2Bb_R=\tau$. The first term costs
+$j^2/(Bs)$. The denominator of the second term is positive and
+affine in $t$ with slope $-M(s)$, where
+\[
+ M(s)=B g(s)\left(1+\frac{\tau g(s)}{s g_1^2}\right),\qquad
+ (1+h_*(s))M(s)\ge1 .
+\]
+The last sign is checked in Section~\ref{sec:cert}. The drift of the
+expression being squared is the mean of $-uy$. At the supporting
+slope $l$ of the parent, the drift of the perspective is at least
+the mean of $-2luy+M(s)l^2u^2\ge-y^2/M(s)$. At $s=0$ we have
+$I_f=j=\Gamma_B=0$ throughout this step.
+
+\deephead{Real terms}
+The cost at the passive edge is $h_*(s)(\Delta F_f)^2/s$.
+Both $F_f$ and $N$ are martingales in this step. Completing the
+square in $\Delta N$ shows that the $\alpha N^2$ and passive
+perspective terms pay this amount by \eqref{eq:hupper} and
+$1/\alpha+d_*=1$. For the active perspective use the supporting
+slope $l=(F_e-N)/(d_*-\delta t)$ at the parent. Its contribution
+is at least the mean of
+$\lambda[2lu(x_0-bu)+\delta l^2u^2]\ge-v(x_0-bu)^2$. Now
+\[
+ (x_0-b_Du)^2-v(x_0-bu)^2+\zeta u^2=(1-v)(x_0-B_2u)^2 .
+\]
+The terms still available dominate the product correction, since
+\begin{align*}
+ (1-v)(x_0-B_2u)^2+h_*(s)x_0^2
+ &\ge B_2^2u^2\,\frac{(1-v)h_*(s)}{1-v+h_*(s)}\\
+ &=\lambda B_2^2u^2s\frac{1-\bar r s}{1-\omega s-\chi s^2}
+ \ge\lambda B_2^2u^2 A(s),\\
+ \bar r&=(a\tau+b_R\theta)/\lambda,\qquad
+ \omega=\theta+\tau-\lambda/(1-v),\\
+ \chi&=\lambda\bar r/(1-v)-\theta\tau .
+\end{align*}
+Indeed $\omega,\chi>0$, $\omega+\chi<1$, and the quotient after
+$s$ has coefficients $c_0=1$, $c_1=\omega-\bar r>0$ and
+$c_j=\omega c_{j-1}+\chi c_{j-2}$. Direct rational comparison
+gives $c_j\ge f_j$ through $j=16$. The drift inequality for $\Psi$
+finishes the proof.
+\end{proof}

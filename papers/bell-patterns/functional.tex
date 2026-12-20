@@ -1,0 +1,134 @@
+\section{A separately concave functional on three cones}\label{sec:poly}
+The two masses and two cross entries at each site form a point of
+\[
+ \mathcal L=\{(m,n,x,y):m,n\ge0,\ x,y\in\C,\ |x|\le m,\ |y|\le n\},
+\]
+where $m=m_{i,+}$, $n=m_{i,-}$, $x=x_{i,+}$ and $y=x_{i,-}$.
+The cross entries are linear and the masses are concave functions
+of the local effect. A nonnegative, separately concave functional
+homogeneous of degree one in each cone is nondecreasing for the cone
+order by superadditivity. Thus it composes with these data to give
+a supermartingale under LOCC. The difference between the parent
+data and their conditional mean has nonnegative masses and zero cross
+entries.
+
+We may multiply the four coordinates of two sites componentwise to
+form a single cone point. This map is linear and cone preserving in
+each argument separately. Swapping the two entries together with
+their masses or rotating the phases of $x,y$ by fixed angles is
+allowed. Only one original effect changes at each turn. These
+operations preserve the value of the initial point $(1,1,0,0)$.
+The reduction makes no assumption about which sites act first.
+
+\subsection{Definition}
+For each of three cone points put $l=(m+n)/2$ and, when $l>0$,
+\[
+ r=\frac{m-n}{m+n},\qquad f=\frac{x+y}{m+n},\qquad w=\frac{x-y}{m+n},
+ \qquad |f+w|\le1+r,\quad |f-w|\le1-r .
+\]
+Write $A=|f|^2$, $B=|w|^2$, $L=A+B$ and $C=f\bar w=R+\mathrm i S$.
+These letters in this section denote scalar coordinates. A cyclic sum
+uses $(i,j,k)=(1,2,3),(2,3,1),(3,1,2)$, and a permutation sum uses
+all six orderings. Define
+\begin{equation}\label{eq:poly}
+\begin{aligned}
+12 F={}&12-3\sum_i r_i^2+\sum_{i<j}r_i^2r_j^2
+       -2\sum_{i\ne j} A_i B_j
+       +\sum_{\rm cyc}(A_i A_j B_k+B_i B_j A_k)\\
+ &+4\sum_{\rm perm}r_i R_j S_k
+       -6\sum_{\rm cyc} R_i R_j S_k-2 S_1 S_2 S_3\\
+ &-12\Re(f_1 f_2 f_3+\mathrm i w_1 w_2 w_3)\\
+ &+6\sum_{\rm cyc}r_i\Re(w_i f_j f_k+\mathrm i f_i w_j w_k)\\
+ &-2\sum_{\rm cyc}r_i r_j\Re(w_i w_j f_k+\mathrm i f_i f_j w_k).
+\end{aligned}
+\end{equation}
+Our functional is $\mathcal P=l_1l_2l_3 F$, with value zero if a
+mass $l_i$ vanishes. Its initial value is one.
+
+\begin{lemma}\label{lem:conc}
+The functional $\mathcal P$ is nonnegative, continuous, separately
+homogeneous of degree one and separately concave on $\mathcal L^3$.
+\end{lemma}
+\begin{proof}
+Fix two passive sites with normalized data $(r,f,w)$ and $(r',f',w')$.
+In the active site take the direction
+\[
+ (\delta r,\delta f,\delta w)=(\rho,-\mathrm i\eta,\zeta),
+ \qquad \rho\in\mathbb R,\quad \eta,\zeta\in\mathbb C.
+\]
+Write $\mathcal H$ for the negative of the quadratic coefficient
+in $12F$ along this line. Let $d=1-r^2$ and set
+\[
+\begin{aligned}
+ \mathcal H_{1|2}={}&d\rho^2
+   -2\rho\,\Re\left((w-rf)w'\eta+(f-rw)f'\zeta\right)\\
+ &+(2-L)(B'|\eta|^2+A'|\zeta|^2)
+     +4(r-R)\Re(\bar C'\bar\eta\zeta).
+\end{aligned}
+\]
+Interchange the passive sites for $\mathcal H_{2|1}$. Then
+\begin{equation}\label{eq:squares}
+ \boxed{\mathcal H=
+ |\rho-ww'\eta-ff'\zeta|^2+\mathcal H_{1|2}+\mathcal H_{2|1}.}
+\end{equation}
+For verification the coefficients of $\rho^2,|\eta|^2,|\zeta|^2$
+on each side are respectively
+\[
+ 3-r^2-r'^2,\quad 2(B+B')-AB'-BA'-BB',\quad
+ 2(A+A')-AB'-BA'-AA'.
+\]
+The remaining terms are $-2\rho\Re(U\eta+V\zeta)+2\Re(Z_0\bar\eta\zeta)$
+with
+\begin{align*}
+ U&=3ww'-rfw'-r'wf', & V&=3ff'-rwf'-r'fw',\\
+ Z_0&=CC'+2(r-R)\bar C'+2(r'-R')\bar C .
+\end{align*}
+Squaring the two cone inequalities gives $2-L\ge d+2|r-R|$ and
+\[
+ |w-rf|^2+|f-rw|^2
+ =\tfrac12\left[(1-r)^2|f+w|^2+(1+r)^2|f-w|^2\right]\le d^2.
+\]
+Put $T=B'|\eta|^2+A'|\zeta|^2$. Since $|C'|=\sqrt{A'B'}$, the
+last two terms of $\mathcal H_{1|2}$ sum to at least $dT$.
+Cauchy--Schwarz now gives
+$\mathcal H_{1|2}\ge d(|\rho|-\sqrt T)^2$. The same proof works for
+the other block. Equation~\eqref{eq:squares} proves concavity on
+each normalized section. Taking the perspective in each $l_i$
+establishes the homogeneous version. The section is compact, so
+boundedness of $F$ gives continuity at zero mass.
+
+For the sign, let $d_i=1-r_i^2$, $|u_i|=1$, $U_0=\prod_i u_i$ and
+\begin{equation}\label{eq:norm}
+ N=1-\tfrac12\sum_i r_i^2+\tfrac16\sum_{i<j}r_i^2r_j^2
+   =\tfrac16\left(\sum_i d_i+\sum_{i<j}d_i d_j\right).
+\end{equation}
+Here and below $d_i$ refers to normalized cone data, replacing the
+local determinant notation of Lemma~\ref{lem:leaf}. Substitution in
+\eqref{eq:poly} gives
+\begin{align}
+ F&=N(1-\Re U_0) &&\text{if } (f_i,w_i)=(u_i,r_i u_i)\ \text{for all }i,\nonumber\\
+ F&=N(1-\Re(\mathrm i U_0)) &&\text{if } (f_i,w_i)=(r_i u_i,u_i)\ \text{for all }i .
+ \label{eq:two}
+\end{align}
+Indeed $S_i=0$ and the phase terms containing $r_1r_2r_3$ cancel
+by $-12+3\cdot6-3\cdot2=0$. Every point of the normalized section
+is a convex combination of $r=\pm1$, $f=u$, $w=ru$, $|u|=1$.
+Use weights $(1\pm r)/2$ and decompose each disk coordinate into
+phases. On triples of these extreme points the first formula applies
+with $N=0$. Separate concavity therefore gives $F\ge0$ throughout.
+\end{proof}
+
+\subsection{The Pauli case}
+For \eqref{eq:pauli} combine the fourth site with the third.
+For the first pattern $x_i=m_i u_i$, $y_i=n_i u_i$,
+$\prod_i u_i=-1$. For the second $x_i=m_i u_i$, $y_i=-n_i u_i$,
+$\prod_i u_i=(-1)\mathrm i^3=\mathrm i$. These are the two cases
+of \eqref{eq:two}. Each counted answer has $F=2N$, and the three
+inequalities $d_i+d_jd_k\ge2\sqrt{d_1d_2d_3}$ give
+\[
+  \mathcal P\ \ge\ 2\prod_{i=1}^3\sqrt{m_i n_i}\ \ge\ 4h
+\]
+by \eqref{eq:mass} before combination. Conditional Jensen from the
+root gives the quarter bound. Every signed sum of these four angles
+has distance $\pi/2$ modulo $2\pi$, so Section~\ref{sec:angles}
+gives the stated separable value.

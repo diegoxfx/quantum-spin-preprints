@@ -1,0 +1,147 @@
+\section{From the trace estimate to one determinant}\label{sec:matrix}
+
+\subsection{Choice of the scalar}
+We will use the following family of inequalities.
+\begin{equation}\label{eq:variational}
+ \Tr(\Omega\Psi(\mu))\le\det T,\qquad
+ \mu=\frac{g^2}{4}(1-\Omega_{11}),\quad
+ 0\le\Omega\le I,\quad D=I-\Omega,\quad
+ \Tr D+2\sqrt{\det D}=1 .
+\end{equation}
+We justify the reduction. On positive definite matrices the gradient
+of \eqref{eq:Theta} has eigenvalues $1,1,0$ in the first case.
+In the second case its eigenvalue for $A$ is
+\[
+ \Omega_A=\tfrac{BC}4\left[(1/B+1/C)^2-1/A^2\right]
+\]
+and the others follow by permutation. The numbers $1/A,1/B,1/C$
+are sides of a triangle in that case. For the angle $\alpha$
+opposite $1/A$, the cosine law gives $1-\Omega_A=\sin^2(\alpha/2)$.
+Since the half angles sum to $\pi/2$, the sum of their squared sines
+plus twice the product of their sines is one. Thus the gradient always
+satisfies the conditions on $\Omega$. The formulas and gradients
+agree at the boundary. At a multiple eigenvalue the smooth symmetric
+expression in the second case, or trace minus the simple smallest
+eigenvalue in the first, gives the same differentiation rule.
+
+For $\tau>0$ minimize $\Theta(\Psi(\mu)+\tau I)$ over real $\mu$.
+A minimum exists since $\Theta$ dominates the largest eigenvalue and
+$\lambda^2 L$ grows at infinity. Take $\Omega$ to be the gradient
+there. The quadratic $\Tr(\Omega\Psi(\mu))$ is convex since the
+underlying coefficient columns are affine in $\mu$. Its derivative
+vanishes at this same minimum, so its value there is bounded above
+by its value at the choice in \eqref{eq:variational}. By homogeneity
+the regularized minimum is at most $\det T+3\tau$. The minimizers
+are bounded as $\tau$ decreases to zero, giving the desired
+inequality by continuity. In particular, it suffices to show
+\eqref{eq:variational} for $x,c>0$. That inequality extends directly
+to $x=0$ or $c=0$ since \eqref{eq:Psi} has
+$\norm{d}^2+g^2x^2\ge1$ and uses no $U^{-1}$.
+
+\subsection{Completing the square}
+Write
+\[
+ \Omega=\begin{pmatrix}p&w^\dagger\\w&I-D_2\end{pmatrix},\quad
+ r=1-p,\quad \mu=g^2r/4.
+\]
+Assume $p<1$. The involution with eigenvectors $e,b$ of eigenvalues
+$1,-1$ has matrix
+$\left(\begin{smallmatrix}1&-2v/g\\0&-1\end{smallmatrix}\right)$
+and norm $(1+v)/g$. Thus $\norm{K}_{\rm op}\le1+2\mu/g$ and
+$p\norm{K}_{\rm op}^2\le p(1+r/2)^2<1$. In particular,
+\[
+ p(\lambda^2L+\norm{\kappa cb+\lambda te}^2)\le M,\qquad
+ pG<I\le U^{-1}.
+\]
+The last inequality uses $\norm{\eta}^2=zM-4x^2$.
+Define the matrices
+\begin{align*}
+ S&=F^\dagger G F/M,\qquad
+ A_0=MG^{-1}-pMU,\qquad Y_1=F^\dagger A_0^{-1}F,\\
+ Q_1&=F^\dagger G(U^{-1}-pG)^{-1}GF/M,\qquad Y_1=S+pQ_1 .
+\end{align*}
+Here $A_0$ has size three and the last identity follows by inversion.
+Comparing \eqref{eq:Psi} with \eqref{eq:TU}, the $Z$-dependent
+excess is bounded by $\sigma^2 M w^\dagger Q_1 w$ by maximizing
+$2\sigma\Rea(Z^\dagger GFw)-Z^\dagger(U^{-1}-pG)Z$.
+It therefore suffices to have
+\begin{equation}\label{eq:suff}
+ \Tr S-\Tr(D_2 S)+w^\dagger Q_1 w\le1 .
+\end{equation}
+The Schur complement $H_2=D_2-ww^\dagger/r$ is positive
+semidefinite and \eqref{eq:variational} gives
+\[
+ \Tr H_2+2\sqrt{r\det H_2}+\norm{w}^2/r=p .
+\]
+When $p>0$ put $m_0=(\Tr S-1)/p$. To obtain \eqref{eq:suff} it
+suffices to show
+\begin{equation}\label{eq:pair}
+ \Tr(H_2 S)\ge m_0(\Tr H_2+2\sqrt{r\det H_2}),\qquad
+ S-rQ_1\ge m_0 I .
+\end{equation}
+
+\subsection{A determinant criterion}
+Set $B=Y_1^{-1}-rI$, $Z_1=S^{-1}-I$. We have $B\le Z_1$. Indeed,
+with $b_\perp=(g,-v)^\top$,
+\[
+ C_0=FF^\dagger,\quad
+ R_0=MU-C_0=H_0 H_0^\dagger,\qquad
+ H_0=\begin{pmatrix}l&0\\sN/\sqrt z&2xb_\perp/\sqrt z\end{pmatrix}.
+\]
+The identity follows by multiplication using $1-a=\bar s l$.
+Thus $0<A_0\le MG^{-1}-p FF^\dagger$. Inverting and compressing
+with $F$ yields $Y_1\ge(S^{-1}-pI)^{-1}$, giving the claim.
+
+Suppose
+\begin{equation}\label{eq:B}
+ B>0,\qquad \det B\ge r.
+\end{equation}
+Then $Z_1>0$, $\det Z_1\ge r$, hence $S<I$ and
+$1-\Tr S+p\det S\ge0$. For $p>0$, $m_0\le\det S$.
+If $m_0>0$, we have $S\ge m_0 I$ since its eigenvalues are at most
+one, and $\det(S-m_0 I)-r m_0^2=\det S-m_0\ge0$. Apply the trace
+versus determinant bound to
+$H_2^{1/2}(S-m_0I)H_2^{1/2}$ to get the first part of
+\eqref{eq:pair}. This part is immediate for $m_0\le0$.
+For the second part use that the two-dimensional adjugate
+$\ad L=(\Tr L)I-L$ preserves order. Then
+\[
+ B\ge r(\ad B)^{-1}\ge r(\ad Z_1)^{-1},\qquad
+ Y_1^{-1}\ge r(I+(\ad Z_1)^{-1})=r(I-\ad S)^{-1}.
+\]
+Thus $I-\ad S\ge rY_1$, which after $Y_1=S+pQ_1$ is just the
+second inequality in \eqref{eq:pair}. If $p=0$, then $w=0$ and
+$D_2=0$, and $\det Z_1\ge1$ gives $\Tr S\le1$. For $p=1$ take
+limits along unitary conjugations of $\Omega$ with $p<1$.
+They exist because $\Omega\ne I$ and preserve the spectral condition
+in \eqref{eq:variational}.
+
+To evaluate $\det B$, take a unit normal $n_0$ to the column plane
+of $F$. The determinant lemma and the Schur complement in this plane
+give
+\[
+ \det B=\frac{\det(A_0-r FF^\dagger)}
+                  {\det(F^\dagger F)\,n_0^\dagger A_0 n_0}.
+\]
+Indeed $\det Y_1=\det(F^\dagger F)n_0^\dagger A_0 n_0/\det A_0$.
+With $j=gt$ take
+$n_0=(\bar j,\sqrt z\, b_\perp^\top)^\top/\sqrt{z+|j|^2}$.
+We have $d^\dagger n_0=0$, $K^\dagger n_0=\lambda n_0$ and
+\[
+ \det(F^\dagger F)=\frac{4x^2(z+|j|^2)}{z^2},\qquad
+ n_0^\dagger A_0 n_0=\frac{M}{\lambda^2}-
+          \frac{4p x^2(1+|j|^2)}{z+|j|^2}>0 .
+\]
+Let $\mathcal W=M(I+dd^\dagger/(g^2 x^2))$. Since $\det K=\lambda^2\kappa$
+and $K(A_0-r FF^\dagger)K^\dagger=\mathcal W-K(C_0+pR_0)K^\dagger$,
+the inequality $\det B\ge r$ is equivalent to
+\begin{equation}\label{eq:det}
+ \det\big(\mathcal W-K(C_0+pR_0)K^\dagger\big)
+ \ge \frac{4r(\lambda\kappa)^2x^2}{z^2}
+     \big[(z+g^2|t|^2)M-4p\lambda^2 x^2(1+g^2|t|^2)\big].
+\end{equation}
+If this holds throughout $x,c>0$, $q,t\in\C$, $0\le v,p<1$, then
+$B$ is nonsingular on that connected domain. It is positive at
+$p=0$, $t=0$ and sufficiently large $|q|$, holding $x,c,v$ fixed,
+since $Y_1=S$ there and $S\to0$. Thus \eqref{eq:det} gives both
+parts of \eqref{eq:B}.

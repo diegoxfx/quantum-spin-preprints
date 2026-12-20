@@ -1,0 +1,102 @@
+\section{A rational certificate for the determinant}\label{sec:cert}
+We give a polynomial identity proving \eqref{eq:det}. The integer
+Gram data in \texttt{squares.json} are part of this proof.
+The file \texttt{check\_determinant.py} verifies the identity with
+the Python standard library. Run it with assertions enabled.
+
+\subsection{Normalization}
+Use subscripts $*$ for the previous $x,c,t,s,l,z,M$ in this section.
+Set $\tau=g^2=1-v^2$. Choose $\phi$ to be an argument of
+$1-\bar s_*l_*$, taking zero at a vanishing argument. Use eight
+real variables $x,y,c,h,j,a,b,d$ defined by
+\begin{align*}
+ x&=\frac{2x_*}{\sqrt{z_*M_*}},&
+ y\ee^{\mathrm i\phi}&=\frac{1-\bar s_*l_*}{\sqrt{z_*M_*}},&
+ c&=\frac{c_*}{\sqrt{M_*}},&
+ h+\mathrm i j&=\frac{t_*}{\sqrt{M_*}},\\
+ a&=\frac1{\sqrt{z_*}},&
+ b+\mathrm i d&=\frac{\ee^{\mathrm i\phi}s_*}{\sqrt{z_*}}.
+\end{align*}
+With $B=(v,g)^\top$, $e=(1,0)^\top$, write
+\begin{align*}
+ n&=cB+(h+\mathrm i j)e,\quad \delta=cB-(h+\mathrm i j)e,\quad
+ S=n^\dagger n,\quad G=x^2+y^2+S,\\
+ A&=a^2+b^2+d^2,\quad U=ay+(b-\mathrm i d)x,\quad m=|U|^2,\quad
+ J=\tau(h^2+j^2).
+\end{align*}
+Then $G=A=1$ and $U=\ee^{-\mathrm i\phi}/\sqrt{M_*}$ by
+$|1-\bar s_*l_*|^2+4x_*^2=z_*(1+|l_*|^2)$ and
+$1-\bar s_*l_*+2x_*\bar s_*=z_*$. The identity below will be
+verified without imposing the two norm constraints.
+
+\subsection{The polynomial}
+Put $L=4+\tau r$, $k=4-\tau r$, $p=1-r$, and use $[w]=ww^\dagger$.
+Define
+\[
+ O=\begin{pmatrix}L&0&0\\0&L&-2rgv\\0&0&k\end{pmatrix},
+ \quad f=\binom U{-an},\quad f_2=\binom0{xB},\quad
+ \eta=\binom{-y}{n},\quad D=\binom U{a\delta},
+\]
+\[
+ Z=16GA I-r([Of]+A[Of_2])-pA\big(x^2OO^\dagger+[O\eta]\big).
+\]
+On $G=A=1$, divide the matrix on the left of \eqref{eq:det} by
+$M_*$ and conjugate by $\diag(\ee^{-\mathrm i\phi},1,1)$ with
+this unitary on the left. The result is
+$Z/16+4[D]/(\tau x^2)$. Indeed $O=4K$, the rotated columns of
+$F/\sqrt{M_*}$ are $f,f_2$, the rotated $U$ of
+Section~\ref{sec:adjacent} becomes $x^2I+[\eta]$, and the earlier
+column $d$ becomes $\sqrt{z_*M_*}D$. The right side of
+\eqref{eq:det} divided by $M_*^3$ is
+\[
+ r(Lk/16)^2x^2\big[m(1-pL^2 x^2/16)+J(a^2-pL^2 x^2/16)\big].
+\]
+Subtract this from the normalized determinant and multiply by
+$4^6\tau x^2>0$. Expanding the rank-one correction, the scaled
+difference is the specialization at $G=A=1$ of
+\begin{align*}
+ P={}&\tau x^2\det Z+64G D^\dagger\ad(Z)D\\
+     &-r\tau(Lk)^2x^4A^2\big[m(16G-pL^2x^2)
+                                  +J(16a^2G-pL^2x^2 A)\big].
+\end{align*}
+This expansion also holds for singular $Z$.
+
+\subsection{Positive expansion and file format}
+Put $P_0=A(y^2+S)|a n^\dagger\delta-yU|^2$ and
+$B_{k,n}(u)=\binom nk u^k(1-u)^{n-k}$. The certified identity,
+after reducing $g^2=1-v^2$ and $\mathrm i^2=-1$, is
+\begin{equation}\label{eq:cert}
+ P=4^7GA(pP_0+r\mathcal R),\qquad
+ \mathcal R=\sum_{i=0}^7\sum_{j=0}^{14}B_{i,7}(r)B_{j,14}(v)R_{ij}.
+\end{equation}
+For each $i$, $R_{i,0},\ldots,R_{i,11}$ are sums of positive
+Gram forms in real polynomials in the eight variables. The final
+three terms are verified together. With $\alpha=1-v$, $\beta=v/13$
+their contribution to the inner sum is
+\[
+ 91v^{12}\big[\alpha^2 R_{i,12}+2\alpha\beta R_{i,13}
+                           +(13/7)\beta^2 R_{i,14}\big].
+\]
+The bracket is a sum of positive Gram forms with polynomial basis
+elements multiplied by $\alpha,\sqrt{\alpha\beta}$ or $\beta$.
+Only joint positivity is used for these three coefficients.
+
+In \texttt{squares.json} each entry of \texttt{grams} gives $i,j$,
+a zero-based basis index, a positive denominator and the consecutive
+upper triangles of the integer numerators of the blocks in row order.
+A basis in \texttt{bases} is a list of blocks. Each basis element
+has a tag and a list of monomial strings paired with integer
+coefficients. Letters in a string are multiplied. At $j=12$ the tags
+$0,1,2$ supply the factors $\alpha,\sqrt{\alpha\beta},\beta$
+respectively. Every product in a block has even tag sum. Elsewhere
+the only tag is zero with factor one.
+
+The verifier tests all leading principal minors by fraction-free
+integer elimination. It reconstructs the 120 Bernstein coefficients,
+converts both variables to powers, constructs $P,P_0$ directly and
+compares all integer coefficients after clearing denominators.
+There are 104 Gram certificates, 1,160 positive definite blocks,
+15,917 pivots and 2,508 nonzero power coefficients in $\mathcal R$.
+Thus $\mathcal R\ge0$ on the required square $0\le r,v\le1$.
+Equation~\eqref{eq:cert} proves \eqref{eq:det} and completes the
+case of $C$ fifth.

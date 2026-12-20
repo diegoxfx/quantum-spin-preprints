@@ -33,32 +33,29 @@ martingales without a limiting continuous measurement assumption.
 Write $X_r$ for the visit event and $\tau_r$ for its first occurrence,
 using the end $N$ if there is no visit. Start with weight $W_{r_0}$,
 switching on the first visit to $r_j$ to weight $W_{r_{j+1}}$.
-Just before switching the weight is $\beta(r_j)$. By
-\eqref{eq:between} the decrease is at least
-$(1-\eta)[\beta(r_j)-\beta(r_{j+1})]$.
-All steps between switches satisfy Lemma~\ref{lem:weighted}.
-Let $R_*$ denote the level $r_j$ of the active weight at the end. On answers define
-\[
- 1-z=\min\{2\sqrt{H_N},1-\rho_{e,N},1-\rho_{f,N}\}.
-\]
-The terminal weight times $4H_N$ is at least
-$\mathcal P(R_*,z)$ on answers, where
-\begin{equation}\label{eq:rec}
- \mathcal P(r,z)=\beta(r)(1-z)^2+
- \eta\mu(r)(1-r)(1-z)^2
- \frac{(r-z)_+}{2(1-z)-d_r(r-z)_+}.
+Just before the switch the weight is $\beta(r_j)$ and the next
+weight is at most this much. Let $R_*$ be the level of the active
+weight at termination. Define on answers
+\begin{equation}\label{eq:z}
+ 1-z=\min\{2\sqrt{H_{\rm end}},1-\rho_{e,{\rm end}},1-\rho_{f,{\rm end}}\}.
 \end{equation}
-Use zero for the last term at $z=1$. For $z\le r$ insert $u=v=z$
-in \eqref{eq:weight}, using monotonicity. For $z>r$ keep the
-baseline $B$. The inequality also holds at $r=1$. Telescoping gives
-\begin{align}
- 16\,\E_s D_{*,N}\ \ge\
- &\E_s[\mathcal P(R_*,z);\ans]\nonumber\\
- &+4(1-\eta)\sum_{j<J}[\beta(r_j)-\beta(r_{j+1})]
-                \E_s[H_{\tau_{r_j}};X_{r_j}] .
- \label{eq:stop}
-\end{align}
-We write $\E_s[Y;A]$ for the expectation with the event indicator.
-The mesh will be removed only after the crossing estimates have
-been applied. In particular no law of a record maximum needs to
-converge.
+This has the terminal limits used in \eqref{eq:upper} by \eqref{eq:rank}.
+For $z<r<1$ define $G(r)=(1-r)\mu(r)$, $y=(r-z)/(1-z)$ and
+\begin{equation}\label{eq:rec}
+ \mathcal P(r,z)=(1-z)^2
+ \left(\beta(r)+\frac{G(r)y[\beta(z)-\beta(r)]}{G(r)y+\beta(z)-\beta(r)}\right).
+\end{equation}
+For $z\ge r$ keep just $(1-z)^2\beta(r)$, and set $\mathcal P(1,z)=0$.
+This is $(1-z)^2W_r(z,z)$ when $z<r$, by \eqref{eq:weight}.
+The terminal weight times $4H_{\rm end}$ dominates $\mathcal P(R_*,z)$
+on answers by monotonicity when $z<R_*$, and by the baseline
+$\beta(R_*)$ otherwise. Use $\mathcal P_{\rm v}$ for the same
+construction with $\beta_{\rm v}$. Telescoping Lemma~\ref{lem:weighted}
+for the main process, using nonnegative initial value, $H=0$ at the
+root and no increases at switches, gives
+\begin{equation}\label{eq:stop}
+ (4/\gamma)\E_s D_{*,{\rm end}}\ \ge\
+ \E_s[\mathcal P(R_*,z)\,;\,\ans].
+\end{equation}
+We use $\E_s[Y\,;\,A]=\E_s[Y\evt_A]$. The posterior is always computed
+in the refined tree, with the same terminal predictand.

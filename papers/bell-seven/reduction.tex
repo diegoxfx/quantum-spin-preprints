@@ -1,0 +1,67 @@
+\section{Reduction to three conditional inequalities}\label{sec:reduce}
+Set
+\[
+ H=(P_0+P_1)/2,\qquad X=\tfrac12\Rea\Tr(R^\dagger M S^\dagger N).
+\]
+Both quantities are linear over the reals in each effect separately
+by contracting the column indices. $H$ is the mean of the two
+matching weights. $X$ is a cross term chosen with the sign
+appropriate for the ring in \eqref{eq:ring}. At every node with
+both interior links flat, including after a rectangular map at $B$,
+\begin{equation}\label{eq:nonneg}
+ |X|\le \norm{R}_{\rm op}\norm{N}_{\rm op}|M|\,|S|
+       =\sqrt{P_0P_1}\le H .
+\end{equation}
+Indeed use Frobenius Cauchy--Schwarz and flatness. Before $B$ first
+acts, $B_0^\dagger B_1=0$, hence $X=0$.
+
+A positive exact answer requires a visit to each site by
+Lemma~\ref{lem:leaf}. Each of $A,C,D$ in Theorem~\ref{th:main}
+must act again because its rank exceeds two. Thus $B$ acts fourth
+and must choose rank two on contributing outcomes. Each of the
+other three then acts once. In particular the fifth actor must
+choose rank two. We use the following statement in physical scales
+starting just after the fourth turn.
+
+\begin{prop}\label{prop:conditional}
+Let $B$ have rank two, $(A,C,D)$ have ranks $(4,3,3)$, and
+$R,N$ be flat. Choose any one of $A,C,D$ to take the next turn.
+Count exact positive answers through its rank-two outcomes, with
+arbitrary finite LOCC thereafter. Then
+\begin{equation}\label{eq:goal}
+ 4\sum h\ \le\ H-X.
+\end{equation}
+The same holds with the other rank triples in Theorem~\ref{th:main}.
+\end{prop}
+
+The conditional statement proves the upper bound. After the fourth
+turn the fifth actor can be chosen separately on each outcome.
+Use \eqref{eq:goal} on the contributing outcomes and
+\eqref{eq:nonneg} on all others. The sum over $B$ gives at most
+$H$ before $B$ acts. These pre-visit histories are disjoint and
+$H$ is a nonnegative martingale starting at one. The choice of
+labels here is made before the fourth turn and $H$ is invariant
+under the relabelling. This proves the upper bound, including
+protocols with additional uncounted histories.
+
+It suffices to treat $(4,3,3)$. Reflection exchanging $A,C$ and
+the two flags preserves $H,X$ and the hypotheses. For $(3,3,3)$,
+if a flag block has rank below two there is no positive answer.
+Otherwise embed the three rows of $A$ into four. Add a fourth row
+of size $\eps$ supported on flag zero that is nonzero on the
+one-dimensional kernel of $[A_0,A_1]$. Such a choice exists by
+injectivity of $A_1$. The rank becomes four and $R,N$ are
+unchanged. At the next turn of $A$ first project onto the original
+three rows, aborting on the complement. Compose this projection
+with that turn if $A$ acts fifth. On the projected branches the
+original maps and answer weights are recovered exactly. The
+projection commutes with previous actions at the other sites.
+Apply the inequality and let $\eps$ decrease to zero on its
+continuous right side. This argument needs no continuity of an
+optimized probability.
+
+We prove Proposition~\ref{prop:conditional} for $D$ in
+Section~\ref{sec:opposite}, for $C$ in
+Sections~\ref{sec:adjacent}--\ref{sec:cert} and for $A$ in
+Sections~\ref{sec:reflection}--\ref{sec:scalar}.
+Section~\ref{sec:lower} gives the matching lower bound.

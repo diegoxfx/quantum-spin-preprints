@@ -1,0 +1,64 @@
+\section{Coordinates for the next two cases}\label{sec:normal}
+Assume the ranks at $A,C,D$ are $4,3,3$. Discard the trivial case
+where a block is deficient. At the fourth outcome set
+\[
+ G=|N|^2 M^\dagger M+|R|^2 S^\dagger S
+         -M^\dagger RN^\dagger S-S^\dagger NR^\dagger M .
+\]
+Flatness gives $\norm{RN^\dagger}_{\rm op}\le |R||N|$, so $G\ge0$
+by Cauchy--Schwarz and
+\[
+ \tfrac12\sqrt{\det G}\le\tfrac14\Tr G=H-X .
+\]
+For each of these two orders we prove the stronger bound
+$4\sum h\le\sqrt{\det G}/2$. Divide $R,N$ by their respective
+common singular values and multiply $S,M$ respectively by these
+values. This preserves $G$, the ring and the payment.
+
+In orthonormal output coordinates write
+\begin{equation}\label{eq:normal}
+\begin{aligned}
+ M&=\binom W I B_*, & S&=-\binom{Y_0}{\sigma e_2^\top}B_*,
+ & R&=\binom I0 K_0, & N&=\binom I0 J_0,\\
+ J_0&=[I,0], & K_0&=[V,g e_2],&
+ V&=\diag(1,v),&g&=\sqrt{1-v^2}.
+\end{aligned}
+\end{equation}
+Here $0\le v<1$, $\sigma>0$, $e_2=(0,1)^\top$ and $B_*$ is
+invertible. Indeed, the two row planes in $D$ share a line and
+span dimension three. Use the common line first and take the other
+two unit rows at inner product $v$. Flatness permits their left
+bases to be chosen independently at $A,C$. The bottom two rows
+of $M$ orthogonal to the range of $R$ form an invertible $B_*$
+by rank four. A change of basis of those rows puts the nonzero last
+row of $-S B_*^{-1}$ in the stated form. With $w_2$ the second row
+of $W$, direct multiplication gives
+\begin{equation}\label{eq:T}
+ G=B_*^\dagger T B_*,\qquad
+ T=I+(Y_0+VW)^\dagger(Y_0+VW)+g^2 w_2^\dagger w_2
+                                    +\sigma^2 e_2e_2^\dagger .
+\end{equation}
+
+At success remove filters at fixed sites. The maps at $D$ (shown
+transposed) and $C$ are
+$\binom{J'}{\rho J'}$ and $[C',C'\ell]$, respectively. Here $J',C'$
+are invertible, $\rho$ is a row and $\ell$ a column. Their minor
+vectors are, up to order and signs,
+$\det J'(1,\rho_1,\rho_2)^\top$ and
+$\det C'(1,\ell_1,\ell_2)^\top$. Set
+\[
+ F_0=Y_0+\sigma\ell e_2^\top,\qquad
+ Q=V+g e_2\rho=\begin{pmatrix}1&0\\m&b_D\end{pmatrix}.
+\]
+The ring in \eqref{eq:price} forces the map at $A$ to have the form
+$P[I,QF_0-W]$, $P$ invertible. Indeed the links $R,N,S$ after these
+maps are $PQJ',C'J',-C'F_0 B_*$, so the first link is $PQF_0 B_*$.
+Consequently $4h$ is $2|\det B_*\det P\det C'\det J'|\,|b_D\det F_0|$
+times the fixed-site factors. It suffices to prove
+\begin{equation}\label{eq:charge}
+ \sum |\det P\det C'\det J'|\ |4 b_D\det F_0|
+                         \prod_{\rm fixed}|\det L|\ \le\sqrt{\det T}.
+\end{equation}
+All appearances of normalized minors below are made homogeneous by
+these three local determinants. A missing invertible block precludes
+a positive answer, so we only need the formulas in these charts.

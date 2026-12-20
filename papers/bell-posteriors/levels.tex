@@ -15,8 +15,8 @@ Then
  \ge-2b^2\rho_e\rho_f .
 \end{equation}
 Indeed, $\Gamma\ge-(y_e^2+y_f^2)/2$. With positive $\rho_i$ this
-follows by congruence of $M$ by $\diag(\rho_e,\rho_f)$. The resulting
-inverse matrix has diagonal $-1$ and both off-diagonals
+follows by congruence with $R=\diag(\rho_e,\rho_f)$. Indeed,
+$(RMR)^{-1}$ has diagonal $-1$ and both off-diagonals
 $-1/(\rho_e\rho_f)$. The bound extends to zeros by continuity.
 Separating the chosen direction in \eqref{eq:bilinear},
 \[
@@ -47,7 +47,7 @@ Let $X_r$ denote the visit event in the refined tree of
 Section~\ref{sec:recovery}. At the first visit to level $r$
 the two imbalances are $r$ and some $S\le r$. On unvisited paths,
 use the terminal node as stopping node. Keep the definition of
-$z$ from \eqref{eq:rec}. For any one matching law,
+$z$ from \eqref{eq:z}. For any one matching law,
 \begin{align}
  \E_s[r-z;\ans\cap X_r]&\le(1-r)\Pr_s(\fail),\label{eq:sv1}\\
  \E_s[r-2z+z^2;\ans\cap X_r]+(1-r)\E_s[S;X_r]
@@ -59,8 +59,33 @@ one-step frame and the fact that one edge stays fixed. Conditionally
 after a visit, the terminal values on answers are at least $1-z$
 and $(1-z)^2$, respectively. The two bounds follow by averaging.
 
-For every fixed slope $b>0$ at a visit,
-$D(b)\ge -2b^2 r S$ by \eqref{eq:point}.
+At a visit we can improve the last inequality in \eqref{eq:point}
+for any $b>0$. Keep the term $(V-|c|^2)/4$ aside when completing
+the square. In orthonormal bases of the two-dimensional local images,
+let the two unit pair matrices be $m_e,m_f$ and use $M,N'$ from
+Section~\ref{sec:proj}. Then
+\[
+ |\chi|=4|\det m_e\det m_f\det M\det N'|/P
+ =\sqrt{1-r^2}\sqrt{1-S^2}\,|\det M\det N'|/P\ge (1-r^2)H .
+\]
+For the first equality put the passive matching endpoint in the
+isometric frame. Inserting a Pauli at the active input contracts the
+cyclic matrix $(A^\circ)^\dagger M m_f^\dagger N'\ol{B_0}/\sqrt P$
+against that Pauli, while $c$ is its trace. Its determinant has
+modulus $|\det m_e\det m_f\det M\det N'|/P$. The Pauli identity
+in Section 3 gives the factor four. Hence
+\[
+ D(b)\ge -2b^2 r S+\tfrac14(1-r^2)H .
+\]
+In fact the preceding estimate gives twice the positive term shown.
+Start the auxiliary version of Lemma~\ref{lem:weighted} at this
+visit with the next level of the same partition. Its initial weight
+is at most $1-r^2$. The same telescoping as in \eqref{eq:stop}
+bounds the conditional terminal mean of $D(b)$ below by
+$-2b^2 r S$ plus the conditional answer contribution
+$\mathcal P_{\rm v}(R_*,z)/16$. The factor is $(1/4)/4$.
+This uses the full terminal budget once for each tested level,
+with the corresponding nonnegative multiplier below.
 On answers without a visit its terminal value is
 $1/8+(2b^2+4b+7/8)z^2$ up to an error vanishing in weighted mean.
 Indeed $z\to\rho$ by \eqref{eq:rank}, including the convention
@@ -77,53 +102,62 @@ we have the following estimate, with the last error kept explicit:
 \begin{align}
  &\E_s[t(r-z)+e(r-2z+z^2);\ans\cap X_r]\nonumber\\
  &\quad+\E_s[f(r)(c_0+c_2z^2);\ans\setminus X_r]\nonumber\\
+ &\quad+\E_s[f(r)X\mathcal P_{\rm v}(R_*,z)/16\,;\,\ans\cap X_r]\nonumber\\
  &\quad\le(1-r)(t+e)\Pr_s(\fail)+f(r)X B_0(b)
       +f(r)e\,\Pr_s(\fail\setminus X_r)+o(1).
  \label{eq:level}
 \end{align}
 To see this, add \eqref{eq:sv1}, \eqref{eq:sv2} with multipliers
-$t,e$ to the stopped upper estimate for $D(b)$ from
+$t,e$ to the terminal upper estimate for $D(b)$ from
 \eqref{eq:budget} with multiplier $fX$. The visit term
 $-f e r S$ is covered by $(1-r)e S$.
 
-Use bounded piecewise constant $t,e,b$ and piecewise affine $f$,
-with finitely many pieces. Suppose for $r_0\le R\le1$, $0\le z\le1$
-and two constants $h_0,K_0$ that
-\begin{align}
- &\mathcal P(R,z)+h_0z^2-16\lambda C_4 z^4\nonumber\\
- &\quad+\int_{r_0}^R[t(r-z)+e(r-2z+z^2)]\,\dd r
-       +\int_R^1 f(r)(c_0+c_2z^2)\,\dd r\ge K_0.
- \label{eq:env}
-\end{align}
-Take partitions refining the pieces. On each refined tree sum
-\eqref{eq:level} over left endpoints weighted by interval lengths.
-The greatest level of the active weight is $R_*$ as in
-\eqref{eq:rec}. A left endpoint has been visited exactly when it is
-less than $R_*$. Hence on answers the two sums approach the two
-integrals in \eqref{eq:env} at $R=R_*$ with errors uniform in
-$R_*,z$ as the mesh tends to zero. For failures the sum of lengths
-of unvisited intervals is at most $1-\max_i\rho_{i,\rm end}$.
-Its failure mean tends to zero by the rank-one terminal convention
-and the weighted limits in Section~\ref{sec:ends}.
 
-Combine this sum with \eqref{eq:stop} at $\eta=1$.
-The new process starts nonnegative. At fixed regularization its
-terminal distribution is unaffected by refinement since its
-conditional mean $N$ equals the designated $F_i$ at the end.
-Use \eqref{eq:env}, then let the mesh tend to zero and take the
-terminal limits of Section~\ref{sec:ends}. No distributional
-convergence of the first visits is required. Averaging the two laws,
-the quartic term cancels the last term of \eqref{eq:newbudget}.
-The remaining answer mass is $1-Q$, and the second moment of $z$
-on answers is $L-Q$. With $\Xi\le2(1-p)-(1-p)^2/Q$ we obtain
-\begin{align}
- &L+p/4-2p^2/L+2L(1-v_0)(B_2-b_*)^2
- +\xi\left[2(1-p)-(1-p)^2/Q\right]
-        \nonumber\\
- &\qquad +\lambda\left[C_4 Q-2\alpha b_*(1-p)\right] \nonumber\\
- &\qquad\ge\frac{K_0(1-Q)-h_0(L-Q)
-       -\int_{r_0}^1[(1-r)(t+e)Q+fXB_0(b)]\,\dd r}{16}.
- \label{eq:finish}
-\end{align}
-The variable slopes $b$ at visits are used only for $D(b)$.
-The slopes in \eqref{eq:post} stay fixed throughout.
+\subsection{Integrating the visit inequalities}
+In this subsection use $b'=.685$ as the slope in \eqref{eq:level}
+and in the auxiliary budget $B_0(b')$. Put $u=(r-r_0)/(1-r_0)$.
+Let $T,E_0$ be the polynomials in $u$ with the following coefficients
+in increasing order:
+\begin{align*}
+ T:\ &(.61728690,2.01237796,-38.02034637,478.61660884,-3158.15723747,\\
+ &11882.55182277,-25856.23291583,31798.16879947,\\
+ &-20436.30271218,5328.22605409),\\
+ E_0:\ &(.00968692,-.92034224,30.77028101,-449.83614983,3372.35507765,\\
+ &-13938.28784863,32536.89485463,-42175.93289153,\\
+ &28235.45612053,-7604.75204077).
+\end{align*}
+Both are nonnegative by the certificate. Use $t=T$, $e=E=rE_0$,
+$X=E/(2b'^2)$ and $f=f_{\rm v}=(1-r)/r$ in \eqref{eq:level}.
+Define
+\begin{align*}
+ Z_j(r)&=\int_{r_0}^r v^j T(v)\,\dd v,\qquad
+ Y_j(r)=\int_{r_0}^r v^j E(v)\,\dd v,\\
+ J_0(r)&=\int_{r_0}^r f_{\rm v}(v)X(v)\,\dd v,\qquad
+ J_1=J_0(1),\qquad I(r)=J_1-J_0(r),\\
+ S_*&=Z_0(1)-Z_1(1)+Y_0(1)-Y_1(1),\qquad
+ c_*=2b'^2+4b'+7/8 .
+\end{align*}
+Here the integral $J_0(r)$ replaces the earlier step notation. With
+the primitives evaluated at $r$, set
+\begin{equation}\label{eq:visdef}
+\begin{aligned}
+ \mathcal V(r,z)={}& Z_1-zZ_0+Y_1-(2z-z^2)Y_0\\
+ &+I(r)(1/8+c_* z^2)+J_0(r)\mathcal P_{\rm v}(r,z)/16 .
+\end{aligned}
+\end{equation}
+Summing \eqref{eq:level} over left endpoints with the interval lengths
+as weights gives, as the mesh tends to zero,
+\begin{equation}\label{eq:vis}
+ \E_s[\mathcal V(R_*,z)\,;\,\ans]\le S_*Q+J_1 B_0(b')+o(1).
+\end{equation}
+Indeed a left endpoint is visited exactly when it is less than $R_*$.
+The extra recovery factor is bounded and independent of the level
+being integrated. All Riemann errors are uniform in $R_*,z$. On
+failures the lengths of unvisited intervals sum to at most
+$1-\max_i\rho_{i,{\rm end}}$, whose failure mean tends to zero by
+the rank-one convention and Section~\ref{sec:ends}. For each finite
+mesh the refined process uses the original terminal law. The terminal
+posterior is its designated predictand, so the errors from that law
+are independent of the mesh. One may send the mesh to zero along
+the sequence of regularized trees. No convergence of stopping times
+or running maxima is needed.

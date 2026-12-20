@@ -1,0 +1,97 @@
+\section{Link coordinates and the separable optimum}\label{sec:angles}
+
+\subsection{Simultaneous coordinates for two patterns}
+A fixed change of coordinates on the link qubits sends
+$R_i$ to $P_{i-1}R_iP_i^\dagger$ with $P_4=P_0$. This uses conjugate
+basis changes at the ends of every Bell link, which preserve $\Ph$.
+For the first rephased pattern use $P_i=F_1\cdots F_i$ and $P_0=I$.
+The second pattern becomes a unitary tuple of product $I$.
+Divide each entry by a square root of its determinant, choosing the
+four signs so that their product of roots is one. This gives the
+$V_i$ of Section 1. The scalars in either pattern have product $-1$.
+Changing an even number of root signs leaves $\delta$ unchanged.
+
+The semitrace of a product of two special unitaries of angles $a,b$
+is $\cos a\cos b-(n\cdot m)\sin a\sin b$, with $n,m$ unit vectors
+in the Pauli representation. Its angle lies in
+\[
+ I(a,b)=[|a-b|,\pi-|a+b-\pi|].
+\]
+The intervals for the first and last two sites intersect since
+the products are inverses. Each endpoint is a signed sum of the
+corresponding angles modulo $2\pi$. Hence the distance between
+any two endpoints from different intervals is at least $\delta$.
+If one interval contains the other, an inner endpoint is within
+$\pi/2$ of an outer endpoint. Otherwise the three consecutive
+gaps in the ordered list of endpoints join different intervals,
+and one is at most $\pi/3$. This proves $\delta\le\pi/2$.
+
+\subsection{Two complementary tests}
+Use the eigenbasis of $V_i$ in both flag blocks, conjugating it at
+the two transposed sites. These are coordinates for reading entries
+of effects. A further independent change of basis at each site need
+not be a symmetry of the physical input. With $a=\pm1$, write
+\[
+ E_i=\begin{pmatrix}G_i&K_i^{01}\\ K_i^{01\dagger}&G'_i\end{pmatrix},
+ \qquad b_{ia}=(G_{i,aa}+G'_{i,aa})/2,\quad x_{ia}=K^{01}_{i,aa}.
+\]
+Then $|x_{ia}|\le b_{ia}$. For any selection $\epsilon$ of eigenvectors
+and any unit scalar $\lambda$ the multilinear test
+\[
+ \prod_i b_{i,\epsilon_i}-\Re\left(\lambda\prod_i x_{i,\epsilon_i}\right)
+\]
+is nonnegative and has mean one by completeness. On a counted
+answer $K_i^{01}=G_iT_i$ in the physical bases. In particular, with
+$m_{ia}=\sqrt{G_{i,aa}G'_{i,aa}}$,
+\begin{equation}\label{eq:mass}
+ |x_{ia}|=m_{ia},\qquad
+ \sqrt{m_{i,+}m_{i,-}}\ge d_i .
+\end{equation}
+The inequality follows by applying the diagonal product bound to the
+determinants of both blocks.
+
+Let $\sigma=\sum_i\epsilon_i\gamma_i$ modulo $2\pi$ have
+$|\sigma|=\delta$. The two possible phases of the product of selected
+entries are $-1$ and $-\exp(\mathrm i\sigma)$. Use
+$\lambda=\exp(-\mathrm i\sigma/2)$ and average with the complementary
+selection and conjugate multiplier. On a counted answer this average
+is at least $2h(1+\cos(\delta/2))$ by \eqref{eq:mass} and the
+arithmetic--geometric mean inequality. This proves the SEP upper bound.
+
+\subsection{A finite completion}
+For a tuple of unitary quotients with product $-I$ in oriented order
+choose $A_0=B_0=I$, $C_0=T_A T_D^\top$, $D_0=C_0^{-\top}$
+and $i_1=i_0 T_i$. The pair matrices $(M,N,R,S)$ are $(I,I,I,-I)$.
+The identity
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$
+gives two singlets, locally equivalent to $Y$, with unscaled
+weight $h=1/2$. The normalized local effects have identity diagonal
+blocks and cross block $T_i$.
+
+Mix the two patterns equally, with one scalar minus sign per pattern.
+Independently multiply the first three quotients by uniform cube
+roots of unity and the fourth by the inverse product of these roots.
+This preserves the ring equation. In the averaged product effect the
+four phase exponents, each in $\{-1,0,1\}$, must agree modulo three,
+so they are all equal. In the product data cell indexed by $\epsilon$
+the block on the flags is therefore
+\[
+ I+v_\epsilon\ket{0000}\bra{1111}
+   +\bar v_\epsilon\ket{1111}\bra{0000},\qquad
+ v_\epsilon=-\tfrac12(1+\exp(\mathrm i\textstyle\sum_i\epsilon_i\gamma_i)).
+\]
+Set $a=(1+\max_\epsilon|v_\epsilon|)^{-1}=(1+\cos(\delta/2))^{-1}$.
+Scale the successful effects by their mixture probabilities times $a$.
+The complement in each cell has diagonal $1-a$ and cross entry
+$-a v_\epsilon$ of modulus at most $1-a$. It is separable. Indeed,
+take the same cube-root average of products of local flag effects
+$\left(\begin{smallmatrix}1&z_i\\\bar z_i&1\end{smallmatrix}\right)$,
+with unit phases whose product has mean $-a v_\epsilon/(1-a)$.
+A mixture of two opposite product phases suffices. Multiply by $1-a$
+and tensor with the local data projectors of this cell. Summing over
+cells completes the instrument and gives $p=a/2$.
+
+For the LOCC lower bound, work in the link coordinates of the first
+pattern. Measure the flags in the Hadamard basis and accept odd
+parity. There are eight accepted sign words, each with probability
+$1/32$ by the same singlet identity. This gives $1/4$ for every pair.

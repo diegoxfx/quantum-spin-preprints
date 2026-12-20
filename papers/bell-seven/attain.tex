@@ -1,0 +1,36 @@
+\section{Approaching the bound}\label{sec:lower}
+Fix $0<\rho<1$ and put
+$f=\sqrt{1-\rho^2}$, $p=(1+\rho)/2$ and $t_0=(1-\rho)/f$.
+At the first three turns, one each at $A,C,D$, use instruments
+with two signs $\alpha_i\in\{-1,1\}$. The flag-zero block is
+$[e_1,e_2]/\sqrt2$ with coordinate vectors in the desired local
+output dimension. The flag-one block depends on the rank.
+\[
+ \frac{\alpha_i}{\sqrt2}
+ \begin{cases}
+ [\rho e_1+f e_3,\rho e_2+f e_4],&\text{rank four},\\
+ [e_1,\rho e_2+f e_3],&\text{rank three}.
+ \end{cases}
+\]
+The two signs cancel the off-diagonal blocks of the effect and
+both frames are isometric before the common scale. The instruments
+are complete. Every history has the selected ranks and both
+interior links are flat.
+
+At the fourth turn $B$ measures its flag in the Hadamard basis
+with sign $\alpha_B$. At turns five through seven the other sites
+attempt the filters $\sqrt p[I,t_0I]$ in rank four and
+$\sqrt p[I,t_0 e_2]$ in rank three, with $e_2$ now a two-component
+column. In either case the squared operator norm is $p(1+t_0^2)=1$.
+Complete the filters by a failure outcome and abort on failure.
+On passing, each accumulated map at $A,C,D$ is
+$\sqrt{p/2}[I,\alpha_i I]$. Accept when $\prod_i\alpha_i=-1$.
+The coefficient identity
+\[
+ \delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}
+\]
+gives the two diagonal singlets, corrected locally to $Y$.
+Each of the eight accepted sign strings has probability $p^3/32$.
+Their total $p^3/4$ tends to $1/4$ as $\rho$ increases to one.
+At the endpoint the ranks change, so this proves the asserted
+supremum.

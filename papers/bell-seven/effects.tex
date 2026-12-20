@@ -1,0 +1,70 @@
+\section{Effects and exact outputs}\label{sec:basic}
+Use the fictitious input $I/256$. Retain a local Kraus index in a local
+environment for each recorded outcome. Each accumulated map $K_i=[i_0,i_1]$
+has four input columns, with two columns per flag value. Rescale it so
+that its effect $E_i=K_i^\dagger K_i$ has trace four. The conditional
+reference probabilities of a site's outcomes are proportional to
+their raw traces before rescaling. Thus $E_i$ and $\bigotimes_i E_i$
+are martingales. Only one effect changes in a turn. Support can only
+decrease. With continuous outcomes, sums stand for integrals and
+statements about histories hold almost surely in the reference law.
+Positive success weight at a node means positive conditional expected
+weight of the counted answers.
+
+Write $H_{is}=i_s^\dagger i_s$, $X_i=i_0^\dagger i_1$ and
+$|Z|^2=\tau(Z^\dagger Z)$ with $\tau=\Tr/2$, even for a rectangular
+matrix. Use the pair matrices
+\[
+ M=A_0 B_0^\top,\quad N=C_0 D_0^\top,\quad
+ R=A_1 D_1^\top,\quad S=C_1 B_1^\top .
+\]
+The weights $P_s=\norm{(\otimes_i K_i)u_s}^2$ are the martingales
+$P_0=|M|^2|N|^2$, $P_1=|R|^2|S|^2$ starting at one. At termination
+let $h=\norm{(\otimes_i K_i)\psi}^2$ on a counted answer and zero
+elsewhere. Its reference expectation is the physical probability
+counted. We may also use physical scales in instruments after a node.
+Sums in these scales give conditional reference averages. A test
+linear in each accumulated effect separately has conditional mean
+equal to its initial value even for a complete separable continuation,
+by the product-effect completeness identity.
+
+For clarity we include the exact-output argument of \cite[Section 2]{restrictions}.
+Write $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+\begin{lemma}\label{lem:leaf}
+At a counted exact answer of positive weight each local map has rank two. It compresses
+to two rows with both blocks invertible. In corrected output bases, for
+scalars $\eta,z$ with $|\eta|^2=2h$, $z\ne0$,
+\begin{equation}\label{eq:ring}
+ N=\eta M^{-\top},\qquad R=zMJ,\qquad S=z^{-1}NJ,\qquad
+ T_A T_D^\top T_C T_B^\top=-I,\qquad T_i=i_0^{-1}i_1 .
+\end{equation}
+Also $2h=\prod_i d_i$ with $d_i=\sqrt{|\det i_0\det i_1|}\le\Tr E_i/4$.
+\end{lemma}
+\begin{proof}
+First take two output rows. The identity is
+$\eta\delta_{ac}\delta_{bd}=M_{ab}N_{cd}+R_{ad}S_{cb}$. On $AB:CD$
+the target has rank four and the first summand has rank at most one.
+The other has rank $\rank R\cdot\rank S\ge3$. Exchanging $B,D$
+gives invertibility of all four matrices, hence of every local block.
+Contract $a,b$ with $x$ and $JM^\top x$ for nonzero $x$. The first
+term vanishes, so $R^\top x$ is proportional to $JM^\top x$ for all
+$x$, giving $R=zMJ$. Contracting $a,d$ with $x,M^\top x$ kills the
+second term and gives $NM^\top x=\eta x$. The remaining equation
+for $S$ follows by substitution. Now $RN^{-1}SM^{-1}=-I$ gives the
+ring equation. Determinants and the arithmetic--geometric mean
+inequality give the last assertion.
+
+For retained environments, the pure output at an exact answer factors
+as $Y$ times an environment vector. Fix one site and project the
+other three environments onto product bras leaving a nonzero local
+environment vector. Some final projection at the chosen site has
+nonzero amplitude. The preceding argument ensures invertible blocks
+at the other three projected sites. For example, before the map at
+$D$ the four columns at $ABC$ span the direct sum of
+$\ket{M}_{AB}\otimes\C^2_C$ and $\C^2_A\otimes\ket{S}_{CB}$,
+where pair matrices are vectorized. The intersection is zero by the
+rank across $A:BC$. The unprojected map at $D$ therefore has rank
+equal to the Schmidt rank after the three projections, namely two.
+Its range is the qubit tensored with that local vector. Repeat at each
+site.
+\end{proof}

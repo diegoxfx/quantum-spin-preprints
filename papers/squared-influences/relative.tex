@@ -1,0 +1,62 @@
+\section{A dimension-independent loss of distinguishability}
+\label{sec:relative}
+We turn to states before filtering. No classical representation
+is used in the rest of the proof of Theorem~\ref{thm:dimfree}.
+
+\begin{theorem}\label{thm:loss}
+Let $\rho\propto\exp\sum_X K_X$, $\sigma\propto\exp\sum_X J_X$
+on the same spins, with terms of order at most $k$. Set
+\[
+ h_X=\max(\norm{K_X},\norm{J_X}),\qquad
+ g_*=\max_i\sum_{X\ni i}h_X,\qquad
+ N_{ij}=\sum_{X\ni i,j}h_X,\qquad
+ d_i=\sum_{X\ni i}\norm{K_X-J_X}.
+\]
+Let $C$ be the lost sites and $S=\Lambda\setminus C$.
+There are positive $b,c,K_0$ depending only on $k$
+such that if $g_*\le b$, then for $v=(I-cN)^{-1}d$
+and $E=\sum_{i\in C}v_i^2$,
+\begin{align}
+ 0&\le D(\rho\Vert\sigma)-D(\rho_S\Vert\sigma_S)
+                  \le K_0 E ,\label{eq:dpi}\\
+ \Tr\sigma_S^x \rho_S^{1-x}
+   &\le \ee^{K_0 E x(1-x)}\Tr\sigma^x\rho^{1-x},
+            \qquad 0\le x\le1 .\label{eq:petz}
+\end{align}
+We take $b$ small enough that $ckb\le1/2$.
+\end{theorem}
+In particular the decrease of the Petz divergence
+$D_\alpha(\rho\Vert\sigma)=
+(\alpha-1)^{-1}\log\Tr \sigma^{1-\alpha}\rho^\alpha$
+is at most $K_0\alpha E$ for $0<\alpha<1$.
+The estimates allow the perturbation itself to be extensive.
+
+\begin{proof}[Deduction of Theorem~\ref{thm:dimfree}]
+Delete the terms crossing from $A$ to its complement to
+obtain $\sigma=\sigma_A\otimes\sigma_{BC}$.
+As in \cite[Section III.A]{yang},
+\begin{align*}
+ D(\rho\Vert\sigma)-D(\rho_{AB}\Vert\sigma_{AB})
+ &=\cI(A:C\mid B)_\rho+
+   D(\rho_{BC}\Vert\sigma_{BC})-D(\rho_B\Vert\sigma_B)\\
+ &\ge\cI(A:C\mid B)_\rho .
+\end{align*}
+Now $N=M$ and $d\le M\ind_A$ since every deleted term
+meets $A$. Thus $v\le c^{-1}\WW_c(M)\ind_A$.
+This proves~\eqref{eq:dimfree}.
+
+For an explicit boundary version let $r=\dist(A,C)$.
+Then $\supp d$ is at distance at least $r-1$ from $C$.
+Since $\norm{cM}_{2\to2}\le ckg\le1/2$,
+$\sqrt E\le2(ckg)^{r-1}\norm d_2$. Moreover
+$\norm d_2^2\le g\sum_i d_i\le k g^2|\partial A|$.
+The smaller boundary therefore suffices here as well.
+\end{proof}
+
+The remainder of the proof compares the two traces
+in~\eqref{eq:petz}. The comparison must be accurate to
+first order at $x=0$ for a bound on the loss of entropy.
+The auxiliary spaces introduced below keep track of the
+failure of a test operator to be the identity at each
+site. This lets a perturbation be charged quadratically
+as it crosses successive interactions.

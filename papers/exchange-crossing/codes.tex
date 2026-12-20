@@ -1,0 +1,130 @@
+\section{Exchange on a joint input subspace}\label{sec:exchange}
+A successful operation is a completely positive map
+$\M(\sigma)=\sum_l K_l\sigma K_l^\dagger$ on two $N$-level
+systems with $\sum_l K_l^\dagger K_l\le I$.
+We require a Kraus representation with $\osr K_l\le r$ for every $l$.
+This includes LOCC and separable operations assisted by a pure state
+of Schmidt rank at most $r$. Indeed, expand the state in Schmidt
+terms and contract each product Kraus map with it, resolving
+any discarded systems in local bases. A mixture of such resources
+works as well. This class is closed in fixed dimensions. The Choi
+matrix is a positive sum of outer products of vectorized matrices
+of operator Schmidt rank at most $r$. At bounded trace these sums
+form a compact set by compactness of the normalized rank-constrained
+vectors and finite-dimensional convexity.
+
+Let $P$ be the projection onto the code, of rank $d\ge1$.
+Use the maximally entangled vector of the code with a reference
+of dimension $d$. The target exchanges the two systems and preserves
+the reference coherently. Write
+\[
+ E=P\Big(\sum_l K_l^\dagger K_l\Big)P,\qquad
+ p=\Tr E/d,\qquad
+ pF=\frac1{d^2}\sum_l\abs{\Tr(PW^\dagger K_l)}^2 .
+\]
+Here $p>0$ is the mean success probability on the code and $F$
+is the squared overlap of the conditional output with the pure
+target. These formulas follow by taking each Kraus amplitude on the
+reference vector. In particular $F=1$ implies $K_lP=c_l WP$
+for all $l$, including zero amplitudes. This yields exact exchange
+on the entire code and $\sum_l |c_l|^2=p$. Uniform success means
+$E=pP$. More generally, for $0<p\le u\le1$, the condition $E\le uP$ caps the success probability on
+every code input.
+
+\begin{theorem}[Success spectrum]\label{thm:codes}
+Write $f=d/D$, $s=\min(d,D-d)$, $\rho=s/d$ and list the eigenvalues
+$e_1\ge\cdots\ge e_d$ of $E$ on the code. Let $B$ be the right
+side of \eqref{eq:sym} at $G=\sqrt r$ for any allowed $a,J$. Then
+\begin{align}
+ f\sqrt{pF}
+ &\le D^{-1}\sum_{i=1}^s\sqrt{e_i}+B \label{eq:profile}\\
+ &\le f\min(\sqrt{\rho p},\rho\sqrt u)+B
+ \qquad\text{if } E\le uP .\label{eq:cap}
+\end{align}
+If $r=N^{o(1)}$, $f\to f_0>0$, $p\to p_0>0$, $E\le uP$ and $p\le u\le 1$ with $u\to u_0$,
+then with $\rho_0=\min(1,(1-f_0)/f_0)$,
+\begin{equation}\label{eq:asymcodes}
+ \limsup F\le\min(\rho_0,u_0\rho_0^2/p_0).
+\end{equation}
+The bound is attained in the limit by unassisted LOCC when
+optimizing over codes. For $u=p$ this is $\rho_0^2$.
+\end{theorem}
+
+\begin{proof}
+Choose coefficients $c_l$, $\sum_l |c_l|^2=1$, such that
+$V=\sum_l c_l K_l$ satisfies
+$\Tr(PW^\dagger V)=d\sqrt{pF}$. This is the Euclidean dual norm
+of the list of traces, with an arbitrary unit vector if they all
+vanish. Cauchy--Schwarz on each input gives
+$V^\dagger V\le\sum_l K_l^\dagger K_l\le I$.
+Even with unboundedly many records,
+\[
+ \gamma(V)\le\sum_l |c_l|\sqrt r\,\tn{K_l}
+ \le\sqrt{r\sum_l\tn{K_l}^2}\le\sqrt r .
+\]
+Apply Lemma~\ref{lem:central} with $G=WV$ and then
+Theorem~\ref{thm:elem}. This proves \eqref{eq:profile}.
+Cauchy--Schwarz and $e_i\le u$ give \eqref{eq:cap}, hence the
+asymptotic bound.
+
+For sharpness, if $f_0\le1/2$ take any subspace of the symmetric
+subspace with the required limiting dimension fraction. The identity
+with independent acceptance probability $p_0$ is exact there.
+Local conjugations also give examples with nonidentity action.
+On $(I\otimes U)\operatorname{Sym}^2\C^N$ for unitary $U$, exchange
+acts as $U\otimes U^\dagger$.
+
+Suppose $1/2<f_0<1$. Let $Q$ be a local projection of rank $h$
+with $h/N\to\sqrt{2(1-f_0)}$, and put $\Pi=Q\otimes Q$.
+Take the code
+\[
+ \Co=\operatorname{Sym}^2(\Ran Q)\ \oplus\ \ker\Pi.
+\]
+Its dimension is $d=D-h(h-1)/2$. Both parties test $Q$ locally.
+On the joint yes outcome retain the input with probability $a$.
+On the other outcomes accept with probability $b$. The successful
+map retains the postmeasurement state. Set
+$\rho_N'=h(h+1)/(2d)$, so $\rho_N'\to\rho_0$.
+The code splits orthogonally across these outcomes. With cap $u$ and
+mean $p$ use
+\[
+ a=\min(u,p/\rho_N'),\qquad b=(p-\rho_N'a)/(1-\rho_N').
+\]
+Both numbers lie in $[0,u]$. The first outcome alone contributes
+$a(\rho_N')^2$ to $pF$. This gives \eqref{eq:asymcodes} in the
+limit, and when $u=p$ both probabilities equal $p$.
+At $f_0=1$ the upper bound is zero and the identity with random
+acceptance supplies a sequence. Rounding $h$ to an integer changes
+the dimension fraction by $O(1/N)$.
+\end{proof}
+
+\begin{cor}[Exact heralded exchange]
+Among sequences of codes admitting exact exchange with
+$\liminf p>0$ and $r=N^{o(1)}$, the largest limiting fraction is
+$1/2$. More generally this conclusion holds for $F\to1$.
+If $f\ge1/2+\delta$ for fixed $\delta>0$ and $F\to1$, then
+\[
+ p=O_\delta\!\left(
+ \frac{(\log(2r)+\log\log N)^2}{(\log N)^2}\right).
+\]
+\end{cor}
+\begin{proof}
+Use \eqref{eq:cap} and the uniform gap between $\sqrt{\rho}$ and
+one. In \eqref{eq:sym} take $a=\log N$ and
+$J=\lfloor\log N/(2\log(3a\sqrt r))\rfloor$ for sufficiently
+large $N$ in the stipulated regime. The last term is at most
+$\pi/(2\sqrt N)$. The symmetric code gives the lower bound.
+\end{proof}
+
+\paragraph{Entanglement entropy instead of Schmidt rank.}
+The asymptotic upper bound for positive limiting $p$ also holds
+for pure assisting states with entropy $o(\log N)$, when LOCC is
+used. If the Schmidt probabilities are $\lambda_i$, choose
+$h_N=o(\log N)$ tending to infinity with
+$\sum_i\lambda_i\log(1/\lambda_i)=o(h_N)$.
+The mass of terms below $2^{-h_N}$ is $o(1)$ by Markov's
+inequality. The normalized truncation has Schmidt rank at most
+$2^{h_N}$ and trace distance $o(1)$ from the original resource.
+This changes both $p$ and $pF$ by $o(1)$ and changes the maximum
+code acceptance probability by $o(1)$ uniformly over all inputs.
+Thus the cap bound passes to the limit.

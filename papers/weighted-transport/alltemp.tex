@@ -1,0 +1,123 @@
+\section{One dimension at all fixed positive temperatures}
+\label{sec:cdl}
+This section uses the $L^2$ logarithmic Sobolev inequality
+in \cite[Theorem 3.2, Lemma 3.1 and Eq.~(4.1)]{cdl}.
+We detail the input to separate the part of our argument
+that depends on that preprint.
+
+Use its open-chain normalization from Section~\ref{sec:statements}.
+The imaginary-time evolution of an operator initially on
+$k$ sites has an absolutely summable expansion for
+$|x|\le1/2$ at fixed $\beta$. To see this, keep the union of
+the occupied intervals as a growing support. An extension adds
+one site and has at most $2k$ choices. After $l$ extensions
+there are at most $k+l$ internal bonds. Thus the sum of norm
+bounds at commutator order $m$ divided by the initial norm
+is at most
+\[
+ c_m=\frac{\beta^m}{m!}\sum_{l=0}^m\binom ml
+                   (2k)^l(k+l)^{m-l}.
+\]
+In particular $\sum c_m y^m\le
+\exp(k\beta y+2k\beta y\ee^{\beta y})$ for every $y\ge0$.
+The order $m$ terms are supported within distance $m$ of
+the initial set. For a sum of $k$-body terms this proves
+\eqref{eq:localcomplex} since the matrix of balls of radius
+$m$ has row and column sums at most $2m+1$.
+
+The crude exponential time factor in~\eqref{eq:LR} needs an
+adjustment at large $\beta$. For a single-site contraction $A_i$
+the commutator estimate there can be taken with coefficients
+\[
+ C\min\{1,\ee^{v_\beta |t|-|i-j|}\}
+\]
+multiplying $a_j(G)$, hence with row and column sums
+$O_\beta(1+|t|)$. Indeed
+$M(t)_{ij}\le \ee^{v_\beta|t|-|i-j|}$ by expansion
+of the nearest-neighbor matrix exponential, with
+$v_\beta=\ee\schur N$. Inside the ball of radius
+$\lceil v_\beta|t|\rceil$ subtract the partial trace of $G$
+erasing that ball and use the norm bound for the commutator.
+On the remainder use~\eqref{eq:LR} with zero oscillations
+inside the ball. The same proof for an initial interval of
+radius $m$ uses radius $m+\lceil v_\beta|t|\rceil$ for the
+subtraction and sums the exponential tails from the initial
+interval. The row and column sums are then
+$O_\beta(1+m+|t|)$. Combining with the imaginary-time words
+for a singleton proves
+\begin{equation}
+ \left(\sum_i\sup_{\norm{A_i}\le1}
+ \norm{[(A_i)_{x+\ii t},F]}^2\right)^{1/2}
+ \le C_\beta(1+|t|)\Gr(F),\qquad |x|\le1/2.
+ \label{eq:extended}
+\end{equation}
+The supremum here is over local operators at $i$.
+
+\subsection{The input and its use}
+Let $S_{i,l}$ run through the nonidentity Pauli operators
+at site $i$. Up to the fixed factor $(2/\pi)^{1/4}/\sqrt{2\pi}$
+absorbed in constants, put
+\[
+ V_{i,l,v,z}=\int_\R \ee^{-u^2-\ii z u}
+          (S_{i,l})_{-\ii(u+v)}\,\dd u .
+\]
+Define $\BB$ in this section on the Hilbert--Schmidt space by
+\[
+ (\BB Y)_{i,l,v,z}= VY-Y\rho^{-1/2}V\rho^{1/2},
+ \qquad \dd\mu=\ee^{-(z+1)^2/2}\sech(2\pi v)\dd v\,\dd z .
+\]
+Sum and integrate the squared Hilbert--Schmidt norms with
+this measure. This is the factorization of
+\cite[Eqs.~(3.8)--(3.10)]{cdl}. In particular
+$\BB\sqrt\rho=0$ and
+$\norm{\BB Y^\dagger}=\norm{\BB Y}$, the latter because
+the parent operator is self-adjoint and preserves Hermiticity
+(it is a positive scalar multiple of the negative of the
+similarity transform in \cite[p.~10]{cdl}).
+The cited logarithmic Sobolev bound gives
+\begin{equation}
+ D(Y^2\Vert\rho)\le C_\beta\norm{\BB Y}^2
+ \quad (Y=Y^\dagger,\ \norm Y_{\hs}=1).
+ \label{eq:cdl}
+\end{equation}
+The proof there establishes the Hermitian version in Eq.~(4.1).
+
+Take $\omega\propto\ee^{\log\rho+F}$ and $Y=\sqrt\omega$.
+With $V_s=\rho^s V\rho^{-s}$, integration of
+$\omega^{1/2-s}V_{s-1/2}\omega^s$ from $0$ to $1/2$ yields
+\[
+ \norm{VY-Y V_{-1/2}}_{\hs}
+ \le\int_0^{1/2}\norm{[F,V_{s-1/2}]}\,\dd s .
+\]
+This is Schatten H\"older applied to the derivative, since
+the two powers of $\omega$ add up to $1/2$.
+Use~\eqref{eq:extended}, Minkowski's inequality and the finite
+second moments of the filters. It follows that
+$D(\omega\Vert\rho)\le C_\beta\Gr(F)^2$.
+For $\psi(u)=\log\Tr\exp(\log\rho+uF)$ the identity
+\[
+ \frac{\dd}{\dd u}\frac{\psi(u)}{u}
+ =\frac{D(\omega_u\Vert\rho)}{u^2},
+ \qquad \omega_u=\ee^{\log\rho+uF-\psi(u)}
+\]
+gives~\eqref{eq:pressure} for centered observables by
+integration and replacement of $F$ by $-F$.
+This proves the scalar transportation bound and hence,
+as above, the spectral estimate for sums of fixed order.
+
+For later use let $Y$ be arbitrary of unit Hilbert--Schmidt
+norm. With $S=\Real Y$ and $T=\Real(-\ii Y)$,
+$\eta=(YY^\dagger+Y^\dagger Y)/2=S^2+T^2$.
+Joint convexity and~\eqref{eq:cdl} give
+$D(\eta\Vert\rho)\le C_\beta\norm{\BB Y}^2$ by the
+parallelogram identity. The average divergence of
+$YY^\dagger,Y^\dagger Y$ from $\rho$ differs from
+$D(\eta\Vert\rho)$ by their average divergence from $\eta$,
+at most $\log2$ since each state is bounded by $2\eta$.
+The scalar transport bound and homogeneity give
+\begin{equation}
+ \abs{\Tr Y^\dagger G Y}
+ \le C_\beta\Gr(F)\norm Y_{\hs}
+      (\norm{\BB Y}+\norm Y_{\hs}),\qquad G=F-\Tr\rho F.
+ \label{eq:form1d}
+\end{equation}

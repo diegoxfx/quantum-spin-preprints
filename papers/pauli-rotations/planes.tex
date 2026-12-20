@@ -1,0 +1,155 @@
+\section{Six coordinates and fifteen pairs}\label{sec:planes}
+Move every Clifford in a circuit to the end, conjugating the axes
+of later rotations as necessary. This preserves $C,J$ since $Q$
+commutes with the fourth power of every Clifford and so does $F$.
+The remaining angles may change signs.
+
+\begin{lemma}\label{lem:planes}
+For a word of $k$ Pauli rotations there is a product $U_6$ of $k$
+real coordinate-plane rotations on $\R^6$, with the same angles
+up to signs. With entrywise squaring define
+\[
+ A_{ij}=(U_6)_{ij}^2,\qquad
+ B_{ef}=(\wedge^2 U_6)_{ef}^2 .
+\]
+Write $N$ for the unsigned $6$ by $15$ vertex-edge incidence
+matrix of the complete graph on $\{0,\dots,5\}$. Then
+\begin{equation}\label{eq:arrays}
+ C=1+\norm B_\hs^2,\quad S=\norm A_\hs^2,\quad
+ NB=AN,\quad BN^{\mathsf T}=N^{\mathsf T}A .
+\end{equation}
+Both $A$ and $B$ are doubly stochastic.
+\end{lemma}
+\begin{proof}
+Take the six anticommuting matrices
+\[
+ (\gamma_0,\ldots,\gamma_5)=(XII,YII,ZXI,ZYI,ZZX,ZZY).
+\]
+Each squares to the identity. The products $\ii\gamma_i\gamma_j$
+preserve the even-parity subspace, identified with two qubits by
+$\ket{x,y}\mapsto\ket{x,y,x\oplus y}$. Up to sign their restrictions
+are as follows.
+\[
+ \begin{array}{c|ccccc}
+ i\backslash j&1&2&3&4&5\\ \hline
+ 0&ZI&YX&YY&YZ&XI\\
+ 1&&XX&XY&XZ&YI\\
+ 2&&&IZ&IY&ZX\\
+ 3&&&&IX&ZY\\
+ 4&&&&&ZZ
+ \end{array}
+\]
+This third qubit is a representation of the calculation only.
+Conjugation by $\exp(\theta\gamma_i\gamma_j/2)$ rotates the two
+generators in their real coordinate plane and fixes the other
+four. Products of two distinct generators transform by the second
+exterior power, since the scalar part cancels by orthogonality.
+This calculation on the full space can be restricted to the even
+subspace for every product. The nonidentity Pauli transfer entries,
+after squaring, are precisely $B$. Orthogonality in each representation
+gives the row and column sums. Sum the squared minors on columns
+$a,b$ over row pairs containing $i$. By orthonormality of the
+columns the result is $(U_6)_{ia}^2+(U_6)_{ib}^2$, giving $NB=AN$.
+Transposing $U_6$ gives the other relation.
+
+For completeness, put $w_{RP}=(\Tr(RUPU^\dagger)/4)^2$ in the
+two-qubit Pauli basis. Direct expansion of the trace gives
+\[
+ C=\sum_{P,R}w_{RP}^2,\qquad
+ J=4-\sum_P \sum_{\substack{R<R'\\RR'=-R'R}}
+             w_{RP}w_{R'P}.
+\]
+For the second identity use
+$\Tr(F L^{\otimes4})=\Tr(L^2)(\Tr L)^2$ for $L=RUPU^\dagger$.
+Expanding $UPU^\dagger$ in the Pauli basis gives
+$\Tr L^2=4\sum_{R'}s(R,R') w_{R'P}$ with $RR'=s(R,R')R'R$.
+Each probability column sums to one. The identity column contributes
+one to $C$ and nothing to the pair sum. Two distinct edge products
+anticommute precisely when they share one vertex, so the pair sum is
+\[
+ \tfrac12\norm{NB}_\hs^2-\norm B_\hs^2
+ =\tfrac12\norm{AN}_\hs^2-\norm B_\hs^2
+ =2\norm A_\hs^2+3-\norm B_\hs^2.
+\]
+The last equality uses $NN^{\mathsf T}=4I+\mathbf1\mathbf1^{\mathsf T}$.
+This proves \eqref{eq:arrays}.
+\end{proof}
+
+\subsection{Three words attaining the bound}
+An edge $ij$ now denotes one plane rotation. In the order of the
+table the three words are
+\begin{equation}\label{eq:words}
+ \begin{array}{c|l}
+ A&01,\ 02,\ 34,\ 35\\
+ B&01,\ 23,\ 02,\ 04,\ 25\\
+ D&01,\ 02,\ 03,\ 14,\ 15 .
+ \end{array}
+\end{equation}
+We distinguish word labels from the squared-entry arrays by context.
+Let $\lambda=r$ for free angles, and $\lambda=3/8$ under the
+$T$ restriction. Our central inequality is
+\begin{equation}\label{eq:bound}
+ C+\lambda S\ \ge\ T_\lambda(k)
+ :=\frac{61}{16}+\frac94\lambda+(5-k)\frac{5+\lambda}{4}.
+\end{equation}
+
+\begin{lemma}\label{lem:active}
+Each word of \eqref{eq:words} satisfies \eqref{eq:bound}. It
+attains equality with the angles of Table~\ref{tab:angles}.
+In both models the resulting $(C,S)$ are
+\[
+ (81/16,5/2),\quad(61/16,9/4),\quad(c(t),s(t)),
+\]
+respectively.
+\end{lemma}
+\begin{proof}
+Each edge list is a forest without repetition. For a singleton or a
+pair, propagation through its exterior representation at each step
+can either keep the subset or transpose the two endpoint labels.
+Two different paths from one subset to the same final subset would
+yield a nonempty set of those forest edges with even degree at every
+vertex, by adding the changes modulo two. This is impossible. A
+subset fixed by a transposition has just one path at that step.
+Consequently the squared entries propagate without cross terms:
+the update is $xI+(1-x)\Pi_{ij}$ on the relevant subset labels, with
+$x=\cos^2\theta$ and $\Pi_{ij}$ the transposition matrix.
+Signs of angles have no effect.
+
+An edge that can be moved to either end by commuting disjoint
+neighbors admits $x=1/2$ as a minimizing choice with all other
+parameters fixed. The objective is a sum of positive multiples of
+squares of affine functions in $x$. At the end of the word,
+$x\leftrightarrow1-x$ permutes rows or columns. Use this argument
+successively on all such edges. For word $A$ this fixes every
+parameter, giving the stated values. In word $B$ only $02$ remains.
+For its parameter $x$ direct propagation gives
+\[
+ C+\lambda S=61/16+9\lambda/4+(5+\lambda)(x-1/2)^2.
+\]
+In word $D$ write $x,y$ for the parameters at $02,14$.
+With $u=(x+y)/2$ and $v=(x-y)/2$ the result is
+\[
+ C+\lambda S=c(u)+\lambda s(u)+\frac{27}4 v^4
+ +\frac{9\lambda+27u(1-u)+13}2 v^2.
+\]
+For a short exact check, both sides are of degree at most two
+in each of $x,y$. In the displayed expression the highest terms
+combine using $u^2-v^2=xy$. Evaluate on $\{0,1/2,1\}^2$ using
+the two subset updates. The accompanying program
+\texttt{analytic.py} performs these interpolations.
+
+In the free-angle case $P_5$ has opposite signs at the rational
+endpoints given above, and is strictly decreasing between them
+by its derivative. Interval substitution gives
+$2.126<s(t)<2.127$ and $187/500<r<3/8$.
+By polynomial expansion
+\[
+ P_5(u)=16\big[(s(u)-9/4)c'(u)-(c(u)-61/16)s'(u)\big].
+\]
+Thus $c'(t)+rs'(t)=0$. The diagonal objective has second derivative
+$9r+81u^2-81u+41>0$ on $[0,1]$. Its minimum is at $u=t$,
+and the terms in $v$ are nonnegative. At this point
+$c(t)+rs(t)=61/16+9r/4$.
+Under the $T$ restriction every parameter is $1/2$ and direct
+substitution gives equality at $\lambda=3/8$.
+\end{proof}

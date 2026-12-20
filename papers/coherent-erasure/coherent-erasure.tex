@@ -1,0 +1,112 @@
+\input{header}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\er}{\mathcal R}
+\newcommand{\limb}{\mathcal B}
+\newcommand{\blank}{\bm 0}
+\newcommand{\act}{\bm 1}
+\newcommand{\zv}{\mathbf o}
+\newcommand{\bd}[1]{\langle #1\rangle}
+\newcommand{\SR}{\operatorname{SR}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vm}[1]{\lvert #1\rangle\!\rangle}
+\newcommand{\smp}{\boldsymbol p}
+\newcommand{\se}{\operatorname{supp}}
+\newcommand{\diam}{\diamond}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Ph}{\Phi}
+\newcommand{\code}{\mathcal L}
+\newcommand{\den}{\sigma}
+\newcommand{\bv}{\bm v}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Fc}{\mathcal F}
+\begin{abstract}
+A collection of local switches either leaves data intact or
+erases them to a fixed product state. Which interference terms
+between these alternatives can be retained at a given
+communication cost? For two laboratories with public randomness,
+no initial entanglement and a budget of $C$ bits and $Q$ qubits,
+the exact diamond error is the Euclidean distance of the target
+amplitude vector to the convex hull of the unit ball restricted
+to Schmidt rank at most $2^{C+2Q}$. The converse covers arbitrary
+channels within the budget. One-way communication attains it.
+On a square with only edge messages, erasing two diagonal Bell
+pairs coherently costs exactly four classical bit transmissions.
+A product-input interference experiment witnesses the bound.
+There is a different regime for noisy switches. Every globally
+allowed interference term for a product of unital qubit channels
+is realizable with shared randomness alone. We also solve a
+constrained problem in which the two paths have prescribed
+classical intensity profiles.
+\end{abstract}
+
+\section{The operational question}\label{sec:mot}
+
+At each laboratory a flag determines whether a local operation is
+applied. On the path with all flags zero the data are unchanged.
+On the path with all flags one all systems are reset. Suppose
+that a particular input $T$ on the second path is required to
+interfere perfectly with the first path. Discarding the data
+would normally leave a record of the path in the environment.
+The task includes erasing that record for $T$, while giving a
+specified channel on \emph{every} input.
+
+Here is a small example. With two laboratories and $T$ a Bell
+pair, public randomness and local operations without messages
+give at most $1/\sqrt{2}$ of the desired interference amplitude.
+One classical bit suffices for the complete channel. For a
+maximally entangled vector of local dimension four, one qubit or
+two classical bits suffice. In contrast, when each reset is
+replaced by complete depolarization of a qubit, all the
+interference allowed by complete positivity is possible without
+messages, even if the interference operator is proportional to
+an entangling unitary. These statements concern different
+diagonal channels and hence different physical upper bounds.
+
+\paragraph{Model.}
+The laboratories may perform arbitrary local quantum operations,
+use local memories and share a classical random variable independent
+of the input. There is no initial shared entanglement, other than
+whatever may be present in the unknown input itself. A transmitted
+classical bit is a dephased binary wire. A transmitted qubit is a
+two-dimensional quantum wire. We count all transmissions on a
+fixed schedule, including relays. This excludes side channels in
+the choice of sender, timing or silence. Directions may be
+interleaved and operations depend on previous messages. The
+schedule may be selected using the public random variable subject
+to the budget for each value. The output is unconditional, with
+no postselection. We use the diamond norm, without the factor
+$1/2$, and base-two logarithms for information costs.
+
+\paragraph{Relation to earlier work.}
+The global description of coherent extensions is established in
+the gluing, vacuum and transformation-matrix literature
+\cite{aberg,abbott,vacuum,control}. In particular the ball in
+Lemma~\ref{lem:global} is a version of \cite[Eq.~(A9)]{abbott},
+and a pure reset gives the rank-one operator in
+\cite[PDF p.~12]{vacuum}. The coherent state exchange of
+\cite[Section~2]{exchange} also uses two local flags and a
+prescribed pure input on one path, with entangled auxiliary states
+available in that setting. Entanglement spread and the communication
+cost of pure-state conversion are studied in \cite{harrow,transport}.
+The matrix norm underlying our error formula is known
+\cite{johnston,spectral}. We ask for the distributed communication
+cost and worst-case channel error with the resources above. We
+make no claim of bibliographic priority.
+
+A separate motivation came from the waves in
+\cite[pp.~9--10, 509--510]{bsd}. Biasing a quaternion distribution
+by an odd function varies a first moment while preserving even
+ones. In Section~\ref{sec:profiles} we compute what happens when
+the two weights are normalized as path probabilities. No theorem
+about elliptic curves is needed.
+
+\input{model}
+\input{cost}
+\input{rate}
+\input{network}
+\input{unital}
+\input{profiles}
+\input{refs}
+\end{document}

@@ -1,0 +1,92 @@
+\section{From a quadratic form to a fourth moment}
+\label{sec:fourth}
+We give the operator step used for both temperature regimes.
+Let $\BB:\hr_0\to\hr_1$ be bounded between Hilbert spaces.
+Suppose $F_0,F_1$ are bounded self-adjoint operators and
+\begin{align}
+ |\langle y,F_0 y\rangle|&\le
+ L\norm y(\norm{\BB y}+\norm y),\label{eq:hyp1}\\
+ \norm{\BB F_0-F_1\BB}&\le L.\label{eq:hyp2}
+\end{align}
+
+\begin{lemma}\label{lem:dirac}
+There is a numerical constant $C$ such that
+$\norm{F_0y}\le CL(\norm{\BB y}+\norm y)$.
+In particular if $\BB\Omega=0$, $\norm\Omega=1$, then
+$\norm{F_0^2\Omega}\le CL^2$.
+\end{lemma}
+\begin{proof}
+Use the self-adjoint block operator and its absolute value
+\[
+ \calD=\begin{pmatrix}0&\BB^\dagger\\\BB&0\end{pmatrix},
+ \qquad |\calD|=\diag((\BB^\dagger\BB)^{1/2},
+                         (\BB\BB^\dagger)^{1/2}).
+\]
+For $T=F_0\oplus F_1$, \eqref{eq:hyp2} gives
+$\norm{[\calD,T]}\le L$. Let $P_j$ be the spectral
+projections of $|\calD|$ for $[2^j,2^{j+1})$, $j\ge1$,
+and $P_0$ for $[0,2)$. Denote their restrictions to
+$\hr_0$ by $Q_j$. For $l\ge j+2$ we have
+\[
+ \norm{Q_l F_0 Q_j}\le\norm{P_l T P_j}\le C L 2^{-l}.
+\]
+Indeed split $P_l$ into positive and negative frequencies.
+For the positive part the spectra of $\calD$ on that part
+and on $P_j$ are ordered with a gap at least $2^{l-1}$.
+The equation $D_l X-X D_j=Y$ for the block of $T$ has
+solution $\int_0^\infty \ee^{-uD_l}Y\ee^{uD_j}\dd u$
+and costs at most the reciprocal gap. Reverse signs for the
+negative part. By adjunction and summing block norms the
+whole off-band contribution is $O(L)$ in norm, since
+$\sum_l(l+1)2^{-l}<\infty$.
+For $|j-l|\le1$ compress~\eqref{eq:hyp1} to the sum of
+the two spectral subspaces. Self-adjointness bounds the
+block norm by $CL 2^j$. Thus the squared norm of the
+near-band part applied to $y$ is at most
+$CL^2\sum_j4^j\norm{Q_j y}^2\le
+ CL^2(\norm{\BB y}^2+\norm y^2)$.
+Finally apply the resulting estimate to $\Omega$ and then
+to $F_0\Omega$, using~\eqref{eq:hyp2} on $\Omega$.
+\end{proof}
+
+Take $F_0$ to be left multiplication by the centered $G$
+of Theorem~\ref{thm:spectral}, and $F_1$ the same operation
+on every output component. Equations~\eqref{eq:form}
+and~\eqref{eq:form1d} give~\eqref{eq:hyp1} with $L=C\Gr(F)$.
+In the high-temperature case the commutator in~\eqref{eq:hyp2}
+is left multiplication componentwise by $[D,G]$.
+Use~\eqref{eq:oned} and integrate its square against $f$.
+In one dimension it is left multiplication by $[V,G]$ in
+the notation of Section~\ref{sec:cdl}. Use~\eqref{eq:extended}
+and the filters there. Both give~\eqref{eq:hyp2}
+after enlarging $C$.
+
+With no reference take $\Omega=\sqrt\rho$. With a reference
+take the matrix mapping $x$ to $\sqrt\rho\,x\otimes v$ for
+an arbitrary unit reference vector $v$. In each case
+$\BB\Omega=0$. The square of $\norm{F_0^2\Omega}_{\hs}$
+is the fourth moment, tested on $v$ when present. This proves
+\eqref{eq:four}. Note that an operator-valued mean was
+subtracted before taking the fourth power.
+
+\paragraph{Product states without external input.}
+For any product of single-spin states one can bypass all
+sampler estimates in the fourth moment proof. In the doubled
+space let $Q_i$ project off the vector $\sqrt{\rho_i}$ at
+the doubled site and set $\BB Y=(Q_iY)_i$ with $Q_i$
+acting on vectors of this space. Take expectations in
+the product state one site at a time to telescope $G$ as
+a sum of differences $D_i$ of norm at most $2a_i(F)$.
+Here the local expectation inserts the identity after
+averaging with $\rho_i$. The compression of left multiplication
+by $D_i$ to $1-Q_i$ vanishes, so its quadratic form on
+$Y$ is bounded by $4a_i(F)\norm Y_{\hs}\norm{Q_iY}_{\hs}$.
+Also the commutator of $Q_i$ with left multiplication
+by $F$ has norm at most $2a_i(F)$, by subtracting $\E_iF$.
+This gives both hypotheses of Lemma~\ref{lem:dirac}.
+For disjoint sums the spectral estimate follows in this
+case from the elementary classical bound for independent
+bounded variables. Indeed the measured spectral values
+of the separate blocks are independent. Their log-Laplace
+transforms have second derivatives bounded by squared
+operator norms, by the variance formula under tilting.

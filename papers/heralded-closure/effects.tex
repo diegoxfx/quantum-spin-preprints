@@ -1,0 +1,112 @@
+\section{From local protocols to effect trees}\label{sec:effects}
+Party $i$ has fixed input and output dimensions $d_i$ and $b_i$.
+Write $D=\prod_i d_i$. A quantum instrument with $s$ public labels
+is a tuple of completely positive (CP) maps $\mathcal M_j$ whose
+sum is trace preserving. We retain the classical label by using the
+channel $\rho\mapsto\sum_j\proj j\otimes\mathcal M_j(\rho)$.
+For each CP map $\Lambda$ write $\Ch(\Lambda)$ for its unnormalized
+Choi matrix, in input-then-output order. Its effect is
+$\Lambda^*(I)=(\Tr_{\rm out}\Ch(\Lambda))^{\mathsf T}$.
+
+A turn means a single party performs a local instrument and announces
+its outcome. The actor can depend on the entire public history.
+Local memory, local channels, shared classical randomness independent
+of the input and processing of the public transcript are free.
+Ancillas are prepared locally, conditionally on any public coins.
+The full history includes those coins. No extra entanglement is
+provided. A public decision to accept or reject must be known
+from the transcript. Independent
+measurements by different parties count separately. If public
+randomness needs to be established by a broadcast, a single initial
+message suffices for a finite protocol by drawing all classical
+coins in advance.
+
+Let $\Lo_n$ be the set of instruments with at most $n$ turns.
+Write $\Cl=\overline{\bigcup_n\Lo_n}$, in diamond norm on the
+labelled channel. Fix the dimensions and labels in taking this
+closure. Let $\A_n$ be the set of $s$-tuples obtained by deleting
+one extra outcome, called failure, from an $(s+1)$-label protocol
+of at most $n$ turns. A tuple in $\A_n$ is a successful
+\emph{subinstrument}. Its total success probability can depend
+on the input. Put $\A_\infty=\overline{\bigcup_n\A_n}$.
+
+\begin{prop}[Normalized representation]\label{prop:tree}
+Take the split game of Section~\ref{sec:quant} started at $\II$.
+At each leaf $x$, choose a label $j$ and local CP maps $\Lambda_i$
+with effects $x_i$, and return the tuple having
+$\bigotimes_i\Lambda_i$ at $j$ and zero elsewhere. To represent
+$\A_n$ one may also return the zero tuple. The attainable expected
+tuples, allowing public randomization, are precisely $\Lo_n$ or
+$\A_n$, respectively. These sets are compact and convex.
+\end{prop}
+\begin{proof}
+Use the input $\bigotimes_i I_{d_i}/d_i$ as a reference law for the
+transcript only. On a public branch the accumulated map is a product
+of local CP maps including the retained memory. Normalize each
+local map so its effect has trace $d_i$. The discarded positive
+scalars multiply to the branch probability under the reference law.
+A zero reference probability means the CP map vanishes on all inputs.
+At a local turn only the acting effect splits, and its normalized
+children have the parent as their conditional mean by trace
+preservation. Conditional local channels can be absorbed into
+the output maps. Thus the expected tuple is the actual instrument
+as a linear map on arbitrary inputs. Forgetting the failure label
+gives a zero reward on that branch.
+
+Conversely a site can maintain the filter $\sqrt{x_i}$, apart
+from its branch scalar. If $x_i=\sum_a p_a y_a$, use the local
+operators
+\[
+          L_a=\sqrt{p_a}\,\sqrt{y_a}\,x_i^{-1/2}
+\]
+on its support, with the inverse there. For every positive
+weight, $\spn y_a\subseteq\spn x_i$, so $L_a\sqrt{x_i}
+=\sqrt{p_a}\sqrt{y_a}$ and $\sum_a L_a^\dagger L_a$ is the
+support projection. Complete on its kernel arbitrarily.
+At the leaf a CP map of effect $x_i$ with Kraus operators $K_c$
+is obtained by the channel with operators $K_c x_i^{-1/2}$ on
+the support, again completed on the kernel. This requires no further
+measurement announcement. For a rejected leaf the parties can
+discard all systems and prepare fixed local states.
+
+Here are compactness and finite-branching details. At a fixed
+position keep the set of attainable conditional tuples from that
+point, using the above normalization. Its graph over positions
+is compact at depth zero. Indeed, local Choi matrices are positive,
+have fixed trace $d_i$ and obey a closed marginal constraint.
+Take a finite union over labels, include zero when permitted and
+convexify at fixed position. At the induction step fix the passive
+coordinates and a choice of actor, and take the convex hull of
+pairs of the active child coordinate and its attainable continuation
+tuple. The first component of the average is the parent coordinate.
+If $P=s(D\prod_i b_i)^2$ is the real dimension of the tuple space,
+at most $d_i^2+P+1$ children suffice by Carathéodory's theorem.
+This uniform bound gives a compact graph by taking limits of
+finite lists, even as passive coordinates vary. A union over actors
+and convexification over public choices at fixed position preserve
+compactness by the same argument with $P+1$ choices.
+Barycenters of general outcome laws lie in these same compact
+convex hulls. Equivalently, for an instrument-valued measure use
+the scalar trace law on the reference input and its normalized
+CP densities on each history. For standard Borel outcomes and finite but
+unrestricted local memories these densities follow by applying
+Radon--Nikodym to each Choi entry. Positivity holds almost
+surely, as can be checked on a countable dense set of vectors.
+Internal memory can also be purified locally. On a fixed transcript
+the stacked local Kraus map has at most $d_i$ input columns and
+only its image is needed for subsequent operations. Hence general
+such outcome spaces do not enlarge the finite-depth sets.
+\end{proof}
+
+For a real linear functional $f$ on tuples let $g_f(x)$ be the
+largest value of $f$ among the permitted terminal choices for
+$\A_n$ at $x$. It is nonnegative because one may reject.
+The compact terminal graph makes it bounded and upper
+semicontinuous. If $h_C(f)=\max_{z\in C}f(z)$, then
+\begin{equation}\label{eq:support}
+ h_{\A_n}(f)=V_n^{g_f}(\II),\qquad
+ h_{\A_\infty}(f)=V_\infty^{g_f}(\II).
+\end{equation}
+No positivity restriction is imposed on $f$. The permission to
+reject permits the use of a relative estimate for all supporting
+directions.

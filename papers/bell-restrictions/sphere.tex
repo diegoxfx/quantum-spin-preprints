@@ -1,0 +1,84 @@
+\section{At most two indefinite matrices per answer}\label{ax:sec:sphere}
+Suppose that every counted answer has at most two indefinite
+matrices. A single averaged multilinear test will suffice, even
+for separable operations.
+
+\subsection{The angle paid for by the magnitudes}
+Moving the unitaries $H_i^{t_i}$ to the right in the ordered product
+gives four positive determinant-one matrices $P_i$ with eigenvalues
+$e^{\pm r_i}$. Their product satisfies
+\[
+ P_1P_2P_3P_4=\mu (H_1^{t_1}H_2^{t_2}H_3^{t_3}H_4^{t_4})^\dagger .
+\]
+It is special unitary. For $U\in SU(2)$ write
+$\theta(U)=\arccos(\Tr U/2)\in[0,\pi]$. Set
+$\theta=\theta(P_1P_2P_3P_4)$ and $C=\prod_i\cosh r_i$.
+We claim
+\begin{equation}\label{ax:eq:angle}
+ \theta<\pi,\qquad C\ge(1-\theta/\pi)^{-2}.
+\end{equation}
+
+Indeed take polar decompositions $P_1P_2=U L$ and $P_3P_4=L' V$
+with $L,L'>0$. Then $LL'$ is unitary and similar to a positive
+matrix, so $LL'=I$ and $P_1P_2P_3P_4=UV$.
+For a pair $P_iP_j=X$ the polar unitary is proportional by a positive
+factor to $X+X^{-\dagger}$, since a positive two-by-two matrix of
+determinant one sums with its inverse to a scalar. Write
+$P_i=\cosh r_i\,I+\sinh r_i\,a\cdot\sigma$ and similarly with
+unit vector $b$ for $P_j$. With $\alpha=\tanh r_i\tanh r_j$ and
+$x=a\cdot b$, the polar unitary is a positive multiple of
+\[
+ (1+\alpha x)I+\mathrm i\alpha(a\times b)\cdot\sigma .
+\]
+Its angle $\phi$ is less than $\pi/2$ and
+$\sin^2\phi=\alpha^2(1-x^2)/(1+2\alpha x+\alpha^2)\le\alpha^2$
+by $(x+\alpha)^2\ge0$. Thus
+$\cosh r_i\cosh r_j\ge(1-|\alpha|)^{-1}\ge(1-\sin\phi)^{-1}$,
+using $\cosh(|r_i|-|r_j|)\ge1$.
+
+If $\phi,\chi$ are the angles of $U,V$, then
+$\theta\le\phi+\chi$ by the scalar part of the Pauli product.
+The function $-\log(1-\sin u)$ is increasing and convex for
+$0\le u<\pi/2$, with derivative $(1+\sin u)/\cos u$.
+Consequently $C\ge(1-\sin(\theta/2))^{-2}$.
+The chord bound $\sin(\theta/2)\ge\theta/\pi$ proves
+\eqref{ax:eq:angle}.
+
+\subsection{A single test for the whole family}
+Choose a uniform unit vector $v$ on the two-sphere and let
+$j_i=\operatorname{sgn}(v\cdot n_i)$. Ties have probability zero.
+For these indices put
+\[
+ w_{ij}=(G_i+G'_i)_{jj}/2,\qquad
+ L(j)=\prod_i w_{i,j_i}-\Re\prod_i (X_i)_{j_i j_i}.
+\]
+This is real multilinear, equals one at the root and is nonnegative
+by the positive two-by-two principal minors.
+Use its average over $v$ as the test. Say that a choice matches
+an answer when $\prod_i j_i^{t_i}=\mu$. The opposite choice $-j$
+has the same match status. With no indefinite factor,
+\eqref{ax:eq:angle} forces $\mu=1$ and $\theta=0$.
+With two indefinite factors $p,q$, one has
+$\cos\theta=\mu n_p\cdot n_q$. Opposite signs of
+$v\cdot n_p$ and $v\cdot(\mu n_q)$ occur with probability
+$\theta/\pi$, by uniform azimuth in the plane of the two vectors.
+The collinear cases follow directly. Hence the match probability
+is $1-\theta/\pi$ in either case.
+
+On a match, the product of the diagonal entries of $X_i$ is
+negative. With $C_j=\prod_i\cosh(\log d_i+j_i r_i)$,
+\[
+ L(j)=(1+C_j)\prod_i m_{i,j_i},\qquad
+ \frac{L(j)+L(-j)}2\ge2h(1+C).
+\]
+For the second inequality use \eqref{ax:eq:had}, the geometric mean
+and $(1+C_j)(1+C_{-j})\ge(1+\sqrt{C_j C_{-j}})^2$.
+Indeed $\cosh(x+y)\cosh(x-y)=\cosh^2 y+\sinh^2 x$ gives
+$\sqrt{C_j C_{-j}}\ge C$.
+On a mismatch use only nonnegativity. Setting $p=1-\theta/\pi$
+we conclude
+\[
+ \mathbb E_v L(j)\ge2h\,p(1+C)\ge 2h(p+p^{-1})\ge4h .
+\]
+The distribution over tests depends only on the fixed axes. No
+knowledge of the answer is used to choose a test.

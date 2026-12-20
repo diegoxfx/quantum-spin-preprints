@@ -1,0 +1,71 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.00in,vmargin=0.99in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{123C56}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Two half-dimension laws for quantum exchange and Bell crossing},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arc}[2]{\href{https://arxiv.org/pdf/#1\#page=#2}{arXiv:\nolinkurl{#1}, PDF p.~#2}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hr}{\mathcal H}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Co}{\mathcal C}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\osr}{\operatorname{osr}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{F}}
+\newcommand{\trn}{\tau}
+\newcommand{\tn}[1]{\norm{#1}_{2,\tau}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\defeq}{\mathrel{:=}}
+\newcommand{\vc}{\operatorname{vec}}
+\newcommand{\eqp}{\mathsf{E}}
+\newcommand{\cost}{\mathsf{P}}
+\newcommand{\wt}{\mathsf{w}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Fid}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\atg}{\mathsf{G}}
+\newcommand{\I}{\mathbb I}
+\newtheorem{definition}[theorem]{Definition}
+\pagestyle{myheadings}
+\markright{\small\itshape Quantum exchange and Bell crossing\hfill\upshape\footnotesize PREPRINT\quad v1.0\quad}
+\title{\vspace{-1.8em}\color{deep}\bfseries\LARGE Two half-dimension laws for quantum\\exchange and Bell crossing}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed this project.
+ChatGPT, an AI system, carried out all the research, derivations, computations,
+verification and writing, with additional AI instances assisting in analysis
+and review. This preprint has not undergone external peer review or experimental validation.}}
+\date{\small 20 December 2026 \quad $\cdot$ \quad Version 1.0}
+\begin{document}
+\maketitle

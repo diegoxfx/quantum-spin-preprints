@@ -1,0 +1,86 @@
+\section{A divergence identity for the balanced generator}
+\label{sec:generator}
+For a Hermitian contraction $A$ set $A_z=\ee^{zK}A\ee^{-zK}$.
+In an integral over real $t$ write
+\[
+ f(t)=\sech(2\pi t),\quad V=A_{\ii t},\quad
+ X=A_{-1/2+\ii t},\quad D=A_{1/2+\ii t}=X^\dagger.
+\]
+Consider the map
+\begin{equation}
+ \LL_A G=-\int_\R f(t)\big(X[V,G]-[V,G]D\big)\,\dd t .
+ \label{eq:L}
+\end{equation}
+It annihilates the identity. The equality $\rho X=D\rho$
+gives $\Tr\rho\LL_A G=0$ by cyclicity.
+
+\begin{lemma}\label{lem:cp}
+The maps $\ee^{u\LL_A}$, $u\ge0$, are unital and completely
+positive.
+\end{lemma}
+\begin{proof}
+The jump part of~\eqref{eq:L} is $Y G Y^\dagger$ with
+$Y=A_{-1/4}$. Indeed decompose $A=\sum_\lambda A(\lambda)$
+into eigenoperators of $[K,\cdot]$ with eigenvalues $\lambda$.
+In $XGV+VG D$, integrated against $f$, the coefficient of
+$A(\lambda) G A(\mu)^\dagger$ is
+\[
+ \frac{\ee^{-\lambda/2}+\ee^{-\mu/2}}
+ {2\cosh((\lambda-\mu)/4)}
+ =\ee^{-(\lambda+\mu)/4}.
+\]
+Here $\int f(t)\ee^{\ii t y}\,\dd t=1/(2\cosh(y/4))$.
+The other terms are $-T G-GT^\dagger$ with
+$T=\int f(t)XV\,\dd t$, so $T+T^\dagger=YY^\dagger$.
+This is Lindblad form. The same conclusion follows by
+the product formula for the jump and drift semigroups.
+\end{proof}
+
+Choose a Haar unitary $U$ at $i$, and take $A=A_i$ to be its
+Hermitian real or imaginary part with equal probability.
+Use $\LL_i=\mathbb E_A\LL_A$ and $\LL=\sum_i\LL_i$.
+Thus $\mathbb E_A A^2=I/2$ and
+$\mathbb E_A A G A=\E_i(G)/2$. In particular at $K=0$ we have
+$\LL_i=-P_i/2$ since $\int f=1/2$. Throughout, $\LL$ may be
+amplified by the identity transformation on the reference.
+
+Let $\theta=\rho\otimes\sigma_R$, for any faithful reference
+state, and
+$\omega=\ee^{\log\theta+F}/\Tr\ee^{\log\theta+F}$.
+For $0\le s\le1$,
+\[
+ \frac{\dd}{\dd s}
+ \omega^{1-s}A_{-1/2+s+\ii t}\omega^s
+ =-\omega^{1-s}[F,A_{-1/2+s+\ii t}]\omega^s .
+\]
+The $K$ terms cancel and the reference logarithm commutes
+with every evolved $A$. Using Schatten H\"older and cyclicity
+in~\eqref{eq:L} gives
+\begin{equation}
+ \abs{\Tr\omega\LL_A G}
+ \le \int_\R f(t)\norm{[V,G]}
+    \int_0^1\norm{[F,A_{-1/2+s+\ii t}]}\,\dd s\,\dd t .
+ \label{eq:perturbed}
+\end{equation}
+
+We will also need a form estimate with no restriction that
+the test vector be the square root of a state. Let $Y$ be
+a Hilbert--Schmidt matrix from the spin space to the spin
+space tensored with $R$. Define a linear map into a direct
+sum of spaces of square-integrable matrices by
+\[
+ (\BB Y)_{i,A,t}=D Y-Y A_{\ii t}.
+\]
+Here $D$ acts on the left with the reference identity, the
+right action is on the spins alone, and the squared norm sums
+over $i$ and integrates against $\dd\Prb(A)\,f(t)\dd t$.
+With $Z=DY-YV$ one has $YY^\dagger X-DYY^\dagger=YZ^\dagger-ZY^\dagger$.
+Consequently
+\begin{equation}
+ \abs{\Tr YY^\dagger\LL G}\le
+ 2\norm Y_{\hs}\norm{\BB Y}
+ \Big(\sum_i\mathbb E_A\int f(t)\norm{[V,G]}^2\dd t\Big)^{1/2}.
+ \label{eq:formpre}
+\end{equation}
+These identities will connect mixing, changes of Gibbs
+weights and fluctuations of a measurement.

@@ -1,0 +1,100 @@
+\section{Two matrix lemmas}
+\label{sec:lemmas}
+
+\begin{lemma}[Positive matrix comparison]\label{lem:geodesic}
+Let $G(x)$ be a twice continuously differentiable positive
+definite matrix path on $[0,1]$ satisfying
+$G''-G'G^{-1}G'\le0$. If $G(0)\ge R>0$, $G(1)\ge L>0$, then
+\[
+ G(x)\ge R^{1/2}(R^{-1/2} L R^{-1/2})^x R^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+By congruence assume $R=I$, $L=\ee^H$. Then $F=G^{-1}$
+satisfies $F''-F'F^{-1}F'\ge0$ by differentiation.
+For $u(z)=\ee^{zH/2}u_0$, $x=\Real z$,
+the scalar $u(z)^\dagger F(x)u(z)$ is subharmonic.
+Its mixed complex derivative equals
+\[
+ \norm{u'+F^{-1}F'u/2}_{F}^2+
+     u^\dagger(F''-F'F^{-1}F')u/4,
+ \qquad \norm w_F^2=w^\dagger Fw .
+\]
+On the two edges of the strip the scalar is bounded by
+$\norm{u_0}^2$ by the hypotheses. It is bounded throughout
+by compactness in $x$ and unitarity in the imaginary direction.
+Apply the strip maximum principle, or first subtract
+$\epsilon\Real(z(1-z))$ and use large rectangles.
+Evaluating on the real axis and inverting proves the claim.
+\end{proof}
+
+\begin{lemma}[Local constraints in a weakly interacting metric]
+\label{lem:gap}
+On a finite tensor product of Hilbert spaces put
+$M_0=\exp W$ with $W$ Hermitian, a scalar plus terms $W_X$
+on at most $k$ sites. Write
+$\epsilon=\max_i\sum_{X\ni i}\norm{W_X}$.
+If $\epsilon$ is sufficiently small depending only on $k$,
+any choice of single-site orthogonal projections $T_i$,
+one at each site, satisfies
+\begin{equation}
+ \dist_{M_0}\left(\xi,\bigcap_i\ker T_i\right)^2
+       \le2\sum_i\norm{T_i\xi}_{M_0}^2.
+ \label{eq:gap}
+\end{equation}
+Furthermore any operator $O$ on at most $k$ sites has
+induced norm in this metric at most $C_k\norm O$.
+\end{lemma}
+\begin{proof}
+Expand $\ee^{\pm W/2} O\ee^{\mp W/2}$ in nested commutators.
+At order $m$ starting with at most $k$ sites the sum of
+term norms is at most $(k\epsilon)^m\norm O$ since
+the $l$-th attachment meets at most $kl$ previously reached
+sites, and $m!$ cancels. This proves the last assertion.
+
+We also need summability in the starting site. For a
+single-site projection at $i$, the matrix $B_{ij}$ summing
+the norm majorants of all nonempty words whose support
+includes $j$ has row and column sums $O_k(\epsilon)$.
+For the rows use the bound $k(m+1)$ on the support size.
+For a direct column proof define $B^{(m)}_{ij}$ at order
+$m$ including $B^{(0)}=I$. Use the weights
+$\prod_l\norm{W_{X_l}}/m!$ for allowed ordered attachments,
+and take the support to be the union including $i$.
+With $N^0_{ij}=\sum_{X\ni i,j}\norm{W_X}$ we have
+\[
+ (m+1) B^{(m+1)}
+ \le k(m+1)\epsilon B^{(m)}+B^{(m)}N^0 .
+\]
+Indeed $j$ either was present already or belongs to the new
+term attached through a previous site. Since both row and
+column sums of $N^0$ are at most $k\epsilon$, those of
+$B^{(m)}$ are at most $(2k\epsilon)^m$.
+
+Let $\sharp$ denote adjoint in the metric $M_0$. For $i\ne j$,
+\[
+ \norm{[T_i,T_j^\sharp]}_{M_0\to M_0}
+ =\norm{[\ee^{W/2}T_i\ee^{-W/2},
+          \ee^{-W/2}T_j\ee^{W/2}]} .
+\]
+Only intersecting word pairs contribute. Their sum is
+bounded by twice the $(i,j)$ entry of
+$(I+B)(I+B)^T$. Thus the off-diagonal matrix of commutator
+bounds has row and column sums $O_k(\epsilon)$.
+
+Finally let $P=\sum_i T_i^\sharp T_i$. The diagonal terms
+in $\norm{P\xi}_{M_0}^2$ sum to at least
+$\sum_i\norm{T_i\xi}_{M_0}^2$, since $T_i$ is idempotent
+and $\norm{T_i^\sharp y}_{M_0}\ge\norm y_{M_0}$ on its
+range by Cauchy--Schwarz. For $i\ne j$ the cross term equals
+\[
+ \norm{T_i T_j\xi}_{M_0}^2+
+ \ip{T_i\xi}{[T_i,T_j^\sharp]T_j\xi}_{M_0},
+\]
+using commutation of the original local projections.
+The absolute sum of the errors is bounded by
+$O_k(\epsilon)\sum_i\norm{T_i\xi}_{M_0}^2$ by the row
+and column bounds. Thus $P^2\ge P/2$ in the metric
+$M_0$. Its kernel is the stated intersection, so spectral
+calculus proves~\eqref{eq:gap}.
+\end{proof}

@@ -1,0 +1,108 @@
+\section{Unital qubit switches require no messages}\label{sec:unital}
+
+There is no analogue of the rank obstruction for all diagonal
+channels. A unital qubit channel is a mixture of at most four
+orthogonal unitaries which, up to fixed input and output unitaries,
+can be taken from
+\[
+ Q_0=I,\qquad Q_1=\mathrm i X,\qquad Q_2=\mathrm i Y,\qquad
+ Q_3=\mathrm i Z
+\]
+for Pauli $X,Y,Z$. Indeed a signed singular value decomposition
+of its real Bloch matrix by rotations reduces it to a diagonal
+Pauli channel. In these coordinates the four Bell eigenvalues of
+its normalized Choi matrix are precisely the mixing probabilities,
+so they are nonnegative and sum to one
+\cite[Theorem 2.2]{choili}. For real $x$ the combination
+$Q(x)=\sum_j x_jQ_j$ satisfies
+$Q(x)^\dagger Q(x)=\norm x_2^2 I$ by anticommutation.
+
+\begin{theorem}\label{thm:unital}
+For any number of laboratories and any product of unital qubit
+channels, \emph{every} globally allowed channel in~\eqref{eq:channel}
+can be realized by local controlled unitaries and public randomness
+alone. On the two uniform paths a unit $w$ requires exactly
+$\prod_i r_i$ mixture terms in the smallest random-unitary
+implementation, where $r_i$ is the local Choi rank. For the full
+extension one can additionally use the flag phases of
+Section~\ref{sec:model}.
+\end{theorem}
+
+\begin{proof}
+Work in the local quaternion bases just described, omitting zero
+probabilities and absorbing fixed input and output unitaries
+into the local active operations. Let $D_i$ be the diagonal
+matrix of positive probabilities, $D=\bigotimes_i D_i$. In
+these coordinates a Kraus vector of coefficients $x$ denotes
+$\sum_j x_j Q_j$ with the product index understood. The desired
+second moment of random unitary coefficients is $D$, and the
+desired first moment is $\sqrt D\,\bar w$.
+
+For a unit $w$ we need a real orthonormal product basis $e_\ell$
+such that
+\begin{equation}
+  p_\ell=e_\ell^\top D e_\ell
+         =|e_\ell^\top\bar w|^2 .
+  \label{eq:equal}
+\end{equation}
+Indeed the real symmetric matrix
+$\Real(ww^\dagger)-D$ has trace zero. Any real traceless symmetric
+matrix admits a real orthonormal basis with zero diagonal. Take
+a unit vector with expectation zero between extreme eigenvectors
+and proceed on its orthogonal complement. For the product version
+apply this first to the partial trace onto the first site, then
+recursively to each traceless compression on the remaining sites.
+Later basis vectors may depend on the earlier labels, as in
+recursive basis choices for local discrimination \cite{walgate}.
+The entire list is known before the protocol begins.
+
+Choose $\ell$ by shared randomness with probability $p_\ell$.
+The real vector $\sqrt D\, e_\ell/\sqrt{p_\ell}$ is a product
+of real local unit vectors. It specifies a product unitary.
+Multiply its active amplitude by the phase
+$(e_\ell^\top\bar w)/\sqrt{p_\ell}$, placed on a single flag.
+The second moment is $D$ by orthonormality and the first is
+$\sum_\ell\sqrt D\,e_\ell e_\ell^\top\bar w=\sqrt D\,\bar w$.
+The complete active channel is the required product in the
+public average. Each subcollection of active sites therefore
+also has its specified product channel, by taking the other
+inputs fixed and tracing their outputs. The cross term is as
+required. For $\norm w<1$ a random phase sign scales the
+first moment without affecting the second. Zero needs only a
+balanced sign. Finally the active channel alone has Choi rank
+$\prod_i r_i$ and hence requires at least that many terms in
+any mixture of unitaries. The construction meets this lower
+bound for a unit $w$ on the two paths.
+\end{proof}
+
+\begin{cor}\label{cor:depol}
+For complete depolarization on each of $n$ qubits, put $d=2^n$.
+The largest coefficient $a\ge0$ of $A_w=aU$, for \emph{any}
+$d$-dimensional unitary $U$, is $1/d$, achievable without
+communication. More generally the exact condition is
+$\Tr(A_w^\dagger A_w)\le1/d$.
+\end{cor}
+\begin{proof}
+Here $D=I/d^2$ and each product quaternion basis element has
+squared Hilbert--Schmidt norm $d$. Thus
+$\Tr(A_w^\dagger A_w)=\norm w^2/d$ and the expansion is onto.
+\end{proof}
+For instance $U$ may be SWAP or a controlled phase between
+different laboratories. The coefficient is a matrix element
+of a channel between paths. The protocol does not implement
+$U$ as the active data channel and cannot be used to signal
+between the laboratories without messages.
+
+\paragraph{One arbitrary factor.}
+The no-message conclusion still holds with one arbitrary local
+channel in any dimension, allowing a local environment there.
+In the preceding recursion put it last. On the other factors
+equalize the diagonal of
+$\Real(\Tr_{\rm last}ww^\dagger)-D_{\rm others}$. For unit $w$,
+the unnormalized vector $w_\ell=(e_\ell^\top\otimes I)w$ has
+squared norm $p_\ell$. Use the real product unitaries as above
+without the extra phase, and at the last site implement the
+local extension with vector $w_\ell/\sqrt{p_\ell}$. The active
+channel there is fixed at every label. Expanding the first
+moment as in~\eqref{eq:equal} gives $A_w$. This also covers a
+single site directly by Lemma~\ref{lem:global}.

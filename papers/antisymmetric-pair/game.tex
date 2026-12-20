@@ -1,0 +1,175 @@
+\section{Reduction to two positive matrices}\label{sec:game}
+\subsection{The game}
+Let $\mathcal K$ be the cone of positive semidefinite matrices
+$\left(\begin{smallmatrix}x&z\\\bar z&x\end{smallmatrix}\right)$ of
+order two, $x\in\R$. The two positions $U,V$ start at $I,I$.
+In one turn, choose either position and replace it by a random
+element of $\mathcal K$ whose conditional mean is at most its
+current value in positive semidefinite order. Only one position
+can change. Further decisions can use the full history. Public
+randomness and arbitrary outcome spaces are allowed. On stopping,
+one may take any reward $t\ge0$ satisfying
+\begin{equation}\label{eq:reward}
+ t P_\zeta\preceq U,\quad tP_\zeta\preceq V,\qquad
+ P_\zeta=z_\zeta z_\zeta^\dagger,\qquad
+ z_\zeta=(1,\zeta)^\top/\sqrt2,\quad |\zeta|=1.
+\end{equation}
+Denote the supremum of expected rewards over finite depths by
+$\game$. This is a real two-matrix problem in another basis.
+Indeed the span of $I$ and two Pauli matrices can be rotated into
+the span of $I,\sigma_x,\sigma_z$, and the projectors above then
+run through all real rank-one orthogonal projectors.
+
+\begin{lemma}\label{lem:realise}
+Every such game gives an exact local protocol with probability
+$\E t/(2+\lambda)$.
+\end{lemma}
+\begin{proof}
+At $A,C$ use the accumulated effects $\diag(1,U),\diag(1,V)$
+with the probabilities of the splits as external weights.
+If $U$ is split into $U_y$ under a law $\pi$, the updated effects
+$\diag(1,U_y)\,\pi(\dd y)$ sum to at most $\diag(1,U)$. Complete
+the difference by an abstention. To implement this after a local
+map $K$, conjugate the new effects by the inverse of $K$ on its
+support, extended by zero on the orthogonal complement.
+All child effects are supported in the parent almost surely.
+This follows by testing on a basis for its kernel. The same rule
+applies at $C$.
+
+For a reward in \eqref{eq:reward}, filter both sites down to
+$\diag(1,tP_\zeta)$. Use the same two-row map at both sites,
+preserving the first coordinate and applying $\sqrt{t}z_\zeta^\dagger$
+to the last two. The term containing $\sqrt\lambda$ vanishes.
+The two remaining terms give the same qubit singlet up to phase,
+each with amplitude of modulus $\sqrt{t/2}$ before the denominator
+in \eqref{eq:state}. The state on $BD$ is maximally entangled and
+the phases are known. Summing over the split weights proves the claim.
+\end{proof}
+
+\subsection{What a positive exact answer implies}
+Refine terminal outcomes into single product Kraus maps $A,B,C,D$
+to qubits. Denote their product by $K$ and set $h=\norm{K\Omega_\lambda}^2$
+on answers, zero otherwise. Local corrections can be included in
+these maps. Write $A=[a_0,a_1,a_2]$ and $C=[c_0,c_1,c_2]$.
+For the effect of $A$ set
+\begin{equation}\label{eq:schur}
+ A^\dagger A=\begin{pmatrix}a&g^\dagger\\g&G\end{pmatrix},\qquad
+ X=G-gg^\dagger/a ,
+\end{equation}
+with $X=G$ at $a=0$. Use $b,Y_0$ for the same quantities at $C$.
+Finally let $\ell_B=\Tr(B^\dagger B)/2$, $\ell_D=\Tr(D^\dagger D)/2$.
+The definitions apply to intermediate effects as well.
+
+\begin{lemma}\label{lem:line}
+On a positive exact answer $a,b>0$ and
+\[
+ U=X/a=Y_0/b=V,\qquad \rank U=1 .
+\]
+Writing $m=ab\ell_B\ell_D$, one has
+\begin{equation}\label{eq:pay}
+ (2+\lambda)h
+ =2ab\sqrt{U_{11}U_{22}}\,|\det B\det D|
+ \le 2m\,|U_{12}|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both $B$ and $D$ must be invertible since their outputs each have
+local rank two. Undo them for the purpose of testing proportionality
+on $AC$. The two matrices
+\[
+ a_2c_0^\top-a_0c_2^\top,\qquad
+ a_0c_1^\top-a_1c_0^\top
+\]
+are proportional to the same maximally entangled matrix. Both
+must be nonzero because a coefficient matrix on $BD$ supported on
+$01,10,11$ can be invertible only if its two off-diagonal entries
+are nonzero. This conclusion also holds at $\lambda=0$.
+
+Let the first displayed matrix be $\kappa$ times the second. Then
+$(a_2+\kappa a_1)c_0^\top=a_0(c_2+\kappa c_1)^\top$.
+Both parenthesized columns are the same scalar times the respective
+zeroth column. The pairs $a_0,a_1$ and $c_0,c_1$ are bases. The
+invertible linear map $L$ carrying the first pair to the second
+therefore has $C=LA$. With
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and
+$D_{ij}=\det[a_i,a_j]$, the matrix on $AC$ in term $ij$ is
+$D_{ij}JL^\top/\sqrt2$. Maximal entanglement implies
+$L^\dagger L=\alpha I$, $\alpha>0$. Hence $b=\alpha a$ and
+$Y_0=\alpha X$. Projecting $a_1,a_2$ off $a_0$ leaves a nonzero
+one-dimensional span, so $X$ has rank one.
+
+The remaining matrix on $BD$, up to normalization, is
+\[
+ B\begin{pmatrix}0&D_{20}\\D_{01}&\sqrt\lambda D_{21}\end{pmatrix}D^\top .
+\]
+Its squared Frobenius norm is twice the modulus of its determinant.
+Since $|D_{0j}|^2=aX_{jj}$ and $\norm{JL^\top}_F^2=2\alpha$,
+this gives the equality in \eqref{eq:pay}. The inequality follows
+from $|\det B|\le\ell_B$, $|\det D|\le\ell_D$ and the rank of $U$.
+\end{proof}
+
+\subsection{The converse, including vanishing error}
+Use the totally mixed input as reference and normalize each
+accumulated effect to the trace of its local identity. The discarded
+scalars are absorbed in the probabilities of the records. Local
+outcomes can be refined into single Kraus maps, retaining environments
+until a final local readout if needed. On abstentions one can prepare
+fixed output qubits after local readouts. Thus terminal maps have
+two rows. Under the reference law the local effects are martingales,
+one changing at each step, and $\E h=p$. The product
+$m=ab\ell_B\ell_D$ is another nonnegative martingale with initial
+value one. Use its density to change the law.
+
+The Schur complement $X$ is concave in the local effect. On each
+test vector $w$ its quadratic form is the infimum over $v\in\C$ of
+the form of $A^\dagger A$ at $(v,w)$. This also proves the
+conditional mean inequality by bounding the expectation of the
+infimum with the infimum of expectations. Thus $X/a$ has conditional
+mean at most its present value when $A$ acts in the changed law.
+Indeed, multiplying the new ratio by the density increment cancels
+the new $a$, and children of zero $a$ contribute zero. Likewise for
+$Y_0/b$ at $C$. Operations at $B,D$ give public randomness for the
+game.
+
+On matrices of order two use the positive linear map
+\[
+ \disk\begin{pmatrix}x&z\\\bar z&y\end{pmatrix}
+  =\begin{pmatrix}(x+y)/2&z\\\bar z&(x+y)/2\end{pmatrix}.
+\]
+Positivity follows from $|z|^2\le xy$ for positive inputs.
+The processes $\disk(X/a)$ and $\disk(Y_0/b)$ are legal game
+positions. On a positive exact answer they coincide, and the
+larger eigenvalue is
+$(U_{11}+U_{22})/2+|U_{12}|\ge2|U_{12}|$, attained by an
+equatorial projector. This proves $(2+\lambda)p_{\rm ex}\le\game$
+by \eqref{eq:pay}.
+
+For a sequence with $F\to1$ take a subsequence along which response
+probabilities converge to their upper limit. The reference terminal
+laws on the answer bit and trace-normalized maps have a weakly
+convergent subsequence by compactness. In the limit almost every
+positive answer is exact, since the mean answered squared norm
+orthogonal to $Y$ goes to zero. The limit of $p$ is the expectation
+of $h$ in this law.
+
+Fix $\epsilon>0$ and replace each game position $Z$ throughout by
+$(Z+\epsilon I)/(1+\epsilon)$. This is still a legal game starting
+at $I,I$. On answered records take the maximum feasible reward for
+these two positions. For positive definite $Z$ the maximum for one
+direction is $1/(z_\zeta^\dagger Z^{-1}z_\zeta)$. Take the smaller
+of the two such numbers, then maximize over the circle. The result
+is continuous for positive definite arguments. The same expected
+value can be approached by choosing the best of a finite grid and
+letting its mesh tend to zero, which avoids a selection assumption.
+
+The reward times $m$ on answered records, set to zero at $m=0$ and
+on abstentions, is nonnegative and lower semicontinuous in the
+terminal maps. It is continuous for $m>0$ on each answer-bit slice.
+Its expectation in the limit is at most $\game$ by the weak limit
+inequality for such functions. On every limiting positive answer
+the regularized reward is at least $2|U_{12}|/(1+\epsilon)$.
+There are no positive exact answers with $m=0$.
+Now use \eqref{eq:pay} and let $\epsilon\downarrow0$. This proves
+$(2+\lambda)p_{\rm lim}\le\game$. Together with
+Lemma~\ref{lem:realise} it gives the local equalities in
+\eqref{eq:values}.

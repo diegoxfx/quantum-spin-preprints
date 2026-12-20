@@ -1,0 +1,90 @@
+\section{The loss of relative entropy as a pair of integrals}
+\label{sec:loss}
+
+Let $\rho,\sigma$ be faithful states on $ABC$. A prime denotes
+partial trace over $C$. Put
+\[
+ \delta=D(\rho\Vert\sigma)-D(\rho'\Vert\sigma'),\qquad
+ D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma).
+\]
+For positive definite $M,N$ on $AB$ introduce
+\[
+ D_z=\sigma^z\rho^{-z}-(M^zN^z)\otimes I_C .
+\]
+The powers use the real spectral logarithm. The norm
+$\norm{\cdot}_{\hs}$ is Hilbert--Schmidt with the ordinary,
+unnormalized trace.
+
+\begin{lemma}\label{lem:loss}
+For any $M,N$ as above,
+\begin{equation}
+ \delta\le\frac{\pi}{2}\int_\R
+ \left[
+ \frac{\norm{D_{\iz t}\sqrt\rho}_{\hs}^2}{\sinh^2(\pi t)}
+ +\frac{\norm{\sqrt\sigma D_{-1/2+\iz t}}_{\hs}^2}{\cosh^2(\pi t)}
+ \right]\dd t .
+ \label{eq:loss}
+\end{equation}
+There is equality for $M=\sigma'$, $N=(\rho')^{-1}$.
+\end{lemma}
+
+\begin{proof}
+On the Hilbert space of matrices use left and right multiplication
+and the relative modular operator
+$\mathcal D=\LL_\sigma\RR_{\rho^{-1}}$.
+It is positive definite and self-adjoint. Set $v=\sqrt\rho$,
+$v'=\sqrt{\rho'}$ and
+\[
+ U(Y)=(Y(\rho')^{-1/2}\otimes I_C)v .
+\]
+Directly $U^\dagger U=I$, $Uv'=v$ and
+$U^\dagger\mathcal D U=\mathcal D'=\LL_{\sigma'}\RR_{(\rho')^{-1}}$.
+The integral for $-\log$ gives $\delta=\int_0^\infty g_s\,\dd s$,
+where
+\begin{align*}
+ g_s&=\langle v,(\mathcal D+s)^{-1}v\rangle
+       -\langle v',(\mathcal D'+s)^{-1}v'\rangle\\
+ &=\min_X\norm{(\mathcal D+s)^{1/2}
+    ((\mathcal D+s)^{-1}v-(X\otimes I_C)v)}_{\hs}^2 .
+\end{align*}
+This is completion of the square on $\Ran U$, as in the
+resolvent argument of \cite[Lemma 2.1]{carlen}. This same
+variational step for entropy loss appears in
+\cite[Lemma III.3]{yang}, together with the comparison
+by a cut Gibbs Hamiltonian. We will use both boundary
+lines of a Mellin transform.
+The minimizer satisfies $Xv'=(\mathcal D'+s)^{-1}v'$.
+
+Use $X=(\LL_M\RR_N+s)^{-1}(I_{AB})$ and write
+$E_s=(\mathcal D+s)^{-1}(I)-X\otimes I_C$.
+Right multiplication by $v$ commutes with $\mathcal D$.
+Thus the trial cost is
+\[
+ s\norm{E_s\sqrt\rho}_{\hs}^2+\norm{\sqrt\sigma E_s}_{\hs}^2.
+\]
+The trial is minimizing for the choices in the lemma.
+Spectral calculus for the two commuting multiplication operators
+in each resolvent gives
+\[
+ \int_0^\infty s^z E_s\,\dd s
+        =-\frac{\pi D_z}{\sin(\pi z)}\qquad(-1<\Real z<1).
+\]
+First use the scalar identity for $-1<\Real z<0$ and then
+continue. The leading $I/s$ cancels at infinity, and $D_0=0$
+removes the pole at zero. Plancherel in $\log s$, applied to
+$sE_s\sqrt\rho$ and $\sqrt s\sqrt\sigma E_s$, gives
+\eqref{eq:loss} with the factor $\pi/2$.
+\end{proof}
+
+Two choices of reference state are useful. If
+$\sigma=\sigma_A\otimes \sigma_{BC}$, direct expansion gives
+\begin{equation}
+ \delta=\cord(A:C\mid B)_\rho+
+ D(\rho_{BC}\Vert\sigma_{BC})-D(\rho_B\Vert\sigma_B).
+ \label{eq:delta}
+\end{equation}
+Thus an arbitrary product across this cut gives an upper bound
+on the conditional information by data processing. Taking
+$\sigma_{BC}=\rho_{BC}$ gives equality. The freedom in the
+trial matrices lets us compare actual and truncated dynamics
+without assuming locality of a marginal logarithm.

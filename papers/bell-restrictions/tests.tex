@@ -1,0 +1,139 @@
+\section{Two tests after the supports have been chosen}
+Consider one outcome of the joint instrument with positive counted
+weight $H$. Compress the accumulated maps at $B,C$ to two rows by
+local isometries. Now $M,N,S$ are invertible two-by-two matrices.
+Use the maps of this outcome as the initial maps of the continuation.
+Put
+\[
+ d=|\det M\det N|,\qquad \Lambda=\frac{d}{2H},\qquad
+ Z_0=M S^{-1}N,\quad K=Z_0^{-\dagger},\qquad
+ \mathcal G(X)=M^\dagger X N^\dagger/\sqrt d .
+\]
+Here $X^{-\dagger}=(X^{-1})^\dagger$. Thus
+$S=N K^\dagger M$ and $\mathcal G(K)=S^\dagger/\sqrt d$.
+We first give tests with no restriction on the overlap.
+
+\subsection{Eliminating the subsequent filters}
+At a counted leaf write $F,G$ for the subsequent multipliers at
+$B,C$ and use a prime for the images of the frames under the
+operations at $A,D$. For some $\xi,\nu>0$ and invertible $R$,
+in suitable local output coordinates,
+\begin{align}
+ M_0'&=\sqrt{\xi}\,G S M^{-1},&
+ J_0'&=\sqrt{\nu}\,N^{-1}S F^\top,\nonumber\\
+ L_0'&=\sqrt{\xi}\,G S R,&
+ K_0'&=-\sqrt{\nu}\,\mathsf B^{-1}R^{-1}F^\top,\qquad
+ 2h=\xi\nu|\det S\det G\det F|^2 .
+ \label{nb:eq:leaf}
+\end{align}
+Here $h$ is the physical leaf weight. To see this, the four terminal
+pair matrices, with $w$ transferred from $AD$ to $CB$, are
+\[
+ M'=M_0' M F^\top,\quad N'=G N J_0',\quad
+ R'=L_0'\mathsf B K_0',\quad S'=G S F^\top .
+\]
+The leaf identity in Lemma~\ref{lem:leaf} gives invertible
+blocks and, in corrected bases,
+$N'=\eta M'^{-\top}, R'=z M'J, S'=z^{-1}N'J$
+with $|\eta|^2=2h$. It also gives $R'N'^{-1}S'M'^{-1}=-I$.
+Thus $M'$ and $S'$ have proportional right Gram matrices, and $N'$
+and $S'$ proportional left Gram matrices. Rotate the outputs at $A,D$
+to make $M'=\sqrt\xi S'$ and $N'=\sqrt\nu S'$. The ring identity
+then gives $R'=-\sqrt{\xi\nu}S'$. This yields \eqref{nb:eq:leaf}
+by defining $R$ through $L_0'$ and taking determinants. All tests
+below are invariant under these output rotations.
+
+For any matrices $Z,D$ evaluate $|M_0'ZJ_0'-L_0'D K_0'|^2$.
+It is nonnegative, linear in each effect at $A,D$ separately and
+has initial value
+\[
+ \mathcal C(Z,D)=|Z|^2+|D|^2-2\Re\la Z,U D V\ra .
+\]
+At a counted leaf it is $\xi\nu\,|G X F^\top|^2$ with
+\[
+ X=S M^{-1} Z N^{-1} S + S R D\mathsf B^{-1} R^{-1}.
+\]
+For a fixed nonzero template $P$ multiply the test by
+\[
+ \mathcal W_P=
+ \frac{\tau(P^\dagger\ad(G^\dagger G)P\ad(F^\top\bar F))}{|P|^2},
+\]
+where $\ad$ denotes the adjugate. The multiplier is nonnegative,
+linear in each of the two other effects and initially one, since
+the two-by-two adjugate is linear. The full test sums to $\mathcal C$
+by separable completeness. For invertible filters, Cauchy--Schwarz
+on the two matrices obtained by applying the square roots of the
+Gram matrices to $X$ and their inverse square roots to $P$ gives
+\[
+ |G X F^\top|^2\mathcal W_P
+ \ge |\det G\det F|^2\,|\la P,X\ra|^2/|P|^2 .
+\]
+This is the trace part of Eq.~\eqref{eq:adj}. In failures the
+filters can be rectangular and only nonnegativity is used.
+
+For $D=x\mathsf B$, $X=S M^{-1}(Z+xZ_0)N^{-1}S$ is fixed. Choose
+$P=X$ when $X\ne0$. For arbitrary $D$ choose $P^\dagger=S^{-1}$,
+so the trace is independent of $R$. Using
+$|S^{-1}|^2=|S|^2/|\det S|^2$ and summing \eqref{nb:eq:leaf} gives
+\begin{align}
+ \Lambda\mathcal C(Z,x\mathsf B)&\ \ge\
+       |\mathcal A(Z+x Z_0)|^2,\qquad
+ \mathcal A(Y)=\frac{\sqrt d}{\det S}\,S M^{-1}Y N^{-1}S ,
+     \label{nb:eq:first}\\
+ \Lambda|\mathcal G(K)|^2\mathcal C(Z,D)&\ \ge\
+       |\la K,Z\ra+\tau(D\mathsf B^{-1})|^2 . \label{nb:eq:second}
+\end{align}
+These two tests apply simultaneously with the same $\Lambda$.
+
+\subsection{Flat overlap}
+If $W=t\Omega$, absorb $\Omega$ by replacing $J_0$ with $\Omega J_0$
+and $N$ with $N\Omega^\dagger$. For $t=0$ take any $\Omega$. We may
+therefore assume $W=tI$. Take $0\le t<1$, $r=1-t^2$. For $t>0$
+we require $\mathsf B=I$. In \eqref{nb:eq:first} the cost is
+$|Z-t x I|^2+r|x|^2$. Taking the adjoint of this norm inequality
+in the variables $Z-txI,\sqrt r\,x$ yields, for all $Y$,
+\begin{equation}\label{nb:eq:reflect}
+ \Lambda|\mathcal G(\mathcal R_K(Y))|^2
+ \ge |Y|^2+\frac{|\la Z_0+tI,Y\ra|^2}{r},
+ \qquad \mathcal R_K(Y)=K(\ad Y)K/\det K .
+\end{equation}
+Indeed the left norm before simplification is
+$|(\mathcal A^\dagger)^{-1}Y|$. Use
+$\mathcal A^\dagger(X)=K N^\dagger X M^\dagger K\sqrt d/
+\overline{\det S}$, take the adjugate of its inverse applied to $Y$,
+and use $|\ad X|=|X|$ and $|\det S|=d|\det K|$.
+The map $\mathcal R_K$ is an involution.
+
+Let $k,j$ be the eigenvalues of $K$. The other test gives
+\begin{equation}\label{nb:eq:trace}
+ 2\Lambda|\mathcal G(K)|^2\ \ge\
+ \frac{|k|^2+|j|^2+2+2t\Re(k+j)}{r}.
+\end{equation}
+If $t=0$, restrict to $D=x\mathsf B$ in \eqref{nb:eq:second} and optimize
+over $Z,x$ to obtain $\Lambda|\mathcal G(K)|^2\ge |K|^2+1$.
+This suffices by unitary triangularization.
+
+If $t>0$, $UV=tI$ and a polar decomposition $U=P_0' U_0$,
+$P_0'>0$, gives $V=tU_0^\dagger(P_0')^{-1}$. Conjugate the variable
+$D$ by $U_0$ so that $UDV$ becomes
+$\mathcal L(D)=tP_0'D(P_0')^{-1}$. This is a self-adjoint
+contraction on the matrix Hilbert space. Completing the square
+in \eqref{nb:eq:second} makes the cost
+$|Z-\mathcal L D|^2+\la D,(I-\mathcal L^2)D\ra$.
+The linear functional in these two variables has coefficients
+$K$ and $I+\mathcal L K$. Its squared dual norm gives
+\[
+ \Lambda|\mathcal G(K)|^2
+ \ge |K|^2+\sum_{m\ge0}|\mathcal L^m(I+\mathcal L K)|^2 .
+\]
+This follows by diagonalizing $\mathcal L$. In any unit eigenmode
+of modulus one the corresponding coefficient must vanish by
+\eqref{nb:eq:second}, since the left side is finite. Each matrix in
+the sum is similar to $t^m(I+tK)$. Its squared norm is at least
+$t^{2m}(|1+tk|^2+|1+tj|^2)/2$. Summing the geometric series proves
+\eqref{nb:eq:trace}.
+
+For $t=1$ and $\mathsf B=I$, taking $Z=xI$ in \eqref{nb:eq:first}
+forces $Z_0=-I$. Thus $K=-I$ and $S=-NM$. Taking $Z=I,x=0$
+gives $\Lambda\ge1$ since $|\det\mathcal A(I)|=1$. In this case
+$4H\le2d\le2|NM|^2$, which is the desired outcome inequality.

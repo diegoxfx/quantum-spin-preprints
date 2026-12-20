@@ -1,0 +1,190 @@
+\section{The lattice calculation for the XX chain}\label{sec:xx}
+
+In the rest of the paper fix $b>0$ and a real field parameter
+$\lambda$. We now use the full dependence on separation at fixed
+temperature. The small quantity of interest is a second difference
+of entropies. We compute it through positive integrands to avoid
+discarding a term smaller than the usual boundary correction.
+
+\subsection{From a spin interval to an inverse entry}
+The covariance in an interval of length $n$ is the Toeplitz
+matrix $C_n$ of the symbol
+\[
+ c_\lambda(k)=\frac1{1+\exp(b\cos k-\lambda)},\qquad
+ (C_n)_{ij}=\int_{-\pi}^\pi c_\lambda(k)\ee^{\iz(i-j)k}
+                    \frac{\dd k}{2\pi}.
+\]
+Its spin entropy is
+\[
+ S_n=\Tr h(C_n),\qquad h(x)=-x\log x-(1-x)\log(1-x),\qquad S_0=0.
+\]
+To recall the reduction, on an open chain the operators
+$c_j=(\prod_{\ell<j}Z_\ell)(X_j+\iz Y_j)/2$ obey the canonical
+anticommutation relations and $c_j^\dagger c_j=n_j$. The
+single-particle hopping matrix has off-diagonal $J/2$ and diagonal
+$-h$. Diagonalizing it gives independent Bernoulli occupations
+with the Fermi weights. The bulk covariance follows by polynomial
+approximation of this continuous function of the hopping matrix.
+Wick's rule follows from the independent modes and multilinearity,
+and restricts to the interval. Replacing the strings by strings
+starting at its left endpoint leaves even correlations unchanged,
+while odd ones vanish by parity. Diagonalizing the restricted
+covariance therefore gives the stated spin entropy. See also
+\cite[Eq.~(32) and Section~4]{bernigau} for the Toeplitz approach.
+
+Let $d_r=2S_r-S_{r-1}-S_{r+1}$, the information between single
+sites at distance $r$ conditioned on their interior. For a label
+$w\ge0$ and field parameter $\mu$, define
+\[
+ v_{w,\mu}(k)=1+(\ee^w-1)c_\mu(k),\qquad
+ M_r(w,\mu)=T_{r+1}(v_{w,\mu})^{-1},\qquad
+ \alpha_r(w,\mu)=\frac{(M_r)_{0r}}{(M_r)_{00}}.
+\]
+Here $T_n$ denotes Toeplitz compression to $0,\ldots,n-1$.
+Real even symbols make the two endpoint diagonal entries equal.
+
+\begin{lemma}\label{lem:identity}
+For $\mu=\lambda$ and $-\lambda$, counting both even when equal,
+\begin{equation}
+ d_r=\sum_{\mu=\lambda,-\lambda}\int_0^\infty
+   -\log(1-\alpha_r(w,\mu)^2)\,
+           \frac{\ee^w}{(\ee^w-1)^2}\,\dd w .
+ \label{eq:dr}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<x<1$ integrate
+$\log[(s+x)(s+1-x)/(s(s+1))]$ over $s\in(0,\infty)$
+to get $h(x)$. The two logarithmic determinants to be differenced
+are those of $sI+C_n$ and $sI+I-C_n$. The latter has the
+opposite field up to alternating signs on the sites, by shifting
+$k$ by $\pi$. Set $1/s=\ee^w-1$. The scalar factors cancel in
+the second difference. For the positive Toeplitz matrix of
+size $r+1$ the complementary minor formula on its two endpoints
+gives
+\[
+ \frac{\det T_r(v)^2}{\det T_{r-1}(v)\det T_{r+1}(v)}
+ =\frac1{1-\alpha_r^2}.
+\]
+This proves~\eqref{eq:dr}, using determinant one in size zero.
+\end{proof}
+
+\subsection{The nearest pair of poles}\label{sec:poles}
+Set $a_0=w+\mu$. Singularities controlling the inverse come
+from the reciprocal symbol
+\begin{equation}
+ R(k)=v_{w,\mu}(k)^{-1}
+      =1-\frac{\ee^w-1}{\ee^w+\exp(b\cos k-\mu)}.
+ \label{eq:reciprocal}
+\end{equation}
+The nearest possible poles above the real axis have
+$b\cos k=a_0\pm\iz\pi$. For $|a_0|$ small write them as
+$\theta+\iz y$ and $-\theta+\iz y$, where
+\[
+ b\cos\theta\cosh y=a_0,\qquad b\sin\theta\sinh y=\pi.
+\]
+Both functions are real analytic near zero. At $a_0=0$ we have
+$\theta=\pi/2$, $y=\kk$ of Theorem~\ref{thm:xx}, and
+\begin{equation}
+ \theta=\frac\pi2-\frac{a_0}D+O(a_0^3),\qquad
+ y=\kk+\frac{\pi a_0^2}{2D^3}+O(a_0^4).
+ \label{eq:saddle}
+\end{equation}
+For any solution of the pole equations the imaginary height
+is at least $\kk$, with equality only if $a_0=0$ and the
+imaginary part on the right has modulus $\pi$. Outside
+$|a_0|<\delta_0$ the height is bounded away from $\kk$, for
+any fixed small $\delta_0>0$. This follows from the same two
+real equations or compactness at bounded height.
+
+Let $R_j$ be the Fourier coefficients in our convention, and
+$z=\ee^{-y+\iz\theta}$. On $|a_0|<\delta_0$, $w\ge0$, contour
+shift for $j\ge1$ gives, with some $\epsilon_0>0$,
+\begin{align}
+ R_j&=2\Real(Az^j)+O\big((1-\ee^{-w})
+                          \ee^{-(y+\epsilon_0)j}\big),\nonumber\\
+ A&=-\frac{\iz(1-\ee^{-w})}{b\sin(\theta+\iz y)} .
+ \label{eq:poles}
+\end{align}
+Indeed shift the contour for $R-1$ past these two poles only.
+Their residues multiplied by $\iz$ are $A$ and its conjugate
+before the Fourier factors. The next possible imaginary
+frequency has modulus $3\pi$. Shrinking $\delta_0$ gives a
+fixed shifted line with a uniform gap. The factor $1-\ee^{-w}$
+is essential when the minimum occurs at $w=0$.
+
+\subsection{Boundary factors for a finite inverse}\label{sec:boundary}
+A Fourier coefficient of the reciprocal is not in general the
+endpoint entry of the finite inverse. We compute the correction.
+Let $\ell_j$ be the Fourier coefficients of $\log R(k)$ and
+write
+\[
+ p=\ee^{\ell_0},\qquad F(\zeta)=
+      \exp\left(\sum_{j\ge1}\ell_j\zeta^j\right),\qquad
+ B(\zeta)=1/F(\zeta).
+\]
+The positive real symbol extends analytically without zeros in
+a strip around the real axis. Thus these series converge past
+the unit circle, uniformly on compact parameter sets in the
+region of~\eqref{eq:poles}. On the circle
+$R(k)=p F(\ee^{\iz k}) F(\ee^{-\iz k})$.
+
+\begin{lemma}\label{lem:end}
+Uniformly for $|w+\mu|<\delta_0$, $w\ge0$, after decreasing
+$\epsilon_0$ if necessary,
+\begin{equation}
+ \alpha_r(w,\mu)
+ =2\Real\left(A\,\frac{B(z)^2}{p} z^r\right)
+ +O\big((1-\ee^{-w})\ee^{-(y+\epsilon_0)r}\big).
+ \label{eq:alpha}
+\end{equation}
+Outside this neighborhood we have for some $\epsilon_1>0$
+\[
+ |\alpha_r(w,\mu)|\le C(1-\ee^{-w})
+                      \ee^{-(\kk+\epsilon_1)r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Regard $R$ as a Laurent operator on the whole line. By a Schur
+complement its restriction to $0,\ldots,r$ minus the contribution
+through the two exterior half-lines is $M_r$. Index each half-line
+by distance $j\ge1$ from its adjacent endpoint. Write
+\[
+ T=(R_{i-j})_{i,j\ge1},\quad
+ H=(R_{r+i+j})_{i,j\ge1},\quad
+ c=(R_j)_{j\ge1},\quad f=(R_{r+j})_{j\ge1},\quad u=T^{-1}c .
+\]
+The exterior block is $\left(\begin{smallmatrix}T&H\\H&T
+\end{smallmatrix}\right)$. Its connections to the endpoints are
+$(c,f)$ and $(f,c)$. In the near region $T$ is uniformly positive,
+and $\norm H,\norm f=O((1-\ee^{-w})\ee^{-yr})$ by~\eqref{eq:poles}.
+Expand the exterior inverse about its block diagonal. This gives
+\begin{align*}
+ (M_r)_{0r}&=R_r-2u^\top f+u^\top H u+
+                      O((1-\ee^{-w})^2\ee^{-2yr}),\\
+ (M_r)_{00}&=R_0-c^\top u+O((1-\ee^{-w})^2\ee^{-2yr}).
+\end{align*}
+The leading scalar in the second line is $p$, and
+$1-\sum_{j\ge1}u_j\zeta^j=B(\zeta)$. In fact multiplying
+the series $B$ by the two-sided symbol $R$ leaves only the
+nonpositive powers and constant term $p$. Equating positive
+powers gives the linear equations defining $u$.
+Substitute~\eqref{eq:poles} into the first line. The coefficient
+of $Az^r$ is $(1-\sum u_jz^j)^2$, proving~\eqref{eq:alpha}.
+
+For the complementary region use the scaled reciprocal
+$\ee^w R(k)$, which leaves $\alpha_r$ unchanged. It and its
+inverse on the real axis are uniformly bounded, including
+$w\to\infty$. On a fixed strip of width greater than $\kk$,
+the expression
+\[
+ \ee^w R(k)=1+(1-\ee^{-w})\,
+ \frac{\exp(b\cos k-\mu)}{1+\ee^{-w}\exp(b\cos k-\mu)}
+\]
+has its denominator bounded away from zero, by the pole gap and
+compactness in $\ee^{-w}$. Thus all nonconstant coefficients
+obey the required bound by contour shift. The same block
+estimate proves the second assertion, since the scaled endpoint
+diagonal is uniformly bounded below.
+\end{proof}

@@ -1,0 +1,186 @@
+\section{A sharp rate for two scalar coordinates}\label{sec:scalar}
+
+Two qubits with diagonal local effects in fixed bases correspond
+to $[-1,1]^2$ by $x\mapsto I+x\sigma_z$, with
+$\sigma_z=\diag(1,-1)$. For now require just the two scalar
+martingales, starting at $(0,0)$, with one moving at a time.
+The following first result concerns the worst case over payoffs.
+We then give a family of quantum instruments realizing a matching
+order of loss even against unrestricted protocols.
+
+\begin{theorem}\label{th:scalar}
+For all nonnegative bounded upper semicontinuous payoffs on this
+square, the relative deficit of the $n$-step value is $O(1/n)$
+uniformly over payoffs and starting points. The order is optimal.
+\end{theorem}
+\begin{proof}[Upper bound]
+Let $\Delta_n$ be the worst relative deficit over all such payoffs
+of positive value. It suffices to bound it at the origin. Indeed
+the diagonal version of Section~\ref{sec:centre} preserves
+diagonality, and at a boundary point at most one coordinate remains
+to be split, so a single step suffices.
+
+Take a square grid of mesh $h=1/M$ containing the origin,
+$M\ge2$. At each grid point $v$ set
+\[
+ G_h(v)=\max\{g(x):\norm{v-(1-h)x}_\infty\le h\}.
+\]
+The feasible set contains $v$. Let $U$ be the least majorant of
+$G_h$ that is concave along the grid rows and columns. It exists by
+taking the pointwise infimum of all such majorants. Its bilinear
+interpolation is separately concave, since in one coordinate the
+interpolant averages two concave polygonal lines. Composing with
+$x\mapsto(1-h)x$ majorizes $g$, as every surrounding vertex
+admits $x$. Thus $\vv(0)\le U(0)$.
+
+On the grid stop at a contact $U=G_h$. At every other point at
+least one axis is active, meaning that the point is interior on
+that line and equality holds in the midpoint concavity condition
+there. Otherwise one could decrease $U$ at that point slightly.
+Choose an active axis and jump with barycentric probabilities to
+the ends of the maximal affine segment of $U$ containing both
+neighbours on that line. This preserves the mean of $U$ and
+leaves the chosen axis inactive at either end.
+
+After the first jump, whenever the process continues, at least
+one end of the next jump is a contact. Indeed, the last axis is
+inactive and the other axis is now used. If both new ends were
+noncontacts, the last axis would be active at both. It cannot be
+a boundary axis. Along the current affine segment the midpoint
+defect in the last axis is convex, since it is affine minus an
+average of concave rows or columns. It is nonnegative and vanishes
+at both ends, hence also at the starting point of the jump, a
+contradiction. Each end has probability at least $h/2$.
+Thus the conditional probability of avoiding contact for $k$
+more jumps is at most $(1-h/2)^k$ after the first jump.
+The process reaches contact almost surely. Truncation, boundedness
+and the two final recovery splits at a contact prove
+\[
+                    \vv(v)\ge (1-h)^2 U(v)
+\]
+at every grid point, since a maximizing $x$ for $G_h(v)$ can be
+recovered with probability $(1-h)^2$.
+
+For a relative estimate we must control the remaining \emph{value},
+not just the probability of a long path. A uniform bound
+$\vv(v)\le4\vv(0)$ follows by splitting each coordinate at the
+origin to its prescribed value with probability $1/2$.
+Play $n\ge2$ jumps, recovering at contacts. In surviving branches
+use $n$ steps from the current point with relative loss at most
+$\Delta_n$. There $V_n(v)\ge(1-h)^2 U(v)-\Delta_n\vv(v)$.
+Since $U$ is a martingale until stopped, this gives
+\[
+ \Delta_{2n}\le 2h+4\exp(-(n-1)h/2)\Delta_n .
+\]
+For $n\ge17$ take $M=\lfloor(n-1)/8\rfloor$.
+Then $h\le16/(n-1)$ and the coefficient of $\Delta_n$ is at most
+$4\exp(-4)<1/2$. Iteration on powers of two gives $O(1/n)$
+there and hence everywhere by monotonicity.
+\end{proof}
+
+In particular the support and separation argument applies to
+instruments approximable by trees with diagonal effects at every
+node. The same bound applies to any two-qubit-input instrument
+in $\Cl$ whose nonzero labels are single product Kraus maps with
+commuting local effects at each site. To see this, first use
+Theorem~\ref{th:main} with factors tending to one. At any positive
+accepted transcript the product Choi matrix is proportional to the
+specified rank-one Choi matrix of its label, by positivity. Hence
+the normalized effects there are the specified diagonal effects
+in common local bases. Delete off-diagonal entries at every node.
+This preserves all split equations and leaves accepted terminals
+unchanged. Rejected terminals can use arbitrary compatible maps.
+This gives diagonal-effect approximants, including for the full
+instrument after preparing fresh states and assigning a label on
+failure. The diagonal version of \eqref{eq:incl} now applies.
+
+\subsection{The exact finite-turn curve of a four-outcome instrument}
+Fix $0<a<1$ and write
+\[
+ T_a=\{(1,a),(-a,1),(-1,-a),(a,-1)\},\quad
+ q=\frac{1-a}{1+a},\qquad b=\min\{a,(1-a)/2\}.
+\]
+A cyclic four-point construction for bi-martingales appears in
+Aumann and Hart \cite[Example~2.5]{ah}. Related two-qubit
+instruments with an infinite cycle of local operations were
+studied by Cohen \cite[Sec.~III]{cycle}. Here we ask for the
+optimal \emph{exact flagged fraction} at each finite depth.
+Let $\mathcal J_a$ have one Kraus map at each of the four labels,
+with operators
+\begin{equation}\label{eq:four}
+ K_{x,y}=\tfrac12\sqrt{I+x\sigma_z}\otimes\sqrt{I+y\sigma_z},
+                      \qquad (x,y)\in T_a.
+\end{equation}
+The uniform averages of $x,y,xy$ all vanish, so this is an
+instrument. The quantum output is retained.
+
+\begin{prop}\label{prop:four}
+The largest factor $p$ in \eqref{eq:flag} for $\mathcal J_a$
+and at most $n$ turns, allowing arbitrary local quantum operations,
+is $1-c_n$, where
+\begin{equation}\label{eq:fourcurve}
+   c_0=c_1=1,\qquad c_2=\frac{a}{1+a},\qquad
+   c_n=\frac{b}{1+a}\,q^{n-3}\quad(n\ge3).
+\end{equation}
+\end{prop}
+\begin{proof}
+Every positive accepted transcript must have the normalized local
+effects of its designated label by the rank-one Choi argument.
+Projecting onto the two $\sigma_z$ coordinates gives a scalar
+tree whose probability of landing in $T_a$ is at least $p$ under
+the reference law. Conversely any scalar tree can be randomized
+over the four rotations of the square, which permute coordinates
+and signs and preserve valid splits. Its hits now have equal
+mass at the four points. At hits output the local square roots,
+otherwise reject. This gives exactly \eqref{eq:four} multiplied
+as a CP tuple by the hit probability. The resulting failure effect
+is scalar. Thus it suffices to minimize the probability of missing
+$T_a$ from the origin.
+
+Use the five knots $-1,-a,0,a,1$ on each axis. Start with failure
+zero at targets and one at all other grid nodes. At each iteration
+take the smaller of the lower convex envelopes in the row and
+column, evaluated at those nodes. This finite computation is
+exact there even for the continuous game. To prove it, bilinearly
+interpolate the node values. Initially that interpolation minorizes
+the true failure function. In a knot row the lower convex envelope
+is polygonal with breakpoints only at knots. Between two such rows
+the interpolation of their convex envelopes remains a convex
+minorant of the interpolated data. The same applies to columns.
+Hence the next bilinear interpolant minorizes the next continuous
+failure value, by Jensen's inequality and the pointwise minimum
+at the nodes. Conversely each one-dimensional envelope at a knot
+is attained by splitting to at most two knots, so the grid values
+are achievable.
+
+By rotation write $c_n,u_n,v_n$ for failure at $(0,0),(0,a),(a,a)$.
+Corners have value one and targets zero. From step one on, the
+boundary values at $(1,0),(-1,a)$ are $d=a/(1+a)$ and $2d$,
+respectively, by interpolation towards the target on that edge.
+The first update gives
+$(c_1,u_1,v_1)=(1,1/2,(1-a)/2)$. For $n\ge1$ the recursion is
+\begin{align*}
+ c_{n+1}&=\min(u_n,d),\\
+ u_{n+1}&=\min\{u_n,d,v_n/(1+a)\},\\
+ v_{n+1}&=\min\{qv_n,(1-a)u_n,(1-a)d\}.
+\end{align*}
+Indeed $c_n\ge u_n$ initially and is preserved. The row at $y=a$
+reads $(2d,v_n,u_n,v_n,0)$. At $x=0$ the best chords there have
+values $\min\{u_n,d,v_n/(1+a)\}$, and the column at $x=0$
+has no value below $\min(u_n,d)$. At $x=a$ the row gives the
+three displayed candidates for $v_{n+1}$, and reversing the row
+for the column there gives no improvement. Substitution yields
+$u_n=bq^{n-2}/(1+a)$ and $v_n=bq^{n-1}$ for $n\ge2$, proving
+\eqref{eq:fourcurve}.
+\end{proof}
+
+For each fixed $a$ the deficit is positive at finite depth and
+decays geometrically. The instrument belongs to $\Cl$ by
+Theorem~\ref{th:main}. Taking $a=1/(2n)$ instead gives
+$c_n\sim1/(2\ee n)$, proving the worst-case lower bound in
+Theorem~\ref{th:scalar}. The same family gives a lower bound on
+uniform heralded simulation for unrestricted two-qubit inputs.
+This argument is about exact simulation with a failure flag.
+If only the output probabilities of \eqref{eq:four} were required,
+each party could measure its local computational basis and the
+label could be sampled classically.

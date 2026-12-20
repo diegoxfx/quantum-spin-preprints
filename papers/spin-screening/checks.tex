@@ -1,0 +1,70 @@
+\section{Checks at finite distances and reproducibility}
+\label{sec:checks}
+
+The two accompanying programs use Python and
+\texttt{python-flint} 0.9.0. They are independent finite checks.
+The proofs of the asymptotic statements do not rely on a fit.
+
+\paragraph{Full spin Hamiltonian.}
+The script \texttt{check\_series.py} exponentiates the open-chain
+spin matrix directly at $b=10^{-3}$ for $r=1,\ldots,5$, traces out
+the endpoints and computes the four entropies using ball arithmetic.
+Near the maximally mixed state it expands $(1+x)\log(1+x)$
+through degree $N=15$. With $x_0<1$ a row-sum norm bound for
+$d\rho-I$, the normalized trace remainder is at most
+$x_0^{N+1}/(N(N+1)(1-x_0))$. The leading coefficients at the first
+three distances are
+\[
+ \begin{array}{c|ccc}
+  r&1&2&3\\ \hline
+  {\rm XX}&1/16&1/768&1/46080\\
+  {\rm XXX}&3/32&1/256&1/7680 .
+ \end{array}
+\]
+At this temperature the computed ratios to the leading terms
+are between $0.9999$ and $1.0011$ in all ten cases.
+
+\paragraph{Infinite XX chain.}
+The script \texttt{check\_xx.py} independently computes $d_r$
+from the three separate interval entropies by spectral
+decomposition, avoiding the shifted inverse and asymptotic
+formulas when evaluating the entropies. Table~\ref{tab:thermal}
+uses $b=4$. In the last column the comparison is with the
+single-endpoint expression in~\eqref{eq:xx}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\lambda$&$r$&$\aref(4,\lambda)$&$d_r$ (nats)&Ratio\\
+\midrule
+0 & 20 & 1 & $5.84132\cdot 10^{-14}$ & 0.99578\\
+0 & 40 & 1 & $1.22198\cdot 10^{-26}$ & 0.99587\\
+0 & 80 & 1 & $7.57315\cdot 10^{-52}$ & 0.99740\\
+4 & 20 & 0.177575 & $1.12274\cdot 10^{-14}$ & 1.07782\\
+4 & 40 & 0.177575 & $2.26231\cdot 10^{-27}$ & 1.03826\\
+4 & 80 & 0.177575 & $1.37401\cdot 10^{-52}$ & 1.01906\\
+8 & 20 & 0.004125 & $2.66549\cdot 10^{-16}$ & 1.10162\\
+8 & 40 & 0.004125 & $5.31349\cdot 10^{-29}$ & 1.04983\\
+8 & 80 & 0.004125 & $3.20942\cdot 10^{-54}$ & 1.02476\\
+\bottomrule
+\end{tabular}
+\caption{Direct entropy differences, rounded. The field affects
+the amplitude and the approach to the asymptotic regime.}
+\label{tab:thermal}
+\end{table}
+
+For a check on quadrature error use the complex strip of height
+$\eta=\asinh(\pi/(2b))$. There $|c_\lambda(k)|\le1$ since
+the exponentiated term has nonnegative real part. The
+$N$-point periodic trapezoid for Fourier indices $|j|\le r$
+therefore has error at most
+$2\ee^{-(N-r)\eta}/(1-\ee^{-N\eta})$ by Fourier aliasing.
+For~\eqref{eq:field} the two logarithms have arguments with real
+part at least one on the strip. Each has modulus at most
+$\log 2+|\lambda|+b\cosh\eta+\pi/2$, and the kernel is bounded
+by $(1-q^2)/(1-q\ee^\eta)^2$. These enclosures are added to
+the finite sums before propagating ball errors. The command
+\texttt{python check\_xx.py --long} includes $r=80$ using
+448-bit arithmetic and 1152 nodes. The table concerns calculated
+quantities, not measurements of such small signals.

@@ -1,0 +1,109 @@
+\section{A nonzero residual in the interacting chain}\label{sec:lower}
+
+Use exchange units $J=1$ again with $j_0=3/4$.
+By monotonicity it suffices to retain the last site $l$ of $A$
+and the first site $u$ of $C$. Write $S=lBu$ and $m=r+1$.
+Let $\rho$ now be the marginal on $S$ and take
+$\sigma=I_l/2\otimes\rho_{Bu}$. The loss~\eqref{eq:delta}
+is exactly the desired conditional information of the two sites.
+All matrices are faithful in finite volume.
+
+\subsection{A single spin excitation}
+Conjugate alternate spins by $Z$ on the entire path or even
+ring. Then $-H$ has nonnegative off-diagonal entries in the
+computational basis. Excitation number is conserved. Let $p$
+be the probability of the all-up vector on $S$, and let $R$
+be the block of $\rho$ with one down spin divided by $p$.
+In that block let $\ket j$ indicate the site of the down spin.
+For the minimizing matrices in Lemma~\ref{lem:loss},
+$\sigma^{\iz t}$ preserves the line $\C\ket l$, and the
+primed product extended by $I_u$ preserves $\C\ket u$.
+Consequently
+\[
+ |\bra l D_{\iz t}\ket u|=|(R^{-\iz t})_{lu}| .
+\]
+All these operations preserve excitation number. The first term of
+\eqref{eq:loss} alone gives
+\begin{equation}
+ \cord(l:u\mid B)\ge
+ \frac{\pi}{2}p\,\lambda_{\min}(R)
+ \int_\R\frac{|(R^{\iz t})_{lu}|^2}{\sinh^2(\pi t)}\,\dd t .
+ \label{eq:mag}
+\end{equation}
+
+Isolate $S$ by deleting at most two bonds, leaving its internal
+path open. If it fills a ring, delete the closing bond. In the
+one-excitation sector the isolated Hamiltonian minus the vacuum
+energy $r/4$ has diagonal $-\deg(j)/2$ and neighboring entries
+$-1/2$. Its spectrum lies in $[-2,0]$. Comparing matrix elements
+and normalizations by~\eqref{eq:compare} gives
+\[
+ p\ge L^{-2}2^{-m}\ee^{-br},\qquad
+ L^{-2} I\le R\le L^2\ee^{2b} I.
+\]
+For the first bound use the lower energy bound $-3r/4$ for
+the isolated Hamiltonian. For the second take a ratio with
+the vacuum block before normalization.
+
+We also have an entrywise comparison. The entries of $-H$ are
+bounded below by those of $-H_0-I/2$, since each deleted bond
+changes a diagonal entry by at most $1/4$ and adds nonnegative
+off-diagonal entries to $-H$. Adding a scalar identity to make
+both matrices entrywise nonnegative before exponentiating yields
+\[
+ (\ee^{-bH})_{ij}\ge\ee^{-b/2}(\ee^{-bH_0})_{ij}
+\]
+entrywise in the full basis. Take the partial trace. Divide by
+the upper bound $L$ times the isolated unnormalized vacuum weight
+with the exterior partition function included. In the shifted
+one-excitation matrix the negative generator is entrywise
+nonnegative. Its exponential has neighboring entries at least
+$b/2$. Hence $R$ is entrywise nonnegative and
+\begin{equation}
+ R_{j,j+1}\ge d_b=\ee^{-b/2}b/(2L),\qquad
+ (R^r)_{lu}\ge d_b^r .
+ \label{eq:path}
+\end{equation}
+The two comparisons serve different purposes. Positive matrix
+order controls conditioning, while entrywise order supplies the
+path in~\eqref{eq:path}.
+
+\subsection{From an integer power to real modular times}
+
+Take $\eta=\min\{1,1/[4(2\log L+2b)]\}$ and $P=R^{\iz\eta}$.
+Its spectrum lies in $|w-1|\le1/4$ and the principal logarithm
+there agrees with $\iz\eta\log R$. For $0\le x\le1$ interpolate
+$w^{-\iz r/\eta-x}$ at the distinct eigenvalues of $P$, with
+degree at most $r$. On $|w-1|=1/2$ the function has modulus
+at most $2\ee^{\pi r/\eta}$. The contour formula for divided
+differences of order $k$ gives the upper bound
+$4^{k+1}\ee^{\pi r/\eta}$, since the contour has radius $1/2$
+and each denominator has modulus at least $1/4$. In the Newton
+formula each product of $k$ linear factors has coefficient
+absolute sum at most $2^k$. Thus for each $x$,
+\[
+ R^r=\sum_{k=0}^r b_k(x)P^{k+x},\qquad
+ \sum_{k=0}^r |b_k(x)|\le F_r=8\cdot 8^r\ee^{\pi r/\eta}.
+\]
+It follows from~\eqref{eq:path} that
+$\sum_{k=0}^r |(P^{k+x})_{lu}|^2\ge d_b^{2r}/F_r^2$.
+Integrate in $x$ and restrict~\eqref{eq:mag} to
+$[0,\eta(r+1)]$ to obtain the explicit lower bound
+\begin{equation}
+ \cord(l:u\mid B)
+ \ge \frac{\pi p\,\lambda_{\min}(R)\,\eta\,d_b^{2r}}
+            {2 F_r^2\sinh^2(\pi\eta(r+1))}.
+ \label{eq:lower}
+\end{equation}
+At fixed $b$ the right side is bounded below by an exponential
+in $-r$ independent of the volume. At small $b$ we have
+$\eta=1$, $L=\ee^{O(b)}$ and $d_b\ge c b$. Continuity of the
+entropy in a fixed dimension permits local limits. This proves
+Theorem~\ref{thm:xxx}.
+
+The numerical constants in~\eqref{eq:lower} are conservative.
+In an open chain, combining it with either of the cited general
+Markov bounds rules out both exact independence and decay faster
+than exponential at fixed $b$. The lower bound on a ring does
+not imply an upper bound in the length of just one of its two
+routes.

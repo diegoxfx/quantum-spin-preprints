@@ -1,0 +1,95 @@
+\section{A rational certificate}
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+It suffices to exclude a limiting probability $p=0.3003$.
+A larger limit would give this one by discarding a fixed fraction
+of answers independently. Take $h_0=6.212$, $K_0=0.7840$ and the
+16 intervals of equal width $0.028125$ starting at $r_0=0.55$.
+For each interval with midpoint $m_0$ set
+\[
+ b=\min\{0.71,\ 0.698-0.44(m_0-0.8)\},\qquad
+ f(r)=\frac{1-m_0}{m_0}-\frac{r-m_0}{m_0^2},
+\]
+except that $f(r)=1-r$ on the last interval. The affine functions
+are nonnegative on their intervals and lie below $(1-r)/r$ by
+convexity. Use the following data for $t,e$. All decimal inputs
+are rational.
+\begin{table}[htbp]
+\centering
+\caption{The two columns after the index are in units of $10^{-6}$.
+Interval $i$ starts at $0.55+0.028125 i$.}\label{tab:params}
+\makeatletter\def\readtable{\@@input table.tex }\makeatother
+\begin{tabular}{rrr}\toprule
+$i$&$t$&$e$\\\midrule
+\readtable
+\bottomrule\end{tabular}
+\end{table}
+
+The script \texttt{check\_bound.py} reads Table~\ref{tab:params}
+and checks the constants in \eqref{eq:constants}, the sign of
+$\xi$, \eqref{eq:env} and the contradiction in \eqref{eq:finish}
+using rational arithmetic. For the last inequality of
+\eqref{eq:constants}, split $[0,1]$ into 128 equal intervals.
+On each evaluate the cubic difference at the four equally spaced
+points including endpoints, obtaining $X,Y,Z,T$. Its cubic Bernstein
+coefficients are
+\[
+ X,\quad (18Y-9Z-5X+2T)/6,\quad (18Z-9Y-5T+2X)/6,\quad T.
+\]
+They are positive. For a square root use
+$\sqrt{x}_-=\lfloor 10^{12}\sqrt{x}\rfloor/10^{12}$
+by integer square root and $\sqrt{x}_+=\sqrt{x}_-+10^{-12}$.
+
+To check \eqref{eq:env}, divide each interval into sixteen equal
+subintervals $[l,h]$. Lower bound $\beta(R)$ and
+$G(R)=\mu(R)(1-R)$ by their chords, rounding down endpoint square
+roots. Indeed $G$ is the minimum of
+$\tfrac32 R\sqrt{(1-R)/(1+R)}$ and $2(1-R)$, both concave.
+The second derivative of the former has the sign of $R-2$.
+Let the lower chords be $\underline\beta,\underline G$.
+Use a lower bound $d_*$ on $d_R$ from \eqref{eq:delta} at $l$,
+rounding its square root up. It lies in $[0,1]$. Put
+\[
+ y_0=\frac{(l+h)/2-0.134}{1-0.134},\qquad
+ a_0=-\frac{d_* y_0^2}{(2-d_*y_0)^2},\qquad
+ a_1=\frac{2}{(2-d_*y_0)^2}.
+\]
+The tangent to $y/(2-d_*y)$ at $y_0$ is $a_0+a_1 y$. By convexity
+on $[0,1]$ and monotonicity in $d_*$, \eqref{eq:rec} is at least
+\[
+ \underline\beta(R)(1-z)^2+
+ \underline G(R)(1-z)[a_0(1-z)+a_1(R-z)].
+\]
+For $z\le R$ and $z<1$ apply the tangent at $(R-z)/(1-z)$.
+If the bracket is negative, use the nonnegative extra term in
+\eqref{eq:rec}. This also covers $z>R$ and $z=1$.
+
+After the substitution, temporarily omit $-16\lambda C_4 z^4$
+from the margin over $K_0$ in \eqref{eq:env}. The resulting
+expression is quadratic in each of $R,z$ separately. For fixed $z$
+let $A,M,B$ be the values at the left endpoint, midpoint and right
+endpoint in $R$. The quadratic Bernstein coefficients are
+$A,2M-(A+B)/2,B$. Every value in $R$ is a convex combination of
+these three. Recover each coefficient as a quadratic in $z$ by
+evaluating at $0,1,-1$. Restore the omitted quartic in each.
+On each of 32 equal intervals $[u,v]$ in $z$, use
+\[
+ z^4\le (u^2+v^2)z^2-u^2v^2,
+\]
+which follows from $(v^2-z^2)(z^2-u^2)\ge0$. This yields a
+quadratic lower bound. Check both endpoints and any interior
+minimum. All $16\cdot16\cdot3\cdot32=24\,576$ minima exceed $0.000265$.
+
+Finally, \eqref{eq:qmin} gives $Q\ge Q_0(p)$ independently of the
+posterior process. At $Q=Q_0(p)$ the left side of \eqref{eq:finish}
+is less than $0.012532$, while the right side exceeds $0.012560$.
+The right side is affine in $Q$. Its slope exceeds the largest
+possible slope of the left side,
+$\xi(1-p)^2/Q_0(p)^2+\lambda C_4$, by more than $0.000141$.
+This contradicts \eqref{eq:finish} throughout the permitted range.
+\end{proof}
+
+\deephead{Scope}
+The finite checks cover the continuum of level and terminal
+parameters. They impose no restriction on the local instruments
+or common upper bound on the number of rounds. The argument leaves
+open whether a local protocol can improve on $1/4$.

@@ -1,0 +1,48 @@
+\section{The exact separable value}\label{sec:sep}
+For a product refinement of a complete separable instrument,
+integrate with respect to the reference law of the maximally
+mixed input as above. In particular,
+\[
+ \E\left[(A^\dagger A)\otimes(B^\dagger B)\otimes
+ (C^\dagger C)\otimes(D^\dagger D)\right]=I.
+\]
+Every multilinear functional of the four effects therefore has
+expectation equal to its value at the four identities.
+Let $G_C$ denote the bottom block at $C$ corresponding to $G$
+at $A$ in \eqref{eq:schur}. Write $\mathcal S$ for positive
+exact answers. On $\mathcal S$, Lemma~\ref{lem:line} gives
+\[
+ (2+\lambda)h\le m\Tr U,\qquad
+ m(\Tr U)^2=\ell_B\ell_D\Tr(XY_0)
+ \le\ell_B\ell_D\Tr(GG_C).
+\]
+The inequality uses $0\preceq X\preceq G$, $0\preceq Y_0\preceq G_C$
+and positivity of the trace pairing. By Cauchy--Schwarz,
+\[
+ (2+\lambda)p_{\rm sep}\le
+ \sqrt{\E m\ \E[\ell_B\ell_D\Tr(GG_C)]}=\sqrt2 .
+\]
+Here and below an inequality derived for every admissible strategy
+also applies to its supremum.
+
+For attainment use $D_\zeta=\diag(1,\sqrt2 P_\zeta)$ at $A,C$
+and identity at $B,D$. The success effects at $AC$ are
+$\tfrac14D_\zeta\otimes D_\zeta$ for $\zeta\in\{1,-1,i,-i\}$.
+Each produces the desired pairs after corrections by the two-row
+construction in Lemma~\ref{lem:realise}. The four contributions
+sum to $\sqrt2/(2+\lambda)$. It remains to check that the other
+outcomes can be separable. Split each qutrit into its first
+coordinate and its last two. In the first--first block the
+remainder is zero, and in each mixed block it is
+$(1-\sqrt2/2)I$. In the last--last block, with a uniform phase
+average over the four choices, it equals
+\[
+ I\otimes I-2\E_\zeta(P_\zeta\otimes P_\zeta)
+      =2\E_\zeta(P_\zeta\otimes P_{-\zeta}) .
+\]
+All three nonzero remainders are sums of product effects, so the
+instrument can be completed by separable abstentions. The joint choice
+of direction is essential to this construction. For example,
+$\E_\zeta D_\zeta\preceq I$ by itself would allow one local
+split, but the other site would then have to realize an effect
+of norm $\sqrt2$ at a known direction.

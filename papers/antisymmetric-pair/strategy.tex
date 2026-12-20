@@ -1,0 +1,96 @@
+\section{Longer protocols and certified lower bounds}\label{sec:strategy}
+We describe two finite diagonal protocols. Write $(x,y;u,v)$
+for the current diagonals, first pair active. One may exchange
+the parties, swap both axes together or rescale all resources
+and payments by the same positive constant.
+
+\subsection{Eight moves}
+Fix $a=56754/100000$. A strategy of value $B$ from $(1,1;1,a)$
+gives value $4B/(3+a)$ at the root with at most two extra moves.
+Indeed the first matrix chooses $(1,a),(a,1),(r,r)$ with weights
+$1/(3+a),1/(3+a),(1+a)/(3+a)$ where $r=2/(1+a)$.
+The mean is $I$. In the last branch the other party chooses
+$r(1,a)$ or $r(a,1)$ equally. The first two branches are now
+copies of the prescribed start up to symmetry, and the last
+is a rescaled copy.
+
+Beginning at row one, at each listed row $i$ choose
+$(Ax/P,By/P)$ with probability $P$ and
+$((1-A)x/(1-P),(1-B)y/(1-P))$ otherwise. Here the letter $B$
+within the table is a split coefficient. Swap the parties and
+continue at row $2i$ or $2i+1$, respectively. The last three
+entries of every group are given in units of $10^{-5}$.
+\[
+\begin{array}{rrrr@{\qquad}rrrr}
+\toprule
+ i&A&B&P&i&A&B&P\\
+\midrule
+ 1&43057&27483&52004&6&72607&86776&68069\\
+ 2&52417&19879&63256&7&8319&27649&36835\\
+ 3&77250&33034&66756&12&87628&0&80130\\
+ 4&30809&62103&26372&14&35029&68681&73475\\
+ 5&6849&61955&29589&15&33804&91625&69833\\
+\bottomrule
+\end{array}
+\]
+At an unlisted row choose the better direct axis or the best
+of the four orientations of the following rule. For $x>u>0$,
+$v>0$ take the largest multiple $p$ of $10^{-5}$ in $[0,1]$
+satisfying
+\[
+                       (x-u)(y-pv)\ge p^2uv .
+\]
+For $p=0$ pay $u$. Otherwise choose $(u,0)$ with probability
+$1-p$ and $H=((x-(1-p)u)/p,y/p)$ with probability $p$.
+Pay $u$ in the first case. In the second, $u/H_1+v/H_2\le1$
+by the test. Split the other matrix to $(H_1,0),(0,H_2)$
+with probabilities $u/H_1,v/H_2$ and zero otherwise, paying
+the chosen coordinate. This rule yields $u+pv$ in at most two
+moves. There are at most four listed splits on a path. Exact
+evaluation by \texttt{check\_short.py} gives
+\[
+  \game_8\ge\frac{40161632312511898043501901}
+                   {29729500000000000000000000}>1.35090 .
+\]
+
+\subsection{A table of three-point splits}
+The longer strategy is encoded by the $30259$ rows of
+\texttt{triangles.txt}. Read its first line $n=84$ and set
+$W=2n+1$, $X_j=\min(j/n,1)$, $Y_j=X_{2n-j}$ for $0\le j<W$.
+Set $S_i=1+(i-n)/n$ if $i\ge n$ and $S_i=1/S_{2n-i}$ otherwise.
+A row $(i,j,k,a,b,c)$ represents the state
+\[
+                 (S_i X_j,S_iY_j;X_k,Y_k).
+\]
+The root is $(n,n,n)$. An index $hW+l$ denotes $S_h(X_l,Y_l)$
+and $W^2$ denotes the origin. The active party draws the three
+points encoded by $a,b,c$ with barycentric probabilities. The
+verifier determines them by rational determinants and tests
+nonnegativity and both mean equations.
+
+For a child $(h,l,k)$ swap axes when $k<n$, replacing $l,k$
+by $2n-l,2n-k$. Use the resulting row if available.
+Else try exchanging the parties, giving row $(2n-h,k,l)$
+up to the same canonical axis swap and an overall scale $S_h$.
+The origin yields zero. If neither row is present, use the
+following one-move payment. Order the axes so $u\ge v$.
+For $u>0$ let $s=\min(x,u)$, $t=\min(y,v(1-s/u))$.
+Split the active matrix to $(u,0),(0,v)$ with probabilities
+$s/u,t/v$ and zero otherwise, omitting any $0/0$. This yields
+$s+t$. For $u=0$ pay zero. Use the better of the two active
+parties.
+
+Initialize all rows to this one-move payment rounded down in
+units of $10^{-12}$. Simultaneously update each row with the
+larger of its previous value and the expected payment of its
+split using the preceding table, again rounding down. The
+$k$th update thus certifies a realizable lower bound in at
+most $k+1$ moves by induction. The file \texttt{check\_long.py}
+verifies
+\[
+       \game_{126}\ge1.355004416245,\qquad
+       \game_{151}\ge1.355004437477 .
+\]
+Both numbers are exact rational lower bounds. This argument
+requires neither convergence of the updates nor optimality of
+the supplied splits.

@@ -1,0 +1,132 @@
+\section{Exact two-laboratory cost}\label{sec:cost}
+
+For a bipartite vector space set
+\[
+ \limb_R=\co\{S:\norm S_2\le1,\ \SR(S)\le R\},
+ \qquad R=2^{C+2Q}.
+\]
+This compact convex set is the unit ball of the spectral
+$R$-support norm under matricization. We use it on the data
+spaces for reset and on the two environment spaces in general.
+
+\begin{theorem}\label{thm:reset}
+With $C$ bits and $Q$ qubits available between two laboratories,
+the optimal diamond error for $\er_T$ over \emph{all}
+distributed simulators in the model of Section~\ref{sec:mot} is
+\begin{equation}
+ \boxed{\quad\inf_\Phi\norm{\Phi-\er_T}_\diam
+     =\dist_2(T,\limb_R).\quad}
+ \label{eq:distance}
+\end{equation}
+One-way communication suffices. At $\norm T=1$ exact implementation
+is possible precisely when $\SR(T)\le R$.
+\end{theorem}
+
+The key to achievability is that the active environment is
+available \emph{locally} before it is discarded. A quantum message
+can both redistribute it on one path and prepare a matching
+environment on the other.
+
+\begin{lemma}\label{lem:ach}
+For any two local data channels, every $w\in\limb_R$ can be
+implemented in~\eqref{eq:channel} using one message of $C$
+classical bits and $Q$ qubits from the first site to the second.
+\end{lemma}
+\begin{proof}
+Public mixing and a random sign on one flag reduce the problem
+to a unit vector of Schmidt rank at most $R$. Put $D=2^Q$ and
+group its Schmidt expansion into at most $2^C$ groups, each with
+at most $D^2$ summands. In local orthonormal environment bases
+write
+\[
+ w=\sum_a\sqrt{p_a}
+    \sum_{i,j=1}^D c_{aij}\ket{aij}_A\ket{aij}_B,\qquad
+ c_{aij}\ge0,\qquad\sum_{ij}c_{aij}^2=1,\qquad\sum_a p_a=1 .
+\]
+Omit empty groups. Indices of zero coefficients can be padded
+in unused local dimensions. Write $s_{ai}^2=\sum_j c_{aij}^2$.
+
+Each laboratory first applies its local isometry $V_i$ on flag
+one and leaves its data intact on flag zero. Subsequent processing
+only uses the environments and is controlled by the local flags.
+The first laboratory performs the following operations.
+\begin{itemize}
+\item On flag one, read the group $a$ of the environment,
+retain $i$ and send $j$ as a $D$-level quantum system. On a
+basis vector with label $aij$ this is the partial isometry
+$\ket{aij}\mapsto\ket i\ket j$. For each group the complement
+of the used support can be accommodated in a separate retained
+subspace, assigning any remaining basis vectors to the first group.
+\item On flag zero use amplitudes $\sqrt{p_a}$ for the same
+classical label and prepare $\sum_i s_{ai}\ket i\ket i$,
+retaining the first register and sending the second.
+\end{itemize}
+More precisely, the two actions for each $a$ are the two blocks
+of a \emph{single} local instrument operator with label $a$.
+Thus reading and transmitting $a$ creates no additional record
+of which path was used.
+
+Upon receiving $a$ and the quantum system, the second site
+uses an isometry on flag one sending the orthonormal row vectors
+\[
+ \sum_j(c_{aij}/s_{ai})\ket j\ket{aij}_B
+        \longmapsto\ket i,\qquad s_{ai}>0,
+\]
+to orthogonal output labels. Extend isometrically using further
+output dimensions. On flag zero the received basis vector
+$\ket i$ is embedded in the same output space as $\ket i$.
+
+For clarity, let $L_a$ be the resulting map on the two active
+environments, after fixing the classical label, and let
+$b_a=\sqrt{p_a}\sum_i s_{ai}\ket i\ket i$ be the bypass vector.
+The row identities give
+\[
+ \sum_a L_a^\dagger L_a=I,\qquad
+ \sum_a\norm{b_a}^2=1,\qquad \sum_a L_a^\dagger b_a=w .
+\]
+The last equality includes the zero components on all unused
+basis pairs. After tracing out the environments the cross term
+is exactly $A_w X$. On any fixed string of flags the processing
+of environments is trace preserving, so the diagonal data
+channels are unchanged. The phase average in
+Section~\ref{sec:model} completes the extension.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reset}]
+By Lemma~\ref{lem:rank} and~\eqref{eq:univ} every competing
+channel has $v_\Phi\in\limb_R$ after public averaging. Conversely
+choose a nearest point $S$ and implement $\er_S$ by
+Lemma~\ref{lem:ach}. Its error is the Euclidean distance.
+Strict convexity of the Hilbert unit ball forces any unit vector
+in $\limb_R$ to have Schmidt rank at most $R$.
+\end{proof}
+
+\begin{cor}\label{cor:extreme}
+Suppose the two data channels are extreme points of their
+respective sets of channels. Require the two uniform diagonal
+paths to be correct. The exact set of achievable $w$ is $\limb_R$.
+The minimum diamond error relative to $\cc_w$ subject to this
+diagonal constraint is
+$\min_{z\in\limb_R}\norm{A_w-A_z}_{\op}$.
+\end{cor}
+\begin{proof}
+The product is extreme. Indeed the extremality criterion is
+linear independence of the products $L_i^\dagger L_j$ for a
+minimal Kraus family, and independence tensorizes. To recall the
+criterion, a nontrivial convex splitting gives a nonzero Hermitian
+perturbation of the Choi coefficient matrix on its support with
+zero change of input marginal. Conversely any such perturbation
+can be added and subtracted at small scale. This is exactly a
+Hermitian dependence among the products, and any dependence
+yields a Hermitian one by taking real or imaginary Hermitian parts.
+
+Thus at almost every public seed the two required diagonal paths
+are fixed, including their flags. By Lemma~\ref{lem:global} the
+cross term has an environment vector of norm at most one. Apply
+the wire expansion of Lemma~\ref{lem:rank} to the cross term
+with data input $I$. This gives operator Schmidt rank at most $R$
+for $A_z$ at that seed. The independent local Kraus families
+have local dual bases on their spans, so $\SR(z)\le R$. Average
+and use Lemmas~\ref{lem:global} and~\ref{lem:ach}, restricting to
+the uniform paths for the lower bound.
+\end{proof}

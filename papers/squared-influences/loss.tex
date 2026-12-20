@@ -1,0 +1,104 @@
+\section{A quadratic estimate with a quantum conditioning system}
+\label{sec:loss}
+Let $P$ be a state on $UV$ and $\cN=\Tr_U$.
+For Hermitian $H$ with $P+H\ge0$ and $\supp H\subseteq\supp P$,
+put
+\[
+ \delta_P(H)=D(P+H\Vert P)-D(\cN(P+H)\Vert\cN P).
+\]
+We use $D(X\Vert Y)=\Tr X(\log X-\log Y)-\Tr X+\Tr Y$,
+including for unnormalized positive operators. Supports are
+restricted as needed. For a classical label $Z$ with blocks
+$\nu_z(P+H_z)$ on $UV$, $\sum_z\nu_z=1$,
+$\sum_z\nu_z H_z=0$, direct expansion gives
+\begin{equation}
+ \cI(U:Z\mid V)=\sum_z\nu_z\delta_P(H_z).
+ \label{eq:labels}
+\end{equation}
+In particular the positive reference probabilities $\nu_z$
+need not be the actual label probabilities.
+
+\begin{lemma}\label{lem:hessian}
+There is a positive semidefinite quadratic form $Q_P$ on the
+Hermitian matrices supported on $P$ with the following
+properties. If $-\eta P\le H\le\eta P$ for $\eta<1$, then
+\begin{equation}
+ \frac{Q_P(H)}{1+\eta}\le\delta_P(H)
+                \le\frac{Q_P(H)}{1-\eta}.
+ \label{eq:quad}
+\end{equation}
+If $-P\le H\le P$, then
+$(\delta_P(H)+\delta_P(-H))/2\ge Q_P(H)$.
+\end{lemma}
+\begin{proof}
+We use Frenkel's integral formula \cite{fr}, in the
+positive-part form of \cite[Theorem 1]{yg} with the
+linear trace correction in our definition:
+\begin{equation}
+ D(X\Vert Y)=\int_1^\infty\Tr(X-uY)_+\frac{\dd u}{u}
+          +\int_0^1\Tr(uY-X)_+\frac{\dd u}{u}.
+ \label{eq:frenkel}
+\end{equation}
+For completeness, the common-shift argument of \cite{yg}
+starts with $C_s=(Y+sI)^{-1/2}(X+sI)(Y+sI)^{-1/2}$.
+Then $D(X\Vert Y)=\int_0^\infty\Tr(C_s-I-\log C_s)\dd s$.
+For positive definite inputs this follows by differentiating
+$\Tr[(X+sI)(\log(Y+sI)-\log(X+sI))]$, whose limit at
+infinity is $\Tr(Y-X)$. Integrate the scalar derivative
+$1-1/u$ on either side of one in the eigenvalues of $C_s$.
+For $u>1$ the number above $u$ is the number of eigenvalues
+of $X-uY$ above $(u-1)s$ by congruence. For $u<1$ count
+those of $uY-X$ above $(1-u)s$. Integrating in $s$ proves
+\eqref{eq:frenkel}, also by a limit on fixed supports.
+
+Set $b(W)=\Tr W_+-\Tr(\cN W)_+\ge0$ by the variational
+formula for the positive part. Since traces agree,
+$b(W)=b(-W)$. Substitute $X=P+tH$, $Y=P$ into
+\eqref{eq:frenkel} and subtract its image. Changing variables
+$u=1+t v$ gives for both signs of $t$ with $|t|\eta<1$
+\begin{equation}
+ \delta_P(tH)=t^2\int_{-\eta}^{\eta}
+                \frac{b(H-vP)}{1+t v}\,\dd v .
+ \label{eq:direction}
+\end{equation}
+The integrand numerator vanishes outside that interval
+because the matrix is then semidefinite. The coefficient
+of $t^2$ at zero is half the second derivative of
+$\Tr P\log P-\Tr(\cN P)\log(\cN P)$ along $H$.
+It is a quadratic form, as the functions are smooth in
+the fixed support spaces. It is nonnegative by the integral.
+Bounding the denominator gives~\eqref{eq:quad}.
+For the last assertion average at $\pm t$ and use
+$(1-t^2 v^2)^{-1}\ge1$ before letting $t$ increase to one.
+\end{proof}
+
+\begin{lemma}[Weak resampling]\label{lem:weak}
+Let $S$ be a classical string, correlated arbitrarily with
+quantum $U,V$. From $S$ alone generate a label $Z$ by
+\[
+ p(z\mid s)=\nu_z\left(1+\sum_D f_{zD}(s_D)\right),\qquad
+ |f_{zD}|\le b_D,\qquad \sum_D b_D\le\eta<1.
+\]
+Here $D$ indexes subsets of the string, possibly empty, and
+$\nu$ is a reference probability law. Then
+\begin{equation}
+ \sqrt{\cI(U:Z\mid V)}
+ \le\frac1{\sqrt{1-\eta}}
+        \sum_D b_D\sqrt{\cI(U:S_D\mid V)} .
+ \label{eq:weak}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $P=\mathbb E_s P_s$ for the state of $UV$ and
+$H_{zD}=\mathbb E_s f_{zD}(s_D)P_s$. In~\eqref{eq:labels}
+use $H_z=\sum_D H_{zD}$. For $b_D>0$ generate a test bit from
+$S_D$ with probabilities $(1\pm f_{zD}/b_D)/2$.
+By data processing, \eqref{eq:labels} for this bit and the
+symmetric estimate in Lemma~\ref{lem:hessian},
+\[
+ \cI(U:S_D\mid V)\ \ge\ Q_P(H_{zD})/b_D^2 .
+\]
+Now $\sqrt{Q_P}$ is a seminorm. Use its triangle inequality
+before the upper bound in~\eqref{eq:quad} is averaged over
+$z$. Zero coefficients can be omitted.
+\end{proof}

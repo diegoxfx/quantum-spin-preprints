@@ -1,0 +1,122 @@
+\section{A distance-uniform upper bound at high temperature}
+\label{sec:upper}
+
+This section allows arbitrary nearest-neighbor terms on an open
+path. Divide the Hamiltonian by the norm bound $J$ and keep $b=\beta J$.
+Write $j_0\le1$ for a common norm bound in these units, taking
+$j_0=3/4$ for XXX. For an operator on any window set
+$\tn X=(\Tr X^\dagger X/\Tr I)^{1/2}$. Adding identity factors
+does not change this norm.
+
+\subsection{Comparison at a cut}
+Suppose $H_0$ deletes at most two bonds of $H$, on a path or
+a ring. Then
+\begin{equation}
+ L^{-1}\ee^{-bH_0}\le \ee^{-bH}\le L\ee^{-bH_0},\qquad
+ \log L=4j_0\int_0^{b/2}\exp(2q+2q\ee^q)\,\dd u,
+ \quad q=2j_0 u .
+ \label{eq:compare}
+\end{equation}
+Here and below a missing bond may have strength zero.
+For an operator $O$ initially supported in an interval of length
+$m$, expand $\ee^{uH_0} O\ee^{-uH_0}$ in repeated commutators.
+Among the words of length $n$ with $k$ extensions of the support
+interval, their number is at most
+$\binom nk 2^k(m+k)^{n-k}$. Indeed a bond must meet the current
+interval and at most two bonds can extend it. Summation of
+$q^n/n!$ times this count gives the norm bound
+$\norm O\exp(mq+2q\ee^q)$, also for the sum of norms.
+Use the differential equation for $\ee^{uH_0}\ee^{-uH}$
+and its inverse. The generator is the sum of the conjugated
+deleted bonds up to sign. At $u=b/2$ both norms are at most
+$\sqrt L$. Multiplying the first matrix by its adjoint and using
+congruence proves~\eqref{eq:compare}.
+
+In particular, for a Gibbs state $\rho$ of either Hamiltonian and
+$X$ supported on a window of at most $2n$ sites, for $0<b\le1$,
+\begin{equation}
+ \norm{X\sqrt\rho}_{\hs},\ \norm{\sqrt\rho X}_{\hs}
+ \ \le\ \ee^{Cbn}\tn X.
+ \label{eq:localweight}
+\end{equation}
+To see this, isolate the window by deleting its boundary bonds.
+The normalized comparison costs at most $L^2$ in the order of
+positive matrices, with $\log L=O(b)$ on this range. The isolated
+Hamiltonian has norm at most $2n j_0$, so its Gibbs state is
+bounded above by $\ee^{4bnj_0}$ times the maximally mixed state.
+Constants $C$ below may increase from line to line.
+
+\subsection{Propagation in normalized Hilbert--Schmidt norm}
+
+Enlarge $A,C$ to the ends of the path, which can only increase
+$\cord$. Delete the bond $V$ between $A$ and its right neighbor
+to form $H_0$. Use $\sigma=\ee^{-bH_0}/Z_0$ and
+$\rho=\ee^{-bH}/Z$. Write $\gamma=Z/Z_0$, so
+$|\log\gamma|\le b j_0$ by interpolation of the log partition
+function. Use the trial matrices
+\[
+ M=\gamma\ee^{-b(H_0)_{AB}},\qquad N=\ee^{bH_{AB}},
+\]
+where subscripts retain internal bonds. For $W(z)=\ee^{-bzH_0}
+\ee^{bzH}$ this gives $D_z=\gamma^z(W(z)-W_{AB}(z))$.
+By~\eqref{eq:delta} the loss in Lemma~\ref{lem:loss} dominates
+$\cord$.
+
+Let $u_*$ bound the normalized Hilbert--Schmidt operator norm of
+the map $X\mapsto[h_j,X\otimes I]$ from an old endpoint to
+the enlarged interval, in both orientations. We use $u_*=2$
+in general and $u_*=1/\sqrt{2}$ in XXX. Indeed the
+identity maps to zero and the three endpoint Pauli matrices
+map to orthogonal sums of two Pauli products with coefficient
+moduli $1/2$. Preceding tensor factors are spectators.
+
+Restrict $W$ to the nearest $l$ sites on the left of the cut
+and $m$ on the right, extending by identities, and write $W_{l,m}$.
+Cap both counts at the physical endpoints and set
+$W_{l,0}=W_{0,m}=I$. For $1\le m\le n$, $l\le n$,
+\begin{equation}
+ \tn{W_{l,m}(z)-W_{l,m-1}(z)}
+ \le \ee^{4bn|\Real z|}\tn V\,
+       \frac{(b|z|)^m}{m!}u_*^{m-1}.
+ \label{eq:advance}
+\end{equation}
+The reflected estimate also holds. The generator
+$T_{l,m}=\RR_{H_{l,m}}-\LL_{(H_0)_{l,m}}$ is self-adjoint
+in normalized Hilbert--Schmidt space with norm at most $4n$.
+Along $sz$, $0\le s\le1$, the difference solves a linear
+equation with propagator $\exp((s-v)bzT_{l,m})$ and forcing
+$bz(T_{l,m}-T_{l,m-1})W_{l,m-1}(vz)$.
+For $m=1$ the generator difference on the identity is $V$
+or zero. At each later extension it is, up to sign, a commutator
+with the new edge. It kills $W_{l,m-2}$, so only the previous
+difference is needed. Its input is trivial on the new site.
+Iteration gives~\eqref{eq:advance} by simplex integration,
+since all the time increments add to at most one.
+
+Compare $W_{r,r}$ with $W_{r,r-1}$ first. Telescope to $W$ and
+$W_{AB}$ using $W_{n,n}$ and $W_{n,r-1}$ respectively. Each
+step with $n>r$ uses at most three single-side increments of
+order $n$. Since the increments are local, \eqref{eq:localweight}
+and~\eqref{eq:advance} give for $|\Real z|\le1/2$
+\[
+ \max\{\norm{D_z\sqrt\rho}_{\hs},\norm{\sqrt\sigma D_z}_{\hs}\}
+ \le C\sum_{n\ge r}\ee^{Cbn}\frac{(u_*b|z|)^n}{n!}.
+\]
+Apply the triangle inequality in the weighted $L^2$ spaces of
+Lemma~\ref{lem:loss}. With $K_n$ as in
+Theorem~\ref{thm:coeff},
+\[
+ \sqrt{\cord}\le C\sum_{n\ge r}\ee^{Cbn}(u_*b)^n\sqrt{K_n}.
+\]
+Using $\sqrt{K_n}\le C n^{-1/4}\pi^{-n}$, proved in
+Section~\ref{sec:coeff}, and summing the geometric majorant proves
+for sufficiently small absolute $b$,
+\begin{equation}
+ \cord(A:C\mid B)\le C r^{-1/2}
+      \left(\frac{u_* b\,\ee^{Cb}}{\pi}\right)^{2r}.
+ \label{eq:sharpupper}
+\end{equation}
+This proves the upper bound in~\eqref{eq:high}. For XXX the
+upper exponential base agrees to first order in $b$ with the
+large-$r$ base of the leading Taylor coefficient. This observation
+alone does not identify the exact base at fixed $b$.

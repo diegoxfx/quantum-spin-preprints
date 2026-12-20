@@ -1,0 +1,142 @@
+\section{From the leaves to an analytic bound}\label{sec:ends}
+We use $P,P',C$ without regularization when stating terminal limits.
+Let $B_i$ project onto the span of $m_i$ and the columns of $V_i$
+on the edge, and write $R_i=B_i-\Pi_i$. In a regularized frame
+$W_i^{-1}r_i=r_i$ and $R_i m_i$ has norm $\sqrt{T_i}$. Thus
+\begin{equation}\label{eq:R}
+ (I_i+\Im c)^2/T_i\le\norm{(R_i\otimes P_j)n}^2,\qquad j\ne i,
+\end{equation}
+with the factors put in edge order. This follows by taking the
+imaginary part of the inner product with $(R_i m_i)\otimes m_j$.
+In \eqref{eq:phase} choose $u=-\Im c$ for an upper bound on $\Gamma$.
+For a lower bound, $M$ has one negative eigenvalue of modulus at most
+one since the larger eigenvalue of $-M^{-1}$ is at least one.
+Also $|I_i|\le\norm{z_i}_i$. These facts, the projection formulas and
+\eqref{eq:bilinear} bound the absolute values of $PD,PD_1$ by a
+constant depending only on $b$ times $P+P'$ at the same regularization.
+These weights are uniformly bounded since each local effect has trace
+four.
+
+\subsection{Answers and abstentions}
+\deephead{Positive answers}
+All local flag blocks are invertible on their two-dimensional images.
+Lemma~\ref{lem:leaf} gives
+\[
+ P=P',\qquad T_e=T_f=T=2h/P,\qquad c=T/2-1,\qquad z_i=-r_i .
+\]
+Indeed the inner product of a one-edge variation with $Y$ vanishes,
+as it is proportional to the trace of the inserted Pauli. Also
+$m+n=\sqrt T\,Y$. To compute $V$, denote the unit pair matrices of
+$m$ by $L_e,L_f$. The latter is proportional to $L_e^{-\top}$ and
+$\Tr(L_e^\top L_f)=\sqrt T$. The unit matrix vector $\overline{L_f}$
+spans $R_e$, by orthogonality to all traceless variations. The same
+statement holds with the two edges exchanged. In either matching
+order $Y$ has matrix $I_4/2$. Contracting $Y$ on the first edge
+with the bra of $\overline{L_f}$ gives $m_f/2$, while contracting
+$m$ gives $\sqrt T\,m_f$. Thus the squared norms of the two
+individual residual projections of $n$ are $T/4$ and that of their
+product is $T^2/4$. Inclusion and exclusion give
+$V=1-T/2+T^2/4$, so $V-|c|^2=T/2$. The Gram inverses are regular
+at this limit. For $A_b=2b^2+4b+1$ in this section,
+\begin{equation}\label{eq:success}
+ PD(b)\longrightarrow A_b(P-2h)+h/4,\qquad
+ PD_1(b)\longrightarrow A_b(P-2h).
+\end{equation}
+
+\deephead{Rank-one failures with $P>0$}
+At the limit $n=c m$, both pairs of $m$ have rank one, and
+$\rho_i\to1$. The same holds on a zero-weight answer with $P>0$,
+where $n=-m$ since a nonzero product across both matching cuts must
+factor across all four sites. In regularized coordinates
+$\norm{n-cm}\to0$. Projection gives
+$U_i(0)\to|c|^2$, $U_i(b)\to |b-c|^2$, $V\to|c|^2$.
+Also $z_i^\top z_i\to c^2$ by \eqref{eq:bilinear}.
+By \eqref{eq:R}, the positive terms in \eqref{eq:phase} at
+$u=-\Im c$ tend to zero. Hence $\limsup\Gamma\le-(\Im c)^2$.
+In fact equality holds in this limit, since the negative eigenvalue
+of $M$ tends to $-1/2$ and $\mathfrak I\to-(\Im c)(1,1)^\top$.
+In particular $\Gamma\to0$ on zero-weight answers.
+Thus \eqref{eq:success} holds on those answers. On failures
+we have
+\begin{align}
+ \limsup PD(b)&\le 2b^2P-4b\Re C+P',\label{eq:failure}\\
+ \limsup PD_1(b)&\le 2b^2P-4b\Re C+P'+(\Im C)^2/P .
+ \label{eq:failure1}
+\end{align}
+
+\deephead{Zero matching weight}
+If $P=0$ originally, an edge $e$ of that matching vanishes.
+The contraction through that edge remains zero under regularization.
+For instance $A_A A_B^\top=0$ gives
+$X_B^\top X_A=B_B^\top(A_A A_B^\top)^\dagger B_A=0$,
+and regularization multiplies each $X_i$ by $1-\eps$.
+Consequently $c=z_f=0$, $z_e^\top z_e=0$ and $I_f=0$.
+Terms involving $b$ tend to zero after multiplication by $P$.
+For $D$ the rest is at most
+\[
+ \tfrac34\norm{(\Pi_e\otimes P_f)n}^2+
+ \tfrac14 V+\norm{(R_e\otimes P_f)n}^2 \le \norm n^2.
+\]
+For $D_1$ replace the first coefficient by one and omit $V$.
+This proves \eqref{eq:failure} and \eqref{eq:failure1} with the
+zero-denominator term set to zero. A zero-weight answer with $P=0$
+has $P'=0$ too.
+
+\subsection{Terminal laws and budgets}
+Take any sequence with $F\to1$ and response probabilities converging
+to $p$, including a sequence approaching $p_{\rm lim}$. The
+trace-normalized two-by-four local terminal maps and the answer bit
+range over a compact space. Pass to a weakly convergent subsequence of
+their reference laws. In the limiting law every failure still has local
+ranks at most one, and almost every positive answer is exact. Indeed the
+expected answered weight orthogonal to $Y$ tends to zero. Furthermore
+$\E P=\E P'=1$, $\E C=0$ and $\E h=p$ without regularization.
+
+At fixed $\eps>0$ the terminal quantities above with their weights are
+continuous in the effects. Pass to the weak limit first, then let
+$\eps\downarrow0$, using the uniform bounds and reverse Fatou for
+upper estimates. Below we denote errors vanishing in this order by
+$o(1)$. Only terminal expectations require convergence. In particular
+we do not assume convergence of hitting times.
+Denote the answer and failure events by $\ans,\fail$. Put
+\begin{equation}\label{eq:Q}
+ L=1-2p,\quad \bar P=(P+P')/2,\quad Q=\E[\evt_{\fail}\bar P],
+ \qquad \Xi=\E\left[\evt_{\fail}\bar P\,\frac{(\Im C)^2}{P P'}\right]
+\end{equation}
+in the limiting unregularized law, taking zero if $PP'=0$.
+Both matching laws give failure mass $Q$ since they coincide on
+answers. In either law $\E_s[\evt_{\ans}\rho^2]=L-Q$,
+where $\rho=1$ on zero-weight answers with $P>0$.
+Combining \eqref{eq:success}--\eqref{eq:failure1} with the linear
+moment identities yields the upper estimates at terminal time $N$
+\begin{align}
+ \E_s D_N(b)&\le B_0(b)+o(1),&
+ B_0(b)&=(2b^2+1)L-4bp+p/4,\label{eq:budget}\\
+ \tfrac12\sum_s\E_s D_{1,N}(b)&\le(2b^2+1)L-4bp+\Xi+o(1).
+ \label{eq:budget1}
+\end{align}
+Here the contribution of $P'$ on failures equals that of $P$ in
+expectation. For the linear term use $\E[\evt_{\fail}\Re C]=1-p-Q$.
+
+As $B_0(b)\ge0$ for every $b$, we have $L>0$. Set $b_*=p/L$.
+Then $0\le L+p/4-2p^2/L$, or $6p^2-15p+4\ge0$. This proves the
+intermediate analytic bound
+\begin{equation}\label{eq:analytic}
+ p\le (15-\sqrt{129})/12=0.3035152756\ldots .
+\end{equation}
+For positive $p$, $0<Q\le L$ since $1-p-Q\ge p$ and $|C|\le\bar P$.
+Positivity and Cauchy--Schwarz give
+\[
+ \Xi\le Q-\frac{(1-p-Q)^2}{Q}=
+ 2(1-p)-\frac{(1-p)^2}{Q}.
+\]
+Combining this with \eqref{eq:budget1} and Lemma~\ref{lem:step} yields
+\begin{equation}\label{eq:qmin}
+ Q\ge Q_0(p)=\frac{(1-p)^2}{2(1-p)+L-2p^2/L}.
+\end{equation}
+For later use, the limiting upper budget for
+$D(b_*)+aD_1(b_*)$, averaged over both matchings, is
+\begin{equation}\label{eq:upper}
+ B(p,Q)=L+p/4-2p^2/L+
+ a\left(L+2(1-p)-(1-p)^2/Q-2p^2/L\right).
+\end{equation}

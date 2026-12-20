@@ -1,0 +1,143 @@
+\section{Curvature control at small eigenvalues}\label{sec:metric}
+Work at a fixed point and a minimizing tuple, in one coordinate
+with the notation of Section~\ref{sec:cov}. Let $\Delta$ be a
+Hermitian direction. For $0<\gamma<1$ put
+\[
+ K_\gamma=-\left.\frac{\dd^2}{\dd h^2}(Y+h\Delta)^\gamma
+                                              \right|_{h=0}.
+\]
+We use both an ordinary trace and a weighted trace. The latter
+will be paid for by the direct penalty in \eqref{eq:S}.
+
+\begin{lemma}\label{lem:curvature}
+Suppose $\eta\le t^4$ and $|R|\le\eta$ on the perturbed domain.
+For every fixed $\epsilon_0>0$,
+\begin{equation}\label{eq:curv}
+  \left|\left.\frac{\dd^2}{\dd h^2}
+       \E R\big(G(Y+h\Delta)G^\dagger\big)\right|_{h=0}\right|
+   \le \epsilon_0\Tr B_\Sigma K_\alpha
+              +C_{\epsilon_0}\frac{\eta}{t^2}\Tr K_\beta .
+\end{equation}
+It suffices for $R$ to be Borel measurable.
+\end{lemma}
+
+\subsection{Differentiating the noise distribution}
+Write $x_i=\lambda_i$ for the eigenvalues of $Y$.
+The Hermitian solution $F(h)$ near $I$ of
+$F(h)YF(h)=Y+h\Delta$ with $F(0)=I$ exists smoothly by the
+implicit function theorem. In an eigenbasis,
+\[
+     L_{ij}=F'(0)_{ij}=\frac{\Delta_{ij}}{x_i+x_j},
+     \qquad T_{ik}=F''(0)_{ik}=-2\frac{(LYL)_{ik}}{x_i+x_k}.
+\]
+Thus the effect under the expectation in \eqref{eq:curv} is
+$(GF(h))Y(GF(h))^\dagger$. In the fixed coordinates
+$\Sigma^{-1/2}\vvec(GF(h)-I)$ the random vector is $P_h w+b_h$,
+where
+\[
+    P_h=\Sigma^{-1/2}\mathcal R_{F(h)}\Sigma^{1/2},
+    \qquad b_h=\Sigma^{-1/2}\vvec(F(h)-I).
+\]
+For the density $\rho$ of $w$, the map
+$(P,b)\mapsto\rho(P^{-1}(\,\cdot-b))/|\det_{\R}P|$
+has bounded first two derivatives into $L^1$ near $(I,0)$.
+Indeed all derivatives there are bounded on a common compact
+support. Consequently the second derivative of the distribution
+at zero has $L^1$ norm at most
+\[
+ C\left[(\norm{P'_0}_{\op}+\norm{b'_0})^2+
+                \norm{P''_0}_{\op}+\norm{b''_0}\right].
+\]
+The integrand in the transformed coordinates is fixed. We may
+truncate it to $[-\eta,\eta]$ off the relevant supports.
+By \eqref{eq:cap} and $\Sigma\preceq tI$, the left side of
+\eqref{eq:curv} is at most
+\begin{equation}\label{eq:law}
+        C\eta\left[\prc(L)+t^{-3/2}\norm L^2+
+                                     t^{-5/4}\norm T\right].
+\end{equation}
+
+\subsection{Two resolvent estimates}
+With $R_s=(Y+sI)^{-1}$ the scalar resolvent integral for a
+fractional power, applied spectrally and differentiated twice, gives
+\begin{equation}\label{eq:resolvent}
+ K_\gamma=\frac{2\sin(\pi\gamma)}{\pi}
+            \int_0^\infty s^\gamma R_s\Delta R_s\Delta R_s\,\dd s
+            \succeq0.
+\end{equation}
+Indeed the integral for $y^\gamma$ uses
+$s^{\gamma-1}y/(y+s)$ and constant $\sin(\pi\gamma)/\pi$.
+All differentiations are local at $Y>0$.
+
+Use the single-row matrices $U_i=e_i e_i^\dagger L$, and set
+\[
+    \theta_{ij}=x_i^{\beta-1}(x_i+x_j),\qquad
+    S_i=\sum_j\theta_{ij}|L_{ij}|^2 .
+\]
+In the trace of \eqref{eq:resolvent}, integrate each term
+$s^\beta|\Delta_{ij}|^2/[(x_i+s)^2(x_j+s)]$ only on
+$[x_i,2x_i]$. This gives
+\begin{equation}\label{eq:scalarMetric}
+        \Tr K_\beta\ge c\sum_i S_i,\qquad
+        S_i\ge x_i^\beta\norm{U_i}^2\ge t^{2\beta}\norm{U_i}^2 .
+\end{equation}
+We also need a bound retaining the direction of a row,
+\begin{equation}\label{eq:rowMetric}
+                   K_\alpha\succeq c x_i^\alpha U_i^\dagger U_i
+                         \qquad\text{for each }i .
+\end{equation}
+For a vector $v$, retain row $i$ of
+$\norm{R_s^{1/2}\Delta R_s v}^2$ in \eqref{eq:resolvent} and
+set $s=x_i r$. On $1\le r\le2$ the resulting lower bound is
+\[
+ c x_i^\alpha\int_1^2 |f_i(r)|^2\,\dd r,\qquad
+ f_i(r)=\sum_j \frac{\Delta_{ij}v_j}{x_j+x_i r}.
+\]
+Multiply $f_i$ by $\prod_j(x_j+x_i r)/(x_j+x_i)$.
+The product of these factors lies between one and $2^d$, equals
+one at $r=1$, and clears the denominators to give a polynomial
+of degree at most $d-1$. Evaluation at one is bounded in the
+$L^2[1,2]$ norm on that finite-dimensional polynomial space.
+Thus the integral dominates $c|f_i(1)|^2=c\norm{U_i v}^2$.
+This proves \eqref{eq:rowMetric} uniformly over repeated or widely
+separated eigenvalues. In particular, writing $u_i=\vvec U_i$,
+\begin{equation}\label{eq:absorb}
+      \Tr B_\Sigma K_\alpha\ge c t x_i^\alpha\norm{\Pi u_i}^2
+\end{equation}
+by \eqref{eq:cap}.
+
+\subsection{Proof of Lemma~\ref{lem:curvature}}
+First,
+\[
+  \frac{2x_j}{x_i+x_k}
+       \le\sqrt{(x_j/x_i)(x_j/x_k)}
+       \le t^{-2\beta}\sqrt{\theta_{ij}\theta_{kj}}.
+\]
+Because $L$ is Hermitian, Cauchy--Schwarz gives
+$|T_{ik}|\le t^{-2\beta}\sqrt{S_i S_k}$.
+Both $\norm T$ and $\norm L^2$ are at most
+$t^{-2\beta}\sum_i S_i$. This controls the last two terms of
+\eqref{eq:law} by $C\eta t^{-2}\Tr K_\beta$.
+
+For the first use $\prc(L)\le d\sum_i\prc(U_i)$.
+For $x=x_i$, $y=x_j$ we have
+\[
+ y^\alpha+y/\sqrt x\le (x^\alpha+\sqrt x)(1+y/x)
+                         \le C x^\beta\theta_{ij}.
+\]
+Here $\alpha=2\beta$ and $x$ is bounded above.
+Hence $\norm{U_i}\sqrt{B_Y(U_i)}\le C S_i$.
+In \eqref{eq:prec} only the projection term still needs control.
+For any $\delta>0$, Young's inequality gives
+\begin{align*}
+ C\eta t^{-9/4}\norm{U_i}\norm{\Pi u_i}
+   &\le \delta t x^\alpha \norm{\Pi u_i}^2
+       +C_\delta\eta^2 t^{-11/2}x^{-\alpha}\norm{U_i}^2\\
+   &\le \delta t x^\alpha \norm{\Pi u_i}^2
+       +C_\delta\eta t^{-2} S_i.
+\end{align*}
+Indeed $\eta t^{-7/2} x^{-\alpha-\beta}\le
+t^{1/2-2\alpha-2\beta}\le1$. Choose $\delta$ sufficiently small
+using \eqref{eq:absorb} and sum over the finitely many rows.
+Together with \eqref{eq:scalarMetric} this proves
+\eqref{eq:curv}. \qedm

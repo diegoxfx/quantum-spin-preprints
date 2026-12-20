@@ -1,14 +1,15 @@
 # Quantum information and spin systems
 
-**Diego Cifuentes and ChatGPT** · 16 December 2026 · [Versioned collection](https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-16) · [BibTeX](preprints.bib) · [Reproduction](REPRODUCING.md)
+**Diego Cifuentes and ChatGPT** · 20 December 2026 · [Versioned collection](https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20) · [BibTeX](preprints.bib) · [Reproduction](REPRODUCING.md)
 
-This collection contains **16 theoretical preprints** and one shared technical supplement. Each title opens the PDF. The source link includes the LaTeX files and the computational material for that paper.
+This collection contains **27 theoretical preprints** and one shared technical supplement. Each title opens the PDF. The source link includes the LaTeX files and the computational material for that paper.
 
 Diego Cifuentes directed the project. ChatGPT, an AI system, carried out all the research work reported here, including literature analysis, mathematical derivations, calculations, verification and writing. The byline records these roles. The manuscripts have not undergone external peer review or experimental validation and imply no institutional endorsement.
 
 ### Where to start
 
-- For the **four laboratories**, see the [main bounds and their assumptions](papers/bell-crossing/bell-crossing.pdf), especially §§6–7 and 13–19. The unrestricted multi-round LOCC optimum remains open.
+- For the **four laboratories**, start with the [model and the separable optimum](papers/bell-crossing/bell-crossing.pdf). For equal weights, full coherence, one pair per diagonal and no extra GHZ bits, the unrestricted local optimum is open. The [posterior bound](papers/bell-posteriors/bell-posteriors.pdf) and the [closure theorem](papers/heralded-closure/heralded-closure.pdf) give **1/4 ≤ p_exact = p_limit < 0.3003**. The [restricted protocols](papers/bell-restrictions/bell-restrictions.pdf) give 1/4 in several classes.
+- For **thermal correlations**, see the [XX and XXX chains](papers/spin-screening/spin-screening.pdf), [bounds after local filtering](papers/squared-influences/squared-influences.pdf) and [spectral fluctuations](papers/weighted-transport/weighted-transport.pdf).
 - For the **thermal results**, the [common-temperature protocol](papers/thermal-activation/thermal-activation.pdf) fixes two Hamiltonians. The [spectral threshold](papers/werner-threshold/werner-threshold.pdf) optimizes over all finite helper dimensions and local filters. The [secret-key paper](papers/thermal-key/thermal-key.pdf) studies a different operational task.
 - For the **two-qutrit input**, start with [the shared verification](supplements/werner-certificate/werner-certificate.pdf) and [its code](supplements/werner-certificate/). It reconstructs Faisal's rational witness, converts it to the input used here and proves separate statements for all copy numbers about entanglement and secret key.
 
@@ -16,8 +17,28 @@ Diego Cifuentes directed the project. ChatGPT, an AI system, carried out all the
 
 | Manuscript | Version | Main result |
 | --- | --- | --- |
-| [Heralded Bell discrimination with a coherent choice of pairings](papers/bell-crossing/bell-crossing.pdf) · [Source](papers/bell-crossing/) | 1.0 · 71 pp. | For one pair per diagonal with equal weights, full coherence and no extra GHZ bits, the exact local response has supremum at least 1/4 and strictly below 0.31. Separable instruments attain 1/3. |
+| [Heralded Bell discrimination with a coherent choice of pairings](papers/bell-crossing/bell-crossing.pdf) · [Source](papers/bell-crossing/) | 1.1 · 71 pp. | The original argument bounds the exact local response below 0.31 for equal weights, full coherence and one pair per diagonal with no extra GHZ bits. Version 1.1 points to the improved bound below. Separable instruments attain 1/3. |
+| [Posterior estimates for single-copy local Bell crossing](papers/bell-posteriors/bell-posteriors.pdf) · [Source](papers/bell-posteriors/) | 1.0 · 19 pp. | With equal flag weights and perfect coherence, the response probability for two diagonal Bell pairs is strictly below 0.3003, even in the limit of vanishing conditional error. |
+| [Sharp one-quarter bounds for restricted Bell crossing](papers/bell-restrictions/bell-restrictions.pdf) · [Source](papers/bell-restrictions/) | 1.0 · 27 pp. | The optimum is 1/4 if at most two sites act more than once on each path. Separate results cover joint choices of neighbouring supports under stated input conditions and fixed local eigenbases for Hermitian support matrices. |
+| [Two Bell pairs from a state with an antisymmetric qutrit pair](papers/antisymmetric-pair/antisymmetric-pair.pdf) · [Source](papers/antisymmetric-pair/) | 1.0 · 19 pp. | For the specified four-party family, the exact optima through five turns and bounds for arbitrary budgets separate LOCC from separable operations. The physical probability is the game value divided by 2 + λ. |
+| [Two half-dimension laws for quantum exchange and Bell crossing](papers/exchange-crossing/exchange-crossing.pdf) · [Source](papers/exchange-crossing/) | 1.0 · 14 pp. | Exact exchange at nonvanishing success obeys a half-dimension bound for subpolynomial operator Schmidt rank. For Bell crossing with asymmetric GHZ alphabets in the stated scaling regime, the sharp limiting conditional score is min(1, 2q). |
+| [Distributed coherent erasure and the communication cost of interference](papers/coherent-erasure/coherent-erasure.pdf) · [Source](papers/coherent-erasure/) | 1.0 · 11 pp. | For two laboratories, the interference vector determines the exact diamond error at a given communication budget. With public randomness and only edge messages, coherent erasure for two diagonal Bell pairs costs four classical bit transmissions. |
 | [Exact GHZ cost of reading spin sectors on a triangle under PPT measurements](papers/triangle-sectors/triangle-sectors.pdf) · [Source](papers/triangle-sectors/) | 1.0 · 12 pp. | The exact GHZ dimension for reading singlet versus triplet on every edge under complete PPT measurements is 4ᵐ + 1 for m = 1 through 4 and 4ᵐ thereafter. |
+
+## Local instruments and round complexity
+
+| Manuscript | Version | Main result |
+| --- | --- | --- |
+| [Exact heralded implementation and round bounds for the closure of LOCC](papers/heralded-closure/heralded-closure.pdf) · [Source](papers/heralded-closure/) | 1.0 · 14 pp. | In fixed finite dimensions, every instrument in the closure of LOCC can be implemented exactly on a flagged branch with input-independent failure probability O(1/√n) in n turns. The exact and vanishing-error suprema for heralded conversions coincide. |
+| [Approximating local quantum instruments in diamond norm with a bounded number of turns](papers/diamond-rates/diamond-rates.pdf) · [Source](papers/diamond-rates/) | 1.0 · 14 pp. | The worst diamond error is O(1/n) in n local turns. For two qubits with diagonal effects throughout, its sharp order is 1/n². |
+
+## Thermal correlations and concentration
+
+| Manuscript | Version | Main result |
+| --- | --- | --- |
+| [Sharp thermal scales for conditional information in spin chains](papers/spin-screening/spin-screening.pdf) · [Source](papers/spin-screening/) | 1.0 · 14 pp. | The infinite XX chain has conditional-information decay rate 2 arsinh(π/(βJ)) at fixed positive temperature. For the antiferromagnetic XXX chain the high-temperature bounds have matching powers of βJ at every separation. |
+| [Squared influence bounds for conditional information in thermal spin systems](papers/squared-influences/squared-influences.pdf) · [Source](papers/squared-influences/) | 1.0 · 14 pp. | A high-temperature bound on conditional mutual information survives arbitrary marginals and local product filters with nonzero success probability. Summable power laws of exponent α give a pairwise bound of exponent 2α. |
+| [Weighted transport and sharp spectral tails for quantum Gibbs states](papers/weighted-transport/weighted-transport.pdf) · [Source](papers/weighted-transport/) | 1.0 · 12 pp. | A high-temperature transport inequality allows a quantum reference. For the models and scales specified in the paper, the largest spectral tail at unit site oscillation has order n²/t⁴. |
 
 ## Thermal states, activation and secret key
 
@@ -52,6 +73,7 @@ Diego Cifuentes directed the project. ChatGPT, an AI system, carried out all the
 | Manuscript | Version | Main result |
 | --- | --- | --- |
 | [The optimal T count for exact two-qubit unitary 4-designs](papers/fourth-moment/fourth-moment.pdf) · [Source](papers/fourth-moment/) | 1.3 · 6 pp. | The minimum expected T count is 1415/301 for ancilla-free two-qubit Clifford+T mixtures. The worst-case minimum is five, also with arbitrary-angle Pauli rotations at unit cost. |
+| [The cost of two-qubit fourth moments with arbitrary Pauli angles](papers/pauli-rotations/pauli-rotations.pdf) · [Source](papers/pauli-rotations/) | 1.0 · 9 pp. | Free Cliffords and arbitrary Pauli angles give a minimum expected cost of 4.700960257357… rotations for an exact two-qubit 4-design without ancillas. The paper also solves the diamond-error tradeoff. |
 
 ## Reading the claims
 

@@ -1,0 +1,58 @@
+\section{A second proof of the qualitative flag statement}\label{sec:qual}
+The next argument is independent of the convergence estimate.
+It explains how exact success can survive a limit even when
+nearby Choi matrices have different supports.
+
+Let $\mathcal M$ be a limit of finite protocols. At the leaves
+of each approximant keep the label and the normalized local Choi
+matrices, with their reference probabilities. These are probability
+measures $\mu_k$ on a fixed compact space. Pass to a weakly
+convergent subsequence with limit $\mu$. The labelled product map
+is continuous in a record, so the barycenter of $\mu$ is
+$\mathcal M$.
+
+Fix $u>0$. Couple $\mu_k$ to $\mu$ so that, except on mass
+$\gamma_k\to0$, every target effect $y_i$ and approximant effect
+$x_i$ differ by at most $u$ in operator norm. Indeed take a finite
+partition into cells of effect diameter at most $u$, with boundaries
+of zero $\mu$-measure. Such cells follow from a finite cover by
+open balls with null boundaries, subtracting earlier balls in
+order. Cell masses converge, so match the smaller mass in each
+cell and pair the remainders arbitrarily. Denote by
+$\mathcal M_{\rm good}$ and $\mathcal M_{\rm bad}$ the resulting
+target integrals on the matched and unmatched parts.
+
+Replace every approximant effect at every node by
+$(x_i+uI)/(1+u)$ without changing its reference probabilities.
+The root and all split identities are preserved. At a leaf,
+draw the target record according to the coupling conditional
+on that approximant record. Reject unmatched draws. On a
+matched draw, each target local map divided by $1+u$ is feasible
+as a successful local operation after the new square root filter:
+its effect is dominated by the new effect. Use the inverse on the
+support as in Proposition~\ref{prop:tree}, now with an extra
+failure outcome. Announce the results and retain the target label
+if all filters succeed. This implements the accepted tuple
+$(1+u)^{-m}\mathcal M_{\rm good}$. There are finitely many
+approximant leaves. At each leaf Carathéodory's theorem applied
+to the compact set of compatible target tuples replaces the
+matched conditional integral by a finite lottery without changing
+it. Compatibility is closed, so support limits are allowed.
+
+If $\gamma_k>0$, sample the bad target part separately at the root,
+normalized by its mass, and use each local map divided by $d_i$
+as a successful operation. This is feasible since $y_i\preceq d_iI$.
+Again a finite lottery suffices. Its accepted tuple is
+$\mathcal M_{\rm bad}/(D\gamma_k)$. Choose the first and second
+procedures at the root with probabilities proportional to
+$(1+u)^m$ and $D\gamma_k$, omitting the second if the latter
+vanishes. The total accepted tuple is exactly
+\[
+                  \frac{\mathcal M}{(1+u)^m+D\gamma_k}.
+\]
+First choose $u$ small, then $k$ large. This proves
+\eqref{eq:flag} for every $p<1$ by thinning and replacing
+the failed outputs. Applying the same direct sampling step
+to a separable instrument by itself gives success at least
+$1/D$ after trace normalization of a product decomposition.
+Only the near-unit guarantee uses membership in the closure.

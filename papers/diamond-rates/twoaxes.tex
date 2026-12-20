@@ -1,0 +1,138 @@
+\section{A sharp uniform rate for two diagonal qubit effects}
+\label{sec:twoaxes}
+In the preceding example the quantum outputs were essential.
+We now show that the order $n^{-2}$ holds uniformly in a class
+including the entire example. Fix a basis for each of two qubit
+inputs. Write $\Lo_n^{\mathrm d}$ for the protocols admitting
+a realization in which every successive local effect in the
+normalized representation of Lemma~\ref{lem:game} is diagonal
+in its prescribed input basis. The output channels may be arbitrary
+and can preserve coherence. Write $\Cl^{\mathrm d}$ for the
+corresponding closure. A diagonal terminal effect alone need not
+certify this hypothesis on the intermediate effects.
+
+\begin{theorem}\label{th:diagonal}
+Uniformly over the output systems and the finite label set,
+\[
+ \sup_{\mathcal M\in\Cl^{\mathrm d}}
+        \min_{\mathcal N\in\Lo_n^{\mathrm d}}
+             \normd{\mathcal M-\mathcal N}\le C/n^2.
+\]
+For two qubit outputs and four labels the order is sharp,
+even if the approximating protocols may use general quantum
+operations throughout.
+\end{theorem}
+
+\begin{proof}
+In this proof the effect coordinates are
+$\diag(2s,2(1-s))$, $0\le s\le1$, with root $(1/2,1/2)$.
+Use the same scores and values as in Section~\ref{sec:values},
+with diagonal splits. Write $E_n^{\mathrm d}$ for the uniform
+root gap. For any starting pair the corresponding gap is at
+most $4 E_n^{\mathrm d}$, by composing the score with the two
+diagonal filters as in \eqref{eq:root}. Congruence by a fixed
+invertible diagonal filter takes diagonal splits to diagonal
+splits and conversely, after trace normalization. At a boundary
+one site is confined to a single ray. A single split of the
+other site then suffices, by pooling lotteries. This also proves
+the asserted gap bound at the boundary for $n\ge1$.
+
+\paragraph{A grid adapted to the square root.}
+Use the knots
+\[
+        s_k=\frac{k^4}{2M^4}\quad (k=0,\ldots,M)
+\]
+together with their reflections about $1/2$, for an integer
+$M\ge2$. On a section in one axis the score of any fixed
+zero-turn choice of channels and label is affine in $s$ and
+$\sqrt{s(1-s)}$, with uniformly bounded coefficients. Indeed
+the local filter has the two amplitudes
+$\sqrt{2s},\sqrt{2(1-s)}$ and the Choi expression is quadratic
+in them. The bound follows also by evaluating at $0,1/2,1$.
+The error in linear interpolation on each grid interval is at
+most $C/M^2$. On the first interval use $\sqrt{s}\le C/M^2$.
+On $[s_k,s_{k+1}]$, $k\ge1$, the second derivative of
+$\sqrt{s(1-s)}$ has magnitude at most $C s_k^{-3/2}$, and the
+interval has length at most $C k^3/M^4$. Reflect for the other
+half. Since $g$ is the maximum over the zero-turn choices,
+interpolating its knot values gives a function at least $g-C/M^2$.
+Applying this in both axes gives the same order for bilinear
+interpolation.
+
+\paragraph{A contact tree.}
+Let $U$ be the least majorant of the grid values of $g$ that is
+concave in every row and column. It exists by taking the pointwise
+infimum of all such majorants. Its bilinear interpolation is
+separately concave, so $\vv\le U+C/M^2$ at grid points.
+At a contact $U=g$ stop. Every noncontact has at least one active
+axis, meaning that the point is interior on that axis and the
+concavity constraint with its two neighbours is tight. Otherwise
+one could lower the value slightly without breaking any constraint.
+Split to the ends of the maximal affine segment containing the
+two neighbours, preserving the mean. This leaves that axis
+inactive at both endpoints and preserves the mean of $U$.
+
+After the first jump, each jump made before stopping has at
+least one contact endpoint. To prove this, suppose the previous
+axis is inactive at a noncontact. The other axis is now active.
+If both ends of its maximal segment were noncontacts, the previous
+axis would be active at both of them, hence interior.
+Along the current segment the neighbour concavity defect of the
+previous axis is convex. It is affine minus a fixed convex
+combination of two concave grid lines. By nonnegativity and
+vanishing at both ends it vanishes at the starting point too,
+a contradiction. This argument, also used on a uniform grid
+in \cite[Theorem~6.1]{herald}, does not require equal spacing.
+
+\paragraph{Expected duration on the nonuniform grid.}
+Set $\phi(s)=s^{1/4}+(1-s)^{1/4}$. While the tree remains
+outside contact use the bounded positive potential
+$1+\phi(s)+\phi(t)$ at $(s,t)$, setting it to zero at contact.
+The initial jump cannot increase its expectation by concavity.
+Every subsequent jump before contact lowers the conditional
+expectation by at least $c/M$. This is immediate if both ends
+are contacts. If just one is, write $p$ for its probability.
+Concavity, followed by setting the potential to zero on that
+outcome, saves at least $p$.
+
+For the remaining cases write $s$ for the moving coordinate,
+by reflection taking $s\le1/2$. Denote the noncontact child
+coordinate by $s'$. On $s\in[1/4,1/2]$ the distance to either
+neighbour is at least $c/M$, so $p\ge c/M$ by the mean constraint.
+If $s<1/4$ and $s'>s$, the contact is to the left, and
+\[
+          p\ge\frac{s'-s}{s'}
+            \ge 1-\frac{k^4}{(k+1)^4}\ge\frac1M ,
+                       \qquad s=s_k .
+\]
+If $s<1/4$ and $s'<s$, the potential on the surviving child
+itself decreases by at least $c/M$. Indeed
+$\phi'(u)\ge (1-3^{-3/4})u^{-3/4}/4$ on $(0,1/4]$ and the
+fourth roots of successive knots differ by $2^{-1/4}/M$.
+This proves the claimed decrease in all cases.
+
+The expected number of jumps until contact is therefore at most
+$C_4 M$ by summing the decreases. In particular contact is
+reached almost surely. The bounded process $U$ preserves its
+mean up to contact. Truncating and using $g$ on the unfinished
+paths shows $\vv\ge U$ at the knots.
+
+\paragraph{Returning to finite depth.}
+Run this tree for at most $n$ jumps. On unfinished paths play
+$n$ more turns from the current point. Each such continuation
+attains at least $U-4E_n^{\mathrm d}$. Markov's inequality and
+the root interpolation estimate now give
+\[
+        E_{2n}^{\mathrm d}
+          \le C/M^2 +4(C_4 M/n) E_n^{\mathrm d}.
+\]
+For large $n$ choose $M=\lfloor n/(32 C_4)\rfloor$. The last
+coefficient is at most $1/8$. Iteration on dyadic $n$ gives
+$E_n^{\mathrm d}=O(n^{-2})$, and monotonicity covers the
+intervening values. Use the same Choi separation as in
+Theorem~\ref{th:main}, with compactness and convexity of the
+diagonal hierarchy following by the identical normalized
+construction. The approximants in Theorem~\ref{th:cycle}
+use diagonal effects, and its lower bound allows unrestricted
+approximants. This proves sharpness.
+\end{proof}

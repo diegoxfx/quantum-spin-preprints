@@ -1,0 +1,117 @@
+\section{A binary readout at arbitrary temperature}
+\label{sec:binary}
+The positive directional measure in~\eqref{eq:direction}
+also gives an exact conditional contraction factor.
+Conditional coefficients are studied in \cite[Corollary 3]{hgnw}.
+For a binary classical input the formula for the
+equal-reference coefficient is given in
+\cite[Proposition 4.1]{erik}. Here we optimize the ratio
+of conditional mutual informations with arbitrary quantum
+side information.
+
+\begin{prop}\label{prop:binary}
+Let a channel from a classical bit $X$ to a finite classical
+$Y$ have rows $m_y+d_y$ and $m_y-d_y$, with zero columns
+omitted. The supremum of
+$\cI(U:Y\mid V)/\cI(U:X\mid V)$ over all states with
+classical $X$, quantum $U,V$ and positive denominator is
+\begin{equation}
+ \sup_{-1<s<1}(1-s^2)\sum_y\frac{d_y^2}{m_y+s d_y}.
+ \label{eq:binary}
+\end{equation}
+For a quantum measurement with two effects it suffices to
+take the classical channel with first-output probabilities
+equal to the smallest and largest eigenvalues of the first
+effect.
+\end{prop}
+\begin{proof}
+Write the two input blocks as $(P\pm H)/2$.
+Then $-P\le H\le P$. Put
+$\dd\mu(s)=b(H-sP)\dd s$ as in~\eqref{eq:direction}.
+The two informations are respectively, output first,
+\[
+ \int_{-1}^1 \sum_y\frac{d_y^2}{m_y+s d_y}\,\dd\mu(s),
+ \qquad
+ \int_{-1}^1 \frac{1}{1-s^2}\,\dd\mu(s).
+\]
+Boundary coefficients follow by increasing the displacement
+radially to its endpoint. Indeed $t^2/(1+ts)$ increases
+with $t\in[0,1)$ for $|s|\le1$, and the entropies are
+continuous on the fixed supports. Compare integrands.
+For the reverse inequality take $V$ trivial and $U$ an
+equiprobable sign, and use
+$\Prb(X=+\mid U)=(1+s+U\epsilon)/2$ for small $\epsilon$.
+Expanding the classical mutual informations to second
+order and taking the ratio gives the expression at $s$.
+
+For an effect $E$ with distinct extremes $l<h$, first
+measure the bit of effect $(E-lI)/(h-l)$, then pass it
+through the classical channel with output probabilities
+$l,h$. This proves the upper bound by data processing.
+Encoding the input bit into the extreme eigenvectors achieves
+the same supremum. A scalar effect gives zero.
+\end{proof}
+
+\paragraph{An Ising path with quantum signals from the middle.}
+Take an arbitrary classical Ising chain with finite signed
+bond couplings $b_j$ and arbitrary finite fields. At each
+internal site prepare a quantum signal from the local spin,
+independently given all spins. For the endpoint spins
+$X_0,X_r$ and joint signal $Q$,
+\begin{equation}
+ \cI(X_0:X_r\mid Q)\le(\log2)\prod_{j=1}^r\tanh^2 b_j.
+ \label{eq:classchain}
+\end{equation}
+Indeed the chain is a directed binary Markov chain. Absorbing
+the right partition function into a field, each transition
+has first-output probabilities $p_\pm=(1+\tanh(h\pm b_j))/2$.
+For a binary output~\eqref{eq:binary} reduces to
+$(\sqrt{p_+(1-p_-)}-\sqrt{p_-(1-p_+)})^2$.
+This follows by minimizing the reciprocal using
+$x=(1+s)/2$ and
+\[
+ \frac{p(1-p)}{x(1-x)}
+ =\frac{p_-(1-p_-)}x+\frac{p_+(1-p_+)}{1-x}
+      +(p_+-p_-)^2,\qquad p=x p_++(1-x)p_- .
+\]
+The factor is $\sinh^2 b_j/(\cosh(h+b_j)\cosh(h-b_j))
+\le\tanh^2 b_j$. Apply conditional contraction to the
+last transition, then remove the signal of the preceding
+site from the conditioning system by the chain rule,
+as in Proposition~\ref{prop:hidden}. Iterate back to
+$X_0$. With zero fields and trivial signals the exact
+information is $j(\prod_j\tanh b_j)$, so the product
+bound is sharp up to constants.
+
+\paragraph{Why the binary hypothesis matters.}
+For comparison consider the classical channel on three
+symbols that chooses either of the other two with equal
+probability. The complete-coefficient obstruction for
+symmetric channels is studied in \cite[Sections 3--4]{erik}.
+Here is a direct conditional example. Let $X$ be uniform
+and independent of a fair sign $U$. Prepare $V$ in the
+unit vector $\sqrt{1-t}\,u_X+U\sqrt t\,w$, where the real
+unit vectors $u_x$ have mutual inner product $-1/2$ and
+$w$ is orthogonal to their plane. The sum of the $u_x$
+vanishes, so $U$ is independent of $V$.
+Writing $h$ for binary entropy gives
+\[
+ \cI(U:X\mid V)=h(t),\qquad
+ \cI(U:Y\mid V)=h(t)+(1-t)h(1/4)-h((1+3t)/4).
+\]
+Given $Y,U$ the two equiprobable vectors have inner product
+$(3t-1)/2$. Given $Y$ the cross terms with $w$ cancel.
+The ratio tends to one as $t\downarrow0$.
+Classically, for a given input prior $p_i$, the infinitesimal
+ratio for a tangent vector $v$ with $\sum_i v_i=0$ is
+$\tfrac12\sum_i v_i^2/(1-p_i)\,/\,\sum_i v_i^2/p_i$.
+To see it is at most $1/2$ when $p_1>1/2$, use
+$v_1^2/(1-p_1)\le\sum_{i>1}v_i^2/p_i$ and
+$p_i/(1-p_i)\le(1-p_1)/p_1$ for $i>1$.
+If no probability exceeds $1/2$ this holds termwise. Integrating the Hessian
+inequality on line segments gives the relative entropy
+inequality and averaging gives the classical information
+inequality, also with classical conditioning by conditioning
+pointwise. Boundary laws follow by a limit. Restricting to
+two input symbols gives erasure with probability $1/2$,
+so the classical constant is exactly $1/2$.

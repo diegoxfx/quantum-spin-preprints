@@ -19,7 +19,7 @@ python -B verify.py --python --paper werner-threshold
 python -B verify.py --all
 ```
 
-The last command runs the manifest, every Python entry point under `papers/` and the three C++17 programs. It works offline once dependencies and the compiler are installed. It excludes the separate two-qutrit check below. Select `--python` or `--cpp` for just one language. Repeat `--paper` to combine directories. Each script runs in its own source directory in a fresh process. Compiled binaries are temporary.
+The last command checks the manifest and runs 80 Python programs and four C++17 checks in `papers/`. It works offline once dependencies and the compiler are installed. The separate two-qutrit check below requires the original data file. Use `--python` for standalone Python checks or `--cpp` for the compiled checks, including the Python driver of the antisymmetric-pair certificate. Repeat `--paper` to combine directories. Standalone scripts run in their source directory in fresh processes. Binaries and the copy of the driver paired with the shared library are temporary.
 
 For C++ use a GCC- or Clang-compatible executable on `PATH` as `c++`, set `CXX` to its executable path, or set `ZIG` to the path of the Zig executable. If `ZIG` is set it takes precedence. The tested Windows build used Zig 0.14.1, C++17, optimization level 3, floating-point contraction disabled and no fast-math options. For example, in PowerShell with Zig on the search path, run
 
@@ -28,7 +28,17 @@ $env:ZIG = (Get-Command zig).Source
 python -B verify.py --cpp
 ```
 
-The release was checked with Python 3.12.16 and the versions in [requirements.txt](requirements.txt). Keep assertions enabled. Do not set `PYTHONOPTIMIZE` or pass `-O`. For an individual script run `python -B script.py` in its own directory. The integer and interval checks do not need a numerical optimizer.
+The release was checked with Python 3.12.16 and the versions in [requirements.txt](requirements.txt). Keep assertions enabled. Do not set `PYTHONOPTIMIZE` or pass `-O`. For most individual scripts run `python -B script.py` in the corresponding directory. The exceptions for the antisymmetric pair are described below. The integer and interval checks do not need a numerical optimizer.
+
+## Four-party antisymmetric-pair certificate
+
+This certificate uses two data tables included in [the paper directory](papers/antisymmetric-pair/). Run both parts from the repository root.
+
+```sh
+python -B verify.py --python --cpp --paper antisymmetric-pair
+```
+
+The first part checks the short-horizon identities, root intervals and explicit strategies. It passes `triangles.txt` to `check_long.py` for the long strategy. In the second part the local `verify.py` interpolates rational factors from `a8.txt` and calls the integer kernel in `verify.cpp`. Use a 64-bit GCC or Clang compatible compiler with signed 128-bit integer support. The runner builds a temporary `verify.dll` on Windows or `verify.so` elsewhere. The expected final count is **40,091,898** matrix tests. The certified lower bound 1.355004437477 and upper bound 1034480380415/750000375001 are normalized game values. Divide by 2 + λ for physical response probabilities.
 
 ## Two-qutrit certificate
 
@@ -54,6 +64,17 @@ The all-copy argument, operational assumptions, public transcript and security p
 | Folder | Main check and its limits |
 | --- | --- |
 | [bell-crossing](papers/bell-crossing/) | Integer tests of finite identities and count thresholds, algebraic and numerical checks of filters, phases and stopping bounds. `check_horizon.cpp` concerns a specified class of count tests. |
+| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` reads the rational parameters in `table.tex` and checks 24,576 polynomial inequalities and the final separation. |
+| [bell-restrictions](papers/bell-restrictions/) | `check_polynomials.py` checks two scalar polynomials. `check_scalar.py` verifies the identities used for the joint instrument. `check_sep.py` tests the 32 successful product maps and 256 diagonal cells. |
+| [antisymmetric-pair](papers/antisymmetric-pair/) | See the [two-part verification](#four-party-antisymmetric-pair-certificate) above for the strategy and upper bound. |
+| [exchange-crossing](papers/exchange-crossing/) | `check_exchange.py` tests small instances of the exchange, code, geometry, flag and Bell constructions. It does not verify the asymptotic inputs. |
+| [coherent-erasure](papers/coherent-erasure/) | `check_interference.py` tests finite communication protocols, masks, tomography and intensity profiles numerically. |
+| [heralded-closure](papers/heralded-closure/) | `check_four.py` cross-checks the analytic four-outcome formula at 43 rational parameters through depth 18. |
+| [diamond-rates](papers/diamond-rates/) | `check_cycle.py` tests the four-label cycle by exact rational calculations for turn budgets from 3 to 20. |
+| [spin-screening](papers/spin-screening/) | `check_series.py` checks small spin systems. `check_xx.py` uses ball arithmetic for XX entropy differences. To include the additional distance-80 rows, run `python -B check_xx.py --long` in this directory. |
+| [squared-influences](papers/squared-influences/) | `check_metric.py` uses six three-qubit examples to test the curvature identity, endpoint order and geometric-mean comparison numerically. This does not bound the uniform constants. |
+| [weighted-transport](papers/weighted-transport/) | `check.py` compares the binomial formula with small dense calculations and evaluates finite examples. The uniform tail bounds are analytic. |
+| [pauli-rotations](papers/pauli-rotations/) | Keep all four Python files together. They check the algebraic optimum, integer lower bounds, facets and rational vertices for the diamond-error tradeoff. |
 | [triangle-sectors](papers/triangle-sectors/) | Run `verify_ppt_equality.py` without arguments for the full set, including the eight-copy correction, and `verify_three.py` for the three-outcome problem. Keep all nine `.json.xz` files next to the scripts. Cases six and seven are the largest. All larger sizes use an analytic product rule. |
 | [werner-threshold](papers/werner-threshold/) | `cert512.py` reads `tree512.txt` for the rational certificate at 5/12. The remaining scripts check the angular, high-ratio, plane and budget inequalities. |
 | [thermal-key](papers/thermal-key/) | `check.py`, `derived.py`, `switches.py` and `local_test.py` include interval bounds. `filter_exact.py` and `check_no_parity.py` perform exact calculations. `matrices.py` checks small dense examples numerically. `rehearsal.cpp` runs synthetic tests only. It supplies neither operational cryptography nor experimental data. |

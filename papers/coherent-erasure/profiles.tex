@@ -1,0 +1,102 @@
+\section{What survives normalization of an arithmetic wave?}
+\label{sec:profiles}
+
+Here the two paths act on a single qubit. Let $t$ be a real
+label, $\gamma$ a unit quaternion with Haar measure on the unit
+sphere, and $\dd\kappa=\dd t\,\dd\gamma$. A direct finite
+substitute for the first three moments of Haar is the uniform
+measure on $\{\pm e_0,\ldots,\pm e_3\}$. In either case the mean
+and third moments vanish and $\E\gamma\gamma^\top=I/4$.
+
+In the notation of \cite[Definitions 8.5--8.6]{bsd} take
+a nonempty interval $I=(v,v+L)$, $L\ge1$, $b>0$ and
+$q\in\R^4$ with $8\norm q_2\le b$. Put
+\[
+ P(t,\gamma)=\ee^{-t/2}\frac{{\bf1}_I(t)}{L}
+                  (b+4\langle\gamma,q\rangle),\qquad
+ \mu=\int P\,\dd\kappa,\quad \nu=\int\ee^t P\,\dd\kappa.
+\]
+The moment identities give $\int \ee^{t/2}\gamma P\,\dd\kappa=q$.
+Variation in $q$ leaves both masses unchanged. In the arithmetic
+setting the error parameter $b/\sqrt L$ decreases as $L$ grows.
+We now impose physical normalization on both paths.
+
+Use the same environment labels for bypass amplitudes
+$\sqrt{P/\mu}\,I$ and active amplitudes
+$\sqrt{\ee^tP/\nu}\,Q(\gamma)$. The active path is exactly
+depolarizing by the second and third moments. Its interference
+operator is $Q(q)/\sqrt{\mu\nu}$. Direct integration, or
+\cite[Example 8.7]{bsd}, gives
+\begin{equation}
+ \sqrt{\mu\nu}=b\,\frac{\sinh(L/4)}{L/4},\qquad
+ \frac{\norm q_2}{\sqrt{\mu\nu}}
+     \le \frac18\,\frac{L/4}{\sinh(L/4)} .
+ \label{eq:wave}
+\end{equation}
+The shift $v$ has disappeared. In particular the normalized signal
+of a long wave tends to zero even when its unnormalized mixed
+degree stays fixed. For sums of such waves, the triangle inequality
+and $\sqrt{(\sum\mu_j)(\sum\nu_j)}\ge\sum\sqrt{\mu_j\nu_j}$
+give the corresponding bound by the largest individual factor.
+
+\subsection{Sharp visibility with prescribed label densities}
+
+The odd bias is a useful construction, but it need not maximize
+the physical signal. Suppose a common label $t$ has probability
+densities $p_0,p_1$ on the two paths, both positive on the same
+support. At each $t$ take a common conditional distribution of
+unit quaternions, with a bypass identity and an active quaternion
+unitary. The two amplitude factors are the square roots of the
+densities. Impose exact depolarization only on the average
+active channel,
+\[
+ \int p_1(t)\E[\gamma\gamma^\top\mid t]\,\dd t=I/4 .
+\]
+The same analysis covers discrete labels by replacing integrals
+by sums. The visibility is the length of the four-vector
+$\int\sqrt{p_0p_1}\,\E[\gamma\mid t]\,\dd t$.
+
+\begin{prop}\label{prop:profile}
+The greatest visibility is
+\[
+ \int\sqrt{p_0p_1}\,m(t)\,\dd t,\qquad
+ m(t)=\min\{1,c\sqrt{p_0(t)/p_1(t)}\},
+ \qquad\int p_1m^2\,\dd t=1/4.
+\]
+It equals $1/2$ precisely when $p_0\le4p_1$ almost everywhere.
+\end{prop}
+\begin{proof}
+Project the mean onto its direction $u$. Its conditional
+coordinate $f(t)$ satisfies $|f|\le1$ and
+$\int p_1 f^2\le1/4$ by Jensen. The displayed $m$ maximizes
+$\sqrt{p_0p_1}f-p_1 f^2/(2c)$ pointwise on $[-1,1]$. The
+normalization determines $c>0$ by continuity and strict increase
+until saturation. This gives the upper bound. For equality take
+$\gamma=m(t)u+\sqrt{1-m(t)^2}\eta$ with $\eta$ uniformly chosen
+from the signed vectors of an orthonormal basis of $u^\perp$.
+The averaged second moment is $I/4$ as required. Equality in
+Cauchy--Schwarz at visibility $1/2$ requires
+$f=\tfrac12\sqrt{p_0/p_1}$ almost everywhere, giving the stated
+criterion.
+\end{proof}
+
+For the marginal densities of the arithmetic wave write
+$E=\ee^{L/2}$ and $x=\ee^{(t-v)/2}\in[1,E]$. Relative to $\dd x$
+the densities are $p_1=1/(E-1)$ and
+$p_0=E/((E-1)x^2)$. Hence the exact optimum at fixed marginals is
+\begin{equation}
+ V(L)=
+ \begin{cases}
+  1/2,& E\le4,\\[2pt]
+  \dfrac{\sqrt E}{E-1}\bigl(\ln a+1-a/E\bigr),
+      & E>4,\quad a=E-\tfrac12\sqrt{3E(E-1)} .
+ \end{cases}
+ \label{eq:clipped}
+\end{equation}
+Indeed for $E>4$ the optimal coordinate is $\min(1,a/x)$ and
+$2a-1-a^2/E=(E-1)/4$. This solves the normalized problem within
+the specified path model. It also exhibits the limitation of
+lengthening the interval. Even after optimizing the phase law
+at every label, $V(L)$ tends to zero. The arithmetic kernel
+energy in \cite[Theorem 1.10]{rh} and a physical interference
+visibility are different quantities.

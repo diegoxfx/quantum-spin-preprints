@@ -1,0 +1,68 @@
+\section{A strict gap without computation}\label{sec:analytic}
+We first give a short, independent proof that $\game<\sqrt2$.
+The quantitative improvement is in Section~\ref{sec:spline}.
+Any play may finish with two deterministic decreases to the same
+$tP_\zeta$ at both sites. Take both matrices down to zero when
+there is no reward.
+
+\begin{lemma}\label{lem:ellipse}
+At a node diagonalize $U$ and denote its eigenvalues by $x,y$.
+Let $u,v$ be the diagonal entries of $V$ in that basis. Every
+continuation of expected value $w$ satisfies
+\[
+ w=w_1+w_2,\quad 0\le w_1\le\min(x,u),\quad
+ 0\le w_2\le\min(y,v),\qquad
+ \frac{w_1^2}{xu}+\frac{w_2^2}{yv}\le1 .
+\]
+Fractions with zero denominator are set to zero. The same holds
+with the sites interchanged.
+\end{lemma}
+\begin{proof}
+Use the expected diagonal of the final common matrix for $w_1,w_2$.
+Conditional mean decrease gives the coordinate bounds.
+For every $T=\diag(s,t)$, $s,t\ge0$ in that fixed basis,
+$\Tr(TUTV)$ is nonnegative and decreases in conditional expectation
+because one matrix changes at a time. At the end the common matrix
+has rank at most one, so this expression is the square of the trace
+of its product with $T$. Consequently
+$(sw_1+tw_2)^2\le s^2xu+t^2yv$.
+Choose $s=w_1/(xu)$ and $t=w_2/(yv)$ with the stated convention.
+\end{proof}
+
+Let $r=\sqrt2$, $L=8/5$ and stop the first time an eigenvalue of
+either position lies outside $(0,L)$. By the deterministic terminal
+decreases such a time exists. Consider
+\[
+ C_0=\frac r2+\frac{\Tr(UV)}{2r},\qquad
+ C_1=\frac12\left[\Tr(U+V)
+   -\frac{\Tr U\Tr V-\Tr(UV)}L\right],\qquad
+ C=\frac{139 C_0+C_1}{140}.
+\]
+Both costs $C_0,C_1$ are nonnegative supermartingales up to and
+including the stopping step. For $C_1$ this follows because the
+coefficient of $U$ when it acts is
+$[I-((\Tr V)I-V)/L]/2\succeq0$, and likewise at the other site.
+This argument includes jumps over the threshold.
+
+At exit diagonalize the site that just acted. In the notation of
+Lemma~\ref{lem:ellipse}, $0\le u,v\le L$. By the ellipse inequality,
+\[
+ C_0-w\ \ge\
+ \frac{(xu-rw_1)^2}{2rxu}+\frac{(yv-rw_2)^2}{2ryv} .
+\]
+If $x=0$, then $2C_1=y+v+u(1-y/L)\ge2\min(y,v)$, using
+$u\le L$ when $y>L$. Thus $C_1\ge w$.
+If $x\ge L$, we have $2C_1\ge L+y+u(1-y/L)\ge2\min(y,L)$.
+So $C_1\ge w_2\ge w-u$, whereas
+\[
+ C_0-w\ge u\frac{(x-r)^2}{2rx}
+ \ge u\frac{(L-r)^2}{2rL}\ge\frac{u}{139}.
+\]
+This also holds for $u=0$. Relabeling the eigenvalues covers
+all exits. Thus $C$ bounds the continuation in every case. Taking
+expectations and evaluating at the start proves
+\[
+ \game\le \frac{139\sqrt2+11/8}{140}<\sqrt2 .
+\]
+The key constraint is that the passive site is still bounded by
+$LI$ when the other site crosses the threshold.

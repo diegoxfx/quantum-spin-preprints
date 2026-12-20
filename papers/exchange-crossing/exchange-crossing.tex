@@ -1,0 +1,107 @@
+\input{header}
+\begin{abstract}
+We study the exchange of two $N$-dimensional systems on a joint
+code and the identification of Bell labels at four laboratories.
+For an exchange operation with Kraus operators of operator Schmidt
+rank $N^{o(1)}$, exact heralded exchange with success bounded away
+from zero is possible on at most half the ambient dimension up to a
+vanishing fraction. We determine the sharp asymptotic conditional
+entanglement fidelity at every fixed code fraction and mean success
+probability, with or without a uniform success constraint.
+For the four laboratories, the two alternatives are selected
+coherently once per block. One GHZ alphabet has size
+$qN^2+o(N^2)$, the other has logarithmic size $o(\sqrt{\log N})$.
+At nonvanishing response probability, the sharp limiting conditional
+probability of identifying every Bell label is $\min(1,2q)$.
+The first proof is elementary. The second uses planar tensor
+functionals and their correlation bound to control a small-rank
+error from spectral truncation. For bounded smaller alphabets an
+elementary proof also suffices.
+\end{abstract}
+
+\section{Overview}\label{sec:overview}
+Write $D=N^2$ and let $W(x\otimes y)=y\otimes x$ on
+$\C^N\otimes\C^N$. Logarithms are binary. The same matrix describes
+a channel target for two parties and a pure state target for four
+parties after vectorization. The operational restrictions differ.
+
+\paragraph{Exchange on a code.}
+A successful operation should implement $W$ on a known joint subspace
+of dimension $fD$, preserving its entanglement with a reference.
+The success probability $p$ is evaluated on the maximally mixed code.
+We optimize over the subspace as well as the protocol.
+For fixed $0<f\le1$ and $0<p\le1$, let
+$\rho=\min(1,(1-f)/f)$. In the limit $N\to\infty$ the largest
+conditional entanglement fidelity is
+\[
+ \boxed{\min(\rho,\rho^2/p)}\quad\text{at prescribed mean success},
+ \qquad
+ \boxed{\rho^2}\quad\text{at uniform success}.
+\]
+Fractions and probabilities here and below specify limits.
+The upper bound allows a sum of any number of successful Kraus
+operators, each a sum of $N^{o(1)}$ products. The lower bound uses
+local operations and classical communication (LOCC) without
+entanglement assistance. For $f=3/4$ and $p=1/3$ the two answers are
+$1/3$ and $1/9$. The larger value allows success to convey information
+about membership in a part of the code.
+The symmetric subspace already gives perfect exchange with asymptotic
+fraction $1/2$. This coding task gives no guarantee for two arbitrary
+independent unknown messages.
+
+\paragraph{Coherent Bell crossing.}
+Let $N=2^m$. Each of two opposite pairs of laboratories holds $m$
+independent, uniformly labelled Bell states. A resource supplies
+entanglement along the sides of a square, with a single coherent
+choice of the two matchings. The parties either report all $2m$
+labels or abstain. Write $K_+,K_-$ for the alphabet sizes of additional
+four-party GHZ states in the respective alternatives. In the regime
+\begin{equation}\label{eq:regime}
+ K_+/D\longrightarrow q,\qquad \log K_-=o(\sqrt m),
+\end{equation}
+with fixed strictly positive branch weights, the sharp conditional
+score among sequences with response bounded away from zero is
+\begin{equation}\label{eq:preview}
+ \boxed{\min(1,2q)}.
+\end{equation}
+Separable operations satisfy the upper bound. An LOCC sequence
+attains it. In particular, for $K_+=2^{2m-c}$ with a fixed integer
+$c\ge1$, the limit is $2^{1-c}$. All these choices have the same
+normalized logarithmic budgets $(2,0)$ from the point of view of the
+rate region in \cite[Theorem 4.2]{crossing}. The constant success
+condition matters. The result does not determine the optimal
+probability of an exact answer on a single square.
+
+\paragraph{Method.}
+For a matrix $V$ of small operator Schmidt rank, the Hermitian part
+of $WV$ has an asymptotically symmetric spectrum under appropriate
+size bounds. Eigenvalue interlacing then limits the trace on a large
+subspace. For physical exchange a simultaneous local compression
+controls all odd moments. In Bell crossing the individual matrix
+need only have bounded normalized Frobenius norm. A polynomial
+may therefore be large on a small spectral subspace. We remove that
+subspace, paying its dimension as a rank error. This step was
+suggested by the exchange obstruction in the December 19 manuscript
+on the Tate conjecture \cite[pp.~14--17]{tate}. We use the complex
+tensor results of \cite{atg} to implement it.
+
+\paragraph{Context.}
+State exchange with a reference and one-shot criteria for zero cost
+are studied in \cite[Theorems 4--5]{one}. The common subspace
+of \cite[Definition 2]{common} is a subspace of one local system.
+Our promise is a single subspace of the joint input. The full SWAP
+channel without such a promise is treated in
+\cite[Proposition 9]{wild}. In the four-party setting we use the
+operational model and Bell-label reduction of \cite{crossing}.
+Sections~\ref{sec:notation}--\ref{sec:exchange} give the elementary
+results. Section~\ref{sec:geometry} specifies the external geometric
+inputs and the small-rank estimate.
+Section~\ref{sec:bell} derives the four-party limit.
+
+\input{symmetry}
+\input{codes}
+\input{rectangle}
+\input{bell}
+\input{frontier}
+\input{references}
+\end{document}

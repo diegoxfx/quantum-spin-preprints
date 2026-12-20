@@ -1,0 +1,225 @@
+\section{Neighbours with unrestricted subsequent filters}\label{sec:filter}
+We prove Theorem~\ref{th:adjacent}. The proof uses two quadratic tests
+at $A,D$. A separate factor at $B,C$ compensates for any filtering
+inside the two fixed supports. One test loses information under
+similarity transformations if we keep only its trace. Retaining its
+determinant supplies the additional term used in the proof.
+
+\subsection{Normalization at the two observations}
+Compress the map of $B$ to two rows. Use physical scales from now on.
+At the stopping node set
+\[
+ m=|A_0 B_0^\top|^2,\quad r=|A_1D_1^\top|^2,\quad
+ \Gamma=(A_0B_0^\top)^\dagger(A_0B_0^\top)/r,\quad
+ \gamma=\tau\Gamma=m/r,\quad H=\Gamma^{1/2}/\sqrt\gamma .
+\]
+Put $\Delta=(H_{D0}^\top)^{1/2}$ and choose $S_0$ with
+$S_0^\dagger H_{A1}S_0=I$. It suffices to consider nodes admitting
+positive exact continuation. In this section we use auxiliary matrices
+\[
+ M=A_0 B_0^\top\Gamma^{-1/2}/\sqrt r,\qquad L=A_1S_0,\qquad
+ J_0=\Delta^{-1}D_0^\top,\qquad K=S_0^{-1}D_1^\top/\sqrt r .
+\]
+At the stop $M^\dagger M=L^\dagger L=J_0J_0^\dagger=I$. Fix
+\[
+ B=(KK^\dagger)^{1/2},\qquad U=M^\dagger L,\qquad V=B^{-1}KJ_0^\dagger.
+\]
+The bare letters $A,B$ below denote positive two-by-two matrices.
+Laboratory maps carry a flag subscript. We have $|H|=|B|=1$
+and $U,V$ are contractions. None of these quantities depends on
+the upcoming outcome at $C$.
+
+For a contributing result at $C$ compress its map to two rows. Put
+\[
+ S=C_1 B_1^\top,\quad T=C_0\Delta,\quad
+ p_s=|S|,\quad n=|T|,\quad A=S/p_s,\quad N=T/n,\quad
+ c=p_s/(n\sqrt\gamma).
+\]
+Here $S,T$ are invertible. By a common left unitary make $A>0$.
+By simultaneous conjugation work in coordinates where
+$A^2=I+v\sigma_3$, $0\le v<1$. Put $a=\det A=\sqrt{1-v^2}$.
+We use the Pauli convention
+$(x\cdot\sigma)(y\cdot\sigma)=(x\cdot y)I+\mathrm i(x\times y)\cdot\sigma$.
+
+Write $G,F$ for the subsequent left multipliers at $C,B$, respectively.
+When evaluating $M,L,J_0,K$ at a leaf, update only $A,D$.
+On positive exact success, suitable output unitaries at $A,D$ give
+\begin{align}
+ M&=\sqrt\xi\,G S\Gamma^{-1/2},& J_0&=\sqrt\nu\, T^{-1}S F^\top,
+ \nonumber\\
+ L&=\sqrt\xi\,G S R,& K&=-\sqrt\nu\, R^{-1} F^\top
+ \label{eq:maps}
+\end{align}
+for $\xi,\nu>0$ and some invertible $R$. Indeed the right Gram
+matrix of $A_0B_0^\top F^\top$ is proportional to that of $G S F^\top$
+by Lemma~\ref{lem:leaf}. The left Gram matrix of $G T J_0$ is likewise
+proportional to that of $G S F^\top$. Cancel the common multipliers,
+define $R$ by $L$, and use the ring identity for $K$. Hence
+\begin{equation}\label{eq:lambda}
+ 2h=r\xi\nu p_s^4a^2|\det G\det F|^2,\qquad
+ \lambda=p_s^2a^2\sum_{\rm counted}\xi\nu|\det G\det F|^2,\qquad
+ 2\sum h=rp_s^2\lambda .
+\end{equation}
+
+\subsection{An adjugate weight for each test}
+For fixed $Z,W$ consider $|M Z J_0-L W B^{-1}K|^2$, linear separately
+in the two effects of $A,D$. Its initial value is
+\[
+ \mathcal F(Z,W)=|Z|^2+|W|^2-2\Re\tau(Z^\dagger U W V).
+\]
+On success its value is $\xi\nu p_s^2|G X F^\top|^2$, where
+\[
+ X=A(c H^{-1} Z N^{-1} A + R W B^{-1}R^{-1}).
+\]
+Choose a nonzero template $P$ for this test before the continuation.
+Multiply the test by
+\[
+ \mathcal W_P=
+ \frac{\tau(P^\dagger\ad(G^\dagger G)P\ad(F^\top\bar F))}{|P|^2}.
+\]
+Here $\ad$ is the adjugate. In dimension two it is linear, so this
+weight is linear in each remaining effect. It is nonnegative, including
+at singular failures, and has initial value one. Such effect
+functionals can be evaluated on supports using a fixed right inverse
+of each compressed map. Consequently the full product has mean
+$\mathcal F(Z,W)$ by completeness, even for a separable continuation.
+
+On a counted success,
+\begin{equation}\label{eq:adj}
+ \frac{|G X F^\top|^2\mathcal W_P}{|\det G\det F|^2}
+ \ge\frac{\max\{|\tau(P^\dagger X)|^2,\ |\det P|\,|\det X|\}}{|P|^2}.
+\end{equation}
+Indeed, for $\mathsf G=G^\dagger G$, $\mathsf F=F^\top\bar F$, the
+left side is the product of squared norms of
+$\mathsf G^{1/2}X\mathsf F^{1/2}$ and
+$\mathsf G^{-1/2}P\mathsf F^{-1/2}$ divided by $|P|^2$.
+Use Cauchy--Schwarz and $|Z|^2\ge|\det Z|$. Thus any lower bound
+on the right side divided by $a^2$ valid for all $R$ gives a lower
+bound on $\mathcal F/\lambda$ when $\lambda>0$. If $X$ is independent
+of $R$, choosing $P=X$ recovers $|X|^2/a^2$. The case $X=0$ is immediate.
+
+\subsection{Two tests with a controlled total cost}
+We now choose the test matrices. Let $b=\tau B$, $z=1/\det B\ge1$,
+$J_A=\ad A$ and
+\[
+ Y_0=U^\dagger A N V^\dagger,\quad
+ l=\Re\tau(Y_0\ad B),\quad Y_1=Y_0-l\ad B,\quad \Xi=|Y_1|^2 .
+\]
+Write $A N V^\dagger B U^\dagger=(t+\mathrm i t')I+(s+\mathrm i w)\cdot\sigma$
+with $s,w$ real vectors. We have
+\begin{equation}\label{eq:xi}
+ \Xi\ge t^2-z^{-1}\Re\det Y_0=|s|^2-|w|^2+(t')^2.
+\end{equation}
+The equality follows by cycling the factors in the trace and determinant.
+For the inequality put $B=bI+y\cdot\sigma$ and
+$Y_0=(x+\mathrm i x')I+(q+\mathrm i q')\cdot\sigma$.
+Expanding the difference gives
+$2(|y|^2|q|^2-(y\cdot q)^2)+(1-1/z)(x')^2+(1+1/z)|q'|^2\ge0$.
+
+Set $\mathbf v=(0,0,v)$ and
+\[
+ k_0=-\frac{w-\mathbf v\times s-t'\mathbf v}{a},\quad
+ u=\sqrt{a^2+|k_0|^2},\quad O=(aI+\mathrm i k_0\cdot\sigma)/u,\quad
+ Q=\sqrt{\Xi+|k_0|^2}.
+\]
+Then $Q\ge|s_3|$. For $v>0$, minimize
+$-|w|^2+|w-\mathbf v\times s-t'\mathbf v|^2/a^2$ in $w$.
+The minimum is $-|\mathbf v\times s+t'\mathbf v|^2/v^2$, which gives
+the claim by \eqref{eq:xi}. For $v=0$ use \eqref{eq:xi} directly.
+Put $E=vY_1/Q$ when $Q>0$, and zero otherwise. Then $|E|\le v$
+and $\Re\tau(E B^{-1})=0$ because $|\ad B|=1$.
+
+Use the two pairs
+\begin{equation}\label{eq:pair}
+ (Z_1,W_1)=(A N,\ad B+E),\qquad (Z_2,W_2)=(O J_A N,uB).
+\end{equation}
+Write $\mathcal F_i=\mathcal F(Z_i,W_i)$. The definitions give
+\[
+ \begin{split}
+ \mathcal F_1&=|AN|^2+1-2l+|E|^2-2\Re\tau(E^\dagger Y_1),\\
+ \mathcal F_2&=|J_A N|^2+a^2-2(t-vs_3)-|k_0|^2 .
+ \end{split}
+\]
+For the second line use $J_A A^{-1}=(I-\mathbf v\cdot\sigma)/a$
+and the definition of $k_0$. Since $A^2+J_A^2=2I$ and
+$l+t=2b\Re\tau Y_0$, we obtain
+\begin{equation}\label{eq:sum}
+ \mathcal F_1+\mathcal F_2\le4-4b\Re\tau Y_0.
+\end{equation}
+For $Q>0$ the slack is $2v(Q-s_3)+|k_0|^2(1-v/Q)^2$ and for
+$Q=0$ it is $v^2$.
+
+\subsection{Using both trace and determinant}
+In what follows let $H^{-1}=xI-\mathbf y\cdot\sigma$, $y=\mathbf y_3$,
+$\alpha=x-vy>0$ and $q=c\alpha$. In the second test $X$ is fixed.
+Choosing its own template gives
+\[
+ \begin{split}
+ \mathcal F_2/\lambda
+ &\ge |A(c aH^{-1}O+uI)|^2/a^2\\
+ &=c^2|AH^{-1}|^2+u^2/a^2+2c\alpha+
+     2c\,k_0\cdot(\mathbf v\times\mathbf y)/a\\
+ &\ge (1+q)^2+c^2a^2|\mathbf y|^2\ge(1+q)^2 .
+ \end{split}
+\]
+Complete the square in $k_0$, using
+$|AH^{-1}|^2-|\mathbf v\times\mathbf y|^2=\alpha^2+a^2|\mathbf y|^2$.
+
+In the first test write
+\[
+ D_*=cH^{-1}A^2+J_*,\qquad J_*=R W_1 B^{-1}R^{-1},\qquad
+ X=A D_*,\qquad X_0=\Re\tau D_*=z+q .
+\]
+With $P=A^{-1}$, \eqref{eq:adj} gives $\mathcal F_1/\lambda\ge X_0^2$.
+We need
+\begin{equation}\label{eq:goal}
+       \mathcal F_1+\mathcal F_2\ \ge\ 8c\lambda .
+\end{equation}
+This already follows if $\alpha\ge2/(1+z)$, since
+$(1+q)^2+(z+q)^2\ge4q(1+z)$. Henceforth suppose $\alpha<2/(1+z)$.
+Write $t=y/x$, reusing the scalar letter from the cost calculation.
+Since $|H|=1$,
+\begin{equation}\label{eq:x}
+ x=\frac{\sqrt{1+\beta}}{1-\beta},\qquad
+ \beta=|\mathbf y|^2/x^2\ge t^2,\qquad 0<t<v.
+\end{equation}
+The last claim follows from $x(1-vt)<1$. Put
+\[
+ M_*=H^{-1} A^2/\alpha-I,\quad d=-\det M_*,\quad
+ g=\frac{v(v-t)}{1-vt},\qquad d_0=\frac{(v-t)^2}{(1-vt)^2}.
+\]
+The matrix $I+M_*$ has trace two and is similar to a positive matrix.
+Consequently $g\le\sqrt{d_0}$ and
+\[
+ 0\le d_0\le d=d_0+\frac{(1-v^2)(\beta-t^2)}{(1-vt)^2}<1.
+\]
+
+For $k=5/7$, choose the template $P^\dagger A=I+kM_*$. Directly,
+\[
+ a^2|P|^2=W=1-2kg+k^2d,\qquad a\det P=D=1-k^2d .
+\]
+Indeed $\tau M_*=0$, $a^2\tau(A^{-2}M_*)=-g$ and
+$a^2\tau(M_* A^{-2}M_*^\dagger)=d$, by expanding and using
+$\det H^{-1}=x^2-|\mathbf y|^2$. Both $W,D$ are positive.
+
+Let $T_*=\Re\det D_*$ and $S_*=z(v+\sqrt{z^2-1})^2$.
+Since $|\ad B-zB|^2=z^2-1$ and $|E|\le v$,
+\[
+ \Re\det(J_*-zI)= z\Re\det(W_1-zB)\ge -S_* .
+\]
+The real part of $\det(D_*-X_0 I)$ is $T_*-X_0^2$. Expanding it as
+$\det(qM_*+J_*-zI)$ with $\ad M_*=-M_*$ yields
+\[
+ \Re\tau(P^\dagger X)=X_0+
+ \frac{k}{2q}\big[X_0^2+q^2d+\Re\det(J_*-zI)-T_*\big].
+\]
+Set $\Lambda=8c-(1+q)^2$. If $X_0^2\ge\Lambda$ use the earlier
+template $A^{-1}$. Otherwise it suffices to prove
+\begin{equation}\label{eq:scalar}
+ 2q X_0+k(X_0^2+q^2d-S_*-\Lambda W/D)\ \ge\ 2q\sqrt{\Lambda W}.
+\end{equation}
+Indeed when $D T_*\ge\Lambda W$ the determinant bound in
+\eqref{eq:adj} applies. Otherwise its trace bound, with the last
+displayed expansion, gives $\mathcal F_1/\lambda\ge\Lambda$.
+The template choice uses only the information available before the
+continuation.

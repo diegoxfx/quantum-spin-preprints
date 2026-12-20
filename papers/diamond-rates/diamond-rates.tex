@@ -1,0 +1,99 @@
+\input{header}
+\begin{abstract}
+We give a dimension-dependent uniform rate for approximating
+instruments in the closure of local operations and classical
+communication. With at most $n$ individual local turns, the
+worst-case error in diamond norm is at most $C/n$. The constant
+depends only on the number of parties and their input dimensions.
+One protocol approximates the entire labelled operation, including
+its action on a reference system. The proof smooths finite-horizon
+values on positive matrices by random congruences. Optimizing the
+covariance retains enough smoothing on small eigenspaces to charge
+the error to a bounded concave trace power. For two qubits with diagonal effects at every step, a
+different construction gives a sharp uniform rate of order
+$n^{-2}$. The lower bound holds even against unrestricted quantum
+protocols. In this class the corresponding worst-case failure
+in exact heralded simulation has order $n^{-1}$.
+\end{abstract}
+
+\section{A uniform bound in operational distance}\label{sec:intro}
+There are $m$ parties. Party $i$ has input dimension $d_i$, with
+$D=\prod_i d_i$. Output dimensions and the number of public
+labels are finite. A quantum instrument $(\mathcal M_j)_{j=1}^s$
+consists of completely positive maps whose sum is trace preserving.
+We keep the label by using the channel
+$\rho\mapsto\sum_j \proj j\otimes\mathcal M_j(\rho)$.
+Throughout, distances use the diamond norm of the difference of
+these channels, with no factor of $1/2$.
+
+A turn is a local instrument performed by one party with its result
+announced. The next party and the local instrument may depend on
+the full public history. We allow local memory, local channels,
+classical processing and shared classical randomness independent of
+the input. Local ancillas are free. The parties have no additional
+shared entanglement. A public decision must be known from the
+transcript. Using these conventions let $\Lo_n$ be the set of
+instruments implementable in at most $n$ turns and
+$\Cl=\overline{\bigcup_n\Lo_n}$ its norm closure, for the prescribed
+type of instrument.
+
+\begin{theorem}\label{th:main}
+There is a finite constant $C=C(d_1,\ldots,d_m)$ such that
+\begin{equation}\label{eq:rate}
+       \sup_{\mathcal M\in\Cl}\ \min_{\mathcal N\in\Lo_n}
+                 \normd{\mathcal M-\mathcal N}\le C/n
+                     \qquad(n\ge1).
+\end{equation}
+The same constant works for every choice of output dimensions
+and label count.
+\end{theorem}
+For example, if a task scores the probability of a particular
+event, including a verification on the output and a retained
+reference, the loss relative to the optimum in $\Cl$ is at most
+$C/(2n)$. This allowance applies to the joint probability of an
+answer and successful verification. It does not enforce zero error
+on a branch with a prescribed label.
+
+\paragraph{Comparison with related questions.}
+The finite-turn hierarchy and compactness at fixed depth are standard
+tools for LOCC \cite{survey}. Cohen \cite{cohen} studies necessary
+conditions on channels and instruments arising as limits. Liu,
+George and Chitambar \cite{lgc} prove a turn obstruction for producing
+exact Bell pairs from a three-party state. Our question allows error
+in the states as well as in the label distribution. A different
+result in the companion manuscript \cite{herald} gives, with failure
+probability $O(n^{-1/2})$, exact implementation of the desired
+instrument on a declared success event. That stronger requirement
+on success permits arbitrary signed separating directions at
+\emph{relative} accuracy. Here we ask for \emph{absolute} accuracy on
+bounded scores. The distinction enters our proof through the
+dependence of such scores on the amplitudes of local filters.
+
+\paragraph{Proof strategy.}
+A protocol splits one local effect at a time into a lottery with
+the same mean. The resulting optimization is related to classical
+separately concave envelopes and alternating martingales
+\cite{ah,abel}. For Abel's work on finite-output measurements we
+rely on the public abstract for this comparison and use no
+result from that work. We first average values over several horizons.
+In each party the average differs from a concave function by at most
+a small uniform defect $\eta$. To make this estimate independent
+of the number of subsequent steps, we need a curvature bound.
+Smoothing an arbitrary small defect on the cone is delicate at
+singular matrices. We use a small positive floor, random changes of
+basis and a minimization over their covariances. A curvature penalty
+in this minimization provides exactly the extra control needed in
+directions where the covariance constraint is active. After
+smoothing, a bounded trace power restores separate concavity.
+A recurrence closes the argument. The proof gives an asymptotic
+constant without attempting to optimize its numerical value.
+
+\input{values}
+\input{covariance}
+\input{metric}
+\input{finish}
+\input{lower}
+\input{twoaxes}
+\input{scope}
+\input{refs}
+\end{document}

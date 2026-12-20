@@ -1,0 +1,183 @@
+\input{header}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\osc}{a}
+\newcommand{\Gr}{\mathfrak a}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\bfv}{\mathbf v}
+\newcommand{\bn}{\mathbf n}
+\newcommand{\wtg}{\mathsf g}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\schur}[1]{\lVert #1\rVert_{\rm rc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cR}{\mathcal R}
+
+\begin{abstract}
+We prove a transportation cost inequality for high-temperature
+quantum Gibbs states with noncommuting interactions on arbitrary
+finite sets. The constants are independent of local dimensions,
+graph degrees and spatial geometry. The cost is controlled by the sum
+of squared single-site oscillations, even in the presence of an
+arbitrary quantum reference. The same estimates imply a fourth
+moment bound for ordinary spectral measurements. This moment is
+optimal. For polarized product states and for thermal XX and XXX
+chains, the largest possible tail at deviation $t$ for unit site
+oscillations is of order $n^2/t^4$ from the fluctuation scale up to
+a linear scale. Few-body sums satisfy a stronger Gaussian bound.
+For open chains with finite-range interactions and a fixed number
+of qubits per site, the scalar versions hold at every fixed positive
+temperature by the logarithmic Sobolev inequality of Chen, Ding and Lu.
+\end{abstract}
+
+\section{Statements and physical interpretation}\label{sec:statements}
+Changing the state of a quantum system at finite temperature costs
+free energy. How far can this move the mean of an observable that
+is insensitive to any one spin? A related experimental question
+concerns the probability of measuring an extreme eigenvalue in
+the original thermal state. The two questions have different
+answers even in a noninteracting paramagnet.
+
+Let $\Lambda$ be a set of $n$ spins with finite, possibly different,
+local dimensions. Write $\E_i$ for the normalized partial trace
+at site $i$ with identity reinserted, $P_i=1-\E_i$, and put
+\[
+ a_i(F)=\norm{P_iF},\qquad
+ \Gr(F)=\Big(\sum_{i\in\Lambda} a_i(F)^2\Big)^{1/2}.
+\]
+Unsubscripted norms of operators are operator norms. We allow
+an additional finite-dimensional reference $R$ on which the
+$\E_i$ act trivially. Write $K=-\beta H=\sum_X K_X$,
+$\rho=\ee^K/\Tr\ee^K$ and
+\[
+ \wtg=\max_i\sum_{X\ni i}\ee^{a|X|}\norm{K_X}
+ \quad (a>0).
+\]
+The terms are Hermitian, supported on nonempty $X\subseteq\Lambda$.
+For $k$-body interactions it suffices to make
+$\beta\max_i\sum_{X\ni i}\norm{H_X}$ smaller than a constant
+depending only on $k$. All logarithms are natural.
+
+\begin{theorem}[Weighted transport]\label{thm:transport}
+For every $a>0$ there are $b_a,C_a>0$ such that whenever
+$\wtg\le b_a$, every state $\nu$ on $\Lambda R$ and every
+Hermitian $F$ satisfy
+\begin{equation}
+ \boxed{\quad
+ \abs{\Tr[(\nu-\rho\otimes\nu_R)F]}
+ \le C_a\,\Gr(F)\sqrt{D(\nu\Vert\rho\otimes\nu_R)} .
+ \quad}\label{eq:tci}
+\end{equation}
+Here $\nu_R=\Tr_\Lambda\nu$ and $D$ is Umegaki relative entropy.
+Neither geometry nor a bound on the number of terms incident
+on a spin is required. Without a reference, the same inequality
+holds at every fixed $0<\beta<\infty$ for the open chains of
+\cite[Theorem 3.2(i)]{cdl}, with a constant depending on the
+temperature, the fixed local dimension and the interaction bounds.
+\end{theorem}
+
+For the latter assertion we take $q$ qubits per site, fixed $q$,
+and nearest-neighbor bonds of norm at most one in the chosen
+units. Grouping finitely many sites and rescaling gives the
+finite-range version in this setting. The sum of squared
+oscillations on blocks of length at most $m$ is at most
+$m\Gr(F)^2$ by telescoping. The all-temperature assertions use
+a theorem of the cited preprint. The high-temperature proof in
+this paper is independent of that input.
+
+In the usual dual definition of quantum $W_1$ \cite[Eqs.~(2)--(3)]{dpr}
+the Lipschitz constant is twice the maximum distance in operator
+norm to the algebra omitting one site. Each $a_i$ is at most
+twice that distance, by contractivity of $\E_i$. Thus in
+particular
+\[
+ W_1(\nu,\rho)^2\le C_a^2 n D(\nu\Vert\rho)
+\]
+for the scalar problem. This addresses the high-temperature
+long-range question in \cite[p.~7]{rf} under a uniform bound
+on the weighted incident strength. It permits, for example,
+two-body couplings of order $1/n$ on a complete graph and
+absolutely summable power laws.
+
+\begin{theorem}[Spectral measurements]\label{thm:spectral}
+In the regimes of Theorem~\ref{thm:transport}, with the same
+rules about a reference, for $F=F^\dagger$ let
+$F_R=\Tr_\Lambda[(\rho\otimes I_R)F]$ and
+$G=F-I_\Lambda\otimes F_R$. Then
+\begin{equation}
+ \Tr_\Lambda[(\rho\otimes I_R)G^4]
+ \ \le\ C\,\Gr(F)^4 I_R .
+ \label{eq:four}
+\end{equation}
+In the scalar case a sum $F=\sum_{|X|\le k}F_X$ of Hermitian
+terms of fixed order $k$ also satisfies, for all real $u$,
+\begin{equation}
+ \log\Tr\rho\ee^{uG}
+ \le C_k u^2\sum_i\Big(\sum_{X\ni i}\norm{F_X}\Big)^2 .
+ \label{eq:local}
+\end{equation}
+In~\eqref{eq:local} the sets $X$ need not be connected.
+\end{theorem}
+
+\begin{theorem}[Optimal tails]\label{thm:sharp}
+For each of the states below, there are $c,C,c_0,C_0>0$
+independent of $n$ such that, for $C_0\sqrt n\le t\le c_0 n$,
+\begin{equation}
+ c\frac{n^2}{t^4}\ \le\
+ \sup_{\substack{F=F^\dagger\\\max_i a_i(F)\le1}}
+ \Tr\rho\,\ind_{\{|F-\Tr\rho F|\ge t\}}
+ \ \le\ C\frac{n^2}{t^4}.
+ \label{eq:tail}
+\end{equation}
+The states are polarized products $[(I+m Z)/2]^{\otimes n}$
+at any fixed $0<m<1$, and the open XX and antiferromagnetic XXX
+chains at fixed positive, finite inverse temperature. For the latter
+two we use $H=\sum_{j=1}^{n-1}(X_jX_{j+1}+Y_jY_{j+1}
++\Delta Z_jZ_{j+1})/4$, $\Delta=0,1$, respectively.
+The optimum uniform coefficient of $u^2$ in the spectral
+log-Laplace bound under the same site constraint is
+$\Theta(n^2/\log n)$ as $n\to\infty$.
+\end{theorem}
+
+The observable in the lower bound can depend on $t$.
+It includes a coherent rotation of many spins and is not a
+fixed-order sum. Equation~\eqref{eq:tail} concerns a projective
+measurement of that observable. It makes no assertion about
+the efficiency of implementing the measurement. A Gaussian
+spectral estimate with variance proxy $O(n)$ for every such
+observable would contradict the lower bound, even for a
+product Gibbs state at arbitrarily small fixed nonzero bias.
+
+\paragraph{Relation to previous work.}
+The transportation and spectral Laplace transforms are
+distinguished explicitly in \cite[pp.~26--28]{dpr}.
+There are transportation inequalities for commuting
+interactions \cite[Theorem 4]{dpr}, bounds for a local metric
+\cite[Theorem 4.1]{dpast}, and spectral concentration for
+few-body sums \cite[Theorem 1]{ks}. Our sampler is the balanced
+generator of Bakshi, Liu, Moitra and Tang
+\cite[Definition 4.1]{blmt}, with on-site averaging.
+Bertoni and De Palma \cite[Theorem 6.2]{bdp} prove rapid
+mixing for two-body qubit systems on arbitrary graphs.
+We need an estimate summable in both site indices, an
+identity for a perturbed Gibbs state and a form bound on
+the doubled space. We give these arguments below. No
+priority claim is needed for the statements.
+
+\input{tilt}
+\input{influence}
+\input{double}
+\input{decay}
+\input{alltemp}
+\input{fourth}
+\input{tails}
+\input{refs}
+\end{document}

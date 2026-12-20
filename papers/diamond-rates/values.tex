@@ -1,0 +1,143 @@
+\section{Scores and local effects}\label{sec:values}
+We work with the unnormalized Choi convention
+$\Ch(\Phi)=\sum_{a,b}\ket a\!\bra b\otimes\Phi(\ket a\!\bra b)$.
+For the labelled channel these matrices are block diagonal in the
+labels. Let $f$ range over Hermitian matrices of operator norm at
+most one on this Choi space. For an instrument $\mathcal N$ and
+local square filters $J_i$ write
+\[
+ \mathcal F_f(\mathcal N,J)
+     =\Tr f\,\Ch\bigl(\mathcal N\circ\mathcal J\bigr),
+ \qquad
+ \mathcal J(\rho)=(\otimes_i J_i)\rho(\otimes_i J_i)^\dagger .
+\]
+The filtered map may have arbitrary positive effect.
+Put $X_i=J_i^\dagger J_i$. The supremum of this expression over
+$\Lo_n$ is a function $V_n(X)$ of the local effects alone. Polar
+isometries on the supports can be extended to unitaries and absorbed
+into the subsequent protocol. Let $g=V_0$, $\vv=\sup_k V_k$, and
+write $\II$ for the tuple of identity matrices.
+
+\begin{lemma}[Game description]\label{lem:game}
+On positive semidefinite matrices, $V_n$ is homogeneous of degree
+one in each coordinate. Let $C_i$ replace a function by the supremum
+of its expected value after a finite lottery in $X_i$ of mean $X_i$,
+leaving the other coordinates unchanged. Then
+\[
+             V_{n+1}=\max_i C_i V_n .
+\]
+The sets $\Lo_n$ are compact and convex. On bounded sets the
+$V_n$ and $\vv$ are bounded, and as functions of the local
+amplitudes $J_i$ they are Lipschitz with a common constant.
+All these bounds depend only on input sizes and on the bound for
+the local effects.
+\end{lemma}
+
+\begin{proof}
+One may keep all local environments up to the final channels.
+At any public branch a party can therefore maintain its accumulated
+filter in positive square-root form, up to an isometry with a
+local inverse on the image. A single turn splits the acting effect.
+For $X_i=\sum_k p_k Y_k$ with nonnegative $p_k$ summing to one,
+use $\sqrt{p_k}\sqrt{Y_k}\,X_i^{-1/2}$ on its support, completing
+on the kernel. The positive-weight child effects are supported
+there. Conversely, the effects after a local instrument add to the
+parent, and the scalars may be moved into lottery weights by
+homogeneity. At zero turns the parties can choose a public label
+and apply arbitrary local channels to the filtered states, or
+randomize such choices. This proves the recursion.
+
+For completeness, one may normalize the nonzero effects to
+$\Tr X_i=d_i$ at each step. The graph of attainable expected Choi
+matrices over the product of those compact sections is compact at
+depth zero, by continuity of square roots, compactness of local
+channels and convexification over public choices. At an induction
+step, for fixed passive coordinates take the convex hull of the
+pairs consisting of an acting child effect and its attainable Choi
+matrix. The mean of the first entry is prescribed. Carathéodory's
+theorem bounds the number of entries in a list by the real ambient
+dimension plus one. Compactness of the graph, including variation
+of the passive coordinates, follows by taking convergent
+subsequences of such lists. Take the finite union over actors and
+convexify at fixed effects. This also covers arbitrary outcome
+spaces by barycentres in compact convex hulls. In particular all
+the finite-horizon maxima exist. This argument is a version of
+finite-round compactness \cite{survey}.
+
+Finally the Choi matrix is obtained by applying a channel to
+one side of a rank-one operator on the vectorized product filter.
+Channels contract trace norm on Hermitian differences. For two
+vectors $u,v$, the trace norm of $uu^\dagger-vv^\dagger$ is at most
+$(\norm u+\norm v)\norm{u-v}$. Taking a supremum preserves the
+common Lipschitz bound. This also gives boundedness.
+\end{proof}
+
+In the rest of the proof $C$ and $c$ denote finite positive
+constants, allowed to change at each use, depending only on input
+sizes. We use the Hilbert--Schmidt norm on matrices unless another
+norm is indicated. All local matrices in the estimates range over
+fixed bounded sets determined by the input sizes.
+
+\subsection{Averaging over the horizon}
+Define the uniform root error
+\[
+ E_n=\sup(\vv(\II)-V_n(\II)),
+\]
+where the supremum also allows every finite output type, label
+count and choice of $f$ above. We have $E_n\le 2D$. Moreover
+\begin{equation}\label{eq:root}
+             0\le\vv(X)-V_n(X)\le C E_n
+\end{equation}
+on bounded sets. Indeed precomposing by the fixed filters
+$\sqrt{X_i}$ transfers the score to the unfiltered Choi matrices
+by congruence on the input registers. Its operator norm grows by
+at most $\prod_i\norm{X_i}_{\op}$. This argument also applies on
+proper support faces without any inverse.
+
+Fix $0\le a\le b$, put $N=b-a+1$, and set
+\[
+       A=\frac1N\sum_{k=a}^b V_k,\qquad H_i=C_i A,\qquad R_i=H_i-A.
+\]
+The function $H_i$ is concave in coordinate $i$ by pooling
+lotteries. It has the same uniform bounds and amplitude Lipschitz
+property as in Lemma~\ref{lem:game}. It is the value when party $i$
+acts first and only then the remaining allowance is drawn uniformly
+from $a,\ldots,b$ and announced. The protocol for this auxiliary
+game is chosen before seeing the allowance, so the same
+fixed-channel comparison applies. On our bounded sets,
+\begin{equation}\label{eq:defect}
+       0\le R_i\le \frac{V_{b+1}-V_a}{N}
+              \le \eta,\qquad \eta=C_0 E_a/N .
+\end{equation}
+The first upper bound uses $C_i V_k\le V_{k+1}$.
+Here and below take $C_0$ large enough to apply
+\eqref{eq:root} throughout the smoothing construction, for
+example on $\norm{X_j}_{\op}\le4(d_j+1)$.
+If $E_a=0$, all subsequent errors vanish.
+
+\subsection{Two one-sided estimates}\label{sec:onesided}
+For $X_i=J_i^\dagger J_i$ we may insert any additional local CP
+term to increase the input effect by $uI$, $u\ge0$. More precisely,
+\begin{equation}\label{eq:filler}
+   g((X_i+uI)_i)\ \ge\ g(X)-Cu,\qquad 0\le u\le1 .
+\end{equation}
+To see this, at each site keep the old zero-turn map of effect
+$X_i$ and add a fixed preparation with effect $uI$. A CP map of
+specified effect factors through its positive square-root filter
+by inverting on the support and completing to a channel. Terms
+with a new preparation have total Choi trace $O(u)$.
+The label is unchanged.
+
+If $\mathcal V$ denotes any of the amplitude-Lipschitz functions
+above, $Q$ is positive definite and $P$ is positive semidefinite
+in one coordinate, then
+\begin{equation}\label{eq:lip}
+    \mathcal V(Q+P)-\mathcal V(Q)
+             \le C\Tr(Q^{-1/2}P).
+\end{equation}
+Passive coordinates are suppressed. The square-root difference is
+positive semidefinite by operator monotonicity, so its
+Hilbert--Schmidt norm is at most its trace. The tangent bound for
+$\Tr\sqrt Q$ gives at most $\Tr(Q^{-1/2}P)/2$ for that trace.
+Both square-root facts follow, for instance, from the positive
+resolvent representation of fractional powers used below.

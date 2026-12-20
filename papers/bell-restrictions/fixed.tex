@@ -1,0 +1,56 @@
+\begin{lemma}[Two fixed supports, {\cite[Proposition 8.2]{crossing}}]\label{lem:fixed}
+If two sites are fixed and one remaining site has zero cross block,
+then $4\E(h\mid\mathrm{node})\le\sqrt{P_0P_1}$ even for a complete
+separable continuation.
+\end{lemma}
+\begin{proof}
+Put $a_{is}=\sqrt{\det H_{is}}$, $g_i=\sqrt{a_{i0}a_{i1}}$ at the
+node. Each edge weight $w_{ij,s}=\Tr(H_{is}H_{js}^\top)/2$
+is at least $a_{is}a_{js}$. For a fixed site multiply the test below
+by $g_i\Tr(H_{i0}^{-1}H'_{i0})/2$, where primes denote terminal
+effects. This has initial value $g_i$ and dominates $d_i$ at any
+positive success since $T_i$ is fixed. The other two sites use a
+squared norm with factors $u,u^{-1}$, $u>0$, on its two terms.
+The cross term vanishes initially. For unscaled initial squared
+norms $a,b$, choose $u$ to give $2\sqrt{ab}$.
+
+\emph{Adjacent remaining sites $A,D$.}
+Let $Q=(T_CT_B^\top)^{-1}$ and let $\operatorname{pol}$ denote the
+unitary polar factor. For $H=H_{A0}$, $G=H_{D0}^\top$ set
+\[
+ U=(\det H\det G)^{1/4}H^{-1/2}
+    \operatorname{pol}(H^{1/2}QG^{1/2})G^{-1/2}.
+\]
+Use $\norm{uA_0 U D_0^\top-u^{-1}A_1D_1^\top}_F^2$ on the
+updated maps. This is separately linear in their effects. We have
+$|\det U|=1$, and $U^{-1}Q$ has positive eigenvalues by similarity.
+On success the ring equation gives the middle factor $uU+u^{-1}Q$
+between $A_0$ and $D_0^\top$. Its determinant modulus is at least
+$4\sqrt{|\det Q|}$ by applying $x+y\ge2\sqrt{xy}$ to both
+eigenvalues. Hence the test is at least $8d_A d_D$. Initially
+$a=2a_{A0}a_{D0}$, $b=2w_{AD,1}$, so
+$g_Bg_C\sqrt{ab}/2\le\sqrt{P_0P_1}$ by the other three edge bounds.
+
+\emph{Opposite remaining sites $A,C$.}
+Write $P=T_D^\top$, $Q=(T_B^\top)^{-1}$ and
+\[
+ W(H,Z,G)=(\det H\det G)^{1/4}H^{-1/2}
+       \operatorname{pol}(H^{1/2}ZG^{-1/2})G^{-1/2}.
+\]
+Set $U=W(H_{A0},Q,H_{C1})$, $V=W(H_{A1},P,H_{C0})$.
+The squared norm $\norm{uA_0 U C_1^\dagger-u^{-1}A_1 V C_0^\dagger}_F^2$
+is also separately linear. Both $U,V$ have determinant modulus one,
+and $UQ^\dagger,VP^\dagger$ are positive definite. On success
+$T_A P T_C=-Q$, so multiplying the middle factor between $A_0$
+and $C_1^\dagger$ on the right by $Q^\dagger$ gives
+$uUQ^\dagger+u^{-1}T_A VP^\dagger T_A^\dagger$.
+For positive two-by-two matrices,
+$\det(Z+Z')\ge4\sqrt{\det Z\det Z'}$ by diagonalizing
+$Z^{-1/2}Z'Z^{-1/2}$. The middle determinant modulus is at least
+$4\sqrt{|\det T_A|/|\det T_C|}$. Thus the test dominates $8d_A d_C$.
+Here $a=2a_{A0}a_{C1}$, $b=2a_{A1}a_{C0}$, and
+$g_Bg_D\sqrt{ab}/2=\prod_i g_i\le\sqrt{P_0P_1}$.
+
+In both cases the full test dominates $16h$ by Lemma~\ref{lem:leaf}
+and has conditional mean at most $4\sqrt{P_0P_1}$.
+\end{proof}

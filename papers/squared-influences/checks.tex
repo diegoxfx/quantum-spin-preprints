@@ -1,0 +1,12 @@
+\section{Reproducibility}
+The arguments above are analytic. The accompanying
+\texttt{check\_metric.py} provides a numerical check of the
+matrix comparison. It constructs six three-qubit examples with
+two overlapping Hermitian interactions and a fixed random seed.
+At an interior time it compares the first two derivatives with
+finite differences and the curvature with its orthogonal
+residual formula. It checks the endpoint order and compares
+the weighted metric with the matrix geometric mean at the
+same interior time. The trial weights and error allowances in
+the script are specific to these examples. They do not certify
+uniform constants in the theorems.

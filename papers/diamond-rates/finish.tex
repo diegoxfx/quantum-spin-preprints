@@ -1,0 +1,75 @@
+\section{From curvature to one approximating instrument}
+At fixed dispersions every perturbation $X_i\mapsto Q_i$ is
+affine. Let $C_1$ be the constant from Lemma~\ref{lem:curvature}
+at $\epsilon_0=L_0/2$. Define
+\[
+      T(X)=(\Sc A)(X)+C_1\frac{\eta}{t^2}
+                               \sum_i\Tr (X_i+t^2 I)^\beta.
+\]
+We claim $T$ is separately concave on $\setK$ whenever
+$\eta\le t^4$. Fix an interior point of a segment varying only
+coordinate $i$. Freeze any minimizing tuple at this point.
+The resulting expression is an upper bound for $T$ on the
+segment and agrees with $T$ at the point.
+In the expectation write $A=H_i-R_i$. The first term is concave.
+The second derivative of the smoothed defect is bounded in
+absolute value by \eqref{eq:curv}, also after averaging over
+the passive noises since the bounds are uniform. The direct
+penalty and the added trace power have combined second derivative
+\[
+    -L_0\Tr B_{\Sigma_i} K_\alpha
+              -C_1(\eta/t^2)\Tr K_\beta .
+\]
+Thus the upper limit of the symmetric second difference quotient
+of $T$ is nonpositive. This suffices for concavity by continuity.
+If $T$ were below a chord on $[0,1]$, then $T$ minus that chord
+plus $\epsilon s(1-s)$ would still have a negative interior
+minimum for some $\epsilon>0$. The symmetric second difference
+quotient of $T$ at the minimum would be at least $2\epsilon$.
+This proof needs no regularity of a minimizing choice.
+
+By Lemma~\ref{lem:root}, $T+Ct^2$ majorizes $g$.
+Jensen along any finite tree from $\II$ then gives
+\begin{equation}\label{eq:rec}
+    E_{b+m}\le C_2\left(t^2+\frac{\eta}{t^2}\right),
+       \qquad 0<t\le t_0,\qquad \eta=C_0 E_a/N\le t^4 .
+\end{equation}
+Indeed $T(\II)\le V_{b+m}(\II)+Ct^2+C\eta/t^2$ and all constants
+are uniform over the chosen scores and output types.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We spell out the induction in \eqref{eq:rec} because the defect
+condition matters. Set $a=\lfloor n/2\rfloor$, $b=n-m$ for
+$n\ge4m+4$. If $E_a\le L/a$, then
+$\eta\le C_3 L/n^2$, for instance with $C_3=12C_0$.
+Take $L=A_0 K$ with
+\[
+    A_0\ge\max\{2C_2,2D/t_0^2\},\qquad
+    K\ge\max\{1,C_3 A_0,2C_2 C_3,(4m+4)t_0^2\}.
+\]
+If $n\le K/t_0^2$, then $E_n\le2D\le L/n$.
+For larger $n$ set $t^2=K/n$. The inductive hypothesis gives
+$\eta\le t^4$ and \eqref{eq:rec} yields
+$E_n\le (C_2 K+C_2 C_3 A_0)/n\le L/n$.
+
+Fix the output type. The support functions of the two compact
+convex sets of Choi matrices for $\Cl$ and $\Lo_n$ therefore
+differ by at most $L/n$ in every direction of operator norm at
+most one. By separation, the larger set is contained in the sum
+of the smaller and the trace-norm ball of radius $L/n$.
+For any linear map $\Phi$, $\normd{\Phi}\le\norm{\Ch(\Phi)}_1$.
+Indeed write a trace-norm-one input with any reference as a
+convex combination of dyads of unit vectors using a singular
+value decomposition. Each vector is the image of the
+unnormalized maximally entangled vector under a matrix on its
+reference leg of Hilbert--Schmidt norm one. These two matrices
+multiply the Choi matrix on its reference leg from the two sides
+and cannot increase its trace norm. This gives \eqref{eq:rate}
+with $C=L$.
+\end{proof}
+
+The use of bounded scores is essential to this argument.
+A small Choi error does not imply domination in the positive
+semidefinite order. In particular, \eqref{eq:rate} gives no
+$O(1/n)$ estimate for the failure probability in exact heralded
+simulation. The following family illustrates the distinction.

@@ -1,0 +1,72 @@
+\section{Averaging and scope}
+Undoing the frame change in \eqref{nb:eq:outcome} gives
+\[
+ 4H\le |S|\,|N\Omega^\dagger M|
+             -t\Re\la S,N\Omega^\dagger M\ra .
+\]
+We proved this for a contributing outcome. The right side is
+nonnegative by Cauchy--Schwarz and $t\le1$, hence it bounds zero in
+all remaining outcomes, even when $B,C$ were never compressed.
+For fixed $\Omega$ the sums of the squared norms and of the cross
+inner product are their values before the joint instrument.
+Indeed its operators $D_i,F_i$ act on $S$ and $N\Omega^\dagger M$
+by exactly the same rule $X\mapsto F_i X D_i^\top$. Vectorization
+and completeness give the assertion. Cauchy--Schwarz on the first
+term proves \eqref{nb:eq:theorem}. The initial inner product vanishes
+if $C_0^\dagger C_1=0$ or $B_0^\dagger B_1=0$, by moving the
+corresponding factors together under the trace.
+
+When $W=0$ any $\Omega$ can be used. Averaging
+$|N\Omega^\dagger M|^2$ over the four Pauli choices, including the
+identity, gives $|N|^2|M|^2=P_0$ by the Pauli averaging identity.
+At least one choice therefore gives the first part of
+Theorem~\ref{nb:thm:main}. In fact the same choice argument can be used
+within a single outcome, giving $4H\le\sqrt{P_0P_1}$ there with
+the outcome weights. This proves the theorem.
+
+\subsection{Fidelity tending to one at a fixed node}
+The bounds hold for a limiting accepted weight when the input maps
+at the node are fixed, the support designation at the intermediate
+outcome is respected and the total accepted weight orthogonal to
+$Y$ tends to zero. We give details because accepting just a subset
+of the intermediate outcomes could otherwise spoil completeness.
+
+Use the normalized maximally mixed reference input on the local
+input spaces. Keep the intermediate and terminal products of
+effects, the final maps, the eligibility mark at the intermediate
+stage and a terminal acceptance mark. Dilate each terminal outcome
+locally to keep the environment. Maps from four input dimensions
+to a qubit and an environment use at most eight local environment
+directions, by taking the two output components of every column.
+Thus the marked data live in a compact set after trace normalization.
+Pass to a weakly convergent subsequence realizing the upper limit.
+Intermediate completeness and conditional terminal completeness pass
+to this limit by integration against continuous functions of the
+intermediate data, including the eligibility mark. The terminal
+acceptance mark is not used in these conditioning functions.
+
+The rank conditions on eligible outcomes are closed. The orthogonal
+weight is nonnegative and continuous, so accepted maps of positive
+weight in the limit are exact almost surely. In each conditional
+law, product-effect completeness implies that the individual terminal
+supports are contained in their intermediate supports almost surely.
+For instance, test the conditional mean against the projection onto
+the kernel of an intermediate effect, tensor the other identities
+and use nonnegativity. Hence the maps factor on those supports.
+The same argument applies to the first instrument relative to the
+fixed inputs. At $A,D$ the intermediate effects stay fixed. Local
+unitaries on images can be absorbed into later maps. Consequently the
+tests and averaging in the proof apply to the limiting laws with sums
+replaced by integrals. No inverse of a singular matrix is needed on
+a zero-weight outcome.
+
+\subsection{What is left}
+For a nonzero overlap the proof uses both equal singular values of
+$A_1D_1^\top$ and equal singular values of its normalized compression
+$W$. The latter need not follow from the former. Even when they
+both hold, an aligned imbalance can make $|N\Omega^\dagger M|^2$
+larger than $P_0$. The conditions are sufficient, and failure of
+a condition does not supply an improved protocol. Another case
+outside the argument allows $A$ or $D$ to change their maps while
+$B,C$ are choosing their supports. The fixed-frame average would
+then require an additional estimate.

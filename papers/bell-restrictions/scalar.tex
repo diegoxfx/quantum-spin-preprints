@@ -1,0 +1,115 @@
+\section{Triangular reduction and the scalar inequality}
+We prove, still in the coordinates $W=tI$ and $0\le t<1$, that
+\begin{equation}\label{nb:eq:outcome}
+ 4H\ \le\ |S|\,|NM|-t\Re\la S,NM\ra .
+\end{equation}
+For every $s>0$ set
+\[
+ Q_s=|\mathcal G(K)|^2+s^2|\mathcal G(I)|^2
+       -2st\Re\la\mathcal G(K),\mathcal G(I)\ra
+     =r|\mathcal G(K)|^2+|\mathcal G(sI-tK)|^2 .
+\]
+We will show $\Lambda Q_s\ge4s$. Since $\Lambda=d/(2H)$, this
+is equivalent to $4H\le |S|^2/(2s)+s|NM|^2/2-t\Re\la S,NM\ra$.
+Minimizing in $s$ gives \eqref{nb:eq:outcome}.
+
+\subsection{Retaining the full norm in the trace test}
+Apply unitary similarity to put $K$ in upper triangular form with
+diagonal $k,j$. This conjugates the domain matrices and changes
+the two outside factors of $\mathcal G$ accordingly. By QR on the
+left factor and RQ on the right, and dropping outside unitaries,
+we may compute norms and inner products as if
+$\mathcal G(X)=L X R$ with $L,R$ upper triangular and invertible.
+Put
+\[
+ A=|L_{11}R_{11}k|^2,\qquad B=|L_{22}R_{22}j|^2,\qquad
+ u=|s/k-t|,\qquad v=|s/j-t|.
+\]
+The diagonal entries give
+$2Q_s\ge 2r|\mathcal G(K)|^2+A u^2+B v^2$.
+The first term retains the entire matrix, including its off-diagonal
+entry.
+
+For any $x,y\in\C$, in \eqref{nb:eq:reflect} choose an upper triangular
+$Y$ with diagonal $ky,jx$. Then $\mathcal R_K(Y)$ has diagonal
+$kx,jy$. Choose $Y_{12}$ to cancel the upper off-diagonal entry
+of $L\mathcal R_K(Y)R$. This is possible because its coefficient is
+$-L_{11}R_{22}\ne0$. The trace on the right side only uses the
+diagonal, since $Z_0^\dagger=K^{-1}$. Bounding $|Y|^2$ below by
+the diagonal contribution yields
+\[
+ \Lambda(A|x|^2+B|y|^2)\ge
+ b^2|x|^2+a^2|y|^2+\frac{|J_1x+K_1y|^2}{2r},
+\]
+where $a=|k|,\ b=|j|,\ J_1=1+tj,\ K_1=1+tk$.
+No normality of $K$ is required and repeated eigenvalues are allowed.
+Set $|x|=u$, $|y|=v$ and align the phases in the last square.
+Using \eqref{nb:eq:trace} separately now gives
+\begin{align}
+ 2\Lambda Q_s &\ge Z,\nonumber\\
+ Z&=a^2+b^2+2+2t\Re(k+j)+b^2u^2+a^2v^2
+       +\frac{(|J_1|u+|K_1|v)^2}{2r} . \label{nb:eq:Z}
+\end{align}
+
+\subsection{The four real sign choices}
+For fixed magnitudes, the expression in \eqref{nb:eq:Z} is separately
+concave in $\Re k/a,\Re j/b$ on $[-1,1]^2$. Indeed $u^2,|K_1|^2$
+are nonnegative affine functions of the first coordinate, as are
+$v^2,|J_1|^2$ in the second. The only nonlinear term in either
+coordinate separately is a positive multiple of
+$(u|K_1|)(v|J_1|)$, with each factor concave by the geometric mean.
+It suffices to take $k=\epsilon a$, $j=\delta b$, $\epsilon,\delta=\pm1$.
+
+Absorb $\epsilon$ into the sign of $t$ and put $f=\epsilon\delta$.
+From now on $-1<t<1$, $k=a$, $j=fb$. Set
+\[
+ m=(a+b)/2,\quad n=(a-b)/2,\quad P=ab,\quad l=s/P,\qquad
+ y=l(m^2+n^2),\quad z=lm.
+\]
+Write $u_0=bl-t$, $v_0=al-ft$, $X=(1+ftb)u_0+(1+ta)v_0$.
+Then $u=|u_0|$, $v=|v_0|$ and the final numerator in \eqref{nb:eq:Z}
+is at least $X^2$. Denote by $E$ the resulting lower bound for
+$(Z-8s)/2$.
+
+For $f=1$, expansion gives
+\[
+ E=(m-z)^2+\frac{(1-y+t(m-z))^2}{r}
+       +n^2\big[1+6l+(2ml-t)^2\big]\ge0.
+\]
+For $f=-1$ the corresponding identity is
+\[
+ E=m^2(1-l)^2+(y-1)^2+n^2(1+6l)
+       +2nt(1+y)+n^2t^2+
+        \frac{m^2((1+l)t+2nl)^2}{r}.
+\]
+Replace $r$ in this last denominator by one, obtaining a lower
+bound $D t^2+2L t+C$ with
+\[
+ \begin{split}
+ D&=n^2+m^2(1+l)^2,\qquad
+ L=n[1+y+2m^2 l(1+l)],\\
+ C&=m^2(1-l)^2+(y-1)^2+n^2(1+6l)+4m^2 n^2l^2.
+ \end{split}
+\]
+Here $D>0$. With $N_*=n^2$ and $m^2=P+N_*$, expand
+$DC-L^2=c_0+c_1N_*+c_2N_*^2+c_3N_*^3$ to obtain
+\[
+\begin{aligned}
+ c_0&=P(1+l)^2[(Pl-1)^2+P(l-1)^2],\\
+ c_1&=P^2l^2(1+l)(1+5l)+2P(l^4-3l^2-4l+2)+(1+l)^2,\\
+ c_2&=8Pl^4+4Pl^3+l^4+2l^3-4l+4,\qquad c_3=4l^4 .
+\end{aligned}
+\]
+The coefficient $c_2$ is positive by considering $l\le1$ or $l\ge1$
+separately. In the latter case $l^4+2l^3\ge3l$ suffices up to $l=4$,
+and $l^4\ge4l$ thereafter.
+For $c_1$ use $\sqrt{(1+l)(1+5l)}\ge 1+2l$ and the arithmetic--geometric
+mean of the first and last terms, giving
+\[
+ c_1\ \ge\ 2P(l^4+2l^3-3l+2)>0.
+\]
+For $l\le1$, use $2l^3\ge3l/2-1/2$ by the tangent at $1/2$.
+For $l\ge1$ use $l^4+2l^3\ge3l$.
+Thus $DC-L^2\ge0$, proving $E\ge0$ and \eqref{nb:eq:outcome}.
+The script \texttt{check\_scalar.py} verifies these identities
+in rational arithmetic.

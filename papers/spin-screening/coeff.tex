@@ -1,0 +1,141 @@
+\section{The coefficient at fixed distance}\label{sec:coeff}
+
+We first work in finite volume. Attach independent real weights
+to the bonds. Conditional information is real analytic near zero
+couplings, by faithfulness at the origin. If any bond on the
+unique path between the two nearest end sites has weight zero,
+the state factors across the cut and the conditional information
+vanishes. Nonnegativity for both signs of that coupling also
+forces a zero first derivative there. Every Taylor monomial
+therefore contains each of the $r$ path weights at least twice.
+The degree-$2r$ coefficient can be computed with all outside
+bonds absent. We are left with an isolated path of $r+1$ sites,
+with single-site endpoints.
+
+Write $h_1,\ldots,h_r$ for its interactions in exchange units.
+Assume each has zero partial trace over either endpoint. This
+holds for both zero-field models. Define the nested commutator
+by
+\[
+ L_1=h_1,\qquad L_j=[L_{j-1},h_j],\quad 2\le j\le r.
+\]
+We claim that the coefficient of $b^{2r}$ is
+\begin{equation}
+ K_r\,\tn{L_r}^2 .
+ \label{eq:coefficient}
+\end{equation}
+
+Use $\sigma=I_A/d_A\otimes\rho_{BC}$ in Lemma~\ref{lem:loss},
+with the minimizing $M,N$. If any path weight vanishes, the
+two products of powers agree by tensor factorization, giving
+$D_z=0$. Every coefficient in $D_z$ therefore contains every
+bond at least once. To compute its square-free term we may
+drop every expression containing two copies of any bond weight.
+In the trace over $A$, every word containing $h_1$ exactly once
+then vanishes. Consequently $\sigma$ agrees to these orders with
+the Gibbs state for $H_0=H-h_1$, since the two partition functions
+also agree at these orders. Similarly, in the trace over $C$,
+$h_r$ is deleted. For $r=1$ both traced Hamiltonians are zero.
+
+The unprimed product is thus $\ee^{-bzH_0}\ee^{bzH}$ to the
+orders needed, and the primed one has no contribution using all
+bonds. In the Taylor expansion of the first product use the
+generator $\RR_H-\LL_{H_0}$ acting on $I$. The first step gives
+$h_1$. Each subsequent step must extend the support using the
+next bond, acting by a commutator. Hence
+\[
+ D_z=(bz)^r L_r/r!+O(b^{r+1})
+\]
+at fixed $z$ with the weights set equal. At $b=0$ the squared
+weighted norms in~\eqref{eq:loss} reduce to normalized squares.
+For fixed volume, derivatives to any fixed order grow only
+polynomially in $|t|$ on both integration lines, by the integral
+derivative formula for the exponential of a Hermitian logarithm
+times $z$. On the imaginary line $D_0=0$ also gives a factor
+$|t|$ near zero for the derivatives. This justifies termwise
+differentiation against the weights and proves~\eqref{eq:coefficient}.
+
+A starting Pauli bond in XX has two terms and in XXX has three,
+each of modulus $1/4$. At an extension, one new Pauli choice
+in XX or two in XXX anticommute with the current last letter.
+Each surviving term gains a factor of modulus $1/2$.
+In XX the new last letter always belongs to $\{X,Y\}$.
+There is no collision between resulting words. The last two
+letters determine the previous last letter and the newly appended
+interaction. Orthogonality gives precisely the two multipliers
+in Theorem~\ref{thm:coeff}.
+
+\paragraph{Uniformity in the volume.}
+For fixed $r$ the endpoint marginal of length $r+1$ has a
+complex-analytic neighborhood of $b=0$ with a bound independent
+of the exterior volume. We give details to avoid taking a
+formal high-temperature series through a thermodynamic limit.
+
+Use normalized trace. Group the power series of
+$\tr\exp(-bH)$ by the set of bonds actually used. Its weight
+factors over connected components, since disjoint intervals
+of sites commute and the normalized trace factors. A component
+of $l$ successive bonds has absolute weight at most
+$z_0^l$ with $z_0=\exp(|b|)-1$, by summing multiplicities in
+the exponential series. Take $z_0\le1/32$. On an interval of
+bonds, the ratio of its partition function to that with its
+leftmost bond removed differs from one by at most $1/2$.
+Indeed condition on the first component of length $l$ if this
+bond is occupied. The next bond is absent. By induction on
+interval length the ratio of remaining factors to the denominator
+costs at most $2^l$, and $\sum_{l\ge1}(2z_0)^l<1/2$.
+The same applies from the right. Deleting any single bond
+also costs a factor at most two in the inverse ratio. Condition
+on the component containing that bond. There are at most $l$
+positions within a length $l$ component and the two sides cost
+at most $2^{l+1}$ together. Use
+$\sum_{l\ge1} l\,2^{l+1} z_0^l<1/2$. Repeated deletions are
+allowed since the remaining components are intervals.
+
+For a norm-one observable on the fixed window, regard its full
+support interval as marked. Sum all words meeting the mark
+or connected to it. If they extend by $i,j$ bonds on the left
+and right, those external bonds must all occur. Internal bonds
+are arbitrary, giving the bound $(1+z_0)^r z_0^{i+j}$. The
+unmarked components sum to partition functions outside the
+resulting interval with its two adjacent bonds absent. Dividing
+by the full partition function costs at most $2^{r+i+j+2}$
+by the deletion estimate. Summing $i,j$ proves the asserted
+analytic bound on every entry of the marginal. In fixed
+dimension a smaller uniform neighborhood thus keeps the
+matrix logarithms analytic about the tracial state.
+The power-series remainder for the endpoint conditional
+information is uniform.
+
+Finally the extra information gained by enlarging the endpoints
+is a sum of at most two conditional informations with one extra
+conditioning site, by the chain rule. The upper bound of
+Section~\ref{sec:upper} makes this $O_r(b^{2r+2})$ uniformly.
+This proves the remainder claim also for arbitrary outside
+lengths and local limits.
+
+\paragraph{The universal constants.}
+The same scalar Mellin computation as in Lemma~\ref{lem:loss}
+gives the exact rational formula
+\begin{align}
+ K_r&=\int_0^\infty(1+s)
+       \left([x^r]\frac1{s+\ee^x}\right)^2\,\dd s
+ \nonumber\\
+ &=\frac1{(r!)^2}\sum_{i,j=1}^r
+ \frac{(-1)^{i+j}i!j!}{i+j}
+ \left\{\begin{matrix}r\\i\end{matrix}\right\}
+ \left\{\begin{matrix}r\\j\end{matrix}\right\}.
+ \label{eq:kr}
+\end{align}
+Indeed the Mellin transform of the coefficient is
+$-\pi z^r/(r!\sin(\pi z))$, and expanding the denominator in
+powers of $\ee^x-1$ gives the Stirling numbers of the second kind.
+In particular $K_1=1/2$ and $K_2=1/24$.
+
+For the large-$r$ limit use the two real integrals in
+Theorem~\ref{thm:coeff}. On $|t|\ge r^{2/3}$ each integrand is
+$(4+o(1))t^{2r}\exp(-2\pi|t|)$ uniformly. The part below that
+cutoff is negligible compared with $(2r)!/(2\pi)^{2r+1}$,
+by bounding the integrands separately on $[0,1]$ and
+$[1,r^{2/3}]$ and using Stirling's formula. Thus
+$K_r\sim 4\binom{2r}r/(4\pi^2)^r$, as claimed.

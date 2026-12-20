@@ -1,0 +1,134 @@
+\section{The cost of a projected second singular value}\label{sec:proj}
+Keep one matching $s$ fixed. Write the maps at site $i$ as
+$[A_i,B_i]$ in order $s,1-s$. On the four local images of the $A_i$
+project the other matching using the maps
+\[
+ L_i=(A_i^\dagger A_i)^{-1}A_i^\dagger B_i,\qquad
+ \widehat B_i=A_i L_i.
+\]
+For matching $AB,CD$ define
+$M=\widehat B_A\widehat B_D^\top/\sqrt2$ and
+$N'=\widehat B_C\widehat B_B^\top/\sqrt2$. Use the analogous order
+for the other matching. The matrices can be rectangular. Write
+$\ell(X)=s_2(X)^2$ for the squared second singular value, zero if
+the rank is less than two. Let
+\begin{equation}\label{eq:rank}
+ H=\ell(M)\ell(N')/P .
+\end{equation}
+This depends only on the effects, vanishes initially and lies between
+zero and $P'/P$. On a positive answer its limit is $(1-\rho)^2/4$,
+since both other-flag blocks lie in the two-dimensional local images
+and Lemma~\ref{lem:leaf} applies.
+
+\begin{prop}\label{prop:cost}
+Suppose the active site is $A$, $e=AB$, $f=CD$. Define
+\[
+ \delta M=A_A^+(L_A^+-L_A)\widehat B_D^\top/\sqrt2,\qquad
+ k=\norm{\delta M}_F^2\ell(N')/P^+ .
+\]
+Here $+$ is a child label and $\norm{\cdot}_F$ denotes the ordinary
+Frobenius norm. With $q=3+4a$, $a\ge0$, set
+\begin{equation}\label{eq:beta}
+ \be(r)=
+ \begin{cases}
+ (q\sqrt{1-r^2}-1)/(q-1),&0\le r\le(q^2-1)/(q^2+1),\\
+ (q+1)(1-r)/2,&(q^2-1)/(q^2+1)\le r\le1 .
+ \end{cases}
+\end{equation}
+Then, conditionally at this step,
+\begin{equation}\label{eq:cost}
+ \E_s\Delta H\le\E_s k,\qquad
+ \E_s\Delta[D(b)+aD_1(b')]\ge\tfrac14\be(\rho_f)\E_s k.
+\end{equation}
+The result holds under the corresponding relabelling at every step.
+\end{prop}
+\begin{proof}
+For the first inequality, $N'$ is unchanged. Under the reference
+law the conditional identity
+\[
+ \E[(M^+)^\dagger M^+]-M^\dagger M=\E[(\delta M)^\dagger\delta M]
+\]
+follows by expanding the square using the martingale rules for
+$A_A^\dagger A_A$ and $A_A^\dagger B_A$. All relevant right
+singular spaces lie in the fixed column space of
+$\overline{\widehat B_D}$. If it has dimension two, testing on a
+unit minimizing direction of the parent bounds each child's minimum
+from above. In dimension less than two the minima vanish. Changing
+measure gives the first inequality of \eqref{eq:cost}.
+
+For the second inequality, in the child let
+\[
+ Q_e=\Pi_e^+-\proj{V_e^+ a_0},\qquad
+ t=\ket{\delta M}_{AD}\ket{N'}_{CB}/\sqrt{P^+}.
+\]
+Here a matrix ket denotes its vectorization with row index first.
+The removed vector has norm one. We claim the exact identity
+\begin{equation}\label{eq:t}
+ q(J_0-|d|^2)+J_*-\norm w_f^2
+       =\la t|Q_e\otimes(qP_f+\Pi_f)|t\ra .
+\end{equation}
+Indeed every contraction used to form $z_e,Z$ projects the other
+matching onto the current four local images. At the child split the
+projected vector into $t$ and the part using $L_A$ of the parent
+in place of $L_A^+$. For this latter part contract on $f$ with
+$m_f$ or one fixed insertion. The resulting vector on $e$ has
+constant coefficients in the basis of the identity and the three
+insertions, from parent to child. To see this, use the isometric
+passive map in \eqref{eq:bloch}. After extracting the active map and
+the common normalization of edge $e$, what remains is a fixed
+two-by-two matrix, which expands in the Pauli basis.
+For coefficients $\lambda,u$ the three contractions thus change from
+$x\lambda+W_e u$ to $x^+\lambda+W_e^+u$. Their residual in the Gram
+square is $(v-(\Delta W_e)x)\lambda=W_e^+v\lambda$.
+It vanishes after removing direction $W_e^+a_0$ in the child metric,
+including when $v=0$. For the part $t$, removal of the same direction
+is exactly projection by $Q_e$. Contracting on $f$ against $m_f$
+uses $P_f$, while the three insertions with inverse Gram give $\Pi_f$.
+This proves \eqref{eq:t}.
+
+On the two local images of edge $e$, $Q_e$ has rank two and
+$\Tr_B Q_e=I_A$. Indeed the normalized vector perpendicular to the
+three inserted columns has matrix proportional to the inverse adjoint
+of the normalized edge matrix. Its reduced state on $A$ is complementary
+to that of the edge, by the two Schmidt coefficients. The vector
+$V_e^+a_0$ has the same reduction as the edge since this unitary Pauli
+combination can be inserted at the isometric end. Subtracting these
+two lines from the identity gives the partial trace assertion.
+
+There is a product unit vector $u_1\otimes v_1$ in the image of
+$Q_e$. The determinant of a linear combination of two independent
+matrices spanning the image is a homogeneous quadratic in two
+variables. Over $\C$ it has a nontrivial zero, including the case
+of an identically zero determinant. The orthogonal unit vector in
+the image has reduction $I_A-\proj{u_1}$, of rank one. It too is a
+product $u_2\otimes v_2$, with $u_1,u_2$ orthonormal. Contracting
+$t$ with each such bra leaves a product on $CD$.
+
+It remains to minimize $\Pi_f+qP_f$ on unit products in
+$\operatorname{im} A_C\otimes\operatorname{im} A_D$.
+Write $m_f=s_0\ket{00}+t_0\ket{11}$, with
+$s_0^2=(1+r)/2$, $t_0^2=(1-r)/2$, $r=\rho_f$ and $s_0,t_0\ge0$.
+The perpendicular line to the insertions is generated by
+$t_0\ket{00}+s_0\ket{11}$. For a unit product $u\otimes v$ set
+$x=|u_0v_0|$, $y=|u_1v_1|$. Then $x+y\le1$, and the expectation is
+at least
+\[
+ 1+q(s_0 x-t_0 y)^2-(t_0 x-s_0 y)^2 .
+\]
+The quadratic part has nonpositive minimum, so by scaling we may
+minimize on $x+y=1$. Every point there is attained with
+$u=(\sqrt x,\sqrt y)$ and $v=(\sqrt x,-\sqrt y)$.
+The minimizing $x$ equals
+$\max\{0,(qt_0-s_0)/((q-1)(s_0+t_0))\}$, giving \eqref{eq:beta}.
+Consequently the right side of \eqref{eq:t} is at least
+\[
+ \frac{\be(\rho_f)}{P^+}\sum_{j=1}^2
+ \norm{\bra{u_j}\delta M}^2\norm{N'\bar v_j}^2
+ \ge \be(\rho_f)\,k .
+\]
+Together with Lemma~\ref{lem:step} this proves the proposition.
+\end{proof}
+The function $\be$ is decreasing and concave, with matching
+derivatives at the join. Its negative derivative $\mu=-\be'$ is
+nonnegative and nondecreasing. It is precisely the weight used in
+the stopping argument below.

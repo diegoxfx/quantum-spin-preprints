@@ -1,0 +1,134 @@
+\section{The scalar certificate and the average}\label{sec:cert}
+
+\subsection{Eliminating one variable}
+At fixed $v,t,q,z$ we have
+\[
+ \alpha^{-1}=\frac{1-d}{(1-g)\sqrt{1+\beta}}
+       \le\frac{1+t}{\sqrt{1+t^2}}\le\sqrt2 .
+\]
+The quantity $\Lambda=8q/\alpha-(1+q)^2$ decreases in $d$.
+While $\Lambda>0$, both $\Lambda W$ and $\Lambda W/D$ decrease.
+Indeed $\beta$ increases with $d$, so the logarithmic derivative of
+$\alpha^{-1}$ is at most $-1/(1-d)$. Also
+$\Lambda/(8q/\alpha)\le1-\alpha/2<2/3$ and
+\[
+ (1-d)k^2(1/W+1/D)
+ \le\frac{2k^2(1-d)}{(1-k\sqrt d)^2(1+k\sqrt d)}\le\frac32 .
+\]
+The last inequality is $375s^3+175s^2-735s+329\ge0$ with $s=\sqrt d$.
+Substituting $s=y/(2+2y)$ and $s=(1+2y)/(2+2y)$, then multiplying
+by $(2+2y)^3$, gives coefficients in ascending order
+$(2632,4956,2366,417)$ and $(417,136,496,1152)$.
+Thus the hardest case of \eqref{eq:scalar} is $d=d_0$.
+
+Use the three variables
+\[
+ f=v^2,\qquad u=t/v,\qquad R_0=v^{-1}\sqrt{(z-1)/(z+1)}.
+\]
+They lie in $[0,1]\times[0,1]\times[0,3/5]$. For the last assertion,
+$\sqrt{1+t^2}\ge1+2t^2/5$ and $\alpha<2/(1+z)$ give
+\[
+ R_0^2<\frac{1-\alpha}{f}
+ \le\frac{u-7u^2/5+2fu^3/5}{1-fu^2}\le\frac13 .
+\]
+After clearing denominators the last step uses
+$1-3u+(21/5-f)u^2-6fu^3/5\ge(1-u)[(1-u)^2+u^2/5]$.
+
+With $d=d_0$ increase $\alpha^{-1}$ to
+\[
+ B_0=\frac{1-fu^2}{(1-fu)h_0},\qquad
+ h_0=1+\frac{19}{40}fu^2-\frac{1}{16}f^2u^4.
+\]
+Indeed for $s=fu^2$ the polynomial $(1+s-h_0^2)/s$ after
+$s=X/(1+X)$ and multiplication by $(1+X)^3$ has the coefficients
+$1/20,79/1600,13/1600,31/6400$. This replacement increases
+$\Lambda$ and can only strengthen the inequality required.
+
+\subsection{Six polynomial expansions}
+For this calculation use
+\[
+ \begin{gathered}
+ \Lambda=8qB_0-(1+q)^2,\qquad z=\frac{1+fR_0^2}{1-fR_0^2},\qquad
+ S_*=zf\left(1+\frac{2R_0}{1-fR_0^2}\right)^2,\\
+ g=\frac{f(1-u)}{1-fu},\quad
+ d=\frac{f(1-u)^2}{(1-fu)^2},\quad
+ \theta=2(1-kg),\quad a_0=1-f/2,\quad \ell=1/4+6fR_0^2 .
+ \end{gathered}
+\]
+Define two polynomials in $q$, with rational-function coefficients,
+\begin{align*}
+ \mathcal P_0&=X_0^2-\Lambda,\qquad X_0=z+q,\\
+ \mathcal P_1&=2qX_0-q\theta+k(X_0^2+q^2d-S_*)\\
+ &\hspace{8mm}-(kW/D+qW/\theta)\Lambda-(W/\theta)q(q-a_0)^2 .
+\end{align*}
+If $\mathcal P_0<0$, then $\mathcal P_1\ge0$ suffices for
+\eqref{eq:scalar} by $2\sqrt{\Lambda W}\le\theta+\Lambda W/\theta$.
+The last subtracted term cancels the cubic term in $q$.
+
+We certify $\mathcal P_1+\ell\mathcal P_0\ge0$ directly. Put
+$m_0=1-fu$, $s_0=1-fR_0^2$. Expand
+\[
+ m_0^2 h_0(m_0^2 D)(m_0\theta)s_0^3
+   (\mathcal P_1+\ell\mathcal P_0)
+     =c_0+s_0^2c_1 q+s_0^3c_2 q^2 .
+\]
+The coefficients $c_i$ are polynomials in $f,u,R_0$. It suffices to
+check $c_2$ and $\mathcal D_*=(4c_0c_2-s_0c_1^2)/f$.
+The numerator is divisible by $f$ as a polynomial. The table gives
+the exact counts for these checks. The first variable always ranges
+over $[0,1]$.
+\begin{center}
+\small
+\begin{tabular}{@{}lccrrr@{}}
+\toprule
+Polynomial & $u$ range & $R_0$ range & Positive & Zero & Negative\\
+\midrule
+$c_2$ & $[0,1]$ & $[0,3/5]$ & 225 & 45 & 0\\
+$\mathcal D_*$ & $[0,1/2]$ & $[0,3/10]$ & 4389 & 0 & 0\\
+$\mathcal D_*$ & $[0,1/2]$ & $[3/10,3/5]$ & 4389 & 0 & 0\\
+$\mathcal D_*$ & $[1/2,1]$ & $[0,1/5]$ & 3784 & 605 & 0\\
+$\mathcal D_*$ & $[1/2,1]$ & $[1/5,2/5]$ & 3784 & 605 & 0\\
+$\mathcal D_*$ & $[1/2,1]$ & $[2/5,3/5]$ & 3784 & 605 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce each row, in each variable on $[l/d',h/d']$ substitute
+$(l+hX)/(d'+d'X)$ and multiply by $(d'+d'X)^n$, where $n$ is the
+degree in that variable. Use a different nonnegative $X$ for each
+coordinate. An original monomial of degree $j$ in that coordinate
+contributes the coefficients of
+$(l+hX)^j(d')^{n-j}(1+X)^{n-j}$. This gives the entire check by
+integer arithmetic after removing common positive denominators. The
+multidegrees are $(8,9,2)$ and $(20,18,10)$, respectively.
+The companion \texttt{check\_polynomials.py} implements these
+expansions. The leading quadratic coefficient is positive in the
+interior and the discriminant is nonpositive. Continuity gives the
+result at the required boundary points. This proves \eqref{eq:scalar}
+and hence \eqref{eq:goal}.
+
+\subsection{Summing the outcomes}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:adjacent}]
+From \eqref{eq:lambda}, \eqref{eq:sum} and \eqref{eq:goal}, after
+one outcome at $C$,
+\[
+ 4\sum h\ \le\ r\sqrt\gamma
+ \left[p_s n-b\,\Re\tau\big(S^\dagger T(UV)^\dagger\big)\right].
+\]
+Here $b=\tau B$, with $0<b\le1$. The right side is nonnegative
+also on outcomes with no counted success, even for rectangular
+$S,T$, by contraction and Cauchy--Schwarz. Evaluate it in the
+original common basis. In particular $U,V,b$ are fixed before
+the instrument at $C$. Summing the cross term over all its outcomes
+gives zero since $X_C=0$. By completeness
+$\sum p_s^2$ is the initial weight of $CB$ and $\sum n^2$ that of
+$CD$. Thus $r\sqrt\gamma\sum p_s n\le\sqrt{P_0P_1}$ by
+Cauchy--Schwarz, as claimed.
+\end{proof}
+
+\paragraph{Scope.}
+The proof permits arbitrary numbers of outcomes, all four subsequent
+filters and a complete separable continuation. Its use of the first
+observation of rank two is essential to this argument. If the last
+newcomer leaves its support undecided, the test templates can depend on
+future choices. The cancellation at the last display then has no
+justification from the present proof.

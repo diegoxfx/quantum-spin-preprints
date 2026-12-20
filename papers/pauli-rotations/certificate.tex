@@ -1,0 +1,102 @@
+\section{An integer certificate for all other words}
+By stochasticity $C\ge2$ and $S\ge1$, so for $k\ge7$ the claim
+\eqref{eq:bound} follows from $T_\lambda(7)=21/16+7\lambda/4<2$.
+For shorter words we give a finite, rationally checkable
+certificate. Its search variables are linear multipliers. The checks
+involve no mesh of angles or floating point tolerances.
+
+\subsection{Coverage}
+Generate words by appending each of the fifteen edges to each
+retained prefix. Normalize labels by order of first occurrence,
+scanning each new ordered pair of endpoints and sorting the
+renamed pair. Any global permutation of the six vertices permutes
+rows and columns and may change angle signs, without changing
+the set of attainable moment pairs. A permutation matching a prefix
+extends on the unused vertices, and the image of the next edge
+is among those appended. Thus the process covers all words.
+Adjacent repeated edges can be removed by induction on length.
+They combine to a single rotation in the free model and to a free
+Clifford in the $T$ model. The right sides of our bounds decrease
+with length.
+
+In addition to global relabelling, use these reversible moves on
+the sets of attainable moments:
+\begin{enumerate}
+ \item Reverse the word. Negating the angles gives the inverse
+ rotation, hence transposes the two arrays.
+ \item Commute adjacent disjoint edges.
+ \item After an edge $ij$, transpose $i,j$ in the entire remaining
+ suffix. To do this, change that rotation by a quarter turn and
+ move the resulting signed permutation to the end, conjugating
+ the subsequent rotations. The terminal signed permutation has no
+ effect on the two norms. In the $T$ model choose the quarter turn
+ so that $\pi/4$ changes to $-\pi/4$ or conversely.
+\end{enumerate}
+After each move the labels may again be normalized. Search from
+an uncovered word until an adjacent repeat is found or the
+reachable set is exhausted. In the latter case keep its smallest
+member for verification. Every word removed is thereby joined
+to a checked word or a shorter case. Maximality of the searched
+sets is immaterial.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Length $k$&0&1&2&3&4&5&6\\ \midrule
+Generated prefixes&1&1&3&22&232&2916&39260\\
+Representatives&1&1&2&5&14&47&189\\
+Checked by multipliers&1&1&2&5&13&45&189\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three remaining representatives are \eqref{eq:words}.
+
+\subsection{Lower bounds from the two arrays}
+Propagate possible supports of singletons and pairs by allowing
+both staying and the transposition at every step. This includes
+every nonzero entry, since interference can only delete potential
+paths. Collect the corresponding entries of $A,B$ in a vector
+$z$. Use the equations $Xz=b$ consisting of their row and column
+sums and the two incidence relations in \eqref{eq:arrays}.
+Give each $A$ entry weight $d_j=187/500$ and each $B$ entry
+weight $d_j=1$. For any integer vector $\ell$, with
+$D_0=10^6$ and $h=X^{\mathsf T}\ell$, completing squares gives
+\[
+ C+\lambda S\ge 1+\sum_jd_j z_j^2\ge
+ 1+\frac{2b^{\mathsf T}\ell}{D_0}-
+ \frac{1}{D_0^2}\sum_j\frac{h_j^2}{d_j}.
+\]
+Here $\lambda\ge187/500$. To reproduce the certificate set
+$q_j=187/d_j\in\{500,187\}$. Start at $\ell=0$ and increase
+$\ell_i$ one row at a time by the nearest integer to
+\[
+ \frac{187D_0 b_i-\sum_j X_{ij}h_j q_j}
+      {\sum_j X_{ij}^2 q_j}.
+\]
+The choice of update serves only to generate a witness.
+After multiplication by $187D_0^2$ the certified bound is the
+integer
+\[
+ 187D_0^2+374D_0 b^{\mathsf T}\ell-\sum_j q_j h_j^2 .
+\]
+The code checks that this exceeds $187D_0^2 T_{3/8}(k)$,
+an upper threshold since the coefficient of $\lambda$ in
+$T_\lambda(k)$ is $(14-k)/4>0$. At most three sweeps of the rows
+are needed for the listed representatives. The deterministic
+generation and exact comparison are in \texttt{certify.py}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:opt}]
+Lemma~\ref{lem:active} and the certificate establish
+\eqref{eq:bound} for every circuit, without a length cap.
+Take expectations and apply Theorem~\ref{thm:diamond}.
+Since $59/14-61/16=45/112$, the resulting lower bound is
+$5-45/(28(5+\lambda))$. This holds also for countable or
+continuous distributions, with infinite mean immediate.
+The probabilities in \eqref{eq:params} are positive and sum to
+one when assigned as in Table~\ref{tab:angles}, by the isolating
+bounds or direct substitution in the $T$ case.
+They give $\bar S=9/4$. All three words attain \eqref{eq:bound},
+and their mean cost $5-p$ gives $\bar C=59/14$.
+Double averaging therefore attains an exact design. Since both
+means exceed four and the words have length at most five, the
+worst-case counts follow as well.
+\end{proof}

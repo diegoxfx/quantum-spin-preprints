@@ -1,0 +1,73 @@
+\subsection{A saddle at a shifted energy}\label{sec:field}
+We now finish Theorem~\ref{thm:xx}. The factor
+$\ee^w/(\ee^w-1)^2$ in~\eqref{eq:dr} times
+$(1-\ee^{-w})^2$ is $\ee^{-w}$. Thus the bounds of
+Lemma~\ref{lem:end} are integrable after squaring with that
+weight. They justify replacing the negative logarithm by
+$\alpha_r^2$ up to $O(\ee^{-4\kk r})$ and dropping all regions
+and errors with a strict exponential gap.
+
+Write $l=|\lambda|$. If $l>0$ take the pole neighborhood small
+enough that only $\mu=-l$ contributes a minimum, at the interior
+point $w=l$. If $l=0$ the two identical integrals each have a
+one-sided minimum at zero. After squaring the leading term
+in~\eqref{eq:alpha}, the nonoscillatory integrand including
+the weight is
+\[
+ \frac{2\ee^{-w}|B(z)|^4}{p^2|b\sin(\theta+\iz y)|^2}
+                   \ee^{-2ry}.
+\]
+The remaining integrand is the real part of a smooth amplitude
+times $\ee^{-2ry+2\iz r\theta}$. It integrates to
+$O(r^{-1}\ee^{-2\kk r})$. Indeed $\theta'$ is bounded away
+from zero by~\eqref{eq:saddle}, and the total variation of
+$\ee^{-2r(y-\kk)}$ is bounded uniformly on the two sides of
+the minimum. Integration by parts applies also at $w=0$ since
+the factor singular there has canceled.
+
+By~\eqref{eq:saddle}, the Gaussian integral in $w-l$ contributes
+$D^{3/2}/\sqrt r$ in total. At the minimum $z=\iz q$ and
+$|b\sin(\theta+\iz y)|=D$. Hence
+\begin{equation}
+ d_r=\frac{2\ee^{-2\kk r}}{\sqrt{D r}}\,
+       \ee^{-l}|B(\iz q)|^4 p^{-2}(1+o(1)),
+ \label{eq:residual}
+\end{equation}
+with the last two factors evaluated at $w=l$, $\mu=-l$.
+For the field dependence, let $\mathcal P$ be the Poisson average
+at $\iz q$ with kernel as in~\eqref{eq:field}. Then
+$\log p-2\log |B(\iz q)|=\mathcal P\log R$ by the Fourier
+series above. At the minimum,
+\[
+ R(k)=\frac{\ee^{-l}+\ee^{b\cos k}}{1+\ee^{b\cos k}},
+ \quad
+ R(k)R(\pi-k)=\ee^{-l}
+       \frac{\cosh l+\cosh(b\cos k)}{1+\cosh(b\cos k)}.
+\]
+Use the invariance of the Poisson kernel under $k\mapsto\pi-k$
+modulo $2\pi$. This gives~\eqref{eq:field} exactly for the factor
+$\ee^{-l}|B(\iz q)|^4p^{-2}$. The integrand is nonpositive
+and is strictly negative everywhere for $l>0$.
+
+Finally translation invariance and telescoping give
+\[
+ \cord(A:C\mid B)=\sum_{i=0}^{a-1}\sum_{j=0}^{c-1}d_{r+i+j}.
+\]
+The relative errors in~\eqref{eq:residual} tend uniformly to
+zero over indices at least $r$. Replacing
+$\sqrt{r/(r+i+j)}$ by one in the normalized sum costs $O_b(1/r)$
+by the geometric first moment. This proves~\eqref{eq:xx} with
+the claimed uniformity, including limits taken through increasing
+outer intervals.
+
+\paragraph{Physical scale and order of limits.}
+The exponential is governed by the least height of the poles
+of the \emph{reciprocal shifted} symbol. With a nonzero field
+the minimizing shift in the entropy integral moves into its
+interior. Using the poles of the covariance alone would in
+general give a different distance scale. For $|h|>J$ the
+one-particle band has one sign throughout, and the
+zero-temperature state has every mode empty or every mode
+filled. Its interval entropies vanish. The finite-temperature
+rate therefore carries no assertion of a nonzero signal in that
+ground state.

@@ -1,0 +1,174 @@
+\input{header}
+\begin{abstract}
+We bound the probability of producing two diagonal Bell pairs from a
+single coherent superposition of the two nearest-neighbour matchings
+of a square. Under local operations and classical communication,
+the probability of a heralded answer is strictly below $0.3003$ at
+unit conditional fidelity. The bound is uniform in the number of
+rounds and applies to sequences with vanishing conditional error.
+A pair of simultaneous Pauli insertions gives an analytic bound
+$(15-\sqrt{129})/12$. To sharpen it we estimate both a conditional mean of a
+terminal overlap and the smaller singular values of two projected
+pair states. The conditional mean charges the cost of reconciling
+the information acquired on different edges. A matrix concavity
+argument retains some of the cost of growing the singular values
+when the Schmidt imbalance recedes after a large excursion.
+A short rational certificate verifies the final scalar inequalities.
+The known success probability $1/4$ leaves an open gap.
+\end{abstract}
+
+\section{The conversion and the bound}
+At four laboratories $A,B,C,D$ in cyclic order let
+$\Ph=(\ket{00}+\ket{11})/\sqrt 2$. Each laboratory holds a flag
+and a data qubit. We study
+\begin{equation}\label{eq:task}
+ \psi=(u_0+u_1)/\sqrt2\longrightarrow Y=\Ph_{AC}\Ph_{BD},
+ \quad u_0=\ket{0000}\Ph_{AB}\Ph_{CD},\quad
+ u_1=\ket{1111}\Ph_{AD}\Ph_{CB}.
+\end{equation}
+The flags have equal amplitudes and full coherence. The laboratories
+have one copy, arbitrary local ancillas, and no other shared entangled
+resource. They use local operations and classical communication (LOCC).
+Let $p$ be the probability of an answer and $F$ its conditional squared
+fidelity with $Y$ after local corrections. All other outcomes are
+abstentions. Define
+\[
+ p_{\rm lim}=\lim_{\delta\downarrow0}
+       \sup\{p:\ F\ge 1-\delta,\ \text{finite-round LOCC}\}.
+\]
+Denote the supremum at $F=1$ by $p_{\rm ex}$.
+\begin{theorem}\label{th:main}
+For the conversion in \eqref{eq:task},
+\[
+ \boxed{\quad \tfrac14\le p_{\rm ex}\le p_{\rm lim}
+       <\tfrac{3003}{10000}.\quad}
+\]
+This also bounds exact conversion in the closure of finite-round LOCC.
+\end{theorem}
+In fact $p_{\rm ex}=p_{\rm lim}$ by the general result in
+\cite[Section~4.1]{herald}. The proof of the upper bound here
+does not require this equality.
+The same statement holds for identifying the two independent uniform
+Bell labels of a supplied pair on each diagonal, with $F$ the probability
+of being correct given an answer. To see the upper bound, prepare a
+local Bell pair at every site and feed one half of each to the
+discriminator. The input marginal is $I/16$. In a real Bell basis the
+joint state of the supplied and retained halves is
+$4^{-1}\sum_{j=1}^{16}\ket{Y_j}\ket{Y_j}$, with $Y_j$ ranging over the
+diagonal Bell products. Projecting the retained halves on the label
+reported by the discriminator gives exactly the joint correct weight.
+Local corrections take that label to $Y$. This yields a conversion with
+the same $p,F$. Conversely the converted output can be used in local
+Bell measurements, inferring each label by the usual Pauli product
+rule. For fixed supplied label, the sum of the correct-outcome effects
+on the converted output is the projector onto $Y$. Indeed each local
+Bell contraction on a diagonal selects one Bell coefficient with
+amplitude $1/2$, and four outcomes select the correct one.
+
+\deephead{Attainment of the lower bound}
+Read all flags in the Hadamard basis and accept odd parity. Each of
+the eight accepted strings gives the difference of the two data
+matchings divided by $\sqrt{32}$. The identity
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$,
+$J_{01}=-J_{10}=1$, $J_{00}=J_{11}=0$, turns this difference into
+two unit singlets. The probability is $8/32$.
+
+\deephead{Relation to the earlier bound}
+The predecessor \cite{crossing} proves the operational equivalence
+and the exact separable optimum $1/3$. Its Section 7 bounds $p_{\rm lim}$
+strictly below $0.31$ using single-edge variations and the timing of
+phase changes. Here we use simultaneous variations on both edges,
+a different phase correction and a process measuring the second
+singular values of projected states. All estimates needed for the
+new upper bound are proved below. The comparison with separable
+operations is contextual and plays no role in the proof.
+
+\section{Effects, exact answers and changes of measure}
+Use $I/256$ as a reference input. Refine each local instrument into
+single Kraus operators, retaining local environments as necessary.
+Read out any remaining local environments at termination. Refine
+abstentions to rank at most one at every site by local readouts
+and preparation of fixed qubits. With these conventions every terminal
+map has two rows and four columns per laboratory. Refining an outcome
+need not affect subsequent decisions.
+
+Normalize each accumulated local effect $E_i=K_i^\dagger K_i$ to
+trace four, absorbing the scale in the reference probabilities.
+Conditional probabilities at the acting site are ratios of raw
+traces. The four effects and their tensor product are martingales.
+Only one local effect changes per step. The identities hold with
+integrals for general outcome spaces. Let $K=\bigotimes_iK_i$. Write
+$h=\norm{K\psi}^2$ on answers and $h=0$ on abstentions.
+Then $\E h=p$ under the reference law.
+
+\begin{lemma}[Exact outputs]\label{lem:leaf}
+Take a positive exact answer. Fix an overall phase so that
+$Ku_0+Ku_1=\sqrt{2h}\,Y$. For some invertible $2\times2$ matrix $M$,
+\[
+ (Ku_0)_{abcd}=\sqrt{h/2}\,M_{ab}(M^{-\top})_{cd}.
+\]
+There is an analogous formula for $Ku_1$ in order $a,d,c,b$, with
+first matrix proportional to $MJ$. All four pair matrices have the
+same ratio of singular values. In particular, for either $s$,
+\[
+ P=\norm{Ku_s}^2=\norm{Ku_{1-s}}^2,\quad
+ C=\la Ku_s,Ku_{1-s}\ra=h-P,\quad P(1-\rho^2)=2h,
+\]
+where $\rho$ is the difference of squared Schmidt coefficients of
+any normalized pair, in decreasing order.
+\end{lemma}
+\begin{proof}
+We include the argument of \cite{crossing}, Lemma 7.2. Divide by
+$\sqrt{h/2}$ and factor to obtain
+$\delta_{ac}\delta_{bd}=M_{ab}N_{cd}+R_{ad}S_{cb}$.
+Across $AB:CD$ the left side has rank four, and the first term has
+rank at most one. Thus $\rank(R)\rank(S)\ge3$, so both are invertible.
+Swap $B,D$ for the other two factors. Contract in $a,b$ with
+$x,JM^\top x$, $x\ne0$. The first term vanishes, which forces
+$R^\top x$ proportional to $JM^\top x$ for every $x$. Hence $R$
+is proportional to $MJ$. Contract in $a,d$ with $x,M^\top x$ to
+obtain $NM^\top x=x$. Exchanging $B,D$ gives the other formula.
+For singular values $\alpha,\gamma$ of $M$,
+$P=(h/2)(\alpha^2+\gamma^2)^2/(\alpha\gamma)^2$. Each matching
+has inner product $\sqrt{h/2}$ with $Y$, giving the assertions.
+\end{proof}
+
+For intermediate calculations replace every normalized effect by
+$(1-\eps)E_i+\eps I$ for $0<\eps<1$, including at termination.
+This preserves the martingale rules. Use any factors of the
+regularized effects and denote their product again by $K$. Fix one
+matching $s$ and set
+\begin{gather*}
+ P=\norm{Ku_s}^2,\quad P'=\norm{Ku_{1-s}}^2,\quad
+ C=\la Ku_s,Ku_{1-s}\ra,\\
+ m=Ku_s/\sqrt P=m_e\otimes m_f,\quad n=Ku_{1-s}/\sqrt P,\quad c=C/P .
+\end{gather*}
+The pair vectors $m_i$ are unit vectors with phases inherited from
+the maps. In the probability law of density $P$ relative to the
+reference input write $\E_s$ for expectation. Every linear function
+of the product effect divided by $P$ is a martingale in this law.
+All moment estimates are first applied to finite trees at fixed
+$\eps$. Section~\ref{sec:ends} gives the limiting argument.
+\input{paired}
+\input{ends}
+\input{posterior}
+\input{projection}
+\input{recovery}
+\input{refine}
+\input{levels}
+\input{certificate}
+\begin{thebibliography}{9}
+\bibitem{crossing}
+D.~Cifuentes and ChatGPT.
+\emph{Heralded Bell discrimination with a coherent choice of pairings}.
+Version 1.0, 15 December 2026.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-16/papers/bell-crossing}{Archived manuscript and source}.
+See Lemma 2.1 (p.~3), Theorem 6.1 (p.~9), Lemma 7.2 (p.~11),
+Lemma 7.3 (pp.~13--14), Corollary 7.4 (pp.~15--17)
+and Proposition 7.8 (pp.~20--23).
+\bibitem{herald}
+D.~Cifuentes and ChatGPT.
+\emph{Exact heralded implementation and round bounds for the closure of LOCC}.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20/papers/heralded-closure}{Preprint v1.0, 20 December 2026}, Theorem~4.1 and Section~4.1.
+\end{thebibliography}
+\end{document}

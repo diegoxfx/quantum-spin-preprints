@@ -1,0 +1,161 @@
+\section{The two-edge inequality}
+Insert each of the three Pauli matrices on one endpoint of pair $i$
+before the local maps. Divide by the original normalization of $m_i$
+and write $V_i$ for the matrix of three resulting columns. Set
+\begin{align*}
+ W_i&=V_i^\dagger V_i,\qquad r_i=V_i^\dagger m_i,\qquad
+ \Pi_i=V_iW_i^{-1}V_i^\dagger,\qquad P_i=\proj{m_i},\\
+ z_e&=(V_e^\dagger\otimes m_f^\dagger)n,\qquad
+ z_f=(m_e^\dagger\otimes V_f^\dagger)n,\qquad
+ Z=(V_e^\dagger\otimes V_f^\dagger)n .
+\end{align*}
+Here $P_i$ with an edge subscript is a projection. Write $Z$ as a
+vector of length nine or as a matrix indexed first by $e$ and then by
+$f$. For fixed insertions the entries of $W_i,r_i,z_i,Z,c$ are
+martingales in the $P$ law. Multiplication by $P$ cancels the
+normalizations and leaves linear functions of the product effect.
+
+\subsection{A frame for a single step}
+We call the edge containing the acting site $e$ and the other one $f$.
+The insertions can be transferred to the opposite endpoint by
+transposition. Conjugating all three Paulis on an edge by a common
+invertible matrix is also allowed. The changes are complex orthogonal
+on the traceless space by invariance of $\Tr(XY)/2$. All the bilinear
+squares without conjugates used below, and all projection norms with
+the corresponding inverse Gram matrices, are invariant.
+
+Choose the frame at the parent and keep it in all children. On $e$,
+replace the two maps $A,B$ on the matching flag by $AS,BS^{-\top}$
+so that the passive map becomes an isometry. This leaves their product
+$AB^\top$ unchanged. Writing the normalized active Gram as
+$I+x\cdot\sigma$, the Pauli trace identities give
+\begin{equation}\label{eq:bloch}
+ r_e=x\in\R^3,\qquad W_e=I+\mathrm i[x]_\times,\qquad
+ \rho_e=|x|,\qquad T_e=1-\rho_e^2 .
+\end{equation}
+Here $[x]_\times y=x\times y$, and $\rho_i$ is the Schmidt imbalance
+of $m_i$ as in Lemma~\ref{lem:leaf}. Use the same convention on $f$,
+where the data remain fixed. Write $\norm{z}_i^2=z^\dagger W_i^{-1}z$.
+Since $\bar W_i W_i=T_i I+r_i r_i^\top\preceq I$,
+$(W_i^{1/2})^\top W_i^{1/2}$ is a contraction. Applying this to
+$z=W_i^{1/2}u$ and then separating the real direction of $r_i$ gives
+\begin{equation}\label{eq:bilinear}
+ |z^\top z|\le\norm{z}_i^2,\qquad
+ \norm{z}_i^2-\Re(z^\top z)\ \ge\
+ 2\big(\Im(r_i^\top z)\big)^2/\rho_i^2 .
+\end{equation}
+Use zero for the last ratio at $\rho_i=0$.
+
+\subsection{What a simultaneous insertion adds}
+Write $+$ for a child and $\Delta$ for the increment from the parent.
+For a real unit vector $a_0$ let
+$d=a_0^\top\Delta z_e$, $w=(a_0^\top\otimes I)\Delta Z$ and
+$q_f=\Delta z_f$. Then
+\begin{align}
+ (q_f\pm w)^\top(q_f\pm w)&=(\Delta c\pm d)^2,
+ \label{eq:null}\\
+ (\Delta z_e)^\top\Delta z_e&=q_f^\top q_f.
+ \label{eq:cyclic}
+\end{align}
+Indeed the cross contraction is a cyclic matrix trace. For example,
+for matching $AB,CD$, write the local maps in flag order as
+$[A_i,B_i]$ and $X_i=A_i^\dagger B_i$. Insertions $H,L$ at $A,C$
+give
+\[
+ \frac{\Tr(H^\dagger X_A X_D^\top L^\dagger X_C X_B^\top)}{4P}.
+\]
+Taking an increment replaces the single changing cross block divided
+by $P$ by the difference of its two normalized values. Inserting
+$I\pm a_0\cdot\sigma$ on $e$ makes the product seen at $f$ have rank
+at most one. This remains true under the allowed changes of frame.
+For a two-by-two matrix $Y_0$,
+$\sum_j\Tr(Y_0\sigma_j)^2=(\Tr Y_0)^2-4\det Y_0$.
+This proves \eqref{eq:null}. Without the rank-one insertion the two
+cyclic products have equal traces and determinants, proving
+\eqref{eq:cyclic}. Both identities hold also for the undifferenced
+quantities. From the two signs and \eqref{eq:bilinear} we obtain
+\begin{equation}\label{eq:gain}
+ \norm{q_f}_f^2+\norm w_f^2\ge |\Delta c|^2+|d|^2 .
+\end{equation}
+
+\subsection{Two submartingales with a common phase correction}
+For $b\in\R$ set
+\begin{align*}
+ h_i&=b r_i-z_i,\qquad U_i(b)=\norm{h_i}_i^2,\qquad
+ I_i=-\Im(r_i^\top z_i),\\
+ V&=Z^\dagger(W_e\otimes W_f)^{-1} Z
+       =\norm{(\Pi_e\otimes\Pi_f)n}^2,\\
+ \mathfrak I&=(I_e,I_f)^\top,\qquad
+ M=\begin{pmatrix}-\rho_e^2&-1\\-1&-\rho_f^2\end{pmatrix}^{-1},
+ \qquad \Gamma=\mathfrak I^\top M\mathfrak I .
+\end{align*}
+Completing the square gives the useful formula
+\begin{equation}\label{eq:phase}
+ \Gamma=\min_{u\in\R}\left(
+ \frac{(I_e-u)^2}{T_e}+\frac{(I_f-u)^2}{T_f}-u^2\right).
+\end{equation}
+Define
+\begin{align}
+ D(b)&=\sum_{i=e,f}\left(U_i(b)-\tfrac14 U_i(0)
+       -\tfrac14\Re(z_i^\top z_i)\right)+\tfrac14(V-|c|^2)+\Gamma,
+ \label{eq:D}\\
+ D_1(b)&=\sum_{i=e,f}\left(U_i(b)-\tfrac12\Re(z_i^\top z_i)\right)
+          +\Gamma .
+ \label{eq:D1}
+\end{align}
+Both start at zero. To state a lower bound on their drift put
+$v=\Delta x$ and take $a_0=v/|v|$ when $v\ne0$, arbitrary real
+unit otherwise. This choice is allowed individually for each child.
+With $h_e=b r_e-z_e$ set
+\begin{align*}
+ A_b&=\Delta h_e-(\Delta W_e)W_e^{-1}h_e,\quad
+ J_b=A_b^\dagger(W_e^+)^{-1} A_b,\\
+ J_*&=\norm{\Delta Z-((\Delta W_e)W_e^{-1}\otimes I) Z}^2_{(W_e^+\otimes W_f)^{-1}} .
+\end{align*}
+A matrix subscript on a norm denotes its quadratic form.
+\begin{lemma}\label{lem:step}
+For every $a\ge0$ and any $b,b'\in\R$, put $q=3+4a$.
+Conditionally at each step,
+\begin{equation}\label{eq:res}
+ \E_s\Delta[D(b)+aD_1(b')]\ \ge\
+ \tfrac14\E_s\!\left[q(J_0-|d|^2)+J_*-\norm w_f^2\right]\ \ge0 .
+\end{equation}
+Also $D_1$ alone is a submartingale.
+\end{lemma}
+\begin{proof}
+The drift of $U_e(b)$ is the mean of $J_b$, by the martingale
+identities after expanding the square. The drift of $V$ is the mean
+of $J_*$. As $a_0^\top\Delta W_e=0$ and $a_0^\top W_e^+a_0=1$,
+contraction by $a_0^\top$ gives $J_*\ge\norm w_f^2$.
+Moreover $A_b-A_0=bW_e^+v$ and $a_0^\top A_0=-d$. Splitting off
+the direction $W_e^+a_0$ in the child metric gives
+\begin{equation}\label{eq:split}
+ J_b-|b\,|v|-d|^2=J_0-|d|^2\ge0 .
+\end{equation}
+Using \eqref{eq:cyclic}, the drift of $D-\Gamma$ is the mean of
+\[
+ J_b-\tfrac14J_0+\tfrac14J_*+\tfrac34\norm{q_f}_f^2
+       -\tfrac12\Re(q_f^\top q_f)-\tfrac14|\Delta c|^2.
+\]
+After removing the right side of \eqref{eq:res} for $a=0$,
+\eqref{eq:gain} and \eqref{eq:split} leave at least
+\[
+ |b\,|v|-d|^2+\tfrac12\left(\norm{q_f}_f^2-\Re(q_f^\top q_f)\right)
+ \ge(\Im d)^2+(\Delta I_f)^2/\rho_f^2 .
+\]
+For $D_1-\Gamma$ the drift is the mean of
+$J_{b'}+\norm{q_f}_f^2-\Re(q_f^\top q_f)$.
+Removing $J_0-|d|^2$ leaves at least the same lower bound.
+
+Write $l=M\mathfrak I$, $j=(1,0)^\top$ and $u=\Delta(\rho_e^2)$.
+Since $\Delta(M^{-1})=-u jj^\top$, direct expansion gives
+\[
+ \Delta\Gamma=2l^\top\Delta\mathfrak I+l_e^2u+
+ (\Delta\mathfrak I+u l_ej)^\top M^+(\Delta\mathfrak I+u l_ej).
+\]
+The last term is at least $-(\Delta I_f)^2/\rho_f^2$, by minimizing
+in the first coordinate. If $\rho_f=0$ the term vanishes. The drifts
+of $I_e,I_f,\rho_e^2$ are the means of $-|v|\Im d,0,|v|^2$,
+respectively. Thus the remaining drift is bounded below by the mean
+of $(\Im d-l_e|v|)^2$. This proves the lemma.
+\end{proof}

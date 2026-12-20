@@ -1,0 +1,226 @@
+\section{An algebraic optimum at four moves}\label{sec:four}
+We prove
+\begin{equation}\label{eq:four}
+             \game_4=K+2L,\qquad
+ 1.34371928076654010585<K+2L<1.34371928076654010586 ,
+\end{equation}
+where the constants in this section are defined by
+\eqref{eq:system} below. All numerical inequalities used in
+the proof are certified by rational interval arithmetic.
+
+\subsection{Pricing the second move}
+The first move chooses $U=s(t,1-t)$, $s\ge0$ and $0\le t\le1/2$
+after a possible axis swap. Write $V=(X,Y)$ for the second
+move. We will choose $h=h(t)\in[0,K]$ and $k=K-h$ so that
+the expected conditional payment $T$ over the final two moves
+satisfies
+\begin{equation}\label{eq:price4}
+                    T-hX-kY\le sL .
+\end{equation}
+Averaging first over the second move gives a bound $K+sL$,
+then $\E s\le2$ gives $K+2L$.
+
+We will verify $0<K<1$, $1/3<L<1$ and
+\begin{equation}\label{eq:easy4}
+              t(1-h)<L,\qquad (1-t)(1-k)<L .
+\end{equation}
+These handle branches with only one positive net contribution
+since $aX-hX\le(1-h)aX$ for $0\le a\le1$, and likewise
+for the other coordinate. This covers singular inputs as well.
+Take $s,X,Y>0$ and use \eqref{eq:theta} for the last two moves
+with $(u,v)=s(t,1-t)$. Normalize $p+q+r=1$ as in
+Section~\ref{sec:three}, decreasing $X,Y$ proportionally when
+needed. Put $a=p+q$, $b=p+r$, so $p=a+b-1$, $q=1-b$ and
+$r=1-a$. For $a>h$, $b>k$, it suffices to bound by $L$
+\begin{equation}\label{eq:f4}
+       f=\frac{t(a-h)\theta}{p+q\theta}
+       +\frac{(1-t)(b-k)(1-\theta)}{p+r(1-\theta)} .
+\end{equation}
+
+\subsection{Reduction to the edges}
+For $p=0$ the expression is $1-th/q-(1-t)k/r$ with $q+r=1$.
+By Cauchy--Schwarz it is at most $L$ if
+\begin{equation}\label{eq:p0}
+  G=1-L-th-(1-t)k\le0
+    \quad\text{or}\quad P=4t(1-t)hk-G^2\ge0 .
+\end{equation}
+For $p>0$ the endpoints in $\theta$ are covered by
+\eqref{eq:easy4}. At $p=1$ the function is affine in $\theta$.
+If $0<p<1$ set $u=a-h$, $v=b-k$. At an interior maximum
+\eqref{eq:interior} gives
+\[
+ \frac{\sqrt{tu}}{p+q\theta}
+    =\frac{\sqrt{(1-t)v}}{p+r(1-\theta)},\qquad
+ (ab-p^2)(f_{\max}-L)=
+ tu b+(1-t)v a-2p\sqrt{t(1-t)uv}-L(ab-p^2)=:N .
+\]
+Here $ab-p^2=p(q+r)+qr>0$. Scale $(u,v)$ to $(cu,cv)$ along
+its ray, with $c>0$. Throughout each interval with $p,q,r>0$
+and an interior maximum, $N$ is quadratic in $c$ with leading
+coefficient
+\[
+       (1-L)uv+L(u+v)^2-2(u+v)\sqrt{t(1-t)uv}>0.
+\]
+After division by $uv$ this is at least $1-L+Lz^2-z$ for
+$z=(u+v)/\sqrt{uv}\ge2$, increasing from $3L-1>0$.
+The intervals are bounded above by $a,b\le1$ and away from zero
+by $c(u+v)\ge1-K>0$. Thus $N$ is controlled by their endpoints.
+If $\theta$ reaches an endpoint use \eqref{eq:easy4}.
+As $p\to0$ with $q,r>0$ in the limit, use \eqref{eq:p0}
+since $N$ tends to $qr$ times the excess there. Neither $q$ nor
+$r$ can also vanish when $t>0$ because both prices are then
+strictly positive and the scaled $u,v$ stay positive.
+As $p\to1$, $N$ tends to $(\sqrt{tu}-\sqrt{(1-t)v})^2$ with
+the limiting $u,v$. The derivative equation forces this limit
+to vanish. It remains to check $q=0$ and $r=0$.
+
+\subsection{A discriminant condition}
+For $q=0$ write $a=p,b=1,r=1-p$. Put
+\begin{align*}
+ H&=th,\qquad B=(1-t)(1-k),\qquad z=(1-\theta)/\theta,\\
+ A(p)&=-Lp^2+(t+B-L)p-H,\\
+ F(p)&=4p^2(L-B)[H-(t-L)p]-A(p)^2 .
+\end{align*}
+Multiplication gives
+\begin{equation}\label{eq:quad}
+ p(1+z)(p+z)(f-L)
+    =-p[H-(t-L)p]+A(p)z-p(L-B)z^2 .
+\end{equation}
+For $t,h>0$, \eqref{eq:easy4} gives $H-(t-L)p>0$ throughout
+$[0,1]$ and $B<L$. Positivity of \eqref{eq:quad} would require
+both $A(p)>0$ and $F(p)<0$. Define the polynomial
+\begin{equation}\label{eq:disc}
+ D(t,h;K,L)=
+ \left.\frac{-\operatorname{disc}_p F}{256 B^2 H^3(L-B)^2}
+          \right|_{H=th,\ B=(1-t)(1-K+h)} .
+\end{equation}
+The division is exact before substitution. We claim that
+$D(t,h;K,L)\ge0$ suffices. Indeed $A(0)<0$ and
+$A(1)=t(1-h)+B-2L<0$. If $A(p)>0$, the two roots of $A$
+lie in $(0,1)$ on either side of $p$, with $F$ positive at both.
+If $F(p)<0$ also holds, its negative leading term $-L^2p^4$
+forces four distinct real roots, two inside and two outside the
+interval between those roots of $A$. This would give a strictly
+positive discriminant, impossible. For $r=0$ reflect the test
+to $D(1-t,k;K,L)$.
+
+\subsection{The exact constants and price functions}
+Suppress the fixed parameters $K,L$ in $D,P$. Put
+\[
+ C=36KL^2-18KL+9K+16(L-1)^3,\qquad J=D_tP_h-D_hP_t .
+\]
+Define $(K,L,x,y)$ as the unique solution of
+\begin{equation}\label{eq:system}
+        C=0,\qquad D(x,y)=P(x,y)=J(x,y)=0
+\end{equation}
+in the closed box of maximum radius $10^{-26}$ centered, in that
+order, at
+\[
+ \begin{pmatrix}
+ 0.6768116928628157613996877149747784037278\\
+ 0.3334537939518621722289958398931210675400\\
+ 0.2840322924959171479954393510723737160039\\
+ 0.1220658260956205690827854636682593573373
+ \end{pmatrix}.
+\]
+Direct expansion gives $256D(1/2,K/2)=-(K-2)(K+4L-2)C$.
+Set $m=-P_t(x,y)/P_h(x,y)$, $n=-D_t(1/2,K/2)/D_h(1/2,K/2)$
+and
+\begin{equation}\label{eq:h4}
+ h(t)=
+ \begin{cases}
+ (2y/x-m)t+(mx-y)t^2/x^2,&0\le t\le41/100,\\
+ K/2+n(t-1/2),&41/100<t\le1/2 .
+ \end{cases}
+\end{equation}
+No continuity at the join is needed. The file
+\texttt{check\_four.py} verifies the box statement, the bounds on
+$K,L$ and \eqref{eq:four} for $K+2L$. It proves the following
+inequalities on both closed pieces including both choices at
+the join:
+\begin{enumerate}
+ \item $h>0$ except at $h(0)=0$, $k>0$ and \eqref{eq:easy4} holds.
+ \item $G<0$ on $[0,1/100]$ and $P\ge0$ on $[1/100,1/2]$.
+ \item Both $D(t,h)$ and $D(1-t,k)$ are nonnegative.
+\end{enumerate}
+These tests prove \eqref{eq:price4}. We describe how they
+are certified, to specify the proof independently of search
+or floating-point optimization.
+
+Use exact symbolic algebra for polynomial identities and integer
+endpoints rounded outwards to multiples of $10^{-60}$ for interval
+operations. Let $E$ be the vector of polynomial equations in
+\eqref{eq:system}, $c$ the center and $M$ the exact inverse of
+the rational matrix obtained by taking the rounded-down midpoints
+of interval entries for $E'(c)$. Bound $\norm{ME(c)}_\infty$
+by $\eta$ and $\norm{I-ME'}_\infty$ on the box by $\rho$.
+The checks $\rho<1$ and $\eta+\rho R<R$ for $R=10^{-26}$
+give a contraction $v\mapsto v-ME(v)$ of the box into itself.
+Its unique fixed point solves the equations since $M$ is invertible.
+The same test for $R=10^{-38}$ narrows the enclosure.
+
+Substitute \eqref{eq:h4} and divide out exact zeros before sign
+tests. On the low piece $h,D$ contain a factor $t$ by substitution.
+Both $P,D$ contain $(t-x)^2$ by \eqref{eq:system}, since $h(x)=y$,
+$h'(x)=m$ and $P_h(x,y)\ne0$. On the high piece $D$ and its
+reflection contain $(t-1/2)^2$ by the identity for $C$ and the
+definition of $n$. Synthetic division encloses the resulting
+coefficients. Vanishing of remainders follows from the identities,
+independently of the zero-containing interval checks.
+For a resulting polynomial $Q$ of degree at most $d$ on $[a,b]$,
+test strict positivity of all coefficients of
+$(1+z)^dQ((a+bz)/(1+z))$. This proves positivity up to both
+endpoints. Bisection as required uses at most five final intervals
+per test.
+
+\subsection{A tree attaining the upper bound}
+Use a low branch $(t,h)=(x,y)$ and a high branch
+$(t,h)=(1/2,K/2)$. In each $D=0$ and $F$ shares a root with
+its derivative. Compute the Euclidean remainders
+$R_2=F\bmod F'$ and $R_1=F'\bmod R_2$. The verifier certifies
+degrees two and one. The unique root $p$ of $R_1$ is thus the
+common root. Put
+\[
+ z=\frac{A(p)}{2p(L-B)},\qquad \theta=\frac1{1+z},\qquad
+ u=\left(\frac{t\theta}{p},\frac{(1-t)z}{p+z}\right).
+\]
+Here $h<p<1$, $0<\theta<1$. The right side of \eqref{eq:quad}
+vanishes since $F(p)=0$. Choosing the second matrix $su$ and using
+$q=0,r=1-p$ makes \eqref{eq:theta} tight in both coordinates
+and gives equality in \eqref{eq:price4}.
+
+For the other choice of the second matrix use $sv$. In the low
+branch set
+\[
+             Q=\sqrt{th/(1-L)},\qquad v=(t/Q,(1-t)/(1-Q)).
+\]
+The verified inequalities $G>0$, $0<Q<1$ and the identity $P=0$
+give $\sqrt{th}+\sqrt{(1-t)k}=\sqrt{1-L}$. Thus $p=0,q=Q,r=1-Q$
+give equality in \eqref{eq:p0} and \eqref{eq:price4} by the
+Cauchy--Schwarz equality condition. In the high branch take
+$v=(u_2,u_1)$ with the reflected strategy.
+
+In either branch use weights $w,1-w$ for $su,sv$ where
+\[
+ w=\frac{v_1-v_2}{v_1-v_2+u_2-u_1},\qquad
+ s=\frac1{w u_1+(1-w)v_1}.
+\]
+The conditional mean is $(1,1)$. The following strict enclosures
+are verified by the same interval calculation:
+\[
+\begin{array}{ccccc}
+\toprule
+ &p\text{ for }u&\theta\text{ for }u&w&s\\
+\midrule
+ \text{Low}&(.310,.311)&(.351,.352)&(.521,.522)&(1.309,1.310)\\
+ \text{High}&(.761,.762)&(.200,.201)&1/2&(3.627,3.628)\\
+\bottomrule
+\end{array}
+\]
+The high weight is exactly $1/2$ by symmetry.
+With scales $s_-,s_+$ in the low and high branches, use the low
+branch with probability $(s_+-2)/(s_+-s_-)$ and the high branch
+otherwise. The first move selects $s(t,1-t)$, swapping both axes
+throughout the continuation with probability $1/2$. Its mean is
+$I$. Complete the last two moves by Corollary~\ref{cor:diagtwo}.
+All the averaged bounds are tight, proving \eqref{eq:four}.

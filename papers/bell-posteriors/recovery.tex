@@ -1,0 +1,137 @@
+\section{A weight that increases when imbalances recede}\label{sec:recovery}
+Write $D_*=\widehat D$ from \eqref{eq:post} at $b=b_*$,
+$\beta=\beta_0$ and $\mu=-\beta'$. Use $a=0$, so $q=3$.
+Lemma~\ref{lem:post} leaves the same residual as
+Lemma~\ref{lem:step}, so Proposition~\ref{prop:cost} applies to
+$D_*$ with these parameters. Proposition~\ref{prop:cost} has
+a cost coefficient $\beta$ evaluated at the inactive edge. A first
+use would be to stop as soon as either imbalance reaches $r$, paying
+only $\beta(r)$ for all earlier growth of $H$. We give a stronger
+weight in the interior of the same region.
+
+\subsection{An elementary matrix concavity fact}
+Set $\omega(u)=u/(1-u)$ for $0\le u<1$. For a Bloch vector $x$
+put $G(x)=(I+x\cdot\sigma)/2$. If $g$ is nonincreasing and concave
+on $[0,\omega(r)]$, then
+\begin{equation}\label{eq:matrix}
+ x\longmapsto g(\omega(|x|))G(x)
+\end{equation}
+is concave in the positive semidefinite order on the ball $|x|\le r$.
+It suffices to treat the negative of the affine coordinate $\omega$
+and its negative hinges $-(\omega-d)_+$, by piecewise linear
+interpolation. For the first, $G(x)/(1-|x|)$ is matrix convex.
+To see this, take a unit vector $u$ in Bloch space. Twice the
+corresponding scalar expectation is $(1+u\cdot x)/(1-|x|)$.
+Along a line at radius $s>0$, let the derivative have radial
+component $a$ and tangential length $b$, and let $c$ be the radial
+component of $u$. Its second derivative times $(1-s)^2$ is at least
+\[
+ \frac{2(1+c)}{1-s}a^2
+      -2\sqrt{1-c^2}\,|ab|+\frac{1+sc}{s}b^2 .
+\]
+This is nonnegative since $2(1+sc)\ge s(1-s)(1-c)$.
+At the origin the one-sided derivatives have an upward jump. For
+a hinge use the scalar maximum of zero and the convex expectation
+of $(\omega-d)G$. This proves \eqref{eq:matrix} for continuous $g$,
+which is all we use.
+
+\subsection{Choice of weight}
+Take $r_0=0.55$, $r_0\le r<1$, $R=\omega(r)$, and put
+\[
+ B=\beta(r),\qquad k=\mu(r)(1-r)^2,\qquad
+ \delta=\frac1R-\frac{k}{1-B}.
+\]
+For $0\le u\le r$,
+\begin{equation}\label{eq:tangent}
+ \beta(u)-B\ge \frac{k(R-\omega(u))}{1-\delta(R-\omega(u))}.
+\end{equation}
+Indeed $h(s)=s/(1-\beta(s/(1+s)))$ is convex for $s>0$.
+On the lower branch of \eqref{eq:beta} it is
+$(q-1)(1+s)(1+s+\sqrt{1+2s})/(qs)$.
+With $y=\sqrt{1+2s}$ its second derivative is
+\[
+ \frac{q-1}{q}\frac{(y+1)(4y-1-y^2)}{y^3(y-1)^3}\ge0
+ \qquad(1<y\le q<2+\sqrt3).
+\]
+On the upper branch, with $c=(q+1)/2$, it is
+$s+c+c(c-1)/(s+1-c)$. The derivatives agree at the join.
+Using its tangent at $R$ proves \eqref{eq:tangent} after clearing
+positive denominators, with equality at $u=0$ by substitution.
+In particular $\delta R<1$. Also
+\begin{equation}\label{eq:delta}
+ d_r=\frac{\delta}{1-r}
+  =\frac1r-\frac{\mu(r)(1-r)}{1-\beta(r)}
+  =\begin{cases}
+  1-\dfrac1r\sqrt{\dfrac{1-r}{1+r}},&r\le(q^2-1)/(q^2+1),\\[5pt]
+  1/r-\beta(r)/(1-\beta(r)),&r\ge(q^2-1)/(q^2+1).
+  \end{cases}
+\end{equation}
+This is nonnegative and increasing on $[r_0,1]$. The first branch
+has those properties directly. For the second use
+$c r^2\ge(1-c(1-r))^2$, since $0<1-c(1-r)\le r$.
+
+Fix $\eta=1$. For $0\le u,v\le r$ put $l=R-\omega(u)$,
+$m=R-\omega(v)$ and define
+\begin{equation}\label{eq:weight}
+ W_r(u,v)=B+\eta\,\frac{k l m}{l+m-\delta l m}.
+\end{equation}
+Use zero for the fraction at $l=m=0$, and $W_1=0$.
+This is symmetric, nonincreasing in each imbalance and equals $B$
+on the outer faces. By \eqref{eq:tangent},
+\begin{equation}\label{eq:between}
+ B\le W_r(u,v)\le B+\eta(\beta(u)-B)
+\end{equation}
+and the same holds with $v$ in place of $u$. Continuity at the last
+level follows from the maximum at $u=v=0$, since $kR\to0$.
+
+\begin{lemma}\label{lem:weighted}
+Within a step whose parent and children have both imbalances at
+most $r$,
+\[
+ 4\,\E_s\Delta D_*\ \ge\ \E_s\Delta[W_r(\rho_e,\rho_f)H].
+\]
+\end{lemma}
+\begin{proof}
+Let $v=\rho_f$ be fixed. For $v=r$ or $r=1$ this follows from
+Proposition~\ref{prop:cost}. Otherwise set $J=\beta(v)-B>0$ and
+\[
+ g(\omega(u))=\frac1{\beta(v)-W_r(u,v)}
+ =\frac{m+(1-\delta m)l}{Jm+[J(1-\delta m)-\eta km]l}.
+\]
+The coefficient of $l$ in the denominator is nonnegative by
+\eqref{eq:tangent}. This ratio is increasing and concave in $l$,
+so $g$ is decreasing and concave in $\omega(u)$.
+
+Use the frame of \eqref{eq:bloch} with passive endpoint isometric.
+For clarity suppose $A$ acts. Normalize its first map to
+$A^\circ=A_A/\sqrt{\Tr(A_A^\dagger A_A)}$ in this frame and put
+\[
+ G=(A^\circ)^\dagger A^\circ,\qquad Z=(A^\circ)^\dagger M/\sqrt P .
+\]
+Here $M$ denotes the projected pair matrix of Section~\ref{sec:proj}.
+Then $G=G(x)$ and $Z$ are martingales across this step under the
+matching law. Indeed $P$ is proportional to the active trace and
+$P Z$ is linear in the active cross block, since
+$A_A^\dagger\widehat B_A=A_A^\dagger B_A$.
+The gauge at the active edge preserves the projected matrices,
+which depend on the images. We have
+\[
+ M/\sqrt P=A^\circ G^{-1} Z,\qquad
+ \delta M/\sqrt{P^+}=(A^\circ)^+
+       [(G^+)^{-1}Z^+-G^{-1}Z].
+\]
+By \eqref{eq:matrix}, $gG$ is matrix concave. Hence
+$Z^\dagger(gG)^{-1}Z$ has nonnegative conditional drift. For
+each fixed column direction $w$ use the supremum over $y$ of
+$2\Re(y^\dagger Zw)-y^\dagger(gG)y$.
+Also the drift of $Z^\dagger G^{-1}Z$ is the mean of
+$(\delta M)^\dagger\delta M/P^+$, by expanding the preceding
+square. Subtract the first drift from $\beta(v)$ times the second.
+This bounds the drift of $W_r M^\dagger M/P$ above by
+$\beta(v)\E_s[(\delta M)^\dagger\delta M/P^+]$ in matrix order.
+
+Test on a minimizing unit direction of the parent in the fixed
+two-dimensional right support used in Proposition~\ref{prop:cost}
+and multiply by $\ell(N')$. The smaller-rank case has $H=0$
+throughout the step. The result follows from \eqref{eq:cost}.
+\end{proof}

@@ -1,0 +1,70 @@
+\section{Computing the error and its large-block limit}\label{sec:rate}
+
+Let $t_1\ge\cdots\ge t_d\ge0$ be the Schmidt coefficients of $T$,
+padding with zeros to the smaller local dimension. The support of
+$\limb_R$ in a direction $Y$ of coefficients $y_i$ is
+$(\sum_{i\le R}y_i^2)^{1/2}$, with indices truncated at $d$.
+Indeed this is the norm of the largest possible projection onto
+an $R$-dimensional space in the first factor. Consequently the
+error in~\eqref{eq:distance} is
+\begin{equation}
+ \max_{\substack{y_1\ge\cdots\ge y_d\ge0\\\sum_i y_i^2\le1}}
+ \left\{\sum_i t_i y_i-\sqrt{\sum_{i\le R}y_i^2}\right\}.
+ \label{eq:dual}
+\end{equation}
+To see this, a unit vector from the nearest point toward $T$
+supports the convex set at the nearest point when the distance
+is positive. The reverse bound holds in all directions. For
+fixed $y_i$ the overlap is maximized in common Schmidt bases
+by the singular value trace inequality. The zero vector handles
+zero distance.
+
+\paragraph{Flat spectrum.}
+For $T=\Ph_d=d^{-1/2}\sum_{i=1}^d\ket{ii}$, the exact error is
+\begin{equation}
+ (1-\sqrt{R/d})_+ .\label{eq:flat}
+\end{equation}
+The direction $\Ph_d$ gives the lower bound. For $R\le d$ take
+the uniform mixture of normalized restrictions to $R$ labels.
+Its vector is $\sqrt{R/d}\,\Ph_d$. The same argument on a
+Schmidt support applies to a flat spectrum of smaller rank.
+
+\paragraph{One control for a large block.}
+The following is about $\er_{T^{\otimes n}}$ with a single pair
+of flags controlling the whole block. Independent flags per copy
+would specify further coherences and a different task. For unit
+$T$ put $\lambda_i=t_i^2$, omit zero probabilities and write
+$H=\E[-\log_2\lambda_i]$ and $V_0=\Var(-\log_2\lambda_i)$ under
+$\lambda$. Use $G$ for the standard normal distribution function.
+
+\begin{theorem}\label{thm:second}
+At fixed allowed diamond error $0<\epsilon<1$, the least integer
+$b=C+2Q$ for the block above, for $V_0>0$, is
+\[
+ b=nH+\sqrt{nV_0}\,G^{-1}(1-\epsilon^2)+O(\log n).
+\]
+For a flat nonzero spectrum of rank $d_0$ the exact answer is
+$\max(0,\lceil n\log_2 d_0+2\log_2(1-\epsilon)\rceil)$.
+\end{theorem}
+\begin{proof}
+Let $L_n$ be the sum of $n$ independent copies of
+$-\log_2\lambda_i$. For any $\gamma>0$, the error $e_b$ satisfies
+\[
+ \sqrt{\Pr(L_n>b+2\gamma)}-2^{-\gamma/2}
+       \le e_b \le \sqrt{\Pr(L_n>b)} .
+\]
+The upper bound retains the unnormalized projection onto the
+labels of probability at least $2^{-b}$, of which there are at
+most $2^b$. For the lower bound use the unnormalized tail of
+$T^{\otimes n}$ at $L_n>b+2\gamma$, of squared norm $p$.
+Its inner product with the target is $p$ and its support
+functional over $\limb_{2^b}$ is at most $2^{-\gamma}$.
+If $p\ge 2^{-\gamma}$ divide by $\sqrt p$ to obtain the claimed
+bound. Otherwise the lower bound is nonpositive.
+Take $\gamma=2\log_2 n$ for $n\ge2$. The Berry--Esseen inequality gives a uniform
+distribution-function error $O(n^{-1/2})$ for the standardized
+$L_n$, since the alphabet is finite. Shifting $b$ by a sufficiently
+large constant times $\log n$ to either side of the displayed
+quantile now brackets the least cost. For a flat spectrum apply
+\eqref{eq:flat} directly.
+\end{proof}

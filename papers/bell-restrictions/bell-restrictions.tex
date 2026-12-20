@@ -1,0 +1,276 @@
+\input{header}
+\begin{abstract}
+Four laboratories share a coherent superposition of the two ways of
+pairing nearest neighbours on a square. We ask for two Bell pairs
+across the diagonals, with a flag announcing success. We prove that the
+optimal exact success probability is $1/4$ if at most two laboratories
+act more than once on each path. Which laboratories return, the order
+of operations and the numbers of outcomes can depend on the transcript.
+The same upper bound holds as conditional fidelity tends to one. The
+main step is a conditional inequality for neighbouring laboratories.
+It allows arbitrary previous filtering, an unrestricted local instrument
+and a complete separable continuation at all four sites. Its last scalar
+inequality has a short exact polynomial certificate. We also give
+two sufficient conditions for the same bound when neighbours choose
+their supports jointly. Independently of any turn restriction, the
+bound holds when one choice of link coordinates makes the support
+matrices Hermitian in fixed local eigenbases on the counted answers.
+The unrestricted local optimum remains open.
+\end{abstract}
+
+\section{Problem and results}
+At the vertices $A,B,C,D$ in cyclic order, each laboratory holds a flag
+and a data qubit. Write $\Ph=(\ket{00}+\ket{11})/\sqrt2$. We study the
+single-copy conversion
+\begin{equation}\label{eq:setup}
+ \psi=\frac{u_0+u_1}{\sqrt2}\longrightarrow Y=\Ph_{AC}\Ph_{BD},\quad
+ u_0=\ket{0000}\Ph_{AB}\Ph_{CD},\quad
+ u_1=\ket{1111}\Ph_{AD}\Ph_{CB}.
+\end{equation}
+The flag amplitudes are equal and their coherence is perfect. There is
+no other shared resource. Each run of an instrument using local
+operations and classical communication (LOCC) produces an answer or
+abstains. We write $p$ for the response probability and $F$ for the
+squared fidelity with $Y$ conditional on response, after local
+corrections. An exact answer has $F=1$.
+
+A \emph{turn} is one local instrument at one site. We count a new local
+readout used for a decision as a turn. Classical processing, storing a
+local environment and applying final output unitaries are free. A site
+\emph{returns} on a path if it takes at least two turns there. Turns at
+different sites can always be ordered.
+\begin{theorem}\label{th:main}
+If at most two sites return on each path, the maximum $p$ at $F=1$ is
+$1/4$. For any sequence of finite protocols with this restriction and
+$F\to1$, one has $\limsup p\le1/4$. There is no common bound on the
+depth, the number of outcomes of an instrument or the number of turns
+at a returning site.
+\end{theorem}
+The upper bound also applies to the total probability of exact successes
+on the paths obeying the restriction within an otherwise unrestricted
+exact protocol. In particular, an exact improvement needs a positive
+contribution from paths with at least three returning sites and at least
+seven turns. The result also bounds almost surely terminating protocols
+with a finite number of turns on each terminating path, by truncating
+and abstaining on unfinished paths.
+
+\deephead{Other sufficient conditions}
+Theorem~\ref{nb:thm:main} treats a joint separable instrument
+at two neighbouring sites, under conditions on the input to that
+instrument. Theorem~\ref{ax:thm:main} instead restricts the family
+of supports across successful answers. Either approach can allow all
+four sites to return. These bounds are alternatives. One cannot add
+them over different classifications of the successful answers.
+
+\deephead{Operational reading}
+Suppose one Bell pair on each diagonal is supplied in addition to
+$\psi$, with the two labels independently uniform among the four Bell
+states. The laboratories must identify both labels correctly or abstain.
+The same theorem holds for this problem. For the upper bound, each site
+creates a local Bell pair and feeds one half into the discrimination
+instrument. The marginal input on these four halves is $I/16$. In a
+real Bell basis the joint initial state of these halves and the retained
+halves is $4^{-1}\sum_j\ket{Y_j}\ket{Y_j}$, where $Y_j$ ranges over
+the sixteen diagonal Bell products. The overlap with $Y_j$ on the
+retained halves after reporting $j$ therefore gives exactly the
+corresponding correctly identified weight. Conditional local Pauli
+corrections send $Y_j$ to $Y$. This preserves $p$, the conditional
+score and the turn restriction.
+
+\deephead{Attainment}
+Measure the flags in the Hadamard basis and accept odd parity.
+Writing $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+the identity
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$
+shows that each of eight accepted words produces two singlets up to
+scale, with probability $1/32$. Fixed local unitaries give $Y$. For
+discrimination, each laboratory can perform the flag measurement,
+the fixed correction and its part of a local Bell readout in one
+instrument. On accepted words the two local Bell outcomes on each
+diagonal determine the supplied label by the Pauli multiplication rule.
+For instance, contracting the two local Bell bras against a known and
+an unknown Bell pair gives half the normalized trace of the corresponding
+product of four Pauli matrices, up to signs from transposition. Only the
+identity class has nonzero trace.
+
+\deephead{Relation to the earlier paper}
+The model, the reference input and the reduction above are from
+\cite{crossing}, Lemma 2.1 and Sections 7--9. Theorem 13.1 there gives
+the two-return conclusion when the last previously untouched site
+starts with a binary instrument. Theorem 15.1 treats a neighbouring
+pair under balance assumptions on the edges and limits subsequent
+filters. The new ingredient here is Theorem~\ref{th:adjacent}. We
+include the older opposite-site argument in Appendix~\ref{app:op}
+to make the proof self-contained. The unrestricted separable optimum
+$1/3$ in \cite{crossing}, Theorem 6.1, is a comparison value. A
+separable instrument specifies a complete family of product operations
+and need not admit an LOCC implementation.
+
+\section{Effects and exact outputs}\label{sec:basic}
+Use the fictitious input $I/256$. Retain a local Kraus index in a local
+environment for each recorded outcome. Each accumulated map $K_i=[i_0,i_1]$
+has four input columns, with two columns per flag value. Rescale it so
+that its effect $E_i=K_i^\dagger K_i$ has trace four. The conditional
+reference probabilities of a site's outcomes are proportional to
+their raw traces before rescaling. Thus $E_i$ and $\bigotimes_i E_i$
+are martingales. Only one effect changes in a turn. Support can only
+decrease. All statements about averages below also hold with integrals.
+
+Write $H_{is}=i_s^\dagger i_s$, $X_i=i_0^\dagger i_1$ and
+$|Z|^2=\tau(Z^\dagger Z)$ with $\tau=\Tr/2$, even for a rectangular
+matrix. Use the pair matrices
+\[
+ M=A_0 B_0^\top,\quad N=C_0 D_0^\top,\quad
+ R=A_1 D_1^\top,\quad S=C_1 B_1^\top .
+\]
+The weights $P_s=\norm{(\otimes_i K_i)u_s}^2$ are the martingales
+$P_0=|M|^2|N|^2$, $P_1=|R|^2|S|^2$ starting at one. At termination
+let $h=\norm{(\otimes_i K_i)\psi}^2$ on a counted answer and zero
+elsewhere. Its reference expectation is the physical probability
+counted. We may also use physical scales in instruments after a node.
+Sums in these scales give conditional reference averages. A test
+linear in each accumulated effect separately has conditional mean
+equal to its initial value even for a complete separable continuation,
+by the product-effect completeness identity.
+
+\begin{lemma}\label{lem:leaf}
+At a positive exact answer each local map has rank two. It compresses
+to two rows with both blocks invertible. In corrected output bases, for
+scalars $\eta,z$ with $|\eta|^2=2h$, $z\ne0$,
+\begin{equation}\label{eq:ring}
+ N=\eta M^{-\top},\qquad R=zMJ,\qquad S=z^{-1}NJ,\qquad
+ T_A T_D^\top T_C T_B^\top=-I,\qquad T_i=i_0^{-1}i_1 .
+\end{equation}
+Also $2h=\prod_i d_i$ with $d_i=\sqrt{|\det i_0\det i_1|}\le\Tr E_i/4$.
+\end{lemma}
+\begin{proof}
+First take two output rows. The identity is
+$\eta\delta_{ac}\delta_{bd}=M_{ab}N_{cd}+R_{ad}S_{cb}$. On $AB:CD$
+the target has rank four and the first summand has rank at most one.
+The other has rank $\rank R\cdot\rank S\ge3$. Exchanging $B,D$
+gives invertibility of all four matrices, hence of every local block.
+Contract $a,b$ with $x$ and $JM^\top x$ for nonzero $x$. The first
+term vanishes, so $R^\top x$ is proportional to $JM^\top x$ for all
+$x$, giving $R=zMJ$. Contracting $a,d$ with $x,M^\top x$ kills the
+second term and gives $NM^\top x=\eta x$. The remaining equation
+for $S$ follows by substitution. Now $RN^{-1}SM^{-1}=-I$ gives the
+ring equation. Determinants and the arithmetic--geometric mean
+inequality give the last assertion.
+
+For retained environments, the pure output at an exact answer factors
+as $Y$ times an environment vector. Fix one site and project the
+other three environments onto product bras leaving a nonzero local
+environment vector. Some final projection at the chosen site has
+nonzero amplitude. The preceding argument ensures invertible blocks
+at the other three projected sites. For example, before the map at
+$D$ the four columns at $ABC$ span the direct sum of
+$\ket{M}_{AB}\otimes\C^2_C$ and $\C^2_A\otimes\ket{S}_{CB}$,
+where pair matrices are vectorized. The intersection is zero by the
+rank across $A:BC$. The unprojected map at $D$ therefore has rank
+equal to the Schmidt rank after the three projections, namely two.
+Its range is the qubit tensored with that local vector. Repeat at each
+site.
+\end{proof}
+
+At any history admitting positive exact success, call a site fixed
+if its current effect has rank two. Its support already determines $T_i$ by the
+kernel $\{(-T_i x,x)\}$. Later operations can still filter inside
+this support. Singular diagonal blocks or rank below two exclude
+positive exact continuation by support inclusion.
+
+\section{Choosing the test from the past}\label{sec:select}
+\input{fixed}
+Next suppose just one earlier site is fixed. The following
+two statements use any two indicated sites of the square, relabelled
+and with flags exchanged as needed. Both allow a complete separable
+continuation at \emph{all} sites after the displayed turn. Count
+only the positive exact answers for which that turn leaves the acting
+site of rank at most two.
+\begin{prop}[Opposite sites, {\cite[Section 9]{crossing}}]\label{prop:opposite}
+If $B$ is fixed and $X_D=0$, and $D$ acts next, then
+\begin{equation}\label{eq:opcost}
+ 4\E(h\mid\mathrm{node})\le\frac{(\sqrt{P_0}+\sqrt{P_1})^2}{4}.
+\end{equation}
+\end{prop}
+\begin{theorem}[Neighbouring sites]\label{th:adjacent}
+If $B$ is fixed and $X_C=0$, and $C$ acts next with any number of
+outcomes, then
+\begin{equation}\label{eq:adjcost}
+ 4\E(h\mid\mathrm{node})\le\sqrt{P_0P_1}.
+\end{equation}
+No equality of singular values is required on any edge.
+\end{theorem}
+We prove Theorem~\ref{th:adjacent} in Sections~\ref{sec:filter}--\ref{sec:cert}
+and Proposition~\ref{prop:opposite} in Appendix~\ref{app:op}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main} using the two conditional bounds]
+Stop immediately before the last first visit, appending identity
+turns at missing sites. Inspect the first three effects. If two or
+more are fixed, use Lemma~\ref{lem:fixed}. If exactly one
+is fixed, both other earlier sites must act again on each counted
+success by Lemma~\ref{lem:leaf}. The last newcomer then has no
+further turn on those paths. Its first turn must fix its support.
+Use Proposition~\ref{prop:opposite} or Theorem~\ref{th:adjacent}
+according to its position. If no earlier site is fixed, all three
+would have to return. A site of rank less than two cannot contribute.
+All choices of test are made from the stopped history.
+
+Thus in every case the conditional bound on $4\E h$ is at most
+$(P_0+P_1)/2$. Optional stopping on each finite tree gives one after
+averaging. Attainment was shown in Section 1.
+
+For a sequence with $F\to1$, pass to a subsequence attaining the
+response limsup. Retain the effects immediately before and after the
+last first visit, its identity, the terminal maps with the answer
+bit, and discrete marks for which sites act afterwards. All data
+can be taken in a fixed compact space. For example the four input
+columns of a local terminal map use at most eight environment vectors
+after expanding in the qubit basis. Trace normalization bounds the
+maps. Take a weak limit under the reference law. Testing against
+continuous functions of the corresponding past records preserves the
+conditional product-effect identities. This implies support inclusion
+almost surely by positivity, by taking the local marginal and testing
+against projections onto its earlier kernel. The marks for later
+actions are used only to pass closed equalities of unchanged effects
+and the count of returning sites. They are never used to condition
+a prior completeness identity. The expected answered weight orthogonal
+to the target tends to zero, so almost every answer of positive
+physical weight is exact in the limit. The preceding rank and counting
+argument now applies in this law. Inverses are used only at histories
+where the relevant matrices are invertible. This gives the asserted
+limsup bound.
+\end{proof}
+
+\begin{cor}\label{cor:rank}
+The quarter bound still holds for arbitrary numbers of returning
+sites if every contributing path satisfies the following rule.
+At the last first visit there are already two fixed sites, or
+there is one fixed site and the incoming site fixes its support in
+that turn. All four sites may subsequently filter. The same limit
+argument holds with the corresponding rank-at-most-two conditions
+on the answering paths.
+\end{cor}
+\begin{proof}
+Apply the preceding selection directly. Rank at most two is closed.
+\end{proof}
+\input{adjacent}
+\input{certificate}
+\input{neighbours}
+\input{eigenbases}
+\appendix
+\section{The opposite-site estimate}\label{app:op}
+For completeness, this appendix reproduces the determinant argument
+from \cite{crossing}, Section 9, with local notation adapted to the
+present proof. Here $\norm{\cdot}_F$ is the unnormalized Frobenius norm
+and $w(Z)=\norm{Z}_F^2/2$.
+\input{opposite}
+\begin{thebibliography}{9}
+\bibitem{crossing}
+D.~Cifuentes and ChatGPT.
+\emph{Heralded Bell discrimination with a coherent choice of pairings}.
+Version 1.0, 15 December 2026. \href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-16/papers/bell-crossing}{Archived manuscript and source}.
+See Lemma 2.1 (p.~3), Theorem 6.1 (p.~9), Lemma 7.2 (p.~11),
+Theorem 8.1 (p.~27), Proposition 8.2 (p.~30), Theorem 9.1 (p.~32),
+Theorem 13.1 (p.~46) and Theorem 15.1 (p.~51).
+\end{thebibliography}
+\end{document}

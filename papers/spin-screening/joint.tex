@@ -1,0 +1,67 @@
+\subsection{A joint regime in the open XXX chain}
+
+There is also a regime in which the leading coefficient controls
+the answer in relative error while $r$ grows. For the open XXX
+path of exactly $r+1$ sites, with single endpoints $l,u$,
+\begin{equation}
+ \cord(l:u\mid B)=\frac38\,2^{-r} b^{2r} K_r
+          \left(1+O(b r^{3/2})\right),\qquad b r^{3/2}\le1 .
+ \label{eq:joint}
+\end{equation}
+The constant is absolute. For the upper bound the cut trial in
+Section~\ref{sec:upper} uses just one increment,
+$W_{1,r}-W_{1,r-1}$. Since $\tn V^2=3/16$, the proof of
+\eqref{eq:advance} gives at most the leading term times
+$\ee^{O(br)}$, with no summation over further increments.
+
+For the lower bound take the minimizing matrices with
+$\sigma=I_l/2\otimes\rho_{Bu}$. Put $X=\sigma^z\rho^{-z}$,
+$Y=((\sigma')^z(\rho')^{-z})\otimes I_u$, and let $Q_j$ be
+the orthogonal projector on Pauli strings nontrivial at $j$.
+For each of the three Pauli matrices $P$ at $l$,
+\[
+ \ee^{-bzH}P\ee^{bzH}-Y^{-1}PY=
+ X^{-1}[P,(X-Y)Y^{-1}]Y.
+\]
+The second term on the left vanishes under $Q_u$. All density
+matrices in this identity, multiplied by their respective
+dimensions, lie between $\ee^{\pm3br/2}I$, by the bound on
+$H$ and partial trace. On either integration line of
+\eqref{eq:loss}, the identity
+$\sum_P\tn{[P,Z]}^2=8\tn{Q_l Z}^2$ therefore gives
+\[
+ \sum_P\tn{Q_u(\ee^{-bzH}P\ee^{bzH})}^2
+ \le 8\ee^{Cbr}\min\{\norm{D_z\sqrt\rho}_{\hs}^2,
+                           \norm{\sqrt\sigma D_z}_{\hs}^2\}.
+\]
+
+Number the path from $1$ to $r+1$, put
+$T_j=-[H_{[1,j]},\cdot]$ and $B_j=T_{j+1}-T_j$.
+On operators up to $j$, $B_j$ has norm $v=1/\sqrt2$ and is $v$
+times an isometry on strings nontrivial at $j$. Successive
+Duhamel differences express $Q_u\exp(bzT_{r+1})P$ as $(bz)^r$
+times the integral over $s_j\ge0$, $\sum s_j\le1$, of
+\[
+ Q_u \ee^{s_r bz T_{r+1}}B_r\cdots\ee^{s_1 bz T_2}B_1P .
+\]
+Replacing the exponentials by identities gives a leading vector
+of norm $(b|z|v)^r/r!$. The error is bounded by
+\[
+ C\ee^{Cbr} b|z|\sqrt r\, (b|z|v)^r/r!.
+\]
+Indeed replace the propagators from right to left. The input
+$B_j\cdots B_1P$ to the next propagator is a combination of
+strings nontrivial at every site of $[1,j+1]$. On this
+subspace $T_{j+1}$ has norm at most $C\sqrt j$. Every nonzero
+bond commutator creates exactly one identity site, with at most
+two bonds contributing to each such position. Different
+positions are orthogonal. Integration of the derivative of the
+$j$th propagator therefore costs at most $C s_j b|z|\sqrt r$
+in relative norm, apart from the total propagator bound
+$\ee^{Cbr}$. The sum of $s_j$ is at most one.
+
+On squaring use $\norm{F+E}^2\ge\norm F^2-2\norm F\norm E$.
+The extra $|z|$ in the error costs at most
+$(r+1)\sqrt{K_{r+1}/K_r}=O(r)$ in the integral, by
+Cauchy--Schwarz. Summing the three Pauli tests and dividing by
+eight gives~\eqref{eq:joint}.

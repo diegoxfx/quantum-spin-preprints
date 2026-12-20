@@ -1,0 +1,156 @@
+\section{Certified approximation in operational norm}\label{sec:algorithm}
+
+\begin{theorem}\label{th:effective}
+For a rationally specified instrument $\mathcal J$ of the stated
+type, its diamond distance to $\Cl$ admits computable rational
+brackets of any requested positive rational width $\eps$.
+The classical label is retained. For \emph{fixed} numbers of
+parties, input and output dimensions and labels, the bit cost
+can be bounded by a polynomial in the input length and $1/\eps$.
+The exponent may depend on all these fixed parameters.
+\end{theorem}
+
+First consider mere termination. For $n$ with $5m\sqrt{G/n}\le u<1$,
+the proof of Theorem~\ref{th:main} gives
+\begin{equation}\label{eq:haus}
+ d_n-2u\le\operatorname{dist}_\diamond(\mathcal J,\Cl)\le d_n,
+ \qquad d_n=\min_{\mathcal M\in\Lo_n}
+                 \norm{\mathcal M-\mathcal J}_\diamond .
+\end{equation}
+The fixed-depth graph in Proposition~\ref{prop:tree} is
+semialgebraic by its finite convex combinations and positive
+matrix constraints. For Hermiticity-preserving maps the diamond
+norm is the maximum trace norm on a pure state with a reference
+of input dimension \cite[Theorem~3.51]{watrous}. This too is
+semialgebraic, for instance by dualizing the trace norm of a
+Hermitian matrix against $-I\preceq H\preceq I$. Thus rational
+bisection with real quantifier elimination suffices. All depth
+choices can use $1+\sum_i d_i$ in place of $1+\log D$.
+This also applies to algebraic data with isolating descriptions.
+We next avoid writing an entire tree.
+
+\subsection{A value approximation on a rational grid}
+Let $0\le g\le1$ be upper semicontinuous. Assume the predicate
+$g(x)\ge z$ is given by fixed-format polynomial conditions with
+rational parameters and a fixed number of real quantifiers.
+We give brackets for $\vv(\II)$ of width $\eta$ for
+$0<\eta<1$. Put $t=\eta/(4m)$ and choose
+$N=O(\eta^{-2})$, $N\ge1$, with $5m\sqrt{G/N}\le\eta/4$.
+Use coordinates for $x_i-I$ in a basis of traceless Hermitian
+matrices of operator norm at most one. Take diagonal differences
+against the last index and real and imaginary off-diagonal pairs.
+With $q=\max(1,\max_i(d_i^2-1))$ use a rational grid of mesh
+$h=t/(qN)$ in these coordinates. Keep all grid points in
+$\setK$, including $\II$. Define on the grid
+\[
+       g_t(y)=\max\{g(x):x\in\setK,\
+                  y_i\succeq(1-t)x_i\text{ for every }i\}.
+\]
+This maximum exists and the feasible set contains $y$.
+Let $U$ be its $N$-step value with all splits on the grid.
+Then
+\begin{equation}\label{eq:grid}
+       (1-t)^m U\le \vv(\II),\qquad
+       U\ge V_N(\II)\ge(1-\eta/4)\vv(\II).
+\end{equation}
+
+Indeed, a leaf at $y$ can recover a maximizing $x$ by at most $m$
+further splits, since $(y_i-(1-t)x_i)/t$ is a normalized positive
+effect. In the other direction follow a virtual $N$-step tree
+with positions $x$. Maintain a grid point
+$y=(1-t)x+t\II+e$, initially $\II$. At step $j$ the coordinate
+errors in the chosen bases are at most $jh$ in absolute value.
+For a virtual child $x'$ round the active coordinate of
+$(1-t)x'+t\II+e$ to the surrounding grid values by independent
+unbiased scalar rounding. Its new operator error is at most
+$q(j+1)h\le t$, so the rounded point lies in the grid and
+dominates $(1-t)x'$ site by site. Averaging over the child and
+the rounding gives exactly the current $y$. The virtual child
+may be retained in the history, even if several children yield
+the same grid point. At the end $g_t(y)\ge g(x)$ pathwise.
+This proves \eqref{eq:grid}, without any continuity estimate.
+
+At fixed dimensions the grid has polynomial size in $1/\eta$.
+Compute rational lower approximations to its terminal rewards
+within $\eta/8$ by bisection. Each feasibility test has a fixed
+number of variables and bounded degrees, so takes polynomial
+bit time by fixed-variable real decision \cite[Theorem~2]{aow}.
+For the dynamic program maximize over lotteries on a single
+coordinate with prescribed mean. An optimal extreme lottery
+has affinely independent support of size at most $d_i^2$.
+Enumerate these subsets and solve the fixed-size rational
+systems. Round each updated value down to a multiple of a
+positive dyadic mesh at most $\eta/(8N)$, chosen with
+$O(\log(N/\eta))$ bits. The Bellman update is nonexpansive in
+supremum norm, so the computed lower value $\widehat U$ is
+within $\eta/4$ of $U$. All intermediate bit lengths and
+operation counts are polynomial for the fixed dimensions.
+For example, \eqref{eq:grid} now yields the interval
+\[
+       [\,\widehat U-\eta/4,\ \widehat U+\eta/2\,]\cap[0,1]
+\]
+by $1-(1-t)^m\le mt$ and $\vv(\II)\le1$.
+
+\subsection{Distance from support values}
+Use block Hermitian Choi tuples with the real trace pairing. Let
+$\norm f_*$ denote the dual of the diamond norm on that real
+space. Separation from an open norm ball, or finite-dimensional
+convex duality, gives
+\begin{equation}\label{eq:distance}
+ \operatorname{dist}_\diamond(\mathcal J,\Cl)=
+ \max_{\norm f_*\le1}\{f(\mathcal J)-h_{\Cl}(f)\}.
+\end{equation}
+Unlike \eqref{eq:support}, this uses full instruments.
+At a position $x$ let $A$ range over single-label terminal
+tuples of Proposition~\ref{prop:tree}, without the zero choice.
+They have Choi trace $D$ and diamond norm at most $D$, since
+they are CP with effect $\bigotimes_i x_i\preceq D I$.
+For a rational direction in the dual ball,
+\[
+           g(x)=\frac{D+\max_A f(A)}{2D}
+\]
+therefore satisfies the grid hypotheses. The value
+$2D\vv(\II)-D$ is exactly $h_{\Cl}(f)$. The terminal predicate
+uses finitely many positive Choi matrices with prescribed
+effects and a finite disjunction over labels.
+
+For clarity we detail the construction of a polynomial-size
+net of the dual ball. Put $R=sD\prod_i b_i$, and write
+$\norm{J}_2$ for the Hilbert--Schmidt norm of the block Choi
+matrix. For any Hermiticity-preserving tuple with Choi matrix $J$,
+\[
+       \norm J_2/D\le\norm{\mathcal M}_\diamond
+           \le\norm J_1\le\sqrt R\,\norm J_2.
+\]
+The maximally entangled input gives the lower bound. Every pure
+input with reference can be written using a contraction on the
+reference half of the unnormalized maximally entangled vector,
+which gives the middle bound. Thus $\norm f_*\le D\norm f_2$
+and $\norm f_2\le\sqrt R$ on the dual ball.
+For rational $0<u<1$, shrink that ball by $1-u/2$ and round the
+independent real and imaginary entries of any shrunken point
+on a lattice of mesh $u/(8DR)$, respecting Hermiticity.
+The rounding error in dual norm is at most $u/2$. Enumerating
+the lattice in $[-2R,2R]$ per entry and retaining only points
+in the dual ball by real decision gives a $u$-net. The norm
+test has fixed format and the number of entries is fixed.
+
+The objective of \eqref{eq:distance} is $2$-Lipschitz in dual
+norm since all the labelled channels have norm one.
+For $0<\eps<1$ use $u=\eps/8$ and the grid with
+$\eta=\eps/(8D)$ to obtain $h_{\Cl}(f)\in[l_f,r_f]$ of
+width at most $\eps/4$. With both maxima over the net, return
+\[
+ \left[\max_f\{f(\mathcal J)-r_f\},\
+       \max_f\{f(\mathcal J)-l_f\}+2u\right].
+\]
+This proves Theorem~\ref{th:effective}. The same construction
+handles larger tolerances by decreasing them first. \qedm
+
+The procedure separates any two promised distance ranges with
+a positive gap. In particular, it semidecides nonmembership in
+the closure. It does not settle equality to zero in finite time
+or decide exact finite-round implementability. Its polynomial
+bound has a large dimension-dependent exponent. Neither a
+practical solver for the four-laboratory example nor a polynomial
+bound in the variable dimensions follows.

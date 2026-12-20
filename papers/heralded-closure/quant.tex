@@ -1,0 +1,214 @@
+\section{A relative bound for alternating convex splits}\label{sec:quant}
+
+For integers $d_i\ge1$ put
+\[
+ K_i=\{x_i\in\Hb_{d_i}:x_i\succeq0,\ \Tr x_i=d_i\},
+ \qquad \setK=\prod_{i=1}^m K_i,\quad \II=(I_{d_i})_i ,
+\]
+where $\Hb_d$ is the real space of complex Hermitian matrices.
+We use the Hilbert--Schmidt norm. At each step at most one
+coordinate is replaced by a finite lottery of the same mean.
+The actor, the lottery and the decision to stop may depend on
+the history. For $g:\setK\to[0,\infty)$ bounded and upper
+semicontinuous write $V_n(x)$ for the maximum expected terminal
+payoff from $x$ within $n$ steps, and $\vv(x)=\sup_n V_n(x)$.
+
+Let $C_i f$ denote the maximum of the expected value of $f$ over
+a split at site $i$, including the identity split. Then
+\[
+ V_0=g,\qquad V_{n+1}=\max_i C_i V_n .
+\]
+Indeed, a lottery can be compressed by Carathéodory's theorem on
+the coordinate and the expected payoff to at most $d_i^2+1$ atoms.
+A maximizing sequence of these finite lists has a convergent
+subsequence, and upper semicontinuity gives attainment. The same
+argument with varying initial points proves upper semicontinuity
+of $C_i f$ for bounded upper semicontinuous $f$. The function
+$C_i f$ is concave in coordinate $i$ by pooling lotteries.
+Taking increasing limits shows that $\vv$ is Borel and separately
+concave. It is the least such concave majorant in the sense that
+every separately concave majorant of $g$ bounds $\vv$ by induction.
+Jensen's inequality for the continuous lotteries used below is
+valid for bounded Borel concave functions on these sections.
+For instance, restrict to the support face of the mean, which
+contains the random matrix almost surely. At that relative interior
+point a supporting affine majorant exists.
+
+Define the dimension constants
+\begin{equation}\label{eq:constants}
+ D=\prod_i d_i,\qquad
+ B=\tfrac12\sum_i(d_i^2+1)(d_i-1)^2,\qquad
+ G=B(1+\log D).
+\end{equation}
+Logarithms are natural. Coordinates of dimension one make no moves.
+When $B=0$ we have $V_0=\vv$.
+
+\begin{theorem}[Uniform relative convergence]\label{th:relative}
+For every starting point, every such payoff and every $n\ge1$,
+\begin{equation}\label{eq:relative}
+ V_n(x)\ \ge\ (1-5m\sqrt{G/n})\,\vv(x).
+\end{equation}
+The bound uses neither a modulus of continuity nor a positive
+lower bound on the optimal value.
+\end{theorem}
+
+\subsection{Recentring at arbitrary effects}\label{sec:centre}
+Let $\delta_j$ be the supremum of $1-V_j(\II)/\vv(\II)$ over
+all the indicated payoffs of positive root value, also allowing
+each local size to decrease to any integer between $1$ and $d_i$.
+We claim
+\begin{equation}\label{eq:uniform}
+ 0\le \vv(x)-V_j(x)\le\delta_j\vv(x)
+ \quad\text{at every }x .
+\end{equation}
+A martingale starting at $x$ stays on the product of the support
+faces. Identify a face of rank $r_i$ with the image of a normalized
+size-$r_i$ space by the following change of coordinates, using
+the positive square root on the support:
+\[
+ R_i(z)=x_i^{1/2}z x_i^{1/2},\qquad
+ \ell_i(z)=\Tr R_i(z)/d_i,\qquad T_i(z)=R_i(z)/\ell_i(z).
+\]
+Here $\ell_i$ is strictly positive and $T_i(I_{r_i})=x_i$.
+The inverse is congruence by $x_i^{-1/2}$ followed by normalization
+to trace $r_i$. A split $z=\sum p_a z_a$ becomes the split of
+$T_i(z)$ with probabilities $p_a\ell_i(z_a)/\ell_i(z)$ and
+children $T_i(z_a)$. This transformation is reversible.
+Along a path all weight ratios telescope. Thus the payoff
+$g(T_1(z_1),\ldots,T_m(z_m))\prod_i\ell_i(z_i)$ at the smaller
+identity root gives exactly the original finite and unlimited
+values from $x$. It is again bounded, nonnegative and upper
+semicontinuous. This proves \eqref{eq:uniform}, also for singular
+effects. We will also use
+\begin{equation}\label{eq:rootbound}
+             \vv(x)\le D\,\vv(\II).
+\end{equation}
+At a nontrivial site one can split $I$ to $x_i$ with probability
+$1/d_i$, since $x_i\preceq d_i I$. Doing so at all sites proves
+the bound by nonnegativity.
+
+\subsection{Smoothing a small Jensen defect}\label{sec:smooth}
+Take $m\le a\le b$ and $L=b-a+1$. Define
+\[
+ A=L^{-1}\sum_{k=a}^b V_k,\qquad H_i=C_i A,\qquad R_i^*=H_i-A .
+\]
+Using one more step and telescoping gives the pointwise estimate
+\begin{equation}\label{eq:defect}
+ 0\le R_i^*\le (V_{b+1}-V_a)/L\le \delta_a\vv/L.
+\end{equation}
+An additive error at every step would be useless on arbitrarily
+long trees. Our next estimate charges the error in proportion to
+the conditional variance of the step.
+
+For $d_i>1$ let $q_i=d_i^2-1$ and $r_i^2=d_i/(d_i-1)$.
+In the real traceless Hermitian space take independent random
+variables $Z_i$ of densities
+\[
+ k_i(z)=c_i(1-\norm z^2/r_i^2)_+,\qquad
+ c_i\,\operatorname{vol}(\mathbb B_{r_i})=(q_i+2)/2.
+\]
+The normalization follows by radial integration. A traceless
+matrix with a negative eigenvalue $-s$ has squared norm at least
+$s^2+s^2/(d_i-1)$. Thus $I+Z_i\succeq0$ on the entire ball.
+Set $Z_i=0$ at trivial sites. For $0<t<1$ put
+\[
+ T x=(1-t)x+t\II,\qquad S A(x)=\E A(T x+tZ).
+\]
+Two comparisons cost at most $m$ steps each:
+\begin{equation}\label{eq:end}
+  S A(x)\ge(1-t)^m g(x),\qquad S A(\II)\le V_{b+m}(\II).
+\end{equation}
+For the first one, each perturbed coordinate is a mixture of
+$x_i$ and $I+Z_i$ with weights $1-t,t$. A split can recover
+$x_i$ at every site with probability at least $(1-t)^m$.
+For the second, the independent perturbed root coordinates have
+mean identity. Integrate one at a time, using $C_i V_k\le V_{k+1}$
+and Jensen's inequality for $C_i V_k$.
+
+\begin{lemma}\label{lem:one}
+If $Y$ is a split of $x$ at site $i$ of variance
+$v=\E\norm{Y_i-x_i}^2$, then
+\begin{equation}\label{eq:one}
+ \E S A(Y)-S A(x)
+ \ \le\ \frac{\delta_a}{Lt^2}\,\beta_i v\,\vv(T x),
+ \qquad \beta_i=\frac{d_i^2+1}{2r_i^2}
+\end{equation}
+with $\beta_i=0$ at a trivial site.
+\end{lemma}
+\begin{proof}
+Use the same noise for parent and children. The smoothed $H_i$
+is concave in coordinate $i$. By $A=H_i-R_i^*$ the excess is at
+most the integral of $R_i^*$ against the parent law minus the
+mixture of child laws. On the active coordinate, in noise units,
+the density difference at $z$ is
+\[
+ k_i(z)-\E k_i(z-W),\qquad W=(1-t)(Y_i-x_i)/t .
+\]
+It is nonpositive outside the parent ball. Inside, replacing the
+positive part in the second term by its argument and using
+$\E W=0$ bounds the difference above by
+$c_i\E\norm W^2/r_i^2$. The other coordinates have identical
+laws. Apply \eqref{eq:defect}, integrate over the parent ball
+with \emph{uniform} probability there, and keep the original
+independent laws elsewhere. Separate concavity bounds the
+resulting mean of $\vv$ by $\vv(Tx)$. The normalization of
+$c_i$ and $(1-t)^2\le1$ give \eqref{eq:one}.
+\end{proof}
+
+\subsection{Summing the losses and closing the estimate}
+Follow any finite tree from the identity. Pad to a deterministic
+length $h$ and condition on the actor before each split. Denote by
+$X_j$ the position before step $j$, with $X_0=\II$, and set
+\[
+ u_j=\beta_i\E_j\norm{X_{j+1,i}-X_{j,i}}^2,\qquad
+ S_h=\sum_{j=0}^{h-1}u_j .
+\]
+Here $\E_j$ conditions on the history before the lottery.
+The increase in the conditional mean of
+$\sum_i\beta_i\norm{X_{j,i}-I}^2$ equals $u_j$.
+This potential lies in $[0,B]$ since
+$\norm{x_i-I}^2\le d_i(d_i-1)$. Hence at any node the expected
+remaining sum of charges, including the next one, is at most $B$.
+
+Assume $\vv(\II)>0$ and $B>0$.
+By separate concavity and \eqref{eq:rootbound},
+$M_j=\vv(TX_j)/\vv(\II)$ is a nonnegative supermartingale
+starting at one and bounded by $D$. The following estimate keeps
+the dependence on $D$ logarithmic:
+\begin{equation}\label{eq:weighted}
+                  \E\sum_{j<h} M_j u_j\le B(1+\log D)=G.
+\end{equation}
+To prove it, let $\sigma_s$ be the first $j<h$ with
+$\sum_{k\le j}u_k>s$, and set $\sigma_s=h$ if none exists.
+This is a stopping time before the corresponding split since
+$u_j$ is predictable. For $F(s)=\E(S_h-s)_+$ the remaining-charge
+bound gives $F(s)\le B\Pr(S_h>s)$ by conditioning at $\sigma_s$.
+Thus $F'(s)\le-F(s)/B$ almost everywhere, and
+$F(s)\le B\exp(-s/B)$. For the first $b_0$ units of charge the
+expected weighted sum is at most $b_0$ by integration of
+$\E[M_{\sigma_s}\mathbf 1_{\{\sigma_s<h\}}]\le1$ over
+$0\le s\le b_0$. The remainder is at most $D F(b_0)$.
+Set $b_0=B\log D$ to prove \eqref{eq:weighted}.
+
+Summing Lemma~\ref{lem:one}, using \eqref{eq:end}, then taking
+the supremum over all finite trees gives
+\[
+ (1-t)^m\vv(\II)\le V_{b+m}(\II)
+                  +\frac{G\delta_a}{Lt^2}\,\vv(\II).
+\]
+The constants in \eqref{eq:constants} do not increase on smaller
+support faces. Consequently, for $n=b+m$,
+\begin{equation}\label{eq:rec}
+               \delta_n\le mt+\frac{G\delta_a}{Lt^2}.
+\end{equation}
+We prove $\delta_n\le5m\sqrt{G/n}$ by strong induction.
+The estimate is automatic for $n\le25m^2G$. Otherwise $G\ge5/2$
+in the nontrivial case. Take $a=\lceil n/3\rceil$, $b=n-m$,
+so $a\ge m$ and $L\ge n/2$. With $t=3\sqrt{G/n}<1$ the bound
+\eqref{eq:rec} gives
+\[
+ \delta_n\le \left(3+\frac{10\sqrt3}{9}\right)m\sqrt{G/n}
+             \le5m\sqrt{G/n}.
+\]
+Equation \eqref{eq:uniform} completes the proof of
+Theorem~\ref{th:relative}. \qedm

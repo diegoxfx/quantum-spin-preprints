@@ -1,0 +1,92 @@
+\section{Sharpness and limiting laws}\label{ax:sec:end}
+\subsection{The comparison with separable operations}
+Measuring the flags in the Hadamard basis and keeping odd parity
+gives $T_i=\pm I$ with sign product $-1$. The identity
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$
+gives two singlets on each accepted word and the total weight
+is $8/32=1/4$.
+
+For a separable instrument take the options $\pm I,\pm Z$ at $A,C$
+and $\pm I,\pm X$ at $B,D$, using the usual Pauli matrices here.
+For each of the 32 choices in \eqref{ax:eq:chsh} take
+$\bigotimes_i[I,T_i]/\sqrt{48}$, with the scalar applied once.
+Writing $V=Z^t X^w$, the second matching has matrix $V$ on each
+edge up to signs of product $-(-1)^{tw}$. Apply $V^\top$ at $A,B$.
+The first matching is preserved, and $V^2=(-1)^{tw}I$ makes
+the second matching enter with a minus sign. The same singlet
+identity gives weight $1/96$ per answer.
+
+All these effects are diagonal in a product basis indexed by
+eigenvalue $j_i$ of the local data axis and $k_i$ of the flag
+Pauli $X$. Each local unscaled effect has eigenvalue two if
+$k_i j_i^{t_i}=s_i$ and zero otherwise. For a fixed cell the four
+possible words therefore require
+\[
+ \Big(\prod_i k_i\Big)(j_1j_3)^t(j_2j_4)^w=-(-1)^{tw}.
+\]
+Multiplying these four equations gives a sign discrepancy, so
+one or three hold. The summed diagonal entry is $1/3$ or $1$.
+Complete the instrument with product failures of effect
+$(2/3)\proj{e}$ on each cell $e$ of multiplicity one.
+This gives $32/96=1/3$, also the unrestricted separable optimum
+by \cite[Theorem 6.1]{crossing}.
+The script \texttt{check\_sep.py} checks the tensor components and
+all 256 cells with integers.
+
+\subsection{What the hypothesis allows}
+As an example beyond unitary supports take
+$T_A=\diag(1,2)$, $T_C=-\diag(1,1/2)$ and $T_B=T_D=I$.
+In general any invertible quadruple obeying the ring equation
+is feasible as an individual positive answer. Set
+$A_A=A_B=I$, $A_C=T_A T_D^\top$, $A_D=A_C^{-\top}$
+and $B_i=A_i T_i$. Then the four pair matrices in Section~\ref{ax:sec:setup} are
+$I,I,I,-I$. Make each local map a contraction by a small scalar
+and add a complementary failure. This observation says nothing
+about simultaneous completion of a family at prescribed weights.
+
+Another sufficient hypothesis uses only the local support projectors.
+Suppose in each laboratory these projectors commute as the counted
+answer varies, and both flag diagonal blocks of each projector
+are $I/2$. For the graph with row matrix $[I,T]$ the first
+diagonal block of its projector is $(I+TT^\dagger)^{-1}$.
+Thus $T$ is unitary and the projector is
+$\tfrac12\left(\begin{smallmatrix} I&T\\T^\dagger&I\end{smallmatrix}\right)$.
+Taking one answer as reference and setting each reference option
+to the identity locally, commutation gives commuting Hermitian
+unitaries for the relative options. To implement this in consistent
+link coordinates, let the oriented reference factors be $F_i$ and
+put $Q_i=F_1\cdots F_i$, $Q_0=I$. Then $Q_4=-I$. The replacements
+$R_i\mapsto Q_{i-1}R_iQ_i^\dagger$ make the reference factors
+identities. Change the sign of the last transformed factor to
+restore the link condition. Transposition at sites 2 and 4
+preserves the relative commutation property, since
+$(U^\top)^\dagger V^\top=(VU^\dagger)^\top$.
+Theorem~\ref{ax:thm:main} therefore applies even when the actual
+filtered effects on those supports do not commute.
+
+\subsection{Sequences of protocols}
+Allow finite protocols without a common turn bound. The result
+extends by truncation to exact protocols terminating after finitely
+many turns almost surely. For a sequence with conditional fidelity
+tending to one, retain the terminal maps, effects and counted mark
+under the reference law, including the known corrections. A map from
+four input dimensions to an output qubit and a local environment
+needs at most eight environment directions, by taking both qubit
+components of its four columns. The trace normalization gives
+compact marked data. On a weakly converging subsequence attaining
+the upper limit, the nonnegative orthogonal output weight on marked
+answers has zero expectation in the limit. Thus almost all marked
+answers of positive physical weight in that law are exact.
+
+Assume that one fixed set of link bases and local eigenbases as in
+Theorem~\ref{ax:thm:main} works almost surely on those answers in the
+limiting law. Choose the appropriate test using a full-measure
+set of them. Hold its parameters fixed on the approximating sequence.
+The test is continuous and bounded on normalized effects and has
+expectation at most one on each tree. It dominates $4h$ on the
+limiting counted answers. Hence the limiting weight is at most
+$1/4$. To bound the entire sequence it suffices to have this
+condition in each subsequential law attaining the upper limit.
+No commutation of the approximate maps themselves is assumed.
+The general case of varying eigenbases within one laboratory
+is open.

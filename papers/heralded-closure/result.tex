@@ -1,0 +1,98 @@
+\section{One protocol for all inputs}\label{sec:one}
+\begin{theorem}[Radial inclusion]\label{th:main}
+Let $\alpha_n=\max\{0,1-5m\sqrt{G/n}\}$ with the constants
+in \eqref{eq:constants}. For all $n\ge1$,
+\begin{equation}\label{eq:incl}
+               \alpha_n\,\A_\infty\subseteq\A_n .
+\end{equation}
+In particular, for every $\mathcal M\in\Cl$ and $0\le p\le\alpha_n$
+there is an $n$-turn protocol realizing exactly
+\begin{equation}\label{eq:flag}
+       (p\mathcal M_1,\ldots,p\mathcal M_s,(1-p)\Dep),
+       \qquad \Dep(\rho)=\Tr(\rho)\bigotimes_i I_{b_i}/b_i.
+\end{equation}
+Conversely, if \eqref{eq:flag} is realizable in finitely many turns
+for a sequence $p\to1$, then $\mathcal M\in\Cl$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{th:relative} to \eqref{eq:support}. The support
+inequality $h_{\A_n}(f)\ge\alpha_n h_{\A_\infty}(f)$ holds for
+every real $f$. Compact convex sets are determined by these
+inequalities, proving \eqref{eq:incl}. This use of separation
+produces a common protocol for the whole tuple, even though
+different directions may have different optimizers.
+Every member of $\Cl$ belongs to $\A_\infty$ by appending a null
+failure label. A public coin can reduce the factor to $p$. The
+total failure effect is then $(1-p)I$. Discarding local systems
+on failure and preparing the maximally mixed product state
+gives precisely the last map in \eqref{eq:flag}.
+Conversely, routing failure to label one yields an instrument
+within $2(1-p)$ of $\mathcal M$ in diamond norm, by the triangle
+inequality for channels.
+\end{proof}
+
+All equalities in \eqref{eq:flag} hold as CP maps, also when
+tensored with an untouched reference. Conditional on success
+the full label distribution and the quantum outputs are correct.
+The success probability $p$ is independent of the input. This
+comparison forgets all intermediate transcripts and makes no
+privacy guarantee for them. The failure branch can destroy the
+input, so iterating on a single specimen is not justified.
+
+\subsection{Exact tasks and vanishing error}\label{sec:tasks}
+Let $w$ be any continuous nonnegative linear performance functional
+on accepted tuples. Let $F$ be closed in the compact ambient set of
+subinstruments and closed under multiplication by scalars in $[0,1]$.
+Assume $0\in F$. For example, one may require zero probability of a
+specified set of errors. Put
+\[
+ p_n=\max_{\Lambda\in\A_n\cap F} w(\Lambda),\qquad
+ p_*=\max_{\Lambda\in\A_\infty\cap F} w(\Lambda).
+\]
+By Theorem~\ref{th:main},
+\begin{equation}\label{eq:tasks}
+           \alpha_n p_*\le p_n\le p_*,\qquad
+           \sup_n p_n=p_* .
+\end{equation}
+If a sequence of accepted local tuples has all its accumulation
+points in $F$, its limiting upper performance is at most $p_*$,
+by compactness. Conversely every finite exact protocol is an
+admissible approximation for error criteria that accept exact
+tuples. The same proof works for continuous positively homogeneous
+performance functions.
+
+For a fixed input $\rho$ and pure target $\ket\psi$, with local
+corrections absorbed in the output maps, write $\Lambda$ for the
+sum of accepted maps. Use
+\[
+ w=\Tr\Lambda(\rho),\qquad
+ e=\Tr[(I-\proj\psi)\Lambda(\rho)],\qquad F=\{e=0\}.
+\]
+Define the tolerance-$u$ problem by $e\le u w$, allowing
+$w=0$ so that certain abstention is always feasible. A sequence
+with $u\to0$ has $e\to0$. At positive $w$, zero error forces
+$\Lambda(\rho)=w\proj\psi$ by positivity. Hence the supremum
+of exact heralded success equals the limiting optimum at
+vanishing conditional infidelity, with unbounded turn counts
+allowed in the sequence. The same holds for a fixed mixed target
+by imposing $\tfrac12\norm{\Lambda(\rho)-w\sigma}_1\le u w$
+on the accepted aggregate after the history is forgotten.
+For discrimination of a finite ensemble with positive priors,
+take $w$ to be the total
+probability of answering and $e$ the probability of a wrong answer.
+In particular, asymptotically perfect discrimination is equivalent
+to unambiguous local discrimination with conclusive probability
+arbitrarily close to one.
+
+For a concrete four-party instance, let each party hold a flag
+and a data qubit. In party order $A,B,C,D$ put
+$\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt2$ and take the input
+\begin{equation}\label{eq:cross}
+ \frac{\ket{0000}\ket{\Phi}_{AB}\ket{\Phi}_{CD}
+       +\ket{1111}\ket{\Phi}_{AD}\ket{\Phi}_{BC}}{\sqrt2}.
+\end{equation}
+For heralded conversion to $\ket{\Phi}_{AC}\ket{\Phi}_{BD}$,
+the exact and vanishing-error suprema therefore coincide.
+This statement concerns the \emph{same} single-copy task at
+fixed dimensions. It supplies no numerical identification of
+the common optimum.

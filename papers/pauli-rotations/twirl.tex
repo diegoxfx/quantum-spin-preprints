@@ -1,0 +1,112 @@
+\section{The diamond distance in two coordinates}\label{sec:twirl}
+Let $T_\pi$ permute four copies for $\pi\in\sg_4$, and let
+$F=T_{(12)}$. Write
+\begin{align*}
+ Q&=\tfrac1{16}\sum_{P\in\Pauli} P^{\otimes4},&
+ Q_U&=U^{\otimes4}Q(U^\dagger)^{\otimes4},\\
+ C(U)&=\Tr(Q Q_U),&
+ J(U)&=\Tr(F Q Q_U),\qquad S(U)=\tfrac12(C(U)-J(U)).
+\end{align*}
+The fourth tensor power removes the phases from multiplication
+in the Pauli group. Thus $Q$ is an orthogonal projection.
+It commutes with permutations and the Clifford action.
+Write $\Cliff$ for the average of the fourth moment over the
+two-qubit Clifford group modulo phases.
+
+\begin{theorem}\label{thm:diamond}
+For any circuit distribution, with bars denoting averages,
+\begin{equation}\label{eq:distance}
+ \norm{\Cliff\Mfour\Cliff-\Haar}_\diamond
+ =\frac25\max\left(\left|\bar J+\frac27\right|,
+                    \left|\bar S-\frac94\right|\right)
+ \le\norm{\Mfour-\Haar}_\diamond.
+\end{equation}
+The diamond norm has no factor of $1/2$ here.
+In particular any exact design has
+$\bar C=59/14$, $\bar S=9/4$, and these equalities suffice after
+the two free averages.
+\end{theorem}
+
+\begin{proof}
+Use Schur--Weyl decomposition, writing the space as
+$\bigoplus_\lambda V_\lambda\otimes M_\lambda$ with permutations
+acting on $M_\lambda$. Put $Q=\bigoplus_\lambda Q_\lambda\otimes I$
+and $d_\lambda=\dim V_\lambda$, $f_\lambda=\dim M_\lambda$,
+$h_\lambda=\rank Q_\lambda$. The transposition character is
+$\chi_\lambda$. The data are
+\[
+\begin{array}{c|rrrrr}
+ \lambda&4&31&22&211&1111\\ \hline
+ f_\lambda&1&3&2&3&1\\
+ \chi_\lambda&1&1&0&-1&-1\\
+ d_\lambda&35&45&20&15&1\\
+ h_\lambda&5&0&5&0&1 .
+\end{array}
+\]
+For the last two rows take character inner products with
+$\Tr T_\pi=4^{\#\text{cycles}}$ and $\Tr(T_\pi Q)$ respectively.
+The latter is $\Tr T_\pi$ if every cycle is even, and $\Tr T_\pi/16$
+otherwise, by tracing powers of the Paulis along the cycles.
+
+The range of $\Cliff$ is the span of $T_\pi,T_\pi Q$
+\cite[Theorem 1]{zhu}. Here is a dimension check that also proves
+the statement for two qubits. The proposed span is contained in the
+commutant and has dimension $24+1+4=29$: the permutation image
+contributes $\sum_\lambda f_\lambda^2$, and multiplying by $Q$
+adds a second matrix block precisely at $4,22$. Conversely expand
+an invariant operator in fourfold tensor products of Paulis.
+Pauli conjugation forces their labels in the symplectic space
+$\bit^4$ to sum to zero. The first three labels define a linear
+map $\bit^3\to\bit^4$. The Clifford action on labels is the
+symplectic group: rotations by $\pi/2$ about Paulis realize
+the symplectic transvections. To see generation, a nonzero vector
+can be sent to any other with pairing one by the transvection
+along their sum. If two distinct vectors pair to zero, first pass
+through a vector pairing to one with both. Having fixed a vector
+$e$, two partners $f,f'$ pairing to one with $e$ can also be
+interchanged using transvections fixing $e$. If they pair to zero
+and are distinct, pass through $f+e$. Continue on the perpendicular
+space of the fixed symplectic pair.
+
+Each orbit of label triples contributes at most one free coefficient,
+since possible signs can only impose further constraints.
+The kernel and the pulled-back alternating form determine the
+orbit: the resulting isometry of the images extends by completing
+a symplectic basis. Explicitly, first split off nondegenerate
+pairs, then complete the independent radical vectors to pairs
+inside their symplectic complement. Ranks zero and one give one and
+seven possibilities. At rank two there are seven possible kernel
+lines and two alternating forms on the quotient. At rank three
+the form must be nonzero since isotropic spaces have dimension at
+most two. There are seven nonzero alternating forms on $\bit^3$.
+Thus the commutant has dimension at most $1+7+14+7=29$.
+
+The Clifford average is the orthogonal projection onto this algebra.
+It measures the block $\lambda$ and the sector $Q_\lambda$ or
+$I-Q_\lambda$ within $V_\lambda$, replaces that sector by the
+maximally mixed state there, and preserves $M_\lambda$, including
+its correlations with a reference. The Haar average omits the sector
+test and mixes all of $V_\lambda$.
+
+Let $a_\lambda$ denote the average overlap
+$\Tr(Q_\lambda U_\lambda Q_\lambda U_\lambda^\dagger)$ for the
+action of $U^{\otimes4}$ on $V_\lambda$. Then
+\[
+ \bar C=a_4+2a_{22}+1,\qquad \bar J=a_4-1,\qquad
+ \bar S=a_{22}+1 .
+\]
+On a split block with $h=h_\lambda$, $d=d_\lambda$, the output
+probabilities of $Q_\lambda$ from the two input sectors are
+$a_\lambda/h$ and $(h-a_\lambda)/(d-h)$.
+Haar gives $h/d$ for both. For each input sector the trace norm
+of the difference is twice the absolute probability difference,
+since the two output sectors are orthogonal. The diamond norm is
+the maximum of these values: a single sector input attains each
+one, and measuring the input sector and applying the triangle
+inequality to the conditional reference states gives the upper
+bound even with a reference. Since $h=5\le d-h$ in both split
+blocks, this maximum is $\frac25\max_\lambda
+|a_\lambda-25/d_\lambda|$ over $4,22$.
+The final inequality in \eqref{eq:distance} is contractivity
+under channel composition, using $\Cliff\Haar\Cliff=\Haar$.
+\end{proof}

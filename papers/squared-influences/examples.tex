@@ -1,0 +1,123 @@
+\section{Sharp powers and the role of the measurement}
+\label{sec:examples}
+Join two distinct sites if they share a nonzero interaction
+term. Let $r=\dist(A,C)\ge1$ be the shortest distance in
+this graph and let $\partial A$ consist of sites of $A$
+incident on a term meeting its complement. If there is no
+path the information vanishes by~\eqref{eq:main}.
+
+\paragraph{Boundaries and weak links.}
+Let $P,Q$ in this paragraph be the diagonal indicators
+of $A,C$ and let $N=cM$ with row sums at most $\theta<1$.
+Then for $l\ge r$ the Frobenius norm satisfies
+\[
+ \norm{P N^l Q}_{\hs}\le
+   l\theta^{l-1}\norm{P N(I-P)}_{\hs}.
+\]
+Indeed decompose each walk at its first exit from $A$.
+Each resulting product has exactly one designated exit
+factor and all other factors have operator norm at most
+$\theta$. For $l<r$ the left side is zero. In
+Theorem~\ref{thm:main} we may take $c=11L$, $\theta=ckg$.
+Summing before squaring proves the upper bound
+\[
+ \cI(A:C\mid B)\le
+ \log(q^4+1)\,
+ \frac{r^2\theta^{2r-2}}{(1-\theta)^4}
+ c^2\sum_{i\in A,j\notin A}M_{ij}^2.
+\]
+Since the last sum is at most $|\partial A|(kg)^2$, this is
+at most $\min(|\partial A|,|\partial C|)(C_{q,k}g)^{2r}$
+after exchanging the regions and absorbing constants.
+For nearest-neighbor ferromagnetic Ising spins on a zero-field
+path of $r$ bonds, discarding the intermediate sites leaves
+unbiased ends with correlation $(\tanh b)^r$ for a bond
+coupling $b=\beta J>0$. This follows by successive conditional
+means. Their mutual information is
+\[
+ j((\tanh b)^r),\qquad
+ j(t)=\tfrac12[(1+t)\log(1+t)+(1-t)\log(1-t)]
+ \ge t^2/2.
+\]
+Independent paths add their informations. Thus the power
+and linear boundary scaling can both be necessary for
+marginals. Conditioning on all the intermediate classical
+spins would give zero in this example.
+
+\paragraph{Summable long-range interactions.}
+Let $\Lambda\subseteq\mathbb Z^D$ with lattice distance $d$.
+For $p_{ij}=(1+d(i,j))^{-\alpha}$ and $\alpha>D$,
+$p^2\le C_\alpha p$ entrywise, where the left side is a
+matrix product and constants may also depend on $D$.
+In each summand at least one distance is at least half
+$d(i,j)$, and the other factor is summable.
+Hence if $M_{ij}\le\beta J p_{ij}$, including on the
+diagonal, then $\WW_c(M)_{ij}\le 2c\beta J p_{ij}$
+for sufficiently small $\beta J$. A separate constant
+bound on the diagonal in these units is harmless.
+This gives the power-law estimate stated in Section~1.
+
+\begin{prop}\label{prop:ising}
+In a ferromagnetic classical Ising law proportional to
+$\exp(\sum_{i<j} b_{ij}s_i s_j+\sum_i h_i s_i)$ with
+$s_i\in\{-1,1\}$, $b_{ij}\ge0$ and
+$|h_i|+\sum_{j\ne i}b_{ij}\le b_*$, one has for all
+disjoint $A,B,C$
+\[
+ \cI(A:C\mid B)\ge c(b_*)\sum_{i\in A,j\in C}b_{ij}^2
+ \quad\text{with }c(b_*)>0.
+\]
+\end{prop}
+\begin{proof}
+For a pair $i,j$ condition first on all remaining spins.
+Its table has entries proportional to
+$\exp(b_{ij}xy+u x+v y)$, with $|u|,|v|\le b_*$.
+The covariance is four times the determinant of the
+normalized table. The unnormalized determinant is
+$2\sinh(2b_{ij})\ge4 b_{ij}$ and its normalizer is at
+most $4\ee^{3b_*}$. Hence the covariance is at least
+$\ee^{-6b_*}b_{ij}$.
+
+The same lower bound holds given any subset of the other
+spins. To see this, a ferromagnetic Ising law with arbitrary
+fields is associated, meaning that increasing real functions
+have nonnegative covariance. Here is a short induction.
+Conditioning on one spin leaves a ferromagnetic law on one
+fewer sites. The two sets of conditional fields are ordered.
+In the smaller system the mean of an increasing function
+increases with each field, since its derivative is the
+covariance with that spin, nonnegative by induction.
+Thus the conditional means are ordered, and total covariance
+proves association from the one-spin case. This argument
+also applies after arbitrary pinning. The conditional
+means of the two chosen spins given the rest are increasing
+functions of the remaining unpinned spins by the same
+field argument. Their covariance adds a nonnegative term
+when the conditioning is reduced.
+
+The covariance is the expectation difference of the product
+$xy$ between the pair law and the product of its marginals.
+Pinsker's inequality therefore gives conditional mutual
+information at least $\ee^{-12 b_*}b_{ij}^2/2$ after
+averaging over any chosen conditioning subset. Apply
+the chain rule in $A$ and $C$ to conclude.
+\end{proof}
+
+For $b_{ij}=\beta J p_{ij}$, $h_i=0$, this proves matching
+bounds, uniformly in the choice of regions. Here $M_{ii}$
+can exceed $\beta J$ by a fixed summability factor.
+For instance on a one-dimensional lattice, take two intervals
+of length $r$ separated by $r$ sites. All $r^2$ relevant
+distances are comparable to $r$. At fixed sufficiently
+small $\beta J>0$ the resulting order is $r^{2-2\alpha}$.
+For two singleton endpoints at separation $r$ it is
+$r^{-2\alpha}$.
+
+\paragraph{Selection must be specified.}
+Start with independent fair classical bits at the two ends.
+Keep the event that the bits agree and discard the individual
+records. This makes the mutual information $\log2$ even
+without a path. Its acceptance effect is not a product
+of local effects. Theorem~\ref{thm:main} applies to the
+separate fully specified branches and to conditional
+averages when those branches are recorded.

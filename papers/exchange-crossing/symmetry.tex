@@ -1,0 +1,148 @@
+\section{A trace estimate for exchange}\label{sec:notation}
+Write $\trn X=D^{-1}\Tr X$,
+$\tn{X}=(\trn X^\dagger X)^{1/2}=\norm X_\hs/N$, and
+$\Real X=(X+X^\dagger)/2$. Let $\osr V$ be the least number of
+terms in $V=\sum_l A_l\otimes B_l$, with each factor an $N$ by $N$
+matrix. It is the rank of the realignment $\mathcal R(V)$ that sends
+$A\otimes B$ to $\vc(A)\vc(B)^{\mathsf T}$.
+Write $\gamma(V)=\norm{\mathcal R(V)}_1/N$, using the trace norm.
+By Cauchy--Schwarz,
+\begin{equation}\label{eq:realign}
+ \gamma(V)\le\sqrt{\osr V}\,\tn V.
+\end{equation}
+For $H$ Hermitian, order its eigenvalues $h_1\ge\cdots\ge h_D$.
+For $b\ge0$ set $g_b(x)=\max(-b,\min(b,x))$ and
+\[
+ \omega(H)=\sup_{b\ge0}\abs{\trn g_b(H)} .
+\]
+This deviation is homogeneous under absolute scaling and is bounded
+by $\tn H$. The following estimates explain why clipping suffices.
+
+\begin{lemma}[Central sums]\label{lem:central}
+For each integer $0\le s\le D/2$,
+\[
+ \left|\sum_{i=s+1}^{D-s}h_i\right|\le D\,\omega(H).
+\]
+If $P$ is a rank-$d$ projection, $s=\min(d,D-d)$, and $G$ is
+any matrix satisfying $P G^\dagger G P\le E$ on $\Ran P$, then
+\begin{equation}\label{eq:compress}
+ \Real\Tr(PG)\le
+ \sum_{i=1}^s \sqrt{\lambda_i(E)}+D\,\omega(\Real G),
+\end{equation}
+where $E$ is positive on $\Ran P$ and its eigenvalues are listed
+in descending order.
+\end{lemma}
+\begin{proof}
+For a nonempty central interval choose $b=\max(0,h_{s+1})$.
+The top $s$ clipped eigenvalues sum to $sb$, the last $s$ to
+at least $-sb$, and clipping can only increase the central sum.
+Use $-H$ for the other sign.
+For the compression let $b_i$ be the decreasing eigenvalues of
+$P(\Real G)P$ on $\Ran P$. By interlacing $b_i\le h_i$ for
+$H=\Real G$. If $d>D/2$, the terms $s+1$ through $d$ sum to at most
+$D\,\omega(H)$, and if $d\le D/2$ there are no such terms.
+The first $s$ terms sum to the real trace of $PGP$ on a rank-$s$
+spectral subspace. By the singular value trace inequality this is
+at most the sum of the largest $s$ singular values of $GP$, bounded
+by the displayed square roots by eigenvalue monotonicity.
+\end{proof}
+
+\subsection{Local compression and odd powers}
+\begin{lemma}\label{lem:poly}
+For $0\le b\le L$ and integer $J\ge1$ there exists an odd
+polynomial $P$ of degree at most $J$ with
+\[
+ \sup_{|x|\le L}\abs{P(x)-g_b(x)}\le 4L/(\pi J).
+\]
+For $L=1$ the sum of the absolute Chebyshev coefficients of $P$ is
+at most $\pi/2$.
+\end{lemma}
+\begin{proof}
+Take $L=1$ by scaling. The cosine series of $g_b(\cos t)$ on $[0,\pi]$
+has only odd frequencies. Its derivative wherever defined is
+$-\sin t$ on $|\cos t|<b$ and zero elsewhere. Its variation, including
+jumps, is at most two and its endpoint limits vanish. Integration
+by parts twice, the second time in the Stieltjes sense, bounds the
+$j$th cosine coefficient by $4/(\pi j^2)$.
+The series is absolutely convergent and represents the continuous
+function. Truncate at $J$ and use $\cos(jt)=T_j(\cos t)$. The odd
+reciprocal squares sum to $\pi^2/8$.
+\end{proof}
+
+\begin{theorem}[Elementary spectral estimate]\label{thm:elem}
+Suppose $\norm V_{\op}\le1$ and $\gamma(V)\le G$ with $G\ge1$.
+For $a\ge1$, $J\ge1$ an integer, and $L=aG$,
+\begin{equation}\label{eq:sym}
+ \omega(\Real(WV))\le
+ \frac{8}{a}+\frac4{\pi J}
+ +\frac{\pi}{2N}\left(L+\sqrt{L^2+1}\right)^J.
+\end{equation}
+In particular the deviation tends uniformly to zero for
+$G=N^{o(1)}$. Even without the operator norm hypothesis, for
+$\gamma(V)\le G$ and $\tn V\le1$ it is at most
+\begin{equation}\label{eq:frob}
+ \sqrt{8/a}+\frac{4L}{\pi J}
+ +\frac{\pi L}{2N}(1+\sqrt2)^J .
+\end{equation}
+Thus the second deviation tends uniformly to zero if
+$G=o(\log N)$.
+\end{theorem}
+\begin{proof}
+A singular value decomposition of the realignment, with each
+singular value shared equally between the factors, gives
+$V=\sum_l A_l\otimes B_l$ with
+\[
+ \sum_l\norm{A_l}_\hs^2=\sum_l\norm{B_l}_\hs^2=N\gamma(V).
+\]
+Let $Q$ be the spectral projection on $[0,L]$ of
+\[
+ \sum_l(A_l^\dagger A_l+A_l A_l^\dagger+B_l^\dagger B_l+B_l B_l^\dagger).
+\]
+Its codimension is at most $4N/a$. Hence $\Pi=Q\otimes Q$ has
+codimension $c\le8D/a$. It commutes with $W$.
+Set $H=\Real(WV)$, $V'=\Pi V\Pi$, and $H'=\Pi H\Pi$.
+After replacing each local factor by its compression, each of the
+four sums separately is bounded by $L I$. In particular
+$\norm{V'}_{\op}\le L$, by factoring the sum as a block row with
+entries $QA_lQ\otimes I$ times a block column with entries
+$I\otimes QB_lQ$.
+
+For any positive odd integer $j$,
+\begin{equation}\label{eq:odd}
+ \abs{\trn (H')^j}\le L^j/N.
+\end{equation}
+Indeed, expand the power using $WV'$ and $(V')^\dagger W$.
+Moving every swap to the left interchanges local factors and leaves
+one swap. A word has the form $W\sum_{\boldsymbol l} X_{\boldsymbol l}
+\otimes Y_{\boldsymbol l}$ where both factors are products of $j$
+compressed matrices or adjoints. Successive summation, starting at
+the last index, gives
+$\sum_{\boldsymbol l} X_{\boldsymbol l}X_{\boldsymbol l}^\dagger
+\le L^j I$, and likewise for $Y$. Use
+$\Tr(W(X\otimes Y))=\Tr(XY)$ and Cauchy--Schwarz on the resulting
+sum. Averaging the words proves \eqref{eq:odd}.
+
+For a compression of codimension $c$, the counts of eigenvalues
+above a positive threshold decrease by at most $c$ by interlacing.
+The same holds for the negative tail. Consequently
+\[
+ |\trn g_b(H)-\trn g_b(H')|\le bc/D.
+\]
+If $\tn H\le1$ the right side may be replaced by $\sqrt{c/D}$
+uniformly in $b$. Indeed the losses in the two tails are both
+nonnegative, and each is bounded in unnormalized trace by the
+sum of at most the $c$ largest absolute eigenvalues of $H$, by
+interlacing and telescoping. Apply Cauchy--Schwarz.
+
+In the operator norm case we need only $b\le1$.
+For a polynomial $\sum_j a_j x^j$ use the coefficient norm
+$\sum_j |a_j|L^j$. The Chebyshev recurrence bounds this norm for
+$T_k$ by $(L+\sqrt{L^2+1})^k$. Combine
+Lemma~\ref{lem:poly} with \eqref{eq:odd} to obtain \eqref{eq:sym}.
+First take $a,J$ arbitrarily large but fixed and then let $N$ grow.
+For the Frobenius assertion, approximate $g_b$ on $[-L,L]$,
+replacing $b$ by $\min(b,L)$ on this interval.
+Use \eqref{eq:odd} for $H'/L$, with $1/N$ as the bound on every odd
+moment. This gives \eqref{eq:frob}. Take $a$ fixed and
+$J=\max(1,\lfloor(\log N)/2\rfloor)$, then let $a$ grow.
+\end{proof}

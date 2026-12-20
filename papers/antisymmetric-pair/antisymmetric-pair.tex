@@ -1,0 +1,140 @@
+\input{header}
+\newcommand{\wt}{\mathsf w}
+\newcommand{\game}{\mathcal V}
+\newcommand{\disk}{\mathsf P}
+\newcommand{\sn}{\mathcal S}
+\newcommand{\wedgeket}[2]{\ket{#1#2}_{-}}
+\begin{abstract}
+We study a family of pure states on two qutrits and two qubits.
+Each of four laboratories holds one subsystem. The goal is to produce
+a fixed pair of Bell states, one on the qutrit sites and one on the
+qubit sites. We reduce the optimal heralded probability under local
+operations and classical communication to the value of a single game
+on two positive matrices of order two. The qubit sites need only
+apply final unitary corrections. Allowing the conditional error to
+vanish leaves the supremum unchanged. We determine the
+optimal probability for every budget through five announced local
+measurements. With arbitrary finite budgets the normalized
+supremum lies between $1.355004437477$ and $1.379307$, while
+a complete separable instrument achieves exactly $\sqrt2$.
+We provide finite strategies, an analytic proof of strict separation
+and an integer certificate for the sharper upper bound.
+\end{abstract}
+
+\section{States and result}
+Write $\wedgeket{i}{j}=(\ket{ij}-\ket{ji})/\sqrt2$.
+Laboratories $A,C$ hold qutrits and $B,D$ hold qubits. In the order
+$AC,BD$, the input for $0\le\lambda<\infty$ is
+\begin{equation}\label{eq:state}
+ \ket{\Omega_\lambda}=
+ \frac{\wedgeket{2}{0}\ket{01}+\wedgeket{0}{1}\ket{10}
+              +\sqrt{\lambda}\wedgeket{2}{1}\ket{11}}
+      {\sqrt{2+\lambda}}.
+\end{equation}
+The target is $Y=\Phi_{AC}\Phi_{BD}$ on four output qubits, with
+$\Phi=(\ket{00}+\ket{11})/\sqrt2$. Known unitary corrections are
+allowed. There is one input copy, arbitrary local workspace and no
+other shared entanglement. A protocol may abstain.
+Let $p_{\rm ex}$ be the supremum of exact success probabilities
+over finite-round local operations and classical communication (LOCC).
+The number of rounds may depend on the protocol. For heralding
+probability $p>0$ let $F$ denote the conditional squared fidelity
+with $Y$ after corrections. Put
+\[
+ p_{\rm lim}=\lim_{\delta\downarrow0}\sup\{p:F\ge1-\delta,\
+             \text{finite-round LOCC}\}.
+\]
+Write $p_{\rm sep}$ for the exact optimum over separable instruments
+(SEP), requiring product Kraus refinements of all outcomes,
+including abstention.
+
+\begin{theorem}\label{th:main}
+There is a constant $\game$, independent of $\lambda$, such that
+\begin{align}
+ (2+\lambda)p_{\rm ex}=(2+\lambda)p_{\rm lim}&=\game,\qquad
+ (2+\lambda)p_{\rm sep}=\sqrt2,\label{eq:values}\\
+ 1.355004437477
+ &\le\game\le\frac{1034480380415}{750000375001}<1.379307 .
+ \label{eq:interval}
+\end{align}
+The value $\game$ is the supremum of the matrix game in
+Section~\ref{sec:game}. To approach $p_{\rm ex}$, only $A,C$
+need perform measurements. The exact value of $\game$ remains open.
+\end{theorem}
+
+For example, at $\lambda=0$ the local supremum lies between
+$0.6775022187385$ and $0.68965325$. The separable optimum is
+$1/\sqrt2$. Strict separation also holds for the closure of
+finite-round LOCC since convergence of an instrument on the fixed
+input implies convergence of both its accepted weight and its
+accepted weight on $Y$.
+
+The following table counts each local measurement with an
+announced outcome as one turn. Local corrections and shared
+randomness are free. Empty turns can always be added. The last
+two rows are achievable lower bounds, with no optimality claim.
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+Physical turns $n$ & $(2+\lambda)p_n$ & Status\\
+\midrule
+$0,1$ & $0$ & Exact\\
+$2$ & $1$ & Exact\\
+$3$ & $4/3$ & Exact\\
+$4$ & $(13+3\sqrt{21})/20$ & Exact\\
+$5$ & $K+2L=1.34371928076654\ldots$ & Exact, \eqref{eq:system}\\
+$9$ & $>1.35090$ & Certified strategy\\
+$152$ & $\ge1.355004437477$ & Certified strategy\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof distinguishes the physical turns from the moves of the
+matrix game. Section~\ref{sec:rounds} establishes the one-turn shift.
+The diagonal reduction in Section~\ref{sec:pinch} is restricted
+to the indicated short horizons. The upper bound of
+Section~\ref{sec:spline} allows arbitrary measurement axes.
+
+\deephead{Context}
+Earlier work established separations between separable and local
+operations for transformations of tripartite pure states
+\cite{hsk} and for distillation with a random recipient pair
+from W-class states \cite{ccl}. Liu, George and Chitambar
+\cite{lgc} study how the number of rounds affects random-party
+distillation. Here the recipients and both output pairs are fixed.
+Our bounds concern a particular input family, with a uniform
+upper bound over protocol depths. The proofs are self-contained.
+We make no claim of priority for a separation between LOCC and SEP.
+
+\deephead{Origin in a square}
+This state arises in a branch of the coherent pairing problem in
+\cite{cross}. In that problem a flag selects $\Phi_{AB}\Phi_{CD}$
+or $\Phi_{AD}\Phi_{CB}$ in an equal coherent superposition
+with four copies of the same flag. Write $K_i=[K_{i0},K_{i1}]$
+for a local filter in flag order. With $e_0,e_1,e_2$ orthonormal and
+$p_0,q_0>0$, take
+\[
+ K_{A0}=K_{C1}=[e_0,e_1],\quad
+ K_{A1}=-K_{C0}=[e_0,e_2],\quad
+ K_{B0}=K_{B1}=K_{D0}=K_{D1}=\diag(\sqrt{p_0},\sqrt{q_0}).
+\]
+The $\ket{00}_{BD}$ coefficient cancels. The coefficients of
+$\ket{01},\ket{10},\ket{11}$ are the three normalized antisymmetric
+vectors of \eqref{eq:state} times $\sqrt{p_0q_0}/2$,
+$\sqrt{p_0q_0}/2$, $q_0/2$, respectively. Scaling each filter down
+to a contraction gives a physical branch. Conditional on that branch
+the state is \eqref{eq:state} with $\lambda=q_0/p_0$.
+The probability of reaching it must be included in any application
+to the original square. Theorem~\ref{th:main} alone does not give the
+optimal probability from the original input.
+
+\input{game}
+\input{rounds}
+\input{separable}
+\input{pinching}
+\input{horizons}
+\input{four}
+\input{strategy}
+\input{analytic}
+\input{spline}
+\input{refs}
+\end{document}

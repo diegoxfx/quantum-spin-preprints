@@ -1,0 +1,95 @@
+\section{Conditioning on signals from hidden spins}
+\label{sec:hidden}
+Consider a classical spin law on labels $S_i$ with alphabet
+sizes at most $m$. Conditional on the labels, prepare arbitrary
+product states $\otimes_i \eta_i(S_i)$ on systems $Q_i$.
+All restrictions of labels below have positive probability.
+Suppose every conditional law of $S_x$ given the others is
+as in Lemma~\ref{lem:weak}, with $b_{xD}$ and common $\eta$.
+Use the same bounds after fixing any subset of the other
+labels by restricting the functions. Define a matrix with
+zero diagonal by
+\[
+ T_{xy}=(1-\eta)^{-1/2}\sum_{D\ni y} b_{xD},\qquad y\ne x.
+\]
+The following argument uses the pinning construction of
+\cite[Eqs.~(5.33)--(5.47)]{kyl}.
+
+\begin{prop}\label{prop:hidden}
+If the row sums of $T$ are strictly less than one, then
+\begin{equation}
+ \cI(Q_A:Q_C\mid Q_B)
+ \le \log m\sum_{a\in A,\,c\in C}
+             \left(\sum_{j\ge1}(T^j)_{ca}\right)^2.
+ \label{eq:hidden}
+\end{equation}
+\end{prop}
+\begin{proof}
+Fix $a$ and let $F_x$ for $x\ne a$ be the supremum of
+$\cI(S_a:S_x\mid Q_D)$ over $D$ excluding $a$, and all
+pinnings of labels other than $a,x$. Set $F_a=\log m$.
+All these quantities lie in $[0,\log m]$ by the classical
+alphabet bound and strong subadditivity.
+If $x\in D$, move $Q_x$ to the second endpoint, giving an
+upper bound by the chain rule. There it adds zero because
+it was generated from $S_x$. Thus we can remove $x$ from
+the conditioning set for an upper bound.
+
+In that pinned law use Lemma~\ref{lem:weak} to resample
+$S_x$ from all the other labels, leaving $S_a,Q_D$
+unchanged. For each subset $Y$ determining a term of the
+kernel, delete pinned sites. By the chain rule
+\[
+ \cI(S_a:S_Y\mid Q_D)\le\sum_{y\in Y}F_y .
+\]
+Indeed order $a$ last if present. Conditioning on previous
+classical labels averages over additional admissible pinnings.
+The last term if $y=a$ is bounded by its alphabet entropy.
+It follows that $\sqrt{F_x}\le\sum_y T_{xy}\sqrt{F_y}$
+for $x\ne a$, using $\sqrt{\sum F_y}\le\sum\sqrt{F_y}$.
+Iterate this inequality with a source $\sqrt{\log m}$ at
+$a$. The remainder tends to zero by the row-sum hypothesis.
+For the quantum endpoints $Q_a,Q_c$, local preparation
+from $S_a,S_c$ can only decrease the information for
+conditioning sets disjoint from the endpoints.
+Apply the chain rule in both regions. Each resulting pair
+uses a disjoint conditioning set, proving~\eqref{eq:hidden}.
+\end{proof}
+
+\subsection{From classical potentials to conditional kernels}
+Suppose the label law is proportional to
+\[
+  \Big(\prod_x\nu_x(s_x)\Big)\exp\sum_U\Psi_U(s_U)
+\]
+with probability measures $\nu_x$ and real potentials.
+Let $\Theta_{xy}=\sum_{U\ni x,y}\norm{\Psi_U}_\infty$.
+Assume $b=\max_x\Theta_{xx}\le1/16$. Then one may take
+\begin{equation}
+ \eta\le\frac{2(\ee^b-1)}{2-\ee^b}<\tfrac12,\qquad
+ T_{xy}\le5\Theta_{xy}\quad(x\ne y).
+ \label{eq:kernel}
+\end{equation}
+To see this, write a function at $x$ as a sum of pieces
+indexed by subsets $D$ of its other arguments, keeping
+$s_x$ as an extra parameter. For a given expansion let
+$N$ be the sum of sup norms and $N_y$ the sum over
+$D\ni y$. Under multiplication use unions of sets, so
+$N$ is submultiplicative and
+$N_y(fg)\le N_y(f)N(g)+N(f)N_y(g)$.
+Averaging in $s_x$ contracts both bounds.
+
+For $W=\exp(\sum_{U\ni x}\Psi_U)$ the exponential series
+gives $N(W-1)\le\ee^b-1$ and
+$N_y(W)\le\ee^b\Theta_{xy}$. The conditional probability
+relative to $\nu_x$ is $W/\mathbb E_{\nu_x} W$.
+The geometric series for the inverse denominator has
+$N\le1/(2-\ee^b)$ and
+$N_y\le\ee^b\Theta_{xy}/(2-\ee^b)^2$.
+Subtract one from the ratio to obtain the expansion of
+the perturbation. The difference $W-\mathbb E_{\nu_x}W$
+gives the first estimate in~\eqref{eq:kernel}, while the
+product rule on the ratio gives
+$N_y\le 2\ee^b\Theta_{xy}/(2-\ee^b)^2$.
+Take the sup norm of each perturbation piece as $b_{xD}$.
+These bounds are uniform over the probability measures
+$\nu_x$, including after removing zero-weight labels.

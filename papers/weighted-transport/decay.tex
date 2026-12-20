@@ -1,0 +1,86 @@
+\section{Contraction and the tilted partition function}
+\label{sec:transport}
+Let $G_u=\ee^{u\LL}G$. We claim
+\begin{equation}
+ \Gr(G_u)\le \ee^{-u/4}\Gr(G).
+ \label{eq:decay}
+\end{equation}
+For each $j$ write $\LL=\sum_i\LL_i^{(j)}+\Delta_j$.
+The deleted generator at $j$ is $-P_j/2$. All other
+deleted generators act away from $j$, commute with $P_j$
+and generate contractions. We have
+\[
+ \norm{P_j\Delta_j G}\le [Q a(G)]_j,\qquad \schur Q\le C\wtg.
+\]
+To verify this expand the two products in~\eqref{eq:L}.
+The difference in an outer factor is bounded by~\eqref{eq:deletion}.
+After summing over $i$, its product with the single
+commutator costs at most a constant times
+$D(t)M(t)a(G)$, using~\eqref{eq:LR}.
+The difference of the commutators costs at most a constant
+times $B(t)a(G)$ by Corollary~\ref{cor:deletion}, since
+the outer factors are uniformly bounded. The majorants
+also hold after averaging over $A$ and cost at most another
+factor of two under $P_j$. Integrating against $f$ proves
+the claim for small enough $\wtg$.
+
+The variation of constants formula now gives
+\[
+ D^+ a_j(G_u)\le-\tfrac12 a_j(G_u)+[Q a(G_u)]_j .
+\]
+Use $\schur Q\le1/4$ to obtain~\eqref{eq:decay}.
+By telescoping the $\E_j$, the distance in norm from $G_u$
+to the reference algebra is at most $\sum_j a_j(G_u)$.
+Stationarity fixes its conditional mean, so $G_u\to I\otimes
+G_R$ in each finite system.
+
+Combining~\eqref{eq:perturbed} and~\eqref{eq:oned} and using
+Cauchy--Schwarz over sites yields
+\[
+ \abs{\Tr\omega\LL G}\le C\Gr(F)\Gr(G).
+\]
+The real-time integrals converge uniformly by the exponential
+decay of $f$. Similarly~\eqref{eq:formpre} gives
+$\abs{\Tr YY^\dagger\LL G}\le
+ C\Gr(G)\norm Y_{\hs}\norm{\BB Y}$.
+Apply the two estimates to $G_u$ and integrate from $0$ to
+infinity. With $G^\circ=G-I\otimes G_R$ we obtain
+\begin{align}
+ \abs{\Tr\omega G^\circ}&\le C\Gr(F)\Gr(G),\label{eq:stein}\\
+ \abs{\Tr Y^\dagger G^\circ Y}&\le
+ C\Gr(G)\norm Y_{\hs}\norm{\BB Y}.\label{eq:form}
+\end{align}
+For $\theta=\rho\otimes\sigma_R$ we conclude that
+\begin{equation}
+ \log\Tr\exp(\log\theta+u G^\circ)\le C u^2\Gr(G)^2
+ \qquad (u\in\R).
+ \label{eq:pressure}
+\end{equation}
+Indeed the derivative is the first expectation in~\eqref{eq:stein}
+with $F=uG^\circ$. Set $\sigma_R=\nu_R$, restricting to
+its support and compressing the observable when necessary.
+Compression cannot increase the oscillations. The Gibbs
+variational formula and optimization over $u$ yield
+Theorem~\ref{thm:transport} in the high-temperature regime.
+The zero-oscillation case follows from membership in the
+reference algebra.
+
+\paragraph{A spectral bound for few-body sums.}
+For the scalar problem let $G=F-\Tr\rho F$ and
+$Z=\Tr\rho\ee^{uG}$. The state $\eta=\sqrt\rho\ee^{uG}
+\sqrt\rho/Z$ satisfies
+\[
+ D(\eta\Vert\rho)\le
+ u\Tr\eta\,\Real(\rho^{-1/2}G\rho^{1/2})-\log Z,
+ \qquad \Real(V)=(V+V^\dagger)/2 .
+\]
+In fact for spectral projections $P_j$ of $G$ with eigenvalues
+$g_j$, prepare $\sqrt\rho P_j\sqrt\rho/p_j$ from label $j$,
+$p_j=\Tr\rho P_j$. The label laws $p_j\ee^{ug_j}/Z$ and
+$p_j$ prepare $\eta$ and $\rho$. Apply data processing to
+their classical relative entropy. The displayed observable
+has zero mean in $\rho$. Theorem~\ref{thm:transport} bounds
+the linear term by $C|u|\sqrt{D(\eta\Vert\rho)}$ times its
+oscillation norm. Optimizing over the divergence and using
+\eqref{eq:localcomplex} proves~\eqref{eq:local}, in the
+spirit of~\cite[Theorem 7]{dpr}.

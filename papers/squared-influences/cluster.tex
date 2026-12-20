@@ -1,0 +1,123 @@
+\section{A classical representation with two marked sites}
+\label{sec:cluster}
+We use the design representation of \cite[Section 3.1]{kyl}.
+At a site of dimension $d$ take a weighted finite ensemble
+of rank-one projectors $P_s$ with the Haar first and second
+moments. It suffices to use at most $d^4+1$ labels by applying
+Carath\'eodory's theorem to $P_s\otimes P_s$ in the real
+space of Hermitian matrices. The second moment is
+$(I+\mathrm{Swap})/(d(d+1))$ by unitary invariance on
+the symmetric square. Thus for every local matrix $O$,
+\[
+ O=d\,\mathbb E_s P_s\,\omega_s(O),\quad
+ \omega_s(O)=\Tr[((d+1)P_s-I)O],\quad
+ \omega_s(I)=1,\quad \norm{\omega_s}\le2d-1 .
+\]
+For the tensor product functional, use the same letter
+$\omega_s$. The scalar weight of a label string, relative
+to the product design law and up to normalization, is
+\[
+ Z_s=\omega_s(\exp(\textstyle\sum_X K_X)).
+\]
+It need not be manifestly positive since the single-site
+functionals are signed.
+
+\begin{lemma}\label{lem:cluster}
+Under the hypotheses of Theorem~\ref{thm:main}, $Z_s>0$
+and $\log Z_s=\sum_U\Psi_U(s_U)$ with real potentials
+satisfying, entrywise,
+\begin{equation}
+ \Theta_{ij}=\sum_{U\ni i,j}\norm{\Psi_U}_\infty
+       \le 2\,\WW_L(M)_{ij}.
+ \label{eq:cluster}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Taylor expansion of the scalar logarithm at zero
+couplings. For a list of $n$ interactions define its moment
+to be $\omega_s$ of the symmetrized product, averaging over
+all permutations. It is real by reversal and bounded by
+$\prod_{v=1}^n D\norm{K_{X_v}}$ in absolute value, with
+$D=(2q-1)^k$. Moments factor over components of the overlap
+graph on the $n$ positions. Two different positions are
+adjacent if their supports intersect, including repetitions.
+
+For clarity we prove the tree bound we need. Write $m_B$
+for the moment on positions $B$ and $\kappa$ for the
+coefficient obtained by taking one derivative for each
+position in the logarithm with independent parameters.
+The partition expansion gives
+\[
+ \kappa=\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
+                    \prod_{B\in\pi}m_B .
+\]
+After factoring every block into its connected components,
+group terms by the resulting partition $\xi$ into connected
+blocks. Its coefficient is the linear coefficient in the
+chromatic polynomial of the simple quotient graph on those
+blocks. Indeed coarser partitions giving $\xi$ group the
+blocks into independent sets, and the coefficient of $x$
+in the falling factorial $(x)_p$ is $(-1)^{p-1}(p-1)!$.
+The absolute linear coefficient is at most the number of
+spanning trees. This follows by deletion and contraction
+from the single vertex and disconnected cases, since removing
+parallel edges after contraction can only decrease the tree
+count. For every connected block fix a spanning tree and
+for every quotient edge fix one realizing edge. A quotient
+tree lifts to a tree on the original positions by including
+the block trees. Mark the edges between blocks. The marked
+tree recovers the partition and quotient tree. Hence
+\[
+ |\kappa|\ \le\
+ 2^{n-1}\sum_{\text{trees }T\text{ on }[n]}
+   \prod_{uv\in T}\ind_{\{X_u\cap X_v\ne\varnothing\}}
+   \prod_{v=1}^n D\norm{K_{X_v}} .
+\]
+
+The order $n$ term sums over all ordered lists with factor
+$1/n!$. Assign each term to its union $U$. To bound the
+sum at $i,j$, mark a position containing $i$ and another
+containing $j$, allowing coincidence. For a fixed tree and
+marks let $\ell$ be the number of vertices on the path
+between marks, including endpoints. Summing the off-path
+supports from leaves inward costs at most $(kg)^{n-\ell}$ since
+each attached support must meet a parent of size at most $k$.
+For each overlap along the path sum over a witnessing site.
+Including $i,j$ at the ends, the resulting weight is at most
+$(M^\ell)_{ij}$. This works also for $\ell=1$.
+There are at most $n^2 n^{n-2}$ choices of marks and
+trees by the labeled tree count, interpreted as one at
+$n=1$. Since $n^n/n!\le\ee^n$, the resulting bound is
+\[
+ \Theta_{ij}\le\sum_{n\ge1}L^n
+     \sum_{\ell=1}^n(kg)^{n-\ell}(M^\ell)_{ij}
+ \le\frac{\WW_L(M)_{ij}}{1-Lkg}.
+\]
+This also proves absolute convergence in an open disk
+containing one for a common scalar multiplying all
+interactions. Exponentiating agrees with $Z_s$ near zero
+and hence throughout the disk by analytic continuation.
+The sum is real at the required point, so $Z_s>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Tensoring the single-site formula now gives a mixture of
+products of the $P_s$ with classical weights as in
+Lemma~\ref{lem:cluster}. After a product filter $\otimes_i\Phi_i$,
+multiply the base measure at $i$ by $\Tr\Phi_i(P_{s_i})$,
+discard zeros and renormalize that base measure. Prepare the
+normalized $\Phi_i(P_{s_i})$ on the surviving labels. This
+changes no $\Psi_U$, and accounts for the joint normalization
+by the partition function of the new label law.
+
+Writing $\lambda=Lkg\le1/100$, the row sums of the majorant
+in~\eqref{eq:cluster} are at most $2\lambda/(1-\lambda)$.
+Thus~\eqref{eq:kernel} applies with $T\le10\WW_L(M)$.
+This has row sums less than one. Summing a geometric series
+of nonnegative matrices gives
+\[
+ \sum_{j\ge1}T^j\le\sum_{j\ge1}(10\WW_L(M))^j
+ =10 L M(I-11LM)^{-1}\le \WW_{11L}(M).
+\]
+Proposition~\ref{prop:hidden} completes the proof.
+\end{proof}

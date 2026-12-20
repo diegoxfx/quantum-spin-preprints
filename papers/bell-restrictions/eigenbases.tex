@@ -1,0 +1,99 @@
+\section{Fixed local eigenbases}\label{ax:sec:setup}
+We turn to a different restriction on \eqref{eq:setup}.
+There is no restriction on the sequence of turns. We index
+the laboratories in the oriented order $A,D,C,B$ and use
+$A_i,B_i$ for the two flag blocks at site $i$ in this part.
+At a positive exact answer the accumulated map at site $i$ compresses
+to $K_i=[A_i,B_i]$ with two invertible two-by-two flag blocks. The
+support of $E_i=K_i^\dagger K_i$ determines $T_i=A_i^{-1}B_i$ by
+the kernel $\{(-T_i x,x)\}$. In the following order orient the
+matrices by transposing the two indicated factors,
+\[
+ R_1=T_A,\qquad R_2=T_D^\top,\qquad R_3=T_C,\qquad R_4=T_B^\top .
+\]
+The fixed freedom of link bases is
+$R_i\mapsto P_{i-1}^\dagger R_iP_i$ with unitaries $P_0,\ldots,P_4$,
+$P_4=P_0$. Each link uses conjugate coordinates at its two ends,
+which preserves its Bell vector.
+
+\begin{theorem}\label{ax:thm:main}
+Count any set of exact answers in a protocol of local operations
+and classical communication (LOCC). Suppose one fixed choice of link
+bases makes all four oriented matrices Hermitian on those answers,
+with a common eigenbasis at each site across the counted answers.
+Their total probability is at most $1/4$. This is sharp. The local
+eigenbases may be complex and need not agree between sites.
+\end{theorem}
+
+The hypothesis holds precisely when, after the common change of
+link bases, the matrices are Hermitian and commute within each site.
+There is no restriction on any other outcome, on the filters inside
+the selected supports or on which laboratory returns to act. A
+single family of bases is required across all successes being
+counted. The theorem does not sum bounds for separately chosen
+families. In Section~\ref{ax:sec:end} we give the limiting version and a
+separable comparison.
+
+\subsection{Effect accounting}
+Use the reference input $I/256$ and normalize each local effect to
+trace four. Local dilations can retain all Kraus indices for one
+recorded outcome in a local environment. At a turn only one effect
+changes, with conditional mean equal to its parent by completeness.
+The effect product is also a martingale. Write
+$h=\|(\bigotimes_i K_i)\psi\|^2$ at a counted answer and zero elsewhere.
+Its reference expectation is the physical counted probability.
+By the exact leaf identity in Lemma~\ref{lem:leaf}, at every
+positive counted answer,
+\begin{equation}\label{ax:eq:ring}
+ R_1R_2R_3R_4=-I,\qquad
+ 2h=\prod_i\sqrt{|\det A_i\det B_i|}.
+\end{equation}
+Here $M=A_A A_B^\top$, $N=A_C A_D^\top$,
+$R=B_A B_D^\top$ and $S=B_C B_B^\top$ denote the pair matrices
+in the notation of Lemma~\ref{lem:leaf}.
+
+It suffices to construct a nonnegative function of the effects
+which is one at the root, separately concave and at least $4h$
+at each counted answer. Its expected terminal value is at most
+one by conditional Jensen. If the function is real multilinear
+in the effects, completeness gives the conclusion even under
+separable operations.
+
+\subsection{Eigenvalue signs}
+Fix the link bases from Theorem~\ref{ax:thm:main}. At each site choose
+a fixed ordered eigenbasis, with the first eigenvector having
+eigenvalue $+1$ for $H_i=n_i\cdot\sigma$, where $n_i\in\mathbb R^3$
+is unit and $\sigma$ is the Pauli triple. For a site with only scalar
+matrices any axis can be used. For the rest of this part, $d_i$ denotes the magnitude scale of the
+oriented matrix, distinct from the local determinant weight in
+Lemma~\ref{lem:leaf}. At an answer write
+\begin{equation}\label{ax:eq:sign}
+ R_i=s_i\,d_i\, H_i^{t_i}\exp(r_i H_i),
+ \qquad s_i=\pm1,\ d_i>0,\ t_i\in\{0,1\},\ r_i\in\mathbb R .
+\end{equation}
+The eigenvalues are $s_i d_i e^{r_i}$ and
+$s_i(-1)^{t_i} d_i e^{-r_i}$. Put
+$\mu=-\prod_i s_i$. Equation~\eqref{ax:eq:ring} implies
+$\prod_i d_i=1$ and an even number of $t_i=1$.
+The four matrices $\widetilde R_i=R_i/(s_i d_i)$ have product
+$\mu I$. The bit $t_i$ marks an indefinite matrix.
+
+At sites $2,4$ evaluate physical effects in the conjugate eigenbasis,
+so the actual $T_i$ have the same ordered eigenvalues as their
+oriented versions. Whenever an effect is used, its local blocks
+in these coordinates are
+\[
+ E_i=\begin{pmatrix}G_i&X_i\\X_i^\dagger&G'_i\end{pmatrix}.
+\]
+At a counted answer $X_i=G_iT_i$, $G'_i=T_i^\dagger G_iT_i$ with
+$T_i$ diagonal in these coordinates. In particular, letting $j=\pm1$
+index the two eigenvectors, the numbers $m_{ij}=|(X_i)_{jj}|$ satisfy
+\begin{equation}\label{ax:eq:had}
+ \sqrt{m_{i,+}m_{i,-}}\ge
+ \sqrt{|\det A_i\det B_i|}
+\end{equation}
+by the diagonal product bound on $\det G_i$.
+\input{sphere}
+\input{words}
+\input{concave}
+\input{limits}

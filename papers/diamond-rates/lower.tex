@@ -1,0 +1,166 @@
+\section{A four-label cycle}\label{sec:cycle}
+The scalar example below is related to the cyclic construction
+of Aumann and Hart \cite[Example~2.5]{ah} and to the quantum
+cycles in \cite{cycle}. Its exact heralding curve is computed
+in \cite[Proposition~6.2]{herald}. We give the estimates for
+diamond distance independently.
+
+Fix $0<a<1$. Write $Z_2=\diag(1,-1)$ and
+\[
+ T_a=\{(1,a),(-a,1),(-1,-a),(a,-1)\},\qquad
+ q_a=\frac{1-a}{1+a}.
+\]
+Define a two-qubit instrument $\mathcal J_a$ by one Kraus
+operator at each of four distinct labels,
+\[
+       K_{x,y}=\half\sqrt{I+x Z_2}\otimes\sqrt{I+y Z_2},
+                   \qquad (x,y)\in T_a.
+\]
+The averages of $x,y,xy$ over the four points vanish, giving
+completeness. In particular the reference law on $I/4$ assigns
+each label mass $1/4$. Both quantum outputs are kept.
+
+\begin{theorem}\label{th:cycle}
+Put $d_n(a)=\min_{\mathcal N\in\Lo_n}\normd{\mathcal J_a-\mathcal N}$.
+For $n\ge3$ let $h$ be the unique solution in $(0,1)$ of
+$a=h(1-q_h^{n-2})$. Then
+\begin{equation}\label{eq:sandwich}
+  \frac{(1-a)^2}{8}
+     \left(\frac{a}{1+a}q_a^n\right)^2
+       \le d_n(a)\le \sqrt{1-a^2}-\sqrt{1-h^2}.
+\end{equation}
+In particular $\mathcal J_a\in\Cl$, and
+\[
+ \frac{1}{32\ee^2}\le
+ \liminf_{n\to\infty} n^2\sup_{0<a<1}d_n(a)
+ \le\limsup_{n\to\infty} n^2\sup_{0<a<1}d_n(a)
+ \le\frac{2}{\ee^2}.
+\]
+\end{theorem}
+
+\subsection{A scalar obstruction}
+Project each normalized local qubit effect onto its $Z_2$
+coordinate, $\Tr(X Z_2)/2$. The result is a process on
+$[-1,1]^2$ starting at the origin, replacing one coordinate at
+a time by a random variable of the same conditional mean. This
+projection is valid even if arbitrary quantum operations are used.
+Conversely, such splits can be performed on diagonal effects by
+Lemma~\ref{lem:game}.
+
+We construct a nonnegative function $f$ on the square. Use
+knots $-1,-a,0,a,1$ on both axes, with bilinear interpolation
+on the rectangles. Put $d=a/(1+a)$. On the five rows the values
+are determined by invariance under quarter rotations and the
+following three rows, read from left to right,
+\[
+\begin{array}{c|ccccc}
+ y&-1&-a&0&a&1\\\hline
+ 1&1&0&d&2d&1\\
+ a&2d&a&d&a&0\\
+ 0&d&d&d&d&d .
+\end{array}
+\]
+Every one-coordinate split satisfies
+$\E[f_{\rm child}]\ge q_a f_{\rm parent}$.
+For the boundary row the polygonal function is convex.
+For the middle listed row the chord between $(-1,2d)$ and
+$(1,0)$ is a minorant with values $a,d,q_a a$ at
+$-a,0,a$, respectively. For $y=0$ the function is constant.
+These convex minorants are at least $q_a f$ along their rows
+and interpolate to convex minorants on intervening rows.
+Use rotation for vertical splits. Thus after $n$ turns,
+\begin{equation}\label{eq:scalar}
+                 \E f\ge d\,q_a^n.
+\end{equation}
+In particular the probability of missing $T_a$ is at least this
+quantity, since $f$ vanishes there and is at most one.
+
+\subsection{Lower bound for arbitrary quantum protocols}
+For a candidate $\mathcal N$, take the normalized Choi state
+by supplying half of a maximally entangled state. Condition on
+the full transcript, including the label and public coins. Call the resulting
+state $\rho$ and the target pure conditional Choi projector for
+this label $P$. Measuring the blockwise rejection projector
+$I-P$ gives
+\[
+        e=1-\Tr(P\rho),\qquad
+        \E e\le\half\normd{\mathcal N-\mathcal J_a}.
+\]
+The two input-reference $Z_2$ expectation values in $\rho$ are
+exactly the projected coordinates $(x,y)$, since the reference
+marginals are the normalized transposes of the effects. If the
+target coordinates for the reported label are $(x_*,y_*)$, then
+\[
+ |x-x_*|,\ |y-y_*|\le\norm{\rho-P}_1\le2\sqrt e .
+\]
+For the last inequality decompose $\rho$ into pure states, use
+the two-dimensional trace-distance formula and apply concavity
+of the square root.
+
+For each label, the grid function satisfies
+\begin{equation}\label{eq:pointwise}
+ f(x,y)\le\frac{|x-x_*|+|y-y_*|}{1-a}.
+\end{equation}
+For target $(1,a)$ the right side is at least one on every
+knot with $x\le a$. On $x=1$ the row values along the boundary
+are the broken line with slopes $-1/(1+a)$ and $1/(1-a)$
+meeting at zero at $y=a$. Interpolation and rotation prove
+\eqref{eq:pointwise}. Now \eqref{eq:scalar} and Cauchy--Schwarz
+give $d q_a^n\le4\sqrt{\E e}/(1-a)$, proving the lower bound.
+
+\subsection{Cancelling the first-order error}
+For the upper bound first choose $h$ as in the theorem.
+The right side of its defining equation increases continuously
+from zero to one. At $x=\pm1$ call $u=xy$ the oriented parameter
+of an edge point. At $y=\pm1$ put $u=-xy$. Quarter rotations
+preserve this parameter. All points of $T_a$ have $u=a$.
+
+Use the following mean-preserving splits. Stop at any boundary
+hit, assign the corresponding edge label and output the local
+positive square roots of the normalized effects.
+\begin{enumerate}
+\item Go to $(0,h)$ or $(0,-h)$ with equal probability.
+\item At $(0,h)$ split to $(1,h)$ or $(-h,h)$.
+At $(0,-h)$ rotate by a half turn. The probability of remaining
+inside is $1/(1+h)$.
+\item From $(-h,h)$ split to $(-h,1)$ or $(-h,-h)$, rotating
+the rule at the other inner corners. Use this step for $n-3$
+turns on surviving paths. Each such split keeps mass $q_h$
+inside.
+\item On each surviving path take the next axis of the same
+rule and split to its two endpoints $\pm1$. For example, at
+$(-h,h)$ split the second coordinate, with mean $h$.
+The conditional mean of $u$ in this last step is $h^2$.
+\end{enumerate}
+Randomize the entire rule over the four quarter rotations.
+By symmetry each label has mass $1/4$ and the same distribution
+of $u$, supported on $\{-h,h\}$. With surviving mass
+$r=q_h^{n-3}/(1+h)$ before the last step we obtain
+\[
+             \E u=h(1-r)+h^2r=h(1-q_h^{n-2})=a .
+\]
+Thus the diagonal entries of the conditional Choi state agree
+with the target. The active component at the edge is fixed.
+The normalized Choi state for the other qubit in the span of
+$\ket{00},\ket{11}$ has diagonal entries $(1\pm u)/2,(1\mp u)/2$
+with sign fixed by the label, and both off-diagonal entries
+$\sqrt{1-h^2}/2$. Their change from the target corresponds in
+the channel to the active projective measurement outcome tensored
+with the map retaining only the off-diagonal part of the other
+qubit, multiplied by
+$(\sqrt{1-h^2}-\sqrt{1-a^2})/2$.
+The off-diagonal map is half the difference of the identity and
+conjugation by $Z_2$, with diamond norm at most one. The two
+outcomes along the same axis together give a labelled projective
+measurement channel. Summing over the two axes proves the upper
+bound in \eqref{eq:sandwich}.
+
+Finally, for $n\ge4$,
+\[
+ \sqrt{1-a^2}-\sqrt{1-h^2}
+ \le \frac{2 h^2 q_h^{n-2}}{\sqrt{1-h^2}}
+ \le 2h^2\exp(-2h(n-3))\le\frac{2}{\ee^2(n-3)^2}.
+\]
+Use $q_h\le\exp(-2h)$ and $q_h/\sqrt{1-h^2}\le1$.
+Taking $a=1/(2n)$ in the lower bound gives the displayed
+limiting lower constant. This proves Theorem~\ref{th:cycle}. \qedm

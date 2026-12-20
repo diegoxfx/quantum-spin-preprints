@@ -1,0 +1,191 @@
+\section{The success--confidence curve at the boundary}\label{sec:profile}
+We determine the entire limiting SEP region for $0<q\le1/2$ in
+\eqref{eq:regime} and two parts of the LOCC curve. The converse
+keeps track of the Gram matrix of the two contributions. We first
+give an implementation result explaining when the resulting matrix
+inequality suffices for separable operations.
+
+\subsection{A separable construction on coherent alternatives}
+\begin{lemma}[Two flags]\label{lem:erase}
+Suppose two normalized pure alternatives $\psi_0,\psi_1$ occupy
+distinct orthogonal flag sectors at every site of a multipartite
+system. Each sector separately admits a finite group of local
+product unitaries fixing its input vector, with common fixed space
+exactly its span. Assume each $\psi_i$ can be converted deterministically
+by finite LOCC within its sector to a prescribed pure output $\phi_i$.
+There is a complete separable instrument whose successful action
+on the span implements
+\[
+ T\psi_i=c_i\phi_i,\qquad i=0,1,
+\]
+coherently, if and only if the Gram matrix
+$G=(\overline{c_i}c_j\langle\phi_i,\phi_j\rangle)_{ij}$
+is at most $I_2$. The success map on this span is
+$|\xi\rangle\langle\eta|\mapsto|T\xi\rangle\langle T\eta|$.
+\end{lemma}
+\begin{proof}
+Necessity follows from trace nonincrease.
+For sufficiency factor $I_2-G=B^\dagger B$. Use one intended
+successful pair of amplitudes $(c_0,c_1)$, and one pair for
+each row of $B$ for rejection. On a rejection row both output
+vectors are the same fixed product state. Thus the indexed pairs
+$a_{ji}$ of amplitudes obey $\sum_j|a_{ji}|^2=1$ and the sum
+of their two by two output Gram matrices is $I_2$.
+
+For each row use a controlled deterministic LOCC preparation
+with flags retained. For success use the two given preparations;
+for rejection reset the systems locally to the product state.
+The public records can be made identical in distribution on the
+two prescribed inputs. Run the preparations in successive blocks.
+At each node of a preparation use its local action when the site's
+flag agrees with that block. Otherwise sample the conditional record
+with the same probabilities as on the prescribed active input.
+On zero-probability histories choose any complete continuation.
+Refine local outcomes, including any environment, so that each
+final Kraus image on a prescribed input is proportional to the
+desired pure vector with reset ancillas. A controlled phase corrects
+its phase. The map is trace preserving even on mixed flag strings
+since each local step is trace preserving after summing its outcomes.
+
+For $n$ sites, multiply each local flag-$i$ block on row $j$ by
+$|a_{ji}|^{1/n}$, putting the desired phase at one site.
+Erase the local flag by the row vector $(1,1)$, a product linear
+map at this stage. The resulting product Kraus family need not
+be complete yet. On the two prescribed coherent inputs each row
+acts as specified, since the record amplitudes are equal, with
+squared amplitudes summing to one. On any fixed flag string
+$i_1,\ldots,i_n$ the diagonal block of the sum of effects is
+\[
+ \left(\sum_j\prod_{k=1}^n |a_{j i_k}|^{2/n}\right) I\ \le\ I
+\]
+by H\"older. This uses trace preservation of the controlled
+preparations before erasure. On a fixed string erasure preserves
+the norm, since the flag at every site is then fixed.
+For either constant string this block equals $I$.
+
+Average the inputs of all the rows over independent third roots
+of unity on symbol one at the first $n-1$ sites, with inverse
+product at the last. Every off-diagonal flag block disappears
+except between the two constant strings. The two sector stabilizers
+act independently, extended by the identity on the other local
+sector. Averaging over both replaces the remaining cross block $C$
+by $\ket{\psi_0}\bra{\psi_0}C\ket{\psi_1}\bra{\psi_1}$ because a
+group average projects onto the invariant vectors. Its scalar
+coefficient is zero by the Gram identity. These averages preserve
+the prescribed inputs exactly. The remaining deficits on mixed flag
+strings are nonnegative multiples of product projections, filled
+by rejecting product operators. Thus all outcomes are separable
+and their effects sum to identity.
+\end{proof}
+
+For \eqref{eq:states} the hypotheses hold. On a maximally entangled
+pair use simultaneous $U,\overline U$ from the finite shift and
+clock group. The diagonal phases leave only matching indices and
+the shift leaves the uniform vector. For a GHZ state, put independent
+third roots on each label at the first three sites and the inverse
+product per label at the fourth. Only equal labels survive. A
+common cyclic permutation leaves just the uniform vector.
+These groups act independently on the different registers.
+The lemma concerns SEP. The erasing row by itself is generally
+not a physical local measurement outcome with its stated scale.
+
+\subsection{Sharp SEP region and an LOCC inner bound}
+For $t\in[0,w]$ set
+\begin{align}
+ L(t)&=\frac t2+
+ \left(\sqrt{t/2}-\sqrt{\frac{b(w-t)}{w-t/2}}\right)_+^2,
+ \label{eq:L}\\
+ J(t)&=\frac t2+
+ \left(\sqrt{t/2}-\sqrt{\frac{b(w-t)}w}\right)_+^2,\label{eq:J}
+\end{align}
+where $(x)_+=\max(x,0)$.
+
+\begin{theorem}\label{thm:frontier}
+Under \eqref{eq:regime} with $0<q\le1/2$, let $p>0,F$ denote
+limiting statistics and $t=pF/q$. The exact SEP region is
+\begin{equation}\label{eq:fullsep}
+ 0\le t\le w,\qquad L(t)\le p\le1.
+\end{equation}
+The same conditions with $J(t)$ in place of $L(t)$ are sufficient
+for LOCC. In particular the optimal LOCC confidence equals $2q$
+for $0<p\le p_{\rm L}=wb/(w+2b)$ and $qw/p$ for $w\le p\le1$.
+The largest limiting SEP response at $F=2q$ is
+\begin{equation}\label{eq:sepbest}
+ p_{\rm S}=\frac{w+2b-\sqrt{(w+2b)^2-4wb}}{2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Stack the successful components in \eqref{eq:leaves} and pass to
+a subsequence on which their real Gram matrix converges to
+$\left(\begin{smallmatrix}x&z\\z&y\end{smallmatrix}\right)$,
+respectively the squared norms of $U,V$ and their real inner
+product. It lies between zero and $\diag(w,b)$ by
+\eqref{eq:complete}, and $p=x+2z+y$.
+The normalized trace amplitude of $V_l$ along $W$ is bounded by
+$\sqrt{K_-/D}\,\tn{V_l}$ because the realignment of $W$ is a
+permutation matrix. Thus the squared norm of the list of
+amplitudes from $U_l$ tends to $pF=qt$.
+Ordinary rank gives $|\trn(W^\dagger U_l)|\le
+\sqrt{K_+/D}\tn{U_l}$, whence $t\le x\le w$.
+For every real $a$, \eqref{eq:singleleaf} for $U_l+aV_l$,
+summed in Euclidean norm over $l$, gives
+$qt\le 2q(x+2az+a^2 y)$ in the limit.
+Writing $h_0=t/2$,
+\[
+ 0\le M=\begin{pmatrix}x-h_0&z\\ z&y\end{pmatrix}
+ \le\diag(w-h_0,b),\qquad x-h_0\ge h_0 .
+\]
+If $h_0>0$, put $r_0=x-h_0$ and $c=z/\sqrt{r_0}$.
+Then $y\ge c^2$, so the outer product of $(\sqrt{r_0},c)$
+with itself is at most $\diag(w-h_0,b)$.
+Thus $|c|\le\sqrt{b(1-r_0/(w-h_0))}$. We conclude
+\[
+ p-h_0=r_0+2z+y\ge(\sqrt{r_0}+c)^2
+ \ge\left(\sqrt{h_0}-\sqrt{b(1-h_0/(w-h_0))}\right)_+^2 .
+\]
+This gives $p\ge L(t)$, trivially also at $t=0$.
+
+For attainability use $A_h,B_h$ of \eqref{eq:AB}.
+The desired successful output matrix is $\sqrt t\,A_h+\sqrt y\,B_h$
+on the resource. By Lemma~\ref{lem:erase} this is possible for SEP if
+\[
+ \begin{pmatrix}t&-a_h\sqrt{ty}\\-a_h\sqrt{ty}&y\end{pmatrix}
+ \le\diag(w,b).
+\]
+Take $y=\min(a_h^2 t, b(w-t)/(w-t+a_h^2 t))$.
+The output has squared norm
+$t(1-a_h^2)+(\sqrt y-a_h\sqrt t)^2$.
+Since $a_h^2\to1/2$ and $R_h/D\to q$, its norm squared tends to
+$L(t)$ and its overlap weight tends to $qt$. For LOCC replace the
+second entry of the minimum by $b(w-t)/w$. This enforces
+$t/w+y/b\le1$ and the last flag can be measured by the contraction
+$(\sqrt{t/w},\sqrt{y/b})$, giving the limit $J(t)$.
+Any larger response probability up to one is obtained by answering
+on an independent fraction of the rejections with a uniform random
+guess. This adds $o(1)$ to the probability of a correct answer.
+
+The stated LOCC pieces follow by putting $t=2p$ or $t=w$.
+For SEP, $F=2q$ means $t=2p$. The condition $L(2p)=p$
+is then $p(w+2b-p)\le wb$, with $2p\le w$.
+The smaller root belongs to $[0,w/2]$, giving \eqref{eq:sepbest}.
+\end{proof}
+
+\begin{cor}[Perfect labels at half dimension]\label{cor:exacthalf}
+Suppose $K_+/D\to1/2$, $K_+\ge N(N-1)/2$ eventually and
+$\log K_-=o(\sqrt m)$. The optimal SEP probability of an
+\emph{exact} answer tends to $p_{\rm S}$. The LOCC lower bound
+tends to $p_{\rm L}$. For equal weights these give
+\[
+ p_{\rm L}=1/6,\qquad p_{\rm S}=(3-\sqrt5)/4=0.190983\ldots .
+\]
+\end{cor}
+\begin{proof}
+Here $h=N$ eventually. Set $t=p/c_h$ and $y=p$ as in
+Theorem~\ref{thm:bell}. For every fixed $0<p<p_{\rm S}$ the
+SEP matrix condition in the preceding proof holds eventually:
+its diagonal slack is positive and the determinant equals
+$(w-p/c_h)(b-p)-a_h^2p^2/c_h$, which tends to
+$wb-(w+2b)p+p^2$.
+The exact construction in Theorem~\ref{thm:bell} supplies the
+LOCC assertion.
+\end{proof}

@@ -1,0 +1,101 @@
+\section{Joint choice of neighbouring supports}\label{nb:sec:joint}
+Return to \eqref{eq:setup}. We now permit both neighbours to
+choose their supports in one separable instrument. We reset the
+auxiliary matrices of the preceding proof and keep the weights
+$P_0,P_1$ of Section~\ref{sec:basic}.
+We use $\la E,F\ra=\tau(E^\dagger F)$ and $|E|^2=\la E,E\ra$.
+We work at a stopping node. The weights include all operations up
+to the node. Continuation weights are summed in the same scales
+without dividing by the probability of arrival. Equivalently one
+can normalize all effects to trace four and average under input
+$I/256$, as in Section~\ref{sec:basic}.
+
+Hold $A,D$ fixed during a complete separable instrument at $B,C$.
+Thus its product operators $D_i\otimes F_i$ on the current outputs
+satisfy $\sum_i D_i^\dagger D_i\otimes F_i^\dagger F_i=I$. This includes
+arbitrarily many interleaved turns in either order at the two sites.
+Only count exact answers in outcomes where the two accumulated maps at
+$B,C$ have rank at most two. After the instrument, a complete separable
+continuation at all four sites is allowed, conditional on the outcome.
+A separable instrument need not be locally implementable.
+
+\subsection{Frames at the waiting sites}
+If a local flag block has rank less than two, positive exact
+continuation is impossible by the leaf identity recalled below.
+Otherwise choose isometries $M_0,L_0$ onto the images at $A$ of
+$A_0,A_1$, and coisometries $J_0,K_0$ with row spaces those of
+$D_0^\top,D_1^\top$. Use a singular value decomposition to write
+\[
+ A_1 D_1^\top=w L_0 \mathsf B K_0,\qquad
+ w=|A_1D_1^\top|,\quad \mathsf B>0,\quad |\mathsf B|=1.
+\]
+Use the same frames before and after the joint instrument to define
+\[
+ A_0 B_0^\top=M_0 M,\quad C_0 D_0^\top=N J_0,\quad
+ S=w C_1 B_1^\top,\quad U=M_0^\dagger L_0,\quad V=K_0J_0^\dagger,
+ \quad W=U\mathsf B V .
+\]
+The first three matrices $M,N,S$ can change at $B,C$. The others
+remain fixed. Always $P_0=|M|^2|N|^2$, $P_1=|S|^2$. In particular
+$W=M_0^\dagger A_1 D_1^\top J_0^\dagger/w$ is the overlap through
+the waiting sites. Its vanishing is equivalent to
+$A_0^\dagger A_1 D_1^\top\bar D_0=0$.
+
+\begin{theorem}\label{nb:thm:main}
+Let $H_{\rm tot}$ be the total counted exact weight of $\psi$ after both
+instruments. On the right sides use values before the joint instrument.
+\begin{enumerate}[label=(\roman*)]
+\item If $W=0$, then $4H_{\rm tot}\le\sqrt{P_0P_1}$.
+\item Suppose $\mathsf B=I$ and $W=t\Omega$ for a unitary $\Omega$
+and $0<t\le1$. Put $T=N\Omega^\dagger M$. Then
+\begin{equation}\label{nb:eq:theorem}
+ 4H_{\rm tot}\le \sqrt{P_1}\,|T|-t\Re\la S,T\ra .
+\end{equation}
+In particular, if $C_0^\dagger C_1=0$ and
+$2\sqrt{P_1}\,|T|\le P_0+P_1$, then
+$4H_{\rm tot}\le(P_0+P_1)/2$. The same conclusion holds with
+$B_0^\dagger B_1=0$ in place of $C_0^\dagger C_1=0$.
+\end{enumerate}
+\end{theorem}
+
+The inequality on $T$ holds whenever $M M^\dagger$ or $N^\dagger N$
+is scalar, by normalizing traces. More generally let
+$M M^\dagger/|M|^2=I+x\cdot\sigma$ and
+$\Omega N^\dagger N\Omega^\dagger/|N|^2=I+y\cdot\sigma$ in the Pauli
+basis. Then $|T|^2=P_0(1+x\cdot y)$, so the exact condition is
+\[
+ x\cdot y\ \le\ (P_0-P_1)^2/(4P_0P_1).
+\]
+Here we assume positive $P_0,P_1$. With a missing weight the answer
+weight is zero.
+
+\deephead{Reading the result from the root}
+The quantity $(P_0+P_1)/2$ starts at one and sums exactly over a
+complete stopping cut, by linearity in each local effect. Thus the
+total contribution passing through disjoint stopping nodes satisfying
+the one-quarter conditions is at most $1/4$. Other paths can be
+discarded. The stopping rule must use only the past. The test is
+chosen before seeing the joint outcome.
+At the root itself $W=0$. Measuring all flags in the Hadamard basis
+with $B,C$ going first attains $1/4$ there. The eight odd words
+have probability $1/32$ each and give two singlets by
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$,
+$J_{01}=-J_{10}=1$, $J_{00}=J_{11}=0$.
+
+\deephead{A case with four possible returns}
+At $A,D$ take the flag blocks
+$i_0=(I,0)^\top$ and $i_1=(a_i I,\sqrt{1-a_i^2}I)^\top$ in block
+notation with $0<a_i<1$. At $C$ use untouched flags and at $B$
+allow an arbitrary previous full-rank effect. Then $N^\dagger N=I$,
+$\mathsf B=I$, $W=a_Aa_D I$ in aligned frames. All four sites can
+have rank four before the joint instrument and can filter afterwards.
+These maps at $A,D$ can be obtained on positive branches by rescaling
+local filters. They can also arise on every branch by weakly measuring
+the flag in the Hadamard basis, using both signs of $a_i$ and the
+usual factor $1/\sqrt2$. A sign is absorbed in $\Omega$.
+This differs from requiring one neighbour to have rank two in advance,
+as in Theorem~\ref{th:adjacent}.
+
+\input{tests}
+\input{scalar}
+\input{average}

@@ -1,0 +1,100 @@
+\section{A three-operator estimate}\label{sec:three}
+For the change of a generator, a norm estimate on the
+perturbation of a spin is insufficient by itself. We need
+locality of its commutator with a general observable.
+The following argument sums over spin centers before using
+a matrix norm.
+
+\begin{lemma}\label{lem:three}
+There is a nonnegative matrix $R(t)$ of row and column sums
+at most $C\ee^{C\wtg|t|}$ such that, for any contraction $W$
+supported on a nonempty set $Z$ and arbitrary single-site
+contractions $A_i$,
+\begin{equation}
+ \sum_i\norm{[[\alpha_t(A_i),W],G]}
+ \le |Z|\ind_Z^T R(t)a(G).
+ \label{eq:triple}
+\end{equation}
+The same majorant works with any fixed deletion in the
+evolution, uniformly over that choice.
+\end{lemma}
+\begin{proof}
+Take $t\ge0$, absorbing the other sign into the Hamiltonian.
+For any nonempty $S$ let $p_S(t)$ be the supremum of the
+norm on the left for a single contraction initially on $S$.
+Set $w=M(t)\ind_Z$, $u=M(t)a(G)$ and use
+$w(S)=\sum_{i\in S}w_i$, and likewise for $u$.
+By~\eqref{eq:LR} the two single commutator norms are at
+most $4w(S)$ and $2u(S)$, respectively.
+
+Let $O=\alpha_t(O_S)$ and
+$J=\alpha_t(\sum_{X:X\cap S\ne\varnothing} K_X)$.
+Then $O'=\ii[J,O]$. Apart from the homogeneous commutator
+with $J$, the derivative of $[[O,W],G]$ consists, up to
+signs and factors $\ii$, of
+\[
+ [[J,G],[O,W]],\qquad
+ [[[J,W],G],O],\qquad [[J,W],[O,G]] .
+\]
+The homogeneous evolution is isometric. We obtain the
+integral inequality written here in upper derivative form,
+\[
+ D^+p_S\le 2\sum_{X:X\cap S\ne\varnothing} h_X p_X+
+ C\sum_{X:X\cap S\ne\varnothing}h_X
+   (u(X)w(S)+w(X)u(S)).
+\]
+All functions are locally Lipschitz in finite volume.
+The second sum is bounded by a constant times
+$(u(S)w(S))'$ since $M'=NM$. Initially the commutator
+vanishes unless $S$ meets $Z$ and its norm is bounded by
+$4(u(S)+u(Z))$ at time zero.
+
+Here is a supersolution, with $v=\ind_Z^T a(G)$:
+\[
+ p_S(t)\le c_1 w(S)(u(S)+v)+\sum_{i\in S}r_i(t),\qquad
+ r(0)=0,\quad
+ r_i'=(Nr)_i+2c_1\sum_{X\ni i} h_X w(X)(u(X)+v).
+\]
+Indeed the first term with $c_1$ sufficiently large covers
+the initial value and the single-commutator source. The
+equation for $r$ covers propagation of both terms, counting
+an intersecting set at least once. Componentwise comparison
+proves the bound.
+
+Sum this supersolution over singleton $S$. The first term
+sums to $c_1(w^T u+v\ind^T w)$, where $\ind$ denotes the
+all-ones vector. For the sum of the $r_i$, the source after
+summation is bounded by
+\[
+ 2c_1\big(w^T N_2 u + C\wtg\, v\ind^T w\big),\qquad
+ (N_2)_{jl}=\sum_{X\ni j,l}|X|h_X .
+\]
+Here $\schur{N_2}\le C\wtg$ by the exponential weight.
+We have $w^T u=\ind_Z^T M(t)^2 a(G)$,
+$\ind^T w\le |Z|\ee^{C\wtg t}$ and
+$w^T N_2 u=\ind_Z^T M(t)N_2 M(t)a(G)$.
+Integrating the source against the scalar majorant
+$\ee^{\schur N(t-s)}$ for propagation of its sum
+proves~\eqref{eq:triple}. All matrices on the right can be
+taken from the undeleted interactions.
+\end{proof}
+
+\begin{cor}\label{cor:deletion}
+For some nonnegative $B(t)$,
+\begin{align}
+ \sum_i\norm{[\alpha_t(A_i)-\alpha_t^{(j)}(A_i),G]}
+ &\le [B(t)a(G)]_j,\nonumber\\
+ \schur{B(t)}&\le C\wtg |t|\ee^{C\wtg|t|}.
+ \label{eq:twocomm}
+\end{align}
+\end{cor}
+\begin{proof}
+Expand the difference by Duhamel. Each integrand for
+$Z\ni j$ is, up to a scalar of modulus one,
+\[
+ [[\alpha_s^{(j)}(A_i),K_Z],\alpha_{s-t}(G)]
+\]
+after removing the outer isometry. Apply Lemma~\ref{lem:three}
+and~\eqref{eq:LR}. A majorant for $t\ge0$ is
+$\int_0^t N_2 R(s) M(t-s)\dd s$.
+\end{proof}

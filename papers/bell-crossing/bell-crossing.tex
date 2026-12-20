@@ -19,9 +19,9 @@ accurate coherence. For equal weights and budgets we also compute the determinis
 without spectral inputs. With equal weights, one pair per diagonal,
 full coherence and no extra GHZ bits, separable instruments answer
 exactly with optimal probability $1/3$. The unrestricted local
-optimum remains open. It is at least $1/4$ and strictly below
-$0.31$, even allowing limits of finite-round local protocols with
-classical communication. We give a linear error bound for tests
+optimum remains open. We prove it lies in $[1/4,0.31)$, including
+limits of finite-round local protocols with classical communication.
+A companion paper sharpens the upper bound to $0.3003$. We give a linear error bound for tests
 with abstentions and prove the sharp value $1/4$ for several
 classes with repeated interventions. We also bound protocols by
 their ability to predict a success phase, study partial flag
@@ -102,7 +102,17 @@ limits of finite-round protocols, is
  \quad\text{for an exact answer at full coherence}.
 \]
 Theorem~\ref{thm:gap} and Proposition~\ref{prop:strict} give the
-upper bound. They do not establish equality on the left.
+upper bound. More recent results give the stronger comparison
+\[
+ \tfrac14\le p_{\rm ex}=p_{\rm lim}<0.3003,
+\]
+where $p_{\rm ex}$ is the finite-round supremum at zero error and
+$p_{\rm lim}$ is the limiting supremum as conditional error tends
+to zero. The upper bound is from \cite[Theorem~1.1]{posterior}
+and equality of the suprema from \cite[Section~4.1]{herald}.
+The value is $1/4$ when at most two laboratories act more than
+once on each path \cite[Theorem~1.1]{restrict}. The unrestricted
+value is still unknown.
 \end{itemize}
 The first conclusion uses external spectral and algebraic theorems.
 The reduction in Section~\ref{sec:oper} and the two finite conclusions

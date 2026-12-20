@@ -1,0 +1,85 @@
+\section{A family containing an all-indefinite answer}
+Suppose some counted answer has $t_1=t_2=t_3=t_4=1$.
+All its matrices are nonscalar. We first classify the signs
+of every other answer in this same family.
+
+\subsection{Geometry of the four axes}
+Parallel axes include antiparallel ones here. If two adjacent axes
+are parallel, their product of Hermitian factors is Hermitian.
+At the all-indefinite answer the product of the other two factors
+is also Hermitian, so their axes are parallel to each other.
+After cyclic relabelling take $H_1=H_2$ and $H_3=H_4$, reversing
+eigenvector orders as needed. If the two axis lines are distinct, the two pair
+products must be scalar on every answer, since the two diagonal
+algebras intersect only in scalars. Otherwise use one common order
+at all sites. In either case the first eigenvalues of the
+$\widetilde R_i$ are positive, so $\mu=1$ throughout.
+The two complementary choices with all $j_i=+1$ or all $j_i=-1$
+in Section~\ref{ax:sec:sphere} match every answer. Their average gives the result
+even under separable operations.
+
+Suppose instead that no adjacent axes are parallel. Write
+$\widetilde R_i=x_i I+y_i H_i$ with $x_i,y_i$ real.
+At an all-indefinite answer $y_i>0$. In
+\begin{equation}\label{ax:eq:two}
+ \widetilde R_1\widetilde R_2
+   =\mu\widetilde R_4^{-1}\widetilde R_3^{-1},
+\end{equation}
+the imaginary parts of the Pauli vectors are parallel to
+$n_1\times n_2$ and $n_4\times n_3$, respectively, and nonzero.
+The four axes are therefore coplanar. Choose oriented coordinates
+in the plane and angles $\alpha_i$ for the unit vectors. Write
+$s_{ij}=\sin(\alpha_j-\alpha_i)$.
+For any answer with all $y_i$ nonzero, the imaginary components
+in \eqref{ax:eq:two} give
+\[
+ y_1 y_2 s_{12}=
+ -\mu(-1)^{t_3+t_4} y_3 y_4 s_{34}.
+\]
+The cyclic shift by one gives the analogous relation with $s_{23}$
+and $s_{41}$. Multiplying and taking signs gives
+\[
+ (-1)^{t_1+t_3}=\operatorname{sgn}(s_{12}s_{23}s_{34}s_{41}).
+\]
+The sign on the right is positive by the all-indefinite answer.
+Thus $t_1=t_3$ and $t_2=t_4$ by the determinant parity.
+
+If some $y_i=0$, the other three Hermitian factors have scalar
+product. Each pair among those three commutes since its product
+in cyclic order is a real multiple of the inverse of the third.
+With adjacent parallel axes excluded, only two opposite factors
+can be nonscalar. The parity conclusion still holds.
+
+\subsection{The signs of the four words}
+Set $t=t_1=t_3$ and $w=t_2=t_4$. The sign $\mu$ for $t=w=0$
+is positive by \eqref{ax:eq:angle}. For $t=w=1$ the imaginary
+components above give $\mu_{11}=-\operatorname{sgn}(s_{12}s_{34})$.
+We claim that when the other combinations occur,
+\[
+ \mu_{10}=-\operatorname{sgn}(s_{12}s_{23}),\qquad
+ \mu_{01}=-\operatorname{sgn}(s_{23}s_{34}).
+\]
+For the first, $\widetilde R_2,\widetilde R_4$ are positive definite.
+With $D=\widetilde R_2^{1/2}$ the indefinite Hermitian matrices
+$D\widetilde R_1D$ and $D\widetilde R_3D$ have product
+$\mu D\widetilde R_4^{-1} D$. Hence they commute. Their traceless
+parts point in the same direction when $\mu=1$ and opposite
+directions when $\mu=-1$, by simultaneous diagonalization and the
+signs of their two eigenvalues. In the eigenbasis of $H_2$ the
+off-diagonal entries are nonzero. Their ratio has sign
+$\operatorname{sgn}(s_{21}s_{23})$, since $y_1,y_3>0$ and the two
+components perpendicular to $n_2$ lie on the same line.
+Multiplication by the positive diagonal $D$ preserves this ratio.
+This proves the first formula, and a cyclic shift proves the second.
+
+In particular $\mu_{11}=-\mu_{10}\mu_{01}$ with the displayed
+values used also for absent words. Reverse the order at site 1 if
+$\mu_{10}<0$, and at site 2 if $\mu_{01}<0$. A reversal multiplies
+$s_i$ by $(-1)^{t_i}$ and leaves $t_i$ unchanged. With these
+fixed choices, all counted answers satisfy
+\begin{equation}\label{ax:eq:chsh}
+ t_1=t_3=t,\qquad t_2=t_4=w,\qquad \prod_i s_i=-(-1)^{tw}.
+\end{equation}
+This is the two-bit sign rule of the CHSH game up to a global sign.
+We next give a direct concavity proof for \eqref{ax:eq:chsh}, without
+assuming a distribution on $t,w$.

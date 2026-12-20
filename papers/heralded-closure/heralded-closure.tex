@@ -1,0 +1,85 @@
+\input{header}
+\begin{abstract}
+We characterize the norm closure of finite-round local operations
+and classical communication (LOCC) by exact stochastic implementation.
+For any instrument in this closure and any $0<\eps<1$, a finite
+protocol implements the entire labelled instrument with probability
+$1-\eps$ and announces a separate failure otherwise. The successful
+maps are exact on all inputs, including those entangled with a
+reference. The required number of turns is at most
+$\lceil25m^2G/\eps^2\rceil$ for $m$ parties, with $G$ depending only
+on input dimensions. As consequences, the success suprema for
+exact and vanishing-error heralded state conversion coincide, and
+diamond distance to the closure is computable in polynomial time
+in the inverse tolerance for fixed dimensions and label count.
+The proof bounds the relative error of iterated concavification
+by charging local errors to the quadratic variation of the
+normalized effects. For two scalar coordinates we obtain the
+sharp worst-case order $1/n$ and the exact finite-turn curve of
+a four-outcome two-qubit instrument.
+\end{abstract}
+
+\section{The question}
+Suppose local protocols converge to a prescribed quantum operation,
+possibly with a public classical output. Can their errors be
+confined to a branch that everyone recognizes, without changing
+the desired operation even slightly on success? Closeness of
+Choi matrices alone does not suffice for such a conclusion.
+Distinct pure Choi rays can be arbitrarily close without
+dominating any positive fraction of one another.
+
+We prove that this conversion is possible for every instrument
+in the closure of finite-round LOCC. Theorem~\ref{th:main} gives
+a finite-turn bound independent of the output dimensions and
+the number of labels. It is a worst-case existence guarantee.
+It neither gives deterministic finite implementation nor constructs
+a single compatible infinite protocol implementing the limit.
+The accepted branch keeps the quantum outputs as well as the public
+label. In Section~\ref{sec:tasks} we apply this to conversion of
+one copy of a coherent superposition of Bell pairings.
+Section~\ref{sec:algorithm} gives a separate effective test with a
+positive promise gap, and Section~\ref{sec:scalar} exhibits an
+obstruction to faster uniform convergence.
+
+The mathematical estimate comes first. By averaging several
+finite-horizon value functions we obtain a small defect of
+concavity in each coordinate. Smoothing by a compactly supported
+density converts that defect into a loss proportional to each
+step's variance. A second use of the estimate on shorter horizons
+improves the rate to $O(n^{-1/2})$. Separation then turns bounds
+for all linear payoffs into one protocol for an entire instrument.
+A shorter independent proof without a rate is given in
+Appendix~\ref{sec:qual}.
+
+\paragraph{Relation to existing results.}
+Chitambar, Leung, Mančinska, Ozols and Winter
+\cite[Lemma~1, Theorem~2 and Corollary~3]{survey} formulate the
+same failure convention, show stochastic implementation of
+separable instruments at positive probability, and prove
+fixed-depth compactness. Cohen \cite[Theorem~3]{cohen} gives a
+geometric necessary condition for approximation of instruments.
+Liu, George and Chitambar \cite[Theorem~1]{lgc} obtain a tight
+round bound for a particular random-distillation problem.
+We address a uniform converse to approximation using a heralded
+branch of probability tending to one.
+
+The one-coordinate splitting model has antecedents in the
+bi-martingales of Aumann and Hart \cite{ah}. For finite-output
+measurements Abel \cite{abel} reports the normalized-effect
+representation, separate concavification, complete polynomial
+certificates and computable positive-tolerance brackets. We rely
+on the public abstract for that comparison and use no theorem
+from that work in the proofs below. We give a relative
+finite-depth estimate and work with general quantum instruments.
+The distinction between approximation with a gap and exact
+membership also appears in the problem catalogue \cite{oqm}.
+
+\input{quant}
+\input{effects}
+\input{result}
+\input{algorithm}
+\input{scalar}
+\appendix
+\input{alternate}
+\input{refs}
+\end{document}

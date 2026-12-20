@@ -1,0 +1,161 @@
+\section{Small-rank errors and unbounded local factors}\label{sec:geometry}
+
+The compressed operator argument gives $\omega(\Real(WV))=o(1)$
+for $\tn V\le1$ when $\osr V=o((\log N)^2)$.
+We now increase the admissible rank to $2^{o(\sqrt{\log N})}$.
+This section is the only place requiring external tensor geometry.
+
+\subsection{The geometric input}
+Use the planar spectral systems of \cite[Theorem 1.1, pp.~2--3]{atg}.
+A system assigns a real value $H_{\rm g}$ to nonzero complex tensors
+with factors at a finite set $S$ of sites. It is additive on tensor
+products, unchanged by inserting trivial factors, and monotone under
+linear maps performed separately at the sites. At a site one may act
+jointly on all factors there. A wire is the vector
+$\sum_{i=1}^n\ket i\ket i$ between two sites and contributes their
+distance times $\log n$. In a network the contracted output is a
+local image of the product of its wires. The sum of their contributions
+bounds its value. At fixed $S$ let $\Delta$ be the half-perimeter of
+its convex hull; we will use rectangles of positive area.
+The function $2^{H_{\rm g}/\Delta}$ is additive on block direct sums.
+Since folding a block direct sum into an ordinary sum is local,
+\begin{equation}\label{eq:fold}
+ 2^{H_{\rm g}(X_1+X_2)/\Delta}
+ \le 2^{H_{\rm g}(X_1)/\Delta}+2^{H_{\rm g}(X_2)/\Delta}.
+\end{equation}
+A zero tensor contributes zero to this inequality. Auxiliary sites
+of a network can be deleted after contraction, before applying
+\eqref{eq:fold} on the four external sites.
+
+Write $\cost(X)=\sup H_{\rm g}(X)$ over the ordinary systems on
+the entire plane used in \cite{atg}. For a product $Y$ of wires with
+total value $\wt(Y)$ on these sites, the correlation theorem
+\cite[Theorems 5.8 and 8.3, pp.~16 and 31--32]{atg} gives
+\begin{equation}\label{eq:price}
+ \wt(Y)\le \cost(X)+\Delta\log(1/\Fid(X,Y)),\qquad
+ \Fid(X,Y)=\frac{|\langle X,Y\rangle|^2}
+ {\norm X_\hs^2\norm Y_\hs^2},
+\end{equation}
+for positive overlap. This is a complex statement with no restriction
+on coefficient precision. We do not need the arithmetic two-error
+theorem, the divisor conjecture, or a physical interpretation of a
+finite-field protocol. The inspiration for keeping the rank correction
+as a separate tensor network is \cite[Lemma 2.12 and
+Sections 2.5--2.6]{tate}.
+
+\subsection{A quantitative rectangle}
+Regard a matrix on two $N$-level systems as a four-site tensor.
+With rows $AB$ and columns $DC$ in that order, $W$ pairs $A$ to $C$
+and $B$ to $D$. In this paragraph the letter $D$ used as a site is
+distinguished by context from the dimension $N^2$.
+Ordinary rank is the flattening rank on $AB|CD$, and operator
+Schmidt rank is the one on $AD|BC$.
+Put $m=\log N$, with $N\ge2$. For $1\le R,K\le N^2$ define
+\[
+ \alpha=\arccos\frac{\log R}{2m},\qquad
+ \beta=\arcsin\frac{\log K}{2m}.
+\]
+A real upper bound on rank is allowed. For $\alpha>\beta$ take
+$\theta=(\alpha+\beta)/2$, $\Delta=2(\cos\theta+\sin\theta)$ and
+set
+\begin{equation}\label{eq:rect}
+ \mathcal B_m(R,K)=\min\left\{1,\,
+ 2^{\,1-(4m/\Delta)[1-\cos((\alpha-\beta)/2)]}\right\}.
+\end{equation}
+Set $\mathcal B_m=1$ if $\alpha\le\beta$.
+
+\begin{lemma}[Two rank budgets]\label{lem:rect}
+If $X=U+V\ne0$, $\rank U\le R$ and $\osr V\le K$, then
+$\Fid(X,W)\le\mathcal B_m(R,K)$. The bound also holds for nonzero
+limits of such sums, even when the terms have unbounded norms.
+\end{lemma}
+\begin{proof}
+Let $c=\cos\theta$ and $s=\sin\theta$.
+Place $A,B,C,D$ at $(c,s),(c,-s),(-c,-s),(-c,s)$,
+respectively. Thus $\wt(W)=4m$.
+Factor the ordinary rank of $U$ by a wire between
+$(x,0)$ and $(-x,0)$, with the two right corners attached to the
+first and the two left corners to the second. Choosing
+$x=c-s\cot\alpha\ge0$ gives cost at most
+\[
+ 4m\sqrt{(c-x)^2+s^2}+2x\log R=4m\cos(\alpha-\theta).
+\]
+The analogous centers $(0,\pm y)$ with
+$y=s-c\tan\beta\ge0$ give $4m\cos(\theta-\beta)$ for $V$.
+Both expressions are equal. Use \eqref{eq:fold}, then
+\eqref{eq:price}. Continuity of the squared cosine gives the
+limit statement.
+\end{proof}
+
+\begin{remark}[The thin end of the rate region]\label{rem:edge}
+For $\log K=o(\sqrt m)$ and fixed $b>0$,
+\begin{equation}\label{eq:asymrect}
+ \lim_{m\to\infty}\mathcal B_m(2^{2m-b},K)
+     =\min(1,2^{1-b/4}).
+\end{equation}
+Indeed $\alpha\sim\sqrt{b/m}$, $\beta=o(1/\sqrt m)$
+and $\Delta\to2$. Thus $F\to1$ for even a single sum requires
+$\liminf R/N^2\ge1/16$ by applying \eqref{eq:asymrect}
+at every $b>4$. No bound on the norms of the summands is used.
+More generally, if $\log K/\sqrt m\to l<\infty$ and
+$\liminf F\ge F_0>0$, then
+\[
+ \limsup(2m-\log R)
+ \le \left(l/2+2\sqrt{1+\log(1/F_0)}\right)^2 .
+\]
+This follows by testing any larger fixed deficit $b$ as above,
+using $\sqrt m\,\beta\to l/2$. If instead
+$\sqrt m\ll\log K\ll m$ (both ratios tend to zero),
+\eqref{eq:rect} forces $(\alpha-\beta)_+=O(1/\sqrt m)$
+and hence $2m-\log R\le (1+o(1))(\log K)^2/(4m)$.
+\end{remark}
+
+\subsection{Spectral truncation}
+\begin{theorem}\label{thm:trunc}
+Let
+\[
+ \eps_N(r)=\sup_{\tn V\le1,\ \osr V\le r}\omega(\Real(WV)).
+\]
+Under \eqref{eq:price} and the planar properties above,
+$\eps_N(r)\to0$ whenever $\log r=o(\sqrt{\log N})$.
+For $1<L<N$ and any integer $J\ge1$, a finite bound is
+\begin{equation}\label{eq:err}
+ \eps_N(r)\le L^{-1}+\eta+(1+\eta)
+ \sqrt{\mathcal B_m\!\left(D/L^2,\min(D,2(2r)^J)\right)},
+ \qquad \eta=4L/(\pi J).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $H=\Real(WV)=WT$, $T=(V+WV^\dagger W)/2$.
+Then $\tn H\le1$, $\osr T\le2r$. The ranks $\osr$ are subadditive
+on sums and submultiplicative on products. Conjugating by $W$
+just interchanges factors. For odd $j$, $WH^j$ is a product
+of $j$ matrices alternating between $T$ and $WTW$.
+Thus for \emph{every} odd polynomial $P$ of degree at most $J$,
+\begin{equation}\label{eq:osr}
+ \osr(WP(H))\le \sum_{j=1}^J(2r)^j\le 2(2r)^J.
+\end{equation}
+
+For given $b$, choose $P$ as in Lemma~\ref{lem:poly} on $[-L,L]$
+for $\min(b,L)$. Let $Q$ project onto the eigenspaces of $H$ with
+$|h_i|\le L$ and put $Z=QP(H)$.
+The normalized rank of $I-Q$ is at most $1/L^2$.
+Cauchy--Schwarz controls the tail of $g_b$ by $1/L$,
+and $\tn Z\le1+\eta$. Consequently
+\[
+ |\trn g_b(H)|\le L^{-1}+\eta+|\trn Z|.
+\]
+There is no estimate on the norm of $P(H)$ on the excluded
+eigenspaces. Instead decompose
+\[
+ WZ=WP(H)-W(I-Q)P(H).
+\]
+The first term has the operator Schmidt rank in \eqref{eq:osr}.
+The second has ordinary rank at most $D/L^2$ irrespective of the
+polynomial's growth on the tail.
+Apply Lemma~\ref{lem:rect}, using
+$\Fid(WZ,W)=|\trn Z|^2/\tn Z^2$ if $Z\ne0$. This proves
+\eqref{eq:err}. For fixed $L,J$, \eqref{eq:asymrect} at
+$b=2\log L$ bounds the limiting square-root factor by
+$\sqrt2\,L^{-1/4}$. Send $J$ to infinity and then $L$ to infinity.
+\end{proof}

@@ -1,0 +1,107 @@
+\input{header}
+\newcommand{\Cliff}{\mathcal C}
+\newcommand{\Pauli}{\mathcal P}
+\newcommand{\Haar}{\mathcal H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Mfour}{\mathcal M}
+\newcommand{\St}{\mathsf S}
+\newcommand{\tgt}{\mathsf{tar}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\tw}{\mathrm{tw}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\bit}{\mathbb F_2}
+\newcommand{\Eps}{\varepsilon}
+\begin{abstract}
+We determine the smallest expected number of Pauli rotations in
+an exact unitary $4$-design on two qubits with free Cliffords,
+arbitrary angles, and no auxiliary systems. It is
+$4.700960257357\ldots$, strictly below the Clifford+$T$ optimum
+$1415/301$. Three middle circuits suffice between two independent uniform
+Cliffords. The only new angle is used twice in one of them.
+Six real coordinates express the two relevant moments as sums of
+fourth powers of entries and minors. Incidence relations between
+these arrays give short integer certificates valid over the
+continuum of angles. We express the diamond distance of the
+symmetrized fourth moment in two scalar coordinates and give
+the optimal mean and worst-case costs at every diamond tolerance.
+At tolerance $9/112$ and above, the two gate models agree.
+\end{abstract}
+
+\section{The optimum}
+For a distribution of two-qubit unitaries define
+\[
+ \Mfour(X)=\E\,[U^{\otimes4} X (U^\dagger)^{\otimes4}].
+\]
+A balanced unitary $4$-design means $\Mfour=\Haar$ for the normalized
+Haar average on $\mathrm U(4)$. The same circuit acts on all four
+copies. We count rotations in one use of the sampled two-qubit
+circuit. Cliffords, classical randomization and global phases
+are free. For $P\in\Pauli=\{I,X,Y,Z\}^{\otimes2}$, $P\ne II$,
+a rotation $R_P(\theta)=\exp(-\ii\theta P/2)$ costs one. The angle
+is arbitrary unless we explicitly impose the $T$ restriction
+$\theta=\pm\pi/4$. A Clifford conjugates any nonidentity Pauli
+to $IZ$ up to sign, so the second model counts $T$ or $T^\dagger$
+gates. We allow neither ancillas nor intermediate measurements.
+
+Define the polynomials
+\begin{align}
+ c(u)&=(27u^4-54u^3+82u^2-56u+28)/4,\nonumber\\
+ s(u)&=(9u^2-8u+6)/2,\nonumber\\
+ P_5(u)&=972u^5-2268u^4+2052u^3-790u^2+33u+36 .
+ \label{eq:poly}
+\end{align}
+Let $t$ be the root of $P_5$ in $(0.50260485,0.50260486)$ and put
+\begin{equation}\label{eq:params}
+ r=\frac{c(t)-61/16}{9/4-s(t)},\qquad
+ p=\frac{45}{28(5+r)},\qquad q=\frac{p}{9-4s(t)}.
+\end{equation}
+
+\begin{theorem}\label{thm:opt}
+In the unrestricted-angle model every exact design has
+\[
+ \boxed{\E k\ \ge\ 5-p=4.700960257357\ldots .}
+\]
+Equality is attained by choosing a row of Table~\ref{tab:angles} and
+placing independent uniform two-qubit Cliffords before and after it.
+The optimal worst-case count is five. Under the $T$ restriction
+the same statements hold with $t=1/2$ and $r=3/8$ in
+\eqref{eq:params}, yielding mean $1415/301=4.700996677740\ldots$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}clll@{}}
+\toprule
+Word&Pauli axes in chronological order&Probability&Approximate probability\\
+\midrule
+$A$&$ZI,\ YX,\ IX,\ ZY$ & $p$ & $0.299039743$\\
+$B$&$ZI,\ IZ,\ YX,\ YZ,\ ZX$ & $1-p-q$ & $0.096434289$\\
+$D$&$ZI,\ YX,\ YY,\ XZ,\ YI$ & $q$ & $0.604525969$\\
+\bottomrule
+\end{tabular}
+\caption{All rotations have angle $\pi/4$ except the second and fourth
+in $D$, both at $\arccos\sqrt{t}=0.782793294275\ldots$ radians in
+the free-angle model, to which the decimals refer.
+Use \eqref{eq:params} for exact weights. With $T$ they are
+$90/301,31/301,180/301$ in row order.}\label{tab:angles}
+\end{table}
+
+The $T$ optimum and the worst-case counts were established
+in \cite{previous}. The gain in the mean from changing the gate
+set is about $0.00003642$ rotations per use. This comparison
+assigns a unit cost to an arbitrary rotation. It supplies no cheaper
+synthesis of that rotation in a discrete gate set.
+The Clifford commutant used below was obtained in
+\cite[Theorem 1]{zhu}. For the Clifford double averaging construction
+see \cite[Examples 9.8--9.9 and B.5]{bannai}. We include the
+two-qubit argument and an independent certificate giving both
+expected costs.
+
+\input{twirl}
+\input{planes}
+\input{certificate}
+\input{curve}
+\input{sources}
+\end{document}

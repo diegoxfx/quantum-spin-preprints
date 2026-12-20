@@ -1,0 +1,122 @@
+\section{The two paths and an interference witness}
+
+\subsection{The specified extension}\label{sec:model}
+For each laboratory $i$ fix a data channel $\Lambda_i$ with
+equal input and output dimensions and a minimal Kraus family
+$\{L_{i,j}\}$. Write $\mathcal E_i$ for its Kraus label space,
+$V_i=\sum_j L_{i,j}\otimes\ket{j}$ for the associated isometry
+and $V=\bigotimes_i V_i$, regrouped into data and environment.
+Use one flag qubit per site. For a bit string $s$ let $\Lambda_s$
+be the product applying $\Lambda_i$ at $s_i=1$ and the identity
+elsewhere. Put $\blank=0\cdots0$ and $\act=1\cdots1$.
+For $w\in\bigotimes_i\mathcal E_i$ define
+\[
+ A_w=(I\otimes\bra w)V.
+\]
+On flag blocks the proposed channel $\cc_w$ acts as
+\begin{align}
+ \proj{s}\otimes X&\longmapsto \proj{s}\otimes\Lambda_s(X),
+ \nonumber\\
+ \ket{\act}\bra{\blank}\otimes X&\longmapsto
+      \ket{\act}\bra{\blank}\otimes A_w X .
+ \label{eq:channel}
+\end{align}
+The reverse block is fixed by adjoints. Other off-diagonal blocks
+are set to zero. All equations are linear in the input operator.
+The condition on the two uniform paths alone defines a channel
+on their direct sum. Our protocols implement the full extension
+in~\eqref{eq:channel}.
+
+\begin{lemma}\label{lem:global}
+Complete positivity in~\eqref{eq:channel} is equivalent to
+$\norm w\le1$. All global channels preserving the two uniform
+paths with the specified diagonal actions have this form on the
+direct sum for a unique $w$ in the chosen minimal coordinates.
+Moreover,
+\begin{equation}
+ \norm{\cc_w-\cc_{w'}}_\diam=\norm{A_w-A_{w'}}_{\op}.
+ \label{eq:offdist}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+An isometric dilation preserves each path on its input subspace,
+since there is no leakage of population. On the bypass path it
+has the form $I\otimes\ket b$ with $b$ unit, by purity of the
+identity channel. On the active path it is $(I\otimes J)V$
+for an environment isometry $J$, by minimality. Hence $w=J^\dagger b$,
+unique by linear independence of the Kraus family. Conversely
+one can add an orthogonal environment dimension to complete $w$
+to a unit vector $b$. The other paths may use mutually orthogonal
+environment labels orthogonal also to the two uniform paths.
+This realizes~\eqref{eq:channel}.
+
+With any reference appended, compress to the two paths and retain
+only the off-diagonal blocks. This is trace-norm contractive,
+by writing the latter operation as half the difference of the
+identity and conjugation by a relative sign. For a block matrix
+with zero diagonal the trace norm is the sum of the trace norms
+of its two blocks. Left or right multiplication on each block
+therefore gives the upper bound in~\eqref{eq:offdist}. A single
+rank-one off-diagonal input with a right singular vector of
+$A_w-A_{w'}$ on the active path attains the bound.
+\end{proof}
+
+A distributed way to delete all unwanted off-diagonal blocks is
+to multiply local flag ones by third roots of unity with exponents
+uniform subject to their sum being zero modulo three. This is a
+free shared random choice. Exactly the differences of strings
+constant modulo three survive. For binary strings these are the
+diagonals and the two desired blocks.
+
+\subsection{Reset and a scalar functional}
+Let $\ket{\zv}=\bigotimes_i\ket{0}_i$ be a fixed data state.
+For a pure reset use $L_{i,j}=\ket{0}_i\bra j$. We denote
+$\cc_T$ in this case by $\er_T$, with $T$ a data vector of norm
+at most one. Here
+\[
+ A_T=\ket{\zv}\bra T,\qquad
+ \norm{\er_T-\er_S}_\diam=\norm{T-S}_2 .
+\]
+In particular if $\norm T=1$, the input
+$(\ket{\blank}\ket y+\ket{\act}\ket T)/\sqrt2$ for unit $y$
+has a pure output obtained by replacing $T$ by $\zv$.
+The channel also specifies every other input.
+
+For an arbitrary competing channel $\Phi$ with the same ports
+define $v_\Phi$ by the functional
+\begin{equation}
+ \langle v_\Phi,x\rangle =
+ \bra{\act,\zv}\Phi\big(\ket{\act,x}\bra{\blank,\zv}\big)
+ \ket{\blank,\zv}.
+ \label{eq:witness}
+\end{equation}
+The inner product is linear in its second argument. A channel has
+diamond norm one, so $\norm{v_\Phi}_2\le1$, and
+\begin{equation}
+ v_{\er_T}=T,\qquad
+ \norm{\Phi-\er_T}_\diam\ge\norm{v_\Phi-T}_2.
+ \label{eq:univ}
+\end{equation}
+Thus testing one complex-valued linear response per input
+direction gives a lower bound without assuming that a simulator
+gets even the diagonal action right.
+
+\begin{lemma}\label{lem:rank}
+Fix a value of the public random variable. Across a cut with
+$C'$ classical bits and $Q'$ qubits crossing it in either direction,
+$\SR(v_\Phi)\le 2^{C'+2Q'}$. Here $\SR$ is the Schmidt rank
+for that cut.
+\end{lemma}
+\begin{proof}
+Write the protocol as a composition of local linear maps on
+operators, retaining local records. A classical bit wire can be
+cut by summing over two diagonal matrix units. A quantum wire
+can be cut by summing over four matrix units, with the dual basis
+at the other end. After expanding every crossing wire, each term
+factors over the cut, since initial ancillary states are product
+across the cut at a fixed seed. Contraction against the fixed
+product vectors in~\eqref{eq:witness} leaves a product linear
+functional of the data. This proves the bound even for interactive
+use of the wires.
+\end{proof}

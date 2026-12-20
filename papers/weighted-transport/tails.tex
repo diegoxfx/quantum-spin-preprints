@@ -1,0 +1,154 @@
+\section{Optimality for actual measurements}\label{sec:tails}
+The upper bound in~\eqref{eq:tail} follows by Markov's
+inequality from~\eqref{eq:four}. We prove the lower bound
+under a simple local condition. All constants in this section
+may depend on the state family.
+
+\begin{prop}\label{prop:witness}
+Suppose~\eqref{eq:local} holds for sums of operators on
+disjoint blocks of bounded size. Suppose also that for all sufficiently large
+$n$ there is such a collection of blocks $S$ and Hermitian
+contractions $A_S,B_S$ on them with
+\begin{equation}
+ \Tr\rho\,\ii[B,A]\ge b n,\qquad
+ A=\sum_S A_S,\quad B=\sum_S B_S,\quad b>0.
+ \label{eq:response}
+\end{equation}
+Then the lower bound in~\eqref{eq:tail} holds.
+\end{prop}
+
+\begin{proof}
+Replace $A$ by $A-\Tr\rho A$ and retain the notation.
+With $U=\ee^{-\ii\theta B}$, set
+$s_\pm=\Tr\rho U^{\mp1} A U^{\pm1}$. The derivative of
+$s_+$ at zero is at least $bn$, and the absolute second
+derivative is at most $4n$ by disjointness. Hence
+\[
+ c n\theta\le s_+,-s_-\le C n\theta
+ \quad(0<\theta\le\theta_0).
+\]
+Put $s=s_+$, $d=1/\theta$ and
+$T=A+d(U+U^\dagger)$. Its site oscillations are bounded
+by six. Indeed at a site in $S$, omitting the factor
+$\ee^{-\ii\theta B_S}$ from $U$ costs at most $\theta$
+before applying $P_i$, since the factors commute.
+
+On Hilbert--Schmidt space write
+$\psi=\sqrt\rho$, $\phi_\pm=U^{\pm1}\psi$, and let all
+observables act on the left. The spectral bound~\eqref{eq:local}
+and integration of its Gaussian tails give
+\[
+ \norm{A^j\psi}_{\hs}=O(n^{j/2})\quad(j=1,2,3),\qquad
+ \norm{(A-s_\pm)\phi_\pm}_{\hs}=O(\sqrt n).
+\]
+The latter bound uses the conjugated block observables.
+Let $Q=\ind_{[s/2,3s/2]}(T)$. We assume $s\ge M\sqrt n$
+with a sufficiently large fixed $M$. Then
+\[
+ \norm{(1-Q)\phi_+}_{\hs}+\norm{Q\phi_-}_{\hs}
+ \le C(\sqrt n+d)/s .
+\]
+For $j=1,2$ use $A=T-d(U+U^\dagger)$ and $T\ge s/2$
+on $Q$ to obtain
+\[
+ \norm{Q A^j\psi}_{\hs}
+ \le (2/s)\big(\norm{Q A^{j+1}\psi}_{\hs}
+                  +2d\norm{A^j\psi}_{\hs}\big).
+\]
+It follows that $\norm{QA\psi}_{\hs}\le C d/M$
+since $d\asymp n/s$. Thus
+$\norm{QT\psi}_{\hs}\ge d/2$ and
+$\norm{Q\psi}_{\hs}\ge d/(3s)$ after increasing $M$.
+The mean of $T$ is at most $2d$ in absolute value.
+For $F=T/6$ the whole window is at least $s/24$
+above the mean. Choose $\theta$ proportional to $t/n$
+with a sufficiently large coefficient to ensure $s\ge24t$,
+and take $c_0$ small to keep $\theta\le\theta_0$.
+This proves the desired probability bound.
+\end{proof}
+
+\paragraph{Availability of the rotation.}
+For a polarized product take $A_j=X_j$, $B_j=Y_j$.
+Then $\ii[B_j,A_j]=2Z_j$. For the two spin chains write
+$h_j$ for a bond. The normalized two-site partition function
+$z=\Tr\ee^{-\beta h_j}/4$ is strictly greater than one
+by strict convexity. A product of thermal dimers on alternate
+bonds, with the unused site maximally mixed if present,
+has zero energy on omitted bonds since its single-site
+marginals are maximally mixed. The variational principle
+thus gives
+\[
+ \log(\Tr\ee^{-\beta H}/2^n)\ge
+ \lfloor n/2\rfloor\log z,\qquad
+ -\Tr\rho H\ge \lfloor n/2\rfloor\log z/\beta ,
+\]
+where the second inequality uses convexity in $\beta$.
+Either the odd or the even bonds carry at least half this
+total in absolute bond expectations. On each selected bond
+the eigenvalue spread of its marginal $\rho_S$ is at least
+$|\Tr\rho_S h_j|/(4\norm{h_j})$, by subtracting $I/4$.
+Pauli matrices on the two extreme eigenvectors, extended by
+zero and ordered with the appropriate sign, give
+$\Tr\rho_S\ii[B_S,A_S]$ twice that spread.
+This proves~\eqref{eq:response} for $n\ge2$.
+Both applications use only the spectral estimate for
+disjoint sums. In particular the XX and XXX lower bounds
+also follow from any independent proof of that estimate
+in the stated regimes.
+
+\paragraph{Size of the uniform sub-Gaussian proxy.}
+Let $G=F-\Tr\rho F$, $\max_i a_i(F)\le1$. Then
+$\norm G\le2n$ by telescoping and $\Tr\rho G^2\le Cn$
+by~\eqref{eq:four}. For $|u|\le(\log n)/(4n)$ the
+scalar Taylor remainder gives
+\[
+ \log\Tr\rho\ee^{uG}\le (u^2/2)\ee^{2n|u|}\Tr\rho G^2
+ \le C u^2 n^{3/2}.
+\]
+For larger $|u|$ use $2n|u|$. This gives
+$O(n^2/\log n)$ as a uniform coefficient for large $n$.
+Conversely a tail of order $n^{-2}$ at a positive deviation
+$c_0 n$ requires at least this order of coefficient by
+the exponential Markov bound, using the lower construction.
+The same tail also forces moments of order $p>4$ to be at
+least $\Omega(n^{p-2})$ for a suitable measurement.
+This matches the upper bound from the fourth moment
+and $\norm G\le2n$.
+
+\subsection{An explicit polarized sample}
+For a simpler example at the linear scale, take the product
+state of Theorem~\ref{thm:sharp} and
+$F=(\sum_i Z_i+X^{\otimes n})/2$.
+The two summands anticommute and $a_i(F)\le1$.
+On a basis vector of magnetization $M$ the two possible
+eigenvalues are $\pm\sqrt{M^2+1}/2$ and the negative one has
+probability $(1-M/\sqrt{M^2+1})/2$. This follows by pairing
+each spin string with its complement. Thus
+\[
+ \Prb_\rho\{F\le -mn/4\}\ \sim\ \frac{1}{4m^2 n^2}.
+\]
+Indeed $M=2K-n$ for $K$ binomial with parameters $n,(1+m)/2$.
+The probability of $M<mn/2$ is exponentially small, and on
+the complementary event the rescaled integrand is bounded
+and converges in probability to $1/(4m^2)$. The mean of $F$
+is $mn/2$. The event is therefore a deviation by at least
+$3mn/4$.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & $\Prb\{F\le -n/8\}$ at $m=1/2$ & $n^2\Prb\{F\le -n/8\}$\\
+\midrule
+32   & $1.15061\,10^{-3}$ & 1.17823\\
+128  & $6.58549\,10^{-5}$ & 1.07897\\
+512  & $3.88414\,10^{-6}$ & 1.01820\\
+1024 & $9.62202\,10^{-7}$ & 1.00894\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{check.py} evaluates the binomial formula
+and compares it with direct diagonalization for two to eight
+spins. It also checks the jump, drift, stationarity and
+perturbed-state integral of Section~\ref{sec:generator}
+on small noncommuting matrices. These are floating-point
+checks. The bounds above are analytic.

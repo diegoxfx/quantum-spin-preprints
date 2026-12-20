@@ -1,0 +1,166 @@
+\section{Comparison by adjoining local two-level systems}
+\label{sec:flags}
+We prove Theorem~\ref{thm:loss}.
+
+\subsection{Weights adapted to the perturbation}
+If $C$ is empty both inequalities are identities, so take $C$ nonempty.
+Fix $c$ large in terms of $k$ and take $ckg_*\le1/2$.
+There exist $0<w_i\le1$, $w_i=1$ on $C$, satisfying
+\begin{equation}
+ \sum_i w_i(Nu)_i^2\le c^{-2}\sum_i w_i u_i^2 ,
+ \qquad
+ \sum_i w_i d_i^2\le E ,
+ \label{eq:weights}
+\end{equation}
+where for zero entries in the construction we allow a
+limit in the second estimate. Here is the precise argument.
+Start with positive $d$ and strictly positive matrix entries,
+or regularize both by adding a positive scalar to every
+entry in fixed finite volume while keeping $c\norm N<1$.
+Let $v=(I-cN)^{-1}d$. Set $z_C=v_C$ and solve
+$z_S=(cNz)_S$ using a convergent geometric series.
+Then $0<z\le v$ since $v_S-(cNv)_S=d_S\ge0$.
+Put $w_i=z_i/v_i$. Cauchy--Schwarz gives
+\[
+ \sum_i w_i(Nu)_i^2
+ \le \sum_i w_i(Nv)_i\sum_j N_{ij}u_j^2/v_j
+ \le c^{-1}\sum_j(Nz)_j u_j^2/v_j
+ \le c^{-2}\sum_j w_j u_j^2,
+\]
+using symmetry. Also
+\[
+ \sum_i w_i d_i^2\le z^T d
+ = ((I-cN)z)^T v\le \sum_{i\in C} v_i^2 .
+\]
+For a regularization use these bounds on the original
+nonnegative coefficients (with $|u|$ in the intermediate
+step) and the regularized $E$ on the right. Let the
+regularization go to zero only after the final trace
+inequality.
+
+\subsection{The comparison path}
+Vectorize physical operators as vectors in a tensor product
+of local Hilbert--Schmidt spaces. Write $\Lop_P,\Rop_P$
+for left and right multiplication by $P$, respectively.
+In this vector space set
+\[
+ M_x=\Lop_{\sigma^x}\Rop_{\rho^{1-x}},\qquad
+ H=\Lop_{\log\sigma}-\Rop_{\log\rho}.
+\]
+Thus $M_x'=M_xH=HM_x$. The logarithm of $M_x$ satisfies
+Lemma~\ref{lem:gap} with strength at most $g_*$, since the
+two sets of terms carry coefficients $x$ and $1-x$.
+The same is true after adjoining auxiliary systems with
+identity action. We abbreviate $\norm\cdot_{M_x}$ by
+$\norm\cdot_x$.
+
+For each $i\in S$ attach a two-level system with projection
+$N_i$ onto level one. On the physical operator space let
+$P_i=1-\E_i$, where $\E_i$ traces out spin $i$
+and reinserts its normalized identity. Fix $0<\gamma<1/2$
+to be chosen shortly, and put
+\[
+ \lambda_i=w_i(1-\gamma x^2),\qquad
+ a(x)=\frac{-2\gamma x}{1-\gamma x^2}.
+\]
+For $Y$ on $S$ identify $Y$ with $Y\otimes I_C$ in the
+full operator space and define
+\[
+ (J_xY)_U=\left(\prod_{i\in U}\sqrt{\lambda_i}\,P_i\right)Y,
+       \qquad U\subseteq S .
+\]
+The index $U$ lists the auxiliaries at level one.
+Equivalently this is the product of the local embeddings
+$y\mapsto(y,\sqrt{\lambda_i}P_i y)$ and identity insertion
+on $C$. Write
+\[
+ G=J_x^\dagger M_x J_x,\qquad D_x=H+a(x)\sum_{i\in S}N_i .
+\]
+Dagger here denotes the ordinary Hilbert--Schmidt adjoint.
+Because the auxiliary projections commute with $M_x,H$,
+\[
+ G'=J_x^\dagger M_x D_x J_x,\qquad
+ G''=J_x^\dagger M_x\big(D_x^2+a'(x)\textstyle\sum_i N_i\big)J_x .
+\]
+For $\xi=J_xY$, subtracting the projection onto the range
+of $J_x$ in the $M_x$ metric gives the exact identity
+\begin{equation}
+ \ip{Y}{(G''-G'G^{-1}G')Y}
+ =\dist_x(D_x\xi,\Ran J_x)^2+
+       a'(x)\sum_{i\in S}\norm{N_i\xi}_x^2 .
+ \label{eq:identity}
+\end{equation}
+
+\subsection{Bounding the distance}
+The range of $J_x$ is an intersection of local kernels.
+On $C$ take $T_i=P_i$. On $S$ take the ordinary orthogonal
+projection $T_i$ onto the complement of the graph of
+$\sqrt{\lambda_i}P_i$ in the two local components.
+For an arbitrary vector $\eta$,
+\[
+ \norm{T_i\eta}_x\le C_k
+     \norm{\eta_1-\sqrt{\lambda_i}P_i\eta_0}_x,\qquad i\in S.
+\]
+Indeed subtract a graph vector with the same first component,
+then use the induced norm estimate in Lemma~\ref{lem:gap}.
+The subscripts $0,1$ fix this auxiliary alone. Let
+$u_i=\norm{P_i\xi}_x$ and $n_i=\norm{N_i\xi}_x$ for
+$i\in S$, and set $u_i=n_i=0$ on $C$.
+Because $P_i$ is idempotent and the two components are
+orthogonal also for $M_x$,
+\[
+ n_i^2=\lambda_i\norm{P_i\xi_0}_x^2
+       =\frac{\lambda_i}{1+\lambda_i}u_i^2.
+\]
+For $\eta=D_x\xi$ the graph difference above is exactly
+$\sqrt{\lambda_i}([H,P_i]\xi_0+a P_i\xi_0)$.
+
+To estimate it, expand $H$ into the commutators
+$\Lop_{J_X}-\Rop_{J_X}$, the terms $\Rop_{J_X-K_X}$
+and a scalar. The former annihilate the local identity
+on $X$. Subtracting $\prod_{j\in X}\E_j$ and telescoping
+with the induced norm estimate gives, for $i\in X$,
+\begin{align*}
+ \norm{(\Lop_{J_X}-\Rop_{J_X})\zeta}_x
+ &\le C_k h_X\sum_{j\in X}\norm{P_j\zeta}_x,\\
+ \norm{[\Lop_{J_X}-\Rop_{J_X},P_i]\zeta}_x
+ &\le C_k h_X\sum_{j\in X}\norm{P_j\zeta}_x .
+\end{align*}
+For the second line use the operator norm on $P_i\zeta$
+in one term and the first line in the other. The difference
+terms cost at most $C_k\norm{J_X-K_X}\norm\zeta_x$.
+Only terms incident on $i$ contribute to $[H,P_i]$.
+For $i\in C$ use $P_i D_x\xi=[P_i,H]\xi$ directly.
+It follows at all sites that
+\[
+ \norm{T_i D_x\xi}_x
+ \le C_k\left\{|a|n_i+
+       \sqrt{w_i}\big((Nu)_i+d_i\norm\xi_x\big)\right\}.
+\]
+Applying Lemma~\ref{lem:gap} and~\eqref{eq:weights}, and
+using $w_i u_i^2\le4 n_i^2$ on $S$, yields
+\[
+ \dist_x(D_x\xi,\Ran J_x)^2
+ \le C_k(a^2+c^{-2})\sum_{i\in S}n_i^2+
+                         C_k E\norm\xi_x^2.
+\]
+These constants are independent of $c$ and $\gamma$.
+Since $|a|\le4\gamma$ and $a'\le-2\gamma$, choose $\gamma$
+small, then $c$ large, and finally $b$ small. By
+\eqref{eq:identity},
+$G''-G'G^{-1}G'\le K_0 E G$.
+
+\subsection{Endpoints}
+The path $G_+(x)=\ee^{K_0 E x(1-x)}G(x)$ now satisfies
+the curvature inequality of Lemma~\ref{lem:geodesic}
+by direct differentiation. The empty auxiliary component
+shows that its endpoints dominate $\Rop_{\rho_S}$ and
+$\Lop_{\sigma_S}$ respectively. These commute, so
+\[
+ G_+(x)\ge\Lop_{\sigma_S^x}\Rop_{\rho_S^{1-x}} .
+\]
+Evaluate on the identity. Only the empty component survives,
+giving~\eqref{eq:petz}. Remove any regularization. Equality
+at zero and the right derivative give~\eqref{eq:dpi} by
+data processing and differentiation of the two traces.
+This completes the proof of Theorem~\ref{thm:loss}.

@@ -1,0 +1,186 @@
+\section{A separately concave function for the sign rule}
+We now assume only diagonal real quotients in fixed local bases
+satisfying \eqref{ax:eq:chsh}. The local input basis on flag zero
+can differ from that on flag one as long as the sign rule holds.
+The proof works for arbitrary magnitudes of the eigenvalues and
+arbitrary positive filters $G_i$ at success.
+
+\subsection{Four local coordinates}
+For one local effect, omitting its site index, put
+\[
+ d_j^*=\sqrt{G_{jj}G'_{jj}},\qquad
+ p_{jk}=d_j^*+k\Re X_{jj},\qquad j,k=\pm1 .
+\]
+These four coordinates are nonnegative by the principal minors
+and concave by the geometric mean. First work on the full
+nonnegative orthant of $p$. Set
+\[
+ m=(p_{++}+p_{+-})/2,\quad n=(p_{-+}+p_{--})/2,\qquad
+ u=(p_{++}-p_{+-})/(2m),\quad v=(p_{-+}-p_{--})/(2n),
+\]
+using zero for undetermined ratios. At the root $m=n=1$ and
+$u=v=0$. On a counted answer $m=m_{i,+}$, $n=m_{i,-}$,
+$u=s_i$, $v=s_i(-1)^{t_i}$.
+
+\begin{lemma}\label{ax:lem:criterion}
+Let $e(u,v)=\sqrt{1-u^2}\sqrt{1-v^2}$ and
+\[
+ q(u,v)=\sum_{\epsilon,\eta=\pm1}
+ a_{\epsilon\eta}(1+\epsilon u)(1+\eta v)+K e(u,v).
+\]
+If $a_{\epsilon\eta}\ge0$ and
+\begin{equation}\label{ax:eq:criterion}
+ K\ge2\left|\sqrt{a_{++}a_{--}}-\sqrt{a_{+-}a_{-+}}\right|,
+\end{equation}
+then $\sqrt{mn\,q(u,v)}$ is concave in the four entries of $p$.
+Use zero on faces where $mn=0$.
+\end{lemma}
+\begin{proof}
+Except in the identically zero case, $q>0$ in the interior. Set
+$f=(\log q)/2$. Along a line let $c,d$ be the relative derivatives
+of $m,n$ and $a,b$ the derivatives of $u,v$. Their second derivatives
+for the ratios are $-2ca,-2db$. The second derivative of the
+claimed function divided by its value is
+\[
+ D^2 f[(a,b),(a,b)]-\tfrac12(c^2+d^2)-2ca f_u-2db f_v+
+ ((c+d)/2+a f_u+b f_v)^2 .
+\]
+Its maximum over $c,d$ is
+$D^2 f[(a,b),(a,b)]+2a^2 f_u^2+2b^2 f_v^2$ by completing the square.
+Thus it suffices that $q_{uu},q_{vv}\le0$ and
+\[
+ |q_{uv}-q_u q_v/q|\le\sqrt{q_{uu}q_{vv}}=K/e(u,v).
+\]
+Set $u=\tanh x$, $v=\tanh y$,
+$L=a_{++}\mathrm e^{x+y}+a_{--}\mathrm e^{-x-y}$,
+$R=a_{+-}\mathrm e^{x-y}+a_{-+}\mathrm e^{-x+y}$.
+Then $q\cosh x\cosh y=L+R+K$. The last inequality becomes
+\[
+ |4(a_{++}a_{--}-a_{+-}a_{-+})+K(L-R)|\le K(L+R+K).
+\]
+Use $L\ge2\sqrt{a_{++}a_{--}}$ and
+$R\ge2\sqrt{a_{+-}a_{-+}}$ together with \eqref{ax:eq:criterion}.
+Continuity extends the claim to the boundary.
+\end{proof}
+
+\subsection{A two-site estimate}
+For any $u,v\in[-1,1]$ write
+\[
+ x=(u+v)/2,\quad y=(u-v)/2,\quad z=uv,\quad
+ l=1-e(u,v),\qquad a=(l+z)/2,\quad b=(l-z)/2 .
+\]
+Then $a,b\ge0$, $a+b\le1$, $x^2=a(1-b)$ and $y^2=b(1-a)$.
+For sites 2 and 4 put
+\[
+ r=l_2 l_4,\qquad d=z_2 z_4,\qquad
+ w_\pm=x_2 x_4\pm y_2 y_4,\qquad
+ \Delta_\pm=\sqrt{(1+d)^2-4w_\pm^2}.
+\]
+We shall use
+\begin{equation}\label{ax:eq:interval}
+ (1+d-2r)_+\le\Delta_\pm\le1-|d|.
+\end{equation}
+For the plus sign put $U=u_2u_4$, $V=v_2v_4$. For the minus
+sign put $U=u_2v_4$, $V=v_2u_4$. Thus $UV=d$, $2w_\pm=U+V$
+and $\Delta_\pm=e(U,V)$. The upper bound follows by Cauchy--Schwarz.
+The lower bound amounts to
+\begin{equation}\label{ax:eq:pair}
+ a(uu',vv')\le l(u,v)l(u',v').
+\end{equation}
+It suffices to use nonnegative arguments since replacing them
+by moduli can only increase the left side.
+
+For $0<u,v<1$, $a(u,v)=\sin^2((\arcsin u+\arcsin v)/2)$.
+The function $\log a(\mathrm e^s,\mathrm e^t)$ is convex for
+$s,t<0$. Indeed put $\theta=\arcsin \mathrm e^s$,
+$\eta=\arcsin\mathrm e^t$, $\phi=(\theta+\eta)/2$ and
+$w=(\tan\theta,\tan\eta)^\top$. Its Hessian is
+\[
+ \cot\phi\,\diag(\tan\theta\sec^2\theta,\tan\eta\sec^2\eta)
+   -\tfrac12\csc^2\phi\,ww^\top .
+\]
+The rank-one subtraction is positive semidefinite precisely when
+$\sin(\theta+\eta)\ge\sin\theta\cos\theta+\sin\eta\cos\eta$.
+The right side equals the left side times $\cos(\theta-\eta)$.
+Apply convexity at the midpoint of $(2\log u,2\log v)$ and
+$(2\log u',2\log v')$. It remains to show
+$a(u^2,v^2)\le l(u,v)^2$. With $A=\sqrt{1-u^2}$,
+$B=\sqrt{1-v^2}$ and $M=AB$, expansion gives
+\[
+ 2(l(u,v)^2-a(u^2,v^2))
+ =(A-B)^2\left(1-\frac{2M}{2-M+\sqrt{(2-A^2)(2-B^2)}}\right)\ge0.
+\]
+The square root is at least one and $M\le1$.
+This proves \eqref{ax:eq:pair} by continuity, hence \eqref{ax:eq:interval}.
+
+\subsection{The four-site function}
+Define
+\begin{align*}
+ Q={}&1-\tfrac12 l_1 l_2 l_3 l_4
+       +\tfrac12(z_1z_3 l_2l_4+z_2z_4 l_1l_3+z_1z_2z_3z_4)\\
+     &-2\big[x_1x_3(x_2x_4+y_2y_4)+y_1y_3(x_2x_4-y_2y_4)\big],\\
+ F={}&\sqrt Q\,\prod_i\sqrt{m_i n_i}.
+\end{align*}
+At the root $F=1$. On every counted answer the first line in $Q$
+sums to two and the second contributes two by \eqref{ax:eq:chsh}.
+Thus $F\ge4h$ by \eqref{ax:eq:had}.
+
+We prove $Q\ge0$ and separate concavity of $F$. Fix sites 2, 3, 4
+and write $a=a_3,b=b_3,L=a+b$. With the notation of
+\eqref{ax:eq:interval} set
+\[
+ K=L(r-d)/2,\qquad C_0=1-K,\qquad D_0=(a-b)(r+d)/2 .
+\]
+As a function of site 1,
+\[
+ Q=C_0+D_0 z_1-2x_1 x_3 w_+-2y_1 y_3 w_-+K e(u_1,v_1).
+\]
+The four corner values, four times the coefficients of
+Lemma~\ref{ax:lem:criterion}, are
+$C_0+D_0\pm2x_3 w_+$ and $C_0-D_0\pm2y_3 w_-$.
+The respective means are $1+a d-b r$ and $1+b d-a r$.
+The first is bounded below by
+\[
+ 1-a-b+a(1+d)\ge(1+d)(1-b+a)/2
+ \ge(1+d)\sqrt{a(1-b)}.
+\]
+Use $1+d\le2$ and $a+b\le1$. Since $2|w_+|\le1+d$, the first
+two corners are nonnegative. Interchange $a,b$ for the other two.
+It remains by \eqref{ax:eq:criterion} to show $|S_+-S_-|\le2K$,
+where the nonnegative square roots are defined by
+\[
+ S_+^2=(1+ad-br)^2-4a(1-b)w_+^2,\qquad
+ S_-^2=(1+bd-ar)^2-4b(1-a)w_-^2 .
+\]
+Put $Z=1-Lr$, $E=r-d\ge0$, $\delta=4ab\max(d,0)(1-r)$.
+We have
+\begin{equation}\label{ax:eq:box}
+ (Z-aE)_+^2+\delta\ \le S_+^2\le\ (Z+aE)^2+\delta .
+\end{equation}
+For the upper bound expand
+\[
+ S_+^2=(Z+aE)^2+4ab d(1-r)-4a(1-b)(w_+^2-d)
+\]
+and use $w_+^2-d\ge0$. For the lower bound put
+$s=1-a-b$ and $\Delta=\Delta_+$. Then
+\[
+ S_+^2-[s+a\Delta+b(1-r)]^2
+ =as\big[(1-\Delta)^2-d^2\big]+2ab(1-r)(1+d-\Delta).
+\]
+By \eqref{ax:eq:interval} the first term is nonnegative and the second
+is at least $\delta$. The bracket on the left is nonnegative
+and at least $Z-aE$, also by \eqref{ax:eq:interval}.
+This proves \eqref{ax:eq:box}. The same interval with $b$ in place of
+$a$ holds for $S_-$. The map $t\mapsto\sqrt{t^2+\delta}$ is
+increasing and 1-Lipschitz for $t\ge0$. Thus
+$|S_+-S_-|\le(a+b)E=2K$. This proves concavity in site 1,
+and the symmetries of the expression give all sites.
+
+Finally $F$ is nonnegative and separately concave on the full
+orthants of local coordinates. It is therefore nondecreasing in
+each individual entry, since a negative secant slope would force
+negative values along the extended ray. Composition with the
+concave coordinates $p_{jk}$ preserves separate concavity.
+If some $m_i n_i=0$ set $F=0$. The boundedness of $Q$ on its
+parameter box gives continuity at those faces. The effect argument
+of Section~\ref{ax:sec:setup} now completes the upper bound.

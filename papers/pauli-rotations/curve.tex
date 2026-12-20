@@ -1,0 +1,125 @@
+\section{Optimal costs at every diamond tolerance}\label{sec:curve}
+Let $\Eps\ge0$ be the allowed diamond norm of $\Mfour-\Haar$,
+and put $\delta=5\Eps/2$. Let $K_\lambda(\delta)$ be the minimum
+mean cost in the model specified by $\lambda$ as above.
+
+\begin{theorem}\label{thm:curve}
+For $0\le\delta\le45/224$,
+\begin{equation}\label{eq:head}
+ K_\lambda(\delta)
+ =5-\frac{45/28+4(3+\lambda)\delta}{5+\lambda}.
+\end{equation}
+For $\delta\ge45/224$ both models give
+\begin{equation}\label{eq:tail}
+\begin{split}
+ K_\lambda(\delta)=\max\Big\{&
+ \frac{131}{28}-\frac{12}{5}\delta,\quad
+ \frac{851}{189}-\frac{16}{9}\delta,\quad
+ \frac{405}{91}-\frac{64}{39}\delta,\\
+ &\frac{117}{28}-\frac43\delta,\quad
+ \frac{15}4-\delta,\quad\frac{15}7-\frac12\delta,\quad0\Big\}.
+\end{split}
+\end{equation}
+The minimum worst-case cost is $\lceil K_\lambda(\delta)\rceil$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:diamond} gives $\bar J\le-2/7+\delta$ and
+$\bar S\le9/4+\delta$. Therefore
+$\bar C+\lambda\bar S\le59/14+9\lambda/4+(3+\lambda)\delta$.
+Combining with \eqref{eq:bound} proves the lower bound
+\eqref{eq:head}. For equality keep the angles of
+Table~\ref{tab:angles} and replace its $p,q$ by
+\[
+ p_\delta=\frac{45/28+4(3+\lambda)\delta}{5+\lambda},\qquad
+ q_\delta=\frac{p_\delta-4\delta}{9-4s(t)} .
+\]
+The weights vary linearly from the exact design to
+$(p_\delta,1-p_\delta-q_\delta,q_\delta)=(45/56,11/56,0)$.
+They give $\bar S=9/4+\delta$, and equality in \eqref{eq:bound}
+then gives $\bar J=-2/7+\delta$.
+
+The next six circuit inequalities suffice for the remaining part.
+\begin{align}
+ C&\ge81/16+(4-k)a
+ &&(a=5/4,\ 27/16),\label{eq:Ct}\\
+ C+S&\ge10+(3-k)a
+ &&(a=39/16,\ 3),\label{eq:CSt}\\
+ S&\ge6-k,\qquad J\ge4-2k .\label{eq:SJ}
+\end{align}
+For $k\ge7$ the first four follow from $C\ge2$ and $S\ge1$.
+For $k\le6$ use the same coverage as above, now including the
+three special words. For $C$ alone eliminate the $A$ columns in
+$Xz=b$ by integer row operations and discard the pivot equations.
+For $C+S$ retain both sets of variables. In either case
+orthogonalize the remaining equation rows and apply the identical
+operations to their right sides. For orthogonal equations
+$u_i\cdot z=v_i$, Bessel's inequality gives
+$\norm z^2\ge\sum_i v_i^2/\norm{u_i}^2$, using nonzero rows only.
+Thus one plus this sum is a lower bound on the appropriate
+objective. The program \texttt{facets.py} verifies both thresholds,
+clearing denominators at each operation. It may stop as soon as
+a partial sum suffices.
+
+To prove the bound on $S$, each rotation of two rows $a,b$ of
+$U_6$ changes the sum of fourth powers by at most
+$\frac12\sum_j ((U_6)_{aj}^2+(U_6)_{bj}^2)^2\le1$.
+The summands before squaring are at most one and sum to two.
+Initially $S=6$. For the $J$ bound, $J=a_4-1\ge-1$ in the notation
+of Section~\ref{sec:twirl}, enough for $k\ge3$.
+For two distinct edges put $u=2\cos^2\theta_1\sin^2\theta_1$,
+$v=2\cos^2\theta_2\sin^2\theta_2$. Forest propagation gives
+\[
+ C=16-8(u+v)+4uv,\qquad S=6-2(u+v)+d uv ,
+\]
+where $d$ is one for incident edges and zero for disjoint edges.
+Indeed the Gram matrix of the single update on subsets is
+$I-u(I-\Pi)$ with $\Pi$ its permutation matrix. In tracing the
+product of two such Gram matrices, the cross coefficient is
+the size of the intersection of their moved sets: on this
+intersection the two transpositions have distinct images.
+There are four common moved pairs and $d$ common moved singletons.
+Thus $J=4-4(u+v)+(4-2d)uv\ge0$ because $u,v\le1/2$.
+Shorter words follow by setting one or both parameters to zero.
+Repeated identical edges reduce to one. This proves \eqref{eq:SJ}.
+Taking expectations in \eqref{eq:Ct}--\eqref{eq:SJ} now gives the
+six nonconstant lower bounds in \eqref{eq:tail}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+$\delta$ & Words & Probability of first & Mean cost\\
+\midrule
+$45/224$ & $B,A$ & $11/56$ & $235/56$\\
+$95/336$ & $A,E$ & $94/105$ & $4$\\
+$8/21$ & $A,G$ & $52/63$ & $241/63$\\
+$99/112$ & $G,H$ & $15/28$ & $3$\\
+$9/7$ & $H,I$ & $13/28$ & $69/28$\\
+$45/14$ & $L,O$ & $15/28$ & $15/28$\\
+$30/7$ & $O,O$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\caption{Optimal mixtures at the changes of slope, with all angles
+$\pi/4$ and uniform Clifford averages at both ends.}\label{tab:tail}
+\end{table}
+For upper bounds use $A,B$ from \eqref{eq:words} and
+\[
+ E=(01,02,03,14),\quad G=(01,02,34),\quad H=(01,23,45),
+ \quad I=(01,23),\quad L=(01),\quad O=().
+\]
+All are forests. Subset propagation verifies that each row of
+Table~\ref{tab:tail} meets both moment tolerances and attains
+the adjacent linear lower bounds. The program \texttt{vertices.py}
+checks these rational identities. Mixing successive rows
+interpolates costs and remains feasible by convexity.
+The empty middle word suffices thereafter.
+
+Finally the mean is a lower bound on the worst-case cost.
+At $\delta=95/336$ and $99/112$ the table gives circuits of
+length exactly four and three respectively. At $\delta=7/4$
+word $I$ alone gives $(J,S)=(1,4)$, and at $\delta=11/4$ word
+$L$ gives $(2,5)$. Word $O$ works at $30/7$.
+These are the first points at which the mean reaches the
+corresponding integers. Retaining each construction until the next
+threshold proves the ceiling formula.
+\end{proof}

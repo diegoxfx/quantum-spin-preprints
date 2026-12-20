@@ -1,0 +1,149 @@
+\section{A bound by radial polynomials and splines}\label{sec:spline}
+For the real two-matrix game we prove
+\[
+ \game\le \frac{1034480380415}{750000375001}<1.379307 .
+\]
+We work in the real basis, so the two Bloch vectors are planar.
+The files \texttt{a8.txt}, \texttt{verify.py} and \texttt{verify.cpp}
+suffice to check the certificate.
+
+\subsection{The function}
+Set $X=\Tr U$, $Y=\Tr V$, $s=X/(X+Y)$, and write
+$U=X(I+P\cdot\sigma)/2$ and $V=Y(I+Q\cdot\sigma)/2$, with
+$\sigma=(\sigma_z,\sigma_x)$. Set $p=|P|$, $q=|Q|$, and let
+$\theta$ be the angle of $P$ relative to $Q$.
+Let $B_k$ be the normalized cubic B-splines with knots
+$0,1/12,\ldots,11/12,1$, repeating the endpoints to multiplicity
+four, indexed by $0\le k\le14$. For $0\le m\le 2$ write
+$h=\lfloor(8-m)/2\rfloor$ and define
+\[
+ R_{mi}(p)=p^m\binom hi p^{2i}(1-p^2)^{h-i}
+ \qquad (0\le i\le h).
+\]
+The fifteen rows following the header in \texttt{a8.txt} give
+$c_{kmij}$ in units of $10^{-12}$, ordered by $k$ and then
+lexicographically by $(m,i,j)$ with $0\le i,j\le h$.
+Use
+\[
+ G=\sum_{kmij}c_{kmij}B_k(s)R_{mi}(p)R_{mj}(q)\cos(m\theta),
+ \qquad \mathcal B(U,V)=(X+Y)G .
+\]
+The angular factors cause no singularities, since
+$(pq)^m\cos(m\theta)$ is polynomial in the planar vectors.
+The data obey $c_{kmij}=c_{14-k,mji}$. At $k=0$ the coefficients
+vanish for $m>0$ and are independent of $i$ for $m=0$.
+Thus $G(0,P,Q)$ is independent of $P$, and symmetry gives the
+other endpoint. The function extends continuously to zero matrices,
+with $\mathcal B(0,0)=0$. Evaluation gives
+\begin{align*}
+ 4G(1/2,0,0)&=206896076083/150000000000,\\
+ 2G(1/2,e,e)&=750000375001/750000000000,\qquad
+ G(0,0,e)=1/2000000
+\end{align*}
+for every unit $e$. Here we write $G$ as a function of the two
+vectors where convenient.
+
+\subsection{Reduction to a Hessian}
+Fix $Q$. It suffices to prove concavity in $(s,Z)$ with $Z=sP$,
+on $0\le s\le1$, $|Z|\le s$. Indeed, for fixed $V$ this gives
+concavity of $\mathcal B$ by taking the perspective, since
+$(X+Y)(s,Z)$ and $X+Y$ are affine in $U$. Symmetry treats $V$.
+At $s=1$ concavity extends the positive boundary value from $|P|=1$
+to the disk. By symmetry the same holds at $s=0$. Every other
+point is on a segment between these two faces, giving nonnegativity.
+A nonnegative separately concave function on the whole cone is
+increasing in each variable, since a negative secant slope on any
+positive ray contradicts nonnegativity. The three evaluations
+give the claimed bound after division by $2G(1/2,e,e)$, by conditional Jensen and
+decreasing both matrices at collection to the common $tP_\zeta$.
+
+Along an affine line with increments $\delta s=sa$ and
+$\delta Z=s(aP+b)$, the first and second derivatives of $P$
+are $b$ and $-2ab$. In the radial and tangential frame for $b$
+the Hessian form has entries in upper triangular order
+\[
+ s^2G_{ss},\
+ (s\partial_s-1)G_p,\
+ (s\partial_s-1)G_\theta/p,\
+ G_{pp},\
+ G_{p\theta}/p-G_\theta/p^2,\
+ G_p/p+G_{\theta\theta}/p^2.
+\]
+It suffices to check $p,q>0$ and $0\le\theta\le\pi$ by continuity
+and reflection. The lower block is the ordinary Cartesian Hessian
+written in polar form. Its factors on a monomial $p^z\cos(m\theta)$,
+after removing $p^{z-2}$, are $z(z-1)\cos(m\theta)$,
+$m(1-z)\sin(m\theta)$ and $(z-m^2)\cos(m\theta)$.
+Terms of negative degree vanish. The entry involving $G_\theta/p$
+uses $-m\sin(m\theta)$.
+
+\subsection{Finite check}
+Divide all six entries by $s$ on $0<s\le 1/12$. This removes
+a common zero. In entries with angular or radial derivatives the
+$k=0$ spline can be dropped since its coefficient is independent
+of $P$, and all other splines vanish at zero. The first row then
+vanishes at $s=0$, since $sB_k'-B_k$ vanishes to second order
+for $k>0$. On each angular half use either $\theta=2\arctan t$
+or $\theta=\pi-2\arctan t$ with $0\le t\le1$ and multiply by
+$(1+t^2)^2$. The cosine and sine factors on the first half become
+the real and imaginary parts of
+$(1+it)^{2m}(1+t^2)^{2-m}$, with signs $(-1)^m$ and
+$(-1)^{m+1}$ on the second half.
+
+Take entrywise tensor Bernstein coefficients of degrees
+$(3,8,8,4)$ in $(s,p,q,t)$ on the equal subdivisions
+$(84,6,6,8)$ of their unit intervals. At each angular index divide
+the entire matrix coefficient by the corresponding strictly positive
+Bernstein coefficient of $(1+t^2)^2$. This last rescaling preserves
+its sign. It suffices to check that every resulting matrix is
+negative semidefinite by nonnegativity of Bernstein basis functions.
+Adjacent intervals share an endpoint, with positive proportionality
+at the first spline knot because of the division by $s$. Thus
+there are $253\cdot49^2\cdot66=40091898$ matrices, counting both
+copies of the angular midpoint. The script computes all one-variable
+coefficients by exact interpolation at $(2j+1)/(2d+2)$ inside each
+interval of degree $d$, using the B-spline recursion for the first
+coordinate. This is exact by the degree bounds.
+
+Each entry is a sum of $57$ products $DPRT$ in the four variables,
+where $D$ includes summation over the spline index and $T$ includes
+the angular rescaling. The script verifies absolute bounds
+$(128,128,1,2)$ on their respective factors. Quantize each towards
+zero in units of $2^{-39}$, then quantize the product $PRT$ to
+the same precision. Multiply by the quantized $D$, sum over the
+57 modes exactly and truncate the result towards zero in units
+of $2^{-30}$. For each of the 57 modes $\nu$ and each entry
+let $d_\nu,p_\nu,r_\nu,t_\nu$ be the maximum absolute values
+of its respective factors over the one-variable coefficient lists.
+The entry error in the last units is less than
+\[
+ E=1+\frac1{512}\sum_\nu
+ (p_\nu r_\nu t_\nu+d_\nu r_\nu t_\nu+d_\nu p_\nu t_\nu+
+ d_\nu p_\nu r_\nu+d_\nu).
+\]
+Indeed, change the four factors one by one, using that truncation
+does not increase their moduli, and include one further truncation
+for $PRT$. The script checks $3E<1024$ for each entry by rational
+arithmetic. The verifier
+negates the rounded matrix and subtracts $1024$ from each diagonal
+in integer units. Positive leading principal minors suffice by
+the row-sum error bound. At $s=0$ the identically zero first row
+and column are omitted.
+
+The factor integers fit in signed 64 bits. Before truncation the
+three-factor product has absolute value at most $2^{125}$.
+After truncation it fits in signed 64 bits, and the sum of products
+with the first factor is bounded by $57\cdot32768\cdot2^{78}$.
+The kernel checks the final entries are bounded by $256\cdot2^{30}$
+before testing minors, so the shifted entries have modulus below
+$2^{39}$ and all determinant arithmetic fits in signed 128 bits.
+The checks pass on every coefficient matrix.
+
+The same bound holds on the full complex Hermitian cones.
+For fixed $Q$ choose the first axis along $Q$, arbitrarily
+when $Q=0$. The planar function of $(s,Z_1,r)$ is concave
+and even in the signed transverse coordinate $r$, hence
+nonincreasing for $r\ge0$. Replacing $r$ by the Euclidean norm
+of the remaining coordinates preserves concavity by the triangle
+inequality. This gives exactly the same angular formula in three
+Bloch dimensions. Symmetry supplies the other concavity.

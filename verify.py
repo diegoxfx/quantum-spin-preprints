@@ -3,6 +3,7 @@ import argparse
 from hashlib import sha256
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -28,8 +29,8 @@ def run(args, cwd, env):
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("--hashes", action="store_true", help="verify the release manifest")
-    arg.add_argument("--python", action="store_true", help="run all Python checks for selected papers")
-    arg.add_argument("--cpp", action="store_true", help="compile and run the C++17 checks")
+    arg.add_argument("--python", action="store_true", help="run the standalone Python checks for selected papers")
+    arg.add_argument("--cpp", action="store_true", help="run C++17 checks, including the mixed Python/C++ certificate")
     arg.add_argument("--all", action="store_true", help="hashes, Python and C++ (offline)")
     arg.add_argument("--paper", action="append", choices=sorted(p.name for p in PAPERS.iterdir() if p.is_dir()),
                      help="limit Python and C++ checks to this paper (repeatable)")
@@ -49,18 +50,33 @@ def main():
     for path in sorted(PAPERS.rglob("*")):
         if a.paper and path.relative_to(PAPERS).parts[0] not in a.paper:
             continue
+        paired = path.parent == PAPERS / "antisymmetric-pair"
+        if paired and path.name == "verify.py":
+            continue  # This driver is executed together with its compiled kernel below.
         if path.suffix == ".py" and (a.python or a.all):
             print("Checking", path.relative_to(ROOT), flush=True)
-            run(py + [str(path)], path.parent, env)
+            args = ["triangles.txt"] if paired and path.name == "check_long.py" else []
+            run(py + [str(path)] + args, path.parent, env)
         elif path.suffix == ".cpp" and (a.cpp or a.all):
             print("Checking", path.relative_to(ROOT), flush=True)
             with TemporaryDirectory() as tmp:
                 exe = Path(tmp) / ("check.exe" if os.name == "nt" else "check")
                 cc = ([env["ZIG"], "c++", "-nostdlib++"] if env.get("ZIG")
                       else [env.get("CXX", "c++")])
+                if paired:
+                    exe = Path(tmp) / ("verify.dll" if os.name == "nt" else "verify.so")
+                    cc += ["-shared"]
+                    if os.name != "nt":
+                        cc += ["-fPIC"]
                 run(cc + ["-std=c++17", "-O3", "-ffp-contract=off", "-fno-exceptions",
                           str(path), "-o", str(exe)], tmp, env)
-                run([str(exe)], tmp, env)
+                if paired:
+                    driver = Path(tmp) / "verify.py"
+                    shutil.copyfile(path.with_name("verify.py"), driver)
+                    run(py + [str(driver), str(path.with_name("a8.txt"))], tmp, env)
+                    counts[".py"] += 1
+                else:
+                    run([str(exe)], tmp, env)
         else:
             continue
         counts[path.suffix] += 1

@@ -1,0 +1,115 @@
+\section{Two diagonal pairs on a square}\label{sec:square}
+
+Four sites $A,B,C,D$ can send messages along the sides of the
+cycle in either direction. Each holds a flag and a data system
+of dimension $d=2^m$. Write
+\[
+ Y_m=\Ph_{d,AC}\otimes\Ph_{d,BD}
+ =\frac1d\sum_{i,j=0}^{d-1}\ket{i,j,i,j}.
+\]
+A physical bit sent across two sides is counted twice. There
+is a single budget $B$ on the sum of all bit transmissions plus
+twice the sum of all qubit transmissions. The protocol can choose
+the mix. Write $\mathcal V(\Phi)=\Real\langle v_\Phi,Y_m\rangle$
+for the in-phase component of~\eqref{eq:witness}.
+
+\begin{theorem}\label{thm:square}
+With integer budget $B\ge0$ and public randomness, set
+\[
+ V_B=\min\big\{1,\, 2^{(\lfloor B/2\rfloor-2m)/2}\big\}.
+\]
+Then
+\begin{equation}
+ \sup_\Phi\mathcal V(\Phi)=V_B,\qquad
+ \inf_\Phi\norm{\Phi-\er_{Y_m}}_\diam=1-V_B .
+ \label{eq:square}
+\end{equation}
+Both optima can be attained by the same protocol using only
+classical messages.
+\end{theorem}
+\begin{proof}
+At each public seed consider the cuts $AB\mid CD$ and $AD\mid BC$.
+Each edge crosses exactly one of them. At least one cut therefore
+has weighted traffic at most $\lfloor B/2\rfloor$. Across either
+cut $Y_m$ is maximally entangled of local dimension $d^2$.
+Lemma~\ref{lem:rank} and the support calculation in
+Section~\ref{sec:rate} bound the amplitude by $V_B$. Which cut is
+used can depend on the seed, since the same scalar functional
+is bounded. Average and apply~\eqref{eq:univ}.
+
+For the reverse direction separate $Y_m$ into $2m$ ordinary
+Bell pairs, keeping a common flag at each site. For
+$k=\min(2m,\lfloor B/2\rfloor)$ of these pairs implement the
+two-site reset with one bit per pair as in Lemma~\ref{lem:ach}.
+Relay that bit through a common neighbor at cost two. For the
+other pairs use the zero-message amplitude $\Ph_2/\sqrt2$ from
+\eqref{eq:flat}. The environments and public choices for these
+pair operations can be taken independent. On each fixed string
+of flags the diagonal channels are the required products. The
+all-one versus all-zero cross operator is the tensor product of
+the pair cross operators, so its coefficient is
+$2^{-(2m-k)/2}Y_m$. The flag phase average deletes every
+unwanted block. We have obtained $\er_{V_B Y_m}$, giving the
+asserted error by~\eqref{eq:offdist}.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Budget on the square, $m=1$ & Maximum amplitude & Minimum diamond error\\
+\midrule
+$0$ or $1$ & $1/2$ & $1/2$\\
+$2$ or $3$ & $1/\sqrt2$ & $1-1/\sqrt2$\\
+$4$ or more & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Relation to a conversion problem.}
+A different question is whether a coherent superposition of the
+two nearest-neighbor matchings can be converted with high
+probability into $Y_1$ using unrestricted classical communication.
+Here $Y_1$ specifies the direction whose coherence must be
+retained during reset. We neither prepare it as an output nor
+bound a heralded success probability by~\eqref{eq:square}.
+Allowing unlimited classical messages makes the present
+interference test attainable with unit amplitude.
+
+\subsection{A product-input test of the bound}\label{sec:test}
+
+The scalar in Theorem~\ref{thm:square} can be estimated without
+preparing entangled inputs. Choose $i,j$ uniformly and use data
+labels $x=(i,j,i,j)$. At site $l$ prepare
+\[
+ \frac{\ket{0,0}+\ee^{\mathrm i\theta_l}\ket{1,x_l}}{\sqrt2}
+\]
+with phases independent uniform multiples of $2\pi/3$ modulo
+$2\pi$. Independently at each output choose one of the two
+observables
+\[
+ O+O^\dagger,\qquad -\mathrm i(O-O^\dagger),\qquad
+ O=\ket{0,0}\bra{1,0},
+\]
+with equal probabilities. Outside the indicated two-dimensional
+space the outcome is zero. Multiply the outcome by $1$ for the
+first observable and $\mathrm i$ for the second, obtaining $z_l$.
+The estimator is
+\[
+ Z=16d\,\Real\left(\ee^{-\mathrm i\sum_l\theta_l}
+                     \prod_l z_l\right).
+\]
+Indeed averaging the output choices gives the expectation of
+$O^{\otimes4}$. The phase average on the input isolates
+$\ket{\act,x}\bra{\blank,\zv}/16$. Averaging the labels gives
+$Y_m/d$ on the active side. Thus $\E Z=\mathcal V(\Phi)$ for
+an arbitrary channel, and $|Z|\le16d$. For independent trials
+of a fixed channel the sample mean differs from $\mathcal V$
+by at most $\eta$ except with probability at most $\delta$ if
+\[
+ N\ \ge\ 2(16d)^2\eta^{-2}\ln(2/\delta).
+\]
+This conservative Hoeffding bound assumes calibrated preparations
+and measurements with choices hidden from the tested device
+except through its input. The cost of collecting test data is
+external to the simulated channel. This is a proposed experiment,
+with no claim of experimental implementation.

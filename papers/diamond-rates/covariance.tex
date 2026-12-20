@@ -1,0 +1,171 @@
+\section{Smoothing by optimized random congruences}\label{sec:cov}
+Use the compact product of sections
+$\setK=\prod_i\{X_i\succeq0:\Tr X_i=d_i\}$.
+Take
+\[
+   0<t\le t_0=1/16,\qquad
+   Y_i=X_i+t^2 I,\qquad \alpha=1/8,\qquad \beta=1/16.
+\]
+We will use $\eta\le t^4$. The following construction is independent
+at different parties. Temporarily drop the party index and put
+$r=2d^2$ for a site of dimension $d$. View complex $d$ by $d$
+matrices as the real Euclidean space of dimension $r$, with scalar
+product $\Re\Tr(U^\dagger V)$. Lowercase $u=\vvec U$ denotes a
+matrix in these coordinates. Let $w$ be the first $r$ coordinates
+of a smooth, spherically symmetric probability density supported
+in the unit ball of $\R^{r+1}$. Fix such a density in each size,
+for instance a normalized smooth radial bump. Write
+$\E ww^\top=\nu I$. For a real symmetric matrix $0<\Sigma\le tI$
+set
+\[
+   \vvec Z=\Sigma^{1/2}w,\qquad G=I+Z,\qquad Q=GYG^\dagger .
+\]
+The covariance of the perturbation is $\nu\Sigma$. In particular
+$\norm Z\le\sqrt t$. For Hermitian $K$ define $B_\Sigma$ by
+\[
+    \Tr B_\Sigma K=\tr_{\R}(\Sigma\mathcal R_K)
+          =\nu^{-1}\E\Tr ZKZ^\dagger,\qquad
+    \mathcal R_K(U)=UK .
+\]
+Here $\tr_\R$ is trace on the real matrix space.
+The map $\Sigma\mapsto B_\Sigma$ is positive and linear.
+If $\Sigma=uu^\top$, then $B_\Sigma=U^\dagger U$.
+
+For a sufficiently large fixed $L_0$ define
+\begin{align}
+  P_\Sigma(Y)&=L_0\Tr B_\Sigma Y^\alpha
+                           +t^4\tr_{\R}\Sigma^{-1},\nonumber\\
+  (\Sc A)(X)&=\min_{0<\Sigma_i\le t I}
+        \left\{\E A(Q_1,\ldots,Q_m)
+                  +\sum_i P_{\Sigma_i}(Y_i)\right\} .
+                  \label{eq:S}
+\end{align}
+For fixed $t>0$ the inverse term excludes singular minimizers
+uniformly over $\setK$, since $A$ is bounded on the indicated
+domain. The objective is continuous on every resulting compact
+parameter set. Thus the minimum exists and $\Sc A$ is continuous.
+
+\begin{lemma}[Root and terminal comparisons]\label{lem:root}
+For a fixed choice of $L_0$ depending only on the input sizes,
+\[
+       (\Sc A)(\II)\le V_{b+m}(\II)+Ct^2,\qquad
+       (\Sc A)(X)\ge g(X)-Ct^2\quad(X\in\setK).
+\]
+At any minimizer, $t^4\tr_\R\Sigma_i^{-1}\le C\sqrt t$.
+\end{lemma}
+\begin{proof}
+At the root take $\Sigma_i=t^2 I$. Both penalties at each
+site are $O(t^2)$. By centring and isotropy the mean of $Q_i$
+is $(1+O(t^2))I$. The independent effect lotteries from these
+means can be performed in $m$ steps and followed by a $b$-turn
+protocol. Formally, integrate one coordinate at a time and use
+$A\le V_b$, $C_i V_b\le V_{b+1}$ and the concavity of the
+majorant in that coordinate. The means are interior points, so
+the same Jensen inequality holds for the continuous lotteries.
+Separate homogeneity and boundedness prove the upper bound.
+
+At an arbitrary $X$, choose a maximizing zero-turn map at $Y$.
+Precompose its local CP maps with $\rho\mapsto G_i^\dagger\rho G_i$.
+These maps have precisely the desired local effects $Q_i$.
+Averaging the product cancels the terms linear in each $Z_i$.
+At each site the mean CP map is the old map plus a CP term with
+effect $\E Z_iY_i Z_i^\dagger$. All new terms together have Choi
+trace at most $C\sum_i\Tr B_{\Sigma_i} Y_i$ by the uniform
+trace bounds. This argument works for signed scores. Since
+$Y_i\preceq C Y_i^\alpha$, a choice of $L_0$ independent of $t$
+pays for this change. Now use $A\ge g$ and \eqref{eq:filler}.
+
+Finally, for any of the allowed noises, the amplitude
+$\sqrt{Y_i}G_i^\dagger$ differs from $\sqrt{Y_i}$ by $O(\sqrt t)$.
+Compare the minimizing tuple with $\Sigma_i=t^2I$ using
+Lemma~\ref{lem:game} and nonnegativity of the penalties.
+\end{proof}
+
+\subsection{How much smoothing is present in a direction?}
+Fix a minimizing tuple at $X$. At a given site use an eigenbasis
+of $Y$, with eigenvalues $\lambda_i$. Indices $i,j$ in the
+following lemma are local matrix indices. Let $\Pi$ be the
+spectral projection of $\Sigma$ on eigenvalues at least $t/2$.
+For a matrix $U$ define
+\[
+   \prc(U)=u^\top\Sigma^{-1}u,\qquad
+   B_Y(U)=\sum_{i,j}(\lambda_j^\alpha+
+             \lambda_j/\sqrt{\lambda_i})\,|U_{ij}|^2 .
+\]
+A change of basis acts by a real orthogonal transformation on the
+noise space, with $\Sigma$ and $\Pi$ transformed accordingly.
+
+\begin{lemma}[Directional estimate]\label{lem:precision}
+If $\eta\le t^4$, then
+\begin{align}
+ \prc(U)&\le C\left[t^{-2}\norm U\sqrt{B_Y(U)}
+             +t^{-9/4}\norm U\norm{\Pi u}+\norm U^2\right],
+              \label{eq:prec}\\
+ \norm{\Sigma^{-1}}_{\op}&\le Ct^{-5/2},\qquad
+ \norm{\Pi u}^2\le (2d/t)\Tr B_\Sigma U^\dagger U .
+              \label{eq:cap}
+\end{align}
+\end{lemma}
+\begin{proof}
+By homogeneity take $\norm U=1$. Put $q=\prc(U)\ge1/t$,
+$\delta=1/(16q)$ and $\epsilon=4\delta\norm{\Pi u}^2/t\le1/4$.
+Vary this site's dispersion matrix to
+\[
+          \Sigma_0=(1-\epsilon)\Sigma,\qquad
+          \Sigma'=\Sigma_0+\delta uu^\top .
+\]
+It remains admissible. Indeed
+$\delta uu^\top\preceq2\delta\norm{\Pi u}^2\Pi+
+2\delta(I-\Pi)\preceq tI-\Sigma_0$.
+The shrinkage costs at most $C\epsilon\sqrt t$ in the objective,
+by Lemma~\ref{lem:root} for the inverse term and the common
+amplitude bound for the expectation. The direct penalty decreases.
+The rank-one update then saves at least $ct^4q$ in inverse
+penalty since
+\[
+ \tr_\R(\Sigma_0^{-1}-\Sigma'^{-1})
+     =\frac{\delta\norm{\Sigma_0^{-1}u}^2}
+                 {1+\delta u^\top\Sigma_0^{-1}u}\ge c q .
+\]
+
+Let $\zeta$ be the last coordinate of the spherical draw.
+The new perturbation can be realized as
+$Z_0+\sqrt\delta\,\zeta U$ with $\vvec Z_0=\Sigma_0^{1/2}w$.
+Indeed $\Sigma'^{-1/2}[\Sigma_0^{1/2},\sqrt\delta\,u]$
+has orthonormal rows. Conditional on $w$ and the other noises,
+$\zeta$ is centred, with conditional second moment at most one.
+Putting $G_0=I+Z_0$, $Q_0=G_0YG_0^\dagger$, the conditional
+mean of the new effect is $Q_0+P$ with
+$0\preceq P\preceq\delta UYU^\dagger$.
+For the current party, denoted by $k$, Jensen on $H_k$ and
+\eqref{eq:lip} give the conditional upper bound
+\[
+       \E[A(Q')\mid w,\text{other noises}]
+       \le H_k(Q_0+P)
+       \le A(Q_0)+\eta+C\Tr Q_0^{-1/2}P .
+\]
+Suppressing the passive effects, we use
+\[
+       Q_0^{-1/2}\preceq
+         C G_0^{-\dagger}Y^{-1/2}G_0^{-1}
+                    \preceq C(Y^{-1/2}+I).
+\]
+For the first inequality, the square of the middle matrix without
+the constant dominates $c Q_0^{-1}$, since $G_0^{-1}G_0^{-\dagger}
+\succeq c I$. Take the operator monotone square root.
+For the second use $G_0^{-1}=I+O(\sqrt t)$ in quadratic forms,
+$\norm{Y^{-1/2}}_{\op}\le 1/t$ and the squared triangle inequality.
+The increase, including the direct penalty, is at most
+$\eta+C\delta B_Y(U)$. Minimality implies
+\[
+      c t^4 q\le C\epsilon\sqrt t+\eta+C\delta B_Y(U).
+\]
+Multiply by $q$ and solve this quadratic inequality, using
+$\eta/t^4\le1$, to obtain \eqref{eq:prec}.
+For unit $U$, $B_Y(U)\le C/t$ proves the first part of
+\eqref{eq:cap}. For the second,
+$\norm{\Pi u}^2\le(2/t) u^\top\Sigma u$ and
+$uu^\top\preceq d\,\mathcal R_{U^\dagger U}$ by
+$|\Re\Tr UV^\dagger|^2\le d\,\Tr V U^\dagger U V^\dagger$
+for every matrix $V$.
+\end{proof}

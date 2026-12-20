@@ -1,0 +1,227 @@
+\section{When two axes suffice}\label{sec:pinch}
+In the real basis of Section~\ref{sec:game} write $W$ for the
+expected matrix $tP$ at payment, so $\Tr W$ is the expected
+reward. We call a strategy diagonal if all its matrices are
+diagonal in a common basis and it pays on a coordinate axis.
+Matrix feasibility is covariant under simultaneous congruence
+$M\mapsto LML^\top$ for invertible $L$, since a positive matrix
+of rank at most one retains that property. Its trace may change.
+
+For a fixed horizon we can alternate actors once the first actor
+is known. Merge consecutive moves by the same party up to the first
+switch or stop, retaining the sampled history. Bounded stopping
+of each quadratic form preserves the mean inequality. Pad with
+identities at the end. In particular, at $(I,I)$ symmetry lets
+us take the first actor to be $U$.
+
+\begin{lemma}\label{lem:closed}
+For a prescribed alternating order, feasible triples $(U,V,W)$
+form a closed set. At most seven outcomes per move suffice, or
+five in the diagonal game.
+\end{lemma}
+\begin{proof}
+At depth zero take the convex hull at fixed $(U,V)$ of the closed
+payment condition $0\preceq W\preceq U,V$, $\rank W\le1$.
+At most four points suffice and local boundedness gives a closed
+graph. If $U$ acts first, take at fixed $V$ the convex hull of
+continuation pairs $(U_i,W_i)$ and allow extra positive slack
+in the initial $U$. Finite combinations reduce to seven pairs
+by Carathéodory in dimension six. For any convergent sequence
+of parent triples, pass to subsequences of the weights $p_i$,
+the payments $W_i\preceq V$ and the weighted resources
+$p_iU_i\preceq U$. At positive limiting weights recover $U_i$
+by division and apply induction. Terms of zero limiting weight
+contribute no payment, and their weighted resources can be
+discarded. This proves closedness, including for varying $V$.
+General lotteries give barycenters in these same closed convex
+sets and hence are covered as well. The diagonal pairs have
+dimension four. Since $W\preceq U,V$, the payment fibers are
+compact.
+\end{proof}
+
+\subsection{An exact test for the final two moves}
+\begin{lemma}\label{lem:two}
+From $(U,V)$ in order $V,U$, a matrix $W$ is attainable if and
+only if $0\preceq W\preceq U,V$ and
+\begin{equation}\label{eq:twotest}
+ \det W\le\det(U-W)+\sqrt{\det U\det(V-W)} .
+\end{equation}
+If all three matrices are diagonal, a diagonal strategy suffices.
+\end{lemma}
+\begin{proof}
+The case of singular $U$ follows by paying $W$ directly. Suppose
+$U>0$. Condition on the first move to $V'$ and let $W'$ be
+the conditional mean payment. Then $W'\preceq U$ and
+$\Tr((V'+\eps I)^{-1}W')\le1$ for $\eps>0$ by the rank-one
+bound on each payment. For any $C>0$, factor
+$C^{1/2}(W')^{1/2}$ by inserting
+$(V'+\eps I)^{1/2}(V'+\eps I)^{-1/2}$. Its trace norm is at
+most the product of the two Frobenius norms. Squaring and
+letting $\eps$ decrease to zero gives
+\[
+ \Tr(C(V'-W'))\ge2\sqrt{\det C\det W'}.
+\]
+For $Z'=U^{-1/2}W'U^{-1/2}\preceq I$ we have
+$\sqrt{\det Z'}\ge\Tr Z'-1$ by its two eigenvalues.
+Average and take the infimum over $C>0$ of determinant one,
+using $\inf_C\Tr(CD)=2\sqrt{\det D}$ for $D\succeq0$.
+The result is
+\[
+ \sqrt{\det(V-W)}\ge p\sqrt{\det U},\qquad
+ p=(\Tr(U^{-1}W)-1)_+ .
+\]
+Expansion of $\det(U-W)$ shows equivalence with \eqref{eq:twotest}.
+
+Conversely $T=W-pU\succeq0$ because $p$ is at most the smaller
+eigenvalue of $U^{-1/2}WU^{-1/2}$. For each unit eigenvector $e$
+of $U^{-1/2}TU^{-1/2}$ in an orthonormal eigenbasis, with
+eigenvalue $c$, let $V$ choose $U^{1/2}ee^\top U^{1/2}$ with
+probability $c$ and pay that matrix. Their total probability
+is at most $1-p$. If $p>0$ add, with probability $p$, the
+branch $V'=H=U+(V-W)/p$. The overall mean is then $V$, and
+$\det(H-U)\ge\det U$ is equivalent to $\Tr(H^{-1}U)\le1$.
+Spectrally decompose $H^{-1/2}UH^{-1/2}$ to split $U$ into
+rank-one payments of mean $U$, each at most $H$, in this branch.
+Complete any missing probability with zeros. This achieves $W$.
+Coordinate eigenvectors can be used throughout for diagonal data.
+\end{proof}
+
+\begin{cor}\label{cor:diagtwo}
+For any diagonal starting pair, every attainable two-move payment
+can be replaced by its diagonal in a diagonal strategy.
+In order $V,U$ write $U=(X,Y)>0$ and $V=(u,v)$, identifying
+diagonals with vectors. After dropping the off-diagonal entries
+the payments have exactly the form
+\begin{align}
+ W&=((p+q)X,(p+r)Y),\qquad p,q,r\ge0,\quad p+q+r\le1,\nonumber\\
+ X(q+p/\theta)&\le u,\qquad Y(r+p/(1-\theta))\le v
+                  \qquad(0<\theta<1).\label{eq:theta}
+\end{align}
+For $p=0$ omit the fractions involving $p$.
+\end{cor}
+\begin{proof}
+Deleting off-diagonal entries of $W$ increases $\det W$ and
+$\det(U-W)$ by the same amount, and increases $\det(V-W)$.
+Use Lemma~\ref{lem:two}. For the parametrization, write
+$W=(aX,bY)$, take $p=(a+b-1)_+$ and set $q=a-p$, $r=b-p$.
+The remaining test says $(u-aX)(v-bY)\ge p^2XY$ with both
+factors nonnegative. If $p>0$ choose $\theta$ between
+$pX/(u-qX)$ and $1-pY/(v-rY)$, in increasing order.
+Conversely the first actor chooses
+\[
+           (X,0),\quad(0,Y),\quad(X/\theta,Y/(1-\theta))
+\]
+with probabilities $q,r,p$ and zero otherwise. On the first
+two branches pay the corresponding coordinate. On the last, the
+second actor splits to $(X/\theta,0)$ and $(0,Y/(1-\theta))$
+with weights $\theta,1-\theta$ and pays the selected coordinate.
+This realizes \eqref{eq:theta}. Singular $U$ requires only its
+nonzero axis.
+\end{proof}
+
+\subsection{Three moves from a diagonal pair}
+\begin{lemma}\label{lem:pinch}
+From any diagonal $(U_0,V)$ in order $U,V,U$, the diagonal of
+every attainable expected payment matrix can be reproduced
+by a diagonal strategy.
+\end{lemma}
+\begin{proof}
+If $V$ is singular, $W\preceq V$ can be paid immediately.
+Otherwise compare, for $B$ real diagonal and $C$ positive
+diagonal, the maxima
+\begin{equation}\label{eq:price}
+             \Tr(BW)-\Tr(CU)
+\end{equation}
+over pairs $(U,W)$ satisfying Lemma~\ref{lem:two} for the fixed
+$V$, with and without requiring diagonality.
+Equality suffices by separation. Indeed diagonal resources and
+payments available after mixing such diagonal pairs form a closed
+convex set upward closed in resources by Lemma~\ref{lem:closed}.
+Any separating price must have $C\succeq0$. It suffices to
+test $C>0$ by adding $\eps I$ to $C$, comparing a fixed pair
+with the diagonal supremum, and using monotonicity of that
+supremum in the price. Averaging the comparison over the first
+move then excludes separation of $(U_0,\diag W)$.
+
+Congruence by $C^{1/2}$ reduces to $C=I$ while preserving
+diagonality of $B,V$. A maximum exists since $W\preceq V$
+and large $\Tr U$ can be excluded. Fix $W$ and minimize
+$R=\Tr(U-W)$. For a given spectrum of $A=U-W$ the best orientation
+maximizes $\det(W+A)$, equivalently minimizes $\Tr(WA)$.
+Align the eigenvectors in reverse order, since the trace is
+a convex combination of its values in the two alignments.
+This suffices if $W$ is diagonal. It also handles scalar $V$
+by rotating $W$ to the better of the two alignments with $B$.
+
+Write $V=\diag(u,v)$ with $u\ne v$ and
+\[
+ W=\begin{pmatrix}x&z\\z&y\end{pmatrix},\quad s=x+y,\quad
+ d=\det W,\quad k=d-\det(V-W)=vx+uy-uv,\quad
+ \Delta=\sqrt{s^2-4d}.
+\]
+The objective is $\Tr((B-I)W)-R$. If $k\le0$ take $A=0$
+and delete the off-diagonal entries of $W$, preserving $k$.
+Suppose a maximum requires $z\ne0$, $k>0$. Then $d\ge k>0$,
+$\Delta>0$ and $R>0$. Let $h\in[0,R]$ be the eigenvalue
+difference of $A$. Under the optimal alignment put
+\[
+ b=(R^2-h^2)/4,\quad g=d+b+(sR+\Delta h)/2,\quad
+ F=b+\sqrt{g(d-k)}-d .
+\]
+Condition \eqref{eq:twotest} says $F\ge0$. At the optimum
+$F=0$ by minimality of $R$. If $d=k$, decreasing $|z|$ increases
+$d$ by some small $\delta>0$, making $F>0$ by a gain of order
+$\sqrt\delta$ against a loss $\delta$. We could then decrease
+$R$ by scaling $A$. Thus $d>k$, both $W$ and $V-W$ are positive
+definite and $(s,k,d)$ are free local coordinates since
+$u\ne v$, $z\ne0$. The first objective term is affine in $s,k$.
+
+If $h=R$, with $w=(s-\Delta)/2$, solving $F=0$ gives
+\[
+ R=\frac{wk}{w(s-w)-k},\qquad
+ \partial_w R=\frac{k(w^2-k)}{(w(s-w)-k)^2}.
+\]
+At fixed $s,k$ we can vary $w$ locally within this family, forcing
+$w=\sqrt k$. For all nearby $s,k$ this choice remains feasible
+with $R=k/(s-2\sqrt k)$. Its Hessian determinant in $s,k$ is
+$-(s-\sqrt k)/(s-2\sqrt k)^5<0$. Hence the objective cannot
+have a local maximum, even at a transition to full-rank $A$.
+
+If $h<R$, $h=0$ is impossible since $\partial_h F>0$ there.
+We must have $\partial_h F=\partial_d F=0$ at fixed $s,k,R$,
+since any strict improvement in $F$ allows a decrease of $R$.
+Writing $\rho=\sqrt{g/(d-k)}>1$ gives
+\[
+ h/\Delta=1/(2\rho+1),\qquad (\rho-1)^2=h/\Delta.
+\]
+Thus $\rho=3/2$ and $h=\Delta/4$. Now $F=0$ gives $b=(3k-d)/2$.
+Combining with $g=9(d-k)/4$ gives $(4R+s)^2=36k$ and
+\[
+      R=(6\sqrt k-s)/4,\qquad d=(5k+s\sqrt k)/3 .
+\]
+These formulas maintain feasibility for all nearby $s,k$
+because the remaining inequalities are strict. At fixed $s$
+the cost $R$ is strictly concave in $k$, again excluding a
+maximum of the objective. This proves the comparison.
+\end{proof}
+
+\begin{cor}\label{cor:four}
+From $(I,I)$ the optima through four moves are attainable with
+diagonal strategies in a single fixed basis.
+\end{cor}
+\begin{proof}
+After the first move the pair commutes. Apply the preceding
+lemma in its eigenbasis, padding to the required horizon with
+identity steps when bounding four moves. For two or three moves
+use the corresponding one- or two-move statement. For one
+remaining move, the diagonal of the mean payment is feasible
+by splitting on the axes with probabilities given by its
+entries divided by the passive entries, omitting zero terms.
+Their sum is at most one by the rank-one trace test. At the root
+take the two orders of each first spectrum with equal probability
+and make the same permutation in the continuation.
+The mean of the first matrix is now scalar at most $I$.
+Traces are unchanged.
+\end{proof}
+No claim of successive diagonal reduction at arbitrary depth is
+needed or made.

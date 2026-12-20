@@ -1,0 +1,175 @@
+\section{A coherent choice of Bell pairings}\label{sec:bell}
+We use the setting of \cite{crossing}. The four laboratories $A,B,C,D$
+are in cyclic order. Let $\Phi_n=n^{-1/2}\sum_{i=1}^n\ket{i}\ket{i}$.
+For $m$ pairs on each diagonal, $N=2^m$, the desired output is
+\[
+ Y=\Phi_N^{AC}\otimes\Phi_N^{BD}.
+\]
+Equivalently the input signals are uniform Pauli translates of these
+Bell pairs on $A,B$ and the laboratories must identify the entire
+label string. There are $D^2$ possible strings. In either task the
+laboratories have the additional resource
+\begin{align}
+ G_K&=K^{-1/2}\sum_{i=1}^K\ket i^{\otimes4},\nonumber\\
+ R_+&=\ket{+}^{\otimes4}\Phi_N^{AB}\Phi_N^{CD}G_{K_+},
+ &R_-&=\ket{-}^{\otimes4}\Phi_N^{AD}\Phi_N^{BC}G_{K_-},\nonumber\\
+ R&=\sqrt w\, R_++\sqrt b\, R_-,& b&=1-w,\quad 0<w<1 .
+ \label{eq:states}
+\end{align}
+Here $+,-$ are orthogonal flags. The single coherent choice governs
+the whole block. The alphabet sizes $K_\pm$ are positive integers;
+powers of two count ordinary GHZ bits by their logarithms.
+All resource registers may be used up. A response has probability
+$p$. The score $F$ is the probability of a wholly correct answer
+conditional on responding, or the squared fidelity with $Y$ upon
+successful preparation. Separable operations (SEP) have a product
+Kraus refinement of all outcomes, including abstentions.
+
+\paragraph{Reduction.}
+For clarity, we recall why the two descriptions have the same
+$(p,F)$ \cite[Lemma 2.1]{crossing}. Apply a discrimination instrument
+to halves of local maximally entangled pairs, retaining the other
+halves. For response $j$ with signal effect $E_j$, the retained state
+is the unnormalized $E_j^{\mathsf T}/D^2$. A local Pauli correction
+sends the conjugate of the $j$th target to $Y$. The total response
+mass is $p$ and the total overlap is $pF$.
+Conversely, after successful preparation, locally Bell-measure
+each signal system with its prepared partner. For signal $Y_j$,
+a tuple with Pauli representative $U$ has conditional probability
+$D^{-2}\bra{U\overline{Y_j}}\sigma\ket{U\overline{Y_j}}$ for the
+prepared state $\sigma$. Predict the unique label giving
+$U\overline{Y_j}=Y$ up to phase. Summing over the $D^4$ tuples
+and averaging over labels gives exactly $\bra Y\sigma\ket Y$.
+Both constructions preserve LOCC and SEP.
+
+\paragraph{Leaf matrices.}
+Write each pure output as an $AB$-by-$DC$ matrix divided by $N$.
+A unit vector corresponds to $\tn X=1$ and $Y$ corresponds to $W$.
+Refine all successful maps to product Kraus operators, including
+a local basis for unused registers. Let $U_l,V_l$ be the matrices
+from $\sqrt w\,R_+$ and $\sqrt b\,R_-$ under operator $l$, and
+$X_l=U_l+V_l$. Local linear maps preserve the two rank bounds
+\begin{equation}\label{eq:leaves}
+ \rank U_l\le K_+,\qquad \osr V_l\le K_-.
+\end{equation}
+In particular
+\begin{align}
+ p&=\sum_l\tn{X_l}^2,&
+ pF&=\sum_l|\trn(W^\dagger X_l)|^2,\label{eq:prob}\\
+ \sum_l\tn{a_+U_l+a_-V_l}^2
+ &\le w|a_+|^2+b|a_-|^2
+ &&(a_\pm\in\C). \label{eq:complete}
+\end{align}
+The last bound uses completeness on every superposition of the two
+orthogonal resource alternatives.
+
+\begin{lemma}[Combining the two ranks]\label{lem:combined}
+Let $q_N=\min(1,K_+/D)$. For a single pair in \eqref{eq:leaves},
+\begin{equation}\label{eq:singleleaf}
+ |\trn(W^\dagger X_l)|
+ \le\sqrt{2q_N}\,\tn{X_l}+\eps_N(K_-)\tn{V_l}.
+\end{equation}
+Consequently
+\begin{equation}\label{eq:combined}
+ \sqrt{pF}\le\sqrt{2q_N p}+\eps_N(K_-)\sqrt b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Drop $l$. We can assume $q_N<1/2$ by Cauchy--Schwarz.
+Multiply both matrices by the same unit phase so that $\trn(WX)$
+is nonnegative. Choose a projection $P$ of rank $D-K_+$ inside
+$\ker U$. On $P$ the matrices $WX$ and $WV$ agree.
+By Lemma~\ref{lem:central} for $G=WV$, $E=PV^\dagger VP$ and
+$s=K_+$,
+\[
+ D^{-1}\Real\Tr(PWX)\le
+ \sqrt{q_N}\,\tn{XP}+\eps_N(K_-)\tn V .
+\]
+Here $\Tr E=D\tn{XP}^2$ and the deviation bound is homogeneous.
+On $I-P$ ordinary Cauchy--Schwarz gives
+$\sqrt{q_N}\tn{X(I-P)}$. Add and apply
+Cauchy--Schwarz to the two perpendicular restrictions.
+The Euclidean triangle inequality over $l$ and \eqref{eq:complete}
+give \eqref{eq:combined}.
+\end{proof}
+
+\begin{theorem}[Sharp constant-response boundary]\label{thm:bell}
+Suppose \eqref{eq:regime} holds with fixed branch weights in
+\eqref{eq:states}. For any SEP sequence with $\liminf p>0$,
+\[
+ \limsup F\le\min(1,2q).
+\]
+This bound is attained in the limit by finite-round LOCC.
+It uses the external results stated in Section~\ref{sec:geometry}
+only for the upper bound. If $K_-=o(m^2)$ the entire assertion is
+elementary.
+\end{theorem}
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:combined} and
+Theorem~\ref{thm:trunc}, or from \eqref{eq:frob} with
+$G=\sqrt{K_-}$ in the smaller range. For $q=0$ random reporting
+suffices. Suppose $q>0$. Take the largest $h\le N$ with
+$R_h=h(h-1)/2\le K_+$. Write $\Pi_h$ for the projection onto
+the first $h$ coordinates at each of the two systems jointly, i.e.,
+$\Pi_h=Q_h\otimes Q_h$ with $\rank Q_h=h$.
+Let $P_h=\Pi_h(I-W)/2$ be the antisymmetric projection there.
+Then $h^2/D\to\min(1,2q)$. Use the two normalized output matrices
+\begin{equation}\label{eq:AB}
+ A_h=-\sqrt{D/R_h}\,P_h,\qquad
+ B_h=(N/h)\Pi_h.
+\end{equation}
+They satisfy, in the normalized trace inner product,
+\begin{equation}\label{eq:angles}
+ \langle W,A_h\rangle=\sqrt{R_h/D},\quad
+ \langle W,B_h\rangle=1/N,\quad
+ \langle A_h,B_h\rangle=-a_h,\qquad a_h=\sqrt{R_h}/h .
+\end{equation}
+
+\paragraph{Preparing the alternatives without measuring the flag.}
+In the plus alternative, erase the GHZ registers at $B,D$ by
+Fourier measurements with phase correction at $A$, leaving a
+maximally entangled pair at $A,C$. Reduce its dimension to $R_h$
+and index its basis by $i<j\le h$. The two laboratories map their
+indices isometrically to the respective vectors
+$(\ket{ij}-\ket{ji})/\sqrt2$ on $AB$ and $DC$, temporarily
+holding both outputs locally. Teleport the $B,D$ registers with
+the supplied side pairs, padding to $N$ levels. Set the global
+sign by the flag. The sum of the outer products of the real
+antisymmetric basis vectors is $P_h$, giving the first matrix.
+In the minus alternative erase the GHZ state and reduce each
+of the two other side pairs to dimension $h$, giving $B_h$.
+
+All reductions from a uniform alphabet of size $k$ to $s\le k$ can
+use $k$ projections on cyclic intervals of length $s$, divided by
+$\sqrt s$, at one endpoint, followed by local relabelling.
+An unused GHZ state is erased by Fourier measurements on all but
+one site and a local correction there. Each step has a known
+outcome distribution. In the inactive alternative the acting
+laboratory samples the same outcome locally. Controlled local
+operations perform the indicated corrections, reset known ancillas
+and match record-dependent phases. This gives the coherent
+superposition of the two outputs with their flags retained.
+No public record has distinguished the alternatives.
+
+\paragraph{Combining the outputs.}
+Measure three flags in the two-dimensional Fourier basis and
+correct the sign at the fourth. By a unit projection on this last
+flag one can obtain
+\[
+ \sqrt t\,A_h+\sqrt y\, B_h,\qquad t/w+y/b=1.
+\]
+Put $c_h=h^2/(4R_h)$ and take $y=c_h t$.
+The output is exactly $(N/h)\sqrt y\, W\Pi_h$,
+with probability $p=y=1/(1/b+1/(c_hw))$ and
+conditional fidelity $h^2/D$. In particular
+\[
+ p\longrightarrow p_{\rm L}=\frac{wb}{w+2b}>0.
+\]
+If $K_+\ge N(N-1)/2$ the answer is exact at each such dimension.
+\end{proof}
+
+The same upper bounds hold for limits of finite LOCC instruments
+at each dimension by closedness of SEP. The assumption $\liminf p>0$
+controls the division by $\sqrt p$ in \eqref{eq:combined}.
+The result does not preclude different behavior at arbitrarily
+small probability.

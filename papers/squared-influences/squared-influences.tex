@@ -1,0 +1,177 @@
+\input{header}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathsf D}
+\newcommand{\ps}{\mathsf P}
+\newcommand{\cS}{\mathsf S}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\sg}{\mathsf g}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sumn}{\mathfrak n}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Realp}{\operatorname{Re}}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\mm}{\mathsf M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\mtr}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ess}{\mathsf s}
+\newcommand{\ns}[1]{\lVert #1\rVert_{\rm rc}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Poi}{\operatorname{dist}}
+\newcommand{\Lop}{\mathrm L}
+\newcommand{\Rop}{\mathrm R}
+\newcommand{\trp}{\operatorname{Tr}}
+\newcommand{\PoiE}{\mathsf E}
+
+\begin{abstract}
+We bound the conditional mutual information of a high-temperature
+quantum spin system by a sum of squares of individual propagation
+amplitudes. The estimate holds for arbitrary marginals, including
+after local filters of arbitrarily low success probability.
+An interaction distance $r$ gives the power $(C\beta)^{2r}$,
+and summable power-law interactions of exponent $\alpha$ give
+a pairwise bound with exponent $2\alpha$. Ferromagnetic Ising
+examples match both powers. A separate proof for full partitions
+is independent of local dimensions and gives a bound on the
+loss of relative entropy between two Gibbs states. The first
+argument uses a quadratic estimate for conditional information
+under weak classical resampling with quantum side information.
+The second compares positive matrix paths on spaces of operators.
+\end{abstract}
+
+\section{Main results}
+All Hilbert spaces, including the output spaces of the filters,
+have finite dimension.
+Let $\Lambda$ be a finite set of spins. For Hermitian terms
+$H_X$ supported on nonempty $X\subseteq\Lambda$ with
+$|X|\le k$, put
+\[
+ K_X=-\beta H_X,\qquad
+ \rho=\frac{\exp(\sum_X K_X)}{\Tr\exp(\sum_X K_X)},\qquad
+ g=\max_i\sum_{X\ni i}\norm{K_X},\qquad
+ M_{ij}=\sum_{X\ni i,j}\norm{K_X}.
+\]
+The pair matrix includes its diagonal. Its row sums are at most
+$kg$. Norms of physical observables are operator norms.
+For $c k g<1$ define the nonnegative matrix
+\[
+ \WW_c(M)=\sum_{\ell\ge1}(c M)^\ell .
+\]
+Here each entry adds the weights of walks between the indicated
+sites, with each step charged its interaction strength times $c$.
+For disjoint $A,B,C$ we use natural logarithms and
+\[
+ \cI(A:C\mid B)
+   =\cS(AB)+\cS(BC)-\cS(B)-\cS(ABC),\qquad
+ \cS(\eta)=-\Tr\eta\log\eta.
+\]
+The entropy refers to the corresponding reduced state.
+In particular $B$ can be empty.
+
+\begin{theorem}[Arbitrary marginals and local filters]\label{thm:main}
+Suppose the input site dimensions are at most $q$, $q\ge2$.
+Let $L=2\ee(2q-1)^k$ and $Lkg\le1/100$. Apply arbitrary
+local completely positive trace-nonincreasing maps in product
+and normalize the output, assumed nonzero. For any disjoint
+regions in the output,
+\begin{equation}
+ \boxed{\quad
+ \cI(A:C\mid B)\le
+    \log(q^4+1)\sum_{a\in A,\,c\in C}
+              \WW_{11L}(M)_{ac}^{\,2} .
+ \quad}\label{eq:main}
+\end{equation}
+In particular no lower bound on the probability of a retained
+outcome is needed.
+\end{theorem}
+
+The product operation can discard sites, make separate
+measurements, or leave a quantum conditioning region intact.
+It includes a fixed fully specified branch of adaptive local
+processing without shared input resources. Keeping a union of
+branches can induce correlations even on independent spins.
+The theorem does not allow such a joint selection. All
+distances and walks use the original interactions, including
+those on sites discarded from the state.
+
+\begin{theorem}[Full partitions without a dimension bound]
+\label{thm:dimfree}
+For each $k$ there are $c_k,C_k,b_k>0$ such that for $g\le b_k$,
+any finite site dimensions and $\Lambda=A\sqcup B\sqcup C$,
+\begin{equation}
+ \cI(A:C\mid B)_\rho
+ \le C_k\sum_{c\in C}\left(\sum_{a\in A}
+                         \WW_{c_k}(M)_{ca}\right)^2 ,
+ \label{eq:dimfree}
+\end{equation}
+and also the bound with $A,C$ exchanged.
+This statement uses the unfiltered state.
+\end{theorem}
+
+Theorem~\ref{thm:dimfree} follows from a stronger comparison
+for \emph{two} Gibbs states in Section~\ref{sec:relative}.
+It controls the change of distinguishability upon losing part
+of a system, including for Petz R\'enyi divergences of orders
+strictly between zero and one. The two theorems use different
+arguments. The constants in the first theorem are deliberately
+conservative.
+
+\paragraph{Consequences.}
+At interaction distance $r$ the bound has a factor
+$(C g)^{2r}$ per boundary site. For power-law interactions
+on $\mathbb Z^D$ with
+$\sum_{X\ni i,j}\norm{H_X}\le J(1+d(i,j))^{-\alpha}$,
+$\alpha>D$, and $\beta J$ sufficiently small, the estimate
+for arbitrary marginals is
+\[
+ \cI(A:C\mid B)\le C(\beta J)^2
+      \sum_{a\in A,\,c\in C}(1+d(a,c))^{-2\alpha}.
+\]
+For the ferromagnetic Ising model with these pair couplings
+there is a matching lower bound up to constants for every
+choice of the three regions before filtering. We give the
+details and an example of a failure under joint selection
+in Section~\ref{sec:examples}.
+
+\paragraph{Context.}
+Kim, Yang and Lee \cite[Theorem 2]{kyl} proved high-temperature
+decay for arbitrary marginals by a positive classical
+representation and resampling of hidden labels. We use their
+representation and pinning argument. Our changes are to
+control the square root of the information under resampling
+and to retain both ends of each interaction walk.
+Yang \cite[Section III]{yang} bounds a full-partition
+conditional information by relative-entropy loss after
+a cut. Kim \cite[Theorems 1--2]{kim} and Nishikawa and
+Kuwahara \cite[Theorems 1 and S1]{nk} obtained full-partition
+bounds for all positive temperatures. The latter work also
+gives a high-temperature power in Corollary S6 and studies
+propagation for power laws on p.~35. The issue of sharpening
+power-law estimates is raised explicitly in \cite[p.~9]{kim}.
+Here the doubled power comes with a high-temperature
+hypothesis. We make no claim that this dependence persists
+through a phase transition.
+
+\input{loss}
+\input{hidden}
+\input{cluster}
+\input{examples}
+\input{relative}
+\input{curvature}
+\input{flags}
+\input{binary}
+\input{checks}
+\input{refs}
+\end{document}

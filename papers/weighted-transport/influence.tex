@@ -1,0 +1,114 @@
+\section{Propagation with summable site influences}
+\label{sec:propagation}
+For a nonnegative matrix $M$ write $\schur M$ for its largest
+row or column sum. This dominates the $\ell^2$ operator norm
+and is submultiplicative. Inequalities between such matrices
+or vectors are entrywise. We use $C$ for constants depending
+only on $a$, allowed to increase between displays, and assume
+$\wtg$ sufficiently small. All estimates are uniform when
+interaction terms are removed.
+
+Write $h_X=\norm{K_X}$ and $\alpha_t(G)=\ee^{\ii tK}G\ee^{-\ii tK}$.
+Let $N_{ij}=4\sum_{X\ni i,j}h_X$ and $M(t)=\ee^{|t|N}$.
+Then $\schur N\le C\wtg$ and
+\begin{equation}
+ a(\alpha_t G)\le M(t)a(G),\qquad
+ \norm{[\alpha_t(O_S),G]}\le
+ 2\norm{O_S}\ind_S^T M(t)a(G)
+ \label{eq:LR}
+\end{equation}
+for $O_S$ supported on $S$ and the column vector $\ind_S$
+of its indicator. Indeed
+$\norm{[O_S,G]}\le2\norm{O_S}\sum_{j\in S}a_j(G)$
+by subtracting $\prod_{j\in S}\E_j G$.
+To differentiate $P_i\alpha_t G$, keep the terms of $K$
+missing $i$ in the homogeneous equation. Their evolution
+preserves the norm. The omitted commutators are bounded as
+just explained and $\norm{P_i}\le2$, giving the first
+inequality by integration. Applying it to $\alpha_{-t}G$
+gives the second.
+
+\subsection{A sum of imaginary-time words}
+For $|x|\le1/2$, expand $(A_i)_x$ into nested commutators.
+An ordered list $X_1,\ldots,X_l$ begins with $S_0=\{i\}$
+and may attach $X_m$ only when $X_m\cap S_{m-1}\ne\varnothing$,
+with $S_m=S_{m-1}\cup X_m$. Assign it weight
+$w=(2|x|)^l\prod_m h_{X_m}/l!$. This bounds the norm of
+its contribution. Include the empty word with weight one.
+
+\begin{lemma}\label{lem:words}
+If $H_{ij}$ is the sum of the weights of nonempty words
+from $i$ whose final support contains $j$, then
+$\schur H\le C\wtg$. The estimate also holds for a matrix
+of nonnegative majorants independent of $x$ in this range.
+\end{lemma}
+\begin{proof}
+Replace $|x|$ by $s\in[0,1/2]$ in the weights. Sum
+$w\ee^{u|S_l|}\ind_{\{j\in S_l\}}$ over all words from
+$i$, including the empty one, to define $B_{ij}(s,u)$.
+One may truncate at any length first. For $0\le u\le a/2$,
+differentiating in $s$ removes the factorial for the last
+attachment. If $j$ was already present, the total new
+factor is at most $2\wtg |S_{l-1}|$. For the other terms
+sum over an attachment site in $S_{l-1}$. Hence
+\[
+ \partial_s B\le 2\wtg\,\partial_u B+B Q,\qquad
+ Q_{ij}=2\sum_{X\ni i,j}h_X\ee^{a|X|/2},
+ \qquad\schur Q\le C\wtg .
+\]
+Along $u=a/2-2\wtg s$ this gives
+$B(s,u)\le \ee^{a/2}\ee^{sQ}$ for $\wtg\le a/2$.
+Pass to the increasing limit. Finally, for $\wtg>0$
+rescale all $h_X$ up to a fixed small strength
+$b\le a/2$. Returning to the original strengths multiplies
+every nonempty weight by at most $\wtg/b$. The zero case
+is immediate.
+\end{proof}
+
+In particular the norms of the evolved single-site operators
+are uniformly bounded for $|\Real z|\le1/2$. With $H$ taken
+at $|x|=1/2$, we have
+\begin{equation}
+ \norm{[(A_i)_{x+\ii t},G]}
+ \le 2[(I+H)M(t)a(G)]_i ,
+ \qquad \schur{(I+H)M(t)}\le C\ee^{C\wtg|t|}.
+ \label{eq:oned}
+\end{equation}
+We will use one consequence also for a sum of observables.
+If the initial set is $S$ with $|S|\le k$, the same proof,
+starting from the row vector $\ee^{a|S|/2}\ind_S^T$,
+bounds the sum of all weights hitting each $j$ by
+$\ee^{ak/2}[\ind_S^T\ee^{Q/2}]_j$.
+Thus with $b_i(F)=\sum_{S\ni i}\norm{F_S}$,
+\begin{equation}
+ \Gr\big(\ee^{-K/2}F\ee^{K/2}\big)\le C_k\norm{b(F)}_2
+ \quad\text{for } F=\sum_{|S|\le k}F_S .
+ \label{eq:localcomplex}
+\end{equation}
+Indeed $P_j$ kills words missing $j$ and costs at most
+two on all others.
+
+\subsection{Deleting all terms at a site}
+Write $K^{(j)}$ for $K$ after deleting terms meeting $j$.
+Use a superscript $(j)$ for all evolutions with this change.
+For every $|x|\le1/2$ there is a nonnegative matrix $D(t)$
+such that
+\begin{equation}
+ \norm{(A_i)_{x+\ii t}-(A_i)^{(j)}_{x+\ii t}}
+ \le D_{ji}(t),\qquad
+ \schur{D(t)}\le C\wtg(1+|t|)\ee^{C\wtg |t|}.
+ \label{eq:deletion}
+\end{equation}
+The imaginary-time difference is bounded by $H_{ij}$ as
+each missing word has visited $j$. For the change in real
+time use Duhamel and the following consequence of
+\eqref{eq:LR}, for a word $O_S$:
+\[
+ \norm{[K-K^{(j)},\alpha_u^{(j)}(O_S)]}
+ \le 4\norm{O_S}
+ \sum_{Z\ni j}h_Z\,\ind_S^T M(u)\ind_Z .
+\]
+This follows by testing the evolved word against each term
+and using $a(K_Z)\le2 h_Z\ind_Z$. Summing words and
+integrating costs at most the transpose of
+$\int_0^{|t|}(I+H)M(u)N\,\dd u$, proving~\eqref{eq:deletion}.

@@ -1,0 +1,102 @@
+\section{Counting local measurements exactly}\label{sec:rounds}
+We count one turn for one laboratory applying an instrument and
+making an outcome available. Outcomes include the heralding decision.
+The acting site can depend on the history. Public randomness, local
+deterministic channels and corrections are free. Two sites making
+independent measurements count as two turns even if the measurements
+could be made simultaneously. Write $p_n$ for the exact optimum with
+at most $n$ such turns. In the game one turn is a replacement of
+one matrix by a lottery, and the cash-out in \eqref{eq:reward}
+does not count as a replacement. Denote its value at depth $j$ by
+$\game_j$. This distinction matters already at two measurements.
+
+\begin{theorem}\label{th:shift}
+In the preceding convention $p_0=p_1=0$ and for every $n\ge2$,
+\begin{equation}\label{eq:shift}
+                   (2+\lambda)p_n=\game_{n-1}.
+\end{equation}
+The optima are attained. For any sequence with a fixed bound $n$
+on the number of turns and conditional fidelity tending to one,
+the limiting upper probability is at most $p_n$.
+\end{theorem}
+\begin{proof}
+For the lower bound, give any game of depth at most $n-1$ its
+full number of turns by adding identity steps. In the last
+replacement, draw all remaining randomness and send the acting
+site directly to $tP_\zeta$ instead of its announced child
+matrix. This respects the mean inequality. The other site needs
+just one further instrument to filter down to the same matrix
+or abstain. The realization in Lemma~\ref{lem:realise} therefore
+uses at most $n$ turns.
+
+For the converse, preserve the actual turn count by keeping
+environments locally. A recorded outcome of a quantum operation
+may be represented by a single linear map to the output and an
+environment, by stacking its Kraus maps. The effects on the original
+inputs are unchanged. Subsequent operations may ignore the retained
+systems. On a positive exact answer the pure global output then
+has the form $Y\otimes\xi$. At every site its Schmidt rank across
+that site versus the rest is twice the corresponding rank of $\xi$
+and is at most the original local dimension, at most three.
+Thus $\xi$ is a product vector.
+
+In fact the images of the accumulated maps are contained in the
+two-dimensional output subspaces selected by that product vector.
+For $B,D$ this follows from the qubit inputs and local output ranks.
+Undo those maps on their images. The two off-diagonal coefficient
+matrices in Lemma~\ref{lem:line} are both nonzero of rank two, with
+the same left and right supports. Their column spaces are respectively
+$\operatorname{span}(a_0,a_2)$ and $\operatorname{span}(a_0,a_1)$.
+The row spaces give the analogous conclusion at $C$. Thus compression
+to two rows changes no local effect, and Lemma~\ref{lem:line}
+applies to the effects without any extra readout. An unmeasured
+qutrit would still have identity effect of rank three, ruling out
+a positive answer with fewer than two turns.
+
+Now pad a protocol to $n$ turns. Just before its final instrument
+at least one of $A,C$ will stay passive. In the changed law of
+Section~\ref{sec:game}, let $Z$ be the unprojected ratio $X/a$
+or $Y_0/b$ at such a site. It is fixed. Each positive exact child
+has both ratios equal to $Z$. If the conditional probability of
+those children is $\pi>0$, their common projected position
+$\disk Z$ has an equatorial eigenprojector $P$ with eigenvalue at
+least $2|Z_{12}|$. The other position before the final turn
+dominates $\pi\disk Z$ by the game mean inequality and positivity.
+So the game can stop \emph{before} that turn and collect
+$2\pi|Z_{12}|$ along $P$. It can collect zero if $\pi=0$.
+By \eqref{eq:pay} this covers the entire conditional normalized
+success weight. This proves the converse.
+
+For completeness, the attainable pairs of answered weight and
+correct weight $(p,pF)$ with a fixed turn bound are compact.
+Use the trace-normalized effects and reference law in Section~\ref{sec:game}.
+At a terminal node all local output maps can be taken from a compact
+set for fixed input dimensions $d_i$. A map to a qubit and an
+environment needs only $2d_i$ environment dimensions, by spanning
+the environment components of its columns. Require its Gram matrix
+to equal the given effect. This is a closed condition, and terminal
+weights are continuous, including the choice of the answer bit.
+Such a map can be realized from any previous map with the same
+effect by an isometry on its image.
+
+Induct on the remaining turns, keeping the graph of effects and
+attainable pairs. For one actor and fixed passive effects take the
+convex hull of triples consisting of the child effect at that site
+and the two future weights. The first component of the average is
+the parent effect. Conversely every such split is implementable
+on the parent support. A finite-dimensional convex hull of a compact
+set is compact, and Carathéodory's theorem bounds the number of
+children uniformly. Hence the graph remains compact even as the
+passive effects vary, by taking limits of those finite combinations.
+Allowing a choice of actor and public randomization preserves
+compactness by finite union and convexification at fixed effects.
+General outcome spaces give barycenters in these same compact hulls.
+Thus a fixed-depth sequence with $pF-p\to0$ has a subsequential
+limit attaining the limiting upper weight exactly. The finite-game
+attainment also follows by the just-proved converse applied to an
+optimal local protocol.
+\end{proof}
+
+The argument in Section~\ref{sec:game} treats the limit $p_{\rm lim}$
+when the number of turns grows along the sequence. Compactness
+at each fixed depth alone would not justify that conclusion.

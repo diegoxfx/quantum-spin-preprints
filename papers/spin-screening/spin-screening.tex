@@ -1,0 +1,192 @@
+\input{header}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\mathrm{Im}}
+\newcommand{\iz}{\mathrm i}
+\newcommand{\ac}{\mathsf A}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\Ent}{\mathsf S}
+\newcommand{\G}{\mathcal G}
+\newcommand{\kk}{\kappa}
+\newcommand{\Om}{\Omega}
+\newcommand{\tg}{\mathcal T}
+\newcommand{\live}{\mathcal L}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\vt}{\vartheta}
+\newcommand{\cord}{\mathcal I}
+\newcommand{\aref}{\mathcal A}
+\begin{abstract}
+We quantify the information between the ends of a thermal spin
+chain conditional on all the intervening spins. At fixed positive
+temperature the infinite XX chain has inverse decay length
+$2\operatorname{arsinh}(\pi/(\beta J))$ and a power prefactor
+$r^{-1/2}$ at distance $r$. A uniform longitudinal field changes
+the leading constant but leaves that exponential rate unchanged.
+For the interacting antiferromagnetic Heisenberg chain we prove
+a volume-uniform exponential lower bound, already for two single
+end sites in a marginal. At high temperature the conditional
+mutual information lies between $(c\beta J)^{2r}$ and
+$(C\beta J)^{2r}$, with constants independent of $r$. We compute
+the leading coefficient at each fixed distance by a nested
+commutator formula. The upper bound extends to general
+nearest-neighbor interactions in one dimension. Our arguments
+use an integral representation of loss of relative entropy and,
+for the exact XX asymptotic, a finite-section inverse of a
+Toeplitz matrix.
+\end{abstract}
+
+\section{A sharpness question for thermal screening}\label{sec:intro}
+For three consecutive intervals $A,B,C$ let $a=|A|\ge1$,
+$c=|C|\ge1$ and $r=|B|+1$. Thus $r$ counts bonds from the last
+site of $A$ to the first of $C$. We use natural logarithms and
+write
+\[
+ \cord(A:C\mid B)_\rho=
+ \Ent(\rho_{AB})+\Ent(\rho_{BC})-\Ent(\rho_B)-\Ent(\rho_{ABC}),
+ \qquad \Ent(M)=-\Tr M\log M .
+\]
+The conditioning system is quantum. Measuring $B$ before computing
+the information is a different operation and can increase it.
+
+Recent preprints of Kim \cite[Theorem 1]{kim} and Nishikawa and
+Kuwahara \cite[Theorems 1 and S1]{nk} give exponential upper
+bounds for Gibbs states at every positive temperature. Their
+tripartitions cover the system. On a path one can enlarge the
+two outer intervals to the ends and then use monotonicity under
+discarding parts of $A,C$. This step need not work for a
+marginal on a graph with a shortcut through omitted sites.
+
+We ask how small that information really is. Is there a residual
+at every finite distance? How does the rate depend on temperature?
+Is it set by the Fermi points when a magnetic field is present?
+Our results concern equilibrium states and include neither a
+measurement of the buffer nor a finite-precision claim about
+experimental observability.
+
+\subsection{Models and results}
+Take an open path of spin-$1/2$ sites. With $X,Y,Z$ the Pauli
+matrices and $n_j=(I-Z_j)/2$, use
+\begin{equation}
+ H=\frac J4\sum_j (X_jX_{j+1}+Y_jY_{j+1}+\Delta Z_jZ_{j+1})
+       -h\sum_j n_j,\qquad
+ \rho=\frac{\ee^{-\beta H}}{\Tr\ee^{-\beta H}} .
+ \label{eq:model}
+\end{equation}
+Write $b=\beta J>0$, $\lambda=\beta h$, and keep the inverse
+temperature finite. XX means $\Delta=0$ and XXX means $\Delta=1$.
+The infinite XX state is the bulk limit with both outer boundaries
+receding. A local limit more generally means convergence of the
+states on each fixed finite interval under consideration.
+
+\begin{theorem}[XX at fixed temperature]\label{thm:xx}
+For the infinite XX chain put
+\[
+ \kk=\asinh(\pi/b),\qquad D=\sqrt{b^2+\pi^2},\qquad
+ G_s=\frac{1-\ee^{-2\kk s}}{1-\ee^{-2\kk}} .
+\]
+For fixed $b>0$ and real $\lambda$, as $r\to\infty$,
+\begin{equation}
+ \boxed{\quad
+ \cord(A:C\mid B)=
+ \frac{2\aref(b,\lambda)}{\sqrt{D r}}\,
+   \ee^{-2\kk r} G_a G_c \,(1+o(1)).\quad}
+ \label{eq:xx}
+\end{equation}
+The relative error is uniform in $a,c\ge1$. With $q=\ee^{-\kk}$,
+the field factor is
+\begin{equation}
+ \log\aref(b,\lambda)=\int_{-\pi}^{\pi}
+ \frac{1-q^2}{1+q^2-2q\sin k}
+ \log\frac{1+\cosh(b\cos k)}{\cosh\lambda+\cosh(b\cos k)}
+ \frac{\dd k}{2\pi}.
+ \label{eq:field}
+\end{equation}
+It is positive after exponentiation and equals one precisely
+at zero field.
+\end{theorem}
+
+The length $\xi=1/(2\kk)$ satisfies
+$\xi\sim b/(2\pi)$ for $b\to\infty$, while
+$\xi^{-1}=2\log(2\pi/b)+o(1)$ for $b\downarrow0$.
+Thus the temperature dependence suggested in \cite[p.~3]{kim}
+is necessary up to constants already for a fixed interaction
+on a path. For the low-temperature statement we take the
+large-distance rate \emph{first}. In particular \eqref{eq:xx}
+does not assert uniformity as the temperature tends to zero.
+Even in a field $|h|>J$, with a fully polarized bulk ground
+state, the asymptotic rate at each finite temperature is as
+above. The field can drastically reduce the amplitude.
+
+\begin{theorem}[Interacting chain]\label{thm:xxx}
+For the antiferromagnetic XXX chain at $h=0$, at any fixed
+$b>0$ there is $L_b<\infty$ such that
+\begin{equation}
+ \cord(A:C\mid B)\ \ge\ \ee^{-L_b r}.
+ \label{eq:xxx}
+\end{equation}
+This holds in open paths, in even rings of at least four sites
+for consecutive disjoint intervals, and in their local limits.
+There are absolute $c_0,C_0,b_0>0$ such that in open paths
+and their local limits
+\begin{equation}
+ (c_0 b)^{2r}\ \le\ \cord(A:C\mid B)\
+                     \le\ (C_0 b)^{2r},\qquad 0<b\le b_0 .
+ \label{eq:high}
+\end{equation}
+The high-temperature upper bound holds for any finite-dimensional
+open chain $H=\sum_j h_j$ with nearest-neighbor terms of norm
+at most $J$. Constants there do not depend on local dimensions.
+\end{theorem}
+
+\begin{theorem}[The first nonzero term]\label{thm:coeff}
+For fixed $r\ge1$ the zero-field models in~\eqref{eq:model}
+on open paths and their local limits satisfy
+\[
+ \cord(A:C\mid B)
+ = b^{2r} K_r
+ \begin{cases}
+  1/(2\cdot 4^r),&\text{XX},\\
+  3/(8\cdot 2^r),&\text{XXX}
+ \end{cases}
+ +O_r(b^{2r+1}) .
+\]
+The remainder is uniform in the volume and the two outer lengths.
+The common factor is
+\[
+ K_r=\frac{\pi}{2(r!)^2}\int_{\R}
+ \left[\frac{t^{2r}}{\sinh^2(\pi t)}
+     +\frac{(t^2+1/4)^r}{\cosh^2(\pi t)}\right]\,\dd t
+ \ \sim\ \frac{4}{\sqrt{\pi r}\,\pi^{2r}} .
+\]
+\end{theorem}
+
+The theorem describes a high-temperature expansion at fixed
+distance. It cannot by itself give the large-distance exponent
+at fixed temperature. In particular the exact XXX exponent
+at fixed $b$ remains undetermined here.
+
+\paragraph{Context.}
+The short-chain obstruction to exact Markov structure has
+precedents including \cite[Example 4.8]{leifer}. Conditional
+independence and commuting decompositions are related in
+\cite{brown}. The thermal free-fermion entropy and its volume
+and boundary terms are studied in \cite{bernigau}. Both of
+those terms cancel in the second difference used below.
+The continuum formula of \cite[Eq.~(18)]{cardy} motivates a
+thermal scale in a critical system. We work with the lattice
+at fixed $b$. The mathematical results below do not rely on
+a priority claim.
+
+\input{resolvent}
+\input{upper}
+\input{lower}
+\input{coeff}
+\input{joint}
+\input{xx}
+\input{field}
+\input{checks}
+\input{refs}
+\end{document}

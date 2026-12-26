@@ -1,0 +1,150 @@
+\section{The universal symmetric qubit cloner}
+Take $R=\Sy^{d-1}(\C^2)$, $E=\C^2$ and $D$ of dimension $d+1$.
+Let $\ket{k}_m$ be the normalized symmetric vector of $m$ qubits with
+$k$ spins up. Use the state
+\begin{equation}\label{eq:spin}
+ \ket{\psi}=\frac1{\sqrt{d+1}}\sum_{l=0}^d
+ \left(\sqrt{\frac ld}\ket{l-1}_{d-1}\ket{\uparrow}
+  +\sqrt{\frac{d-l}d}\ket l_{d-1}\ket{\downarrow}\right)\ket l_D ,
+\end{equation}
+dropping zero terms. The parenthesis is $\ket l_d$ on $RE$.
+Thus $\rho=P_d/(d+1)$, with $P_m$ the fully symmetric projection on
+$m$ qubits, and $\rho_R=I/d$. Taking $\sqrt d$ times the coefficient
+of each reference basis vector gives the encoding isometry. The
+channel to $D$, in the Dicke basis, is the universal symmetric
+cloner $\gamma\mapsto dP_d(\gamma\otimes I)P_d/(d+1)$
+\cite{Werner,BDHM}. Its output is the entire symmetric register.
+The helper holds the dilation qubit. The recovery problem uses an
+arbitrary logical state on the symmetric input space.
+
+\begin{theorem}\label{thm:spin}
+Write $H_d=\sum_{j=1}^d1/j$. For \eqref{eq:spin},
+\begin{align}
+ F_{\to}&=\frac{2}{d^2(d+1)}
+                 \left(\sum_{j=1}^d\sqrt j\right)^2,\label{eq:fwd}\\
+ F_{\SE}&=\max_{\substack{b_j\ge0,\ \sum_{j=0}^d b_j=1\\
+                        \sum_{j=0}^d j b_j=d/2}}
+              \frac{2}{d^2}\left(\sum_{j=1}^d\sqrt{j b_j}\right)^2 .
+ \label{eq:sep}
+\end{align}
+The second value equals one exactly for $d=2,3$. For $d>3$ it
+is attained by $b_0=0$ and $b_j$ proportional to $j/(1+uj)^2$
+for $j\ge1$, with $u>0$ uniquely fixed by the mean. Local recovery
+is perfect exactly for $d=2$. At $d=3$,
+\begin{equation}\label{eq:interval}
+ 0.980936\ldots=\frac{6+2\sqrt2}{9}\le F_{\LO}
+              \le\frac{503}{504}=0.998015\ldots < F_{\SE}=1 .
+\end{equation}
+The lower endpoint is optimal among protocols consisting of a
+receiver instrument, a conditional projective helper measurement
+and a receiver correction.
+\end{theorem}
+
+\deephead{Obstruction to perfect local recovery}
+Any convex decomposition of $\rho$ is supported on the symmetric
+subspace term by term, by positivity. Let $\beta$ be supported
+there with $\beta_R=I/d$. Take $d\ge3$ and write
+$J_n=\tfrac12\sum_{a=1}^{d-1}\sigma_n^{(a)}$ on $R$.
+Every pair has the same spin correlation along $n$. Hence
+\[
+ \Tr[(J_n\otimes\sigma_n)\beta]
+ =\frac{4\Tr(J_n^2\beta_R)-(d-1)}{2(d-2)}
+ =\frac{d-1}{6},
+\]
+where $\Tr J_n^2/d=(d^2-1)/12$ from its equally spaced eigenvalues.
+Since $\Tr J_n=0$, this contradicts the defining condition of $\hh$
+for every $n$. Theorem~\ref{thm:main} proves strict loss even in
+the closure. For $d=2$ apply Proposition~\ref{prop:min} to
+$\rho=P_2/3$.
+
+\deephead{Forward and separable upper bounds}
+The state is invariant under $\Sy^{d-1}U\otimes U\otimes
+\overline{\Sy^d U}$ for $U\in SU(2)$ by the maximally entangled
+sum in \eqref{eq:spin}. Rotate any unit helper row into
+$\bra{\uparrow}$, simultaneously changing receiver coordinates.
+The conditional encoding is then, up to an input unitary,
+\[
+  L\ket{j-1}=\sqrt{j/(d+1)}\ket j,\qquad 1\le j\le d.
+\]
+A forward protocol amounts to a refined helper measurement and
+conditional receiver channels since the helper sees no receiver
+data. For a unit row, polar correction contributes
+$(\Tr\sqrt{L^\dagger L})^2/d^2$ to the fidelity. The weights of
+unit rows sum to two, giving \eqref{eq:fwd}.
+
+For SEP absorb each row weight into its paired receiver effect.
+Write the latter after rotation as $Y_i$, with diagonal $y_{ij}$
+for $0\le j\le d$. Taking traces against the identity and
+the rank-$d$ code projection $VV^\dagger$ in completeness gives
+\[
+ \sum_{i,j} y_{ij}=N:=2(d+1),\qquad
+ \sum_{i,j}j y_{ij}=d(d+1).
+\]
+The branch score is at most
+$(\Tr\sqrt{L^\dagger Y_i L})^2/d^2$ by the singular value bound
+on the trace. Diagonal pinching can only increase the trace of
+the square root, by scalar Jensen in an eigenbasis. The function
+$y\mapsto(\sum_j\sqrt{j y_j})^2$ is concave and homogeneous by
+expansion into linear terms and geometric means. Summing gives
+\eqref{eq:sep} as an upper bound with $b_j=\sum_i y_{ij}/N$.
+
+\deephead{Finite attainment and solution of the scalar program}
+Average $\proj{\uparrow}\otimes\diag(b_0,\ldots,b_d)$ under
+$U\otimes\overline{\Sy^d U}$. There are two inequivalent irreducible
+summands, of dimensions $d$ and $d+2$. Indeed the conjugate
+fundamental representation is equivalent to the fundamental one
+by $i\sigma_y$. The symmetric space of $d+1$ qubits is then
+invariant and irreducible. The code is invariant and equivalent
+to $\overline{\Sy^{d-1} U}$ by \eqref{eq:spin}, so it is the other
+summand. For clarity, irreducibility of each symmetric power
+follows by separating its one-dimensional weights with diagonal
+rotations, then using raising and lowering operators to connect
+consecutive weights. The two traces above force the average to
+be $I/N$ by Schur's lemma. Realize that average by a finite convex
+combination by compactness and Carath\'eodory's theorem. Scaling the
+effects by $N$ gives a complete product measurement. In each record
+take the receiver square root followed by the polar correction,
+completing the correction to a channel off the image. Rotating back
+in each branch shows that all inequalities are equalities.
+
+Cauchy--Schwarz gives
+$(\sum_{j=1}^d\sqrt{j b_j})^2\le d^2/2$, with equality exactly when
+$b_j=1/(2j)$ for $j\ge1$. This leaves $b_0=1-H_d/2$, feasible just
+for $d\le3$. Otherwise consider weights proportional to
+$j/(1+uj)^2$ on positive $j$. Their mean decreases strictly from
+$(2d+1)/3$ to $d/H_d<d/2$ as $u$ goes from zero to infinity.
+The derivative is the covariance of $j$ with the strictly decreasing
+function $-2j/(1+uj)$. At the specified $u$, optimality follows
+by equality in
+\[
+ \left(\sum_{j=1}^d\sqrt{j b_j}\right)^2
+ \le\sum_{j=1}^d\frac j{1+uj}\sum_{j=1}^d(1+uj)b_j
+ \le \left(\sum_{j=1}^d\frac j{1+uj}\right)(1+ud/2).
+\]
+
+\deephead{The two-message value at $d=3$}
+Given the first receiver record the helper may use any projective
+basis. By symmetry rotate it to the $z$ basis. For the resulting
+conditional state $\beta$ supported on $\Sy^3$, the contribution
+per unit probability is
+$\ff(\bra{\uparrow}\beta\ket{\uparrow})+
+  \ff(\bra{\downarrow}\beta\ket{\downarrow})$,
+attained by keeping a purification and applying polar corrections.
+This expression is concave in $\beta$: the spectral function
+$\ff$ is concave by its symmetric concave eigenvalue formula
+(or by $\ff(M)=\inf_{T>0,\,\Tr T=1}\Tr(M T^{-1})/d$, from
+Cauchy--Schwarz with equality by a normalized square root in the
+limit). Average rotations around $z$ and the spin flip. The value
+cannot decrease, and $\beta$ becomes Dicke diagonal with weights
+$(a,b,b,a)$, $a+b=1/2$. The resulting optimum is
+\[
+ \max_{a,b\ge0,\ a+b=1/2}
+ \frac23\left(\sqrt a+(1+\sqrt2)\sqrt{b/3}\right)^2
+ =\frac{6+2\sqrt2}{9}
+\]
+by Cauchy--Schwarz, taking $a:b=3:(1+\sqrt2)^2$.
+The rotation average of this maximizing state is $P_3/4$ by
+irreducibility. A finite such ensemble can be prepared at $RE$
+by the receiver as in Section~2. Rotate the helper basis with each
+record and correct. This proves the lower bound. The remaining
+upper bound in \eqref{eq:interval} is proved next.

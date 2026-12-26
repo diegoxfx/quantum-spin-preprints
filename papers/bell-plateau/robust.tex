@@ -1,0 +1,493 @@
+\section{An explicit bound with imperfect outputs}\label{sec:robust}
+The compactness argument of Section~\ref{sec:price} gives no explicit
+tolerance for a specified probability gain. We obtain one by correcting
+a product map before using the exact leaf inequality. No minimum
+probability for a successful record is needed.
+
+\begin{theorem}\label{thm:robust}
+For $c\in\sco$ let $P$ be the probability of announcing success
+and let $R_e$ be $P$ minus the unnormalized target overlap on
+success, so $R_e=P\epsilon_0$ at conditional infidelity $\epsilon_0$.
+For LOCC, including its closure with a success flag,
+\begin{equation}\label{eq:robust}
+ \boxed{\quad P\le\tfrac14+C\sqrt{R_e}+2900R_e,\qquad
+ C=15\quad(C=10.4\text{ suffices at }c=4/5).\quad}
+\end{equation}
+Uniformly as $R_e\downarrow0$ we also have
+\begin{equation}\label{eq:slope}
+ P\le\tfrac14+(a_c+o(1))\sqrt{R_e},\qquad
+ a_c=\sqrt{3/2}\,\frac{s(1+\beta+2w)}{2\Dt}.
+\end{equation}
+\end{theorem}
+For example, each entry in the second column below is a
+\emph{sufficient} tolerance for a strict gap to ideal SEP.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Overlap & $\epsilon_0$ at most & LOCC below & Ideal SEP above\\
+\midrule
+$15/17$ & $6\cdot10^{-8}$ & $.251888$ & $.25189898$\\
+$4/5$ & $5\cdot10^{-8}$ & $.251202$ & $.25124312$\\
+All of $\sco$ & $2.6\cdot10^{-8}$ & $.251232$ & $.25124312$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each proposed upper bound $y$ check
+$(1-2900\epsilon_0)y-1/4>C\sqrt{y\epsilon_0}$ at the displayed
+tolerance and use monotonicity after division by $\sqrt y$.
+The SEP column uses the strict increase in Theorem~\ref{thm:main}.
+The finite constants are checked rationally by \texttt{loc/robust.py}.
+The coefficient in \eqref{eq:slope} bounds a limit. Its attainability
+by local protocols is open.
+
+\subsection{Correcting a nearly successful product}
+Use the link matrices $X,Y',Z,W$ of Lemma~\ref{lem:leaf}, setting
+$U=AM$ and $U'=CY$. On a refined success write the output as
+$\mathcal T/\sqrt8$ and set
+\[
+ \mathcal O_{ijkl}=\varepsilon_{ik}\varepsilon_{jl},\qquad
+ \mathcal T=\lambda\mathcal O+\mathcal T_\perp,\qquad
+ q_{\rm s}=\|\mathcal T\|^2/8,\quad f_*=\frac{|\lambda|^2}{2q_{\rm s}} .
+\]
+Here $\varepsilon$ is the alternating matrix $\epsilon$ above and
+the decomposition is orthogonal. First consider $q_{\rm s}>0$
+and $\delta=\|\mathcal T_\perp\|/|\lambda|=
+2\sqrt{(1-f_*)/f_*}\le.04$.
+
+Contract $A,B$ with unit covectors $a^t,b^t$ satisfying $a^tXb=0$.
+The product $-(Y'b)\otimes(Z^ta)$ lies within $\delta|\lambda|$
+of $\lambda\varepsilon^ta\otimes\varepsilon^tb$.
+If $a^tX=0$, we could choose $b$ so $\varepsilon^t b$ is orthogonal
+to $Z^ta$, a contradiction. Thus $X$ is invertible. Now take
+$b$ proportional to $\varepsilon X^ta$. All lines $b$ occur and
+$Xb$ is parallel to $\varepsilon^ta$. Orthogonal projection
+in the two factors gives invertibility of $Y',Z$ and
+\[
+ \sin\angle(Z^ta,X^ta)\le\delta,\qquad
+ \sin\angle(Y'b,Xb)\le\delta .
+\]
+These are angles between complex lines.
+
+An invertible $2\times2$ matrix taking every line within sine
+$\delta$ of itself is a scalar times $I+E$, with
+$\Tr E=0$ and $\|E\|_{\rm op}\le e_*=\delta/\sqrt{1-\delta^2}$.
+Indeed choose a nonzero traceless Hermitian matrix trace-orthogonal
+to both Hermitian parts, possible in real dimension three.
+In its eigenbasis the original matrix has equal diagonal entries.
+They are nonzero by the line condition, and the two off-diagonals
+are bounded in modulus by $e_*$ times the common modulus.
+Apply the observation to $Y'X^{-1}$. By scalar changes at the
+four sites take
+\[
+ H=B,\quad Y'=(I+E)X,\quad |\det U|=|\det H|=1,\quad
+ \det X=\lambda=1.
+\]
+Here $X=UH^t$ and the last equality uses an overall rescaling
+of the output. We will restore the physical amplitude at the end.
+Write $e_*=\delta/\sqrt{1-\delta^2}$. The matrices $F_1,F_2$
+and $J,L'$ defined by
+\[
+ Z=XF_1^t,\quad W=(I+E)XF_2^t,\qquad
+ (1+\det E)(F_1,F_2)=(I+J-L',I+J+L')
+\]
+satisfy the identity
+\begin{equation}\label{eq:two-sym}
+ (I-E)_C\mathcal T=(I+J)_D\mathcal O+\mathcal A_{L'},\qquad
+ (\mathcal A_L)_{ijkl}=X_{ij}(XL^t)_{kl}+X_{kj}(XL^t)_{il}.
+\end{equation}
+Use $(I-E)(I+E)=(1+\det E)I$ and the alternating identity.
+The two terms on the right have opposite $AC$ symmetries.
+Since $E_C\mathcal O$ is symmetric in $AC$, projection onto its
+antisymmetric complement and then onto $\mathcal O$ gives
+\[
+ \|J\|\le(1+e_*)\delta/\sqrt2,\qquad |\Tr J|\le e_*\delta .
+\]
+Indeed $\|J_D\mathcal O\|=\sqrt2\|J\|$ and
+$\la\mathcal O,J_D\mathcal O\ra=2\Tr J$.
+Write $L_0$ for the traceless part of any two by two matrix $L$
+in this section. Its Hermitian part has operator norm at most
+$\|L_0\|/\sqrt2$. Thus the least singular value of $I+J$
+is at least $1-(1+2e_*)\delta/2$.
+
+Denote the four symmetry projections for the two swaps $AC,BD$
+by $\Pi_{\pm\pm}$. Then
+\begin{align}
+ \|\Pi_{++}\mathcal A_{L'}\|&\le(1+e_*)\delta,\nonumber\\
+ \|\Pi_{++}\mathcal A_L\|^2&\ge
+ \max\big\{\|L\|^2,\,2\|L_0\|^2,\,\|\Pi_{+-}\mathcal A_L\|^2\big\}.
+ \label{eq:sym-bound}
+\end{align}
+The first follows by projection in \eqref{eq:two-sym}. For the
+second, simultaneous choices of unitaries on $A,C$ and on $B,D$
+put $X$ into singular value form $\diag(\sqrt a,\sqrt b)$ with
+$ab=1$, conjugating $L$ unitarily. Write $L=\mat{x}{y}{z'}{v}$.
+The squared norms for $++$ and $+-$ respectively are
+\begin{align*}
+ &(4a^2+1)|x|^2+(4b^2+1)|v|^2+2\Real(\bar x v)
+       +2(1+b^2)|y|^2+2(1+a^2)|z'|^2,\\
+ &|x-v|^2+2b^2|y|^2+2a^2|z'|^2 .
+\end{align*}
+The diagonal block of the first form dominates both
+$|x|^2+|v|^2$ and $|x-v|^2$, by the two by two minors.
+
+Put $Q=(I+J)^{-1}L'$, $\tau=\Tr Q/2$. It follows that
+\begin{equation}\label{eq:qnorm}
+ \|Q\|\le u_*=\frac{(1+e_*)\delta}{1-(1+2e_*)\delta/2}
+ \le1.065\delta,\qquad
+ \|Q_0\|\le (1+e_*)(1+u_*)\delta/\sqrt2 ,
+\end{equation}
+using $Q_0=L'_0-(JQ)_0$.
+In the corrected maps, marked with hats, remove $I+E$ at $C$
+and $(I+J)/(1+\det E)$ at $D$. Then $I_A=I_C=U$ and
+\eqref{eq:leaf} holds with $H$ in the two blocks of $D$
+replaced by $H_1=(I-Q)H$ and $H_2=(I+Q)H$, respectively.
+Inverting the first two columns at $A,C$ is justified by the
+invertibility of the corresponding links.
+
+\subsection{Absorbing the scalar part into the shears}
+Write $\mathcal P$ for the vector in \eqref{eq:PN}, including
+the factor $1/2$, so $P_N=\|\mathcal P\|^2$. For any
+$B'\in\{R,S,\mathcal P\}$ let $B'^-$ denote the expression with
+the last two columns of $D$ negated, and $B'^+=B'$.
+Direct substitution gives
+\begin{align*}
+ \widehat R&=2Uh\otimes Hg+T_*,\quad
+ \widehat S=2Uz\otimes Hf+T_*,\\
+ T_*&=bUz\otimes H_1h+eUh\otimes H_2z,\\
+ \widehat{\mathcal P}&=Uh\otimes Uz\otimes H\ii
+ +\tfrac b2 U\jj\otimes Uz\otimes H_1h
+ +\tfrac e2 Uh\otimes U\jj\otimes H_2z .
+\end{align*}
+In particular $\widehat R-\widehat S=-2sX$. In each expression let
+$B_1^*,B_2^*$ denote the contributions of the two blocks before the
+factors $I\mp Q$ on the last index. Their parts independent of
+$b,e$ coincide. Hence
+\[
+ B_1^*-B_2^*=(I-Q^2)^{-1}(\widehat{B'}^-+Q\widehat{B'}).
+\]
+Compare with the \emph{exact} leaf with the same $U,H,a,d_0$ and
+shears $(1-\tau)b,(1+\tau)e$. This retains $I_A,I_C$, the two
+projections in $V$ and $L$. The difference from the hatted value
+is exactly $Q_0(B_1^*-B_2^*)$. Thus
+\begin{equation}\label{eq:delta-b}
+ \|B'_{\rm ex}-\widehat{B'}\|
+ \le\sigma\big(\|\widehat{B'}^-\|+u_*\|\widehat{B'}\|\big),
+ \qquad \sigma=\frac{\|Q_0\|}{1-u_*^2}\le(.708+1.60\delta)\delta .
+\end{equation}
+
+Suppose $\widehat{\prc}<\Dt$. Write $a_U=\|U\ii\|^2$,
+$r=\|U\jj\|^2$, $\xi=\la U\ii,U\jj\ra$, $y_*=a_U/r$.
+Contracting $\widehat{\mathcal P}$ against
+$\det[\,\cdot\,,H\jj]$ merely rescales the two shear variables
+in \eqref{eq:p0}. Minimizing the resulting square plus
+$k^4(|u|^2+|v|^2)$ over those variables gives
+\begin{equation}\label{eq:cap-a}
+ \frac{\Dt}w>N_{11}\widehat P_N\ge
+ \frac{F}{1+2|\xi|^2+2(\ell/k)^2r^2}
+ \ge\frac{(k^2y_*-\ell^2)^2}{2y_*+2(\ell/k)^2}.
+\end{equation}
+Use $a_Ur=1+|\xi|^2$ and $F\ge(k^2a_U-\ell^2r)^2$.
+The last fraction is increasing for $y_*\ge1$. Evaluating it at
+$M_*=39$ (or $27$ at $c=4/5$) gives
+\[
+ y_*< M_*,\qquad L/r\le r+\mu_*a_U,\qquad
+ \mu_*=p+M_*(1-\zeta)/2.
+\]
+
+\subsection{Weights for the four row components}
+Use orthonormal row coordinates along and perpendicular to $Uh$
+for $R$, and to $Uz$ for $S$, denoting the rows by subscripts
+$p,o$. Put
+\begin{align*}
+ \gamma&=\Tr(N\Bt),\quad\gamma'=\Tr(N\Bs),\quad
+ \eta^2=\gamma\gamma',\\
+ \theta^2&=\max_{h'\in\{h,z\}}
+ \lambda_{\max}\left(
+ \frac{N^{-1/2}(I-3h'h'^\dagger/4)N^{-1/2}}{h'^\dagger N h'}
+ \right).
+\end{align*}
+In $V^2$ replace the product of $\nu^2$ and the radicand in
+\eqref{eq:V} by
+\begin{align}
+ \mathcal B={}&\eta^2|\det[R_p,S_p]|^2
+ +\theta^2(\|R_o\|^2\|S_p\|^2+\|S_o\|^2\|R_p\|^2)
+ +\nu^2\|R_o\|^2\|S_o\|^2 .\label{eq:weighted}
+\end{align}
+The modified price is smaller or equal since $\eta,\theta\le\nu$.
+Indeed $\eta\le\nu$ follows by arithmetic and geometric means.
+The definition of $\theta$ makes it the least weight satisfying
+\[
+ \theta^2\|Hh'\|^2\|Hv\|^2
+ \ge |\det[h',v]|^2+\tfrac14|\la h',v\ra|^2
+\]
+for all $v$ and either $h'$, and $\nu$ works by \eqref{eq:area}.
+
+The modified price still pays $\Dt$ on all exact leaves.
+In \eqref{eq:project} the middle terms still yield $W_1+W_2$
+by this inequality, the last gives $Z_0|q|^2$, and the first
+now has weight $\eta^2$. Thus \eqref{eq:vextra} holds with
+$\eta^2$ in place of $\nu^2$, precisely the product used in
+\eqref{eq:kstar}. It is at least one by \eqref{eq:minimum}
+applied to $\Bs$. If the modified price were below $\Dt$,
+the deduction of \eqref{eq:seven} would again rule it out.
+
+Set $l=\ell^2$, and define two scalar coefficients and a linear cost
+\[
+ A_*=l,\qquad B^\circ=\max\left(1-l,\frac{1/[16l(1-l)]-l^2}{1-l}\right),
+ \qquad M_N=A_*N_{00}+B^\circ N_{11}.
+\]
+Then for $\omega=\max(\eta,\theta/\sqrt2)$,
+\begin{equation}\label{eq:linear-cost}
+                      \omega^2/\gamma\le M_N .
+\end{equation}
+The $\eta$ estimate is immediate from $\gamma'$. For $\theta$ put
+$T=\Tr N$, $j=N_{00}/T$, $d=\det(N/T)=1/T^2$,
+$v'=h'^\dagger N h'/T$, $x=d/v'$. For either choice of $h'$,
+divide the corresponding matrix in the definition of $\theta^2$
+by $\nu^2$. This matrix has trace $x+3d$ and determinant $4dx^2$.
+Its larger eigenvalue $\rho$ satisfies $0<\rho\le1$ and
+\[
+ \rho=x+3d-4dx^2/\rho\le x+4(1-x)d.
+\]
+Here $3-4x^2\le4(1-x)$.
+Gram determinants for $Hh'$ paired with $H\ii$ or $H\jj$ give
+$x\le\min(j/l,(1-j)/(1-l))$, and $d\le j(1-j)$.
+
+It suffices to dominate $\rho$ by the concave function
+$F_1(j)=8(l+cj)(A_*j+B^\circ(1-j))$.
+At $j=0,l,.8$ its lower bounds are respectively $4l,1,1$ by
+substitution. On $[0,l]$ use $d\le l$ and the chord dominating
+$j/l+4l(1-j/l)$. On $[l,.8]$ use $\rho\le1$.
+On $[.8,1]$ use $\rho\le x+3d\le5(1-j)$ and the last chord.
+This proves \eqref{eq:linear-cost}.
+
+
+\subsection{Interpolating only the parallel rows}
+In \eqref{eq:weighted} and $K_N$ freeze the perpendicular rows at
+their exact values. Interpolate the parallel rows and $\mathcal P$
+linearly from their hatted to their exact values. Only vector norms
+are computed along this path. Write $J_t$ for the square root of
+the resulting modified price.
+
+Set $\kappa=1-\|Q_0\|/(\sqrt2(1-u_*))$. The Hermitian parts of
+$(I\pm Q)/(1\pm\tau)$ dominate $\kappa I$ by the traceless norm
+bound. In $\widehat R_o$ the only contribution is the projection
+of $b Uz\otimes(I-Q)Hh$. The exact row uses $1-\tau$ in place of
+$I-Q$. Thus its norm grows by a factor at most $1/\kappa$,
+and likewise for $S_o$. By \eqref{eq:weighted} and \eqref{eq:KN},
+\[
+ J_0\le\sqrt{\widehat{\prc}}/\kappa,\qquad J_1\ge\sqrt{\Dt} .
+\]
+In this interpolation subscript $0$ on $J_t$ denotes the initial
+value of the scalar path.
+
+Write $M_t^2=\|R_t\|^2+\|S_t\|^2$ and use $M_\pm$ for the
+corresponding two signed evaluations without interpolation.
+The differences $R_{\rm ex}-\widehat R=S_{\rm ex}-\widehat S=:W_*$
+are equal as the same difference $R-S$ holds at both endpoints.
+In particular
+$\sqrt2\|W_*\|\le\sigma(\widehat M_-+u_*\widehat M_+)$.
+The square root of \eqref{eq:weighted} is the norm of a vector
+of one weighted determinant and three weighted tensor products.
+The squared norm of the derivative of this vector is at most
+\[
+ \big[2\eta^2(\|R_p\|^2+\|S_p\|^2)+
+        \theta^2(\|R_o\|^2+\|S_o\|^2)\big]\|W_*\|^2
+ \le 2\omega^2 M_t^2\|W_*\|^2 .
+\]
+For the determinant, both differentiated rows are projections of
+$W_*$, giving the sum of the two row norms times $\|W_*\|$.
+
+For any physical product map, write $r_F=\|F\jj\|^2$,
+$a_F=\|F\ii\|^2$ and introduce the two pairs of tests
+\begin{align*}
+ (Z_1^\pm)^2&=\frac{M_N}{8s^2\beta}
+ \big[(r_{I_C}+\mu_*a_{I_C})\|R^\pm\|^2+
+      (r_{I_A}+\mu_*a_{I_A})\|S^\pm\|^2\big],\\
+ (Z_2^\pm)^2&=wN_{11}P_N^\pm+\beta\gamma K_N^\pm,\qquad
+ Z^\pm=Z_1^\pm+Z_2^\pm .
+\end{align*}
+Each square here is nonnegative and separately linear in all four
+effects. Thus, on any collection of disjoint leaves, evaluation
+at the identity and the triangle inequality give
+\begin{equation}\label{eq:Zbound}
+ \|Z^-\|_{\ell^2}\le Z_*=
+ \sqrt{\frac{(A_*+B^\circ)(1+\mu_*)}{2s^2\beta}}+
+ \sqrt{\frac{w+\beta}{2}}.
+\end{equation}
+Use integrals instead of sums for continuous records and truncate
+at finite depths before taking limits.
+
+On the path $J_t^2\ge\beta\gamma r M_t^2/8$. To bound the first
+contribution to $|J_t'|$, multiply the derivative bound for
+$\sqrt{\mathcal B}$ by $\sqrt L/(8sJ_t)$. By
+\eqref{eq:linear-cost} and $L/r\le r+\mu_*a_U$ this contributes
+at most $\sigma(\widehat Z_1^-+u_*\widehat Z_1^+)$.
+The remaining terms are squared norms of affine vectors and
+contribute at most $\sigma(\widehat Z_2^-+u_*\widehat Z_2^+)$
+by \eqref{eq:delta-b} and Cauchy--Schwarz. Freezing the two rows
+can only decrease the derivative norm for the vector in $K_N$.
+At zeros use $\sqrt{J_t^2+\varepsilon}$ and take
+$\varepsilon\downarrow0$ after integration.
+Consequently
+\[
+ \sqrt{\Dt}\le\sqrt{\widehat{\prc}}/\kappa+
+ \sigma(\widehat Z^-+u_*\widehat Z^+).
+\]
+Here and below $\widehat{\prc}$ denotes the original price on the
+corrected maps. Its $K_N$ term gives
+\[
+ \frac{(\widehat Z_1^+)^2}{\widehat{\prc}}
+ \le\frac{M_N}{\gamma}\frac{1+\mu_* M_*}{s^2\beta^2}
+ \le\frac{B^\circ(1+\mu_*M_*)}{l s^2\beta^2}<339^2,\qquad
+ \widehat Z_2^+\le\sqrt{\widehat{\prc}}.
+\]
+This proves
+\begin{equation}\label{eq:corrected-root}
+ \sqrt{\Dt}\le(1/\kappa+340\sigma u_*)\sqrt{\widehat{\prc}}
+                     +\sigma\widehat Z^- .
+\end{equation}
+For $\widehat{\prc}\ge\Dt$, excluded for the filter estimate,
+\eqref{eq:corrected-root} holds trivially.
+
+\subsection{Restoring physical scales}
+For $T'=(I-E)_C\mathcal T_\perp$ denote by $a',b',d'$ the norms of
+its projections onto $(+,-),(-,+),(+,+)$, respectively.
+Their squares sum to at most $(1+e_*)^2\delta^2$.
+By \eqref{eq:two-sym} and \eqref{eq:sym-bound},
+\[
+ \sqrt2\|E\|\le a'+d',\qquad
+ \sqrt2\|J-(\Tr J)I/2\|\le b',\qquad
+ \sqrt2\|L'_0\|\le d'.
+\]
+For the first inequality use $\|\Pi_{+-}\mathcal A_{L'}\|\le
+\|\Pi_{++}\mathcal A_{L'}\|$ and project onto $(+,-)$.
+The two filters restoring the hatted maps to the original ones
+therefore have product of least singular values at least
+\[
+ m'=\frac{(1-(a'+d')/2)(1-b'/2-e_*\delta/2)}{1+e_*^2}
+\]
+by their Hermitian parts before scalar division.
+Also \eqref{eq:qnorm} and $Q_0=L'_0-(JQ)_0$ give
+\begin{align*}
+ \kappa&\ge1-\frac{d'+(1+e_*)\delta u_*}{2(1-u_*)}
+            \ge1-d'/2-2\delta^2,\\
+ \kappa m'&\ge1-(a'+b'+2d')/2-2\delta^2-e_*\delta/2-e_*^2
+            \ge1-1.225\delta-6\delta^2 .
+\end{align*}
+The last estimate uses $\sqrt6/2<1.225$. Monotonicity in each
+effect gives $\sqrt{\prc}\ge m'\sqrt{\widehat{\prc}}$ and
+$Z^-\ge m'\widehat Z^-$. For the former use nonnegativity and
+superadditivity from Lemma~\ref{lem:price}. The column signs in
+the latter commute with output corrections. Thus
+\[
+ \sqrt{\prc}\ge m_0\sqrt{\Dt}-\sigma Z^-,
+ \qquad m_0=\frac{\kappa m'}{1+340\kappa\sigma u_*}
+           \ge1-1.225\delta-290\delta^2 .
+\]
+Put $t=1-m_0+(.708+1.60\delta)\delta Z^-/\sqrt{\Dt}$.
+For $t\le1$, completing the square using $t\ge .708\delta Z^-/\sqrt{\Dt}$
+gives
+\[
+ 2t-t^2\le2.45\delta+2(.708)\delta Z^-/\sqrt{\Dt}+
+          \big(580+(1.60/.708)^2\big)\delta^2 .
+\]
+For $t>1$ the right side still bounds $1-(1-t)_+^2$ by decreasing
+$Z^-$ to the value giving $t=1$. Reinsert an amplitude factor
+$v>0$, so $q_{\rm s}=v^2(1+\delta^2/4)/2$. In physical scales
+we obtain
+\[
+ q_{\rm s}-\prc/(2\Dt)
+ \le\tfrac12 v^2(2.45\delta+625\delta^2)
+                          +.708v\delta Z^-/\sqrt{\Dt} .
+\]
+The error mass is $v^2\delta^2/8$. On omitted leaves, where
+$\lambda=0$ or $\delta>.04$, the success mass is at most 2501
+times their own error mass. Sum over all leaves using
+$\sum v^2\le2P$, Cauchy--Schwarz and \eqref{eq:Zbound}. For
+$x=\sqrt{R_e}$ this gives
+\[
+ P-\tfrac14\le
+ \left[4.9\sqrt P+\sqrt8(.708)Z_*/\sqrt{\Dt}\right]x+2501x^2 .
+\]
+The second term in brackets is at most $C-2.45$.
+For $x\le.02$ use $\sqrt P\le P+1/4$ and
+$(2501+5C)/.9<2900$ to obtain \eqref{eq:robust}, and
+for $x>.02$ it holds since $P\le1$.
+The constants involving the angle follow by bounding each factor
+on 1000 equal subintervals of $0\le\chi\le1$.
+The script uses monotonicity of $c,s,\ell^2,\beta,p$ and
+separate bounds on the factors of $\zeta$, with outward rounding
+of square roots by integer square root.
+
+
+\subsection{The limiting coefficient}
+Keep $\lambda=1$ for the expansion. Only leaves with
+$\prc<\Dt(1+\delta^2/4)$ need attention. On them
+$\widehat{\prc}\le\Dt(1+\delta^2/4)/(m')^2$ stays bounded.
+The argument of \eqref{eq:cap-a}, with the new bound in the
+numerator, bounds $a_U/r$ by a finite constant. Thus $a_Ur\ge1$
+bounds $r$ away from zero. The difference
+$\widehat R-\widehat S=-2sX$ implies
+$\widehat K_N\ge s^2 r\|X\|^2/4$. Since
+$\gamma\ge\ell^2\Tr N$ and $\|X\|^2\ge2$, both $r$ and $N$ are
+bounded. Hence $U,H$ and their inverses are bounded. So are the
+shears, by the perpendicular rows of $\widehat R,\widehat S$.
+For example the first such norm is $|b|s\|H_1h\|/\|Uh\|$.
+The parameters $a,d_0$ drop out identically, even after the
+output corrections, since the first columns of $A,C$ occur only
+paired with columns one and three of $D$, respectively.
+
+Take any convergent subsequence of these bounded parameters with
+$\delta\to0$, allowing $c$ to vary within $\sco$.
+The limit is an exact leaf with price at most $\Dt$.
+Theorem~\ref{thm:leafprice} forces $G=N=I$ and $b=e=0$ there.
+By simultaneous unitary changes on $A,C$ and on $B,D$ we may
+take $U,H\to I$, preserving the target line. All denominators and
+the radical defining the price are nonzero there. Expand in
+$E,J,Q$ around the exact leaf of the same $U,H,b,e$. Its price
+is at least $\Dt$. Derivatives may be evaluated at the flat limit
+with an $o(\delta)$ remainder, uniformly by the subsequence argument.
+
+The derivative in $Q$ vanishes because both shears vanish at
+the limit. For $J$ the trace is second order, and the variation
+of $V$ uses only the determinant on $D$. With
+$T=J+J^\dagger$ traceless to first order the remaining variation
+is $wT_{00}+\beta\Tr(\Bs T)=0$ to that order, since $w=c\beta$.
+For $E+E^\dagger=\mat{t}{x+\ima y}{x-\ima y}{-t}$ the variations
+of $V,wN_{11}P_N,\beta\gamma K_N$, respectively, are
+\[
+ \tfrac12((c-\zeta)t-sx),\qquad w(ct-sx),\qquad
+                  \tfrac\beta2((c-1)t-sx).
+\]
+For example $V$ uses $\sqrt L\,\|(I+E)z\|$ at these flat
+coordinates, and $K_N$ uses the mean of the squared norms of
+$(I+E)\jj,(I+E)z$. The coefficient of $t$ cancels. Hence
+\[
+ \Dt(1+\delta^2/4)-\prc\le s(1+\beta+2w)|x|/2+o(\delta).
+\]
+
+In the same coordinates
+$\mathcal T-\mathcal O=E_C\mathcal O+J_D\mathcal O+
+\mathcal A_Q(I)+o(\delta)$, with $X=I$ in the last explicit term.
+By contraction its $BD$-antisymmetric component there is
+$(\epsilon Q_0)_{ik}\epsilon_{jl}$ and
+$\|\mathcal A_Q(I)\|^2=6\|Q\|^2$. The $J$ contribution is
+orthogonal to the other two by $AC$ symmetry. Consequently
+\[
+ \delta^2\ge2\|E^t+Q_0\|^2+4\|Q_0\|^2+o(\delta^2)
+        \ge\tfrac43\|E\|^2+o(\delta^2).
+\]
+Use $|x|\le\sqrt2\|E\|$. In the sum, for any fixed positive
+cutoff on $\delta$, the omitted leaves weigh $O(R_e)$ and
+$\sum v^2\delta/2\le2\sqrt{P R_e}$ on the rest.
+By \eqref{eq:robust}, $\limsup P\le1/4$. Taking the cutoff to
+zero gives \eqref{eq:slope}. The uniform inequalities pass to
+limits of instruments by continuity of $P,R_e$, using an
+arbitrarily small fixed surplus in the asymptotic coefficient.
+
+The first-order comparison for one product leaf is sharp.
+Take flat filters and zero shears, $E$ real symmetric with zero
+diagonal and positive off-diagonal, $Q=-E^t/3$ and $J=0$ to first
+order. The maps can be rescaled to contractions. This statement
+does not require that such leaves fit together in an optimal tree.

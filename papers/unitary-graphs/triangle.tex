@@ -1,0 +1,147 @@
+\section{What the zero entry forces}\label{sec:zero}
+Throughout this section failures are integrated in the divided
+measure of Section~\ref{sec:cov}. Refine each failure into positive
+rank-one products by spectral decomposition. This preserves every
+linear test at each position. Write the four coordinates of a
+local column as $(G_1,G_2,H_1,H_2)$, suppressing primes on the
+column. Its effect is the column times its adjoint. For real
+$\delta$ put
+\[
+ F_\delta=X_{21}-(1-\delta)P_{21},\qquad
+ D_\delta=X_{12}-(1-\delta)Q_{12}.
+\]
+On hits these are $f',d'$ for every $\delta$. On a rank-one
+factor, $F_\delta=G_2\overline{H_1-(1-\delta)G_1}$ and
+$D_\delta=(G_1-(1-\delta)H_1)\bar H_2$.
+
+\subsection{Failure tests with a third weight}
+By $X_{12,i}=0$ at the input,
+\begin{equation}\label{eq:Hzero}
+ D_* H_k=\Real\Ef[X'_{12,i}F'_{\delta,j}s_k'],\qquad
+ S Q_k=\Real\Ef[X'_{12,i}F'_{\delta,j}L_k'] .
+\end{equation}
+Cauchy--Schwarz in the first equation at $\delta=0$ gives
+\begin{equation}\label{eq:H1}
+ H_k^2\le2a_k(b_i+2-g_i).
+\end{equation}
+Group $H_{2,i}G_{2,j}\sqrt{s_k'}$ against
+$G_{1,i}(H_{1,j}-G_{1,j})\sqrt{s_k'}$ in absolute value.
+The two squared budgets are $D_*a_k$ and $2D_*(b_i+2-g_i)$,
+by subtracting the hit tests from the input products.
+Interchanging $G_{1,i}$ with $H_{2,i}$ and keeping $\delta$
+gives
+\begin{align}
+ H_k^2&\le \left(a_k+\frac{2-g_i}{y_j}\right) B_i(\delta),
+ \label{eq:H2}\\
+ B_i(\delta)&=2(1-\delta)b_i+\frac{2\delta g_j}{y_i}
+          +\delta^2\left(a_k+\frac{2-g_j}{y_i}\right).\nonumber
+\end{align}
+In fact the first budget is $P_{11,i}y_k-\Es\alpha_k$.
+For the other, the $j$-factor is
+\[
+        2s_j'-2\delta(P_{11,j}'-\Real X_{11,j}')+\delta^2 P_{11,j}' .
+\]
+Its hit value is $2(1-\delta)\alpha_j+\delta^2$.
+In \eqref{eq:H2} each budget has been divided by $D_*$.
+
+For the second equation in \eqref{eq:Hzero} abbreviate $\mu=\mu_k$,
+$T_i=T_i^{(k)}$, $T_j=T_j^{(k)}$. The failure integral of the
+same $j$-factor with $Q'_{22,i}L_k'$ is
+\begin{equation}\label{eq:Vj}
+ V_j(\delta)=2D_*T_j-2\delta(D_*T_j-\mu y_jg_j)
+                         +\delta^2(\mu P_{11,j}-m).
+\end{equation}
+Define $Z_i$ by $\min_\delta V_j(\delta)=2D_*(T_j-Z_i)$,
+so $0\le Z_i\le T_j$. The minimum exists for a nonnegative
+quadratic, including a constant one. The two groupings give
+\begin{align}
+ Q_k^2&\le 2K_0(T_j-Z_i)(\mu P_{11,i}-m),\label{eq:Q1}\\
+ Q_k^2&\le 2K_0(\mu-m)
+       [a_j+(2-g_i)/y_k-P_{11,i}\phi_{jk}\nu_k] .\label{eq:Q2}
+\end{align}
+The first uses the minimizing $\delta$. In the second use zero
+and pair $H_{2,i}G_{2,j}$ with $G_{1,i}(H_{1,j}-G_{1,j})$,
+both with weight $L_k'$.
+
+\subsection{A weighted variance}
+Use the positive measure with density $Q'_{22,i}P'_{22,j}L_k'$
+relative to the divided measure. It has mass $\mu$ and its hit
+restriction is unchanged. Let
+\[
+   d'=D'_{0,i}/Q'_{22,i},\qquad
+   f'=\overline{F'_{\delta,j}}/P'_{22,j}
+\]
+on the support of the density, for the minimizing $\delta$
+in \eqref{eq:Vj}. Let $d=d_i$ and $f=\overline{F_{\delta,j}}$
+be the corresponding input entries. Their unnormalized first
+moments are $\mu d,\mu f$ and that of $d'\bar f'$ is $\mu d\bar f$.
+On the omitted sets each canceled numerator is zero. The second
+moments on failures are bounded by $2D_* T_i$ and $2D_*(T_j-Z_i)$,
+respectively, using the positive Gram minors as in \eqref{eq:gramlocal}.
+Write
+\[
+  U_k=Q_k-t(a_i+a_j-\nu_k-Z_i),\quad
+  V_k=\Es(d'-f'),\quad G_i=|d_i|^2/S,\quad
+  N_k=R_i+R_j+2Q_k .
+\]
+Here $T_i+T_j=a_i+a_j-\nu_k$.
+The squared norm of the difference on the failures, followed by
+maximization over the complex number $f$, yields
+\begin{align}
+ S U_k&\le-\mu\Real(d\bar f)
+     -\frac{|\mu(d-f)-V_k|^2}{2(\mu-m)}
+ \le\Real(\bar d V_k)-(\mu+m)|d|^2/2 .\label{eq:variance}
+\end{align}
+For $\mu=m$ the numerator must vanish and the fraction is omitted.
+The last bound follows by completing a square, also in that case.
+By Cauchy--Schwarz $|V_k|^2\le mS N_k$. Hence for $0<\theta\le1$
+\begin{equation}\label{eq:theta}
+   2\theta U_k\le\theta^2 N_k+
+            [m(1-\theta)-\theta\mu]G_i .
+\end{equation}
+Dropping the squared difference in \eqref{eq:variance} also gives
+$U_k\le\sqrt{2y_jG_i/S}$. Indeed $|f|^2\le2y_j$ by its full
+second-moment bound $SR_j+2D_*(T_j-Z_i)\le2\mu y_j$.
+
+There is a useful variant. For $v>0$ use $D'_{v/\mu,i}$
+in place of $D'_{0,i}$. Its normalized input is $(1-v/\mu)d$.
+The first failure budget changes by
+\[
+     B_i^D(v)=-2(v/\mu)D_*T_i-2v y_i g_i+
+            v^2(Q_{11,i}/\mu-m/\mu^2).
+\]
+Thus in \eqref{eq:theta} replace $G_i$ by $(1-v/\mu)^2G_i$
+and add $\theta B_i^D(v)/S$ on the right.
+
+\subsection{A phase-sensitive failure test}\label{sec:residual}
+The two diagonal blocks dominate $\mu_i I$. Since $d_i=-Q_{12,i}$,
+their determinants give
+\begin{align}
+ G_i&\le r_i^{\rm pos}\nu_i\big((2+g_i)y_i+\lambda_i\big),\label{eq:G}\\
+ |P_{12,i}|^2/S+G_i&\le 2r_i^{\rm pos}\nu_i(2y_i+\lambda_i)=:C_i^P .
+ \label{eq:paircap}
+\end{align}
+The sum in \eqref{eq:paircap} cancels $g_i$ exactly.
+We next show that
+\begin{equation}\label{eq:K}
+ Q_k\le \sqrt{(C_i^P-G_i)G_j}
+           +2\sqrt{t e\,[t a_j+w_k(2-g_i)]}.
+\end{equation}
+In \eqref{eq:Hzero} take the third weight $D_k'$ in place of
+$L'_k$ and use $\delta=0$. Add the term
+$P_{12,i}'\overline{d_j'\bb_k'}$ inside the failure integral.
+It vanishes on hits and its total integral is the input product.
+On failure rays the modified integrand is
+\[
+   G_{1,i}\overline{(H_{1,j}-G_{1,j})}
+   \left(\bar H_{2,i}G_{2,j}D'_k-\bar G_{2,i}H_{2,j}\bar\bb_k'\right).
+\]
+The integral of the squared modulus of the parenthesis divided by
+$D_k'$ is at most $2e_{\rm f}$. To see this, bound
+$|\bb_k'|^2/D_k'$ by $D_k'$ and use zero for a zero denominator.
+Both diagonal contributions then have integral $1-m$, and the
+cross contribution is $-2\Real\Ef\prod\bb_i'=-2(1-m-e_{\rm f})$.
+The other squared budget, with weight $D_k'$, is
+$2D_*(a_j+(2-g_i)/y_k)$. Apply Cauchy--Schwarz, divide by $S$
+and use \eqref{eq:paircap}, $|\bb_k|\le1$ and $e_{\rm f}\le D_* e$.
+This proves \eqref{eq:K} over complex effects.

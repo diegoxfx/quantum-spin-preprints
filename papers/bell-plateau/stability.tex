@@ -1,0 +1,159 @@
+\section{Rigidity in limits of near-optimal protocols}\label{sec:stability}
+The unit-modulus conclusion about individual successes survives
+when both the output and the probability approach their optimal
+values. An argument summing a small error per round would depend on
+the depth. We use a stopped product of two local martingales instead.
+
+\begin{theorem}\label{thm:limit}
+Fix $c$ in the interval of Theorem~\ref{thm:main}. Let the
+success probabilities of a sequence of local protocols tend to
+$1/4$, and let their conditional fidelities tend to one.
+Use local refinements of the protocol tree into individual Kraus
+maps, including local measurements of unused registers at success,
+so that the final successful maps have two rows each. Under
+the law of the actual successful outcomes the four local effects,
+each rescaled to have trace equal to its input dimension, approach in
+probability the compact set of normalized effects in \eqref{eq:leaf}
+with $G=N=I$, $b=e=0$ and $|a|=|d_0|=1$.
+\end{theorem}
+Here approach means that the distance to the set tends to zero.
+The statement concerns the successes as a population. It does not
+give a uniform bound on each very rare record.
+
+\subsection{A reference law and tests valid at all prefixes}
+Truncate each tree at a finite depth with vanishing loss of success
+mass and of target overlap. Keep the local refinements of all
+retained successes and use single local Kraus maps on failures as
+well, adding a trivial initial step if necessary. Use as reference
+law the record distribution
+on the maximally mixed input. Normalize the four cumulative effects
+$X,N,Y',Z$ at each prefix to traces $3,2,3,4$, respectively.
+Their product is the effect density with respect to this law.
+Indeed the reference probability of a product branch is the
+product of the four normalized traces. At a turn just one effect
+moves and its conditional mean is its previous value.
+This remains true in the presence of continuous answers.
+Let $F_{\rm end}\in[0,72]$ be the terminal probability density
+of actual success relative to this law, zero on a failure, and
+write $Q$ for its conditional expectation at a prefix.
+
+Take a subsequence with a weak terminal limit, keeping the success
+flag and, on successes, the normalized Kraus maps. The compactness
+argument of Section~\ref{sec:price}, with traces scaled as above,
+applies verbatim. Almost every limiting nonzero success has $G=N=I$
+and $b=e=0$ in leaf scales, because the lower semicontinuous
+minorant already spends the full budget $\Dt/2$. Its normalized
+effect on $A,C,D$ is $2F_{\rm end}T(u_*,v_*)$. With
+$E'=X\otimes Y'\otimes Z$, we have in particular
+\[
+       \la r_i,E' r_i\ra=8 F_{\rm end},\qquad i=A,C .
+\]
+On zero output or failure the same identity holds almost surely:
+its left side is nonnegative and the nonzero successes alone
+account for the full integral $8/4=2$ of each test. Consequently
+$E' r_i=0$ there.
+
+Let $\mathcal H$ be the closed convex hull of the support of the
+limiting terminal tuple $(E'r_A,E'r_C,F_{\rm end})$. It is compact.
+A tuple in $\mathcal H$ with last entry zero has both vectors zero.
+One with last entry $Q>0$ has vectors $2Q$ times an average of
+\eqref{eq:ra} and \eqref{eq:rc} with the same mixing law.
+Indeed the descriptions hold on the support by compactness of
+the normalized maps and continuity on positive-density successes,
+and finite convex combinations suffice in finite dimension.
+At zero density use positivity and the equality of the tests.
+
+At any prefix the tuple $(E'r_A,E'r_C,Q)$ is a martingale, since
+the product is linear in the one moving effect. Its distance to
+$\mathcal H$ is a nonnegative submartingale whose terminal
+expectation tends to zero. Hence the maximum distance anywhere
+on the realized path tends to zero in reference probability:
+stop at the first excess over any fixed threshold and use conditional
+Jensen. This uniform assertion allows use of the constraints both at
+a stopping time and at its preceding node.
+
+\subsection{Two effects that must agree}
+We track $A$ and $D$. Use $e=e_1$ at $D$ in this section only,
+$p_A=c e_2+e_4$, $\widehat p=p_A/\|p_A\|$, and set
+\[
+ a_1=\la e,Ze\ra,\quad a_2=\la\widehat p,Z\widehat p\ra,
+ \quad \mathcal D=(X_{11}-X_{33})(a_2-a_1).
+\]
+Under the reference law $\mathcal D$ is a bounded martingale
+starting at zero, since $A$ and $D$ never move together.
+Call a prefix regular if $Q>0$ and both compressions of $X$ to
+positions $1,3$ and of $Z$ to $\operatorname{span}(e,p_A)$ are
+positive definite. Consider an exact limiting tuple in $\mathcal H$
+at a regular prefix. As in \eqref{eq:tworows} the $r_A$ equation
+contracted at $C_2$ has rows only at $A_1,A_3$. Independence of
+$Ze,Zp_A$ gives $X_{21}=X_{23}=0$. The $r_C$ test contracted at
+$C_3,D_2$ gives $X j_A$ proportional to $j_A(x)$, where $x$ is
+the mean of $u_*$ in the common mixing law. Thus
+\[
+ X=\begin{pmatrix}p_1&0&r_1 x\\0&r_1&0\\r_1\bar x&0&r_1\end{pmatrix},
+ \qquad p_1>r_1|x|^2,\qquad r_1>0 .
+\]
+The two rows of the $r_A$ test now read, for a nonzero scalar $\gamma$,
+\begin{align*}
+ -s p_1 Ze+r_1 x Zp_A&=\gamma(-s e+x p_A),\\
+ -s r_1\bar x Ze+r_1 Zp_A&=\gamma(-s y e+p_A).
+\end{align*}
+Subtract $x$ times the second row from the first. This makes $Ze$
+parallel to $e$. Hermiticity in the second row then gives
+\begin{equation}\label{eq:match}
+       Ze=a_1e,\qquad Zp_A=a_2p_A,\qquad p_1 a_1=r_1 a_2>0 .
+\end{equation}
+In particular $\mathcal D\ge0$.
+
+The same sign holds for a single child of a regular limiting
+prefix whenever its tuple lies in $\mathcal H$, even if the
+child is singular. A $B$ or $C$ step leaves $\mathcal D$ unchanged.
+For an $A$ step the two $Z$ directions are fixed as in
+\eqref{eq:match}. If the child has $Q>0$, comparing the $A_1,e$
+and $A_3,p_A$ coefficients gives
+$X_{11}a_1=X_{33}a_2>0$, with the same form for $X$ as above
+allowing equality $p_1=r_1|x|^2$. At $Q=0$ the $r_A$ image
+vanishes, so $X e_1=X e_3=0$. Indeed $Y'j_C$ was nonzero at
+the parent. For a $D$ step with $Q>0$ the $r_C$ test still
+determines $x$ from the unchanged $X$. The same subtraction gives
+\eqref{eq:match}. At $Q=0$ independence of $Xe_1,Xe_3$ forces
+$Ze=Zp_A=0$. Thus in every case $\mathcal D\ge0$, and for
+$Q>0$ the structural relations persist, possibly with singular $X$.
+
+\subsection{Stop before any of the tests degenerates}
+Fix $0<\delta<1/8$. Stop at the first time $Q$ or either least
+eigenvalue of the two compressions is at most $\delta$, or at
+termination, whichever comes first. The root is regular and lies
+strictly above the thresholds for all sufficiently late protocols.
+Take a joint weak limit of the stopped, preceding and terminal data,
+retaining the moving site and whether termination triggered the stop.
+The preceding node is regular in the limit. The uniform distance
+estimate puts both tuples in $\mathcal H$. The one-child argument
+therefore shows $\mathcal D\ge0$ at the stop. Optional stopping
+gave expectation zero for every protocol, so $\mathcal D=0$
+almost surely in this limit. On $Q>0$, \eqref{eq:match} gives
+\[
+      X=J(x),\qquad |x|\le1,\qquad a_1=a_2>0
+\]
+using $\Tr X=3$.
+
+Finally take a further weak limit of these joint laws as
+$\delta\downarrow0$. The limiting terminal marginal is still
+the originally chosen one. The identities
+\[
+ \E[F_{\rm end}\mid\text{stopped data}]=Q,\qquad
+ \E[X_{\rm end}\mid\text{stopped data}]=X
+\]
+hold in both limits by testing against continuous functions of the
+stopped effects and $Q$. Thus actual successes give no weight to
+$Q=0$, and $\operatorname{ran}X_{\rm end}\subseteq\operatorname{ran}X$
+almost surely, by positivity. Wherever $Q>0$, the stopped
+relations above pass to the limit, including $a_1=a_2>0$ since
+a zero common value would annihilate $r_A$. Unless already terminal,
+the only possible threshold is now singularity of the $1,3$
+compression of $X$. On a positive-density terminal success the
+compression is singular as well. Therefore $|x|=1$ and support
+inclusion forces $u_*=x$ on nonzero successes. The same reasoning
+for $C$ gives $|v_*|=1$. Every terminal limit has this property,
+so weighting by the bounded density $F_{\rm end}$ proves
+Theorem~\ref{thm:limit}.

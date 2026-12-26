@@ -1,0 +1,131 @@
+\section{A finite test for this order restriction}\label{sec:finite}
+Let $q=1/4$. For correct and error probabilities
+$p,r$, Theorem~\ref{th:linear} gives $p\le q+31r$. The following
+rule needs only this inequality on every conditional trial.
+Let $K_n$ count correct answers and $\mathcal E_n$ denote no error.
+For integers $k$ and $0\le w\le1$ put
+\[
+ f_k(i)=\min(1,(31/32)^{k-i}),\qquad
+ f(i)=w f_k(i)+(1-w) f_{k+1}(i).
+\]
+Reject with probability $\mathbf 1_{\mathcal E_n}f(K_n)$, using
+independent verifier randomness. Under the null the rejection
+probability is at most $\E f(\mathrm{Bin}(n,q))$. Indeed each pair of
+successive values $u_0,u_1$ is increasing with $u_1/u_0\le32/31$,
+also after averaging over independent remaining reference trials.
+Therefore
+\[
+ p u_1+(1-p-r)u_0
+ \le q u_1+(1-q)u_0+r(31(u_1-u_0)-u_0)
+ \le q u_1+(1-q)u_0 .
+\]
+Backward induction, giving zero payoff on every path with an error,
+proves the claim. Under the alternative of parameter $P_*$ the
+rejection probability is exactly $\E f(\mathrm{Bin}(n,P_*))$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Resource & $P_*$ (rounded) & Necessary $n$ & Sufficient $n$ & $k$ & $w$\\
+\midrule
+$c=15/17$ & $.2518989865$ & $1\,401\,756$ & $1\,406\,666$ & $352\,544$ & $.4647$\\
+$c=4/5$ & $.2512431222$ & $3\,267\,877$ & $3\,272\,910$ & $819\,548$ & $.2572$\\
+Square & $1/3$ & $804$ & $1950$ & $587$ & $.3042$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two error tolerances are $\alpha=.05$ for false positives and
+$\beta_{\rm II}=.0002$ for missed detections. In the first two rows
+we use the optimal separable protocols of \cite{plateau}. In the last
+we use the explicit separable strategy of \cite{square}.
+The sufficient sizes apply to the rank-order restriction only.
+The necessary sizes apply also to the unrestricted local class
+on the same resource.
+
+For the necessity argument take the independent error-free local
+protocol attaining $q$. Under these two simple laws all record
+likelihood ratios depend only on the correct count and increase
+with it. Moving rejection mass toward the largest likelihood ratios
+first at fixed null probability proves optimality of the upper
+threshold, randomizing on a possible tie. At each necessary size the
+best level-$.05$ rule against this simple null misses with probability
+below $.0002$, and one trial earlier it misses with probability above
+$.0002$. Ignoring an extra trial is always possible. These crossings
+give lower bounds even if the test can use the full record.
+
+The script \texttt{finite.py} checks both claims by rational enclosures.
+The input intervals from \cite{plateau} are
+$[.25189898651525,.25189898651527]$ and
+$[.25124312220973,.25124312220976]$. For a binomial law with
+parameter $a/(a+b)$ start at the mode with relative mass one.
+The ratios upward and downward at index $i$ are
+$(n-i)a/((i+1)b)$ and $ib/((n-i+1)a)$. Bound relative masses in
+units of $10^{-38}$, rounding outward. Along each tail successive
+ratios are nonincreasing, so at relative weight bounded by $u$ with
+next ratio $r<1$ the omitted mass is bounded by $ur/(1-r)$.
+Bound $f_k$ similarly by outward multiplication by $31/32$ below
+$k$. Normalize with opposite endpoints of the total mass interval.
+For the simple threshold check the tie weight
+$(\alpha-\Pr_q(K_n>k'))/\Pr_q(K_n=k')$ is in $[0,1]$, then bound
+the alternative error including that randomization. Use monotonicity
+in the alternative parameter in every comparison.
+
+\subsection{Unrestricted local trials on the prepared inputs}
+We now drop the order restriction on the laboratories within each
+trial. The necessary sizes derived above are unchanged as lower
+bounds. The next sufficient sizes use a different test.
+Use $n$ fresh independent ideal trials. Allow arbitrary classical
+adaptation between trials. Conditional on the full past, including
+any labels hidden from the laboratories, there is no shared entangled
+memory or auxiliary shared resource. Each trial is completed before
+the next input is available. For each row below, the event
+$\mathcal A$ of \emph{no wrong guesses and at least $k$ correct}
+satisfies
+\[
+ \Pr_{\rm LOCC}(\mathcal A)<.05,\qquad
+ \Pr_{\text{independent optimal SEP}}(\mathcal A)>.9998 .
+\]
+The SEP strategy first uses the optimal conversion, then reads
+the labels as in Section~1. Its correct probability is
+independent of the labels. The table also gives a necessary
+sample size $n_{\rm low}$ for any test with these error guarantees
+based only on the labels, guesses and abstentions.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$c$ & $n_{\rm low}$ & Sufficient $n$ & $k$ & $b$ & $d$\\
+\midrule
+$15/17$ & $1\,401\,756$ & $230\,000\,000$ & $57\,905\,260$ & $66\,800$ & $.000881$\\
+$4/5$ & $3\,267\,877$ & $280\,000\,000$ & $70\,313\,320$ & $51\,400$ & $.000559$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Sufficiency.}
+By \cite[Theorem~13.1 and Lemma~14.1]{plateau} the announcement
+probability $P=p+r$ and the error probability $R_e=r$ satisfy
+\[
+  P\le 1/4+C\sqrt{r}+2900r,\qquad
+  C=15\quad(c=15/17),\qquad C=10.4\quad(c=4/5).
+\]
+For each row
+use $C\sqrt{r}\le d+C^2r/(4d)$ and
+$C^2/(4d)+2900<b+1$. Thus
+$P-(b+1)r\le1/4+d$.
+The following multiplier has conditional mean at most one:
+\[
+ \frac{\mathbf 1_{\{\text{no error}\}}+
+             b^{-1}\mathbf 1_{\{\text{correct}\}}}{1+(1/4+d)/b}.
+\]
+Hence the product has mean at most one. On $\mathcal A$ its
+natural logarithm is at least
+$k(1/b-1/(2b^2))-n(1/4+d)/b>3$. Markov's inequality gives
+$e^{-3}<.05$. For the specified independent SEP the count is
+binomial with parameter $p_*=P_*$. Its lower tail below $k$
+is at most $\exp[-2n(p_*-k/n)^2]<.0002$. Indeed the log
+moment-generating function of a centered Bernoulli variable
+vanishes with its derivative at zero and has second derivative
+at most $1/4$, a tilted Bernoulli variance. Bound it by $t^2/8$,
+multiply the independent moment bounds and apply Markov's
+inequality at $t=-4(p_*-k/n)$. The strict numerical comparisons
+are checked in \texttt{finite.py}.

@@ -1,0 +1,201 @@
+\section{The small ball}\label{sec:ball}
+We prove \eqref{eq:seven} for $\rho\le1/32$ uniformly over $\sco$. In this appendix only, $R$ denotes
+$\sqrt{|m|^2+|d|^2}$ and $\xi=x-\ima y$.
+
+\subsection{A linear projection}
+Put $d_b=T d+sx m=(b-e)/2$, $m_b=T m+sx d=(b+e)/2$.
+A useful factorization of \eqref{eq:K} is $\Kt=XX^\dagger$,
+$X=[X_-\mid X_+]$, where
+\begin{align*}
+ X_-&=k\ell\mat 1\xi0r,\\
+ X_+&=\begin{pmatrix}
+ k^2m_b & k^2m_b\xi-r(\ell^2+k\ell d_b)\\
+ -k^2+k\ell d_b &(-k^2+k\ell d_b)\xi-\ell^2r m_b
+ \end{pmatrix}.
+\end{align*}
+For instance take $\sqrt r\,U=\mat10\xi r$, realizing $G$.
+Before the normalized difference and sum, the two blocks are
+$\sqrt{r/2}\,[g(Uh)^t+Y_1]$ and $\sqrt{r/2}\,[f(Uz)^t+Y_1]$
+with $Y_1=b h(Uz)^t/2+e z(Uh)^t/2$.
+Their product with the adjoint follows by the projections used
+in \eqref{eq:project}. Direct polynomial checks of the blocks are
+in \texttt{ball\_id.py}.
+
+Write $X_0$ for the value at $G=I,u=v=0$.
+Then $X_0X_0^t=\Bs$, and
+\begin{align}
+ K_*&\ge|\Tr(XX_0^t)|^2\nonumber\\
+ &=|k^2+\ell^2r-k\ell(k^2-\ell^2r)d_b
+                     -k^2\ell^2m_b\xi|^2 .\label{eq:projection}
+\end{align}
+Indeed $K_*$ is the infimum over $N$ of the first right hand
+side of \eqref{eq:kstar}. Apply Cauchy--Schwarz to
+$N^{1/2}X,N^{-1/2}X_0$ using
+$\Tr(N^{-1}\Bs)=\Tr(N\Bt)$. The $a_0$ term contributes
+at least $a_0$ before subtraction, by \eqref{eq:minimum} with
+$Q=\Bs$.
+
+\subsection{No large shears in a counterexample}
+Let $\eta=\zeta-c$, $M_0=1-\eta t$. In this ball
+\[
+ \begin{gathered}
+ T<1.029,\quad .944<F<1.057,\quad 31/32\le r<1.032,\\
+ .994<M_0<1.006,\quad F\ge1+2ct,\quad \Omega\ge M_0^2 .
+ \end{gathered}
+\]
+Use $1\le n\le1+\rho^2/2$ and $F=T^2-s^2x^2$ for the elementary
+bounds. For $F\ge1+2ct$ use $2ct(n-1)\ge-c\rho^3$ and
+$\rho^2-s^2x^2\ge c^2\rho^2$. For the last one let $L_0=n^2+t^2-2cnt$. Then
+\[
+ FL_0-1=(4n^2-L_0)s^2t^2
+ +(2+x^2+y^2)(x^2+y^2)-s^2L_0 x^2 .
+\]
+We have $L_0<1.058$ and
+$|nF-1|\le n^3-1+2cn^2\rho+n\rho^2\le2\rho$.
+The latter estimate after division by $\rho>0$ uses the upper
+bound on $n$ and $\rho\le1/32$. Since $L\ge L_0-2\eta nt$,
+\[
+ \Omega-M_0^2\ge\big((4-1.058)s^2-4\eta-\eta^2\big)\rho^2\ge0
+\]
+by \eqref{eq:weights}.
+
+Set $C_*=\Dt-wP_0-\beta K_*$. We claim
+\begin{equation}\label{eq:csmall}
+ C_*\le M_0+.0084R-.026R^2\le1.007 .
+\end{equation}
+Expand \eqref{eq:p0} and \eqref{eq:projection}, keeping the
+tangent planes of the two absolute squares. The constant terms
+satisfy $wF+\beta(k^2+\ell^2r)^2\ge\Dt-1+\eta t$,
+using $r\ge1-t$ and $\eta=2cw-2\ell^2\beta$.
+The remaining positive quadratic contributes at least
+$wFk^4 R^2/2>.026R^2$ for $R>0$. To bound the linear terms put
+\[
+ J_b=(k^4-\ell^4r^2)/c,\qquad A_b=(k^2+\ell^2r)k^2\ell^2/c .
+\]
+Before the last term of \eqref{eq:projection} is included, the
+two linear coefficients have moduli
+\[
+ ws\,|Fr-J_bT|<.00065,\qquad
+ 2w\,|Fk^2(x+\ima y)-k\ell J_b s x|<.00747 .
+\]
+For the first use $|Tr-1|\le\rho^2+(1-c)|t|r<.0075$,
+$|J_b-1|<.00082$. In the second the real coefficient of $x$ is
+positive and no greater than that of $\ima y$.
+The two corrections are $-2w A_b s x\xi$ and $-2w A_b T\xi$.
+Since $A_b<.113$ the corrected moduli are below $.00067,.00835$.
+Their Euclidean norm is below $.0084$. This proves \eqref{eq:csmall}.
+
+Write $\Delta_s=(1+2s-3s^2)/4$ and $q_4=m^2-d^2=4q$.
+Dropping $W_2$ from $V_0^2$ gives $\widehat V^2$ with
+\begin{align}
+ \widehat V^2/\Omega={}&|1-st d+(cx+\ima y)m|^2
+ +\tfrac{c^2}2 R^2+s^2((\Real m)^2+(\Imag d)^2) \nonumber\\
+ &+\tfrac{sc}2\Real[(T\bar d+sx\bar m)q_4]
+   +\tfrac{s^2}8(F+\Delta_s/2)|q_4|^2 .\label{eq:bootstrap}
+\end{align}
+The terms involving $\ima y\bar m q_4$ cancel between $E_0$ and
+$W_1$ in this expansion. The first square is at least $1-R/16$.
+Minimizing the last two terms freely over $q_4$ retains a coefficient
+of $R^2$ at least
+\[
+ \frac{c^2(\Delta_s/2-2s^2x^2)}{2(F+\Delta_s/2)}>.037 .
+\]
+Here $\Delta_s\ge.28$ since it decreases over the relevant range.
+Alternatively use $|q_4|\le R^2$, $sc\le.48$ and
+$sc\sqrt{T^2+s^2x^2}/2<.248$, dropping the quartic.
+Thus
+\[
+ V_0^2/\Omega\ge1-R/16+\max(.037,c^2/2-.248R)R^2 .
+\]
+Suppose $C_*\ge V_0$ and $R\ge1/3$. By \eqref{eq:csmall},
+$0<V_0/M_0\le1+.0085R-.0258R^2<1$. Its square has the same
+upper bound. Comparing and using $c^2/2\ge.32$ gives
+\[
+       \big(.0258+\max(.037,.32-.248R)\big)R\le .071 .
+\]
+First use $.037$ in the maximum to bound $R$. Substituting the
+upper bound back into the maximum, six applications in all give
+$R<.279$, a contradiction. Thus any violation or equality has $R<1/3$.
+
+\subsection{Local polynomial certificate}
+Put
+\begin{align*}
+ X_s&=\beta(k^2\Kt_{00}+\ell^2\Kt_{11}),&
+ \delta&=\beta(\Tr\Kt-K_*),\\
+ Q_s&=\beta^2\big[(k^2\Kt_{00}-\ell^2\Kt_{11})^2
+                       +s^2|\Kt_{01}|^2\big].&&
+\end{align*}
+Formula \eqref{eq:kstar} gives
+\[
+ 0\le\delta\le X_s,\qquad
+ \delta(2X_s-\delta+s^2\Omega E_0/(2\Dt))=Q_s .
+\]
+Indeed $X_s^2-Q_s=\beta^2s^2\det\Kt\ge0$ and the smaller root
+is selected. Now $E_0\ge(1-R/32-s^2R^2/4)^2>.959$, so
+$\Omega E_0/(2\Dt)>.373$. Keeping $X_-$ in the factorization
+of $\Kt$ gives
+\[
+ 2X_s-\delta\ge X_s\ge\beta s^2(k^2+\ell^2r^2)/4>.0196s^2 .
+\]
+Consequently, with $\gamma=26/(5s^2)$ and $C_*\ge V_0$,
+$C_*^2\le(C_*-\delta)^2+2C_*\delta\le(C_*-\delta)^2+\gamma Q_s$
+because $2\cdot1.007/(.373+.0196)<26/5$.
+It therefore suffices to lower bound
+\begin{equation}\label{eq:ballpoly}
+ \widehat V^2-(\Dt-wP_0-\beta\Tr\Kt)^2-\gamma Q_s .
+\end{equation}
+
+The local variables used in \texttt{localpoly.py} are
+\begin{align*}
+ z'={}&(t,x,y,\Real d-(1+.3\chi)t,\Imag d,\\
+       &\hspace{17mm}\Real m+(1.25-.2\chi)x,\Imag m-(2+.2\chi)y),
+       \qquad b'=n-1 .
+\end{align*}
+Reduce $n^2=1+\rho^2$, substitute $n=1+b'$, then replace the
+standalone term linear in $b'$ using $b'=(\rho^2-b'^2)/2$.
+Multiply \eqref{eq:ballpoly} by $\qa^2\Ra^{10}$.
+Its degree in $\chi$ is at most 32. To check, record $(j,d)$ for
+a numerator of degree at most $d$ over $\Ra^j$. After shifting
+the variables, $F,L$ have bounds $(2,4),(2,5)$. The bracket
+$\widehat V^2/\Omega$ has $(4,10)$, as do $P_0$ and the entries
+of $\Kt$ by the triangular factorization. Thus
+$\Dt-wP_0-\beta\Tr\Kt$ has $(5,14)$ and $Q_s$ has $(10,28)$.
+The multiplier $1/s^2=\Ra^2/(4\qa^2)$ gives the claimed bound.
+Reduction in $n$ leaves these angular degrees unchanged.
+
+The union of supports contains 5304 monomials in the local
+variables. Apply the following calculation separately to all 33
+Bernstein controls in $\chi$. Keep the seven diagonal quadratics
+and discard other terms of known nonnegative sign.
+For every remaining monomial, bound each $b'$ by $\rho^2/2$
+and treat $\rho$ as coordinate 7, starting at 0.
+Keep the two factors with highest priorities
+$(22,64,25,150,200,200,200,30)$, breaking ties by smaller index.
+Bound all other factors by the radii
+given, with $z_b=1/32$ and $b_0=1/3$, by
+\[
+ (z_b,z_b,z_b,b_0+1.3z_b,b_0,b_0+1.25z_b,b_0+2.2z_b,z_b).
+\]
+For the two retained factors use
+\[
+ |z'_a z'_b|\le
+ \tfrac12(\lambda_a (z'_a)^2/\lambda_b+
+          \lambda_b (z'_b)^2/\lambda_a),
+   \quad \lambda=(2,6,2,6,7,8,6,2).
+\]
+Distribute $\rho^2$ to the first three diagonals.
+For every control, all seven coefficients left over are greater
+than $.001$. Thus \eqref{eq:ballpoly} is strictly positive unless
+$z'=0$. The independent expansion in \texttt{ball\_id.py} starts
+from $w_1,w_2$ and checks every coefficient at all 33 nodes.
+
+For nearby $c$ use the same finite list including any zero
+coefficients up to the degree bound. The constant and linear
+terms vanish identically. The first variations of $\widehat V^2,
+P_0,\Tr\Kt$ are $-2\eta t$, $2ct+s\Real d$,
+$-2\ell^2 t-sc\Real d$ respectively, and $Q_s$ has zero first
+variation. All strict margins are preserved by continuity. Allow
+the radii and $c^2/2$ in the iteration to vary continuously, using
+the strict final contradiction. The non-strict input bounds on
+weights in \eqref{eq:weights} may be relaxed slightly in these
+estimates. This proves the small-ball result on an open interval.

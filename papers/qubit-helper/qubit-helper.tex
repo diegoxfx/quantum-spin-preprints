@@ -1,0 +1,110 @@
+\input{header}
+\newcommand{\Sy}{\operatorname{Sym}}
+\newcommand{\Dlt}{\mathcal D}
+\newcommand{\LO}{\mathrm{LOCC}}
+\newcommand{\SE}{\mathrm{SEP}}
+\newcommand{\hh}{\mathcal G}
+\newcommand{\uni}{I/d}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\paul}[1]{\sigma_{#1}}
+\newcommand{\ff}{\mathfrak f}
+\begin{abstract}
+An isometry distributes an unknown $d$-level system between a
+qubit helper and a receiver of arbitrary finite dimension. We
+characterize perfect recovery without additional entanglement by
+local operations and classical communication. If arbitrarily high
+fidelity is possible with arbitrarily many rounds, exact recovery
+is possible with a single message from the receiver and a single
+bit from the helper. For two qubits $R,E$ and an arbitrary receiver $D$
+in a pure state, we determine the optimal mean concurrence
+between $R$ and $D$. Its square is $4\det\psi_R-C(\psi_{RE})^2$,
+which also bounds the squared concurrence of assistance from above.
+The optimum allows one bit in each direction and is unchanged
+under separable operations. This gives a closed formula for the
+optimal qubit recovery fidelity even below one. We determine the
+entire region of forward and collaborative optima. The largest
+possible fidelity gain from feedback is $0.06052401\ldots$.
+One initial measurement simultaneously attains both optima
+depending on whether the reverse bit arrives or is erased.
+The minimum number of classical-quantum
+terms for an entanglement-breaking qubit channel is the rank of its
+Bloch linear part, with one term for rank zero. A stopping argument under a product reference
+law proves necessity, including at the boundary of the local class.
+For the universal symmetric $(d-1)$-to-$d$ qubit cloner we solve
+the separable optimization at every $d$. At $d=3$ a complete
+separable operation recovers perfectly, whereas local protocols
+have squared entanglement fidelity at most $503/504$. We give
+a two-message lower bound of $(6+2\sqrt2)/9$. The exact local
+optimum in this example remains open.
+\end{abstract}
+
+\section{A test involving only the reference and helper}
+Let $V:\C^d\to E\otimes D$ be an isometry, $d\ge2$ and $\dim E=2$.
+Form $\ket{\psi}_{RED}=(I_R\otimes V)\ket{\Phi_d}$, where
+$\ket{\Phi_d}=d^{-1/2}\sum_i\ket{ii}$, and write $\rho=\psi_{RE}$
+for the marginal of $\proj{\psi}$. The reference $R$ cannot be
+touched. The helper $E$ and receiver $D$ aim to produce $\Phi_d$
+between $R$ and a register at $D$. The score $F$ is the expectation
+of its rank-one projector, counting every outcome. A perfect score
+recovers the identity channel, hence preserves every input and
+all its correlations. Re-encoding locally at $D$ identifies the
+task with non-catalytic state merging at zero entanglement cost.
+
+We allow local instruments, private ancillas and classical messages
+in both directions (LOCC), without other shared resources. We take
+the supremum over arbitrarily deep finite protocols and their channel
+limits. An almost surely terminating tree is covered by truncation,
+completing unfinished branches locally. A complete separable decoder
+(SEP) admits product Kraus maps summing in effect to the full identity,
+including effects null on the input. We denote the optimal values
+by $F_{\LO}$ and $F_{\SE}$. In $F_\to$ only the helper sends messages.
+
+Write $\Dlt M=M-I\Tr(M)/d$ on the reference, and
+$\sigma_n=\sum_i n_i\sigma_i$ for the Pauli observable along a real unit
+vector $n$. Define the following compact set of density matrices on $RE$,
+\[
+ \hh=\{\beta:\ \beta_R=\uni,\quad
+  \Dlt\Tr_E[(I\otimes\sigma_n)\beta]=0
+               \text{ for some unit }n\}.
+\]
+Thus a projective measurement in a suitable basis leaves the
+reference uniform for both outcomes of positive probability.
+
+\begin{theorem}\label{thm:main}
+The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $F_{\LO}=1$, including as a supremum.
+\item $\rho\in\co\hh$.
+\item Exact recovery is possible with one message from $D$ to $E$
+of at most $4d^2$ possible values, one projective qubit measurement
+and one bit from $E$ to $D$, followed by a local correction.
+\end{enumerate}
+\end{theorem}
+
+This test concerns fidelity one. Section~4 also resolves smaller
+optimal fidelities for $d=2$. The number of possible
+backward messages counts distinct values, not bits.
+
+\deephead{Relation to earlier work}
+Gregoratti and Werner characterize perfect forward assistance through
+isometric Kraus maps \cite{GW}. Gour and Spekkens give a concrete
+example in which a receiver message selects between two bases at a
+qubit helper \cite{GS}. Yamasaki and Murao give a one-shot merging
+separation \cite{YM}. Our question concerns the converse for all
+qubit helpers, including limits. There are other separations of
+separable operations from LOCC even for pure multipartite
+transformations, for instance the three-qutrit example revisited
+in \cite{HK}. Our separation fixes an inactive reference, the
+location of the output and a particular physical isometry. We make
+no assertion of priority.
+
+\input{stopping}
+\input{geometry}
+\input{binary}
+\input{concurrence}
+\input{erasure}
+\input{cloner}
+\input{certificate}
+\input{refs}
+\end{document}

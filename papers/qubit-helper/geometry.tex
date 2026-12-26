@@ -1,0 +1,79 @@
+\section{Geometry and the smallest possible dimensions}
+\begin{prop}\label{prop:bases}
+The set $\co\hh$ is the convex hull of states
+\[
+ \frac1d\sum_{i=1}^d\proj{u_i}\otimes\proj{v_i}
+\]
+where the $u_i$ form an orthonormal basis and the pure qubit states
+$v_i$ have Bloch vectors in a common affine plane. For $d\le3$
+the plane condition can be omitted.
+\end{prop}
+\begin{proof}
+Such a state belongs to $\hh$ by taking a normal to the plane.
+Conversely, in the designated spin basis a member of $\hh$ has block
+form
+\[
+ \frac1d\begin{pmatrix}bI & Z\\ Z^\dagger&(1-b)I\end{pmatrix},
+ \qquad 0\le b\le1,\qquad \norm Z_{\rm op}\le\sqrt{b(1-b)}.
+\]
+For $0<b<1$, divide $Z$ by the bound and write the resulting
+contraction as a mixture of unitaries. This follows from a singular
+value decomposition by replacing each singular value by a random
+sign of the prescribed mean. Diagonalizing each unitary gives
+the displayed decomposition with qubit populations $b,1-b$.
+The endpoints are immediate. Any three points lie in a plane.
+\end{proof}
+
+\begin{prop}\label{prop:min}
+For a qubit helper and $d=2$ one has
+\[
+ F_{\SE}=1\quad\Longleftrightarrow\quad
+ \rho\le I_{RE}/2\quad\Longleftrightarrow\quad F_{\LO}=1.
+\]
+For any $d$, perfect separable recovery needs $\dim D\ge d$,
+and if $\dim D=d$ it already implies perfect forward recovery.
+\end{prop}
+\begin{proof}
+The separable maximum is attained by compactness of the separable
+Choi matrices at fixed trace and with fixed trace-preserving constraint.
+If perfect, take a product Kraus decomposition with helper rows
+and receiver output dimension $d$. Write $K_i=I_R\otimes\bra{g_i}
+\otimes B_i$ including the identity on $R$. Each $K_i\ket{\psi}$ is
+proportional to $\Phi_d$, possibly zero. For every unit product
+vector $\ket w$ across $RE:D$, completeness and Cauchy--Schwarz give
+\[
+ |\la w|\psi\ra|^2\le\sum_i|\la\Phi_d|K_i|w\ra|^2
+ \le\frac1d\sum_i\norm{K_i w}^2=1/d ,
+\]
+since each output of a product vector is product. Thus $\rho\le I/d$
+and $\dim D\ge d$.
+
+For $d=2$ the condition $\rho\le I/2$ says that the partial transpose
+on $E$ is positive, by $\sigma_y M^\pt\sigma_y=I\Tr M-M$ on qubits
+and $\rho_R=I/2$. The partial transpose on $R$ is positive as well.
+The state is the normalized Choi matrix of a qubit channel. Its
+composition with input transposition is completely positive.
+By the equivalence (C)--(E) of Ruskai \cite{Rus}, it is a convex
+combination of channels measuring an orthonormal basis and preparing
+states. Their Choi matrices, after refining the prepared states
+into pure ones, give the form in Proposition~\ref{prop:bases}.
+Theorem~\ref{thm:main} and the inclusion of LOCC in SEP finish this part.
+
+If $\dim D=d$, put $L_i=(\bra{g_i}\otimes I)V$. Perfection gives
+$B_i L_i=c_i I$ and $\sum_i|c_i|^2=1$. The arithmetic--geometric
+mean inequality for squared singular values yields
+\[
+ |c_i|^2=|\det B_i\det L_i|^{2/d}
+ \le \frac{\Tr B_i^\dagger B_i}{d}\frac{\Tr L_i^\dagger L_i}{d}.
+\]
+The right sides sum to one since
+$\sum_i(\Tr B_i^\dagger B_i/d)\proj{g_i}=I_E$ by completeness.
+Equality forces $L_i^\dagger L_i$ scalar whenever $B_i\ne0$,
+also if $L_i=0$. Using this helper measurement and correcting
+the known isometry at $D$ suffices.
+\end{proof}
+
+Consequently a separation between perfect SEP and imperfect LOCC
+in this task needs at least $d=3$, $\dim E=2$ and $\dim D=4$ when
+the helper is a qubit. A one-dimensional helper is trivial.
+The next example meets all three bounds.

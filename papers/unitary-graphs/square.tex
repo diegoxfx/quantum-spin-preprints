@@ -1,0 +1,137 @@
+\section{Consequences for the Bell square}\label{sec:square}
+At $A,B,C,D$ each site has a flag qubit and a data qubit.
+The source and target are respectively
+\[
+ \frac{\ket{0000}\Ph_{AB}\Ph_{CD}+
+             \ket{1111}\Ph_{AD}\Ph_{CB}}{\sqrt2},
+ \qquad \Ph_{AC}\Ph_{BD},\qquad
+ \Ph=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+One copy is available, with no other shared resource. Consider
+local operations and classical communication (LOCC). Retain
+local Kraus records and measure any unused terminal environments.
+Run the protocol under the reference input $I/256$ and divide
+each cumulative physical effect by its trace over four.
+The conditional probabilities under this reference law make
+the resulting trace-four effects martingales. Indeed local child
+effects sum to the parent before rescaling. The product of
+removed factors is the record's reference probability, or its
+density for a continuous record.
+
+Use the oriented order $A,D,C,B$ and at $D,B$ transpose the
+whole effect and exchange its two flag blocks. This real linear
+change preserves positivity, trace and the martingale law.
+For a graph the oriented upper right blocks thus read
+\[
+             U_0=T_A,\quad U_1=T_D^t,\quad
+             U_2=T_C,\quad U_3=T_B^t,
+\]
+where the maps in the physical order are $[I,T_i]$ up to
+output isometries. Count graph successes with $\prod_{i=0}^3 U_i=-I$
+in order, as in the ring equation of \cite{patterns}.
+These products give the target up to local unitaries.
+Indeed write $S=U_2U_3$ so that $U_0U_1=-S^\dagger$.
+The two matching amplitudes apart from $1/\sqrt8$ are
+$\delta_{ab}\delta_{cd}-(S^\dagger)_{ad}S_{cb}$ in sum.
+Apply $S^\dagger$ at $A$ and $S^t$ at $B$ to
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}$ to obtain this
+array. The latter difference is the product of two alternating
+tensors by the order-two determinant identity. Its squared
+norm divided by eight is $1/2$. Hence physical success has
+probability one half of the counted reference mass.
+
+If $B$ reads its flag in the sign basis first and subsequently
+keeps the qubit, the known sign can be absorbed into one of
+the other cross blocks. The remaining game is precisely the
+three-site game. Therefore the physical optimum for the counted
+successes is $1/4$. Independent sign readings attain this value.
+There is no condition on which of the other three sites acts next
+or on the number of times they revisit their local systems.
+
+\subsection{A reduction that permits interleaved actions at all four sites}
+There is an extension without a prescribed first measurement.
+Choose two neighbors $i,j=i+1$ in the oriented cycle. Set
+$a=\Tr Q_i/2$, $b=\Tr P_j/2$. Consider
+\begin{equation}\label{eq:merge}
+ F(E_i,E_j)=
+ \begin{pmatrix} bP_i&X_iX_j\\ X_j^\dagger X_i^\dagger&aQ_j\end{pmatrix}.
+\end{equation}
+\begin{cor}\label{cor:merge}
+The same sharp $1/4$ bound for graph successes holds if
+$F(E_i,E_j)\succeq0$ at every node, with no conditions on the
+other two effects. A sufficient condition is
+$\|Q_i^{1/2}P_j^{1/2}\|_{\rm op}^2\le ab$, in particular
+$Q_i=aI$ and $P_j=bI$. The condition on $F$ may be dropped
+within a subtree starting with $E_i=\gp(U)$ and $P_j=bI$,
+or $E_j=\gp(U)$ and $Q_i=aI$.
+\end{cor}
+\begin{proof}
+Factor $X_i=P_i^{1/2}C_i Q_i^{1/2}$ with $C_i$ a contraction,
+and likewise at $j$, by positive block factorization on the
+supports. The stated norm condition gives positivity in
+\eqref{eq:merge}, including singular cases by the factorization.
+
+The map $F$ is separately linear, sends the two identities to
+the identity and sends two graphs to $\gp(U_iU_j)$.
+Merge the two sites and normalize $F$ to trace four by dividing
+by $m=\Tr F/4$. Change the reference weights of children by
+the ratio of child to parent $m$. This preserves total weight
+and the martingale property at the merged site. Other-site
+steps leave $m$ fixed, and a zero $m$ cannot lead to a counted
+hit. The accumulated change of probability is one at every
+counted terminal since $m=1$ there. The merged three-site
+theorem applies. Cyclic choice of the starting site is harmless.
+
+For the first stopping condition, at that node switch to the
+congruence of $E_j$ by $\diag(U,I)$, with upper right block
+$UX_j$. It coincides with \eqref{eq:merge} at the switch.
+Hold $U$ fixed and ignore all subsequent updates at $i$ in
+the merged effect, retaining their classical outcomes.
+Every later graph at $i$ has the same support and thus the
+same unitary, because positive splittings cannot enlarge support.
+For the second stopping condition use $E_i$ with upper right
+block $X_i U$ and lower diagonal block $U^\dagger Q_i U$.
+This also agrees at the switch. The proof now applies unchanged.
+\end{proof}
+
+The pair condition concerns the two facing blocks, even if the
+outer blocks and the other laboratories have arbitrary filters.
+For example, both neighbors can make weak measurements that
+preserve scalar facing blocks while the other sites act between
+them. After one neighbor reaches a graph and the facing block
+of the other is scalar, all four sites are unrestricted until
+the terminal graph condition. The condition on $F$ cannot simply
+be omitted from this construction. If both inputs have
+$P=Q=X=\diag(2,0)$, the off-diagonal block of $F$ has norm
+four while both diagonal blocks have norm two.
+
+\subsection{Why unitary supports alone do not give the reduction}
+Even in the setting with $B$ reading first, one cannot in general
+replace filtered maps by flat graphs of the same supports and
+preserve the total payoff. Write
+\[
+  P=\diag(2/3,4/3),\quad F_0=\sqrt P,\quad U_s=\diag(1,s),
+                 \qquad s=\pm1 .
+\]
+After absorbing the sign at $B$, let $A,C$ each use
+$\sqrt{3/8}\,[F_0,F_0U_s]$ for their two continuing records.
+The sum of effects has eigenvalues $1,0,1,1$ in the symmetric
+and antisymmetric flag directions of the two data coordinates,
+so local completion is possible. Given $s,t$, use
+$[I,-U_sU_t]/\sqrt2$ at $D$ for the counted outcome.
+The unitary $S^\dagger$ in the amplitude formula is diagonal
+and commutes with $F_0$. Applying $F_0\otimes F_0$ to the singlet
+therefore changes its squared norm by $\det P=8/9$. Conditional
+on either sign at $B$, each of the four pairs $(s,t)$
+has physical probability $(3/8)^2(1/2)(1/2)(8/9)=1/32$.
+Their total is $1/8$.
+
+For a flat replacement let $e_1^\pm=(e_1,\pm e_1)^t/\sqrt2$.
+All four products of flat graph effects take value eight on
+$e_1^+\otimes e_1^-\otimes e_1^+$ in the oriented three-site order.
+Even a positive remainder from the identity would allow total
+reference mass at most $1/8$, hence physical probability only
+$1/16$. This excludes a support-preserving flattening argument.
+It does not show a violation of the quarter bound. General
+filtered successes, nonunitary supports and unrestricted
+four-site protocols are outside the conclusion.

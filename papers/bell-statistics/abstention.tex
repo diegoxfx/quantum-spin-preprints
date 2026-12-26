@@ -1,0 +1,186 @@
+\section{What a local error slope implies}\label{sec:asym}
+In each trial let $p$ denote the probability of a \emph{correct}
+answer and $r$ the probability of an error. The rest is abstention.
+Let $q\in(0,1)$ be the best zero-error success probability and
+$v=q(1-q)$. Assume the single-trial class contains $(q,0)$, admits
+random mixtures, and can be reused with fresh inputs. Conditional on
+the full previous history every trial has a feasible pair. For the
+converses involving full records assume the pairs can be symmetrized
+so that correctness and abstention probabilities are independent
+of the labels. One may also read these results purely as statements
+about classical three-outcome processes.
+
+Define the upper boundary and its two small-error slopes by
+\begin{align*}
+ H(x)&=\sup\{p-q:r\le x\},\\
+ a_-&=\liminf_{x\downarrow0}H(x)/\sqrt{x},\qquad
+ a_+=\limsup_{x\downarrow0}H(x)/\sqrt{x},\qquad
+ \kappa_\pm=1+a_\pm^2/(2v).
+\end{align*}
+Assume $a_+<\infty$. Let $K_n$ count correct answers,
+$\mathcal E_n$ denote no errors, $Z_n=(K_n-nq)/\sqrt{nv}$, and
+$\Phi$ be the standard normal distribution function.
+
+\begin{theorem}[Tail comparison]\label{th:tail}
+For $B_n(z)=\sup\Pr(\mathcal E_n,\ Z_n\ge z)$ over the adaptive class,
+\[
+ (1-\Phi(z))^{1/\kappa_-}\le\liminf B_n(z)
+ \le\limsup B_n(z)\le (1-\Phi(z))^{1/\kappa_+}.
+\]
+The conclusion allows thresholds converging to $z$. The lower
+inequality needs only histories of past guesses and abstentions
+when constructing the strategy.
+\end{theorem}
+
+\begin{proof}
+\deephead{Upper bound}
+Fix $\kappa>\kappa_+$, $t=\kappa/(\kappa-1)$ and $a'>a_+$ with
+$(t-1)/(2v)<1/(a')^2$. For $0<h=p-q\le h_0$ sufficiently small
+we have $r\ge h^2/(a')^2$, using the slope for small $r$ and reducing
+$h_0$ to cover all larger $r$. Thus
+\[
+ q(p/q)^t+(1-q)((1-p-r)/(1-q))^t\le1 .
+\]
+Indeed replacing $r$ by the lower bound increases the left side and
+gives $1+t[(t-1)/(2v)-1/(a')^2]h^2+O(h^3)$.
+For $0<u_0\le u_1$ it follows by H\"older that
+\begin{equation}\label{eq:holder}
+ p u_1+(1-p-r)u_0
+ \le(q u_1^\kappa+(1-q)u_0^\kappa)^{1/\kappa}.
+\end{equation}
+For $h\le0$ the same follows by monotonicity and Jensen. For
+$h>h_0$ there is a uniform $\rho>0$ with $r\ge\rho$, by finiteness
+of the upper slope. Equation~\eqref{eq:holder} still holds if
+$u_1/u_0\le1+\rho$, since the left side is then at most $u_0$.
+
+Let $k_n=\lceil nq+z\sqrt{nv}\rceil$, $L_n=n^{1/4}$ and $e_n=n^{-1/8}$.
+Let $f_n$ equal $e_n$ up to $k_n-L_n$, one from $k_n$ on, with
+linear interpolation. After $i$ trials and $k$ successes set
+\[
+ U_i(k)=\big(\E f_n(k+\mathrm{Bin}(n-i,q))\big)^{1/\kappa}.
+\]
+The ratio at consecutive counts is at most
+$(1+1/(L_n e_n))^{1/\kappa}$ by coupling the remaining binomial draw.
+This tends to one uniformly. Thus \eqref{eq:holder} makes
+$\mathbf 1_{\mathcal E_i} U_i(K_i)$ a supermartingale for all large
+$n$. Its terminal value dominates the event. The central limit theorem
+and $L_n=o(\sqrt n)$ give
+$U_0(0)\to(1-\Phi(z))^{1/\kappa}$. Let $\kappa$ decrease to $\kappa_+$.
+
+\deephead{Inverse change of law}
+If $a_-=0$ use the exact independent strategy. Otherwise fix
+$t>1+2v/a_-^2$ and a bounded nondecreasing Lipschitz function $\psi$
+bounded away from zero. Under the independent Bernoulli reference
+law $\mathbb P_0$ at $q$, set
+\[
+ U_i(k)=(\E_0[\psi(Z_n)^t\mid K_i=k])^{1/t}.
+\]
+With $u_j=U_{i+1}(k+j)$ and $U=U_i(k)$ consider the desired
+probabilities $p=q u_1/U,\ s=(1-q)u_0/U,\ r=1-p-s\ge0$.
+The last inequality follows from the power mean. With
+$e=u_1/u_0-1$ one has $0\le e=O(n^{-1/2})$ uniformly by coupling
+the same remaining trials. Taylor expansion of
+$U/u_0=(1-q+q(1+e)^t)^{1/t}$ gives
+\[
+ p-q=ve+O(e^2),\qquad r=(t-1)ve^2/2+O(e^3).
+\]
+For positive $e$ the ratio $(p-q)/\sqrt r$ approaches
+$\sqrt{2v/(t-1)}<a_-$ uniformly. Thus at every such node a
+single-trial strategy exists with greater correct probability and
+error at most $r$. Mix it with $(q,0)$ to match $p$ and keep
+abstention at least $s$. Use $(q,0)$ at $e=0$. The strict margin
+allows finite-depth approximations if the defining suprema are limits:
+one can first use a slightly smaller positive error allowance in the
+definition of $H$, then truncate, replacing undecided trials by
+abstentions before mixing. There are only finitely many count nodes
+for each $n$.
+
+Implement the selection using the number of guesses, irrespective of
+whether the laboratories know their correctness. This agrees with
+$K_i$ on every path without errors and defines a rule elsewhere too.
+After symmetrization, on a path without errors the successive
+likelihood ratios to the reference record are at least $u_j/U$.
+Their product telescopes. Hence for every randomized rejection
+function $F\in[0,1]$ vanishing on histories with errors,
+\begin{equation}\label{eq:inverse}
+ \sup\E F\ \ge\
+ \E_0\left[F\,\frac{\psi(Z_n)}
+       {(\E_0\psi(Z_n)^t)^{1/t}}\right].
+\end{equation}
+Take $F$ to indicate the event in the theorem. Pass to the normal
+limit and then approximate the same upper-tail indicator by $\psi$
+with vanishing floor and transition width. The normal law has no
+atoms. The resulting bound is $(1-\Phi(z))^{1-1/t}$. Let $t$ decrease
+to $1+2v/a_-^2$.
+\end{proof}
+
+\section{Power of arbitrary randomized decisions}
+Let the alternative have no errors, with independent correct probability
+$q+g_n$ independent of the supplied labels, and
+$g_n\sqrt{n/v}\to m>0$. Let $P_n^*$ denote the supremum of its rejection
+probability over all record tests of level $\alpha\in(0,1)$ against the
+full adaptive null. For $Z$ standard normal and
+$\ell(z)=\exp(mz-m^2/2)$ define
+\[
+ M_\kappa=\sup_{0\le f\le1,\ \norm{f(Z)}_{L^\kappa}\le\alpha}
+                  \E[\ell(Z) f(Z)] .
+\]
+
+\begin{theorem}\label{th:power}
+$M_{\kappa_+}\le\liminf P_n^*\le\limsup P_n^*\le M_{\kappa_-}$.
+For $\kappa>1$ the optimizer is
+\begin{equation}\label{eq:profile}
+ f(z)=\min(1,\exp(m(z-z_0)/(\kappa-1))),
+ \qquad \E f(Z)^\kappa=\alpha^\kappa.
+\end{equation}
+For $\kappa=1$ use the usual level-$\alpha$ upper-tail indicator.
+\end{theorem}
+\begin{proof}
+The threshold for $\kappa>1$ is unique by continuity and strict
+monotonicity. Below $z_0$, $\ell=\ell(z_0)f^{\kappa-1}$, and the
+positive residual occurs only where $f=1$. H\"older's inequality
+therefore proves optimality. For $\kappa=1$ concentrate rejection
+on the largest likelihood ratios. The values are continuous in
+$\kappa\ge1$ by dominated convergence. To see convergence of thresholds
+including from the right at one, first bracket the limiting threshold
+by two fixed points giving strict inequalities in the norm constraint.
+
+For achievability take $\kappa>\kappa_+$ and terminal payoff $f(Z_n)$
+on error-free paths only. In the upper comparison recursion replace
+$f_n$ by $\max(f(Z_n)^\kappa,e_n)$ as a function of the terminal count.
+Its Lipschitz constant in that count is $O(n^{-1/2})$, so the consecutive
+ratios again approach one uniformly. The resulting limiting level
+bound is $\alpha$ and power is $M_\kappa$ by the binomial normal limits.
+Scale the rejection probability first by a fixed factor below one
+to enforce finite level for all sufficiently large $n$, then let
+that factor tend to one and $\kappa$ decrease to $\kappa_+$.
+
+For the converse assume $a_->0$ and fix $1<\kappa<\kappa_-$.
+Take $t=\kappa/(\kappa-1)$ in \eqref{eq:inverse} and
+$\psi=\max(f^{\kappa-1},\varepsilon)$. We may set rejection to zero
+on errors, which do not occur under the alternative.
+For any sequence of level-$\alpha$ rules $F_n$, first letting $n$
+grow and then $\varepsilon$ decrease to zero gives
+\[
+ \limsup_n\E_0 F_n f(Z_n)^{\kappa-1}\le\alpha^\kappa .
+\]
+The alternative likelihood ratio
+$\ell_n=(1+g_n/q)^{K_n}(1-g_n/(1-q))^{n-K_n}$ obeys
+$\log\ell_n=mZ_n-m^2/2+o_{\mathbb P_0}(1)$ by Taylor expansion and
+$\E_0\ell_n^2=(1+g_n^2/v)^n$ is bounded. By joint convergence and
+uniform integrability,
+\[
+ \limsup_n\E_0 F_n\ell_n\le
+ \ell(z_0)\alpha^\kappa+
+ \E[(\ell(Z)-\ell(z_0)f(Z)^{\kappa-1})_+]=M_\kappa .
+\]
+Let $\kappa$ increase to $\kappa_-$. If $a_-=0$ the independent
+Bernoulli null suffices, by the optimal threshold and normal limit.
+\end{proof}
+
+When the two slopes agree these comparisons are exact. In particular
+they solve a classical adversary allowed all conditional triples under
+$p+r\le q+a\sqrt r+B r$ for fixed $a\ge0$ and real $B$, with
+nonnegative probabilities summing to one including abstention. The
+local slope of that region is $a$. A proved upper bound on the slope of
+a physical class need not be attainable by it.

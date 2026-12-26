@@ -1,0 +1,156 @@
+\section{Complex triangular inputs}\label{sec:tri}
+We now assume the local conditions of Theorem~\ref{th:covariance}\ref{it:tri}
+and prove the stronger $2p\le F_0$ without any sign condition on
+the imaginary parts. Here $D_i+s_i=1$ in the original units, so
+$2F_0=1-\Real\prod_i\bb_i^{\rm orig}$. By triangularity,
+\[
+ 2(H-F_0)=\sum_{i<j}(\Imag X_{11,i}^{\rm orig})(\Imag X_{11,j}^{\rm orig}).
+\]
+If $2p>F_0$, then $F_0>3/10$ by Proposition~\ref{prop:threshold}
+applied to $H_0=F_0$. Also $D_*>0$ and in divided units
+\begin{equation}\label{eq:newinput}
+ \begin{gathered}
+  P_{22,i}=Q_{22,i}=1,\qquad
+  \Real X_{11,i}=1+y_i,\quad X_{12,i}=0,\\
+  P_{11,i}=1+(2-g_i)y_i,\qquad Q_{11,i}=1+(2+g_i)y_i
+ \end{gathered}
+\end{equation}
+for real $g_i$. The first-coordinate minor gives
+$g_i^2\le3+2/y_i$. The proof below retains the full complex phases
+of all the unitary hits.
+
+\subsection{Scaled moments}
+To avoid singular expressions in the limits of small $y_i$,
+normalize the deficits by $D_*$. Define
+\[
+ \begin{gathered}
+ a_i=(y_i-\Es\alpha_i)/D_*,\qquad
+ b_k=(y_i y_j-\Es\alpha_i\alpha_j)/D_*,
+ \qquad A_0=\sum_i a_i,\quad B_0=\sum_i b_i,\\
+ c=\Es C/D_*,\quad q=\Es(\chi/2+C)/D_*,
+ \qquad e=2q-A_0-B_0-1-c.
+ \end{gathered}
+\]
+These scalars are nonnegative, $c\le1$ and $D_* e>e_{\rm f}$
+by \eqref{eq:budget}. The $b_k$ are deficits, distinct from
+entries $\bb_k$. For the phases use
+\[
+ \begin{gathered}
+ r_i=\Es t_i^2/D_*,\qquad v_k=\Es(t_i-t_j)^2/(2D_*),\qquad
+ f_k^{\,t}=\Es(\alpha_k t_i t_j)/D_*,\\
+ \Delta=\Es(2C-u^2)/D_*,\quad T_2=\sum r_i,\quad J=\sum v_k,\qquad
+ Z=(T_2-\Delta)/4,\qquad p_k^t=(r_i+r_j)/2-v_k .
+ \end{gathered}
+\]
+Thus $\Es u=D_*(q+Z)$ and $\Es(t_i t_j)=D_*p_k^t$.
+Equation \eqref{eq:phase} and elementary squares give
+\begin{equation}\label{eq:correlations}
+ \begin{gathered}
+ 0\le\Delta\le2c,\quad \sum_k(f_k^{\,t}+v_k)=(T_2+\Delta)/2,\quad
+ f_k^{\,t}+v_k\ge0,\quad |f_k^{\,t}|\le r_i+r_j,\\
+ |p_k^t|^2\le r_i r_j,\qquad J\ge3v_k/2 .
+ \end{gathered}
+\end{equation}
+For the third bound use $0\le\alpha_k\le2$. For the last use
+$(t_i-t_k)^2+(t_j-t_k)^2\ge(t_i-t_j)^2/2$.
+
+Write $t=D_*/S$, $w_k=t/y_k$, $\sigma=YD_*/S^2$,
+$K_0=D_*/S^2$. The hit moments
+$H_k=\Es H_k^{\rm h}/D_*$, $R_k=\Es R_k^{\rm h}/S$,
+$Q_k=\Es Q_k^{\rm h}/S$ satisfy
+\begin{align}
+ 2m&=Y+D_*(q+Z-A_0),\qquad \sum_k H_k=2q+c+J,\label{eq:mom}\\
+ Q_k&=w_k+t(q+Z-p_k^t-b_k),\nonumber\\
+ R_k&=1-w_k+t(H_k-B_0+b_k-c-r_k+f_k^{\,t}).\nonumber
+\end{align}
+The last equality uses
+$H_k^{\rm h}=R_k^{\rm h}-\alpha_k(\alpha_i+\alpha_j)+C+t_k^2-\alpha_k t_i t_j$.
+No sign assumption is made on $H_k,Q_k$. Further necessary bounds are
+\begin{align}
+ R_i&\ge0,\qquad SR_i+D_* r_i\le m,\quad Q_k\le\sqrt{R_iR_j},
+ \quad S\sum_i R_i\le9m/4,\label{eq:rprec}\\
+ \sum_i R_i+tT_2&\le3(1-tB_0),\qquad
+ 1+t(2c-B_0-2q-2Z)\ge0,\nonumber\\
+ \sum_i Q_i&\ge 5t(q-c),\qquad 2m\ge y_i+D_*(2q-2c-a_i),\nonumber\\
+ [t(q+Z)]^2&\le[\sigma+t^2(q+Z-A_0)](c-\Delta/2),
+ \qquad 2D_*q\le m.\nonumber
+\end{align}
+For the bound $9m/4$, the complex Gram of the three unit vectors
+has rank at most two and trace three, hence squared
+Hilbert--Schmidt norm at least $9/2$. The next two lines use
+\eqref{eq:newangles}, \eqref{eq:qh} and $\alpha_i+\chi\le2$.
+Use Cauchy--Schwarz on $u$ for the final line. To see the last
+inequality, on a hit
+\[
+ \chi/2+C\le u-u^2/4+C/2\le u-u^2/4+(2-u)^3/54\le1/2 .
+\]
+The final polynomial is increasing on $[-4,1/2]$. Also
+$\chi/2+C\le\sqrt{2C}$, by the last bound if $C\ge1/8$
+and by increasing $u$ to $\sqrt{2C}$ otherwise.
+For positive real $h_0,v$ the code uses the integrals of
+$(\alpha_i-h_0 u)^2$ and $(\alpha_i-v)^2$.
+The terms are given by
+\[
+ \Es\alpha_i^2=2(y_i-D_*a_i)-SR_i-D_* r_i,\qquad
+ \Es(\alpha_i u)=D_*(H_i-c+f_i^{\,t}),\qquad
+ \Es u^2=D_*(2c-\Delta).
+\]
+
+\subsection{A uniform bound on the phases}
+We claim
+\begin{equation}\label{eq:phasecap}
+ T_2\le54c+37J,\qquad f_i^{\,t}+v_i\le28c+19J.
+\end{equation}
+For $u\ge1/3$ on a hit, $C\ge1/18$ and $\sum t_i^2\le3$.
+Otherwise let $M_t$ have diagonal one and entries $-x_k$
+in positions $i,j$. It is positive semidefinite by the real
+Gram minors. With $\mathbf t=(t_i)$,
+$\mathbf t^\top M_t\mathbf t=2C-u^2$ and
+$\one^\top M_t\one=1-2u>1/3$.
+For the mean $\bar t$ of the entries of $\mathbf t$, use
+$\|M_t\|_{\rm op}\le3$ and
+$\|\mathbf t-\bar t\one\|^2=2J_{\rm h}/3$ to obtain
+\[
+        |\bar t|\sqrt{1-2u}\le\sqrt{2C}+\sqrt{2J_{\rm h}} .
+\]
+Hence $3\bar t^2\le36(C+J_{\rm h})$. Integration proves the
+first bound in \eqref{eq:phasecap}, and \eqref{eq:correlations}
+gives the second.
+
+\subsection{Testing the diagonal blocks}
+Define $\ell_i=D_* /(Y-y_i)$, $h_i=\ell_i/y_i$,
+$r_i^{\rm pos}=t/(Y-y_i)$ and $\phi_{ij}=y_i/(Y-y_j)$ for
+$i\ne j$. Take $L_i$ to be the unit-vector evaluation in either
+diagonal block realizing the smaller of their minimum eigenvalues
+at the input. Its input value is $\mu_i=1-\lambda_i$, and it
+equals one on every hit. Set $\nu_i=\lambda_i/\ell_i$.
+Using $L_i$ as a positive test with $L_j,L_k$ or with
+$s_j,s_k$ or with $s_j,L_k$ gives
+\begin{align}
+ &0\le\lambda_i\le1-m,\quad m\le\prod\mu_i,\qquad
+ b_i\ge h_i\nu_i,\quad A_0\ge\nu_i,\label{eq:tests}\\
+ &a_i\ge(1-\lambda_k/2)\phi_{ij}\nu_j+
+               (1-\lambda_j/2)\phi_{ik}\nu_k .\nonumber
+\end{align}
+Indeed $a_iD_*\ge y_i(1-\mu_j\mu_k)$.
+Also $a_jD_*\ge y_j\lambda_i$, so adding this last inequality
+at $j,k$ gives $A_0\ge\nu_i$.
+
+The first-coordinate minor on the failures, weighted by $s_j's_k'$,
+has diagonal entries $D_*(b_i+2\mp g_i)$ and real part of the
+off-diagonal entry $D_*(b_i+1+c)$. Thus
+\begin{equation}\label{eq:gminor}
+ |g_i|\le 2+b_i,\qquad g_i^2\le(1-c)(3+c+2b_i).
+\end{equation}
+Weight instead by $s_j' L_k'$. With $T_j^{(k)}=a_j-\phi_{jk}\nu_k$
+and $\mu=\mu_k$, divide by $y_i y_j$. The average of the two
+diagonal entries is $2\mu+y_kT_j^{(k)}$, their half difference
+has modulus $\mu |g_i|$, and the real part of the other entry
+is the average minus $y_k b_k-\lambda_k$. Thus
+\[
+ \mu^2g_i^2\le (y_kb_k-\lambda_k)
+ \big[4\mu+2y_kT_j^{(k)}-(y_kb_k-\lambda_k)\big].
+\]
+The same calculation with $D_k'$ in place of $L_k'$ sets
+$\mu=1$, $\lambda_k=\nu_k=0$ in this display. Both orders
+of $j,k$ are used.

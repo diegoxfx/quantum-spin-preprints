@@ -1,0 +1,122 @@
+\section{A support function for simulation}\label{sec:geo}
+Write a list $W=(W_i)_{i=1}^r$ of $d$ by $d$ matrices as a map to
+$\C^r\otimes\C^d$ by vertical stacking. Use the unnormalized trace
+and write
+\[
+ B(W)=\sum_i W_i W_i^\dagger,\qquad
+ J_W=\sum_i\ket{W_i}\bra{W_i},\qquad
+ \ket{W_i}=\sum_{a=1}^d\ket a\otimes W_i\ket a .
+\]
+Thus $J_W$ is the unnormalized Choi matrix of
+$\rho\mapsto\sum_i W_i\rho W_i^\dagger$. Complete positivity of a
+difference is equivalent to positivity of the difference of Choi
+matrices by factoring a positive matrix into vectorized Kraus
+operators. Define
+\[
+ \mathcal C_{L,r}=\{W:J_W\le J(\Psi)
+                    \text{ for some }\Psi\in\mathcal M_L(d)\}.
+\]
+This set is convex since $W\mapsto J_W$ is matrix convex. It is compact
+by the trace bound, closedness, and compactness of the convex hull
+of channels of Kraus rank at most $L$. In particular all mixtures can
+be finite. We will put a multiple of every unital Kraus list inside
+this body by testing all real linear functionals.
+
+For any list $A$ of the same size let
+\begin{align}
+ h_L(A)&=\max_{W\in\mathcal C_{L,r}}\Rea\Tr W^\dagger A,\nonumber\\
+ a_s(A)&=\max\{\Rea\Tr W^\dagger A:
+          W^\dagger W\le I,\ B(W)\le sI\},\quad s>0 .
+ \label{eq:cap}
+\end{align}
+If $h_L(A)\ge b\,a_1(A)$ for every $A$, with $0\le b\le1$,
+separation gives $bW\in\mathcal C_{L,r}$ whenever both constraints
+at $s=1$ hold. Every unital channel has a Kraus list satisfying them
+with equality. Consequently its simulation loss in CP order is
+at most $1-b^2$.
+
+\begin{lemma}[Gaussian support bound]\label{lem:support}
+Let $G$ be $L$ by $r$ with independent centered circular complex Gaussian
+entries of variance $1/L$. Then
+\[
+ h_L(A)\ge \E \Tr |(G\otimes I)A| .
+\]
+\end{lemma}
+\begin{proof}
+For $T=(G\otimes I)A$ choose an isometry $U:\C^d\to\C^L\otimes\C^d$
+extending its polar partial isometry, so $\Tr U^\dagger T=\Tr|T|$.
+A measurable choice is obtained by completing the orthogonal
+complements in order from their projected coordinate bases. Let
+$W=\E(G^\dagger\otimes I)U$, and let $\Psi$ be the mean of the channels
+with Kraus lists $U=(U_l)_{l=1}^L$. This mean belongs to $\mathcal M_L(d)$
+by compactness. For every vectorized test matrix $H$,
+\[
+ \sum_i|\Tr H^\dagger W_i|^2
+ \le \E\sum_l|\Tr H^\dagger U_l|^2 .
+\]
+Indeed the columns of $G$ are orthonormal vectors in the Hilbert space
+of square-integrable random $L$-vectors, since $\E G^\dagger G=I$.
+Apply Bessel's inequality to the vector of trace amplitudes on the
+right. This proves $J_W\le J(\Psi)$ and the objective at $W$ is the
+stated expectation.
+\end{proof}
+
+\begin{lemma}[Balancing a support problem]\label{lem:balance}
+Fix a rational $s\ge1$. There exist, on possibly larger input, output
+and list spaces, a list $W$ and positive semidefinite $P,Q$ on output and
+input respectively, such that, with $A$ padded by zeros,
+\begin{align}
+ W^\dagger W=I,\qquad B(W)=sI,\qquad
+ A=WQ+(I\otimes P)W , \label{eq:stationary}\\
+ a_s(A)=\Tr Q+p,\qquad
+ a_1(A)\le\Tr Q+p/\sqrt s,\qquad p=s\Tr P .
+ \label{eq:compare}
+\end{align}
+Both support functions on the left are evaluated on the original
+spaces. The Gaussian trace norm in Lemma~\ref{lem:support} is unchanged
+by padding, enlarging $G$ by independent columns as needed.
+\end{lemma}
+\begin{proof}
+First maximize at cap $s$ on the original spaces. This is a convex
+problem with a strictly feasible point at zero. For completeness, separate
+the origin from the open convex set of triples strictly below
+\[
+ (I-W^\dagger W,\ sI-B(W),\ \Rea\Tr W^\dagger A-a_s(A))
+\]
+for some $W$, using the two positive orders and the real order.
+The set is downward closed, so a functional nonpositive on it has
+positive semidefinite matrix coefficients and a nonnegative scalar
+coefficient. Strict feasibility forces the last coefficient to be
+positive. Scale the coefficients to $(Q/2,P/2,1)$.
+The resulting Lagrangian is maximized at any optimizer $W$, by
+feasibility and equality of the objective. Stationarity gives
+$A=WQ+(I\otimes P)W$ and complementary slackness gives
+\[
+ (I-W^\dagger W)Q=0,\qquad (sI-B(W))P=0.
+\]
+In particular $p=\Tr W^\dagger(I\otimes P)W$. For a feasible $Z$ at
+cap one, the $Q$ term of $\Rea\Tr Z^\dagger A$ is at most $\Tr Q$
+by contraction. The $P$ term is at most
+$\sqrt{\Tr(PB(Z))\Tr(PB(W))}\le p/\sqrt s$ by Cauchy--Schwarz.
+This proves \eqref{eq:compare} before extending the list.
+
+First add an orthogonal output space of dimension $d$, with a new list
+entry $(I-W^\dagger W)^{1/2}$ into this space. This makes the column
+stack isometric and preserves the cap since $s\ge1$. Extend $P$ by zero.
+The new row of $A$ is zero by complementarity. If necessary add unused
+output dimensions so that the new output dimension $m$ obeys $sm\in\mathbb N$.
+Put $D=sI_m-B(W)\ge0$, so $PD=0$ and $k=\Tr D=sm-d$ is an integer.
+For $k>0$ enlarge the input by $k$ dimensions and add separate Kraus
+entries on these new columns only. For each positive eigenvalue $d_j$
+of $D$ with unit eigenvector $e_j$ and each new input basis vector $u_a$,
+add the entry $\sqrt{d_j/k}\ket{e_j}\bra{u_a}$.
+Their column products sum to the identity on the new inputs and their
+row products sum to $D$. Extend $Q$ by zero on the new inputs.
+Since $PD=0$, stationarity still holds with zeros throughout the
+extension of $A$. When $k=0$, positivity implies $D=0$ already.
+This gives \eqref{eq:stationary}. Finally, the padded Gaussian product
+has precisely the original singular values and possibly additional zeros.
+\end{proof}
+
+The additional input columns make the variance in the Gaussian
+calculation exactly scalar without changing the tested functional.

@@ -1,0 +1,237 @@
+\section{A comparison that permits extra error}\label{sec:upper}
+
+We compare an approximate separable protocol with a forward protocol
+of larger resource rank. Define
+\begin{align}
+ \mathcal B(W)&=\Tr_E(WW^\dagger)=\sum_i W_i W_i^\dagger,\qquad
+ W_i=(\bra{i}\otimes I)W,\nonumber\\
+ a_s&=\max\{\Rea\tau(W^\dagger V):\
+ W^\dagger W\le I_d,\ \mathcal B(W)\le s I_D\} \qquad (s>0).
+ \label{eq:cap}
+\end{align}
+Here $W:\C^d\to E\otimes D$ need not be an isometry. Both constraints
+are convex, as seen by taking the operator norms of a vertical and a
+horizontal stack of the $W_i$.
+
+\begin{lemma}[A receiver constraint]\label{lem:receiver}
+$\sqrt{F_{\rm sep}(V,K)}\le a_K$.
+\end{lemma}
+\begin{proof}
+Include the resource in a separable decoder, refine the discarded sender
+output to rows, and write the resulting channel from $ED$ to $\C^d$ as an
+isometry $T$ with a Kraus record $J$. After contracting the resource, let
+$T_j$ denote the map in record $j$. For every fixed $\ket z_D$,
+$T_j(\,\cdot\,\otimes\ket z):E\to\C^d$ has rank at most $K$. Indeed it
+is the sum of $K$ rank-one maps obtained by expanding $\Phi_K$ in a
+Schmidt basis in that product Kraus operator. This argument also applies
+after local environments are traced out.
+
+Let $\ket\alpha\in J$ be the normalized projection of
+$(I_R\otimes TV)\ket{\Phi_d}$ onto $\Phi_d$ on reference and output,
+with its phase chosen to give a nonnegative overlap. The zero case is
+immediate. Then $W=T^\dagger(I_d\otimes\ket\alpha)$ is a contraction and
+$\Rea\tau(W^\dagger V)$ is the square root of the achieved fidelity.
+For a unit $z$, the norm of $(I_R\otimes[(I_E\otimes\bra z) W])\ket{\Phi_d}$
+is $\sqrt{\bra z\mathcal B(W)\ket z/d}$. Equivalently this
+is the maximum absolute overlap of $\ket{\Phi_d}\ket\alpha$ with
+$(I_R\otimes T)(\ket u_{RE}\ket z_D)$ over unit $u$.
+In each record the latter vector has Schmidt rank at most $K$ across
+reference and output. Its overlap with $\Phi_d$ is at most
+$\sqrt{K/d}$ times its norm by the trace versus Frobenius norm bound
+for rank-$K$ matrices. Summing over records by Cauchy--Schwarz and
+using the isometry gives the same bound for the maximum. Hence
+$\mathcal B(W)\le K I$. Taking suprema proves the claim.
+\end{proof}
+
+\begin{lemma}[Two multipliers]\label{lem:dual}
+For $s\ge K$ there are an optimizer $W$ in \eqref{eq:cap} and positive
+semidefinite matrices $P$ on $D$ and $Q$ on $\C^d$ satisfying
+\begin{equation}\label{eq:kkt}
+ V=WQ+(I_E\otimes P)W,\quad
+ (I-W^\dagger W)Q=0,\quad (sI-\mathcal B(W))P=0 .
+\end{equation}
+Writing $p=\tau(W^\dagger(I_E\otimes P)W)=s\Tr P/d$ gives
+\begin{equation}\label{eq:two}
+ a_s=\tau Q+p,\qquad a_K\le \tau Q+\sqrt{K/s}\,p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The feasible set is compact and $W=0$ gives strict feasibility.
+For clarity, take the Lagrangian obtained by adding
+\[
+ \frac{\Tr Q(I-W^\dagger W)+\Tr P(sI-\mathcal B(W))}{2d}
+\]
+to the objective. Multipliers with zero duality gap exist by
+finite-dimensional convex separation. Explicitly, the open convex
+set of triples strictly below
+$(I-W^\dagger W,sI-\mathcal B(W),\Rea\tau(W^\dagger V)-a_s)$
+for some $W$, in the two matrix orders and the real order, excludes
+the origin. A separating functional has nonnegative coefficients in
+these orders by downward closure. Its scalar coefficient is positive
+by strict feasibility. Normalizing this coefficient to one gives the
+displayed Lagrangian bounded above by $a_s$. Equality at the optimizer
+forces complementarity and stationarity in every real and imaginary
+direction, giving \eqref{eq:kkt}. For any feasible $Z$ at cap $K$,
+$\Rea\tau Z^\dagger WQ\le\tau Q$ by contraction. The other term is
+bounded by
+$\sqrt{\Tr(P\mathcal B(Z))\,\Tr(P\mathcal B(W))}/d\le\sqrt{K/s}\,p$.
+At $Z=W$ the two terms are $\tau Q$ and $p$.
+\end{proof}
+
+We can make $W$ isometric without changing the comparison.
+Add one new sender basis vector and a new, orthogonal receiver space
+of dimension $d$. Put $(I-W^\dagger W)^{1/2}$ in this extra block,
+and pad $V$ and $P$ with zeros. Complementarity makes the extra block
+of $WQ$ zero. The new receiver block of $\mathcal B(W)$ is bounded by
+$I$, hence by $s I$ since $s\ge K\ge1$. Equations
+\eqref{eq:kkt} and \eqref{eq:two} still hold with $a_K,a_s$ evaluated
+on the original spaces. Local isometric embeddings are free.
+In what follows, $W$ denotes the isometry so obtained.
+
+\subsection{Gaussian moments with operator bounds}
+Let $G$ be an $L$ by $\dim E$ matrix of independent circular complex
+Gaussian entries of variance $1/L$ (real and imaginary variances
+$1/(2L)$). Set $S=(G\otimes I)W$, $X=S^\dagger S$, $H=X-I$ and
+$u=s/L$. All moment inequalities below are in the positive semidefinite
+order, so they can be tested against multipliers of any rank.
+\begin{lemma}\label{lem:moments}
+If $W$ is an isometry and $\mathcal B(W)\le sI$ with $s\ge1$, then
+\begin{align}
+ &\E H=0,\qquad \E H^2\le u I,\qquad
+ \E H^3\ge -L^{-2} I,\qquad
+ \E H^4\le (3u^2+106u^3)I,\label{eq:moments}\\
+ &\E\sqrt X\ \ge\ (1-b(u))I,\qquad
+ b(u)=u/8+u^2+(530/16)u^3. \label{eq:sqrt}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $X$ as the mean of $L$ independent copies of $Y=A^\dagger A$,
+$A=\sum_i g_iW_i$, with $g_i$ independent standard complex Gaussians.
+Then $\E Y=I$, and pairing the conjugate and unconjugated variables gives
+\[
+ \E(Y-I)^2=\sum_i W_i^\dagger \mathcal B(W) W_i\le sI .
+\]
+Also $(Y-I)^3\ge-I$. Independence and centering give the first three
+claims of \eqref{eq:moments}.
+
+Here are details of the fourth-moment estimate. On $\C^d\oplus D$ let
+\[
+ M=\begin{pmatrix}0&A^\dagger\\A&0\end{pmatrix}=\sum_a h_a M_a ,
+ \qquad \sum_a M_a^2=\diag(I,\mathcal B(W)),
+\]
+where the $h_a$ are independent real standard Gaussians and each $M_a$
+is Hermitian. The equality follows by taking $\E M^2$.
+In $\E M^8$ there are $105$ pair contractions by the Gaussian moment
+formula (equivalently by repeated scalar Gaussian integration by parts).
+Each contraction compressed to the first summand has norm at most $s^3$.
+Indeed, reading a paired word from right to left, at the first occurrence
+of each pair apply $v\mapsto\sum_a M_a v\otimes\ket a$ and at its
+second apply the adjoint, permuting the stored index factors to pick the
+corresponding pair. This gives exactly the sum over the repeated labels,
+including crossing pairs. Each of the six interior maps has norm at
+most $\sqrt s$, and the two end maps have norm one on restriction or
+compression to the first summand. Thus $\E Y^4\le105s^3 I$ and
+$\E(Y-I)^4\le106s^3 I$ by scalar functional calculus.
+
+In the fourth moment of the centered mean only four equal labels or two
+pairs survive. For two independent centered copies $C,D'$ of $Y-I$,
+the products $C^2(D')^2$ and $C(D')^2C$ have expectations bounded by
+$s^2 I$. The alternating words occur together. Their sum is bounded
+above by $C(D')^2 C+D'C^2D'$ by positivity of the squared modulus
+of $CD'-D'C$. Counting $3L(L-1)$ two-pair words and dividing
+by $L^4$ proves \eqref{eq:moments}.
+
+For $x\ge-1$,
+\[
+ \sqrt{1+x}\ \ge\ 1+x/2-x^2/8+x^3/16-5x^4/16 .
+\]
+For example, the magnitude of the negative integral remainder of degree
+three, divided by $x^4$, is decreasing in $x$ and is $5/16$ at $-1$
+by continuity. Apply this inequality to $H$ and use $L^{-2}\le u^2$.
+\end{proof}
+
+\subsection{Forward simulation}
+\begin{theorem}[Uniform comparison]\label{th:upper}
+For all $V$ and $L\ge10K$, let $x=K/L$ and $u=x(1+2x)$. Then
+\begin{equation}\label{eq:uniform}
+ F_{\to}(V,L)\ \ge\ (1-b(u))^2\,F_{\rm sep}(V,K)
+ =\big(1-x/4+O(x^2)\big) F_{\rm sep}(V,K).
+\end{equation}
+The constants are independent of every dimension and of the target
+fidelity.
+\end{theorem}
+\begin{proof}
+Use the padded optimizer at $s=K(1+2x)$. Put
+$T=(G\otimes I)V$ and $Z=S^\dagger(I_L\otimes P)S$.
+By Proposition~\ref{prop:oneway} the POVM density
+$G^\dagger G\,\dd\mu(G)$ for the Gaussian law $\mu$, which integrates
+to the identity, yields
+$\sqrt{F_{\to}(V,L)}\ge \E \tau |T|$.
+Here the squared payoffs are averaged first, then Jensen's inequality
+is used. The argument by compact convex hull in that proposition permits
+a finite measurement.
+
+Test the trace norm against the adjoint of the polar partial isometry
+of $S$. By \eqref{eq:kkt}, $T=SQ+(I_L\otimes P)S$. With inverse
+powers taken on the support, we get
+\begin{align}
+ \tau |T|&\ge \tau(\sqrt X\,Q)+\tau(X^{-1/2} Z)\nonumber\\
+ &\ge \tau(\sqrt X\,Q)+\tau Z-\tfrac12\tau(HZ).
+ \label{eq:polar}
+\end{align}
+Indeed $Z$ is positive and vanishes on the kernel of $X$, so the
+tangent inequality for $t^{-1/2}$ at one applies. Although the matrices
+need not commute, taking a trace against a positive matrix preserves
+the order. Gaussian pairing gives
+\[
+ \E Z=W^\dagger(I_E\otimes P)W,\qquad
+ \E(HZ)=L^{-1}\sum_i W_i^\dagger\mathcal B(W)P W_i
+        =u\,\E Z.
+\]
+For the second equality only a common row of $G$ contributes after
+centering. Pairing across the factors produces
+$\sum_{i,j} W_i^\dagger W_j W_j^\dagger P W_i$ and
+\eqref{eq:kkt} evaluates it.
+By Lemma~\ref{lem:moments} the resulting lower bound is
+\[
+ (1-b(u))\tau Q+(1-u/2)p .
+\]
+The small increase of cap from $K$ to $s$ pays for the second term's
+loss. Namely $1-\sqrt{K/s}\ge x/(1+2x)\ge u/2$ for $0<x\le1/10$.
+Since $0<1-b(u)\le1$, the bound is at least $(1-b(u))a_K$ by
+\eqref{eq:two}. Lemma~\ref{lem:receiver} finishes the proof.
+\end{proof}
+
+This is a comparison of the single overlap on the specified source.
+It does not simulate the output channel on arbitrary test states.
+The finite bound in \eqref{eq:uniform} is conservative away from small $x$.
+
+\subsection{A sharper finite comparison}
+A companion matrix inequality yields a useful bound even for
+$L<10K$. For all integers $K,L\ge1$ and real $s\ge K$ put
+$b_{L,s}=\E\sqrt{(1+s)N/L}$ with $N\sim{\rm Bin}(L,1/(1+s))$.
+Then
+\begin{equation}\label{eq:extra}
+ F_{\to}(V,L)\ \ge\
+ \min\left\{ b_{L,s}^2,\frac{s}{K(1+s/L)}\right\}
+                         F_{\rm sep}(V,K).
+\end{equation}
+Indeed Theorem~2.1 of \cite{Rec} gives $\E\sqrt X\ge b_{L,s} I$
+since the independent positive row products $Y$ have mean $I$
+and centered second moment at most $sI$. In \eqref{eq:polar},
+the mean spectral measure of $X$ weighted by $Z$ and normalized
+by $p$ has first moment $1+s/L$ by $\E\tau(HZ)=(s/L)p$.
+When $p=0$ the term is absent. Otherwise Jensen's inequality for
+the inverse square root yields a contribution at least
+$p/\sqrt{1+s/L}$. Comparison with \eqref{eq:two} proves
+\eqref{eq:extra}. This improvement has a separate input from
+\cite{Rec}. The asymptotic argument below only needs
+Theorem~\ref{th:upper}, proved entirely above.
+
+If a separable protocol is perfect at rank $K$, the receiver
+constraint has $a_K=1$, so its optimizer is $V$ by equality in
+Cauchy--Schwarz. Thus $\mathcal B(V)\le K I$ and the direct
+marginal guarantee of \cite{Rec}, Theorem~1.1, gives
+$F_{\to}(V,L)\ge b_{L,K}^2$. The exterior codes approaching the marginal infimum need not
+admit such a perfect separable protocol, as illustrated at $K=1$
+by \cite[Proposition~6.1]{Rec}.

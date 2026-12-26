@@ -1,0 +1,174 @@
+\section{An averaged characteristic polynomial}\label{sec:averaged}
+A local protocol splits one cumulative effect at a time into
+positive parts. We seek a nonnegative function of the two effects
+that pays for every terminal matrix in \eqref{eq:cols} and is
+superadditive under either split. The following construction
+preserves the squared trace of the square root on a terminal row
+without having to guess which row will be measured.
+
+Use $X$ for the effect at $E$ and $Y$ for the effect at $D$,
+both of size $d+1$. Write
+\[
+ X=\begin{pmatrix}a&h^\dagger\\h&C\end{pmatrix},
+ \qquad Y=\begin{pmatrix}b&g^\dagger\\g&B\end{pmatrix}.
+\]
+Here $a$ is an effect entry. For the moment $a>0$, and by
+homogeneity set $a=1$. Choose any finite law of a complex
+column $x$ with $\E x=h$, $\E xx^\dagger=C$. Such a law exists
+by decomposing $C-hh^\dagger\succeq0$. The row associated to
+$x$ is $(1,x^\dagger)$. Write
+\begin{equation}\label{eq:pol}
+ W_x=\begin{pmatrix}\sqrt r\, x^\dagger\\ \sqrt q\, I_d\end{pmatrix},
+ \qquad P_{X,Y}(z)=\E\det(z I_d-W_x^\dagger Y W_x).
+\end{equation}
+For $b\ne0$ complete the square:
+\[
+ W_x^\dagger Y W_x=U+b\,v_xv_x^\dagger,\qquad
+ U=q(B-gg^\dagger/b),\quad v_x=\sqrt r\,x+\sqrt q\,g/b .
+\]
+In an eigenbasis of $U$ with eigenvalues $u_i$, the determinant
+is $\prod_i(z-u_i)-b\sum_i |(v_x)_i|^2\prod_{j\ne i}(z-u_j)$.
+The polynomial \eqref{eq:pol} consequently depends only on $X,Y$
+and is affine in $X$ on $a=1$. It is the characteristic polynomial
+of $U+bvv^\dagger$ in this basis with
+$|v_i|^2=\E |(v_x)_i|^2$. All its roots are real for \emph{every}
+Hermitian $Y$, including indefinite ones. They are nonnegative
+for $Y\succeq0$. These conclusions extend to $b=0$ by continuity,
+approaching from the positive cone for the last claim.
+
+Write the roots as $\lambda_1\le\cdots\le\lambda_d$ and put
+\begin{equation}\label{eq:root-price}
+ \mathcal L(X,Y)=\left(\sum_{i=1}^d\sqrt{\lambda_i}\right)^2
+ \quad(a=1),\qquad
+ \mathcal L(X,Y)=a\,\mathcal L(X/a,Y)\quad(a>0).
+\end{equation}
+For $a=0$ define
+$\mathcal L(X,Y)=r b\,\Tr C$.
+This is the continuous extension. In fact the roots scaled by
+$a$ are those of $aU+ab vv^\dagger$ in the above eigenbasis.
+For fixed $b>0$ their sum tends to $rb\Tr C$ and all but possibly
+one tend to zero. For joint continuity, $0\preceq U\preceq qB$
+when $Y\succeq0$ and $b>0$. At most one scaled root can exceed
+$a q\|B\|_{\rm op}$ by restriction to $v^\perp$.
+The sum of scaled roots is
+$aq\Tr B+rb\Tr C+2\sqrt{qr}\,\Rea(g^\dagger h)$.
+The claim follows also as $b\to0$. On a rank-one $X$ this function
+is exactly $(\Tr\sqrt{T^\dagger T})^2$ for the row and the receiver
+map of effect $Y$, including $a=0$.
+
+\begin{lemma}\label{lem:concave}
+The function $\mathcal L$ is concave and homogeneous of degree
+one separately in $X$ and $Y$ on their positive cones.
+\end{lemma}
+\begin{proof}
+Homogeneity follows from the definition. We give different arguments
+for the two variables.
+
+\paragraph{Changing the receiver.}
+Fix $a=1$ and a pencil $Y=Y_0+tY_1$. The polynomial $P(z,t)$
+in \eqref{eq:pol} is monic in $z$ of degree $d$, of total degree
+at most $d$, with all $z$-roots real for every real $t$.
+For any such polynomial its largest root is a convex function
+of $t$. To prove this, if convexity failed one could choose
+a line $z=mt+b'$ strictly above the largest root at two points
+and strictly below it at an intermediate point. Perturb its slope
+if necessary to avoid the finitely many zeros of the leading
+homogeneous part at $(m,1)$. As $|t|\to\infty$ the multiset of
+roots divided by $t$ tends to the roots of that leading part
+at $(z,1)$, by rescaling. Thus the counts above the line at
+the two infinities sum to $d$. Reaching the two outside points
+already requires at least $d$ intersections counting multiplicity,
+and the middle excursion requires two more. Indeed at a crossing
+of multiplicity $j$ in $z$, at most $j$ roots can change sides
+and $P(mt+b',t)$ vanishes to order at least $j$ there.
+For the last assertion isolate the cluster of $j$ roots by
+a small circle. Their first two power sums about the common
+value are real analytic in $t$ by integrating the logarithmic
+derivative on the circle. The sum of squared displacements is
+nonnegative on both sides, vanishes at the crossing and is
+therefore $O((t-t_0)^2)$. Each root moves by $O(|t-t_0|)$.
+This proves the claimed multiplicity and contradicts the
+degree of $P(mt+b',t)$.
+
+The same argument applies to the polynomial whose roots are
+all sums of $k$ different indexed roots, or their negatives.
+Its coefficients are symmetric polynomials in the original
+roots. The coefficient of order $j$ is homogeneous of degree
+$j$ in them and therefore has degree at most $j$ in $t$ by
+the elementary symmetric polynomial expansion. Thus the sum of
+the $k$ \emph{smallest} roots is concave for every $k$. Now use
+\[
+ \left(\sum_i\sqrt{\lambda_i}\right)^2
+ =\inf_{\substack{0<p_1\le\cdots\le p_d\\\sum_i p_i=1}}
+                     \sum_i\lambda_i/p_i .
+\]
+This is Cauchy--Schwarz with weights proportional to
+$\sqrt{\lambda_i}$, using limits for zeros. Each expression on
+the right is a nonnegative combination of sums of smallest
+roots by successive differences of the weights $1/p_i$.
+The infimum preserves concavity.
+
+\paragraph{Changing the environment.}
+Work first on $a=1$, with $0<q<1$ and both effects positive
+definite. By a perturbation of $B$ we may assume that $U$ has
+distinct eigenvalues. The averaged squared components of $v_x$
+are then all strictly positive by $C-hh^\dagger>0$. The secular
+equation $1-b\sum_i |v_i|^2/(z-u_i)=0$ has one root in each
+consecutive gap and one above the last pole. Thus all $\lambda_i$
+are positive and simple throughout each line segment in $X$.
+
+Parametrize such a segment by $t$. Since $P$ is affine in $t$,
+twice differentiating $\prod_i(z-\lambda_i)$ and taking residues
+after division by the product gives
+\[
+ \lambda_i''=2\lambda_i'\sum_{j\ne i}
+                  \frac{\lambda_j'}{\lambda_i-\lambda_j}.
+\]
+Set $s_i=\sqrt{\lambda_i}$, $(v_*)_i=\lambda_i'/s_i$. For
+$f=\sum_i s_i$ substitution and pairing the off-diagonal terms give
+\[
+ f'=\tfrac12\sum_i(v_*)_i,\qquad
+ f''=-\tfrac12 v_*^t K v_*,
+ \qquad K_{ij}=\frac1{s_i+s_j}.
+\]
+The matrix $K$ is positive definite as the Gram matrix of
+the distinct exponentials $\exp(-s_i x)$ on $x\ge0$. Moreover
+$\mathbf1^t K^{-1}\mathbf1=2f$. Indeed writing
+$y=K^{-1}\mathbf1$ gives
+\[
+        1-\sum_i\frac{y_i}{z+s_i}
+                =\prod_i\frac{z-s_i}{z+s_i}.
+\]
+The two sides have the same denominator, leading coefficient
+and zeros at every $s_i$. Compare coefficients at infinity.
+It follows by Cauchy--Schwarz that
+$(\mathbf1^t v_*)^2\le2f\,v_*^t K v_*$.
+This is precisely $(f^2)''\le0$.
+For general $a>0$ take the homogeneous perspective in
+\eqref{eq:root-price}. Approximation proves the boundary cases
+in both variables, including $q=0,1$.
+\end{proof}
+
+\begin{proof}[Local part of Theorem~\ref{th:main}]
+At the identity $U=qI$, $b=1$ and $\sum_i|v_i|^2=dr$,
+so the roots are $q$ with multiplicity $d-1$ and $q+dr$ once.
+By Lemma~\ref{lem:concave} any local split can only decrease
+the sum of prices. This includes continuous outcomes by Jensen
+with the local trace as reference weight. At each completed
+record refine the environment to rows. The terminal value in
+\eqref{eq:root-price} bounds $d^2$ times that record's contribution
+to fidelity. Drop unfinished records at a finite truncation using
+nonnegativity and then take increasing limits. Continuity of
+entanglement fidelity gives the same claim for channel limits.
+This proves the upper bound \eqref{eq:lo}.
+
+Measure the environment by the rows
+$2^{-d/2}(1,\varepsilon_1,\ldots,\varepsilon_d)$, for all
+independent signs. These rows give the identity in total.
+Apart from the common probability weight, the squared singular
+values at the receiver are exactly the root values above. The
+polar correction attains the bound. In the split realization
+each helper measures in the two sign directions, giving precisely
+the same rows on the code. Grouping the helpers together can
+only enlarge the class of protocols.
+\end{proof}

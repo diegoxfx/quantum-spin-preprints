@@ -1,0 +1,105 @@
+\section{The polynomial certificate on the separating set}
+In the contact frames put $T=\ii t$ for the common imaginary
+increment. Introduce a homogenizing variable $N$, equal to one
+at an input, and at each site use
+\begin{align*}
+ g&=(Q_{11}-P_{11})/2,\quad
+ u=X_{12},\quad p'=P_{12},\quad f=\ol{X_{21}}-p',\quad w=X_{22},\\
+ a&=P_{22}-\mu,\quad b=Q_{22}-\mu,\quad c=P_{11}-\mu,\quad d=Q_{11}-\mu .
+\end{align*}
+The script denotes $p'$ by \texttt{p} and $\mu$ by \texttt{m}.
+All of $a,b,c,d,\mu,s$ are nonnegative. The substitutions are
+\begin{align*}
+ x&=N+h-13s/200,\quad z=x+T,\quad D=2N-x-s,\quad
+             \mu=D-(a+b)/2,\\
+ c&=2N-D-g-\mu,\qquad d=2N-D+g-\mu,\qquad X_{21}=\ol{p'+f}.
+\end{align*}
+Use $L=27N/20-\sum_i\mu_i$ in the low case and its negative in
+the high case. Thus $L\ge0$ in the chosen case. The congruence
+at an input in \eqref{eq:contact} is
+\[
+ M=\begin{pmatrix}
+ 2x+s&g+T&p'+f/2&-7u/2\\
+ *&s&f/2&-9u/2\\
+ *&*&P_{22}/2&w/2\\
+ *&*&*&Q_{22}/2
+ \end{pmatrix}.
+\]
+Stars are fixed by Hermiticity. In \eqref{eq:price} the evaluations
+$\Lambda_i$ now take their input values $\mu_i$.
+
+The second identity in the checker is
+\begin{equation}\label{eq:inp}
+ 2H-2P_*=\sum_{\rm cyc}\left(
+    \sum_l\rho_l B_l+
+    \sum_\nu\Rea\sum_{i,j}C^\nu_{ij}
+     \ol{y^\nu_i} K^\nu_{a^\nu_i,a^\nu_j}y^\nu_j\right).
+\end{equation}
+The sum on the right is unnormalized. The $i,j$ inside a matrix
+term index entries of a list. Repeated coordinates at a site are
+permitted in \eqref{eq:inp}, which is evaluated only at the input.
+The tests applied to a completion remain multilinear.
+
+\paragraph{Nonnegative scalar terms.}
+In \texttt{linear}, a nonnegative coefficient $\rho_l$ multiplies
+either three factors from
+\[
+                    N,L,s_i,a_i,b_i,\mu_i,c_i,d_i
+\]
+or one such factor times $|T|^2$, $|u_0|^2$,
+$s_0(2x_0+s_0)-|T|^2-g_0^2$, or the determinant of a matrix
+from this table,
+\[
+ \begin{array}{ll}
+ \texttt{ru}=\begin{pmatrix}2s_0&9u_0\\ *&Q_{22,0}\end{pmatrix},&
+ \texttt{qu}=\begin{pmatrix}d_0&8u_0\\ *&b_0\end{pmatrix},\\[4pt]
+ \texttt{rf}=\begin{pmatrix}2s_1&f_1\\ *&P_{22,1}\end{pmatrix},&
+ \texttt{pp}=\begin{pmatrix}c_1&p'_1\\ *&a_1\end{pmatrix}.
+ \end{array}
+\]
+The first-coordinate determinant is a principal minor of $M$.
+Represent $E$ as a Gram matrix of $(G_1,G_2,H_1,H_2)$ at each
+site. The first column of this table gives the Gram matrices
+of $(G_1-H_1,H_2)$ at site 0 and $(H_1-G_1,G_2)$ at site 1.
+The second column uses $Q_0-\mu_0 I$ with a sign change and
+$P_1-\mu_1 I$, using $(Q_0)_{12}=-8u_0$.
+
+\paragraph{Nonnegative matrix terms.}
+For a record in \texttt{sos}, the list of pairs $(a_i^\nu,y_i^\nu)$
+gives a row index and a scalar word. Recover $C^\nu$ from its
+upper triangle by columns, halving off-diagonal entries before
+dividing by the common denominator. The verifier checks positive
+definiteness of twice the numerator. Each $K^\nu$ is positive
+semidefinite. The Schur product with $C^\nu$ is therefore
+positive semidefinite, even with repeated indices in the list.
+
+Possible matrices are the nonnegative scalar factors, the four
+matrices in the table, and the Gram matrices of the following
+lists at site 0, except for the last at site 1,
+\begin{align*}
+ \texttt{rG}&:(H_1-G_1,G_1),&
+ \texttt{rH}&:(H_1-G_1,H_1),\\
+ \texttt{rAvg}&:(H_1-G_1,(G_1+H_1)/2),&
+ \texttt{wideU}&:(H_1-G_1,G_1,H_2),\\
+ \texttt{wideF}&:(H_1-G_1,G_1,G_2).
+\end{align*}
+A final tag $(v,J,K,\sigma)$ uses a nonnegative scalar $v$,
+$J$ from \texttt{ru,qu}, $K$ from \texttt{rf,pp} and a bit
+$\sigma$. With indices starting at zero this denotes
+\[
+ v\begin{pmatrix}
+ J_{\sigma\sigma}K_{00}&\Rea(J_{01}K_{10})\\
+ \Rea(J_{01}K_{10})&J_{1-\sigma,1-\sigma}K_{11}
+ \end{pmatrix}.
+\]
+Its positivity follows by multiplying the two determinant bounds.
+
+\paragraph{Integer verification.}
+Replace the constant of $H$ by $N^3$. In these homogeneous
+identities scale every independent degree-one variable by
+400 for exact division. Conjugate letters are formal pairs,
+with $\bar T=-T$. The checker expands both sides, taking real
+parts and substituting $h_2=-h_0-h_1$. It tests the vanishing
+of every coefficient of the difference. The low case has 251
+scalar and 73 matrix records, the high case 174 and 42,
+respectively. Thus $V\le P_*\le H$, proving Lemma~\ref{lem:contact}.

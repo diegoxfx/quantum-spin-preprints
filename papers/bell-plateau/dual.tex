@@ -1,0 +1,154 @@
+\section{A test of every product success}\label{sec:dual}
+We construct a trace-one test supported in the central subspace
+times $B$. All objects in the test are evaluated at the branch
+of Lemma~\ref{lem:branch}. Write $e_4$ for the fourth coordinate
+in each sector basis and set
+\[
+ \xi_\sigma=V_\sigma\operatorname{adj}(P_\sigma)e_4,\qquad
+ n_\sigma=\xi_\sigma^t\xi_\sigma,\qquad
+ v_\sigma=\frac{W^t\xi_\sigma}{\sqrt{K n_\sigma}} .
+\]
+The third leading minor makes $\xi_\sigma$ nonzero.
+We have $WW^t\xi_\sigma=K\xi_\sigma$, so $v_\sigma$ is a unit vector.
+Arrange $\xi_\sigma$ into a real $2\times8$ matrix $R$.
+Its rows index $D$ and its columns are ordered by
+$(A,C,\sigma)$, lexicographically with $-$ first. Put
+\[
+ \Lambda=\diag(r_\sigma/n_\sigma)_{(A,C,\sigma)},\qquad
+ D_0=R\Lambda R^t,\qquad
+ \mathcal W=\left(\sum_\sigma r_\sigma
+                 |v_\sigma\rangle\langle v_\sigma|\right)
+                   \otimes\operatorname{adj}(D_0).
+\]
+The $v_\sigma$ are extended by zero off the central subspace.
+$D_0$ has trace one, and $\det D_0>.1764$ is checked below.
+In dimension two its adjugate is again a density operator.
+Thus $\mathcal W$ is positive with trace one.
+
+\begin{theorem}\label{thm:dual}
+For the product effect $E_{\rm leaf}$ of any normalized success
+in \eqref{eq:leaf},
+\begin{equation}\label{eq:testcost}
+                   \Tr(\mathcal W E_{\rm leaf})\ge K .
+\end{equation}
+Equality holds exactly for
+\begin{equation}\label{eq:seprigid}
+ U^\dagger U=\diag(a_*,1/a_*),\qquad H^\dagger H=I,\qquad
+                      (b,e)=(b_*,-b_*).
+\end{equation}
+There is no restriction here on $a,d_0$ other than being nonzero.
+\end{theorem}
+
+\subsection{Eliminating the second filter}
+Up to an output unitary, the left polar factorization with the
+unitary removed gives
+\[
+ U U_0^{-1}=L/\sqrt{\gamma},\qquad
+ L=\mat{1+t}{x+\ima y}{x-\ima y}{1-t},\qquad
+ \gamma=1-t^2-x^2-y^2>0 .
+\]
+These are fresh coordinates in the separable calculation.
+Indeed a positive determinant-one matrix divided by half its trace
+has precisely this form of $L$. Write
+\[
+ b=b_*+z_1+z_2+\ima(z_3+z_4),\qquad
+ e=-b_*-z_1+z_2+\ima(-z_3+z_4)
+\]
+with $z_j$ real. Define $Z$ with the shape and ordering of $R$,
+replacing $\xi_\sigma$ by
+\begin{equation}\label{eq:Z}
+        (L\otimes L\otimes I) W(a_*,b,e)W^t\xi_\sigma/K .
+\end{equation}
+Set $E=Z\Lambda Z^\dagger$ and $N=H^\dagger H$.
+Since the two shared $U$ factors contribute $1/\gamma$ in
+amplitude, the test cost is
+\begin{equation}\label{eq:dualred}
+ \frac K{\gamma^2}\Tr(N\operatorname{adj}D_0)\Tr(NE)
+ \ \ge\ \frac K{\gamma^2}
+       \big(\Tr(D_0E)+2\sqrt{\det D_0\det E}\big).
+\end{equation}
+The inequality is the same two-dimensional minimization as in
+\eqref{eq:minimum}. More explicitly, let
+$A'=N^{1/2}(\operatorname{adj}D_0)N^{1/2}$,
+$B'=N^{1/2}EN^{1/2}$. The identity
+$(\Tr A')I=A'+\operatorname{adj}A'$ and $\det N=1$
+give $\Tr A'\Tr B'=\Tr(A'B')+\Tr(D_0E)$. The first term is at
+least twice the square root of the determinant of $A'B'$.
+
+\subsection{An alternating form on the complementary subspace}
+The square root in \eqref{eq:dualred} has a polynomial lower bound
+which is tight at the proposed optimizer. With
+$\epsilon=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+put
+\begin{align}
+ \Pi&=I-\Lambda R^t D_0^{-1}R,\nonumber\\
+ T&=\Lambda R^t\epsilon R\Lambda+\Pi H_0\Pi^t ,\label{eq:T}
+\end{align}
+where $H_0$ is the real skew matrix in \texttt{sep/additional.txt}
+divided by $10^{10}$. Its scale refers to the precise eigenvectors
+and ordering given above.
+The program \texttt{polynomial.py} verifies with the enclosures
+of Section~\ref{sec:curve} that
+\[
+ \det D_0>.1764,\qquad .1764\Lambda-H_0\Lambda^{-1}H_0^t>0 .
+\]
+For the latter it uses successive Schur complements with strictly
+positive enclosed pivots.
+
+Write $S=R\Lambda^{1/2}$ and $P=I-S^tD_0^{-1}S$. Then
+$\Lambda^{-1/2}T\Lambda^{-1/2}$ is the sum of
+$S^t\epsilon S$ and
+$P\Lambda^{-1/2}H_0\Lambda^{-1/2}P$ on orthogonal subspaces.
+Indeed $P$ is the orthogonal projector onto $\ker S$.
+On the row space the first operator has norm $\sqrt{\det D_0}$,
+by writing $S=D_0^{1/2}V$ with $VV^t=I$ and using
+$D_0^{1/2}\epsilon D_0^{1/2}=\sqrt{\det D_0}\,\epsilon$.
+The second has norm at most $\sqrt{.1764}$. With $Z_0,Z_1$ the two
+rows of $Z$ it follows that
+\begin{equation}\label{eq:wedge}
+ \Real(Z_0 T Z_1^t)\le |Z_0 T Z_1^t|\le\sqrt{\det D_0\det E}.
+\end{equation}
+To see this for complex rows, subtract from the second row of
+$Z\Lambda^{1/2}$ its Hermitian projection onto the first. The
+bilinear alternating pairing is unchanged and the product of
+the two remaining norms is $\sqrt{\det E}$. For a zero first
+row the estimate is automatic. The transpose in the alternating
+pairing is ordinary transpose. At $Z=R$ we have
+$RTR^t=D_0\epsilon D_0=(\det D_0)\epsilon$, so equality holds.
+
+\subsection{A stationary polynomial}
+Homogenize the affine dependence of $Z$ on the four $z_j$ by
+multiplying its value at zero shears relative to $(b_*,-b_*)$
+by $z_0$. Thus, before the $L$ factors, the base vectors are
+$z_0\xi_\sigma$. Define
+\begin{equation}\label{eq:polsep}
+ \mathcal P_*=\Tr(D_0E)+2\Real(Z_0 T Z_1^t)-\gamma^2 z_0^2 .
+\end{equation}
+This polynomial is homogeneous quadratic in $z_0,\ldots,z_4$
+and has degree at most four in $(t,x,y)$. It vanishes to second
+order at the origin of the seven variables
+$t,x,y,z_1,\ldots,z_4$ for fixed $z_0$.
+
+Here is the exact reason for the last assertion. Set $z_0=1$.
+The polynomial is bounded above by $\Tr E-\gamma^2$ by
+\eqref{eq:wedge} and \eqref{eq:dualred} at $N=I$.
+Both vanish at the origin since there $E=D_0$. Hence their
+gradients agree. At the origin the derivatives of $\Tr E$ in
+$t,z_1$ are, respectively,
+\[
+ \frac{2a_*}{K}\sum_\sigma r_\sigma\partial_{a_*}\lambda_\sigma,
+ \qquad \frac1K\sum_\sigma r_\sigma\partial_{b_*}\lambda_\sigma .
+\]
+Indeed, fixing the right vectors $v_\sigma$, differentiate their
+squared image norms. The eigenvector variations in a Rayleigh
+quotient vanish by stationarity of the quotient and normalization.
+Each variation preserves the two sectors. Also
+$(I+t Z_{\rm p})U_0(a_*)$ has the same derivative at zero as
+$U_0(a_*+2a_*t)$. Both derivatives vanish by
+\eqref{eq:stationary}. Complex conjugation handles $y,z_3,z_4$.
+By \eqref{eq:symsep}, the signed permutation sends
+$v_\sigma$ to $\sigma v_\sigma$ and $Z_{\rm p}$ reverses the
+off-diagonal part of $L$. This reverses $x,z_2$ together and
+preserves $\Tr E$ when all other variations vanish. Each of
+these two first derivatives therefore vanishes as well.
+The conclusion for arbitrary $z_0$ follows by homogeneity.

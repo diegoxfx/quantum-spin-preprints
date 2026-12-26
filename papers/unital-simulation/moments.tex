@@ -1,0 +1,169 @@
+\section{Rounding a balanced list}\label{sec:mom}
+We retain the notation of Lemma~\ref{lem:balance}. Put
+\[
+ S=(G\otimes I)W,\quad X=S^\dagger S,\quad H=X-I,\quad
+ Z=S^\dagger(I_L\otimes P)S,\quad u=s/L .
+\]
+The adjoint of the polar partial isometry of $S$ is a contraction.
+Since $(G\otimes I)A=SQ+(I_L\otimes P)S$, testing the trace norm
+against this contraction and using Lemma~\ref{lem:support} gives
+\begin{equation}\label{eq:polar}
+ h_L(A)\ge \E\Tr(Q\sqrt X)+\E\Tr(ZX^{-1/2}).
+\end{equation}
+The inverse acts on the support. The positive matrix $Z$ vanishes on
+the kernel of $X$. This addresses singular samples without excluding
+them by a genericity assumption.
+
+Write $S$ as a stack of independent matrices $A_l/\sqrt L$, where
+$A_l$ has the law of $A_0=\sum_i g_i W_i$ for standard circular
+complex Gaussians $g_i$ with $\E|g_i|^2=1$. Put
+$Y_l=A_l^\dagger A_l$, $C_l=Y_l-I$. Pairing the complex Gaussians
+gives
+\begin{align}
+ \E Y_l&=I,\qquad \E Y_l^2=I+\sum_i W_i^\dagger B(W)W_i=(1+s)I,
+ \qquad \E C_l^2=sI,\label{eq:variance}\\
+ \E X&=I,\qquad \E H^2=uI,\qquad
+ \E\Tr Z=p,\qquad \E\Tr ZH=u p .
+ \label{eq:Z}
+\end{align}
+For the last identity, centering removes different rows and
+$\E A_l C_l A_l^\dagger=s^2I$ by the two pairings and
+\eqref{eq:stationary}.
+
+\begin{prop}[A bound for every budget]\label{prop:every}
+For $s=1$, \eqref{eq:polar} implies
+$h_L(A)\ge a_1(A)/\sqrt{1+1/L}$ for every $L\ge1$.
+\end{prop}
+\begin{proof}
+Use the mean spectral measure of $X$ weighted by $Q$ and normalized
+by $\Tr Q$. Its first two moments are $1,1+u$ by \eqref{eq:Z}.
+Tilting by the eigenvalue gives a probability measure of mean $1+u$,
+so Jensen's inequality for $x^{-1/2}$ gives
+$\E\Tr Q\sqrt X\ge\Tr Q/\sqrt{1+u}$. The mean spectral measure
+weighted by $Z$ and normalized by $p$ already has mean $1+u$.
+Apply the same convexity there. Terms with zero weight are simply
+omitted. Now use \eqref{eq:compare}.
+\end{proof}
+
+\subsection{Uniform expansions}
+All constants below are independent of the number and sizes of the
+matrices. We use $1\le s\le2$.
+\begin{lemma}\label{lem:Q}
+In the positive semidefinite order,
+\[
+ \E\sqrt X\ \ge\
+ \left(1-\frac{s}{8L}-\frac{15s^2}{128L^2}-\frac{C}{L^3}\right)I
+\]
+for an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+For brevity we give the uniform Gaussian word estimate used here
+and in the next lemma. Set
+\[
+ M_l=\begin{pmatrix}0&A_l^\dagger\\A_l&0\end{pmatrix}
+     =\sum_a h_{la} M_a',\qquad
+ \sum_a(M_a')^2=\diag(I,sI)
+\]
+with $h_{la}$ independent real standard Gaussian variables and
+$M_a'$ Hermitian. The variance identity follows from $\E M_l^2$.
+For any fixed word of length $2j$ in the $M_l$, the norm of its
+expectation is at most $(2j-1)!!\,s^j$.
+Indeed the scalar Gaussian moment formula is a sum over pairings,
+each pair requiring identical row and coefficient indices.
+Read the word from right to left. At the first occurrence of a pair
+apply $v\mapsto\sum_a M_a'v\otimes\ket a$, and at its second apply
+the adjoint on that label, permuting stored factors as necessary.
+This gives exactly the contraction for that pairing, even for crossing
+pairs. Each map has norm at most $\sqrt s$. A mismatched row pair
+contributes zero. Taking a diagonal block gives the same bound for
+the alternating rectangular words used below. Replacing a factor
+$Y_l$ by $C_l$ costs at most a factor of two per centered factor
+by expansion.
+
+For third moments, functional calculus gives
+$Y_l(Y_l-(1+s)I)^2\ge0$. Using \eqref{eq:variance} yields
+$\E C_l^3\ge s(s-1)I$, hence $\E H^3\ge0$.
+For fourth moments, terms in the centered sum with a singleton
+row index vanish. Four identical indices give a term bounded in
+operator norm by $O(L^{-3})$ by the word estimate. Among two-pair
+words on distinct rows, the expectations of $C_i^2 C_j^2$ and
+$C_i C_j^2 C_i$ are $s^2I$. The two alternating orders together are
+bounded above by $C_i C_j^2 C_i+C_j C_i^2 C_j$ since
+$(C_i C_j-C_j C_i)^\dagger(C_i C_j-C_j C_i)\ge0$.
+There are $3L(L-1)$ two-pair words, giving
+\[
+ \E H^4\le (3s^2/L^2+O(L^{-3}))I .
+\]
+The fifth and sixth moments have norm $O(L^{-3})$. Indeed a
+length-$j$ word of surviving centered rows has at most
+$\lfloor j/2\rfloor$ distinct row indices, each assignment has a
+uniform bound as above, and the mean contributes $L^{-j}$.
+
+Finally for $x\ge-1$,
+\[
+ \sqrt{1+x}\ge 1+\tfrac x2-\tfrac{x^2}8+\tfrac{x^3}{16}
+       -\tfrac{5x^4}{128}+\tfrac{7x^5}{256}-\tfrac{63x^6}{256}.
+\]
+In the integral Taylor remainder after degree five, the magnitude
+divided by $x^6$ is decreasing in $x$ and takes the value $63/256$
+at $-1$ by continuity. Apply the inequality to $H$ and take expectations.
+\end{proof}
+
+\begin{lemma}\label{lem:P}
+For $1\le s\le2$,
+\[
+ \E\Tr(Z X^{-1/2})\ge
+ p\left(1-\frac{s}{8L}-\frac{8401}{L^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+The inequalities needed beyond \eqref{eq:Z} are
+\[
+ \E\Tr Z H^2\ \ge\ p\,\frac{s}{L}(1-1/L),
+ \qquad |\E\Tr Z H^3|\ \le\ \frac{3360s^3p}{L^2}.
+\]
+To verify them, fix row 1 in $Z$ by symmetry. In the square expansion
+the two centered rows must agree. If different from row 1 their mean
+square is $sI$ independently of the weight. The all-equal term is
+nonnegative under the trace. In the cubic expansion at most
+$1+4(L-1)$ assignments survive. The three labels are all 1, all
+equal to another label, or two equal to another label and one 1.
+For each assignment the norm of
+$\E A_1 C_i C_j C_k A_1^\dagger$ is bounded by $2^3\cdot105s^4$
+by the preceding word estimate. Multiply by $\Tr P=p/s$ and divide
+by $L^3$.
+For $t>0$ the Taylor polynomial of $t^{-1/2}$ at one of degree three
+is a lower bound, by positivity of the fourth derivative. It gives
+\[
+ \E\Tr(Z X^{-1/2})\ge
+ \E\Tr Z(I-H/2+3H^2/8-5H^3/16).
+\]
+Substitution and $3s/8+1050s^3\le8401$ prove the claim.
+\end{proof}
+
+\begin{theorem}[Two-term upper bound]\label{th:up}
+Uniformly in all dimensions,
+\[
+ h_L(A)\ge
+ \left(1-\frac1{8L}-\frac{15}{128L^2}-O(L^{-3})\right)a_1(A).
+\]
+Consequently the worst CP domination loss is at most
+$1/(4L)+7/(32L^2)+O(L^{-3})$.
+\end{theorem}
+\begin{proof}
+Use $s=1+100000/L^2$ for $L$ sufficiently large. This rational cap
+is at most two and differs from one by only $O(L^{-2})$.
+The coefficient of $\Tr Q$ ensured by Lemma~\ref{lem:Q} is at least
+$b=1-1/(8L)-15/(128L^2)-C'/L^3$ with an absolute positive $C'$.
+Lemma~\ref{lem:P} supplies a coefficient of $p$ at least $b/\sqrt s$.
+Indeed $1-1/\sqrt s\ge(s-1)/4$ on $[1,2]$, and
+\[
+ 1-\frac{s}{8L}-\frac{8401}{L^2}
+ -\frac{1-1/(8L)}{\sqrt s}
+ \ \ge\ \frac{25000-8401}{L^2}-O(L^{-3}) .
+\]
+The increase of cap thus absorbs the less accurate weighted estimate
+without changing either leading coefficient of the other estimate.
+Apply \eqref{eq:polar} and \eqref{eq:compare}. The support comparison
+of Section~\ref{sec:geo} gives the loss $1-b^2$.
+\end{proof}

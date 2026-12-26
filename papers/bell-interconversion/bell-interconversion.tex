@@ -1,0 +1,477 @@
+\input{header}
+\newcommand{\LO}{p_{\mathrm{LOCC}}}
+\newcommand{\SE}{p_{\mathrm{SEP}}}
+\newcommand{\R}{\mathbb R}
+\begin{abstract}
+We compute both optimal probabilities of converting one
+four-party pure state into another throughout a continuous
+one-parameter family. Local operations and classical communication
+and complete separable instruments agree in one direction. In the
+other direction there is a strict gap for every pair of distinct
+parameters. The local value has a closed form and is attained by
+at most four local measurements. The separable value is a
+four-variable semidefinite program with a constructive separable
+completion. The exact values persist at vanishing conditional
+error. The local proof reduces the quantum problem, including
+complex filters, to three martingales in the disk. We solve the
+resulting common-sphere problem on any initial diameter in every
+finite Euclidean dimension. This also yields a continuum of
+incomparable states for deterministic separable conversion even
+though every bipartition permits the same forward direction.
+\end{abstract}
+
+\section{The family and the conversion law}
+Four laboratories $A,B,C,D$ hold a single copy of an input of
+local dimensions $(3,2,3,4)$. We use the angular states of
+\cite{plateau}, with a different parameter convention.
+Write $m=k/\ell$, $n=k'/\ell'$ for the source and destination.
+We first allow any finite ratios at least one. Our state is
+\[
+ \sqrt8\,(\Theta_m)_{abcd}=M_{ab} (E[0,I])_{cd}-(E[I,0])_{ad} Y_{cb},
+ \quad M=\begin{pmatrix}0\\ f^t\\ h^t\end{pmatrix},\quad
+ Y=\begin{pmatrix}0\\ g^t\\ z^t\end{pmatrix},
+\]
+where $E$ includes the first two coordinates in dimension three,
+$h=(k,\ell)^t$, $z=(k,-\ell)^t$, $f=(\ell,-k)^t$, $g=(-\ell,-k)^t$,
+and $k^2+\ell^2=1$, $k,\ell>0$. Here the subscript on $\Theta$
+denotes the ratio, in place of the overlap $c=(m^2-1)/(m^2+1)$.
+Use zero-based indices throughout. Define
+\[
+ a=k/k',\quad e=\ell/\ell',\quad
+ L=m^2/n^2=a^2/e^2,\quad R=n^2,\quad p_0=a^4/e^2 .
+\]
+Local operations and classical communication (LOCC) use one
+laboratory per step, private ancillary systems and classical records,
+with no additional shared entanglement. Standard Borel outcomes
+and finite-dimensional registers at each finite step are allowed.
+Success must be announced at a finite step, with no common depth
+limit. The corrected output on success must be the pure target
+$\Theta_n$ in the designated laboratories. Failure is unrestricted.
+A complete separable instrument (SEP) has a product Kraus
+decomposition for the entire instrument, including failure.
+We write $\LO,\SE$ for the respective suprema.
+
+Put $s=(m^2-1)/(m^2+1)$, $s'=(n^2-1)/(n^2+1)$ and
+$\kappa=(1-s'^2)/(1-s^2)$.
+
+\begin{theorem}\label{t:main}
+For $m\ge n\ge1$ the exact probabilities are
+\[
+ \LO=\SE=e^4/a^2 .
+\]
+For $1\le m<n$ the SEP probability is the optimum of
+\eqref{e:sdp}, attained with at most four success maps.
+In this direction
+\begin{equation}\label{e:bracket}
+ \boxed{\quad
+ \LO=\kappa\left(\frac{1+3/R}{4}
+             +\frac{3(1-1/R)}4\frac{s^2}{s'^2}\right)
+ <\SE\le\kappa<1 .\quad}
+\end{equation}
+All stated suprema are attained. At most four local measurements
+suffice for the local value, allowing local output corrections.
+Both values are unchanged if the target fidelity conditioned on
+success need only tend to one.
+\end{theorem}
+
+For instance, from $s=4/5$ to $s'=15/17$ the local optimum is
+$2333/4335$ whereas the separable optimum lies strictly between
+$0.5422076978770$ and $0.5422076978772$. In reverse, both are
+$45/136$. These are probabilities of \emph{changing the input
+state}. The constant local probability of extracting two Bell
+pairs from these inputs in \cite{plateau} refers to a different
+task.
+
+\deephead{Relation to previous work}
+Pure-state transformations can separate LOCC from SEP \cite{HSK},
+and product outcomes of probability zero can matter for a separable
+completion \cite{null}. Here we optimize both success probabilities
+for the same ordered pair of states and construct the entire failure
+instrument. Section~\ref{sec:closure} gives the limiting argument for
+these states, using the full local ranks of both endpoints. See
+also \cite[Section~4.1]{herald} for the role of the success flag.
+
+The only nonconstant bipartite Schmidt spectrum is that across $D$.
+Indeed $A,C$ have densities $\diag(1,2,1)/4$ and $B$ has $I/2$.
+At $D$ the spectrum is $(2+s,2,2,2-s)/8$.
+With $P=EE^\dagger$ and $Q=MM^\dagger=YY^\dagger$ the $AC$ marginal
+is $(Q\otimes P+P\otimes Q)/8$. The $AB$ marginal is
+$(2\ket{M}\bra{M}+P\otimes I)/8$, with $\ket M$ the unnormalized
+coefficient vector. On the span of its two nonzero rows, more precisely
+$\ket{1}f$ and $\ket{2}h$, the numerator restricts to
+$\left(\begin{smallmatrix}3&2\\2&2\end{smallmatrix}\right)$.
+Thus the nonzero $AB$ spectrum is $(5+\sqrt{17},5-\sqrt{17},2,2,2)/16$,
+also valid on $CB$ by the same calculation. For increasing $m$ every
+cut therefore permits deterministic conversion if the laboratories
+on either side may act jointly. In six cuts change the Schmidt bases.
+For $D$ write the source probability vector as a mixture of the
+target and its permutation exchanging the extremes, with respective
+weights $(1+s/s')/2,(1-s/s')/2$. For each permuted vector $b$ with
+weight $\pi$, apply at $D$ the diagonal Kraus entries
+$\sqrt{\pi b_i/a_i}$, where $a_i$ are the source probabilities.
+These outcomes sum to a complete measurement and the permutation
+is corrected on both sides. Yet even SEP has probability strictly
+below one. The reverse direction has probability less than one by
+the first formula. All these states are related by invertible
+product filters, as the next section shows.
+
+\section{The invertible leaves}
+Refine success by projecting unused outputs onto local bases. Purity
+makes each nonzero product output proportional to $\Theta_n$.
+Full local ranks imply that all four factors are invertible.
+Normalize the product map to give $\Theta_n$ exactly, retaining
+its original squared amplitude as a weight $p$.
+Write $T=B^t$ and $\delta=\det T$.
+
+The support on $ABC$ consists of
+$\ket{M}_{AB}v_C-u_A\ket{Y}_{CB}$ with $u,v$ in $\operatorname{im}E$.
+If $u\ne0$, contract at $A$ by a functional killing $\operatorname{im} M$
+if $u_0\ne0$. This gives a rank-two tensor on $CB$. If $u_0=0$ and
+$u_1\ne0$, contraction at $A=2$ gives $h_B v_C$, while at $A=1$ it
+gives $f_B v_C-u_1\ket{Y}_{CB}$. Rank one across $C$ would force the
+latter to be supported on the line of $v$ if $v\ne0$, impossible
+since $Y$ has rank two. For $v=0$ the conclusion is immediate.
+Thus the nonzero vectors of rank one across $C$ are exactly the
+first plane $u=0$. Exchanging $A,C$ identifies the second plane
+by rank one across $A$.
+
+The two planes must be preserved between source and target. Absorbing
+scalar factors into $D$, this says
+\[
+ AM=M'T^{-1},\qquad CY=Y'T^{-1},\qquad
+ AE=EP_A,\quad CE=EP_C,\qquad D=P_A^{-t}\oplus P_C^{-t}.
+\]
+Invariance of the two intersection lines at $A,C$ now gives
+$Tf'=xf$, $Tg'=yg$, since $T^{-1}f$ is proportional to $f'$ and
+$T^{-1}g$ to $g'$. Conversely, any $x,y\ne0$ give these constraints.
+In particular $P_A,P_C$ are lower triangular with last diagonal
+entries $1/x$, $1/y$. The first columns are free subject to invertibility.
+Using the remaining scaling freedom at $B$, put
+\[
+ u=(x+y)/2,\quad v=(x-y)/2,\quad |u|^2+|v|^2=1,\quad
+ T=\begin{pmatrix}eu& -(\ell/k')v\\ -(k/\ell')v& au\end{pmatrix},
+ \qquad \delta=ae\,xy .
+\]
+Write $S=X B^\dagger B X$, with $X$ the bit flip, and $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Compress the input effects on $A,C$ to $MJX,YJX$ respectively,
+and conjugate the $B$ effect by $X$.
+Each of the two outer compressed effects is $S/|\delta|^2$ by the two-dimensional
+adjugate identity. At $D$ take the mean of diagonal entries 1 and 3.
+It is at least
+$(|x|^2+|y|^2)/2=1$.
+Completeness therefore implies
+\begin{equation}\label{e:necessary}
+ \sum_{\rm success} p\,\frac{1}{|\delta|^4} S^{\otimes3}
+ \ \preceq\ I_8
+\end{equation}
+with separable slack, also for integrals over outcomes.
+Testing on $000$ uses $S_{00}\ge a^2$ and $|\delta|\le ae$ to give
+$\SE\le e^4/a^2$. If $m\ge n$, choose $T=\diag(e,a)$,
+$A\ket0=C\ket0=\ket0$ and $D=I$.
+The four operator norms are $1/e,a,1/e,1$ in laboratory order.
+Rescaling to contractions attains the upper bound locally.
+
+
+
+\paragraph{Endpoint and sign conventions.}
+For completeness allow arbitrary $k,\ell\ge0$ with $k^2+\ell^2=1$.
+Replacing $(k,\ell)$ by $(\ell,k)$ changes the sign of the overlap
+and gives a locally equivalent state. Use $B=X$,
+$A=\diag(1,-1,1)$, $C=\diag(1,1,-1)$ and $D=\diag(1,-1,1,1)$.
+Direct substitution verifies the equivalence. At $\ell=0$ the
+two lines spanned by $f,g$ coincide. The local ranks are still
+full, but an invertible $T$ cannot take distinct lines to coincident
+ones or conversely. Thus a state with absolute overlap one cannot
+be interconverted with any other absolute overlap at positive
+probability. This covers both endpoints without a division by zero.
+
+\section{A sharp semidefinite program}
+For $0\le w\le1$ set
+\[
+ q=L(1+(R-1)w),\quad r=1-(1-1/R)w,\quad
+ t=qr-L=L(R-1)^2w(1-w)/R.
+\]
+Define $H_\pm(w)=\left(\begin{smallmatrix}q&\pm\sqrt t\\
+ \pm\sqrt t&r\end{smallmatrix}\right)$ and
+$U(w)=(H_+(w)^{\otimes3}+H_-(w)^{\otimes3})/2$.
+The restriction of $U(w)$ to symmetric tensors is the direct sum of
+\[
+ V_0(w)=
+ \begin{pmatrix}q^3&\sqrt3 qt\\ \sqrt3 qt&r(qr+2t)\end{pmatrix},
+ \qquad
+ V_1(w)=
+ \begin{pmatrix}r^3&\sqrt3 rt\\ \sqrt3 rt&q(qr+2t)\end{pmatrix}
+\]
+in the bases $000$, normalized sum of weight-two strings, and $111$,
+normalized sum of weight-one strings, respectively. For real $y_0,\ldots,y_3$
+write $\mathcal L(w^i)=y_i$ and extend linearly entry by entry.
+Then
+\begin{equation}\label{e:sdp}
+ \boxed{\quad
+ \SE/p_0=\max y_0,\quad
+ \mathcal L(V_0),\mathcal L(V_1)\preceq I_2,\qquad
+ 0\preceq (y_{i+j+1})_{i,j=0}^1\preceq(y_{i+j})_{i,j=0}^1 .
+ \quad}
+\end{equation}
+
+\paragraph{Reduction to real atoms.}
+Set $w=|v|^2$ and $b=\cos^2\arg(\bar u v)$ (zero at the endpoints).
+Then $|\delta|^2=(ae)^2(1-4w(1-w)b)$. The diagonal entries of
+$S/e^2$ are $q,r$, and its upper off-diagonal entry is
+$-\sqrt L(n\bar v u+\bar u v/n)$. Rotate the phase of the second
+coordinate by $\mathrm i$ on each compressed qubit. Project to the
+real part on each site separately, i.e. average with transposition.
+This preserves positivity of the separable slack in \eqref{e:necessary}.
+Denote the resulting matrix from $S/e^2$ by $H$. Its diagonal
+is $q,r$, its off-diagonal is $\pm\sqrt{t(1-b)}$, and the
+coefficient of $H^{\otimes3}$ in the compressed inequality is
+$(p/p_0)/\zeta^4$, where $\zeta^2=1-4w(1-w)b>0$.
+Conjugate $H$ by $\diag(1/m,1)$ and divide by $1+1/R$.
+The resulting matrix is
+\[
+ \tfrac12\begin{pmatrix}1+d&b'\\b'&1-d\end{pmatrix},\qquad
+ (d,b')=s'\big(2w-1,\ \pm2\sqrt{w(1-w)(1-b)}\big).
+\]
+This point has Euclidean norm $s'\zeta$. For $b=0$ these matrices
+describe the full circle of radius $s'$. By affinity $H$ is a
+mixture of two matrices from that circle, the endpoints of its
+diameter, with weights $(1\pm\zeta)/2$. In the tensor cube
+retain just the two products with all three choices identical.
+Their combined coefficient before scaling is
+$(1+3\zeta^2)/4\ge\zeta^4$. Every omitted term is a positive
+product. Reduce the two retained weights proportionally to a
+total of $\zeta^4$ and average with the simultaneous sign
+change $\diag(1,-1)$ on the three qubits. Hence
+\[
+ \int U(w)\,d\mu(w)\preceq I_8,\qquad
+ \mu([0,1])=\sum_{\rm success}p/p_0.
+\]
+Its moments give feasible $y_i$. Conversely the moment inequalities
+in \eqref{e:sdp} suffice for a positive measure on at most two points.
+Take the Gram space of vectors $v_0,v_1$ with inner products
+$y_{i+j}$. The middle matrix defines a positive contraction $F$ there
+by $\langle v_i,Fv_j\rangle=y_{i+j+1}$, well-defined even on the
+quotient by the null space by the two inequalities.
+Then $Fv_0=v_1$, and the spectral measure of $F$ at $v_0$ works.
+Feasibility bounds every moment by $y_0\le R^3$ using $r\ge1/R$,
+so the maximum exists.
+
+\paragraph{Separable completion.}
+Let $W=I_8-\int U\,d\mu$. It is real, invariant under permutations,
+simultaneous sign flip and partial transposes. Write its two symmetric
+blocks as
+\[
+ \begin{pmatrix}A&-\sqrt3 B\\-\sqrt3 B&C\end{pmatrix},
+ \qquad
+ \begin{pmatrix}D&-\sqrt3 E_1\\-\sqrt3 E_1&F_1\end{pmatrix},
+ \qquad B,E_1\ge0 .
+\]
+These blocks determine all entries: four diagonal values indexed by
+weight, and two off-diagonal values indexed by the common bit of
+strings differing at two positions. Partial transpose identifies
+the two possible arrangements of the differing bits. If $A>0$ take
+the uniform permutation average of the unnormalized product projector
+onto
+\[
+ \ket0\otimes(\ket0+s\ket1)\otimes(\ket0-s\ket1),
+ \qquad s=\sqrt{3B/A},
+\]
+with weight $A$. Its blocks have entries $(A,-\sqrt3 B,3B^2/A)$
+and zero. If $A=0$ then $B=0$, and omit this term. Add the bit-flipped
+analogue for $D,E_1$. The remaining second diagonals of both blocks
+are nonnegative by \eqref{e:sdp}, so use their values times the sums
+of the corresponding computational basis projectors of weight two
+and one. This decomposes $W$ into product effects.
+
+\paragraph{Lifting the construction.}
+Return to the qubit coordinates before compression by undoing the
+fixed phase and frame changes. On $A,C$ extend a compressed effect
+$H$ by the direct summand
+\[
+ \xi(H)=\frac{H_{00}+m^2H_{11}}{1+m^2}
+\]
+on physical $\ket0$. This is a positive unital linear map, and
+$\xi(H_\pm(w))=a^2$ for every $w$. At $D$ tensor with $I_4$.
+Thus the completed identity lifts to product effects on all sites.
+For either sign, take $u=\sqrt{1-w}$, $v=\pm\mathrm i\sqrt w$,
+choosing the sign to match the rotated off-diagonal entry.
+Then $|x|=|y|=1$. In the normalized leaf take
+$A\ket0=C\ket0=\ket0$, so $D$ is unitary.
+Scale $A,C$ by $a$ and $B$ by $1/e$.
+The resulting effects equal the lifted atom, and its output probability
+is $p_0$ before its scalar weight. This proves \eqref{e:sdp}.
+In particular the same lifting implements local trees of compressed
+effects with these terminal atoms. At every node the children sum
+to the parent by linearity. Such a split is implemented using the
+parent inverse square root on its support, with arbitrary completion
+on its kernel. At a terminal node the polar decompositions supply the
+required output unitaries.
+
+
+\section{Reduction to a game on three disks}
+Assume $1\le m<n$.
+Start three points of the closed unit disk at the same point of radius
+$s$. At each step choose one point and replace it by any distribution
+in the disk of that mean, using the full history. Win by stopping with
+the three points equal on the circle of radius $s'$. Write $V(s,s')$
+for the supremum of the win probability over finite trees, allowing
+arbitrary outcome spaces and arbitrarily large finite depth. Then
+\begin{equation}\label{e:disk}
+ \LO=p_0\left(\frac{1+m^{-2}}{1+n^{-2}}\right)^3 V(s,s').
+\end{equation}
+Indeed, take the real compression before simultaneous sign averaging
+and apply the congruence by $\diag(1/m,1)$ at each compressed site.
+Normalize by trace, using the ratios of these traces to the initial
+traces to define the reference law, together with the same scalar at
+$D$ as before. A real trace-one matrix is
+$\tfrac12\left(\begin{smallmatrix}1+d&b'\\b'&1-d\end{smallmatrix}\right)$
+with $(d,b')$ in the unit disk. The split condition is exactly the
+martingale rule. Outcomes at $D$ give classical randomness only.
+For $H_\pm(w)$ the transformed trace is $1+1/R$ and the normalized
+points cover the entire circle of radius $s'$. Thus a disk win lifts
+by reversing the congruence and using the local extension above,
+with physical probability equal to its reference mass times the
+prefactor in \eqref{e:disk}. More explicitly, at a history take
+the trace-normalized matrix of each point times the initial trace
+$1+m^{-2}$, absorbing conditional branch weights into the local effect
+of the acting site. Reversing the congruence gives a tree rooted at
+the identity, and each winning record has the required product
+scaling.
+
+For the converse, a physical success projects to three equal points
+of radius $s'\zeta$, with $\zeta$ as in the real-atom reduction.
+Their transformed trace before normalization is again $1+1/R$.
+Indeed the reference mass of the record equals
+\[
+ \frac p{p_0}\left(\frac{1+1/R}{1+m^{-2}}\right)^3
+                \frac{d_D}{\zeta^4},
+\]
+where $d_D\ge1$ is the selected mean at $D$ in the normalized
+leaf. Thus physical success density is at most the prefactor
+in \eqref{e:disk} times $\zeta^4$. From the projected node, let
+each party independently choose the points $\pm s'u$ on their common
+diameter, with $u$ the projected unit direction, with probabilities $(1\pm\zeta)/2$. They agree with
+probability $(1+3\zeta^2)/4\ge\zeta^4$.
+This proves the reverse inequality by finite truncation. In
+particular the disk reduction applies even when the original local
+operators have arbitrary complex entries.
+
+
+Taking the trace after the same congruence on
+$\int U(w)\,d\mu\preceq I$ also gives
+\[
+ \SE\le p_0\left(\frac{1+m^{-2}}{1+n^{-2}}\right)^3=\kappa .
+\]
+The equality of the prefactor and $\kappa$ follows by substitution.
+The reduction uses the normalized trace of each current local
+effect, so a split need not have its physical outcome distribution
+in the disk game. The change of measure above accounts for it.
+
+\input{disks}
+
+\section{Strict separation and an example}
+Combining \eqref{e:disk} and \eqref{eq:diskvalue} gives the stated
+local optimum. To see strict separation, it suffices to use the two
+diagonal atoms of the semidefinite program. The largest total mass
+supported on $0,1$ is
+\[
+ 1+\frac{L^{-3}-1}{R^3+1}.
+\]
+Indeed the masses $p,q$ must satisfy $p+R^{-3}q\le1$ and
+$L^3p+(LR)^3q\le1$. All other constraints follow by H\"older
+on these diagonal atoms. Both inequalities are tight at the
+maximizer, as the objective is a positive linear combination
+of the two left sides and their intersection has positive coordinates.
+
+Set $\alpha=(L^{-1}-1)/(R^2-1)\in(0,1)$ and take
+$J\sim\mathrm{Binomial}(3,\alpha)$. The preceding total mass is
+$\mathbb E[1+(R^{2J}-1)/(R^3+1)]$. On the other hand,
+$\LO/p_0$ is the expectation of $c_J$ with
+$(c_0,c_1,c_2,c_3)=(1,1,R,R^3)$, by substitution in the disk formula.
+The two tables agree at $0,3$ and the former is strictly larger
+at $1,2$. This proves \eqref{e:bracket}.
+
+\paragraph{Rational certificates.}
+For $m=3,n=4$, or $s=4/5$ to $s'=15/17$, the results give
+\[
+ \LO=\frac{2333}{4335},\qquad
+ 0.5422076978770<\SE<0.5422076978772.
+\]
+The reverse probability is $45/136$ in both models. To verify the
+separable interval, put $h_*=p_0/\SE$. It is the minimum over
+probability measures of the largest eigenvalue of the average of
+$V_0\oplus V_1$ by \eqref{e:sdp}. Thus the expectation of any fixed
+trace-one positive test gives a lower bound on $h_*$ if bounded
+below uniformly on the atoms.
+The script \texttt{exact.py} checks the following using rational numbers, with
+each displayed decimal interpreted exactly. For the upper bound on
+$h_*$ use the probability measure assigning mass
+$0.01583472355636502$ to $w=0.35858075607128126$ and the rest to
+zero. Both averaged blocks lie strictly below $0.9920379719913I$ by
+the two determinant checks. For the lower bound use the trace-normalized
+sum of the two rank-one outer products of the unnormalized vectors in symmetric block coordinates
+$(1,\sqrt3 a_*)$ and $(1,\sqrt3 b_*)$, with weights $\ell_*$ and one,
+respectively, where
+\[
+ (a_*,b_*,\ell_*)=(0.27552666673924303,0.056482740942911135,
+                    0.00164014663630).
+\]
+Subtracting $h=0.9920379719911$ from this normalized test on $U(w)$
+gives a positive constant plus $w$ times a positive quadratic
+(positive leading coefficient and negative discriminant).
+
+\section{Limits with accurate outputs}\label{sec:closure}
+We include a short direct argument because all target local ranks
+are full. Refine successful histories to single product Kraus maps
+into the specified output dimensions, incorporating output
+corrections. Measure every discarded local environment in a basis.
+Normalize each factor to Frobenius norm one and give each tuple
+the product of the four removed squared norms as mass. This
+measure has total mass at most $3\cdot2\cdot3\cdot4=72$ by
+the trace of completeness. A tuple $K$ has output squared norm
+$q(K)=\|K\Theta_m\|^2$. Its contribution to the physical success
+law is its mass times $q(K)$.
+
+When the average conditional infidelity is $\epsilon$, discard
+tuples with $q(K)<\eta$ or individual infidelity larger than
+$\sqrt\epsilon$. The probability lost is at most
+$72\eta+\sqrt\epsilon$. At each fixed $\eta>0$ the other tuples
+approach uniformly the compact set of normalized exact tuples
+with $q(K)\ge\eta$, by compactness and continuity. If this set is
+empty there are eventually no retained tuples. Otherwise all four
+factors on it are invertible by the target ranks. Thus their
+smallest singular values have a strictly positive uniform lower
+bound. The nearby retained maps also have uniformly bounded inverses.
+
+Choose a nearby exact tuple $J$ for each retained $K$. For
+measurability one may take a finite net of the compact exact set
+with mesh tending to zero and break nearest-point ties by index.
+Apply the local filters $J_i K_i^{-1}$, each divided by the larger
+of one and its operator norm. They converge uniformly to the
+identity, and joint success makes the output exactly proportional
+to $\Theta_n$. The additional loss tends uniformly to zero for
+fixed $\eta$ by continuity of $q$ and the positive threshold.
+For LOCC the refined records can be communicated before these
+last filters. For SEP the same construction refines the separable
+instrument, with rejected records and additional product failures
+included. Taking $\epsilon$ to zero and then $\eta$ to zero gives
+the exact upper bounds on all limiting probabilities. In
+particular the probability cannot be increased by passing to
+the closure with a success flag.
+
+\begin{thebibliography}{9}
+\bibitem{plateau} D.~Cifuentes and ChatGPT,
+\emph{A local plateau and the role of a fourth filter in Bell conversion},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/bell-plateau}{Preprint v1.0, 26 December 2026}, Section~1.
+\bibitem{herald} D.~Cifuentes and ChatGPT, \emph{Exact heralded implementation and round bounds for the closure of LOCC},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20/papers/heralded-closure}{Preprint v1.0, 20 December 2026}, Section~4.1.
+\bibitem{HSK} M. Hebenstreit, C. Spee and B. Kraus,
+\emph{The MES of tripartite qutrit states and pure state separable
+transformations which are not possible via LOCC},
+\arc{1511.03158}{1}, abstract.
+\bibitem{null} M. Hebenstreit, M. Englbrecht, C. Spee,
+J. I. de Vicente and B. Kraus, \emph{Measurement outcomes that
+do not occur and their role in entanglement transformations},
+\arc{1911.00004}{1}, abstract and introduction.
+\end{thebibliography}
+\end{document}

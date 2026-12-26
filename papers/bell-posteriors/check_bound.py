@@ -1,4 +1,4 @@
-"""Rational certificate for single-copy local Bell crossing at p = 59549/200000.
+"""Rational certificate for single-copy local Bell crossing at p = 2977423/10000000.
 
 Run with Python 3.10 or later: python -B check_bound.py
 All tests use exact fractions. Only the final decimal display is rounded.
@@ -115,9 +115,9 @@ def check_square(label, table):
 
 
 # Parameters. b is the main slope, bp the auxiliary slope used at visits.
-p, r0, K, bp = map(F, (".297745", ".44", ".91898", ".70"))
+p, r0, K, bp = map(F, (".2977423", ".44", "0.919563759", ".70"))
 L = 1 - 2*p
-b = p/L
+b = F(59549,80902)
 a, theta, bR, tau = map(F, (".08425554", ".493", ".0694279", ".02285735"))
 b0, c0 = map(F, ("1.22599789", "1.24416352"))
 Bc, xi, xi2, eta = map(F, (".80530605", ".0183722", "-.0062484", ".065"))
@@ -132,7 +132,7 @@ v = lam/delta
 
 
 def parameters():
-    assert p == F(59549, 200000) and L > 0 and 0 < r0 < 1 and bp > 0
+    assert p == F(2977423, 10000000) and L > 0 and 0 < r0 < 1 and bp > 0
     assert 0 < bR <= a and 0 < tau <= theta <= F(1, 2)
     assert 0 < gamma < F(1, 2) and gamma - a/(2*theta) >= a
     assert 1 - 2*gamma - 3*bR/(1+3*tau) >= ell1 + 2*bR
@@ -324,12 +324,16 @@ def recovery():
 def visits():
     r = x
     u = (1/(1-r0))*(r-r0)
-    T = Poly(".60269879190", "3.10748887428", "-70.24210215657", "918.39928133651",
-             "-6050.91997215631", "20727.16242217046", "-39651.22206491703",
-             "42972.61190187012", "-24725.42533566536", "5877.11755296953")(u)
-    E0 = Poly(".00969165676", "-1.13454141277", "54.76085320534", "-992.43832084943",
-              "8001.83776170068", "-30528.11532408687", "62485.81451476216",
-              "-71052.13095868168", "42432.54755532014", "-10395.12750370101")(u)
+
+    T=Poly(*"0.63366875596,-0.06701901233,21.04346343573,-171.47867139915,-30.51932696174,2812.87433001581,-8878.76584322592,12337.51772360246,-8280.82172045691,2190.39820018290".split(","))(u)
+    Eold=Poly(*"0.01178494977,-1.22044863889,45.09048742386,-718.73264083524,5729.78173654743,-24464.11508483422,58056.48155035781,-76204.63394835115,51680.91086170300,-14123.43777463367".split(","))(u)
+    Enew=Poly(*"0.00024000000,2.65226805732,-102.87703725044,1364.80045363500,-7763.10637014184,25520.98950354788,-51443.73862818220,61501.02868741251,-39568.59462009979,10495.14817958492".split(","))(u)
+    check("Old price",Eold,r0)
+    check("New price",Enew,r0)
+    E0=Eold+Enew
+    h=F(".0015")+F(".047")*u
+    d0=8
+    extra=(1-r)*Enew*h*(1/(2*bp**2*d0))
     check("Visit weight T", T, r0)
     check("Visit weight E0", E0, r0)
     E = r*E0
@@ -347,6 +351,11 @@ def visits():
     check("Sign threshold", threshold, r0)
     check("Second visit multiplier", bp-kappa*(1-r), r0)
 
+    Y=bp*r-k*(1-r)
+    B=Y+k+h
+    check("Positive branch",F("1.5")*Y**2-B**2,r0)
+    check("Positive branch, transverse",Y**4*(1+r**2)**2-16*(1-r**2)*(B**2-Y**2)**2,r0)
+    check("Comparison",2*k*threshold-h*(1-r),r0)
     J0 = w.integral(r0)
     J1 = J0(1)
     tail = J1-J0
@@ -367,6 +376,12 @@ def visits():
     U0 = (r*(T+E) + w*(k+k**2*(2*r-1))).integral(r0) + F(1, 8)*tail
     V0 = (T + 2*E + 2*w*k - adj).integral(r0)
     W0 = (E + w*(k-k**2) - adj).integral(r0) + cstar*tail
+    Cplus=(extra*(1+2*d0**2*(1-r))).integral(r0)
+    S+=Cplus(1)
+    Wgram=extra.integral(r0)
+    U0+=(1+2*d0**2+d0)*Wgram-Cplus
+    V0+=(1+2*d0**2+2*d0)*Wgram
+    W0+=d0*Wgram
     U = Qv*U0 + Proj
     V = Qv*V0 + F("2.4")*Proj
     W = Qv*W0 + Proj
@@ -421,12 +436,12 @@ def main():
     H, S, J1 = envelope(CQ, F4)
     expense = J1*((2*bp**2 + 1)*L - 4*bp*p + p/4)
     lower = gamma/4*(K-H*L-expense)
-    upper = L + gamma*p - 2*p**2/L + 2*L*(Bc-b)**2 + c1*L - 2*lam*alpha*b*(1-p)
-    assert lower - upper > F("0.000010476")
+    upper = L + gamma*p - 4*p*Bc + 2*L*Bc**2 + c1*L - 2*lam*alpha*b*(1-p)
+    assert lower - upper > F("0.000000419")
     print(f"H = {float(H):.15g}, S = {float(S):.15g}, J1 = {float(J1):.15g}")
     print(f"Lower = {float(lower):.16g}, upper = {float(upper):.16g}")
-    print(f"Gap = {float(lower-upper):.15g} > 0.000010476")
-    print(f"Excluded probability: {p} = {float(p):.6f}")
+    print(f"Gap = {float(lower-upper):.15g} > 0.000000419")
+    print(f"Excluded probability: {p} = {float(p):.7f}")
 
 
 if __name__ == "__main__":

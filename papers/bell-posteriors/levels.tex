@@ -124,9 +124,10 @@ Finally $|M_0^2-x_c^2|\le |(a_i+\mathrm i y_i)^2-c^2|
 \le p_i+|\chi|$ by factoring the difference of squares.
 This proves \eqref{eq:interference}.
 
+\input{bridge}
 \subsection{Choosing a slope from the observed sign}
 In this subsection and the visit integrals let $b'=.70$, independently
-of $b=p/L$. At a first visit to $r\in[r_0,1)$, $r_0=.44$, take $e$
+of the main slope. At a first visit to $r\in[r_0,1)$, $r_0=.44$, take $e$
 to be the edge reaching $r$, and set
 \begin{align*}
  u&=(r-r_0)/(1-r_0),\quad v_r=1-(1-u)^3,\quad
@@ -187,10 +188,23 @@ positive branch of \eqref{eq:bothsigns} after subtracting
  2k(1+2b')\E_\tau[(1-z)(z-.32v_r)_+\evt_\ans].
 \]
 
+\input{bridgecost}
 \subsection{Integrating the visit inequalities}
-Let $T,E_0$ be the degree-nine polynomials in $u$ specified in
-\texttt{visits()} of \texttt{check\_bound.py} in ascending powers.
-Put $E=rE_0$, $w=(1-r)E_0/(2b'^2)$. Add \eqref{eq:sv1},
+Let $T,E_{\rm o},E_{\rm n}$ be the three degree-nine polynomials
+in $u$ specified in \texttt{visits()} of \texttt{check\_bound.py}
+in ascending powers. Put $E_0=E_{\rm o}+E_{\rm n}$, $E=rE_0$,
+$w=(1-r)E_0/(2b'^2)$. Use the second bound for the part of $w$
+from $E_{\rm n}$ and write
+\[
+ w_g=m_0(1-r)E_{\rm n}/(2b'^2),\quad C_g=w_g[1+2d^2(1-r)] ,
+ \quad
+ B_g=w_g[(1+2d^2)(1-z)+d(1-z)^2]-C_g .
+\]
+Here $B_g$ depends on $r,z$. The second bound costs $C_g Q$
+and contributes $B_g$ on visited answers. In fact the constant
+$2d^2(1-r)$ uses $\Pr_s(X_r)\le Q+\Pr_s(\ans\cap X_r)+o(1)$,
+and the term in $g$ uses the bound just proved.
+Add \eqref{eq:sv1},
 \eqref{eq:sv2} and the terminal upper bound \eqref{eq:budget} for
 $D(b')$ with respective multipliers
 \[
@@ -205,18 +219,19 @@ On visited paths split the constant terms of \eqref{eq:bothsigns}
 between failures and answers. Define
 \begin{align*}
  J_0(r)&=\int_{r_0}^r w(v)\,\dd v,\quad J_1=J_0(1),\quad I(r)=J_1-J_0(r),\\
- S_*&=\int_{r_0}^1(1-r)(T+E+2k^2w)\,\dd r,\\
+ S_*&=\int_{r_0}^1[(1-r)(T+E+2k^2w)+C_g]\,\dd r,\\
  \mathcal B(r,z)&=w\big\{k[1+4b'z-(1+4b')z^2]+k^2(2r-1-z^2)\\
  &\hspace{32mm}{}-2k(1+2b')(1-z)(z-.32v_r)_+\big\}.
 \end{align*}
 The term $2k^2w(1-r)$ in $S_*$ accounts for the visited failure
 cost after the $2kb'w$ terms cancel. The visited answer integrand
-is $T(r-z)+E(r-2z+z^2)+\mathcal B(r,z)$, besides recovery.
+is $T(r-z)+E(r-2z+z^2)+\mathcal B(r,z)+B_g(r,z)$, besides recovery.
 Consequently, writing the variable of integration as $v$, put
 \begin{equation}\label{eq:visdef}
 \begin{aligned}
  \mathcal V(r,z)={}& I(r)(1/8+c_*z^2)+J_0(r)\mathcal P_{\rm v}(r,z)/16\\
- &+\int_{r_0}^r[T(v)(v-z)+E(v)(v-2z+z^2)+\mathcal B(v,z)]\,\dd v .
+  &+\int_{r_0}^r[T(v)(v-z)+E(v)(v-2z+z^2)\\
+ &\hspace{28mm}{}+\mathcal B(v,z)+B_g(v,z)]\,\dd v .
 \end{aligned}
 \end{equation}
 Summing over left endpoints with interval lengths as weights gives

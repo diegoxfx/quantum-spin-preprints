@@ -1,0 +1,200 @@
+\section{An imperfect record of the message location}\label{sec:monitor}
+An external detector can learn which branch of \eqref{eq:V} is occupied
+without directly reading the message levels. A loss of coherence
+between those branches is different from losing the entire environment
+to an inaccessible system. We continue to allow local mixing of flag
+and message levels, always keeping both outputs of the erasure
+isometry. There is no shared entanglement. We use the squared fidelity
+of Section~1 and write $F_C(q)$ for the values of Theorem~\ref{th:main},
+where $C=\to,\loc,\sep$ and the first two coincide.
+
+\subsection{Dephasing without a readable record}
+Multiply the two cross terms of $V_q\gamma V_q^\dagger$ between
+the possible locations by $\nu\in[0,1]$. A known constant phase
+can first be removed by a local phase on the flag. Denote the
+optima for this channel by $F_C(q,\nu)$.
+\begin{theorem}\label{thm:dephase}
+For $a=q+\nu^2r$,
+\begin{align}
+ F_C(q,\nu)&=a F_C(q/a)+(1-a)/d,\label{eq:mix}\\
+ F_{\loc}(q,\nu)&=\frac{q((d-1)^2+1)+dr+
+                  2(d-1)\sqrt{q^2+\nu^2 qdr}}{d^2},\label{eq:dephloc}\\
+ 1-F_{\sep}(q,\nu)&=\frac{d-1}{d^2}
+    \left[dr(1-\nu^2)+(\nu\sqrt{dr}-\sqrt q)_+^2\right].\label{eq:dephsep}
+\end{align}
+At $a=0$ the first term in \eqref{eq:mix} is zero. The local value
+is attained by one forward message. Both optima hold with separated
+helpers as in Theorem~\ref{th:main}. For $0<q<1$ the separation is
+strict exactly when $\nu>0$. For $q<1$ and $\nu<1$ even the
+separable value is strictly below one.
+\end{theorem}
+\begin{proof}
+The channel is a mixture of $V_{q/a}(\cdot)V_{q/a}^\dagger$
+with weight $a$ and $V_0(\cdot)V_0^\dagger$ with weight $1-a$.
+The cross coefficient is $\nu\sqrt{qr}$. Giving the mixture
+label would prove the upper bound. We exhibit simultaneous
+optimality without providing that label.
+
+For the forward procedure use the sign measurement in Section~3.
+In a given record set $\ket z=d^{-1/2}\sum_i\varepsilon_i\ket i$
+and identify the message part of the receiver with the output.
+For the coherent component the conditional map, up to a scalar,
+is the inclusion times $\sqrt q$ plus
+$\nu\sqrt{dr}\ket0\bra z$. Its polar correction maps $z^\perp$
+identically within the message levels, and sends the unit direction
+of $\sqrt q\ket z+\nu\sqrt{dr}\ket0$ to $\ket z$. Take a second
+Kraus operator sending the remaining orthogonal unit direction in
+this plane to $\ket z$, vanishing elsewhere. Thus the flag state
+$\proj0$ always goes to $\proj z$. The same measurement and
+correction on the $V_0$ component give a rank-one measure-and-prepare
+channel with matching prepared rays. Its fidelity is $1/d$ by the
+trace formula since the measurement effects sum to the identity.
+
+For SEP use Section~4 with $f=\min(1/d,\nu^2r/q)$ for $q>0$.
+In a record labelled $\pm i$ the coherent correction sends the
+flag to level $i$ up to phase. When this direction is unused
+one can impose the same choice by completion. The extra record
+and filling projectors vanish on $V_0$. The resulting channel
+on $V_0$ is dephasing in the level basis, with fidelity $1/d$.
+When $q=0$ use just the $V_0$ protocol. The split realizations
+of both measurements are unchanged. Substitution proves the
+formulas. The difference in \eqref{eq:mix} is $a$ times the
+original difference at $q/a$, proving the separation statement.
+\end{proof}
+
+At $\nu=0$ the local score is $q+r/d$. If instead the helpers
+are physically unavailable, $D$ receives a flag independent of
+the message with probability $r$. Its optimal score is then
+$q+r/d^2$, by the product marginal in this event. This difference
+matters when relating the formulas to transmission loss.
+
+\subsection{The best detector at a fixed level of information}
+Let a detector, external to the two outputs, report $y$ with laws
+$\alpha_y$ and $\gamma_y$ conditional on the message being at
+$D$ and $E$, respectively. It preserves location and acts trivially
+within each message subspace. In the two location blocks the
+unnormalized channel for record $y$ multiplies the diagonal blocks
+by $\alpha_y,\gamma_y$ and the off-diagonal blocks by $c_y,\bar c_y$.
+Complete positivity is precisely $|c_y|\le\sqrt{\alpha_y\gamma_y}$
+by positivity of the two by two multiplier matrix. Sufficiency
+follows by decomposing this matrix into outer products to obtain
+diagonal Kraus operators. Necessity follows by testing a superposition
+of the two locations. The probability laws each sum to one. We
+allow design of this instrument, with the only information constraint
+\[
+ t=\frac12\sum_y|\alpha_y-\gamma_y|\in[0,1].
+\]
+This is the total variation distance between the two laws. The
+best probability of distinguishing the two locations with equal
+prior probabilities from the record alone is $(1+t)/2$.
+This interpretation does not assume equal branch weights in the
+transferred state. The detector is not an additional communication
+resource. A readable record is supplied to the decoder before
+the local operations, with forward reporting allowed. An unread
+record is traced out.
+
+\begin{theorem}\label{thm:record}
+For fixed $0<q<1$ put $A=q$, $B=dr$, $\lambda=B/(A+B)$,
+$K=[q((d-1)^2+1)+dr]/d^2$ and $J=2(d-1)/d^2$.
+At prescribed $t$, the best values with an unread record are
+$F_C(q,\sqrt{1-t^2})$ for all three classes.
+With a readable record the optimal local and forward value is
+\begin{align}
+ F_{\rm read}^{\loc}
+    &=K+J\sqrt{A(A+B)}\,R_\lambda(t),\label{eq:public}\\
+ R_\lambda(t)&=
+ \begin{cases}
+ \sqrt{1-\lambda^2 t^2},&t\le1/(2-\lambda),\\
+ t\sqrt{1-\lambda}+\sqrt{(1-t)(1-t+\lambda t)},&t\ge1/(2-\lambda).
+ \end{cases}\nonumber
+\end{align}
+The optimal separable value with a readable record is
+\[
+  F_{\rm read}^{\sep}=1-\frac{d-1}{d^2}L_{A,B}(t).
+\]
+For $B\le A$, $L_{A,B}(t)=(\sqrt B-\sqrt{A(1-t)})_+^2$.
+For $B>A$ it is given by
+\[
+ L_{A,B}(t)=
+ \begin{cases}
+ A+B-2\sqrt{AB(1-t^2)}, & t\le (B-A)/(B+A),\\
+ (B-A)t,& (B-A)/(B+A)\le t\le 1-A/B,\\
+ (\sqrt B-\sqrt{A(1-t)})^2,&t\ge1-A/B.
+ \end{cases}
+\]
+Each optimum needs only two detector outcomes. The optimal detector
+may depend on the decoder class and on access to its outcome.
+\end{theorem}
+
+\begin{proof}
+The coherent multiplier after discarding the record satisfies
+\[
+ \left|\sum_y c_y\right|\le\sum_y\sqrt{\alpha_y\gamma_y}
+                      \le\sqrt{1-t^2}.
+\]
+For the second inequality apply Cauchy--Schwarz to
+$|\sqrt\alpha-\sqrt\gamma|(\sqrt\alpha+\sqrt\gamma)$ in the
+sum for $2t$. The two laws
+$((1+t)/2,(1-t)/2)$ and its reversal attain equality with
+nonnegative saturated $c_y$. The bound has the familiar
+two-path visibility form \cite{dual}. Here it constrains the
+recoverable logical channel via Theorem~\ref{thm:dephase}.
+Both scores are nondecreasing in the multiplier, since extra
+dephasing can be applied locally by a random relative phase.
+
+With the record available, each conditional multiplier can likewise
+be taken maximal, $c_y=\sqrt{\alpha_y\gamma_y}$, since its phase
+can be undone. The conditional encoding is coherent with parameter
+$q_y=q\alpha_y/(q\alpha_y+r\gamma_y)$ at weight
+$q\alpha_y+r\gamma_y$. Drop zero weights. For the local decoder
+sum \eqref{eq:lo} with these weights. The only term to optimize
+after extracting $K,J\sqrt{A(A+B)}$ is
+\[
+ \sum_y\sqrt{\alpha_y[(1-\lambda)\alpha_y+\lambda\gamma_y]}.
+\]
+Group the records according to the sign of $\alpha_y-\gamma_y$.
+This keeps $t$ unchanged and can only increase the sum by
+Cauchy--Schwarz. The grouped laws are
+$\alpha=(x,1-x)$ and $\gamma=(x-t,1-x+t)$ with $t\le x\le1$.
+The expression to maximize is
+$\sqrt{x(x-\lambda t)}+\sqrt{(1-x)(1-x+\lambda t)}$.
+It is concave and symmetric about $(1+\lambda t)/2$ on
+$[\lambda t,1]$. Its constrained maximum is at
+$x=\max\{t,(1+\lambda t)/2\}$, giving \eqref{eq:public}.
+
+For SEP the conditional deficits from \eqref{eq:se} are proportional
+to $(\sqrt{B\gamma_y}-\sqrt{A\alpha_y})_+^2$. Grouping by the same
+signs can only decrease the sum: for nonnegative vectors $u,v$,
+$(\|u\|_2-\|v\|_2)_+\le\|(u-v)_+\|_2$. The binary problem reduces
+to minimizing
+\[
+ (\sqrt{B(x-t)}-\sqrt{Ax})_+^2+
+ (\sqrt{B(1-x+t)}-\sqrt{A(1-x)})_+^2 .
+\]
+It is convex in $x$, since $(\sqrt b-\sqrt a)_+^2$ is the
+perspective of the convex function $(1-\sqrt u)_+^2$ at $u=a/b$,
+with continuous extension at $b=0$. If $B\le A$ the first term
+vanishes and the second is minimized at $x=t$: wherever its
+difference of roots is positive its derivative with respect to
+$x$ is nonnegative. If $B>A$ the second term is always active
+in the interior (apart from vacuous zero-weight endpoints).
+The first becomes active at $x=Bt/(B-A)$. When both are active
+the stationary point is $(1+t)/2$, feasible in that region for
+$t\le(B-A)/(B+A)$. With only the second active the derivative
+vanishes at $1-At/(B-A)$, feasible for
+$(B-A)/(B+A)\le t\le1-A/B$. Beyond this range the minimum is
+at $x=t$. Substitution gives the stated pieces, with the boundary
+values by continuity. All binary laws with the saturated coefficients
+are realized by diagonal amplitude filters on the two locations.
+\end{proof}
+
+For $d=2$, $q=2/3$ and $t=1/2$ the optimal equal-prior location
+test based on the record succeeds with probability $3/4$.
+The two best local recovery fidelities, with the record discarded
+and supplied respectively, are approximately $0.94095855$ and
+$0.95643546$. The corresponding separable values are $0.95833333$
+and $0.98570226$. These compare optimized detector designs at
+fixed distinguishability. When the location record is fully
+revealing ($t=1$) all four values coincide at $q+r/d$. One must
+specify how the record is produced and what remains accessible
+before translating an arrival acknowledgment into a fidelity loss.

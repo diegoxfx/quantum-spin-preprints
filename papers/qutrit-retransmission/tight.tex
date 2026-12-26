@@ -1,0 +1,95 @@
+\section{Sharpness and the role of the memory dimension}
+\begin{lemma}\label{lem:criterion}
+Let $H_{ij}=\la\overline{b_i^-}|\overline{b_j^+}\ra$.
+For $0<\pi<1$ equality in \eqref{eq:bound} is possible if and
+only if there is an $m$ by $m$ submatrix $H_{S,T}$ such that
+$\sqrt{N/m}\,H_{S,T}$ is unitary.
+\end{lemma}
+\begin{proof}
+For necessity, maximize $\|\pi P+(1-\pi)Q\|_{\op}$ over pairs
+of measurements with $N$ outcomes on $\C^m$. This is a compact
+optimization. If the bound is reached even as a supremum over
+instruments, some pair saturates the block estimate. In the
+maximizing vector of the block operator, both components are
+nonzero since $f_m(\pi)>\max(\pi,1-\pi)$. Their unit directions
+$u,v$ must satisfy $Pu=u$, $Qv=v$. The off-diagonal estimate
+requires $\sqrt P\sqrt Q$ to have its full Frobenius norm in the
+matrix entry between those directions. Hence
+$\sqrt P\sqrt Q=c\ket u\bra v$, $|c|=\sqrt{m/N}$.
+
+Take the $i$th diagonal block, in the first basis, of
+$\sqrt P Q\sqrt P$. Mutual unbiasedness and $\sum_j E_j=I_m$
+give $D_i/N$, of rank at most one. The range is in the eigenvalue
+one subspace of $D_i$ since $Pu=u$. Thus each nonzero $D_i$
+is a rank-one projection. They form an orthonormal basis, with
+exactly $m$ nonzero outcomes $S$. Likewise the $E_j$ give a
+basis indexed by $T$. Write their unit vectors as $a_i,c_j$.
+The transition matrix between the two product bases of the
+ranges of $P,Q$ is
+\[
+               W_{ij}=H_{ij}\la a_i|c_j\ra,\quad i\in S,\ j\in T .
+\]
+It has rank one and every row and column has squared norm $1/N$.
+It therefore has entries of magnitude $1/\sqrt{mN}$ whose phases
+are row phases times column phases. Since $|H_{ij}|=1/\sqrt N$,
+unitarity of $(\la a_i|c_j\ra)$ implies the asserted submatrix test.
+
+Conversely, choose those two measurement bases with
+$\la a_i|c_j\ra=\sqrt{N/m}\,\overline{H_{ij}}$ on the selected
+indices. Then $W_{ij}=1/\sqrt{mN}$. The two range projections
+have unit vectors, the uniform sums of their basis vectors, with
+overlap $\sqrt{m/N}$, each projecting onto that multiple of the
+other. The top eigenvalue is $f_m(\pi)$, also when the vectors
+coincide. Pick a top unit vector and reshape it as $\xi_K$, with
+$\|K\|_{\rm F}=1$.
+
+To realize this single-record calculation deterministically,
+let $U$ range over the $N^2$ coordinate shifts and phases on the
+two physical $d$-level registers. They permute the labels of each
+basis $b^\epsilon$ up to phases. Use Kraus operators $K U/\sqrt N$
+and keep $U$ in a classical register. Their squared effects sum
+to $I_N$: averaging the phases removes the off-diagonals and
+averaging the shifts makes every diagonal equal to $1/N$ before
+the common scaling of the sum. Undo the known permutation of
+labels in the guessing rule. Every record has the same conditional
+score, so the bound is attained. The same argument in fact
+realizes the top-eigenvalue optimization for arbitrary pairs of
+measurements, giving an exact variational expression even if the
+submatrix test fails.
+\end{proof}
+
+\deephead{Divisors}
+Change the two coordinates $(x,y)$ to $(y-x,y+x)$, an invertible
+map for odd $d$. One basis becomes a computational basis in the
+first coordinate and a Fourier basis in the second. For the other
+basis their roles are exchanged. Indeed $x$ equals half the second
+coordinate minus half the first. Up to rephasings and permutations,
+$H$ is therefore the normalized Fourier matrix on $\Z_d^2$.
+If $m\mid d^2$, write $m=rs$ with $r,s$ divisors of $d$ (split
+prime powers). Take rows $(i d/r,j d/s)$ for $0\le i<r,0\le j<s$
+and columns $(k,l)$ for $0\le k<r,0\le l<s$. Rescaling gives a
+tensor product of two unitary Fourier matrices. This proves
+attainment. Deterministic signs $\pi=0,1$ only require a
+measurement of $B$ in the known basis.
+
+\deephead{The ternary case}
+At $d=3$ two distinct selected rows can be orthogonal only if
+$m$ is a multiple of three, since a vanishing sum of cube roots
+of unity has equal counts of the three roots. The remaining
+possibility $m=6$ is excluded: a six-dimensional coordinate
+space and the inverse image of another such space under a
+nine-dimensional unitary intersect nontrivially. Thus any
+six by six submatrix has norm one, incompatible with scaled
+unitarity of norm $\sqrt{6/9}$. This completes
+Theorem~\ref{th:cost}. At equal priors the optimum for zero,
+one and two stored qutrits is respectively
+\[
+      \frac23,\qquad \frac{1+1/\sqrt3}{2},\qquad 1 .
+\]
+The middle score is about $0.788675$. In the product coordinates
+one can store one factor untouched, and measure the other by
+the optimal zero-quantum-memory rule in dimension three. The
+fidelity formula is conditional on ideal access to $T$ after
+the sign becomes known. It is an upper bound for more restrictive
+downstream delivery, and is not presented as the unconditional
+fidelity of a long recursive transfer with undersized storage.

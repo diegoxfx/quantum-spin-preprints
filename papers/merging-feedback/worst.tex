@@ -1,0 +1,81 @@
+\section{Nonuniform sources and recovery of an unknown input}\label{sec:worst}
+There are two different ways to remove the uniform-input assumption.
+For an induced logical channel $\Lambda$ with Kraus operators $C_j$, write
+\[
+ f_\rho(\Lambda)=\sum_j|\Tr(\rho C_j)|^2 .
+\]
+This is the squared overlap obtained on any purification of the input
+density matrix $\rho$. Write $F_{c,\rho}(V,K)$ for its optimal value
+in class $c$. Specifying $\rho$ and $V$ includes arbitrary pure
+tripartite sources by Schmidt decomposition. Alternatively, write
+$F_{c,*}=\sup_{\Lambda}\min_\rho f_\rho(\Lambda)$, so that one protocol
+must work for all states of the code, including entangled inputs.
+
+\begin{cor}\label{cor:all}
+Theorem~\ref{th:upper} and \eqref{eq:extra} hold for $F_{c,\rho}$ for every $\rho$ and
+for $F_{c,*}$. Theorem~\ref{th:price} holds both for the supremum over
+arbitrary pure sources and for the requirement of a single protocol
+for an unknown input. In the latter case one may equivalently optimize
+one minus the normalized diamond distance to the identity.
+\end{cor}
+\begin{proof}
+For fixed $\rho$ put $A=dV\rho$. In the objective in \eqref{eq:formula}
+replace $V$ by $A$, leaving the effect constraint unchanged. Indeed a
+receiver map $T$ in the proof now contributes
+$\sum_b|\Tr(\rho C_bT)|^2$ before optimization. Its best value is
+$(\Tr|T\rho|)^2$. In \eqref{eq:cap} replace the objective by
+$\Rea\tau(W^\dagger A)$. Obtain $\alpha$ in Lemma~\ref{lem:receiver}
+by projecting on the chosen purification of $\rho$ instead of $\Phi_d$.
+The bound on $\mathcal B(W)$ still uses $\Phi_d$ as an auxiliary
+\emph{test} for this same $\alpha$ and does not depend on how $\alpha$
+was chosen. From \eqref{eq:kkt} onward use $A$ instead of $V$,
+including $T=(G\otimes I)A$. Only the padded $W$ needs to be isometric.
+This proves the weighted comparison, including singular $\rho$.
+
+For the unknown input we need a minimax interchange only for the
+\emph{forward} class. Its closed set of induced channels is compact
+and convex since the sender can include a random choice in the message.
+The payoff is affine in the channel and continuous convex in $\rho$.
+The finite-dimensional convex minimax theorem therefore gives
+\begin{align*}
+ F_{\to,*}(V,L)
+ &=\min_\rho F_{\to,\rho}(V,L)
+ \ge(1-b(u))^2\min_\rho F_{\rm sep,\rho}(V,K)\\
+ &\ge(1-b(u))^2 F_{\rm sep,*}(V,K).
+\end{align*}
+All the bit protocols in the lower examples recover every input in
+their good summands. The erasure strategy is dephasing, with overlap
+$\sum_j\rho_{jj}^2\ge1/n$ for every $\rho$. The forward upper bounds
+in those examples still apply by testing the maximally mixed input.
+The rank-ratio conclusions follow.
+
+For the operational interpretation, the equality of optimized
+worst-input infidelity and half diamond distance follows from the
+unitary recovery principle of Picozzi \cite{DP}. We include a short
+argument using the availability of an arbitrary final receiver channel.
+For any logical channel take a minimizing $\rho_0$ and set
+$f=f_{\rho_0}(\Lambda)>0$. The vector
+$v=(\Tr(\rho_0 C_j))_j$ is the closest point to zero of the convex set
+of trace vectors. Hence the Kraus combination
+$C=\sum_j\ol{v_j}C_j/\sqrt f$ satisfies
+$\Rea\Tr(\rho C)\ge\sqrt f$ for all $\rho$.
+Its least singular value is at least $\sqrt f$, as seen by testing
+pure inputs. A Kraus rotation puts $C$ first. Postprocess with a
+channel having the contraction $\sqrt f\, C^{-1}$ as one Kraus operator.
+The resulting channel contains $\sqrt f\,I$ in a Kraus list, so it is
+$f\,\mathrm{id}+(1-f)\Lambda'$ for a channel $\Lambda'$ when $f<1$,
+and the identity when $f=1$. Its half diamond error is at most $1-f$.
+No herald for that mixture is required or implied. Conversely the
+projector onto any ideal purified input tests an error of $1-f_\rho$,
+which is bounded by half diamond distance. The case $f=0$ needs no
+correction. Taking suprema proves the claimed equivalence in every
+class, because final local postprocessing is free.
+\end{proof}
+
+For the curve \eqref{eq:curve} even the finite-rank value is unchanged
+under the unknown-input requirement. After the polar corrections on
+the coordinate subspaces the logical Kraus operators are proportional
+to the corresponding positive square roots. Their trace amplitudes
+depend only on the diagonal of $\rho$. Uniform averaging over the
+subspaces makes the payoff symmetric and convex in that diagonal.
+Consequently the uniform diagonal minimizes it.

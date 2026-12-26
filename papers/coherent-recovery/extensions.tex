@@ -1,0 +1,61 @@
+\section{Biased messages and level-dependent transmission}
+The polynomial argument also gives a local optimum for a known
+input density matrix, with fidelity measured on its purification.
+In this section let $\rho=\diag(p_1,\ldots,p_d)$ be a probability
+matrix, and allow the transmission probability in \eqref{eq:V}
+to depend on the level, writing $q_i$ and $r_i=1-q_i$.
+The input amplitudes are still unknown to the decoder. Put
+\[
+ A=\diag(p_i\sqrt{q_i}),\quad L=\diag(p_i\sqrt{r_i}),\qquad
+ v=(p_1\sqrt{r_1},\ldots,p_d\sqrt{r_d})^t .
+\]
+
+\begin{theorem}\label{thm:biased}
+The maximum local entanglement fidelity at $\rho$ is
+\begin{equation}\label{eq:bias}
+             \left(\Tr\sqrt{A^2+vv^\dagger}\right)^2 .
+\end{equation}
+The same holds for separated helpers in the displayed basis.
+For constant $q$ and a single environment laboratory one may take
+$p_i$ to be the eigenvalues of an arbitrary $\rho$.
+\end{theorem}
+\begin{proof}
+The Kraus objective is now $\sum_T|\Tr(T\rho)|^2$ by expansion
+in a Schmidt basis. A local correction at the receiver can maximize
+each term by the polar decomposition of $T\rho$. In \eqref{eq:pol}
+replace $W_x$ by the matrix with first row $x^\dagger L$ and
+remaining block $A$. In the completed square replace $U$ and $v_x$
+by $A(B-gg^\dagger/b)A$ and $Lx+Ag/b$, respectively. The same
+argument gives real roots for Hermitian $Y$ and affineness on
+$a=1$. At $a=0$ the continuous value is $b\Tr(LCL)$ by the
+same rank-one perturbation bound. Lemma~\ref{lem:concave} holds
+unchanged, by first taking $A,L$ positive definite and then
+passing to limits. At the identity each sign row yields the
+same spectrum as $A^2+vv^\dagger$ after removing the sign weight,
+because $A$ is diagonal. Hence \eqref{eq:bias} is both a bound
+and attainable. For constant $q$, changing the logical basis by
+a unitary acts by its extension fixing the flag on both outputs
+of $V_q$. The decoder can undo this basis choice locally when
+$E$ is one laboratory.
+\end{proof}
+
+\begin{cor}\label{cor:qubit}
+For constant $q$, $d=2$ and either class $\mathcal X=\loc,\sep$,
+the optimal entanglement fidelity at $\rho$ is
+\[
+              1-4\det(\rho)\big[1-F_{\mathcal X}(q)\big] .
+\]
+This also holds for an arbitrary qubit density matrix with
+separated helpers.
+\end{cor}
+\begin{proof}
+On refining the operations to two-row outputs and optimizing the
+final polar correction, the sum of contributions is
+\[
+   \sum_T\|T\rho\|_1^2=\Tr(\rho^2)+2\det(\rho)\sum_T|\det T|.
+\]
+Here $\sum_T T^\dagger T=I$ and we used \eqref{eq:wedge}.
+The optimal determinant sum equals $2F_{\mathcal X}(q)-1$
+by taking $\rho=I/2$. These instruments with a new final polar
+correction work for every $\rho$.
+\end{proof}

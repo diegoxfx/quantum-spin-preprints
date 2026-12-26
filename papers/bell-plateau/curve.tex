@@ -1,0 +1,145 @@
+\section{An algebraic curve for the separable optimum}\label{sec:curve}
+We turn to instruments constrained only by separability. Requiring
+a separable failure is important. Even an exact calculation of the
+largest eigenvalue of a proposed success effect would leave two
+questions. Could different successes be packed more efficiently?
+Is the residual separable at the spectral bound? We answer both.
+
+\subsection{A block shared by all successes}
+For this and the next three sections order the input factors as
+$A,C,D$ followed by $B$. Use zero-based indices $i,j,d$ for the
+first three. Define
+\[
+ \omega(i,j,d)=({\bf1}_{d=0}-{\bf1}_{i=0},
+                 {\bf1}_{d=2}-{\bf1}_{j=0}).
+\]
+The central subspace consists of the twelve basis vectors of
+weight $(0,0)$, in lexicographic order.
+Let $U_0(a_*)=\diag(\sqrt{a_*},1/\sqrt{a_*})$, $a_*>0$.
+Define $W(a_*,b,e)$ as the $8\times12$ matrix of
+$A\otimes C\otimes D$ on those columns in \eqref{eq:leaf}, with
+$U=U_0(a_*)$, $H=I$. We reserve $a$ and $d_0$ for the two
+free parameters of the leaf. They cancel from every central
+column. The dependence of $W$ on $b,e$ is affine. Indeed, a
+column involving the first column of $A$ must contain the first
+of $D$ and cannot contain the first of $C$. The other first
+column is treated symmetrically. On all other central columns
+only $D$ can contain a shear.
+
+For real $b_*$ write
+\[
+ W=W(a_*,b_*,-b_*),\qquad
+ Z_{\rm p}=\diag(1,-1),\qquad
+ \mathcal S_0=-\mathrm{Swap}_{AC} Z_{\rm p}^{\otimes3}.
+\]
+Here the first two output qubits are swapped. Since $Z_{\rm p}$
+interchanges $h,z$ and interchanges $f,-g$, we have
+\begin{equation}\label{eq:symsep}
+ \mathcal S_0 W(a_*,b,e)=W(a_*,-e,-b)\mathcal P ,
+\end{equation}
+where $\mathcal P$ takes column $(i,j,d)$ to
+$(j,i,d\ \mathrm{xor}\ 2)$ with sign
+$-(-1)^{{\bf1}_{i=1}+{\bf1}_{j=1}+d}$.
+Thus $WW^t$ splits into the two four-dimensional eigenspaces of
+$\mathcal S_0$. For $\sigma=-1,+1$ use the following unnormalized
+column basis $V_\sigma$. Run over output bits $i\le j,d$ in
+lexicographic order and put $\eta=-\sigma(-1)^{i+j+d}$.
+When $i=j$ take $|iid\rangle$ if $\eta=1$ and skip it otherwise.
+When $i<j$ take $|ijd\rangle+\eta|jid\rangle$.
+
+\subsection{Selecting the branch}
+For variable $a_*,b_*,K$ set
+\[
+ P_\sigma=V_\sigma^t(KI-WW^t)V_\sigma,\qquad
+ f_\sigma=\det P_\sigma .
+\]
+The three equations for the branch are
+\begin{equation}\label{eq:branch}
+ f_-=f_+=0,\qquad
+ f_{-,a_*}f_{+,b_*}-f_{-,b_*}f_{+,a_*}=0,
+\end{equation}
+where subscripts after a comma denote partial derivatives.
+All entries of $WW^t$ are rational functions. To compute them
+one may use $(\mq,1),(1,-\mq),(\mq,-1),(-1,-\mq)$ in place
+of the four unit vectors, divide the product by $(1+\mq^2)^3$,
+and apply the row factors
+$(a_*,a_*,1,1,1,1,a_*^{-1},a_*^{-1})$ on both sides.
+
+\begin{lemma}\label{lem:branch}
+For each $3\le\mq\le4$, there is a unique solution to
+\eqref{eq:branch} in the closed box of radius $10^{-32}$ about
+the three polynomials in \textnormal{\texttt{sep/predict.txt}}, evaluated at
+$\vartheta=2\mq-7$. Coefficients are ascending integers divided
+by $10^{90}$. This branch is real analytic and satisfies
+\[
+ .97<a_*<.99,\qquad .03<b_*<.05,\qquad
+ 1.98<K<2,\qquad -.011<K'(\mq)<-.001 .
+\]
+The top eigenvalue of $WW^t$ is $K$, simple in each sector.
+Writing $\lambda_\sigma$ for these two sector eigenvalue functions
+before restricting to the branch, there are weights
+$r_-=r,\ r_+=1-r$ strictly between zero and one with
+\begin{equation}\label{eq:stationary}
+ \sum_{\sigma=\pm}r_\sigma
+        \nabla_{a_*,b_*}\lambda_\sigma=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here and below we detail the finite certificates for inequalities.
+In \texttt{taylor.py}, a pair $(p,R)$ encloses a function on
+$[-1,1]$ by $(p(\vartheta)+[-R,R])/10^{90}$ for an integer
+polynomial $p$ of degree at most 54. The sum of absolute coefficients
+plus the radius bounds the scaled modulus. In each product the
+two cross errors, product of errors, discarded coefficients and
+one unit per downward-rounded coefficient are charged to the new
+radius. For the inverse the program proposes a polynomial $v$
+and uses $|1/u-v|\le|1-uv|/\inf|u|$ with a positive lower bound
+for the denominator. Affine restriction to a subinterval is done
+by exact substitution followed by outward rounding. Thus no
+convergence hypothesis about a Taylor series is required.
+
+For fixed $\mq$ write $F$ for the three left sides in
+\eqref{eq:branch} and $x$ for the predicted triple. The script
+\texttt{domain.py} encloses the Jacobian $J$ over the box
+$\|y-x\|_\infty\le10^{-32}$ by differentiating the determinants
+twice in \texttt{calculus.py}. On each of eight equal subintervals
+it constructs a constant preconditioner $C$ from the inverse of
+the central Jacobian approximation. It verifies
+\[
+ \sup_y\|I-CJ(y)\|_\infty<1/5,\qquad
+                   \|CF(x)\|_\infty<10^{-35}.
+\]
+The matrix norm is maximum absolute row sum. Consequently
+$y\mapsto y-CF(y)$ is a contraction into the interior, and $C$
+and the Jacobian at the fixed point are invertible. Uniqueness
+within the moving boxes and the implicit function theorem give
+one analytic branch, locally extending past both endpoints.
+
+The first three leading minors of each $P_\sigma$ are strictly
+positive by the same enclosure arithmetic. Its zero determinant
+then gives positive semidefiniteness and a one-dimensional kernel.
+The signed symmetry proves the exact vanishing of the cross block.
+The program verifies $f_{\sigma,K}>0$ and
+\[
+ L_- >0>L_+,\qquad
+ L_\sigma=-f_{\sigma,a_*}/f_{\sigma,K},\qquad
+ r=L_+/(L_+-L_-).
+\]
+These $L_\sigma$ are the partial derivatives of $\lambda_\sigma$
+in $a_*$. Equation \eqref{eq:branch} gives \eqref{eq:stationary}.
+Differentiating along the branch cancels both unknown derivatives
+$a_*',b_*'$ in the weighted sum, leaving
+\[
+             K'=-\sum_\sigma r_\sigma f_{\sigma,\mq}/f_{\sigma,K}.
+\]
+The derivative on the right is taken at fixed $a_*,b_*,K$.
+Its bound is checked on 64 subintervals. The other box and sign
+bounds follow by interval evaluation, using subdivisions where
+necessary. These are inequalities over complete intervals.
+\end{proof}
+
+The implicit description is useful because the upper certificate
+uses the stationary mixture, whereas the lower certificate needs
+the full two-dimensional kernel. No assumption that this is the only
+stationary curve outside the stated boxes enters either proof.

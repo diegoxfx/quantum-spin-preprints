@@ -1,0 +1,121 @@
+\section{The largest exact saving}\label{sec:examples}
+
+\input{minimal}
+\input{qubit}
+\input{noisy}
+\subsection{Two orthogonal flags and a solvable error curve}
+Let $\dim E=d$ and $D=D_0\oplus D_1$ with $D_1=\C^d$. For isometries
+$U_a:\C^d\to D_0$ indexed by $a=0,\ldots,d-1$ and $0<\lambda<1$, use
+\begin{equation}\label{eq:twobases}
+ V\ket k=\sqrt{\frac{1-\lambda}{d}}\sum_a\ket a_E\ket{0,U_a k}_D
+             +\sqrt\lambda\,\ket k_E\ket{1,k}_D ,
+\end{equation}
+where $\ket{0,U_a k}$ denotes $U_a\ket k$ embedded into the first block.
+The receiver measures the block and sends its bit. In block zero the
+sender reads $a$ in the computational basis and the receiver inverts $U_a$
+on its range. In block one the sender measures the Fourier basis and the
+receiver cancels the reported phase pattern. Each complete record has
+probability independent of the input, and after correction its logical
+map is scalar times the identity. This uses no additional entanglement.
+For any effect $B$ the compression is
+\begin{equation}\label{eq:twocomp}
+ V^\dagger(B\otimes I)V=
+ \frac{1-\lambda}{d}\sum_{a,b} B_{ab} U_a^\dagger U_b
+           +\lambda\diag(B).
+\end{equation}
+
+For odd prime $d$ a first block of dimension $d$ can be chosen explicitly as
+$U_a=X^a Z^{a^2}$ for cyclic shift $X$ and phase
+$Z\ket j=\exp(2\pi i j/d)\ket j$. The products with $a\ne b$ have
+distinct displacement pairs $(b-a,b^2-a^2)$ and span all off-diagonal
+matrices. This first block and its independence property are Example~10
+of Girard et al.~\cite{GM}. Equation~\eqref{eq:twocomp} uses the copy
+block on the same input to constrain the remaining diagonal entries. Thus the scalar compression criterion gives a
+forward cost of $\log_2 d$ ebits for this flagged example.
+
+\begin{prop}[An exactly solvable error curve]\label{prop:curve}
+There is a variant of \eqref{eq:twobases} with $\dim D=d^2+1$ for which
+\begin{equation}\label{eq:curve}
+ F_{\to}(V,L)=
+ \frac{d}{d+1}\left(1-\frac{L}{d}+
+              \frac{L}{d}\sqrt{1+\frac1L}\right)^2,\qquad 1\le L\le d .
+\end{equation}
+Here $F_{\rm bit}(V,1)=1$. For example, $d=2$ and $L=1$ give
+$(3+2\sqrt2)/6\simeq0.971405$.
+\end{prop}
+\begin{proof}
+Choose $\lambda=1/(d+1)$. In $D_0$ send input $a$ to a common symbol
+$*$ under $U_a$ and every other input $k$ to a distinct symbol $(a,k)$.
+Now $U_a^\dagger U_b=\ket a\bra b$ for $a\ne b$.
+For $\sigma=B/\Tr B$, the compression multiplied by $d/\Tr B$ is
+$d(I+\sigma)/(d+1)$. Thus \eqref{eq:formula} averages the payoffs of
+these normalized compressions with weights $\Tr B/d$.
+By concavity of the square root, the best spectrum of $\sigma$ is
+uniform on $L$ entries, padding with zeros before applying Jensen's
+inequality. Uniformly taking all coordinate $L$-subspaces and rescaling
+their projections to sum to $I_E$ attains the bound.
+\end{proof}
+
+The forward curve \eqref{eq:curve} also occurs for coherent
+erasure at transmission probability $d/(d+1)$, on setting
+the resource rank there to $L$ in \cite[Section~6]{ER}.
+The encodings differ. In the present construction the bit
+selects a perfect local decoder without auxiliary entanglement.
+For coherent erasure at this transmission probability the local
+recovery score without a resource is strictly below one.
+
+\section{The same nonzero error on both sides}\label{sec:dilution}
+We next use a construction that preserves coherence between a useful
+encoding and an erasure. It is important to upper bound even forward
+measurements that mix the two blocks.
+\begin{lemma}[Flagged extension]\label{lem:dilution}
+Suppose $F_{\rm bit}(V,1)=1$. Tensor $V$ with the identity on an
+arbitrary input factor delivered to the receiver, writing the result
+as $V_g$ with total logical dimension $n$. For $0<q<1$, set
+\begin{equation}\label{eq:dilute}
+ V_q\ket\psi=\sqrt q\,V_g\ket\psi+
+       \sqrt{1-q}\,\ket\psi_{E_{\rm e}}\ket{*}_{D_{\rm e}} .
+\end{equation}
+The erasure spaces are new orthogonal summands on both sides. Then
+\begin{align}
+ F_{\rm bit}(V_q,1)&\ge q+(1-q)/n,\label{eq:bitgood}\\
+ \sqrt{F_{\to}(V_q,L)}&\le
+    \sqrt{q F_{\to}(V,L)}+\sqrt{(1-q)L/n} . \label{eq:triangle}
+\end{align}
+\end{lemma}
+\begin{proof}
+The receiver checks the summand and in the good summand sends the
+usual bit, using an arbitrary one of those two messages on erasure.
+The sender knows the summand locally. In the erasure summand the sender
+measures the logical basis and the receiver prepares the reported label,
+giving overlap $1/n$. The receiver can keep the summand as a local
+record. This proves \eqref{eq:bitgood}, also by approximation for a
+supremum.
+
+The untouched input factor does not change $F_{\to}$ since each
+compression in \eqref{eq:formula} is tensored with its identity and
+the normalized trace is unchanged. Purify any forward protocol with
+its outcome records. For each input summand alone the very same
+protocol gives a valid forward strategy on it. On erasure the output
+has Schmidt number at most $L$ across reference versus receiver.
+Indeed each refined product Kraus operator preserves the rank bound
+from the shared pair across the receiver cut. Tracing out local
+registers preserves the corresponding convex bound, so the overlap is
+at most $L/n$. Project the purified output onto $\Phi_n$ and apply
+the triangle inequality before squaring. This gives \eqref{eq:triangle}
+without assuming a flag measurement for the forward protocol.
+\end{proof}
+
+\begin{theorem}[Equal target]\label{th:fixed}
+At each fixed $0<q<1$ there are pure sources with uniform reference,
+$k_{\rm bit}(V_q,q)=1$, and arbitrarily large $k_{\to}(V_q,q)$.
+\end{theorem}
+\begin{proof}
+Fix $m\ge2$. Use Proposition~\ref{prop:curve} with $d=m$, and denote
+its value at $L=m-1$ by $f<1$. Choose $n$ a multiple of $m$ large enough
+that $(1-q)(m-1)/n<q(1-\sqrt f)^2$. Lemma~\ref{lem:dilution} makes
+every forward rank $L<m$ insufficient, while the bit scheme exceeds $q$.
+\end{proof}
+Here the advantage over the common target may become very small.
+The result does not give a fixed positive fidelity gap as dimensions
+grow and both resource budgets increase.

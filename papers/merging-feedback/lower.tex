@@ -1,0 +1,175 @@
+\section{Sources saturating the leading constant}\label{sec:lower}
+The next family uses a phase label at the receiver. It needs only the
+first three balanced moments of independent phases. The logical basis
+labels are also inputs in superposition, so preserving the entanglement
+with $R$ matters.
+
+\begin{theorem}[Finite witnesses]\label{th:lower}
+For every integer $L\ge2$ there is an isometry $V$ with
+\begin{equation}\label{eq:witness}
+ F_{\rm bit}(V,1)=1,\qquad
+ F_{\to}(V,L)\le 1-\frac{1}{4L}+\frac{2}{L^2}.
+\end{equation}
+The local and reference dimensions can be taken polynomial in $L$.
+\end{theorem}
+
+\begin{proof}
+Set $m=25L^3$, $\lambda=1/L$, and take a finite uniform family of
+phase vectors $z$ with $m$ entries, satisfying the following rule.
+The expectation of a product of $r$ entries and $r$ conjugate entries
+for $1\le r\le3$ equals one for equal index multisets and vanishes
+otherwise. Independent fourth roots of unity work. To keep dimensions
+polynomial take a prime $m<p<2m$ (Bertrand's postulate), distinct
+integers $a=1,\ldots,m$ modulo $p$, and use the $p^3$ labels
+$b=(b_1,b_2,b_3)$ with entries modulo $p$, setting
+\[
+ z_a=\exp\big(2\pi i (b_1a+b_2a^2+b_3a^3)/p\big).
+\]
+The three geometric sums enforce equality of the first three power
+sums modulo $p$. For multisets of size at most three the elementary
+symmetric polynomials are then equal by Newton's identities, since
+$p>3$. Factoring the monic polynomial gives equality of multisets.
+
+Take $E=\C^m$ and a logical basis $\ket{z,l}$ indexed by the phase
+labels and $l=1,\ldots,m$, of total dimension $d=mp^3$ for the
+polynomial choice. The receiver has two copies of this basis. Use
+\begin{equation}\label{eq:phases}
+ V\ket{z,l}=\sqrt{1-\lambda}\,\frac{1}{\sqrt m}
+    \sum_a z_a\ket a_E\ket{0,z,l}_D+
+    \sqrt\lambda\,\ket l_E\ket{1,z,l}_D .
+\end{equation}
+The orthogonal receiver labels make $V$ isometric.
+The receiver measures and sends the block bit. The sender then
+measures in the computational basis for zero and the Fourier basis
+for one. In either case each outcome is uniform and leaves only a
+known diagonal unitary on the logical input, corrected coherently at
+the receiver. This proves the first assertion.
+
+For a nonzero effect in Proposition~\ref{prop:oneway}, write
+$\sigma=B/\Tr B$, $s_i=\sigma_{ii}$. Its compression times $m/\Tr B$
+is diagonal with eigenvalues
+\[
+ Y=(1-\lambda)z^\dagger\sigma z+\lambda m s_l,\qquad
+ \E_{z,l}Y=1 .
+\]
+Thus $F_{\to}$ is bounded by the supremum of $(\E\sqrt Y)^2$
+over all density matrices of rank at most $L$, because the weights
+$\Tr B/m$ sum to one. We prove a uniform bound on this expression.
+
+\deephead{Separating large diagonal entries}
+Let $H_0=\{i:s_i>L^{-2}\}$, $J$ its complement,
+$h=\sum_{i\in H_0}s_i$, $t=1-h$, and $\pi=|H_0|/m\le\lambda h/25$.
+The contribution to $\E\sqrt Y$ on $l\in H_0$ is at most
+\[
+ \sqrt{\pi((1-\lambda)\pi+\lambda h)}
+ \le \frac{\sqrt{26}}{25}\lambda h
+\]
+by Cauchy--Schwarz. On $l\in J$ average $l$ by concavity.
+Set $U=z^\dagger\sigma z-1$. The conditional mean of $Y$ over those
+$l$, with $z$ fixed, equals
+\[
+ c+(1-\lambda)U,\qquad
+ c=1-\lambda+\frac{\lambda t}{1-\pi}
+   =1-\frac{\lambda(h-\pi)}{1-\pi}\in[1-\lambda,1].
+\]
+Write $D_*=\sqrt c-\E\sqrt{c+(1-\lambda)U}$. The tangent bound
+$\sqrt c\le1-(1-c)/2$ and the estimate for $l\in H_0$ give
+\begin{equation}\label{eq:tail}
+ 1-\E\sqrt Y \ \ge\
+ \pi+\lambda(h-\pi)/2-\tfrac{\sqrt{26}}{25}\lambda h+(1-\pi)D_*
+ \ \ge\ \frac{h}{4L}+(1-\pi)D_* .
+\end{equation}
+
+\deephead{Testing the fluctuation on the remaining coordinates}
+Let $A=\sigma_{JJ}$, $M=A-\diag(A)$, $T=z_J^\dagger M z_J$,
+$w=\Tr A^2$, $e_2=\sum_{i\in J}s_i^2\le L^{-2}$ and $v=w-e_2$.
+The moment rule gives
+\[
+ \E T^2=\E TU=v,\qquad \E T^2 U=2\Tr M^3\le2\Tr A^3\le2\norm A w ,
+\]
+where $\norm A$ is the operator norm. Indeed $U$ and $T$ are sums
+over directed off-diagonal edges. A surviving pair must trace a
+two-cycle, and a surviving triple a three-cycle, with two possible
+orders after specifying the first edge. Thus for the mixed moments
+all endpoints must be in $J$. The middle inequality also follows
+from $\Tr A^3=\Tr M^3+3\Tr M^2\diag(A)+\Tr[(\diag A)^3]$.
+There is no conditioning on hidden phase coordinates.
+
+Put $\alpha=(1-\lambda)/c\le1$ and $Y'=1+\alpha U\ge0$.
+Since $\E Y'=1$, Cauchy--Schwarz applied to
+$T(\sqrt{Y'}+1)$ and $\sqrt{Y'}-1$ yields
+\begin{align}
+ D_*&=\tfrac{\sqrt c}{2}\E(\sqrt{Y'}-1)^2
+ \ \ge\ \frac{\sqrt c\,\alpha^2 v^2}
+                {2\,\E T^2(\sqrt{Y'}+1)^2}\nonumber\\
+ &\ge \frac{(1-\lambda)^2}{8}
+            \left(\frac{w}{1+\norm A}-2e_2\right).
+ \label{eq:deficit}
+\end{align}
+For the last step, $(\sqrt{Y'}+1)^2\le2+2Y'$ bounds the expectation
+by $4(v+\norm A w)$, $\sqrt c\,\alpha^2\ge(1-\lambda)^2$, and
+$(w-e_2)^2\ge w^2-2we_2$. If $v=0$ the final bound holds directly.
+
+The trace of $A$ is $t$ and its rank is at most $L$. Write
+$a=t^2/L$, $r=w-a\ge0$. Centering its list of $L$ eigenvalues,
+padded with zeros, gives $\norm A\le t/L+\sqrt r$. Hence
+\[
+ a-\frac{w}{1+\norm A}=\frac{a\norm A-r}{1+\norm A}
+ \ \le\ \frac{at}{L}+\frac{a^2}{4}\le\frac{5}{4L^2}.
+\]
+Combining \eqref{eq:tail} and \eqref{eq:deficit}, using
+$(1-\pi)(1-\lambda)^2\ge1-3/L$ on the nonnegative leading term, gives
+\[
+ 1-\E\sqrt Y\ \ge\ \frac{2h+(1-h)^2}{8L}-\frac{25}{32L^2}
+ \ \ge\ \frac1{8L}-\frac{25}{32L^2}.
+\]
+Squaring the resulting upper bound proves \eqref{eq:witness} for $L\ge9$,
+and for smaller $L$ the stated fidelity bound is automatic.
+\end{proof}
+
+\section{The cost of arbitrarily small slack}\label{sec:ratio}
+
+For $c\in\{\mathrm{bit},\mathrm{int},\mathrm{sep}\}$, define the worst
+rank ratio at target $q$ with relative slack $\delta$ by
+\[
+ R_c(q,\delta)=\sup_{V}
+ \frac{k_{\to}(V,q(1-\delta))}{k_c(V,q)}
+ \qquad(0<q\le1,\ 0\le\delta<1),
+\]
+with unbounded finite dimensions. Resources have gross cost $\log_2 K$.
+\begin{theorem}[Sharp price of slack]\label{th:price}
+Uniformly for $0<q\le1$ and all three comparison classes,
+\begin{equation}\label{eq:main}
+ R_c(q,0)=\infty,\qquad
+ R_c(q,\delta)=\frac{1}{4\delta}+O(1)
+ \qquad(\delta\downarrow0).
+\end{equation}
+Thus the worst additional cost with relative slack is
+$\log_2(1/\delta)-2+O(\delta)$ ebits.
+For an additive allowance $\Delta$ with $\Delta/q\to0$ the rank ratio is
+$q/(4\Delta)+O(1)$.
+\end{theorem}
+\begin{proof}
+At zero slack use Theorems~\ref{th:exact} and~\ref{th:fixed}. For the
+upper bound take $K=k_c(V,q)$. By Theorem~\ref{th:upper},
+$L=\lceil K(1/(4\delta)+C)\rceil$ suffices for a universal $C$ and
+all sufficiently small $\delta$. Indeed the infidelity factor in
+\eqref{eq:uniform} is bounded by $x/4+C_0x^2$ for an absolute $C_0$,
+and $C\ge4C_0$ suffices. Rounding costs at most one in the ratio.
+
+Conversely choose $L=\lfloor 1/(4\delta)-10\rfloor$. For sufficiently
+small $\delta$, $1/(4L)-2/L^2>\delta$, so Theorem~\ref{th:lower}
+gives $F_{\to}(V,L)<1-\delta$ while $F_{\rm bit}(V,1)=1$.
+For $q=1$ this is already enough. For every $q<1$ apply
+Lemma~\ref{lem:dilution} with $n$ sufficiently large to preserve the
+strict inequality $F_{\to}(V_q,L)<q(1-\delta)$. In either case the
+denominator is one and the numerator exceeds $L$. The dimension can
+depend on $q,\delta$, but the ratio bound does not. Taking logarithms
+or setting $\delta=\Delta/q$ gives the other conclusions.
+\end{proof}
+
+The order of optimization is essential. A single source held fixed
+has a bounded exact forward rank by Corollary~\ref{cor:ceiling}.
+The adverse sources in \eqref{eq:main} can change with the required
+accuracy. A fixed relative slack gives a finite comparison at all
+dimensions, even when the benchmark uses its entire error allowance.

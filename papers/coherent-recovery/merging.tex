@@ -1,0 +1,285 @@
+\section{Shared entanglement and one-shot state merging}\label{sec:merging}
+We now allow one additional resource, a maximally entangled pair
+of Schmidt rank $K$ shared by the two laboratories $E$ and $D$.
+We charge $\log_2 K$ ebits, with no credit for returning entanglement
+and no catalyst. A one-way protocol sends classical messages only
+from $E$ to $D$. Let $F_{\to,K}$ and $F_{\leftrightarrow,K}$ be
+the corresponding one-way and unrestricted local optima.
+
+This is also a non-catalytic state merging problem in the sense of
+\cite{ym}. Apply $V_q$ to half of $\ket{\Phi_d}$ and call the
+other half $R$. In merging, $D$ must end with both shares of
+$V_q$ while preserving the purification with $R$.
+After recovery, $D$ can simply apply $V_q$ locally. Conversely
+$D$ can decode the image of $V_q$ by its inverse isometry, mapping
+the orthogonal complement to a fixed state. The latter map
+cannot reduce overlap with the pure ideal purification.
+Hence the optimal squared fidelities agree in both tasks.
+
+\begin{theorem}\label{thm:cost}
+For every integer $1\le K\le d$,
+\begin{equation}\label{eq:one-cost}
+ F_{\to,K}=
+ \frac{\big((d-K)\sqrt q+K\sqrt{q+dr/K}\big)^2}{d^2}.
+\end{equation}
+Suppose $d=KL$ with $2\le L\le K$. Then
+\begin{equation}\label{eq:two-cost}
+ F_{\leftrightarrow,K}=
+ \begin{cases}
+ 1,&r\le 1/L,\\
+ \big(\sqrt{Kr}+\sqrt{(d-K)q}\big)^2/d,&r\ge1/L .
+ \end{cases}
+\end{equation}
+One message in each direction, starting with the receiver, suffices.
+The second formula also holds with assisted SEP in place of
+two-way LOCC.
+\end{theorem}
+
+\begin{cor}\label{cor:unbounded}
+At $d=K^2$, $r=1/K$, $K=2,3,\ldots$, the exact one-way and
+two-way costs are respectively $2\log_2 K$ and $\log_2 K$ ebits.
+Thus the additive saving is unbounded. These are exact costs at
+varying dimensions. There is no claim of a fixed fidelity loss
+at all dimensions.
+\end{cor}
+
+\begin{proof}[The one-way formula]
+Defer all operations at $D$ until the transcript from $E$ is
+complete. Indeed no message from $D$ informs any choice at $E$,
+and the operations at the two laboratories commute. This
+reordering also applies after finite truncation. Refine the
+environment measurement into rows on $E$ and its half of the
+rank-$K$ pair. Write a row as a vector $a$ of $K$ amplitudes
+at the flag, and a $K$ by $d$ matrix $X$ of amplitudes on
+the message levels. The conditional Gram matrix of the
+$d$ logical columns at $D$ is
+\[
+                  (q\|a\|^2 I+rX^\dagger X)/K .
+\]
+The maximum final contribution is the squared trace of its
+square root divided by $d^2$. For completeness, if $T$ is a
+matrix of conditional columns and $B_j$ any final decoder,
+$\sum_j|\Tr B_jT|^2\le\|T\|_1^2$. Take a unit linear combination
+of the $B_j$ maximizing the squared trace. It is a contraction by
+$\sum B_j^\dagger B_j=I$ and Cauchy--Schwarz. Polar correction
+gives equality.
+
+Set $x=\|a\|^2/K$ and $y=\|X\|_{\rm F}^2/K$. Since the second
+term has rank at most $K$, concavity of square root gives the
+upper bound
+\[
+ \frac1{d^2}\big[(d-K)\sqrt{qx}+K\sqrt{qx+ry/K}\big]^2 .
+\]
+This expression is homogeneous and concave in $(x,y)$ by expansion
+of the square and concavity of the geometric mean. The sums of
+$x,y$ over all rows are respectively $1,d$. This proves
+\eqref{eq:one-cost} as an upper bound.
+
+To attain it take a finite distribution of rows with independent
+$a,X$ of mean zero. Let $a$ be a uniformly chosen signed coordinate
+vector times $\sqrt K$. Choose $K$ distinct columns uniformly in
+order for the $K$ rows of $X$, with one entry per row equal to an
+independent sign times $\sqrt d$, and the others zero. The second
+moment of the joint row is the identity, so weighting by square
+roots of probabilities gives a complete measurement. Each row
+before weighting has $x=1$, $y=d$ and $XX^\dagger=d I_K$.
+Both bounds are attained. For $q<1$ strict concavity across
+unequal eigenvalues shows $F_{\to,K}<1$ whenever $K<d$.
+\end{proof}
+
+\begin{proof}[A cut bound for the two-way problem]
+The argument works for every $K<d$ when $r\ge K/d$.
+Consider the cut separating $D$ with its entanglement register
+from all other systems. The normalized input including $R$
+splits orthogonally as $|\psi\rangle=\sqrt r\,|u\rangle+
+\sqrt q\,|v\rangle$. The first term is the erasure component
+and has Schmidt rank $K$ on this cut. Project the output
+purification onto the ideal maximally entangled vector, refining
+local discards to rows and keeping an orthogonal record of the
+Kraus index. In these coordinates write $U,V$ for the images
+of $u,v$ under the complete Kraus isometry. They are orthonormal.
+Any unit vector $Z$ in the ideal output subspace is a copy of
+the target vector in each record, weighted by complex amplitudes
+of total squared modulus one. Then
+\[
+ |\la Z,U\ra|\le\sqrt{K/d}.
+\]
+Indeed each branch from $u$ has rank at most $K$ by product
+structure. Projecting the target at the receiver onto any
+$K$-dimensional support has squared norm at most $K/d$.
+Sum by Cauchy--Schwarz. This proof also applies to continuous
+records, with a direct integral.
+
+With $t=|\la Z,U\ra|$, orthogonality gives
+$|\la Z,V\ra|\le\sqrt{1-t^2}$. Thus
+\[
+ \sqrt{\FE}\le\max_{0\le t\le\sqrt{K/d}}
+              \big(\sqrt r\,t+\sqrt q\sqrt{1-t^2}\big)
+ =\frac{\sqrt{Kr}+\sqrt{(d-K)q}}{\sqrt d}.
+\]
+The maximum is at the endpoint since $r\ge K/d$.
+Zero-weight input components can be included by continuity.
+The argument needs only product Kraus operators, so it holds
+for SEP and passes to limits. For $r<K/d$ use $\FE\le1$.
+\end{proof}
+
+\begin{proof}[The attaining interactive protocol]
+Write $d=KL$, $2\le L\le K$. We give the construction explicitly
+because its first message changes which quantum information the
+environment should send. Identify the message with
+$\C^L\otimes\C^K$ and use a family of rank-$K$ projections
+\[
+ P_j=\proj{v_j}\otimes I_K,\qquad
+ v_j=L^{-1/2}\big(\exp(2\pi\mathrm i j x/K)\big)_{x=0}^{L-1},
+ \qquad \sum_{j=0}^{K-1}P_j=(K/L)I_d .
+\]
+This last identity follows by summing finite geometric series.
+Write $J_j y=v_j\otimes y$ for the isometry onto $P_j$.
+All control indices are modulo $K$. Choose
+\[
+ (f_{\rm out},f_{\rm in})=
+ \begin{cases}
+  (1/(Kq),(1-Lr)/(Kq)), & r\le1/L,\\
+  (L/(K(L-1)),0),&r\ge1/L.
+ \end{cases}
+\]
+These numbers are nonnegative and
+$K[(L-1)f_{\rm out}+f_{\rm in}]/L=1$.
+
+\paragraph{The receiver sends a shift.}
+In the basis $s$ of the receiver's half of the shared pair,
+use a block diagonal instrument with $K$ outcomes $\tau$.
+In block $s$ set $j=s+\tau$ and use the positive square root
+of the effect
+\[
+       \tfrac1K\proj0\ \oplus\
+       \big[f_{\rm out}(I-P_j)+f_{\rm in}P_j\big].
+\]
+The sum over $\tau$ is the identity in each block. Broadcast $\tau$.
+
+\paragraph{The environment returns a record.}
+Let $\{\ket{\Omega_l}\}_{l=1}^{K^2}$ be an orthonormal maximally
+entangled basis on two $K$-level systems, for instance cyclic
+shifts with Fourier phases on one half. On $E$ and its entangled
+register use rows
+\[
+ \frac1{\sqrt2}
+ \left[\frac1K\bra0\otimes\bra{j-\tau}
+      \ \pm\sqrt{\frac LK}\,\bra{\Omega_l}(J_j^\dagger\otimes I_K)
+ \right] ,
+ \quad 0\le j<K,\quad 1\le l\le K^2 .
+\]
+Here $J_j^\dagger$ is zero on the flag. The signs cancel the
+off-diagonal terms. On the flag, summing over $l,j$ gives the
+identity. On the message levels completeness follows from
+$(L/K)\sum_jP_j=I$. Send $j,l$ and the sign to the receiver.
+
+\paragraph{The conditional message.}
+In the transmitted component the environment row selects
+$s=j-\tau$. In the erased component the receiver has the flag,
+and contracting a normalized maximally entangled bra with the
+shared pair transfers $J_j^\dagger$ up to a unitary and amplitude
+$1/K$. The two components are orthogonal at the receiver.
+Including both row coefficients, the conditional Gram matrix is
+\[
+ \frac1{2K^3}
+ \left[q f_{\rm out}(I-P_j)+(q f_{\rm in}+rL/K)P_j\right].
+\]
+For example the flag term has squared amplitude
+$r(1/K)(1/K^2)(L/(2K))$ on $P_j$, exactly as displayed.
+The bracket has trace $L$. There are $2K^4$ records, and
+$2K^4L/(2K^3)=d$, as required.
+
+If $r\le1/L$ the bracket is $I/K$.
+Otherwise its normalized eigenvalues are $q/(d-K)$ with
+multiplicity $d-K$ and $r/K$ with multiplicity $K$.
+The conditional polar decoding at $D$ thus gives the two
+values in \eqref{eq:two-cost}. This completes the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:unbounded}]
+The one-way cost follows from \eqref{eq:one-cost}. For the
+interactive cost choose $L=K$ in \eqref{eq:two-cost}. Any smaller
+resource rank $K'<K=dr$ gives a strict upper bound below one
+by the cut argument. This also excludes vanishing-error limits
+at lower fixed rank for each fixed $d,q$.
+\end{proof}
+
+For comparison, in logical dimension two the unassisted value
+is strictly less than one at every $q<1$ and one ebit suffices
+by \eqref{eq:one-cost}. In this case the exact local cost is one
+ebit even for $1/2\le q<1$, where the marginal lower bound
+$\log_2\lceil 2\max(r,q/2)\rceil$ of \cite[Corollary~6]{ym}
+is zero. At $2/3\le q<1$ the corresponding unassisted separable
+task is already perfect.
+
+\subsection{The largest feedback saving at positive error}
+The exact separation can be sensitive to precision. We quantify
+this uniformly over \emph{this family} of merging inputs. Write
+$k_\to(d,q,\eta)$ and $k_\leftrightarrow(d,q,\eta)$ for the least
+positive integer resource ranks attaining squared fidelity at
+least $1-\eta$ in the two models, $0<\eta<1$. Define
+\[
+ \mathcal R(\eta)=\sup_{d\ge2,\ 0\le q\le1}
+                 \frac{k_\to(d,q,\eta)}{k_\leftrightarrow(d,q,\eta)}.
+\]
+\begin{theorem}\label{thm:precision}
+For each fixed $\eta$ the ratio $\mathcal R(\eta)$ is finite.
+As $\eta\downarrow0$,
+\[
+ \sqrt\eta\,\mathcal R(\eta)\ \longrightarrow\ \frac14 .
+\]
+Equivalently the supremum of the additive saving in ebits is
+$\frac12\log_2(1/\eta)-2+o(1)$. The same conclusions hold if the
+interactive comparator is enlarged to assisted SEP.
+\end{theorem}
+
+\begin{proof}
+Set $e=\sqrt\eta$, $h=\sqrt{1-\eta}$. If $q\ge h^2$, rank one
+already suffices. Otherwise put $\delta=h-\sqrt q>0$.
+Solving \eqref{eq:one-cost} and the cut bound respectively gives
+\begin{equation}\label{eq:rank-inverse}
+ k_\to=\lceil dy\rceil,\quad k_\leftrightarrow\ge\lceil dx\rceil,
+ \qquad
+ y=\frac{\delta^2}{\delta^2+e^2},\quad
+ x=(h\sqrt r-e\sqrt q)^2.
+\end{equation}
+Indeed with $z=K/d$ the one-way requirement is
+$\sqrt{z(qz+r)}\ge\delta+z\sqrt q$. Squaring gives the first
+fraction. For the cut write $h=\cos a,\sqrt q=\cos b$ with
+$0<a<b\le\pi/2$. On $z\le r$ the square root of the cut bound is
+$\cos(b-\arcsin\sqrt z)$. The threshold is $z\ge\sin^2(b-a)=x$,
+which is automatic above $r$. Integer rounding bounds the ratio
+of the ranks by $y/x+1$.
+
+Since $\sqrt q=h\sqrt{1-x}-e\sqrt x$,
+\[
+ \frac{x}{y}
+   =x+\frac{e^2}{(e+h\sqrt x/(1+\sqrt{1-x}))^2}.
+\]
+This is bounded away from zero for fixed $e>0$. Substituting
+$u=x/e$ gives
+\[
+ \frac{x}{ey}
+   =u+\frac1{(\sqrt e+h\sqrt u/(1+\sqrt{1-eu}))^2}.
+\]
+Along any sequence as $e\to0$ with bounded right hand side,
+$u$ stays bounded above and away from zero. Along a convergent
+subsequence with limit $u_0>0$ the expression tends to
+$u_0+4/u_0\ge4$. This proves the uniform upper limit for
+$e\mathcal R(e^2)$, including the rounding term.
+
+For the matching lower limit take $K=\lfloor1/(2e)\rfloor$,
+$d=K^2$ and $r=1/K$. The interactive rank is at most $K$ even
+at zero error. Here $\delta/e=(r-e^2)/(e(h+\sqrt q))\to1$
+and $y\to1/2$. Thus the ratio times $e$ is at least
+$e K y\to1/4$. Both the cut bound and the construction work
+for the larger comparator as well.
+\end{proof}
+
+For example $d=100$, $q=.9$ gives exact ranks $100$ and $10$.
+At infidelity $\eta=.001$, \eqref{eq:rank-inverse} gives
+one-way rank $73$. Rank $10$ still works interactively.
+This illustrates the precision convention. If error is instead
+the square root of infidelity, the logarithm in the theorem
+is $\log_2(1/e)-2+o(1)$.

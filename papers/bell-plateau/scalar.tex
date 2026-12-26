@@ -1,0 +1,151 @@
+\section{Reduction to one inequality in seven real variables}
+\label{sec:scalar}
+Work in the scales of Lemma~\ref{lem:leaf} and set
+\begin{align}
+ G&=\mat{n+t}{x+\ima y}{x-\ima y}{n-t},&
+ \rho^2&=t^2+x^2+y^2,\quad n=\sqrt{1+\rho^2},\quad r=n-t, \nonumber\\
+ T&=n+ct,\qquad A_0=T+sx,\qquad C_0=T-sx,&
+ J&=cn+t-\ima s y,\quad F=A_0 C_0=|J|^2+s^2 .\label{eq:coords}
+\end{align}
+Thus $A_0=\|Uh\|^2$, $C_0=\|Uz\|^2$ and $J=\la Uh,Uz\ra$,
+with inner product conjugate linear in the first slot. For brevity
+write
+\[
+ L=(1-\zeta)(n+t)^2/2+(1+\zeta)r^2/2+p(x^2+y^2),\quad
+ \Omega=FL,\quad u=\frac b{2A_0},\qquad v=\frac e{2C_0}.
+\]
+The formula for $L$ follows from the conjugated second map.
+The four remaining real coordinates are the parts of $u,v$.
+Use $q=uv$, $m=u+v$, $d=u-v$ and
+\[
+ w_1=g+Ju h+C_0v z,\qquad w_2=f+A_0u h+\bar J v z .
+\]
+Here $q$ is a complex scalar, independent of the vector $z$.
+
+\subsection{The projected determinant}
+The components of $R,S$ parallel to $Uh,Uz$ respectively are
+$2Uh(Hw_1)^t$ and $2Uz(Hw_2)^t$. Indeed, substitution gives
+\[
+ R=Uh\,[H(2g+cbh+e z)]^t+s b\,Uf(Hh)^t,\quad
+ S=Uz\,[H(2f+b h+ce z)]^t-s e\,Ug(Hz)^t .
+\]
+Use $ch+sf=z$ and $cz-sg=h$ to project. Since $|\det U|=1$,
+the squared perpendicular norms are
+$4s^2 A_0 |u|^2\|Hh\|^2$ and $4s^2 C_0 |v|^2\|Hz\|^2$.
+In particular, with
+\[
+ B_1=-st+cx+\ima y,\quad B_2=st+cx+\ima y,\quad
+ E_0=|1+B_1u+B_2v+s^2q|^2,
+\]
+one has
+$\det[w_1,w_2]=s+(cA_0-J)u+(\bar J-cC_0)v+s^3q$,
+of squared modulus $s^2 E_0$. Expanding \eqref{eq:V} now gives
+\begin{align}
+ \frac{V^2}{\nu^2\Omega}
+  ={}& E_0+|u|^2\|Hh\|^2\|Hw_2\|^2+|v|^2\|Hz\|^2\|Hw_1\|^2
+        \nonumber\\
+    &{}+s^2|q|^2\|Hh\|^2\|Hz\|^2 .\label{eq:project}
+\end{align}
+
+For two vectors $a_1,a_2$ in $\C^2$ and $|\det H|=1$,
+\begin{equation}\label{eq:area}
+ \nu^2\|Ha_1\|^2\|Ha_2\|^2\ge
+ \frac{(\|a_1\|\|a_2\|+|\det[a_1,a_2]|)^2}{4}
+ \ge |\det[a_1,a_2]|^2+\tfrac14|\la a_1,a_2\ra|^2 .
+\end{equation}
+To prove the first inequality, normalize, align phases, and denote
+the inner product by $c'\ge0$ and the area by $s'>0$. Write the
+transformed product of norms as $s'\cosh x'$ and the transformed
+overlap modulus as $s'\sinh x'$. Taking the trace of $N$ by means
+of the inverse Gram matrix of $[a_1,a_2]$ gives
+$\nu\ge(\cosh x'-c'\sinh x')/s'$. The claimed estimate follows
+from $\cosh(2x')-c'\sinh(2x')\ge s'$, then by continuity.
+Expansion gives the last inequality.
+
+Put
+\begin{align}
+ Z_0&=s^2(1+s)^2/4,\qquad
+ W_1=|u+s\bar Jq|^2+|v-sJq|^2,\nonumber\\
+ W_2&=\tfrac14\big(|u|^2|A_0u+c\bar Jv|^2+
+                    |v|^2|cJu+C_0v|^2\big),\nonumber\\
+ V_0^2&=\Omega(E_0+W_1+Z_0|q|^2+W_2).\label{eq:v0}
+\end{align}
+Apply the last bound of \eqref{eq:area} to the middle terms of
+\eqref{eq:project} and the first to its last term. Indeed,
+$|\det[h,w_2]|=|1+s\bar Jv|$ and
+$|\det[z,w_1]|=|1-sJu|$, and the overlap terms give $W_2$.
+Consequently
+\begin{equation}\label{eq:vextra}
+ V^2\ge V_0^2+\Omega E_0(\nu^2-1).
+\end{equation}
+Always $V_0>0$, since $q=0$ and $W_1=0$ would imply $E_0=1$.
+
+\subsection{Eliminating the other filter}
+The vector whose squared norm is $P_N$ simplifies to
+\[
+ (U\otimes U\otimes H)
+ \left(h\otimes z\otimes\ii+\tfrac b2\jj\otimes z\otimes h+
+                           \tfrac e2 h\otimes\jj\otimes z\right).
+\]
+Use $\ell h-kf=\jj$, $-\ell z-kg=\jj$ and
+$kh+\ell f+kz-\ell g=2\ii$. Contract its last index with the
+functional $\det[\,\cdot\,,H\jj]$ of squared norm $N_{11}$.
+In the first two indices split $U\jj$ along $Uh,Uz$ respectively
+and their orthogonal complements. The perpendicular squared
+norms are $k^2/A_0,k^2/C_0$ by determinants. This gives
+\begin{equation}\label{eq:p0}
+ N_{11}P_N\ge P_0=
+ F\big(|1+k^2(x+\ima y)m+k\ell r d|^2+k^4(|u|^2+|v|^2)\big).
+\end{equation}
+The expression for $R,S$ gives $K_N=\Tr(N\Kt)$, where
+\begin{equation}\label{eq:K}
+ \Kt=\tfrac r2\big[
+ A_0(w_1w_1^\dagger+s^2|u|^2hh^t)+
+ C_0(w_2w_2^\dagger+s^2|v|^2zz^t)\big].
+\end{equation}
+
+For any $Q\ge0$ we will use
+\begin{equation}\label{eq:minimum}
+ \inf_{N>0,\det N=1}(\Tr N\Bt)(\Tr NQ)
+      =\Tr(\Bs Q)+s\sqrt{\det Q}.
+\end{equation}
+Diagonalize $\Bt^{-1/2}Q\Bt^{-1/2}$, with eigenvalues
+$\lambda_1,\lambda_2$. The transformed effect $\Bt^{1/2}N\Bt^{1/2}$
+has diagonals $d_1,d_2$ in that basis with
+$d_1d_2\ge\det\Bt$. Expand
+$(d_1+d_2)(\lambda_1d_1+\lambda_2d_2)$ and use the arithmetic
+and geometric means on the two squares. Equality for positive
+$Q$ uses a diagonal effect with $d_1d_2=\det\Bt$ and
+$\sqrt{\lambda_1}d_1=\sqrt{\lambda_2}d_2$. The singular case
+follows by approximation. Finally $\operatorname{adj}(\Bt)=\Bs$
+and $2\sqrt{\det\Bt}=s$.
+
+If $\prc\le\Dt$ then $V_0\le V\le\Dt$ and \eqref{eq:vextra}
+implies $V\ge V_0+\beta a_0(\nu^2-1)$ for
+$a_0=\Omega E_0/(2\beta\Dt)$. Since
+$(\Tr N\Bt)(\Tr N\Bs)\le\nu^2$, \eqref{eq:minimum} gives
+\begin{align}
+ (\Tr N\Bt)K_N+a_0(\nu^2-1)
+ &\ge(\Tr N\Bt)\Tr[N(\Kt+a_0\Bs)]-a_0 \nonumber\\
+ &\ge K_*:=\Tr(\Bs\Kt)+s\sqrt{\det(\Kt+a_0\Bs)}-a_0s^2/2 .
+ \label{eq:kstar}
+\end{align}
+In particular $K_*\ge\Tr(\Bs\Kt)$ by positivity. It suffices to prove
+\begin{equation}\label{eq:seven}
+             V_0+wP_0+\beta K_*\ \ge\ \Dt .
+\end{equation}
+This implication uses $V\le\Dt$ only when a violation or equality
+is still possible.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:leafprice}]
+Appendices~\ref{sec:ball}, \ref{sec:annulus} and \ref{sec:exterior}
+prove \eqref{eq:seven} on the closed regions $\rho\le1/32$,
+$1/32\le\rho\le2$ and $\rho\ge2$, respectively, for all $u,v$.
+Each proof persists on an open interval containing $\sco$.
+Equality is possible only at $t=x=y=u=v=0$.
+At this point $V=\nu$, $P_0=1$, $\Kt=\Bs$ and
+\eqref{eq:minimum} gives $(\Tr N\Bt)K_N\ge1$.
+Equality thus requires $\nu=1$, hence $N=I$.
+Conversely direct substitution gives equality for these data
+with arbitrary nonzero $a,d_0$.
+\end{proof}

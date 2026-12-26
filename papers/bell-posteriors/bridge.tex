@@ -1,0 +1,74 @@
+\subsection{A conditional Gram constraint}\label{sec:gram}
+Let $\E_\tau$ denote conditional expectation under the matching law at
+the visit. Write $A=\E_\tau[(1-z^2)\evt_\ans/2]$ and
+$B_1=\E_\tau[(1-z)\evt_\ans]$, so $B_1\le1-r$ and
+$2(B_1-A)=\E_\tau[(1-z)^2\evt_\ans]\le B_1$.
+Set $g=P'/P$ at the visit. For any fixed real $d$ we claim
+\begin{equation}\label{eq:bridge}
+ g-2d(x_c-a_e)+2d^2(1-r)
+       \ge(1+2d^2)B_1+2d(B_1-A)-o_{L^1}(1).
+\end{equation}
+In particular $g\ge B_1$ up to the stated error.
+The error concerns the positive part of a deficit on visits,
+integrated under the matching law. It tends to zero uniformly
+for levels in a compact subinterval of $[r_0,1)$.
+
+First consider exact unregularized answers. For this paragraph
+use the unnormalized columns $m'=Ku_s,n'=Ku_{1-s}$ and $v'$ from
+$m'$ by a traceless Pauli insertion on the visiting edge. Choose
+the longitudinal direction of \eqref{eq:bloch} at the visit and
+freeze the insertion in the original flag coordinates throughout
+the continuation. The insertion there is similar to
+$\diag(1,-1)$. At a nonzero exact answer,
+\[
+     \norm{a m'+b v'}^2\ge P(1-\rho)(|a|^2+|b|^2)
+                           \quad(a,b\in\C).
+\]
+Indeed factor out the affected pair matrix on one side of the
+inserted combination. The other factor has eigenvalues $a+b,a-b$
+by similarity through an invertible endpoint. Its Frobenius norm
+squared is at least $2(|a|^2+|b|^2)$ by unitary triangularization.
+The unit pair matrix has smaller squared singular value
+$(1-\rho)/2$. Furthermore the inner products of $m',v'$ with
+$m'+n'$ are $h,0$ by Lemma~\ref{lem:leaf}. For the second one
+the inverse transpose in the other pair reduces the contraction
+to the trace of the insertion. We have proved
+\[
+ \operatorname{Gram}(m',v',m'+n')\succeq
+ \begin{pmatrix}P(1-\rho)&0&h\\0&P(1-\rho)&0\\h&0&2h\end{pmatrix}
+\]
+at such answers. At zero-weight answers set the right hand side
+to zero. Apply the form to $n'-d(m'-v')$, average over the
+continuation and divide by the visiting mass $P$.
+The left hand side at the visit uses
+$\norm{v'}^2=P$, $\la v',m'\ra=rP$ and
+$\Re\la v',n'\ra=a_eP$ in the real frame.
+The right hand side gives precisely \eqref{eq:bridge}.
+
+For the regularized trees the squared norm of this test with
+the frozen insertion is still linear in the product effect,
+so it averages conditionally. Fix $p_0>0$ and $r_{\max}<1$.
+At visits with $P\ge p_0$ and $r\le r_{\max}$ all four matching
+block Grams have uniformly bounded inverses. Otherwise compactness
+would give a rank-deficient pair of nonzero mass with imbalance
+bounded away from one. Thus all transferred insertions have norm
+bounded by a common constant. At terminal answers bound the
+positive deficit of the squared norm relative to
+\[
+                P[(1+2d^2)(1-z)+d(1-z)^2]
+\]
+by the maximum positive deficit over both edge choices and all
+bounded insertions of trace zero and determinant $-1$ within
+that norm bound. This maximum is continuous at fixed regularization
+by compactness. In the limiting terminal law its limit as the
+regularization is removed vanishes by the exact calculation,
+including zero-weight answers by \eqref{eq:z}. It is uniformly
+bounded at fixed $p_0,r_{\max}$. On failures use nonnegativity.
+This proves the required estimate there by the order of limits
+in Section~\ref{sec:ends}, without a limit of the visiting frames.
+For $P<p_0$ use nonnegativity at the visit and the bounded
+conditional payment multiplied by $P$, giving an integrated
+deficit $O(p_0)$ in the reference law. Let $p_0\downarrow0$.
+At levels beyond $r_{\max}$ the same crude estimate costs
+$O(1-r_{\max})$ after integration with the bounded multipliers
+used below.

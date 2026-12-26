@@ -1,44 +1,195 @@
 \input{header}
+\newcommand{\gp}{\Gamma}
+\newcommand{\hit}{\mathcal G}
+\newcommand{\cross}{\mathcal C}
+\newcommand{\mix}{\mathcal A}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Ims}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ddg}{\operatorname{diag}}
 \newcommand{\Real}{\operatorname{Re}}
 \newcommand{\Imag}{\operatorname{Im}}
 \newcommand{\Sp}{\operatorname{spec}}
-\newcommand{\Gp}{\mathcal G}
 \newcommand{\PP}{\mathcal P}
 \newcommand{\Sf}{\mathcal S}
 \newcommand{\Es}{\mathbb E_{\rm h}}
 \newcommand{\Ef}{\mathbb E_{\rm f}}
 \newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\om}{\Omega}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\Prb}{\mathop{\mathbf P}}
+\newcommand{\nuc}[1]{\|#1\|_1}
 \begin{abstract}
-We study a three-site problem obtained by fixing a flat local
-measurement in a Bell conversion. Each site carries a positive
-four-dimensional effect. A hit requires three unitary graph effects
-whose ordered cross blocks multiply to minus the identity.
-A multilinear trace bound is exact on hits but can be negative on
-other outcomes. We prove that it bounds the expected payoff on
-several parts of a spectral boundary, including its entire
-simultaneously diagonal part, its complex region of small trace
-bound, and a real triangular family with arbitrary off-diagonal
-entries in the two diagonal blocks. Our tools are rational positive
-matrix certificates, a translated quadratic form and covariance
-constraints on the separable remainder. A first-contact argument
-gives a sharp probability bound for local trees whose contacts
-belong to the certified classes. The hypotheses on contacts and
-on successful effects are essential to the scope of this result.
+Three laboratories update positive effects by local martingale
+steps. A counted outcome requires three unitary graph effects
+whose ordered off-diagonal blocks multiply to minus the identity.
+We prove that the sharp probability from the identity effects
+is one half, also for weak limits. In a four-laboratory
+Bell conversion this gives a sharp physical probability of
+one quarter under a fixed initial measurement and graph
+conditions on the counted effects. Intermediate local effects
+are arbitrary. We replace a spectral first-contact condition
+by the zeros of a transported frame field. Two rational
+positive-matrix certificates pay for every continuation
+with a remainder positive under partial transposes on this
+set. We characterize all equality cases there and realize them
+by local measurements. We also study a distinct pointwise
+bound for separable completions at a spectral boundary. It holds
+throughout the region $H\le3/10$ there, and for a complex
+triangular family. The unrestricted four-site problem remains open.
 \end{abstract}
+
+\section{The local game}
+At three sites $i=0,1,2$ in cyclic order consider
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\ X_i^\dagger&Q_i\end{pmatrix}
+       \succeq0,\qquad \Tr E_i=4,\qquad
+ \gp(U)=\begin{pmatrix}I&U\\U^\dagger&I\end{pmatrix},
+\]
+with two by two complex blocks. A local step changes the effect
+at one site with its old value as conditional mean. The initial
+triple consists of identities. The hit set $\hit$ consists of
+triples of the form $\gp(U_i)$ with $U_i$ unitary and
+$U_0U_1U_2=-I$. We allow a public record with arbitrary
+standard Borel outcomes, including randomization in the choice
+of the moving site. The probability here refers to the normalized
+effect law. Section~\ref{sec:square} relates it to physical success.
+
+\begin{theorem}\label{th:main}
+For every finite local tree the hit probability $p$ is at most
+$1/2$. The same is true for hits declared at arbitrary finite
+times and for the mass of $\hit$ in any weak limit of the
+terminal laws. The bound is attained by having each site
+split into the graphs of $I,-I$ with equal weights.
+\end{theorem}
+
+Version 1 of this paper \cite{ug} bounded local trees under
+a condition at a spectral boundary. Theorem~\ref{th:main}
+removes that condition. Its proof uses a different separating set
+and two positive linear tests. Section~\ref{sec:square} gives the
+scope of the physical conclusion, including a reduction for
+interleaved operations and an example showing why a condition
+on supports alone does not suffice.
+
+Starting in Section~\ref{sec:game} we return to the spectral
+boundary. The question there is stronger at an individual input.
+Can a trace functional dominate an arbitrary separable completion
+from that input? Theorems~\ref{th:contact} and~\ref{th:covariance}
+give partial answers. The second enlarges the range from $1/25$
+to $3/10$ and treats complex triangular data. These thresholds refer
+to the functional $H$ defined below. The local theorem
+from the identity needs neither of these spectral restrictions.
+
+\subsection{Completions and compatible frames}
+At any triple $E$ allow a nonnegative measure $\mu_{\rm hit}$
+of mass $p$ on $\hit$, with remainder
+\begin{equation}\label{eq:completion}
+ R=\bigotimes_i E_i-\int_{\hit}\bigotimes_i\gp(U_i)\,\dd\mu_{\rm hit}
+\end{equation}
+positive under every partial transpose (PPT), including no
+transpose. This holds in particular for a local subtree because
+the tensor product is a martingale, and uncounted terminal
+effects are products of positive matrices. The tests on $R$
+below require no separable decomposition. Put
+\[
+ V=2p,\qquad H(E)=1-\tfrac12\Rea\Tr(X_0X_1X_2).
+\]
+At the root $H=1$, on hits $H=2$, but aligned blocks
+$P_i=Q_i=X_i=\diag(2,0)$ give $H=-3$.
+Compatible frame changes by unitaries $V_i$ act as
+\[
+ (P_i,X_i,Q_i)\mapsto (V_i^\dagger P_i V_i,
+           V_i^\dagger X_i V_j,V_j^\dagger Q_i V_j),\qquad j=i+1
+\]
+with indices modulo three. They preserve the game and $H$.
+
+In a chosen frame put
+\[
+ z_i=(X_i)_{11}=x_i+\ii t_i,\qquad
+ s_i=((P_i)_{11}+(Q_i)_{11})/2-x_i,\quad
+ h_i=x_i-1+13s_i/200.
+\]
+Define the closed set $\cross$ by existence of compatible frames
+in which
+\begin{equation}\label{eq:contact}
+ (X_i)_{12}=-(Q_i)_{12}/8\quad(i=0,1,2),\qquad
+ t_0=t_1=t_2,\qquad \Phi:=\sum_i h_i=0 .
+\end{equation}
+The set is compact by projection from a compact product.
+These are conditions on the input of a continuation. We impose
+no corresponding equations on the individual hits.
+
+\begin{lemma}[Contact]\label{lem:contact}
+For every $E\in\cross$ and every completion \eqref{eq:completion},
+$V\le H(E)$. More precisely there is a real linear functional
+$P_*$ on the tensor product, nonnegative on every PPT remainder,
+at least two on hits and at most $H(E)$ at the input product.
+The functionals used belong to a compact family.
+\end{lemma}
+
+\begin{lemma}[Separation]\label{lem:sep}
+Every continuous path from the identity triple to a triple
+with $H<0$ meets $\cross$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} given the lemmas]
+Suppose a finite tree has $V>H$ at its root. At each node use
+the actual conditional expected payoff $V$ of the continuation.
+Both $H$ and $V$ are martingales. Therefore there is a child with
+strict advantage, selected where the conditional product
+identities hold. A randomized choice of the moving site may
+be a separate step with unchanged effects. Along the segment
+between the parent and this child the mixture of the two
+continuations is an admissible PPT completion. Indeed only one
+factor changes, so the product and $H$ interpolate linearly.
+The entire segment has strict advantage and avoids $\cross$.
+This gives a path to a terminal with strict advantage.
+It cannot be a counted hit, so it has $H<0$, contrary to
+Lemma~\ref{lem:sep}. Truncation counts hits on finite prefixes.
+
+For a weak limit consider the open $\epsilon$-neighborhood of
+$\hit$ in the compact space of triples. By uniform continuity
+of $H$ and of the compact family of tests, their values there
+are at least $2-\omega(\epsilon)$ with $\omega(\epsilon)\to0$.
+For a terminal payoff of two throughout this neighborhood,
+the bound at $\cross$ becomes $V\le H+\omega(\epsilon)$, since
+the total mass is one. The identical path argument for
+$V>H+\omega(\epsilon)$ gives $2p_\epsilon\le1+\omega(\epsilon)$.
+The open-set inequality for weak convergence and then
+$\epsilon\downarrow0$ prove the assertion. In particular it
+covers terminal limits of bounded effect martingales.
+\end{proof}
+\input{separation}
+\input{tests}
+\input{certificate}
+\input{equal}
+\input{square}
+
 \input{problem}
 \input{prices}
 \input{balanced}
 \input{neighborhood}
 \input{triangular}
 \input{intervals}
+\input{covariance}
+\input{boundary}
+\input{moments}
+\input{triangle}
+\input{complex-intervals}
+\input{obstruction}
 \begin{thebibliography}{9}
-\bibitem{patterns} D.~Cifuentes and ChatGPT.
-\emph{Two unitary patterns in single-copy Bell crossing}.
-\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/bell-patterns}{Preprint v1.1, 26 December 2026},
-Sections~1--3.
+\bibitem{ug}
+D.~Cifuentes and ChatGPT. \emph{Bounds at first contact for three
+unitary graphs}. Earlier version of this paper, Theorem~1.1,
+Corollary~1.2 and Sections~2--7.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/unitary-graphs}{Version 1.0, 26 December 2026}.
+\bibitem{patterns}
+D.~Cifuentes and ChatGPT. \emph{Two unitary patterns in single-copy
+Bell crossing}. Sections~1--2.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/bell-patterns}{Version 1.1, 26 December 2026}.
 \bibitem{ranks} D.~Cifuentes and ChatGPT.
 \emph{Two rank-three neighbours in single-copy Bell crossing}.
-\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/bell-ranks}{Preprint v1.0, 26 December 2026},
-Sections~1--2.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/bell-ranks}{Preprint v1.0, 26 December 2026}, Sections~1--2.
 \end{thebibliography}
 \end{document}

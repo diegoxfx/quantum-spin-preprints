@@ -1,0 +1,64 @@
+\section{Finite budgets and exact qubit counts}\label{sec:budgets}
+The following refinement uses an additional matrix comparison
+\cite{Rec}. The preceding asymptotic expansion is independent of it.
+Put
+\[
+ b_{L,s}=\E\sqrt{(1+s)N/L},\quad N\sim {\rm Bin}(L,1/(1+s)).
+\]
+For rational $s\ge1$, the following inequalities hold:
+\begin{equation}\label{eq:bfinite}
+ 1-b_{L,1}^2\le D_L^*\le C_L^*
+ \le 1-\min\left\{b_{L,s}^2,\frac{s}{1+s/L}\right\}.
+\end{equation}
+To prove the right side, use \eqref{eq:polar} on the balanced list
+of Lemma~\ref{lem:balance}. Theorem~2.1 of \cite{Rec} states in the
+case needed here that independent positive matrices with mean $I$
+and centered second moment at most $s I$ satisfy
+$\E(\sum_l Y_l/L)^{1/2}\ge b_{L,s} I$. Its hypotheses follow
+from \eqref{eq:variance}. For the term with $Z$, Jensen under
+the weighted spectral measure of \eqref{eq:Z} yields
+$\E\Tr(ZX^{-1/2})\ge p/\sqrt{1+s/L}$. Combining with
+\eqref{eq:compare} gives
+$h_L(A)\ge\min(b_{L,s},\sqrt{s/(1+s/L)})\,a_1(A)$.
+The support argument proves the claim. The weight $Z$ depends on
+the sample, so the square-root comparison alone would not justify
+using $b_{L,1}$ for both terms.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{\qquad}rrrr@{}}
+\toprule
+$L$ & $s$ & Lower & Upper & $L$ & $s$ & Lower & Upper\\
+\midrule
+2 & 1.093  & .271446 & .293243 & 16  & 1.0469 & .016621 & .017430\\
+4 & 1.126  & .104419 & .121343 & 32  & 1.0235 & .008040 & .008233\\
+5 & 1.12   & .073607 & .085261 & 50  & 1.0151 & .005091 & .005169\\
+8 & 1.0895 & .037176 & .041165 & 100 & 1.0076 & .002522 & .002542\\
+\bottomrule
+\end{tabular}
+\end{center}
+The outward bounds are strict for both worst errors.
+For either criterion let $L_*$ be the smallest environment dimension
+that suffices for \emph{all} finite unital targets at tolerance
+$\epsilon$. Monotonicity in $L$ gives the following guarantees.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\epsilon$ & Lower bound on $L_*$ & Sufficient $L$ & $s$ used & Exact qubits\\
+\midrule
+.1   & 5   & 5   & 1.12   & 3\\
+.05  & 7   & 8   & 1.0895 & 3\\
+.02  & 14  & 15  & 1.05   & 4\\
+.01  & 26  & 27  & 1.0278 & 5\\
+.005 & 51  & 52  & 1.0145 & 6\\
+.001 & 251 & 252 & 1.003  & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row, \texttt{budgets.py} uses integer square roots and
+rational arithmetic to prove that the left bound of
+\eqref{eq:bfinite} at one less than the necessary dimension exceeds
+$\epsilon$, while the right bound at the sufficient dimension lies
+strictly below it. The ceiling of the base-two logarithm is constant
+across each indicated interval. These qubits count only the initially
+pure environment per draw. They exclude the system register, classical
+randomness, and any workspace for implementing the elementary gates.

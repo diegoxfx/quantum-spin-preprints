@@ -1,0 +1,124 @@
+\section{A separating set of frames}\label{sec:topology}
+We prove Lemma~\ref{lem:sep} assuming Lemma~\ref{lem:contact}.
+First $H\ge0$ on $\cross$ by the completion with zero hit mass.
+
+\paragraph{Connecting the negative region.}
+Any point with $H<0$ can be joined within this region to the
+aligned triple with $P_i=Q_i=X_i=2e_1e_1^\dagger$.
+Indeed $\|X_i\|_1\le\sqrt{\Tr P_i\Tr Q_i}\le2$ by Gram
+factorization and Cauchy--Schwarz, with $\|\cdot\|_1$ the
+nuclear norm. With the other two sites fixed maximize the real
+trace of the product over this norm ball. Singular vectors give
+a maximizer $X_i=2a_i b_i^\dagger$ with unit $a_i,b_i$.
+It is feasible with $P_i=2a_i a_i^\dagger$, $Q_i=2b_i b_i^\dagger$.
+Move along the local segment. Affinity preserves $H<0$.
+Do this successively at the three sites. Now
+$\Rea\prod_i b_i^\dagger a_{i+1}>1/4$. Adjust the phase of one
+$b_i$ by the short arc to make the product positive real. By
+common phases on each pair, leaving all effects unchanged,
+make all three inner products positive. Move $b_i$ along its
+normalized segment to $a_{i+1}$, increasing or preserving each
+inner product. Continuous compatible unitary changes then align
+the three pairs. Thus it suffices to separate the root from the
+aligned triple. If a continuous path avoids $\cross$, so does
+a sufficiently close piecewise linear approximation with the same
+endpoints by compactness and convexity of the effect domain.
+
+\paragraph{First columns as a compact manifold.}
+Let $n_i\in\C^2$ be the first columns of the frames, and
+$n=(n_0,n_1,n_2)^t$ denote their stack. Their common phase
+is immaterial. Represent the space of choices by
+\[
+    \mathcal B=\{nn^\dagger:\|n_i\|=1\}\ \subset\ \operatorname{Herm}(6).
+\]
+This is a compact smooth manifold of real dimension eight.
+Local coordinates can be taken by fixing a nonzero component
+of $n_0$ to be positive real. The inverse recovers $n_0$ from
+its rank-one diagonal block and $n_i$ from the $(i,0)$ block
+applied to $n_0$. The same description gives a smooth retraction
+$\mathcal D$ on a neighborhood of $\mathcal B$. For an ambient
+Hermitian matrix $Y$ choose a unit top eigenvector of $Y_{00}$,
+and take $n_i=Y_{i0}n_0/\|Y_{i0}n_0\|$ for $i=1,2$.
+Then $\mathcal D(Y)=nn^\dagger$ is phase independent.
+The leading eigenvalue is simple and the denominators are
+nonzero throughout a sufficiently small neighborhood.
+
+For a triple $E$ evaluate $z_i=n_i^\dagger X_i n_j$ with $j=i+1$,
+and use $n_i,n_j$ for the two diagonal evaluations defining $s_i$.
+Write $\bar t=(t_0+t_1+t_2)/3$. Define
+\[
+ m_j=(I-n_jn_j^\dagger)(X_i^\dagger n_i+Q_i n_j/8)
+                  +\ii(t_j-\bar t)n_j,\qquad
+ b_j=(n_j+m_j)/\|n_j+m_j\| .
+\]
+The denominator is at least one. The map
+$f_E(nn^\dagger)=bb^\dagger$ is smooth and phase independent.
+Its fixed points are exactly the solutions of the first two
+groups of conditions in \eqref{eq:contact}. Indeed a fixed point
+requires all orthogonal projections to vanish and all
+$1+\ii(t_j-\bar t)$ to have the same argument. Hence $t_j=\bar t$
+for all $j$. Conversely these equations give $m=0$.
+The remaining equation is $\Phi(E,nn^\dagger)=0$.
+
+\paragraph{Endpoint count.}
+At the root $\Phi=3(-1+13/200)<0$ everywhere.
+At the aligned endpoint the projection condition at $j$ forces
+$n_{i1}=-n_{j1}/8$ unless $n_j$ lies on the line of $e_1$.
+A line different from this one cannot follow that line.
+If no line equals it, iterating the three relations gives
+$n_{i1}=0$ for every $i$, thus $\Phi=-3$.
+Otherwise all three are the first line. The consecutive phase
+differences have equal sines and sum to zero modulo $2\pi$.
+Hence they are all zero, all $2\pi/3$, all $-2\pi/3$,
+or a permutation of $(0,\pi,\pi)$ modulo $2\pi$.
+This follows since each difference equals the first angle or its
+supplement. Here $s_i=2-x_i$. Only the all-zero case has $\Phi>0$.
+It gives one point in $\mathcal B$.
+
+Consider $F_E(Y)=Y-f_E(\mathcal D(Y))$ in the ambient real space.
+All its zeros are already in $\mathcal B$ and are the specified
+fixed points. At the unique positive-region zero for the aligned
+endpoint its derivative is invertible. Indeed $D\mathcal D$ is
+a projection onto the tangent space and the derivative of $F_E$
+is the identity on its kernel. In the tangent space the derivative
+is the negative variation of $m$ modulo common phase, since
+normalizing $n_j+m_j$ does not affect the first variation there.
+In the three complex transverse directions its multiplier is
+$2(1+1/8)$ from differentiating the projections. In the three
+phase coordinates modulo constants it acts by
+$2(I-S)$ with $(S\theta)_j=\theta_{j+1}$, which has determinant
+$12$ on the quotient. These two sets of directions do not mix
+to first order.
+
+\paragraph{Why the count cannot change.}
+For completeness we give the integral argument. Along a
+piecewise smooth path avoiding $\cross$, abbreviate
+$F_{E(t)}(Y)$ by $F(Y,t)$ and $\Phi(E(t),\mathcal D(Y))$ by
+$\Phi(Y,t)$. Work in a bounded open neighborhood of $\mathcal B$
+with compact closure in the retraction domain.
+The map $F$ stays away from zero near its boundary and in a band
+$|\Phi|\le\delta$ for some $\delta>0$, uniformly by compactness.
+Take a smooth cutoff $\chi$ increasing from zero to one within
+$[-\delta,\delta]$, and a smooth nonnegative function $\rho$
+of integral one supported sufficiently close to the origin.
+The integral
+\[
+  I(t)=\int\chi(\Phi(Y,t))\,\rho(F(Y,t))\det D_Y F(Y,t)\,\dd Y
+\]
+over this neighborhood is constant. In real coordinates, writing
+$A=D_YF$ and $A_{j\leftarrow v}$ for replacement of column $j$,
+\[
+ \partial_t(\rho(F)\det A)=
+ \sum_j\partial_{Y_j}\left(\rho(F)
+                 \det A_{j\leftarrow\partial_t F}\right).
+\]
+Expand by columns. The mixed spatial derivatives cancel in
+opposite pairs and the chain rule gives the terms differentiating
+$\rho$. Thus integration by parts proves constancy, since all
+cutoff derivatives and boundary contributions are multiplied
+by a vanishing factor. This applies on each smooth segment.
+At the root the integral is zero. At the aligned endpoint it is
+one in absolute value by the inverse function theorem and change
+of variables around its one positive-region zero. Shrinking the
+support of $\rho$ excludes all other points with $\chi\ne0$ outside
+that neighborhood. This contradiction proves Lemma~\ref{lem:sep}.

@@ -1,0 +1,126 @@
+\subsection{Optimal unassisted loss for a qubit and a qubit sender}
+The following extremum assumes perfect recovery in the assisted
+direction of communication. It is the $c=0$ edge of the full
+region in \cite[Theorem~4.5]{QH}. When an imperfect interactive
+optimum is allowed, the largest gain is instead $0.06052401\ldots$.
+We give an elementary proof of the perfect case to set up the
+noisy-channel problem.
+\begin{theorem}\label{th:qubit}
+Let $d=\dim E=2$, and allow arbitrary receiver dimension. If
+$F_{\rm sep}(V,1)=1$, then
+\begin{equation}\label{eq:fqubit}
+ F_{\to}(V,1)\ge f_*=\frac{3+2\sqrt2}{6}.
+\end{equation}
+The same forward protocol can guarantee $f_*$ on every purified input.
+Equality holds in \eqref{eq:pauli}. In particular the largest possible
+unassisted fidelity loss relative to perfect one-bit recovery in these
+dimensions is $1-f_*$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:receiver} below gives a contraction $W$ with
+$\Rea\tau W^\dagger V=1$ and $\mathcal B(W)\le I$.
+Equality in Hilbert--Schmidt Cauchy--Schwarz implies $W=V$.
+Consequently the receiver marginal $\mathcal B(V)/2$ is bounded
+by $I/2$, and so is the complementary state $\rho_{RE}$ since the
+joint state is pure. Also $\rho_R=I/2$. The qubit identity
+$Y B^{\mathsf T}Y=(\Tr B)I-B$ gives
+\[
+  (I\otimes Y)\rho_{RE}^{\Gamma_E}(I\otimes Y)=I_{RE}/2-\rho_{RE}\ge0.
+\]
+The two-qubit partial transpose criterion \cite{HHH} makes
+$\rho_{RE}$ separable.
+
+Write it as an ensemble of product states with Bloch vectors
+$u$ at $R$ and $v$ at $E$. In the following expectation over the
+ensemble, $\E u=0$. Put $b=\E v$ and
+$T=\E[(v-b)u^{\mathsf T}]$. The sum of singular values satisfies
+\[
+ \norm T_1\le \E\big[\norm{v-b}\,\norm u\big]
+     \le\sqrt{1-\norm b^2}.
+\]
+Here vector norms are Euclidean and the matrix norm on the left is
+the trace norm. For a projective measurement at $E$ along a unit
+vector $n$, put $t=|n^{\mathsf T} b|$ and $l=\norm{T^{\mathsf T}n}$.
+The two unnormalized reference states have eigenvalues
+$(1\pm t\pm l)/4$, with the first sign labelling the outcome up to
+exchange. Thus $l\le1-t$. Polar recovery gives
+\[
+ F(n)=\frac12+\frac14\left(\sqrt{(1+t)^2-l^2}+
+                                      \sqrt{(1-t)^2-l^2}\right).
+\]
+The two positive corrected Kraus operators are diagonal in a common
+basis, since their squares sum to $I$. For input populations
+$x,1-x$ in that basis the overlap is
+$1-2x(1-x)(1-\la a_1,a_2\ra)$, where $a_1,a_2$ are the unit vectors
+of diagonal amplitudes across outcomes for the two basis states.
+This is minimized at $x=1/2$, giving exactly $F(n)$.
+
+Set $a=8/9$. The square of the mean of the two radicals is the
+larger root of $y^2-(1+t^2-l^2)y+t^2=0$. If $t\ge a$ this root
+is at least $a$. For $t<a$ it is at least $a$ whenever
+$l^2\le(1-a)(1-t^2/a)$, by evaluating the polynomial at $a$.
+Either condition gives $F(n)\ge f_*$. Apply this test to the three
+left singular vectors $n_i$ of $T$. If all three fail then
+\[
+ \norm T_1=\sum_i l_i >
+ \tfrac13\sum_i\sqrt{1-t_i^2/a}
+ \ \ge\ 1-\tfrac38\norm b^2\ \ge\ \sqrt{1-\norm b^2},
+\]
+a contradiction. For \eqref{eq:pauli} one has $b=0$ and
+$l=1/3$ in every direction. In fact each rank-one effect contributes
+$f_*$ times its probability by the same spectrum. Thus arbitrary
+refinements in \eqref{eq:formula} cannot do better.
+\end{proof}
+
+\begin{cor}[Both qubit marginals uniform]\label{cor:bloch}
+If in addition to $d=\dim E=2$ the sender marginal is $I/2$,
+then $F_{\to}(V,1)=(1+\sqrt{1-s_{\min}(T)^2})/2$ where $T$ is the
+Bloch correlation matrix of $\rho_{RE}$. Perfect recovery at $K=1$
+by SEP is equivalent to $\norm T_1\le1$ and also to perfect recovery
+with a single backward bit.
+\end{cor}
+\begin{proof}
+For any state, take $T_{ij}=\Tr[\rho_{RE}(\sigma_j\otimes\sigma_i)]$
+using Pauli matrices. This agrees with the preceding proof when
+the product ensemble exists. With $b=0$, each rank-one effect pays
+its probability times $(1+\sqrt{1-l^2})/2$, by its conditional
+spectrum. The smallest singular direction attains the maximum with
+a two-outcome measurement. Necessity of the trace-norm condition
+follows from the preceding proof.
+
+For sufficiency write $T$ as a sum of three rank-one singular terms.
+Group the first two in one group and the last in the other.
+Give each group weight at least the sum of its singular values,
+distributing the remaining weight to make the total one.
+After division by its positive weight each group is a physical
+correlation matrix with uniform marginals. Indeed it is a convex
+combination of zero and rank-one unit correlations, each realized
+by mixing two equiprobable products with the two Bloch directions
+both reversed in the second product. Omit any zero-weight group.
+The two resulting states average to $\rho_{RE}$. The receiver,
+who holds a purification, can realize this split with one bit.
+Explicitly for a positive summand $S_b$ of $\rho_{RE}$ including
+its weight, take the receiver effect
+$(\rho_{RE}^{-1/2} S_b\rho_{RE}^{-1/2})^{\mathsf T}$ in the paired
+Schmidt basis on the support and complete off support.
+Use its positive square root to preserve a purification.
+Each conditional correlation matrix has a left null direction.
+The sender measures in that direction and the receiver corrects
+the resulting isometry, proving sufficiency.
+\end{proof}
+
+\paragraph{An ideal binary test.}
+For \eqref{eq:pauli}, a trusted referee can project the final reference
+and output onto $\Phi_2$. With independent fresh instances, classical
+adaptation and no entangled memory or extra shared resource conditional
+on the past, $104$ consecutive passes occur with probability at most
+$f_*^{104}<.05$ under forward communication. The bit protocol passes
+with certainty. For tests of these binary records and missed detection
+probability at most $.0002$ at level $.05$, a maximum of $103$ trials
+cannot suffice even with
+randomized decisions or early stopping. Pad unused trials and compare
+with the independent optimal forward decoder. A valid rule must reject
+with probability at least $.9998$ on the all-pass record, so its
+forward rejection probability is at least $.9998 f_*^{103}>.05$.
+This uses an ideal final joint test by the referee. It makes no
+assumption that such a projector is available to the separated parties.

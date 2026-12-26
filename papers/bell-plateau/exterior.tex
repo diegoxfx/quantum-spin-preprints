@@ -1,0 +1,123 @@
+\section{The unbounded region}\label{sec:exterior}
+We prove strict \eqref{eq:seven} for $\rho\ge2$ even with
+$\beta K_*$ replaced by $Y_*$ of \eqref{eq:Y}.
+Since $|J|\le\sqrt F$, the decomposition of $W_2$ in
+Appendix~\ref{sec:annulus} gives
+\[
+   W_2\ge L_0^2/8\ge (1-c)^2 F|uv|^2/2 .
+\]
+Indeed $L_0\ge(1-c)(A_0|u|^2+C_0|v|^2)$.
+Set $Z=Z_0+(1-c)^2F/2$. It is enough to prove strict positivity
+of the following form in $(1,u,v,q)$ for independent complex
+$u,v,q$ and $0\le\tau\le\Dt$:
+\begin{equation}\label{eq:tail}
+ \Omega(E_0+W_1+Z|q|^2)+2\tau(wP_0+Y_*-\Dt)+\tau^2 .
+\end{equation}
+As before, if $V_0\le\Dt$, take $\tau=V_0$ and $q=uv$.
+
+\subsection{A scalar determinant}
+The block on $(u,v,q)$ is positive definite by the three squares
+in $W_1+Z|q|^2$ and the nonnegative quadratic parts of $P_0,Y_*$.
+It suffices to check the determinant. Let $M_3$ be the matrix on
+$(1,u,v)$ setting $q=0$. The full matrix $\mathcal M$ and determinant
+are
+\begin{align*}
+ \mathcal M&=\begin{pmatrix}M_3&\Omega C'\\\Omega(C')^t&\Omega R'\end{pmatrix},
+ &R'&=s^4+2s^2|J|^2+Z,\\
+ C'&=(s^2,\ s^2 B_1+sJ,\ s^2 B_2-s\bar J)^t,&
+ \det\mathcal M&=\Omega F\Pi ,\\
+ \Pi&=\big(R'\det M_3-\Omega(C')^t\operatorname{adj}(M_3)C'\big)/F .
+\end{align*}
+The entries of $C'$ are real. Both lower rows restricted to the
+lower two columns of $M_3$ are divisible by $F$. In every term
+of its determinant at least one such entry occurs. Thus $\Pi$
+is a polynomial. The verifier constructs it by exact division
+and also checks the equality by multiplication.
+
+Here and below polynomial degrees are counted before imposing
+$n^2=1+t^2+x^2+y^2$, using the displayed expansions for the
+entries. The total degree of $\Pi$ in $(n,t,x,y)$ is at most 12.
+To see this remove from $M_3$ the rank-one term coming from
+$\Omega|1+B_1u+B_2v|^2$. With $d=(0,1,1)$ the remaining
+entries have degrees at most $2+d_i+d_j$. The removed term
+increases a minor's degree by at most two, since two columns from
+that term have vanishing determinant. Thus
+$\deg\det M_3\le12$ and
+$\deg\operatorname{adj}(M_3)_{ij}\le10-d_i-d_j$.
+Use $\deg C_i'\le d_i$ and $\deg R'\le2$ to conclude.
+The degree in $\tau$ is at most four, since the last row and
+column are independent of it and only the first diagonal is
+quadratic. The determinant is even in $x$ and $y$ by the
+symmetries of Appendix~\ref{sec:annulus}; simultaneous reversal
+of $n,t,x,y$ is compensated by reversing $u,v$.
+
+\subsection{Six Bernstein rectangles}
+Put $v_0=(n+\rho)^{-2}$, $z_0=t/\rho$,
+$h_0=x^2/(x^2+y^2)$ (arbitrary in $[0,1]$ if $x=y=0$).
+For $\rho\ge2$, $0<v_0\le10/179$. In
+$\widetilde\Pi=(2\sqrt{v_0})^{12}\Pi$ use
+\begin{align*}
+ 2\sqrt{v_0}(n,t)&=(1+v_0,(1-v_0)z_0),\\
+ 2\sqrt{v_0}(x,y)&=(1-v_0)\sqrt{1-z_0^2}\,
+                         (\sqrt{h_0},\sqrt{1-h_0}).
+\end{align*}
+Parity makes the result polynomial of degrees bounded by
+$(12,12,6,4)$ in $v_0,z_0,h_0,\tau$. Use $v_0\in[0,10/179]$, $h_0\in[0,1]$
+and these rectangles in $(z_0,\tau/\Dt)$:
+\[
+ \begin{array}{lll}
+ [-1,-c]\times[0,1],&[-c,0]\times[0,1],&[0,1]\times[0,1/2],\\
+ {}[0,1/2]\times[1/2,3/4],&[0,1/2]\times[3/4,1],&
+ [1/2,1]\times[1/2,1].
+ \end{array}
+\]
+For degree $d$ on $[a,b]$, entry $(i,j)$ of the monomial-to-Bernstein
+matrix is
+\[
+ \sum_{l=0}^{\min(i,j)}
+  \binom jl\binom il\binom dl^{-1} a^{j-l}(b-a)^l .
+\]
+This follows by affine substitution and the binomial theorem.
+\subsection{The angular degree and the zero coefficients}
+We verify the rectangles simultaneously for all $\chi$.
+Before the affine rectangle substitutions in $z_0,\tau$, use
+the convention that $(j,d')$ bounds the degree $d'$ of a
+numerator over $\Ra^j$. In the above determinant,
+$(M_3)_{it}$ has the bound $(j,2j+2)$ for $j=4+d_i+d_t$.
+Here $d_i$ are the entries of $(0,1,1)$, $C'_i$ has the bound
+$(2+d_i,4+2d_i)$, and $R'$ has $(4,8)$.
+Consequently
+\[
+ \Ra^{20}\big(R'\det M_3-\Omega(C')^t\operatorname{adj}(M_3)C'\big)
+\]
+is a polynomial of degree at most 46 in $\chi$.
+Its divisor $\Ra^2 F=[\Ra n+(1-\qa^2)t]^2-4\qa^2x^2$
+has degree four and is primitive over $\mathbb Q[\qa]$ in the
+filter variables. Indeed the coefficients of $n^2$ and $x^2$
+already have no common nonconstant factor. Exact divisibility over
+$\mathbb Q(\qa)$ therefore gives polynomial divisibility before
+specialization. The quotient $\Ra^{18}\Pi$ has degree at most 42.
+
+The compactification is independent of the angle. The affine
+coordinates of the six rectangles have denominators dividing
+$\Ra$ and numerator degrees at most two. The powers of $z_0,\tau$
+can add at most $12+4$ to the denominator exponent and 32 to
+the numerator degree. Thus scaling the final four-axis controls
+by $\Ra^{34}$ permits interpolation at degree 76 in $\chi$.
+The extra two degrees give slack.
+
+The script \texttt{exterior.py} applies the four basis transforms
+at the 77 angular nodes. The degrees there are $(12,12,3,4)$.
+Terms of degree greater than three in $h_0$ therefore vanish
+identically by interpolation. Of the resulting $1561560$
+Bernstein controls in five variables, all are nonnegative. All
+on the last $v_0$ face are strictly positive. Its weight
+$(179v_0/10)^{12}$ is positive at every finite radius.
+This proves the strict inequality throughout the exterior.
+
+Exactly 104 of the 20280 four-axis indices have all 77 angular
+controls zero. These account for all 8008 vanishing controls.
+They are polynomial identities, also outside the interval.
+For every other index the value at each endpoint is strictly
+positive and stays so for nearby angles. This proves openness
+with the two cuts $-c$ and $\Dt$ moving as specified.

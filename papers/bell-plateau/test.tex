@@ -1,0 +1,60 @@
+\section{A test with classical records}\label{sec:test}
+Here is an operational reading of Theorem~\ref{thm:robust}. It
+uses no tomography of the conditional state. Applied to each new
+trial conditional on the classical past, it supplies the
+single-trial estimate for the unrestricted tests of \cite{trials}.
+
+\subsection{Two labels and one abstention flag}
+In addition to $\Th$, distribute a uniformly random Bell state on
+$AC$ and independently one on $BD$. Use labels in $\{0,1\}^2$,
+with $\Phi_{ab}=(I\otimes X^a Z^b)\Phi$ for the two Pauli matrices.
+A trial gives either a guess of \emph{both} labels or an abstention.
+Let $p_{\rm s}$ be the probability of a guess and $r_{\rm e}$ the
+unconditional probability of a wrong guess. The labels are trusted,
+independent and unavailable to the laboratories before their answer.
+For both tasks a history without any final decision counts as
+failure or abstention, respectively.
+
+\begin{lemma}\label{lem:test}
+For LOCC, and separately for SEP, the pairs
+$(p_{\rm s},p_{\rm s}-r_{\rm e})$ attainable in this game are exactly
+the pairs of heralding probability and unnormalized target overlap
+in the conversion problem.
+\end{lemma}
+\begin{proof}
+On an accepted conversion keep its two output pairs and measure
+at each site the unknown qubit and its local output in the Bell
+basis. For one link with respective labels $l,h$ the two local
+outcomes have bitwise sum $l\oplus h$ with certainty. Indeed
+contracting the two real Pauli coefficient matrices with the two
+Bell bras gives zero unless the product of the four Pauli labels
+is the identity up to sign, by orthogonality under trace.
+Each of the four compatible outcome pairs has squared amplitude
+$1/4$. Thus for both links the joint outcome selects one helper
+label pair, and the effect of a correct guess on the two helpers
+is precisely the projector onto $\Phi_{00}\otimes\Phi_{00}$.
+This holds for arbitrary mixed or correlated helpers by linearity.
+All Bell frames can be corrected locally.
+
+Conversely let $E_j$ be the effective positive operator on the
+four unknown qubits for guess $j$, with the resource fixed.
+The average input there is $I/16$, so the guess probability is
+$\sum_j\Tr(E_j)/16$ and the correct probability is
+$\sum_j\la\Phi_j,E_j\Phi_j\ra/16$, with $\Phi_j$ the two-pair
+basis. Instead feed half of a \emph{local} Bell pair at each site
+and keep the other halves. Expanding the four local pairs gives
+the subnormalized state $E_j^t/16$ on the kept halves on record $j$.
+The real Bell basis permits a local correction of $\Phi_j$ to the
+target, giving exactly the claimed overlap. Each construction uses
+only local ancillas, measurements and classical records in addition
+to the supplied instrument.
+\end{proof}
+
+
+In particular $p_{\rm s}\le 1/4+C\sqrt{r_{\rm e}}+2900r_{\rm e}$
+throughout $\sco$ under LOCC. Turning this bound into a test
+requires specifying which records are observed and whether
+successive inputs can be processed jointly. Section~3 of
+\cite{trials} treats fresh independent inputs with classical
+adaptation and gives separate sample sizes with and without
+a restriction on the order of support selection.

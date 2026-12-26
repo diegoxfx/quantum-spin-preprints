@@ -1,0 +1,99 @@
+\section{Compression by an effect on the sender}\label{sec:model}
+
+All spaces are finite dimensional. Let $V:\C^d\longrightarrow E\otimes D$ be an
+isometry, $d\ge2$, and let $\ket{\Phi_d}=d^{-1/2}\sum_j\ket{j,j}$.
+The parties hold $E$ (sender) and $D$ (receiver) in
+$(I_R\otimes V)\ket{\Phi_d}$. The reference $R$ is inaccessible.
+The shared resource is one additional $\Phi_K$ of Schmidt rank $K$.
+We charge the gross cost $\log_2K$, with no catalyst and no credit for any
+entanglement remaining at the end. Classical communication is free.
+The objective is to maximize the overlap with the projector onto $\Phi_d$
+between $R$ and a $d$-dimensional output of the receiver. All other outputs
+are discarded. This is \emph{squared} fidelity. Recovery and pure-state
+merging at this fidelity are equivalent. The receiver can re-encode with $V$,
+or decode a merged state with $V^\dagger$ on its range and an arbitrary
+trace-preserving completion on the orthogonal complement. The latter
+completion contributes a nonnegative overlap.
+
+Write $F_{\to}(V,K)$ for the optimum with messages only from $E$ to $D$,
+$F_{\rm bit}$ for the supremum when the receiver may first send one bit
+and communication thereafter is forward, $F_{\rm int}$ for arbitrary rounds
+of local operations and classical communication (LOCC), and $F_{\rm sep}$
+for separable trace-preserving channels across the two laboratories.
+We allow suprema and limits. In particular,
+\[
+ F_{\to}\le F_{\rm bit}\le F_{\rm int}\le F_{\rm sep}.
+\]
+Define $k_c(V,q)=\min\{K\ge1:F_c(V,K)\ge q\}$ for $0<q\le1$.
+The subscript $c$ denotes any one of these classes. The rank variable is
+an integer. We use $\tau=\Tr/d$ on the logical input.
+
+\begin{prop}[One-way formula]\label{prop:oneway}
+For every positive integer $L$,
+\begin{equation}\label{eq:formula}
+ F_{\to}(V,L)=\max_{\substack{B_j\ge0,\ \rank B_j\le L\\\sum_j B_j=I_E}}
+     \ \sum_j \left(\tau\sqrt{V^\dagger(B_j\otimes I_D)V}\right)^2 .
+\end{equation}
+A finite family attains the maximum. In particular $F_{\to}(V,L)=1$
+if and only if such a family exists with all the compressions
+$V^\dagger(B_j\otimes I)V$ scalar.
+\end{prop}
+
+\begin{proof}
+A forward protocol reduces to a measurement at the sender followed by
+a channel at the receiver. Refine the measurement to rows on $E\otimes\C^L$
+and send the refinement as well. Write the entries of a row as $A_{ai}$
+in the basis $\bra{i}_E\bra{a}$, with $A:E\to\C^L$. The receiver's
+unnormalized map on the input is $T=(A\otimes I)V/\sqrt L$. Its Gram
+matrix is the compression in \eqref{eq:formula} for $B=A^\dagger A/L$.
+Completeness gives $\sum B=I_E$ after tracing out the sender's resource.
+
+For any decoder with Kraus operators $C_b$ the contribution to the overlap
+is $\sum_b|\tau C_b T|^2$. Every linear combination $\sum_b u_b C_b$
+with $\sum_b|u_b|^2=1$ is a contraction by Cauchy--Schwarz. Maximizing
+over $u$ bounds the contribution by $(\tau|T|)^2$. The adjoint of the
+polar partial isometry of $T$ attains this value as a Kraus operator,
+with an arbitrary trace-preserving completion. This is the polar
+recovery formula of Gregoratti and Werner \cite{GW}.
+
+Conversely factor each $B$ as $A^\dagger A/L$. Use all rows corresponding
+to $\sqrt{p_U}\,UA$, where $U$ ranges over signed permutation matrices
+on $\C^L$ with uniform weights $p_U$. Averaging over signs removes
+off-diagonal entries in the resource index and permutations average its
+diagonal. The sum of the row effects for this $B$ is $B\otimes I_L$.
+Their total payoff equals that of $B$ by homogeneity. This proves the
+operational equivalence even when a proposed family is obtained by averaging.
+Indeed, normalizing nonzero $B$ to trace one places the pairs
+of normalized effect and payoff in a compact set in a finite-dimensional
+real vector space. Their convex hull is compact and each point in it has
+a finite representation. The weights here are $\Tr B/\dim E$ and the
+mean effect is $I_E/\dim E$. Finally $(\tau\sqrt M)^2\le\tau M$ for
+$M\ge0$, with equality exactly on scalars. The traces sum to one.
+\end{proof}
+
+\begin{cor}[Exact ceiling]\label{cor:ceiling}
+Every instance satisfies $k_{\to}(V,1)\le\min(d,\dim E)$.
+\end{cor}
+\begin{proof}
+Intersect the trace-one slice of the positive cone on $E$ with the linear constraints
+that $V^\dagger(B\otimes I)V$ is scalar. The resulting compact convex
+set contains $I_E/\dim E$. At an extreme point of rank $r$ the $r^2$
+real perturbation parameters on its support are constrained by the trace
+and at most $d^2-1$ real equations. If $r>d$ a nonzero perturbation is
+possible in both signs for small size, a contradiction. Decompose
+$I_E/\dim E$ into extreme points and apply Proposition~\ref{prop:oneway}.
+\end{proof}
+
+It is useful to view this ceiling as the familiar channel extremality
+bound. The channel to the receiver has Kraus operators
+$V_i=(\bra{i}\otimes I)V$. An exact family in \eqref{eq:formula}
+splits the channel into a convex combination of channels, each having
+at most $L$ Kraus operators. Conversely, factor the Kraus operators of
+such a decomposition through a minimal Kraus list of the original channel.
+The two factorizations of its positive Choi matrix differ by an isometry
+on the minimal list, by singular value decomposition. Grouping the rows
+of that isometry by component gives the effects $B_j$ in
+\eqref{eq:formula}. One can first restrict $E$ to the support of that
+minimal list and complete the unused subspace with rank-one effects.
+This interpretation distinguishes the maximal Kraus rank of a component
+from the number of components.

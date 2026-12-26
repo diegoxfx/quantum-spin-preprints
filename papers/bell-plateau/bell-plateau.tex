@@ -1,0 +1,297 @@
+\input{header}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\sLO}{p_{\mathrm{LOCC}}}
+\newcommand{\sSE}{p_{\mathrm{SEP}}}
+\newcommand{\zlim}{p_{\mathrm{lim}}}
+\newcommand{\ii}{\iota}
+\newcommand{\jj}{\jmath}
+\newcommand{\ima}{\mathrm i}
+\newcommand{\AAc}{A_0}
+\newcommand{\CCc}{C_0}
+\newcommand{\Kt}{\mathcal K}
+\newcommand{\prc}{\mathcal V}
+\newcommand{\Dt}{D_*}
+\newcommand{\Bt}{B_*}
+\newcommand{\Bs}{B_*'}
+\newcommand{\St}{\mathcal S}
+\newcommand{\Th}{\ket{\Theta_c}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\Fro}{\mathrm F}
+\newcommand{\mq}{\mu}
+\newcommand{\qa}{q_{\scriptscriptstyle\circ}}
+\newcommand{\Ra}{R_{\scriptscriptstyle\circ}}
+\newcommand{\sco}{\mathcal J}
+\newcommand{\sflat}{p_{\mathrm{flat}}}
+\newcommand{\cen}{\mathrm{cen}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\CB}{\mathcal B}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\Zp}{Z}
+\begin{abstract}
+Four laboratories try to extract two prescribed Bell pairs from
+one copy of a pure state of local ranks $(3,2,3,4)$. For input overlaps $4/5\le c\le15/17$, local operations and classical
+communication achieve exactly $1/4$ success, even allowing
+arbitrary rounds and vanishing conditional error. The separable
+optimum is a strictly increasing analytic function of the overlap.
+It rises from $0.25124312$ to $0.25189899$, rounded to eight
+decimal places. We prove both optima by matching constructions
+and bounds, using integer and rational certificates. The local
+bound uses a projected Gram determinant. The separable bound
+uses a two-dimensional maximal eigenspace and an alternating
+form, with a separable decomposition of the residual on the
+boundary of the positive cone. The exact optimizers require
+different local filters. Two disk-valued martingales describe all
+optimal local successes. The inputs arise by deterministic local
+preparation from a coherent square of Bell pairs. Our exact values
+concern the prepared states. We also derive a criterion for
+beating one quarter outside this interval. If the qubit laboratory
+uses only scaled unitaries on successes, separable instruments
+beat $1/4$ exactly when $2c^2>\sqrt{1-c^2}$ and $c<1$.
+With a fourth filter they beat $1/4$ on a larger interval.
+\end{abstract}
+
+\section{The conversion and the result}
+Each of four laboratories $A,B,C,D$ holds one part of a known pure
+state. They want a Bell pair between $A$ and $C$ and a second one
+between $B$ and $D$, simultaneously and on a publicly announced
+success. A failure can leave an arbitrary state. We use one copy,
+allow private ancillas, and supply no additional shared entanglement.
+Local unitaries can change Bell frames. We use
+$\Ph=(\ket{00}+\ket{11})/\sqrt2$ and the singlet, whose coefficient
+matrix is $\epsilon/\sqrt2$ with
+$\epsilon=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+
+For $0\le c\le1$, define $s=\sqrt{1-c^2}$, $k=\sqrt{(1+c)/2}$ and
+$\ell=\sqrt{(1-c)/2}$, so $2k\ell=s$. Use real orthonormal frames
+\[
+ h=(k,\ell)^t,\quad f=(\ell,-k)^t,\qquad
+ z=(k,-\ell)^t,\quad g=(-\ell,-k)^t.
+\]
+Then $z=ch+sf$ and $g=-sh+cf$. With $E:\C^2\hookrightarrow\C^3$
+the inclusion in the first two coordinates, set
+\[
+ M=\begin{pmatrix}0\\ f^t\\ h^t\end{pmatrix},
+ \quad Y=\begin{pmatrix}0\\ g^t\\ z^t\end{pmatrix},
+ \quad R_0=E[I,0],\qquad S_0=E[0,I].
+\]
+Equivalently the three rows of $M$ are $0,f^t,h^t$, and those of
+$Y$ are $0,g^t,z^t$. Our state, specified by its amplitudes, is
+\begin{equation}\label{eq:state}
+ \la a b d' e'\mid\Theta_c\ra
+ =\frac{M_{ab}(S_0)_{d'e'}-(R_0)_{ae'}Y_{d'b}}{\sqrt8},
+ \qquad (A,B,C,D)\simeq(3,2,3,4).
+\end{equation}
+The two terms occupy disjoint halves of $D$ and have equal norm.
+The one-site densities on $A,C$ are $\diag(1,2,1)/4$, that on $B$
+is $I/2$, and on $D$ the diagonal is $1/4$ with off-diagonal
+entries $-c/8$ only at $(2,4),(4,2)$, in one-based indexing.
+In particular all local ranks are full.
+
+We use local operations and classical communication (LOCC) with
+classical histories, one laboratory acting at each step. Success
+may occur at any finite step, with no common depth bound. Instruments
+may have standard Borel outcomes and finite-dimensional quantum
+registers at each finite step. A separable instrument (SEP) admits
+a refinement to product Kraus maps whose effects, including all
+failures, sum to the identity. Write $\sLO,\sSE$ for the suprema
+of exact success probabilities and $\zlim$ for the largest limiting
+probability with conditional output fidelity tending to one under
+LOCC. Fidelity here is the overlap of the corrected output density
+with the target projector. Taking subsequences gives the equivalent
+limsup definition.
+
+For $c<1$ it is convenient to write
+\[
+ \sco=[4/5,15/17],\qquad
+ \mq=k/\ell,\qquad c=(\mq^2-1)/(\mq^2+1).
+\]
+The range $c\in\sco$ corresponds to $3\le\mq\le4$.
+
+\begin{theorem}\label{thm:main}
+For every $c\in\sco$,
+\begin{equation}\label{eq:result}
+ \boxed{\qquad \sLO(\Theta_c)=\zlim(\Theta_c)=\tfrac14
+          <\sSE(\Theta_c)=\frac{1}{2K(\mq)} .\qquad}
+\end{equation}
+Both maxima are attained by finite instruments. The separable
+value is unchanged by vanishing conditional error.
+The algebraic branch $K$ specified in Section~\ref{sec:curve}
+is real analytic, with
+$1.98<K<2$ and $-.011<K'(\mq)<-.001$.
+The conclusions extend to some open interval containing $\sco$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$c$ & $\mq$ & LOCC & SEP & Gap in percentage points\\
+\midrule
+$4/5$ & 3 & $1/4$ & $0.2512431222$ & $0.12431222$\\
+$45/53$ & $7/2$ & $1/4$ & $0.2517073655$ & $0.17073655$\\
+$15/17$ & 4 & $1/4$ & $0.2518989865$ & $0.18989865$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries in the last two columns are rounded.
+Increasing the overlap makes the spectrum at $D$ more concentrated
+while leaving the spectra of all other bipartitions unchanged.
+Yet the separable probability strictly increases. We return to the
+implications for interconversion in Section~\ref{sec:cuts}.
+
+\subsection{When can separable operations exceed one quarter?}
+The exact values above concern a particular interval.
+To determine where a gain is possible, we ask a second question
+on the full parameter range $0\le c\le1$.
+Let $\sflat$ be the SEP optimum with an additional condition.
+On each refined nonzero success the effect at $B$ must be a
+multiple of $I$. There is no such restriction on failures.
+This allows an idle laboratory $B$, or a final local change of
+basis at that site. Define
+\[
+ c_*=\sqrt{(\sqrt{17}-1)/8}=.62481053\ldots,\qquad
+ c_0=32849/52849=.62156332\ldots .
+\]
+\begin{theorem}\label{th:summary}
+For one copy of $\ket{\Theta_c}$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sflat>1/4$ exactly for $c_*<c<1$. Otherwise $\sflat=1/4$.
+\item $\sSE=\sLO=\zlim=1/4$ for $0\le c\le3/5$ and for $c=1$.
+The separable value also survives vanishing conditional error there.
+\item $\sSE>1/4$ for $c_0\le c<1$. In particular on $[c_0,c_*]$
+every separable instrument exceeding $1/4$ uses a non-flat
+filter at $B$ on a set of successes of positive weight.
+\item As $c\uparrow1$, $\sSE-1/4=O(1-c)$.
+\end{enumerate}
+All strict improvements asserted here can be made by finite
+complete separable instruments. In (i) the improvement can be
+made with $B$ idle.
+\end{theorem}
+
+This does not locate a transition for unrestricted SEP inside
+$(3/5,c_0)$, or establish that there is only one such transition.
+Nor do the strict gains in (iii) assert a local gain.
+The proofs of Theorems~\ref{thm:main} and~\ref{th:summary}
+share the success form in Lemma~\ref{lem:leaf} and the local
+construction in Proposition~\ref{prop:quarter}. The criterion
+for a strict gain uses a different normalization from the
+calculation of the optimal value.
+
+\subsection{How this state arises}
+Start with one flag and one data qubit at each site in the state
+\begin{equation}\label{eq:square}
+ \ket{\Psi}=
+ \big(\ket{0000}\Ph_{AB}\Ph_{CD}+
+      \ket{1111}\Ph_{AD}\Ph_{CB}\big)/\sqrt2 .
+\end{equation}
+Apply the following two-outcome instruments on the two flag blocks:
+\[
+     B:\ [I,\pm I]/\sqrt2,\qquad
+     A:\ [M,\pm E]/\sqrt2,\qquad
+     C:\ [E,\mp Y]/\sqrt2 .
+\]
+Here each block is an isometry, and summation cancels cross terms.
+At $D$ order the flag-one block first, then flag zero, and remove
+the product of the three outcome signs by a flag phase. Each of
+the eight records has probability $1/8$ and gives \eqref{eq:state}.
+Thus a protocol constrained to start with these instruments has
+local optimum $1/4$ for every $c\in\sco$. Even the choice of $c$ can
+depend on a prior classical random seed, provided it is recorded.
+
+The unrestricted initial square \eqref{eq:square} is a different
+optimization \cite{cross}. Preparation lowers local ranks. An
+upper bound after the preparation does not bound a protocol that
+bypasses it. The three-rank stops in \cite{ranks} have a different
+opposite-site rank, or require the opposite site to fix its support
+first. Here $D$ retains rank four and the order of all subsequent
+operations is free. All arguments needed for \eqref{eq:result} are
+given below.
+
+\subsection{Context and proof strategy}
+Earlier separations between LOCC and SEP include deterministic
+pure-state transformations on three qutrits \cite{HSK}.
+Here we compute two success probabilities for a prescribed target.
+As emphasized in \cite{null}, Kraus maps that vanish on the input
+can matter for a complete separable operation. Our completions
+include the entire residual effect. The qualitative equality of
+exact and limiting local success suprema also follows from the
+general result in \cite{herald}. Below we prove the required
+bounds directly and give an explicit estimate with error.
+
+A success leaf has only two common $2\times2$ filters and four
+scalar parameters after local frames are removed. We construct a
+nonnegative function of cumulative effects, called the price. It
+cannot increase on average under any local split, and each successful
+leaf costs at least twice its probability times a common constant.
+We reduce the leaf estimate to seven real variables. Three
+computer-assisted inequalities cover a small ball, an annulus and
+the unbounded region. Equality forces flat filters and a classical
+description of the successful operations. For SEP, a double top
+eigenvalue leads both to a test against every product success and
+to a kernel constraint on the failure effects. We satisfy this
+constraint by correcting product vectors in a single local factor.
+Section~\ref{sec:robust} gives a quantitative bound for
+imperfect outputs. Section~\ref{sec:test} translates it into a
+bound on records of two hidden labels. For finite tests under
+adaptive classical histories see \cite{trials}.
+
+For Theorem~\ref{th:summary}, one can go directly from
+Section~\ref{sec:leaves} to Section~\ref{sec:center}. A supporting
+functional characterizes the absence of a strict gain.
+Section~\ref{sec:strict} constructs obstructions to this functional.
+Sections~\ref{sec:fixed} and~\ref{sec:free} certify the bounds
+with and without a flat qubit filter. Section~\ref{sec:end}
+handles the coincident endpoint. The finite checks are collected
+in Appendices~\ref{sec:reproduction} and~\ref{sec:verify}.
+
+\input{leaves}
+\input{price}
+\input{scalar}
+\input{phases}
+\input{stability}
+\input{laws}
+\input{curve}
+\input{dual}
+\input{squares}
+\input{completion}
+\input{cuts}
+\input{robust}
+\input{test}
+\input{center}
+\input{strict}
+\input{fixed}
+\input{free}
+\input{endpoint}
+\appendix
+\input{ball}
+\input{annulus}
+\input{exterior}
+\clearpage
+\input{reproduction}
+\input{verify}
+\begin{thebibliography}{9}
+\bibitem{cross} D.~Cifuentes and ChatGPT.
+\emph{Heralded Bell discrimination with a coherent choice of pairings}.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/bell-crossing}{Preprint v1.3, 26 December 2026}.
+\bibitem{ranks} D.~Cifuentes and ChatGPT.
+\emph{Two rank-three neighbours in single-copy Bell crossing}.
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26/papers/bell-ranks}{Preprint v1.0, 26 December 2026}.
+\bibitem{inter} D.~Cifuentes and ChatGPT,
+\emph{Exact four-party conversions and a common-sphere problem for three martingales},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/bell-interconversion}{Preprint v1.0, 26 December 2026}, Section~1.
+\bibitem{trials} D.~Cifuentes and ChatGPT,
+\emph{Testing local Bell discrimination under adaptive classical histories},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/bell-statistics}{Preprint v1.0, 26 December 2026}.
+\bibitem{herald} D.~Cifuentes and ChatGPT, \emph{Exact heralded implementation and round bounds for the closure of LOCC},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20/papers/heralded-closure}{Preprint v1.0, 20 December 2026}, Section~4.1.
+\bibitem{HSK} M. Hebenstreit, C. Spee and B. Kraus,
+\emph{The MES of tripartite qutrit states and pure state separable
+transformations which are not possible via LOCC},
+\arc{1511.03158}{1}, abstract.
+\bibitem{null} M. Hebenstreit, M. Englbrecht, C. Spee,
+J. I. de Vicente and B. Kraus, \emph{Measurement outcomes that
+do not occur and their role in entanglement transformations},
+\arc{1911.00004}{1}, abstract and introduction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,116 @@
+\section{Uniform sums of squares with a strict margin}\label{sec:squares}
+We give a certificate for all angles and all complex shears at
+once. The only numerical inputs beyond those of the preceding
+sections are the integers of \texttt{sep/squares.txt}.
+
+\begin{lemma}\label{lem:gram}
+On $t^2+x^2+y^2\le1$, for all real $z_0,\ldots,z_4$,
+\begin{equation}\label{eq:slack}
+ \mathcal P_*\ge(10^{-7}-10^{-10})
+  \left[z_0^2(t^2+x^2+y^2)+\sum_{j=1}^4 z_j^2\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Denote the bracket by $Q_0$. Drop the analytically zero terms
+of degree less than two in the seven variables specified above.
+Every remaining monomial is bounded in modulus by $Q_0$.
+For a factor $z_0^2$ there are at least two factors from
+$t,x,y$. For $z_0 z_i$, $i>0$, there is at least one such factor,
+so use $2|uv|\le u^2+v^2$. The remaining terms already contain
+two of $z_1,\dots,z_4$. An absolute sum of coefficient errors
+$\delta$ thus costs at most $\delta Q_0$, even with unbounded
+shears.
+
+\deephead{Angular controls}
+The file \texttt{polynomial.py} forms \eqref{eq:polsep} by
+ordinary polynomial arithmetic in the eight displayed variables
+with Taylor enclosures in $\vartheta$. For each shear direction
+one difference of central maps gives the exact linear coefficient
+by affinity. Imaginary variations use the same coefficient times
+$\ima$. Split $[-1,1]$ in $\vartheta$ into 32 equal closed
+subintervals, each reparametrized affinely by $u\in[-1,1]$.
+For each polynomial coefficient restrict its enclosure to this
+subinterval, keep degrees through seven and add all discarded
+absolute coefficients to the radius. The Bernstein control at
+index $l$ of $u^j$ on $[-1,1]$ at degree $d=7$ is
+\[
+   \sum_{q=0}^j (-1)^{j-q}
+       \frac{\binom lq\binom{d-l}{j-q}}{\binom dj}.
+\]
+Use zero for out-of-range binomials. The formula follows by
+expanding $u=(1+u)/2-(1-u)/2$ and multiplying by the missing
+power of one. The program \texttt{bernstein.py} includes the
+rounding of each control. The seven-degree approximation on each
+subinterval is thus a convex combination of eight explicit
+polynomials plus a bounded coefficient error.
+
+\deephead{Gram matrices}
+Let $B_d$ collect all monomials $t^a x^b y^c z_i$ with
+$a+b+c\le d$ and $0\le i\le4$, except the single monomial $z_0$.
+Use the four parts of $B_d$ indexed by
+\[
+ (b\bmod2+2(c\bmod2))\ \mathrm{xor}\ \pi_i,\qquad
+           (\pi_0,\ldots,\pi_4)=(0,0,1,3,2).
+\]
+Here $c$ in a monomial is only an exponent. In the code the powers
+are counted by lexicographically listing nondecreasing $d$-tuples
+of indices from $0,1,2,3$, with index zero representing a constant,
+then iterating $i$ and filtering by part. For every angular control
+the certificate supplies the upper triangles, in row order, of
+eight symmetric matrices in units of $10^{-14}$. These are four
+blocks each for $G_2,G_1$, of respective sizes $14,12,12,11$
+and $5,5,5,4$. The candidate polynomial is
+\begin{equation}\label{eq:sos}
+        B_2^t G_2 B_2+\gamma B_1^t G_1 B_1 .
+\end{equation}
+In this equation $B_d$ denotes a monomial column, independent of
+the linear forms of \eqref{eq:project}. Each matrix remains
+positive definite after subtracting $10^{-7}I$. This is verified
+by integer elimination using successive leading minors, with
+exact divisions checked. Because $\gamma\ge0$ and $B_2$ contains
+all the individual monomials squared in $Q_0$, the value of
+\eqref{eq:sos} is at least $10^{-7}Q_0$.
+
+The program \texttt{upper.py} expands \eqref{eq:sos} and computes
+the sum of absolute coefficient discrepancies for each of the
+256 controls. Including the entire Taylor and truncation budget
+for its subinterval, this sum is strictly below $10^{-10}$ in every
+case. The same holds for their convex combinations. This proves
+\eqref{eq:slack} without taking a numerical optimization result
+as an assumption.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual}]
+Take $z_0=1$. Inequalities \eqref{eq:dualred}, \eqref{eq:wedge}
+and \eqref{eq:slack} give \eqref{eq:testcost}. Equality forces
+$t=x=y=z_1=z_2=z_3=z_4=0$. Then $E=D_0$. Equality in the
+two-dimensional trace bound requires $A'B'=(\det D_0)I$, by
+the arithmetic-geometric mean and positivity. This gives
+$N D_0 N=D_0$, so $N=I$ by uniqueness of the positive square root
+of $D_0^2$. Conversely \eqref{eq:seprigid} gives equality directly.
+\end{proof}
+
+If the squared scalar factors removed from a successful leaf have
+product $\theta$, the actual success probability is $\theta/2$
+and the trace cost is at least $K\theta$. The sum of costs is at
+most one by completeness, hence $\sSE\le1/(2K)$. Almost every
+nonzero success of any exact maximizer must obey
+\eqref{eq:seprigid} when the bound is attained. Since $a_*<.99$
+and $b_*>.03$, this differs from the necessary local form in
+Theorem~\ref{thm:phase}.
+
+The test also bounds limits of separable successes with vanishing
+conditional error. Take the compact weak limit of normalized
+Kraus maps and their masses as in Section~\ref{sec:price}.
+The trace cost is nonnegative and continuous on the whole
+normalized space and the limiting outputs with nonzero weight are
+exact. Integration gives the identical upper bound.
+
+Finally the upper bound and equality conditions persist beyond
+both endpoints. Along the analytic branch the coefficients of
+\eqref{eq:polsep} are continuous and the lower-order terms still
+vanish identically. Their remaining changes cost at most the sum
+of absolute coefficient changes times $Q_0$. The strict margin in
+\eqref{eq:slack} can therefore be reduced slightly to cover a
+neighbourhood. The auxiliary positive definiteness and derivative
+conditions are all strict.

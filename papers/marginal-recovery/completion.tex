@@ -1,0 +1,101 @@
+\section{A separable completion at the rank bound}\label{sec:complete}
+We prove attainability in Theorem~\ref{th:sep}. Assume $L\le n$.
+Use the unit vector $g=L^{-1/2}\sum_{a=1}^L\ket{a,a}$ on $EA$.
+For each $k$-set $K$, put $j=|[L]\setminus K|$. For $j>0$ set
+\[
+ v_K=\frac1{\sqrt j}\sum_{a\in[L]\setminus K}
+                     (c_a\ket K)\otimes\ket a_B .
+\]
+These are orthonormal on $DB$, since the mode and the output set
+recover $K$. We have $T_g\ket K=\sqrt{j/(hL^2)}v_K$ for $j>0$ and
+zero otherwise. Use the receiver effect in the first seed
+\begin{equation}\label{eq:inverse}
+ B'=\frac{\gamma}{r}\sum_{K:\ j>0}\frac1j\proj{v_K},
+ \qquad
+ T_g^\dagger B'T_g=\frac{\gamma}{r h L^2}\Pi ,
+\end{equation}
+where $\Pi$ is the rank-$r$ projector onto these input sets.
+The product effect absorbs its scale into the final measurement.
+We will add three more kinds of seeds to give an exact completion.
+
+Let $j$ have the distribution in Proposition~\ref{prop:fwd} and put
+\[
+ t=\Tr B'=\gamma\,\E[1/j\mid j>0],\qquad
+ u=\frac{(L+1)t-\gamma}{L}.
+\]
+The four coordinates of \eqref{eq:four} for this first seed are
+$(t,u,t,\gamma)$. For the second coordinate, contracting $hP$ on
+the sender with the reduced density of $g$ yields
+$L^{-1}\sum_{a\le L}c_a c_a^\dagger$ on $D$.
+This counts the fraction of the first $L$ modes occupied on output.
+Each $v_K$ has $L-j+1$ such modes. The third coordinate follows
+from the uniform marginal on $A$, and the fourth from
+\eqref{eq:inverse}.
+
+The missing coordinates can be supplied by product basis states.
+For $\ket i_E\ket a_A\ket T_D\ket b_B$, $|T|=k+1$, its four
+coordinates are
+\[
+       (1,\ \one_{\{i\in T\}},\ L\one_{\{a=b\}},\
+                     L\one_{\{i\in T,\ a=b\}}).
+\]
+Choose a single state for each required row of the table, with the
+indicated coefficient. All three types have zero overlap with
+the joint code space.
+\begin{center}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Mode & Auxiliary labels & Coordinates & Coefficient\\
+\midrule
+$i\notin T$ & $a=b$    & $(1,0,L,0)$ & $x=(1-t)/L$\\
+$i\in T$    & $a\ne b$ & $(1,1,0,0)$ & $y=\gamma-u$\\
+$i\notin T$ & $a\ne b$ & $(1,0,0,0)$ & $z=1-t-x-y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Zero rows are omitted. For $h=1$ we have $t=\gamma=1$ and all
+three coefficients vanish. At $L=1$ we have $t=\gamma$ and
+$y=z=0$. Thus no unavailable type is required.
+
+For nonnegativity, $t\le\gamma\le1$ gives $x,y\ge0$, since
+$y=(L+1)(\gamma-t)/L$. We need
+$2(1-t)\le(L+1)(1-\gamma)$ for $z\ge0$.
+When $h\ge2$,
+\begin{align*}
+ \gamma-t
+ &=\gamma\,\E[(j-1)/j\mid j>0]\\
+ &\le\frac\gamma2\,\E[j-1\mid j>0]
+ \le\frac\gamma2\,\frac{\E j(j-1)}{\E j}
+ =\frac\gamma2\,\frac{(L-1)(h-1)}{n-1}\\
+ &\le\frac{L-1}{2}(1-\gamma).
+\end{align*}
+The first inequality uses $j\ge2$ when the numerator is nonzero.
+The second follows from nonnegative variance conditional on $j>0$.
+The factorial moments count ordered marked pairs in the vacancy set,
+and $\gamma\le(n-1)/n$ for this last step. This proves nonnegativity.
+
+The four coordinates now add to the required ones. Apply the
+averaging of Section~\ref{sec:average}, multiply by $N$ and follow
+each receiver effect by polar correction. The last three types never
+occur on the code. For the first type the corrected logical Kraus
+density is $\sqrt{d/r}$ times a unitary conjugate of $\Pi$, since
+$N\gamma/(hL^2)=d$. The mean of the conjugates is $(r/d)I$:
+diagonal phases kill off-diagonal entries and permutations equalize
+the diagonal. Thus its mean Kraus operator is $\sqrt{r/d}\,I$.
+Subtracting this mean Kraus operator from each Kraus density
+leaves a completely positive map of trace weight $1-r/d$, by
+the centering argument in Section~\ref{sec:decoder}. Hence the
+channel has identity weight $r/d$ and all three scores attain
+\eqref{eq:rank}. This proves Theorem~\ref{th:sep}, using forward
+reduction to rank $n$ if $L>n$.
+
+\deephead{A consequence for a marginal bound}
+For a maximally mixed logical input the receiver density is
+$I_m/m$, with $d/m=(k+1)/h$. Given $s>0$, take
+$h=\lceil(n+1)/(1+s)\rceil$ for sufficiently large $n$.
+Then $d/m\le s$. At fixed $L$ the separable error tends to
+$(s/(1+s))^L$ by \eqref{eq:exact}. In particular this gives a
+necessary obstruction for any uniform guarantee over isometries
+whose receiver density is at most $(s/d)I$ on uniform input.
+No matching universal lower fidelity for separable decoding is
+asserted at $L>1$.

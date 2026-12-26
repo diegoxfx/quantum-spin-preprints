@@ -1,0 +1,106 @@
+\input{header}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\om}{\omega}
+\newcommand{\AD}{\mathcal A}
+\newcommand{\deco}{\mathcal D}
+\newcommand{\UD}{\mathcal U}
+\newcommand{\trn}{\mathsf T}
+\newcommand{\op}{\mathrm{op}}
+\begin{abstract}
+Consider a fixed recursive erasure protocol for one qutrit. The
+sender encodes into three shares, sends the first two in order,
+and recursively encodes the third if only the first arrives.
+Holding all earlier shares would require unbounded receiver storage
+on some histories. We give an exact online decoder with just two
+persistent qutrits and a nine-valued classical correction, besides
+control flags. The transmitted shares, loss pattern and completion
+time are unchanged. Two persistent qutrits are necessary for this
+encoder and schedule, even with free classical memory, also for a
+qubit embedded in the qutrit. The proof reduces an intermediate
+recovery problem to two mutually unbiased bases in dimension nine.
+With one persistent qutrit the sharp squared entanglement fidelity
+at that cut is $(1+\sqrt{1-8\pi(1-\pi)/3})/2$ for branch prior
+$\pi$, for a full qutrit input and ideal subsequent delivery of the
+required share. We give an odd-dimensional extension, characterize
+when the dimension bound is tight and calculate exact finite
+deadline probabilities. We do not optimize over different encoders,
+teleportation or networks.
+\end{abstract}
+
+\section{Which resource is being retransmitted?}
+Yu, Lai and Zhou propose a recursive retransmission procedure using
+a three-share code \cite{YLZ}. Zhao and Qiao describe a related
+procedure in TAG-QTP and count the growing list of shares kept by
+the receiver \cite{ZQ}. We ask whether all those shares have to
+remain coherent. The three-state chain for the delivery time and
+the four types of receiver status in \cite[PDF pp.~6--7]{YLZ}
+track classical events. They do not specify the dimension of
+the quantum system retained between transmissions.
+We study just one transfer at a time. No share
+is copied and no pre-existing entanglement is supplied.
+This question differs from retrying a request to distribute a Bell
+pair, as in QTCP of Bacciottini et al.\ \cite{Bac}, and from
+carrying classical metadata over UDP \cite{QDCP}.
+
+Take a qutrit in an arbitrary unknown state, possibly entangled
+with an inaccessible reference. With all indices modulo three, use
+the isometry of Cleve, Gottesman and Lo \cite{CGL}
+\begin{equation}\label{eq:qutrit}
+ W\ket s=3^{-1/2}\sum_x\ket x\ket{x+s}\ket{x-s}.
+\end{equation}
+The three factors are in order of use, up to a cyclic
+relabelling of \cite{YLZ}. A channel use either delivers the
+entire share exactly or loses it to an inaccessible environment.
+Erasure flags and acknowledgments are correct, with no undetected
+errors. Claims conditional on a pattern assume exogenous erasures.
+All other storage and operations are ideal. The schedule is as follows.
+\begin{enumerate}
+ \item Encode the current input and transmit the first share.
+ If it is lost, recover the input locally from the two remaining
+ shares and start this level again.
+ \item If the first arrived, send the second. If it arrives, finish.
+ Otherwise the third share becomes the input to the next level.
+\end{enumerate}
+When the second is sent the first is already at the receiver. A
+receiver may act between uses. The sender's encoding, transmissions
+and use of the erasure flags are fixed. The receiver has no other
+access to sender systems. One may carry a known unitary correction
+through the entire recursion and undo it at the end. Our construction
+needs no extra messages to the sender.
+
+\deephead{Memory convention}
+Count the maximum dimension of the receiver quantum register
+retained \emph{across} channel uses. A classical record is free.
+The newly arriving port and transient local workspace used within
+one step are separate from persistent storage. We explicitly give
+the peak number of data shares if the port is counted. This is
+a logical register count, independent of how a local device is
+implemented. The lower bound is for receiver processing of this
+particular code and schedule. Permitting different messages from
+the sender or a new source of entanglement changes the question.
+
+\begin{theorem}\label{th:memory}
+For \eqref{eq:qutrit}, every successful finite history can be
+decoded exactly with two persistent qutrits and two classical
+trits for the accumulated correction, besides the schedule state.
+Including a fresh incoming share requires at most three data
+qutrits at any time. For exact recovery on every successful
+history the persistent quantum dimension must be at least nine,
+even with unlimited classical memory. The lower bound still holds
+if the input is an arbitrary state in a fixed two-dimensional
+subspace of the qutrit.
+\end{theorem}
+
+If the first share arrives and the second is lost at each of the
+first two levels, the receiver can reduce its quantum data to a
+classical record after the second of these losses. Immediately
+\emph{before} learning the fate of the second share of level two,
+two coherent registers are essential for exactness in both cases.
+The timing of the memory bound is thus part of the assertion.
+
+\input{pair}
+\input{cost}
+\input{tight}
+\input{time}
+\input{refs}
+\end{document}

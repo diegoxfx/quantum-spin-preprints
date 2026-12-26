@@ -1,0 +1,70 @@
+\section{A finite protocol for every code}\label{sec:decoder}
+
+\deephead{Forward measurements}
+Since no message returns, the sender can finish its whole measurement
+before the receiver acts. Refine that measurement to rows on $E$
+and the sender's half of the resource, communicating the refinement.
+The entries of one row are a matrix $G=(G_{ai})$ of size $L$ by
+$\dim E$. We can use a measure over rows, with the row amplitudes
+satisfying
+\begin{equation}\label{eq:normal}
+               \int \ol{G_{ai}}G_{bj}\,\dd\mu(G)
+                    =\delta_{ab}\delta_{ij}.
+\end{equation}
+This is exactly measurement completeness. The map to the receiver
+before correction is
+\[
+   T_G=(\sqrt{D_w}\,G\otimes I_D)V,\qquad D_w=\diag(w_1,\ldots,w_L).
+\]
+In particular $\int T_G^\dagger T_G\,\dd\mu=I$. The best contribution
+to $F_{\rm e}$ from this row is $(\Tr |T_G|/d)^2$. To see this, for
+any decoder with Kraus operators $C_j$, maximize the modulus of
+$\sum_j v_j \Tr C_j T_G$ over unit vectors $v$. The corresponding
+combination of the $C_j$ is a contraction, giving the upper bound by
+trace norm duality. The adjoint of the polar partial isometry attains
+it. Complete the decoder arbitrarily on the complement of the range.
+Thus the corrected map has the positive Kraus operator $|T_G|$ for
+this row, even if it is singular.
+
+\deephead{A Gaussian measurement}
+Choose the entries of $G$ independently from the standard circular
+complex Gaussian of second moment one. Write $A_a=\sum_i G_{ai} V_i$
+and $Y_a=A_a^\dagger A_a$. Completeness holds by construction. Wick
+pairing of two conjugated and two unconjugated entries gives
+\[
+ \E Y_a=I,\qquad
+ \E Y_a^2=I+\sum_i V_i^\dagger \bcap(V) V_i\le (1+s)I .
+\]
+Indeed the two pairings either keep both original column products
+or place $\sum_i V_iV_i^\dagger$ between the outside factors.
+Applying Theorem~\ref{th:matrix} at $\alpha=1/2$ gives
+\begin{equation}\label{eq:K}
+ K:=\E |T_G|=\E\sqrt{\sum_a w_a Y_a}\ \ge\
+       \sqrt{\fc_s(w)}\,I .
+\end{equation}
+
+\deephead{Identity component}
+The average corrected channel with Kraus density $|T_G|$ contains
+the map $\rho\mapsto K\rho K^\dagger$ in completely positive order.
+Subtracting it leaves the average with Kraus density $|T_G|-K$.
+The receiver may follow by a channel with the contraction
+$\sqrt{\fc_s(w)}K^{-1}$ as one Kraus operator. This makes the
+identity component at least $\fc_s(w)$ by \eqref{eq:K}.
+The residual is completely positive and its trace on each density
+matrix is $1-\fc_s(w)$, so it can be normalized if nonzero. Half
+diamond error is at most $1-\fc_s(w)$ by convexity.
+
+\deephead{Finite implementation}
+For clarity, the Gaussian law itself need not be implemented.
+Normalize $G$ to the unit Frobenius sphere and absorb its squared
+norm into the measure for \eqref{eq:normal} and the Choi matrix of
+the polar-corrected channel. Both matrix integrands are homogeneous
+of degree two under positive scaling and continuous, since the
+positive square root is continuous. After normalization of the
+new measure (its total mass is $L\dim E$), the joint average lies
+in the convex hull of a compact set in finite real dimension. It is
+therefore a finite convex combination. Restore the total mass and
+absorb the resulting weights into the rows by square roots. The
+finite protocol has precisely the same corrected channel, so the
+same final postprocessing is available. This proves the lower bound
+of Theorem~\ref{th:main}.

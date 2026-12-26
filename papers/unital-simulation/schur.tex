@@ -1,0 +1,72 @@
+\section{Comparison with phase noise}\label{sec:schur}
+A Schur channel has a diagonal Kraus list, or equivalently multiplies
+each matrix entry by the corresponding entry of a correlation matrix.
+Its isometry sends $\ket a$ to $v_a\otimes\ket a$ for unit environment
+vectors $v_a\in\C^m$. In the following statement the simulator can
+still use \emph{all} channels of Kraus rank at most $L$.
+
+\begin{prop}[Schur targets]\label{prop:schur}
+For every positive integer $L$ the two worst errors restricted to
+Schur targets coincide and equal
+\begin{equation}\label{eq:schur}
+ 1-\gamma_L^2,\qquad
+ \gamma_L=\frac{\Gamma(L+1/2)}{\sqrt L\,\Gamma(L)}.
+\end{equation}
+\end{prop}
+This is the operational form here of the complex positive semidefinite
+rank-constrained Grothendieck constant in Friedland and Lim
+\cite{FL}. With the notation of their Eq.~(82) the error is $1-1/K$
+since the complex constant there is $K=\gamma_L^{-2}$. We give the argument to account explicitly for unrestricted
+simulator components and the error metric.
+
+\begin{proof}
+Draw a Gaussian matrix $G$ as in Lemma~\ref{lem:support} with $r=m$
+and take $w_a=Gv_a/\norm{Gv_a}$, defined almost surely. These vectors
+give a Schur channel of Kraus rank at most $L$. By unitary invariance,
+$\E G^\dagger w_a=\gamma_L v_a$, since the coefficient is
+$\E\norm{Gv_a}$ and $L\norm{Gv_a}^2$ is gamma distributed with shape
+$L$ and unit scale. For any coefficients $x_a$, Bessel's inequality
+for the columns of $G$ gives
+\[
+ \E\norm{\sum_a x_a w_a}^2\ge\gamma_L^2\norm{\sum_a x_a v_a}^2 .
+\]
+Thus the averaged correlation matrix dominates $\gamma_L^2$ times the
+target in positive order, including if both Gram matrices are transposed
+to convert conventions. This is CP domination of the Schur channels.
+
+For the lower bound fix $m>L$ and take increasingly fine finite
+uniform samples of unit vectors in $\C^m$ converging weakly to sphere
+measure. Such samples exist by discretizing the sphere and approximating
+weights by rational numbers. Symmetrize each sample under the signed
+permutation group. This preserves the limit and gives the exact
+identity $d^{-1}\sum_a v_av_a^\dagger=I_m/m$, for $d$ the sample
+size after symmetrization. The resulting $m$ diagonal Kraus matrices
+are orthogonal with equal squared norms $d/m$.
+The Choi support test in \eqref{eq:test}, which only used that
+orthogonality and equality of norms, bounds every simulator's pass
+probability by
+\[
+ m\max_{\substack{\sigma\ge0,\ \Tr\sigma=1\\\rank\sigma\le L}}
+       \left(\frac1d\sum_a\sqrt{v_a^\dagger\sigma v_a}\right)^2 .
+\]
+The empirical averages converge uniformly in $\sigma$ by joint
+continuity and compactness, using a finite net. The sphere average
+is symmetric concave in the first $L$ eigenvalues after rotation and
+padding. Its maximum therefore has eigenvalues $1/L$ repeated $L$
+times. For a uniform complex unit vector the mass in the first $L$
+coordinates has beta law with parameters $L,m-L$, by normalizing
+independent complex Gaussians. The limiting pass probability at this
+$m$ is at most
+\[
+ \frac mL\left(\frac{\Gamma(L+1/2)\Gamma(m)}
+                     {\Gamma(L)\Gamma(m+1/2)}\right)^2 .
+\]
+Let $m$ grow to obtain $\gamma_L^2$. This proves the required lower
+bound in half diamond distance and therefore for CP loss as well.
+\end{proof}
+
+By Stirling's expansion,
+$1-\gamma_L^2=1/(4L)-1/(32L^2)+O(L^{-3})$.
+Thus the worst unital error exceeds the worst Schur error by
+$1/(4L^2)+O(L^{-3})$ in both measures. Phase noise detects the
+leading order but misses the next term.

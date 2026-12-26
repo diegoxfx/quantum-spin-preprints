@@ -1,0 +1,60 @@
+\section{What the infimum means}
+The order of optimization in Theorem~\ref{th:main} matters in three ways.
+First, the decoder may depend on the entire encoding and on the
+Schmidt vector. Only its guarantee is expressed through $s$ and $w$.
+Second, the code dimension is unbounded across instances. For example,
+at a fixed logical dimension one may encounter easy instances with
+perfect fidelity above the universal guarantee. Third, in
+Theorem~\ref{th:rates} the infimum is taken anew at each $n$. The
+hard examples may grow very rapidly with the support of the auxiliary
+state. No conclusion about the gate count or a prescribed size of
+the receiver follows from the formula.
+
+The condition $\bcap(V)\le I$ by itself does not imply
+that a perfect decoder exists using feedback and no auxiliary pair.
+A rank obstruction persists on the exterior codes.
+
+\begin{prop}\label{prop:rank}
+For the code of Section~\ref{sec:sharp} with auxiliary Schmidt rank
+$L\le n$, every separable trace-preserving decoder has squared
+entanglement fidelity at most
+\[
+                1-\binom{n-L}{h}\bigg/\binom nh ,
+\]
+where a binomial coefficient is zero if its lower index exceeds its
+upper one. With no auxiliary entanglement, the optimum is exactly
+$h/n$ even for this class and for arbitrary rounds of local operations
+with classical communication, in each of the three criteria.
+\end{prop}
+\begin{proof}
+Take a product Kraus representation, absorbing the auxiliary resource
+only after this factorization, and refine the discarded sender output
+to rows. In each record the logical Kraus operator is $C_j T_{G_j}$,
+in the notation of Section~\ref{sec:decoder}, with a receiver factor
+$C_j$. There is no claim that these rows by themselves form a
+measurement. The singular-value calculation of
+Section~\ref{sec:sharp} bounds $\rank T_{G_j}$ by
+$r=\binom nh-\binom{n-L}h$: at least $\binom{n-L}h$ vacancy sets
+miss all occupied singular directions of the row. For
+$A_j=C_j T_{G_j}$, trace preservation gives
+\[
+       \sum_j|\Tr A_j/d|^2
+         \le\frac{r}{d}\sum_j \Tr(A_j^\dagger A_j)/d
+         =\frac rd ,
+\]
+by the trace norm versus Frobenius norm inequality. At $L=1$ this
+is $h/n$ and \eqref{eq:finite} attains it with forward messages.
+The bound is continuous and holds for limits as well.
+\end{proof}
+
+Taking the same sequence of codes as before, this proves that with
+no auxiliary pair the sharp marginal guarantee remains $1/(1+s)$
+even with unrestricted classical interaction or separable decoding.
+In particular $\bcap(V)\le I$ permits fidelity arbitrarily close to
+one half in these larger classes.
+
+The accompanying \texttt{check.py} verifies all rounded examples
+by integer enclosures, tests the scalar cancellation in
+\eqref{eq:cancel} and checks the exterior matrices and the operator
+comparison on finite data. The uniform conclusions follow from
+the proofs.

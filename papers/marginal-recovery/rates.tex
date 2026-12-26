@@ -1,0 +1,176 @@
+\section{Tensor powers of the auxiliary pair}\label{sec:rates}
+
+The single-code guarantee leads to an information-spectrum question.
+All logarithms in this section are to base two. Write $p$ for the
+strictly positive Schmidt probabilities on their support. We use
+$n$ copies of the auxiliary pair, allowing an arbitrary joint
+measurement on the sender's side. The code can be any one isometry
+satisfying \eqref{eq:cap} at the indicated $s$ for that $n$. There
+is no independent-copy assumption on the code itself.
+
+For a distribution $q$ on the support of $p$, let
+$H(q)=-\sum_i q_i\log q_i$,
+$C(q,p)=-\sum_i q_i\log p_i$ and $D(q\Vert p)=C(q,p)-H(q)$.
+Use $0\log0=0$.
+Let $H_\alpha(p)=\log(\sum_i p_i^\alpha)/(1-\alpha)$ for $\alpha\ne1$,
+with $H_1=H$. Put $[x]_+=\max(x,0)$.
+
+\begin{theorem}[Error and fidelity exponents]\label{th:rates}
+For $R\ge0$ put $f_n(R)=\fc_{2^{nR}}(p^{\otimes n})$. Then
+\begin{align}
+ E_-(R)&:=\lim_{n\to\infty}-\tfrac1n\log(1-f_n(R))\nonumber\\
+ &=\min_q\{D(q\Vert p)+[C(q,p)-R]_+\}
+   =\max_{0\le t\le1}t(H_{1+t}(p)-R),\label{eq:minus}\\
+ E_+(R)&:=\lim_{n\to\infty}-\tfrac1n\log f_n(R)\nonumber\\
+ &=\min_q\{D(q\Vert p)+[R-H(q)]_+\}
+   =\max_{0\le t\le1}t(R-H_{1/(1+t)}(p)).\label{eq:plus}
+\end{align}
+In particular $E_-(0)=H_2(p)$. The error tends to zero exponentially
+for $R<H(p)$ and the fidelity tends to zero exponentially for
+$R>H(p)$.
+\end{theorem}
+
+\begin{proof}
+We first obtain a finite bound on the loss. For a general vector
+$w$ let $a=1/(1+s)$, $c_i=w_i/a$, $U=\sum_i c_i B_i$ and
+$U_i=U-c_i B_i$. Since $\E U=1$,
+\[
+ \frac14 J\le 1-(\E\sqrt U)^2\le J,\qquad
+ J=\E\frac{(U-1)^2}{1+U}.
+\]
+Indeed $(\sqrt U-1)^2$ lies between half and all of
+$(U-1)^2/(1+U)$, and its expectation equals $2(1-\E\sqrt U)$.
+Apply the centered Bernoulli identity
+$\E[(B_i-a)g(B_i)]=a(1-a)(g(1)-g(0))$ conditionally to
+$(U-1)/(1+U)$. This gives
+\begin{align*}
+ J&= 2s\sum_i w_i^2\,\E
+       \frac1{(1+U_i)(1+U_i+c_i)},\\
+ \sum_i\frac{s w_i^2}{2+c_i}&\le J\le
+             2\sum_i\frac{s w_i^2}{1+c_i}.
+\end{align*}
+The lower bound uses convexity and decrease in $U_i$ and
+$\E U_i\le1$. Thus for $s\ge1$ the loss is bounded above and
+below by positive absolute multiples of
+$\sum_i w_i\min(1,s w_i)$, since $s w_i\le c_i\le2s w_i$.
+
+Group the words for $p^{\otimes n}$ by their empirical distribution
+$q$. Each word of this type has weight $2^{-nC(q,p)}$ and its type
+class has size $m_q=2^{nH(q)+O(\log(n+1))}$, uniformly for the fixed
+alphabet by the multinomial formula and Stirling's estimate.
+There are at most $(n+1)^{|\supp p|}$ types. Their contributions to
+the last sum have exponential rates
+$D(q\Vert p)+[C(q,p)-R]_+$. The polynomial number of summands,
+continuity, and density of the type grids give the first minimum.
+
+For the fidelity, write $U=\sum_q U_q'$ for the contributions of the
+types. Each $U_q'$ has distribution $2^{-nC(q,p)}N_q/a$ with
+$N_q\sim{\rm Bin}(m_q,a)$. For a binomial variable $N$ with mean
+$\mu>0$,
+\[
+    \frac{\mu}{\sqrt{1+\mu}}\le \E\sqrt N\le\min(\mu,\sqrt\mu).
+\]
+The lower bound follows from Jensen's inequality for $x^{-1/2}$
+under size bias, since $\E N^2/\mu\le1+\mu$. The upper bound uses
+integrality and concavity. Thus $(\E\sqrt{U_q'})^2$ lies between
+one half and all of $m_q 2^{-nC(q,p)}\min(1,m_q a)$.
+The square root of the whole sum is between the largest individual
+square root and their sum. Taking expectations gives the second
+minimum by the same type argument.
+
+Finally, replace the positive part by the maximum of $t$ times its
+argument over $0\le t\le1$. Interchanging minimum and maximum is
+valid by finite-dimensional convex minimax on compact convex sets:
+the functions are continuous, convex in $q$ and affine in $t$.
+For fixed $t$ the minimizers are proportional to $p_i^{1+t}$ and
+$p_i^{1/(1+t)}$, respectively, by subtracting the relative entropy
+to the respective normalized distributions. This proves the two
+maximum formulas. Strict positivity in the claimed regimes follows
+by taking small $t>0$.
+\end{proof}
+
+\begin{cor}[Spectral information]\label{cor:spec}
+The curve $E_-$ alone determines all positive Schmidt probabilities
+with their multiplicities. A resource has at least as large an error
+exponent at every rate and at most as large a fidelity-decay
+exponent at every rate as a second resource exactly when its R\'enyi
+entropies are at least as large at every order in $[1/2,2]$.
+\end{cor}
+\begin{proof}
+For $0<t\le1$,
+\begin{align}
+ tH_{1+t}(p)&=\inf_{R\ge0}(E_-(R)+tR),\nonumber\\
+ tH_{1/(1+t)}(p)&=\sup_{R\ge0}(tR-E_+(R)).\label{eq:invert}
+\end{align}
+One direction follows by fixing $t$ in the two maxima. For equality,
+use the minimizing tilted distribution at $t$ and take $R=C(q,p)$
+for the first formula or $R=H(q)$ for the second. At those rates
+the positive part is zero at $q$ and the chosen $t$ achieves the
+same value there. The comparison follows by continuity at one.
+The first formula determines $\sum_i p_i^z$ for $1<z<2$.
+Two finite spectra agreeing there give identical finite exponential
+sums by analyticity. Letting real $z$ tend to infinity recovers
+the largest probability by taking the $z$th root, and its multiplicity
+by dividing by its $z$th power. Subtract and repeat.
+This identification uses the exact curve. It provides no statistical
+stability guarantee for inversion from finitely many noisy values.
+\end{proof}
+
+The power sums $\sum_i p_i^\alpha$ for $1/2\le\alpha\le1$ in
+\eqref{eq:plus} belong to the bipartite asymptotic LOCC spectrum
+of Jensen and Vrana \cite{JV}. The powers above one in
+\eqref{eq:minus} occur here through a reliability criterion. They
+are not asserted to be additional points of that spectrum.
+
+\deephead{One copy can give the opposite comparison}
+Consider now $p=(32,9,9)/50$ and $q=(1/2,1/2)$. Since
+$\sum_i p_i^2=0.4744<1/2$, all of the orders in
+Corollary~\ref{cor:spec} favor $p$ by monotonicity of R\'enyi entropy
+(which follows from convexity of $\log\sum_i p_i^\alpha$).
+At $s=1/100$, direct substitution in \eqref{eq:answer} gives
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Number of auxiliary copies $j$ &
+$\fc_s(p^{\otimes j})$ & $\fc_s(q^{\otimes j})$\\
+\midrule
+1 & .99822124 & .99823670\\
+2 & .99931216 & .99928080\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are rounded to eight places. The two-point reversal
+also occurs for a common finite code at each of these two copy
+counts by the strict gaps and the common limiting sequence of
+Section~\ref{sec:sharp}. Here $s$ is fixed, whereas the exponent
+comparison uses $s=2^{nR}$.
+
+\subsection{The transition between the two regimes}
+Let $\Phi$ denote the standard normal distribution function.
+\begin{theorem}\label{th:window}
+Suppose $V_p=\Var_p(-\log p_i)>0$. If
+$\log(1+s_n)=nH(p)+z\sqrt{n V_p}+o(\sqrt n)$ for fixed $z$, then
+\[
+                  \fc_{s_n}(p^{\otimes n})\ \longrightarrow\ 1-\Phi(z).
+\]
+If $p$ is uniform of rank $d_0\ge2$ and $d_0^n/(1+s_n)\to\mu\in(0,\infty)$,
+then the limit is $(\E\sqrt{N/\mu})^2$ for $N\sim{\rm Poisson}(\mu)$.
+\end{theorem}
+\begin{proof}
+Set $a=1/(1+s_n)$ and use the Bernoulli sum $U$ in the preceding
+proof, now with weights $w_x$ of words $x$. Split the words at
+$w_x=a\,2^{\pm n^{1/4}}$. For the light group
+$w_x\le a\,2^{-n^{1/4}}$, the expectation of its contribution to
+$U$ tends to $1-\Phi(z)$ by the central limit theorem for
+$-\log w_x$. Its variance is at most $2^{-n^{1/4}}$ since
+$\sum w_x\le1$. Thus its expected square root tends to
+$\sqrt{1-\Phi(z)}$ by $\abs{\sqrt x-\sqrt y}\le\sqrt{|x-y|}$.
+The middle group has total weight tending to zero, so the expected
+square root of its contribution tends to zero by Jensen. For the
+heavy group $w_x\ge a\,2^{n^{1/4}}$, subadditivity bounds the
+expected square root by $\sum_{\rm heavy}\sqrt{a w_x}\le2^{-n^{1/4}/2}$.
+These estimates prove the first claim.
+For uniform $p$ the sum is a binomial count divided by its mean.
+The binomial law converges to the stated Poisson law and the square
+roots are uniformly integrable by their bounded second moments.
+\end{proof}

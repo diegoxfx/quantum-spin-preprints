@@ -1,0 +1,114 @@
+\section{Every equality point on the separating set}\label{sec:eq}
+We characterize the inputs admitting $2p=H$ in
+Lemma~\ref{lem:contact}. All statements use the frames
+witnessing \eqref{eq:contact}. For $|w|\le1$ let
+$\Delta(w)$ have $P=Q=I$ and $X=\diag(1,w)$.
+
+\begin{theorem}\label{th:eq}
+There is a PPT completion with $2p=H$ exactly in the following
+cases, up to cyclic rotation.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $E_i=\Delta(w_i)$ for all $i$, $|w_i|=1$ and
+$w_0w_1w_2=1$. Here $p=0$.
+\item $E_1=\Delta(w_1)$ and $E_2=\Delta(w_2)$.
+For a parameter $s>0$ write
+\[
+ D=1-187s/200,\qquad s\le2D,\qquad
+      (D-s)(1-|w_1w_2|^2)=0 .
+\]
+The remaining effect is
+\[
+ P_0=Q_0=\diag(2-D,D),\qquad
+ X_0=\diag(1-13s/200,(D-s)\ol{w_1w_2}).
+\]
+Here $p=s/2$.
+\end{enumerate}
+In each case a finite local tree realizes equality from the given
+input triple.
+\end{theorem}
+\begin{proof}
+First inspect strict terms of \eqref{eq:inp}, also checked by
+the script. At each site $a+b+c+d+4\mu=4$. For each of the
+five labels $a,b,c,d,\mu$ there is a strictly positive coefficient
+of that label times $|T|^2$, and a positive definite form in
+$(h_i,h_{i+1})$ times that label at $i$. Thus $t=h_i=0$
+for every $i$. The coefficients of $Ns_i s_j$, and of $Ns_i$
+times each of $a_j,b_j,c_j,d_j$ at either other site, are
+strictly positive. Hence at most one $s_i$ is positive, and
+if it is, the two other sites have $\mu_j=1$, so $P_j=Q_j=I$.
+In the low case there is even a positive term $N^2s_i$.
+The remaining reasoning uses both equality in the hit test
+and annihilation of the PPT remainder.
+
+On any site with $s_i=0$ one has $x_i=1$ and $G_1=H_1$ in the
+Gram representation. Thus $X_{12}=Q_{12}=0$ by contact.
+In the hit measure $s_i=0$ as well, since it is a positive
+evaluation and the remainder is positive. If all three $s_i$
+vanish, a contributing hit would have three first diagonal
+entries $+1$, which is impossible. Thus $p=H=0$. The $X_i$
+are lower triangular and $P_{11}=Q_{11}=1$, so $P_{22}+Q_{22}=2$
+at each site. By $H=0$ we have $\Rea\prod w_i=1$. Since
+$|w_i|\le\sqrt{P_{22}Q_{22}}\le1$, we obtain $P_{22}=Q_{22}=|w_i|=1$.
+Equality in Cauchy--Schwarz makes $G_2,H_2$ proportional,
+so $P_{12}$ also vanishes. This is (i).
+
+Now let $s=s_0>0$. The other sites are already of the indicated
+form $\Delta(w_j)$. By the hit equality condition all contributing
+unitaries are diagonal, with $U_0=\diag(-1,\zeta_0)$ and
+$U_j=\diag(1,\zeta_j)$ at $j=1,2$, where
+$\zeta_0=-\ol{\zeta_1\zeta_2}$.
+The untransposed positive definite blocks of $P_0$ in
+\eqref{eq:price} force the transformed remainder to annihilate
+every word containing $\mathrm r$, as well as
+$\mathrm{uuu}-\mathrm{vvv}$. Here $P_0$ in the price formula
+denotes the functional, distinct from the site's diagonal block.
+Indeed a positive definite coefficient matrix paired to zero
+with a positive compression forces the compression to vanish,
+and hence each tested vector is in the kernel.
+
+Taking the $\mathrm{rr}$ entry at site 0 in \eqref{eq:completion}
+gives
+\[
+       s E_1\otimes E_2
+          =2\int \gp(U_1)\otimes\gp(U_2)\,\dd\mu_{\rm hit}.
+\]
+Thus $p=s/2$, and under the normalized hit law
+$\E(\zeta_1\zeta_2)=w_1 w_2$. The row of $\mathrm r$ at the first
+site has no other entries on a hit. Taking the other three
+entries of the row and tracing the other sites gives
+$g_0=u_0=f_0=0$. Hence $P_{11,0}=Q_{11,0}=2-D$.
+Test the annihilated difference $\mathrm{uuu}-\mathrm{vvv}$
+against the row of first-block coordinates $(1,2,2)$ in the
+original basis, ignoring the common scaling of the difference.
+The hit terms vanish by diagonality. The input gives
+$p'_0-u_0w_1w_2=0$, so $p'_0=0$.
+
+For clarity, restrict all sites to the two second coordinates,
+one per flag. The zero vector for the remainder there is
+$\ket{000}-\ket{111}$. Its image under a hit product is twice
+the column corresponding to $\ket{000}$, since the three
+second phases have product $-1$. Reading rows $000,111,100$
+of this identity for the input minus hits gives
+\begin{align*}
+ P_{22,0}-w_0w_1w_2&=s,&
+ \ol{w_0w_1w_2}-Q_{22,0}&=-s,\\
+ \bar w_0-Q_{22,0}w_1w_2&=-s w_1w_2 .
+\end{align*}
+Thus $P_{22,0}=Q_{22,0}=D$, $w_0=(D-s)\ol{w_1w_2}$ and
+$(D-s)(1-|w_1w_2|^2)=0$. Positivity gives $s\le2D$ when
+$|w_1w_2|=1$, and it holds automatically when $s=D$.
+
+Conversely in (i) count nothing. In (ii) split sites 1 and 2
+independently into $\Delta(\zeta_j)$ with unit-modulus $\zeta_j$
+of mean $w_j$, using two points each if needed. Conditional on
+these choices set $\theta=\ol{\zeta_1\zeta_2}$. The relation
+on $D-s$ implies $w_0=(D-s)\theta$ almost surely. At site 0
+use the hit $\gp(\diag(-1,-\theta))$ with weight $p=s/2$.
+Subtracting its weighted effect leaves two positive blocks in
+the two data coordinates. The first is $2-D-p$ times the
+two by two all-ones matrix, and the second is
+$(D-p)\left(\begin{smallmatrix}1&\theta\\\bar\theta&1\end{smallmatrix}\right)$.
+Both are nonnegative. Normalize this remainder for the other
+outcome. The product of hit unitaries is $-I$ and substitution
+gives $H=s$, proving the claim.
+\end{proof}

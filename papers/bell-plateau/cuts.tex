@@ -1,0 +1,59 @@
+\section{What all seven bipartitions miss}\label{sec:cuts}
+The separation is relevant to a second task even if the
+laboratories only use local operations.
+
+\begin{cor}\label{cor:cuts}
+If $c_1,c_2\in\sco$ with $c_1<c_2$, neither state can be
+converted deterministically into the other by separable operations.
+For the conversion from $c_1$ to $c_2$ every bipartition, with
+the laboratories on each side allowed to act jointly, permits a
+deterministic conversion. In fact, with $K_j=K(k_j/\ell_j)$,
+\[
+ p_{\rm SEP}(\Theta_{c_1}\to\Theta_{c_2})\le K_2/K_1<1,\qquad
+ p_{\rm SEP}(\Theta_{c_2}\to\Theta_{c_1})\le
+                                  (2-c_2)/(2-c_1)<1 .
+\]
+These two upper bounds need not be sharp.
+\end{cor}
+\begin{proof}
+For the forward bound, follow a purported conversion by the
+optimal separable extraction on $\Theta_{c_2}$. The composition
+is separable, giving $p/(2K_2)\le1/(2K_1)$.
+
+For the bipartite comparison, tracing the two orthogonal halves at
+$D$ gives $\rho_{AC}=(Q\otimes P+P\otimes Q)/8$ and
+$\rho_{AB}=(2\ket M\bra M+P\otimes I)/8$, where $P=EE^\dagger$,
+$Q=MM^\dagger=YY^\dagger$ and $\ket M$ is the coefficient vector.
+The $AC$ density is fixed. In $\rho_{AB}$ a unitary on $B$
+can change the orthonormal frame $(f,h)$ without affecting
+$P\otimes I$. The same argument with $(g,z)$ applies to $CB$.
+Together with the one-site densities this fixes six spectra.
+On the remaining cut the Schmidt probabilities are
+$(2+c,2,2,2-c)/8$. Their source vector is the mixture of
+the target vector and its reversal with first weight
+$(1+c_1/c_2)/2$. For each permutation of weight $\pi$ use
+diagonal entries $\sqrt{\pi b_i/a_i}$ on $D$, with $a_i,b_i$
+the source and permuted target probabilities. This is complete
+by the mixture identity, and both sides correct the permutation.
+
+For the reverse bound discard the smallest Schmidt term of the
+source at the $D$ cut, leaving rank three. Each product success
+keeps this truncated vector of rank at most three, whereas the
+untruncated output has squared distance at least $p_j(2-c_1)/8$
+to rank three for a branch of probability $p_j$. Indeed projecting
+on a missing unit direction at $D$ already gives this lower bound.
+Thus each discarded component has output squared norm at least
+that amount. Sum by completeness, using its original squared norm
+$(2-c_2)/8$. This proof also works for refined continuous outcomes.
+\end{proof}
+
+In particular the family contains a continuum of pairwise
+incomparable states for deterministic four-party LOCC, although
+the optimal local probability of the specified Bell extraction
+is the same for all of them. The obstruction in the forward
+direction is exhibited by another four-party task.
+
+The exact interconversion probabilities for all finite ratios
+$\mq$ are derived separately in \cite{inter}. There the ratio
+itself indexes the state, and the target has the same local
+ranks as the input.

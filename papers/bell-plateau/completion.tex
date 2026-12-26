@@ -1,0 +1,133 @@
+\section{A separable completion at the spectral boundary}\label{sec:sep}
+\subsection{Nine successes and a singular residual}
+Use \eqref{eq:seprigid} with $U=U_0$, $H=I$. Set
+$a=l_0\omega_1$, $d_0=l_0\omega_2$, $l_0=103/100$,
+where $\omega_1,\omega_2$ range independently over cube roots
+of unity. Suppress the identity on $B$. Write $\mathcal E$ for
+the average of the nine normalized product effects on $A,C,D$.
+Give each successful product map a factor $1/\sqrt{9K}$.
+Their probability is $1/(2K)$ and their total effect is
+$\mathcal E/K$. We prove that $KI-\mathcal E$ is separable.
+
+Let $\mathcal T$ be the average of $X\mapsto V^\dagger X V$ over
+the nine product diagonal unitaries with diagonals
+\[
+ (\omega_1^{-1},1,1),\qquad(\omega_2^{-1},1,1),\qquad
+                                    (\omega_1,1,\omega_2,1).
+\]
+Applying $\mathcal T$ to the product effect at $\omega_1=\omega_2=1$
+gives $\mathcal E$. Exactly the entries between triples of equal
+weight $\omega(i,j,d)$ survive, since $-1,0,1$ are distinct
+modulo three. The central block of $KI-\mathcal E$ is therefore
+$KI_{12}-W^tW$ and has nullity exactly two.
+A positive correction proportional to the identity would change
+the probability. We instead construct the product terms in
+the correct face of the positive cone.
+
+\subsection{Coordinates and kernel constraints}
+For each real symmetric local factor label an entry by its unordered
+pair of indices. A product of three such factors is constant on each
+triple of unordered pairs. Discard keys with no surviving entry
+after the averaging. On the remaining supports, disjoint for
+different keys, one representative per key suffices to recover
+the full matrix. Enumerating all triples gives 116 keys. Call
+their entries the moment vector and write $\mathcal R(v)$ for
+the corresponding central $12\times12$ matrix.
+
+Let $q_*$ be the moment vector of $KI-\mathcal E$. For clarity
+about the coordinate change used in \texttt{continuous.py},
+write the unfiltered columns in the $(h,f)$ axes, so $h=(1,0)^t$,
+$f=(0,1)^t$, $z=(c,s)^t$, $g=(-s,c)^t$. They are
+\[
+ \big[(h-b_* f)/l_0,f,h\big],\quad
+ \big[(z+b_* g)/l_0,g,z\big],\quad
+ \big[l_0h,f+b_*h,l_0z,g-b_*z\big].
+\]
+Compute the Gram matrices of the first two with metric
+\[
+  \tfrac12(a_*+a_*^{-1})I+
+  \tfrac12(a_*-a_*^{-1})\mat c s s{-c}
+\]
+and of the third with the identity. This is the original
+$U_0^\dagger U_0$ expressed in the rotated axes. Products of
+the three Gram entries give the required moments of $\mathcal E$.
+
+Take $P=\{1,5\}$ in zero-based central indices and $J$ its
+complement. Put $R_*=\mathcal R(q_*)$. A verified nonsingular
+principal minor yields a kernel basis
+\[
+ V_{P,:}=I_2,\qquad V_{J,:}=-(R_*)_{J,J}^{-1}(R_*)_{J,P}.
+\]
+Indeed the remaining two rows of $R_*V=0$ follow from nullity
+two. For a moment vector $v$ define $Tv$ as the 24 entries of
+$\mathcal R(v)V$ with entry $(1,1)$ omitted, again starting at zero.
+We will only need that $Tq_*=0$ and that the proposed product
+columns belong to $\ker T$.
+
+\subsection{Corrected product vectors}
+The file \texttt{curves.txt} provides 120 groups of ten polynomials
+in $\vartheta$, three, three and four coordinates of proposed
+real vectors $x,y,w$. Each line lists the ascending coefficients
+of a degree-nine polynomial in units $10^{-11}$. Split
+$[-1,1]$ into 16 equal closed subintervals. For each group on
+each subinterval choose two coordinates of a single local factor.
+The two constraints
+\[
+                V^t (x\otimes y\otimes w)_{\rm central}=0
+\]
+are affine in the chosen pair, so one $2\times2$ solve corrects
+them exactly. The program chooses the pair with the largest
+absolute constant coefficient of the determinant enclosure and
+certifies invertibility on the full subinterval. Let $F$ collect
+as columns the 120 moment vectors of
+$\mathcal T(xx^t\otimes yy^t\otimes ww^t)$ after correction.
+Their central blocks annihilate $V$ by construction. Consequently
+$TF=0$ exactly.
+
+\subsection{Strictly positive weights}
+Set $H_*=[F,T^t]$ of size $116\times143$ and let $u_*$ have
+120 ones followed by 23 zeros. On each subinterval a fixed
+rational $143\times116$ matrix $L_*$ is constructed by approximate
+inversion at its midpoint. Verify the inequalities
+\begin{align*}
+ d&\ge\|I-H_*L_*\|_{\Fro},&
+ e&\ge\|q_*-H_*u_*\|_2,&
+ p&\ge\max_i\| (L_*)_{i,:}\|_2,\\
+ d+pe&<.9,& d&\le.780,& pe/(1-d)&\le.436.
+\end{align*}
+In particular $H_*L_*$ is invertible. The exact solution
+\[
+       u=u_*+L_*(H_*L_*)^{-1}(q_*-H_*u_*)
+\]
+satisfies $H_*u=q_*$ and $\|u-u_*\|_\infty\le pe/(1-d)$
+by the geometric series bound. Its first 120 entries are strictly
+positive. The contribution from the last 23 lies both in
+$\operatorname{ran}T^t$ and in $\ker T$, hence vanishes.
+The first 120 weights therefore give an exact decomposition.
+
+Here are the details of the enclosures. On each subinterval
+the predictions are restricted and truncated to degree ten
+in a local variable ranging from $-1$ to 1, with the discarded
+absolute coefficients added to the radius. We allow an extra
+$10^{-30}$ in each branch parameter, more than the error in
+Lemma~\ref{lem:branch}. All elimination pivots and correction
+determinants are bounded away from zero using \texttt{taylor.py}.
+The entries of $L_*$ are integers divided by $10^{24}$.
+The verifier bounds the defect by summing Frobenius norms
+of the signed matrix coefficients through degree three in
+$I-H_*L_*$. For the tail it uses the Frobenius norm of the
+entrywise absolute tail and remainder of $H_*$ multiplied by
+the entrywise absolute value of $L_*$. The residual is bounded
+after summing the first 120 columns. Square roots in norm
+estimates are rounded upward by integer arithmetic. The test
+$d+pe<.9$ suffices for strict positivity. The two smaller bounds
+are the largest reported upper bounds rounded up to thousandths.
+
+Dividing the product terms by $K$ and expanding the phase average
+gives at most $120\cdot9$ product failure effects, with the
+identity on $B$ restored. Taking local square roots, or attaching
+fixed outputs to the rank-one factors, gives a complete instrument.
+This proves attainability. At the two endpoints the same
+nonsingular solves and strict weight inequalities persist by
+continuity, using the extended branch. Together with the local
+bound and Theorem~\ref{thm:dual} this proves Theorem~\ref{thm:main}.

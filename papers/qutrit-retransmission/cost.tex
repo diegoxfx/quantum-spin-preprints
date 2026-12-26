@@ -1,0 +1,134 @@
+\section{The price of storing the pair before the next flag}
+First consider one cut of the protocol for a full $d$-level input.
+The receiver applies a channel to $B$ before learning $\epsilon$,
+keeping a classical record and a quantum register of dimension at
+most $m$ in each record. It then gets $\epsilon$ and the one
+share $T$ intact, and may apply any decoding channel. Giving
+$T$ intact also in the plus branch can only help relative to
+having to deliver it recursively. All further processing of $T$
+alone, even over many later uses, can be simulated at the receiver
+once $T$ is given. Prior decoder actions on the first received
+share can be included in the compression of $B$ since they commute
+with all fixed sender operations.
+
+Let $N=d^2$. An input maximally entangled with a $d$-dimensional
+reference tests squared entanglement fidelity. Denote the best
+average of this score by $F_m(\pi)$, with $\Pr\{\epsilon=-1\}=\pi$
+independent of the quantum state. This is a conditional problem
+after reaching the two-share cut. It does not average over the
+probability of reaching that cut.
+
+\begin{theorem}\label{th:cost}
+For $1\le m\le N$,
+\begin{equation}\label{eq:bound}
+ F_m(\pi)\le
+ f_m(\pi):=\frac{1+\sqrt{(2\pi-1)^2+4\pi(1-\pi)m/N}}2 .
+\end{equation}
+Equality holds whenever $m$ divides $N$. For $d=3$ and
+$0<\pi<1$, equality holds exactly for $m=1,3,9$. The same values
+in these equality cases are optimal for the worst purified input
+with the branch probabilities fixed.
+\end{theorem}
+
+\subsection{Reduction to a delayed choice of basis}
+Trace out the last two registers in \eqref{eq:split}.
+Write $i=(h,k)$ and $\Phi=\proj{\Phi_d}$, the normalized maximally
+entangled projector. The state of $B$ and reference--$T$ is
+\[
+ \frac1N\sum_i\proj{b_i^\epsilon}\otimes\Phi_i^\epsilon,\qquad
+ \Phi_i^\epsilon=(I\otimes U_i^\epsilon)\Phi(I\otimes U_i^\epsilon)^\dagger .
+\]
+The $\Phi_i^\epsilon$ sum to the identity for each sign.
+Fix the classical record, the sign, and any trace-preserving
+decoder $\deco$ from memory and $T$ to the output. On a memory
+matrix $\eta$ define $D_i$ by
+\[
+ \Tr(D_i\eta)=
+ \Tr\!\left[\Phi\,(\mathrm{id}\otimes\deco)
+           (\Phi_i^\epsilon\otimes\eta)\right],
+\]
+with registers reordered as necessary. These are positive
+operators and $\sum_i D_i=I_m$ since
+$\Tr[\Phi(I_R\otimes\deco(I_T\otimes\eta))]
+   =\Tr\deco(I_T\otimes\eta)/d=\Tr\eta$.
+Consequently every decoder has exactly the score of a measurement
+guessing $i$ from the compressed register after the sign is
+revealed. Conversely, guess the label by any such measurement and
+invert the indicated unitary. The trace orthogonality gives
+fidelity one for a correct guess and zero for any wrong guess.
+The probability of a correct guess is independent of the logical
+input, and gives a lower bound on the fidelity for every purified
+input. The maximally entangled test attains that lower bound.
+This establishes the reduction to a task with post-measurement
+information as in \cite{BWW}. We include the dimension-dependent
+argument to treat approximate recovery.
+
+\subsection{An operator bound for arbitrary classical records}
+Refine the compression instrument into individual Kraus operators
+$K:\C^N\to\C^m$, allowing the receiver to use the refined label.
+For a nonzero $K$ put
+$\ket{\xi_K}=\sum_j\ket j\otimes K\ket j/\|K\|_{\rm F}$.
+The probability of the record is $\|K\|_{\rm F}^2/N$, the same
+for both signs. For the two conditional measurements
+$(D_i)$ and $(E_j)$ write
+\[
+ P=\sum_i\proj{\overline{b_i^-}}\otimes D_i,\qquad
+ Q=\sum_j\proj{\overline{b_j^+}}\otimes E_j .
+\]
+Here the overline is entrywise conjugation in the vectorization
+basis. The two conditional scores are the expectations of $P,Q$
+on $\xi_K$. We have $0\le P,Q\le I$ and
+\[
+ \|\sqrt P\sqrt Q\|_{\op}^2
+ \le\Tr(PQ)=\frac1N\sum_{ij}\Tr(D_i E_j)=\frac mN .
+\]
+The top eigenvalue of $\pi P+(1-\pi)Q$ is the squared norm of
+the column operator with entries $\sqrt{\pi P}$ and
+$\sqrt{(1-\pi)Q}$. Multiplying the column by its adjoint and
+bounding the diagonal and off-diagonal blocks gives the upper
+bound
+\[
+ \lambda_{\max}
+ \begin{pmatrix}
+ \pi&\sqrt{\pi(1-\pi)m/N}\\
+ \sqrt{\pi(1-\pi)m/N}&1-\pi
+ \end{pmatrix}=f_m(\pi).
+\]
+Average over records. The argument also works with integrals by
+refining Kraus densities. This proves \eqref{eq:bound}. In
+particular, if both completions must work exactly, $m\ge N$.
+The two completions can be chosen to have no further losses, so
+the bound applies to the original protocol.
+
+\subsection{A qubit embedded in the ternary code}
+The full-qutrit fidelity argument cannot simply be applied to a
+two-dimensional input. Let $J:\C^2\to\C^3$ be the specified
+isometry. Fix a compression Kraus operator $K$ before the sign
+is known and downstream decoder Kraus operators $L_a$ after the
+sign is known. If recovery is exact for that sign, then for each
+$i,a$ the map
+\[
+     L_a\big(K\ket{b_i^\epsilon}\otimes U_i^\epsilon J\big)
+\]
+is scalar times the target isometry. Indeed the Choi matrix of
+the decoded channel has rank one and is the sum of the positive
+branch Choi matrices. Multiplying the maps for $i$ and $j$ as
+adjoint times map and summing over $a$ shows
+\[
+ \la b_i^\epsilon|K^\dagger K|b_j^\epsilon\ra\,
+ J^\dagger (U_i^\epsilon)^\dagger U_j^\epsilon J
+       \quad\text{is scalar on }\C^2 .
+\]
+For $i\ne j$ the relative unitary is a nonidentity qutrit
+shift-phase operator up to phase, with three distinct eigenvalues
+at the vertices of a triangle. This follows either from the shift
+action or by cubing and using its zero trace. It has no scalar
+two-dimensional compression. Such a scalar would have to lie
+on each of the three edges, because the two-dimensional range
+of $J$ intersects the span of each pair of eigenvectors.
+Hence $K^\dagger K$ is diagonal in each of the two bases.
+Mutual unbiasedness makes its diagonal constant, so every
+nonzero $K$ has rank nine. The argument holds almost everywhere
+for continuous records, since the required Choi support holds
+almost everywhere for both signs. This proves the remaining
+claim of Theorem~\ref{th:memory}.

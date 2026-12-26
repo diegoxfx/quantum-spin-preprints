@@ -34,21 +34,44 @@ def main():
     arg.add_argument("--all", action="store_true", help="hashes, Python and C++ (offline)")
     arg.add_argument("--paper", action="append", choices=sorted(p.name for p in PAPERS.iterdir() if p.is_dir()),
                      help="limit Python and C++ checks to this paper (repeatable)")
+    arg.add_argument("--jobs", type=int, default=4, help="workers for the complex triangular check")
     seed = arg.add_mutually_exclusive_group()
     seed.add_argument("--werner-data", type=Path, help="also check a local d3.json from arXiv:2611.34921v2")
     seed.add_argument("--werner-download", action="store_true", help="fetch d3.json from arXiv and check it")
     a = arg.parse_args()
     if not (a.all or a.hashes or a.python or a.cpp or a.werner_data or a.werner_download):
         arg.error("choose at least one check")
-    if not __debug__:
+    if a.jobs < 1:
+        arg.error("--jobs must be positive")
+    if not __debug__ or os.environ.get("PYTHONOPTIMIZE", "") not in ("", "0"):
         raise RuntimeError("Assertions are required. Run without -O or -OO.")
     if a.all or a.hashes:
         manifest()
     env = dict(os.environ, PYTHONUTF8="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
     py = [sys.executable, "-s", "-B"]
     counts = {".py": 0, ".cpp": 0}
-    for path in sorted(PAPERS.rglob("*")):
+    # The two long proofs have Python drivers and C++ kernels. The other
+    # submodules under loc/ and sep/ are imported by the listed entry points.
+    plateau = PAPERS / "bell-plateau"
+    graphs = PAPERS / "unitary-graphs"
+    ordered = [plateau / file for file in (
+        "loc/robust.py", "sep/upper.py", "sep/continuous.py", "sep/table.py",
+        "threshold/strict.py", "threshold/fixed.py", "threshold/unrestricted.py",
+        "loc/verify.cpp")]
+    paths = [p for p in PAPERS.rglob("*") if plateau not in p.parents]
+    for path in sorted(paths) + ordered:
         if a.paper and path.relative_to(PAPERS).parts[0] not in a.paper:
+            continue
+        if path == graphs / "check_boxes.py":
+            continue  # Invoked below with the temporary executable.
+        if path == plateau / "loc" / "verify.cpp":
+            if a.cpp or a.all:
+                print("Checking", path.relative_to(ROOT), flush=True)
+                cc = (["--zig", "--cxx", env["ZIG"]] if env.get("ZIG")
+                      else ["--cxx", env.get("CXX", "c++")])
+                run(py + ["loc/check.py"] + cc, plateau, env)
+                counts[".cpp"] += 1
+                counts[".py"] += 1
             continue
         paired = path.parent == PAPERS / "antisymmetric-pair"
         if paired and path.name == "verify.py":
@@ -68,12 +91,17 @@ def main():
                     cc += ["-shared"]
                     if os.name != "nt":
                         cc += ["-fPIC"]
+                if path == graphs / "asym.cpp":
+                    cc += ["-fno-math-errno"]
                 run(cc + ["-std=c++17", "-O3", "-ffp-contract=off", "-fno-exceptions",
                           str(path), "-o", str(exe)], tmp, env)
                 if paired:
                     driver = Path(tmp) / "verify.py"
                     shutil.copyfile(path.with_name("verify.py"), driver)
                     run(py + [str(driver), str(path.with_name("a8.txt"))], tmp, env)
+                    counts[".py"] += 1
+                elif path == graphs / "asym.cpp":
+                    run(py + ["check_boxes.py", str(exe), str(a.jobs)], graphs, env)
                     counts[".py"] += 1
                 else:
                     run([str(exe)], tmp, env)

@@ -1,0 +1,105 @@
+\section{Two positive linear tests}\label{sec:positive}
+We now prove the contact bound. Write $\sum_{\rm cyc}$ for an
+unnormalized sum over $(i,j,k)=(0,1,2),(1,2,0),(2,0,1)$.
+At the specified input in the contact frame let
+\[
+ \mu_i=\min(\lambda_{\min}(P_i),\lambda_{\min}(Q_i)).
+\]
+Select \texttt{low.json} if $\sum\mu_i\le27/20$ and
+\texttt{high.json} if $\sum\mu_i\ge27/20$. Either works at equality.
+Fix these choices for the entire completion. In one of the two
+diagonal blocks choose evaluation along a unit vector realizing
+$\mu_i$ and denote this positive linear functional by $\Lambda_i$.
+It equals one on every graph. All coefficients in a file are
+integers to be divided by the positive field \texttt{den}.
+The finite specification below uses \texttt{check\_root.py}
+and the included exact routines in \texttt{check\_graphs.py},
+used also in Section~\ref{sec:prices}. Run \texttt{python -B check\_root.py}
+with Python 3.10 or later, without optimization. Only the
+standard library is needed.
+
+\subsection{The part nonnegative on PPT inputs}
+For each local column $(G_1,G_2,H_1,H_2)^t$ apply the real
+change of coordinates
+\[
+       (\mathrm t,\mathrm r,\mathrm u,\mathrm v)^t
+          =(H_1+G_1,H_1-G_1,G_2,H_2)^t/\sqrt2.
+\]
+Let $M$ denote the corresponding congruence of the effect.
+Thus $M_{\mathrm{rr}}=s$. With signs $\sigma_i=\pm1$ use
+$M^{(+)}=M$, $M^{(-)}=M^t$.
+Construct $P_0$ as the sum of the following expressions
+over the blocks specified below,
+\[
+ \sum_{a,b} B_{ab} w_a^\dagger
+     \left(\bigotimes_i M_i^{(\sigma_i)}\right)w_b .
+\]
+Here $B$ is real symmetric positive definite. Each $w$ denotes a
+coordinate word in the three factors, or a difference of two such
+words. The real congruence commutes with transpose, so the expression
+is nonnegative on a PPT remainder by linear extension.
+
+Take the signs $(+,\pm,\pm)$ in lexicographic order with minus
+before plus in the two free positions. At each sign pattern list
+the three-letter words in alphabet order $\mathrm{t,r,u,v}$
+containing at least one $\mathrm r$. Append the difference between
+the word with $\mathrm u$ at positive positions and $\mathrm v$
+at negative ones and its complement. Group by character in order
+of first occurrence. A letter $\mathrm u$ at $i$ contributes
+$\sigma_i$ to character coordinate $i$, and $\mathrm v$ contributes
+$\sigma_i$ to coordinate $i+1$. Other letters contribute zero.
+The two words in the difference have equal character.
+Use the entries of \texttt{ppt} as the upper triangles by columns
+of the 53 matrices $B$ in order, a total of 440 entries.
+The checker confirms the common characters and positive definiteness
+by exact elimination. Pairing conjugate terms, the evaluation of
+$2P_0$ uses twice the stored diagonal and four times the stored
+off-diagonal coefficients, taking real parts and dividing by the
+common denominator.
+
+Let $\mix$ average over the three cyclic rotations of arguments.
+With the two nonnegative entries of \texttt{projection} denoted
+by $\kappa_1,\kappa_2$ after scaling, define
+\begin{equation}\label{eq:price}
+ P_*=\mix P_0+\tfrac12\sum_{\rm cyc}
+    (\kappa_1 s_i\Lambda_j\Lambda_k+\kappa_2s_i s_j\Lambda_k).
+\end{equation}
+The second term uses products of positive linear functionals,
+so $P_*$ remains nonnegative on PPT remainders.
+Taking both arrays and all frames, block choices and unit vectors
+for the $\Lambda_i$ gives a compact family.
+
+\subsection{What each hit pays}
+Independent phase changes on the second frame columns act on the
+words by the characters above, up to a common sign convention.
+They leave $P_0$ invariant, as well as $s_i$ and the evaluations
+$\Lambda_i=1$ on a hit. Since $\prod_i\det U_i=1$, these changes
+can reduce every hit to special unitaries. Write the first two
+in the form
+$\left(\begin{smallmatrix}z&w\\-\bar w&\bar z\end{smallmatrix}\right)$,
+using their four real coordinates as unit quaternions $x,y$,
+with the real and imaginary parts of $z$ first.
+Take $U_2=-(U_0U_1)^\dagger$. Prepend a one to each quaternion,
+obtaining $\hat x,\hat y$ indexed from 0 to 4. Let $q$ have first
+entry $(1-\hat x_1)(1-\hat y_1)/2$ followed by the 21 products
+$\hat x_i\hat y_j$ with $i\ge2$ or $j\ge2$ in lexicographic order.
+The verified hit identity is
+\[
+ P_0+\tfrac12\sum_{\rm cyc}(\kappa_1\alpha_i+\kappa_2\alpha_i\alpha_j)
+               =2+q^t Z q,\qquad \alpha_i=1-\Rea(U_i)_{11}.
+\]
+The file field \texttt{Z} is the upper triangle by columns of
+the positive definite matrix $Z$ of order 22. Both sides have
+degree at most two separately in each quaternion. On the unit
+sphere the eight points $\pm e_i$ determine the linear terms and
+the sums of the constant with each pure square coefficient.
+The six points $(3e_i+4e_j)/5$ for $i<j$ determine all mixed
+coefficients. Checking the $14^2$ pairs gives an exact identity.
+As $\alpha_i=s_i$ on a hit, cyclic averaging gives $P_*\ge2$.
+
+Equality implies $q=0$ in every rotation in special-unitary
+coordinates. Thus each of the three special unitaries is $I$
+or $-I$ and no two are $-I$. By the product condition exactly one
+is $-I$. Returning to the original frames, every such hit is
+diagonal, with first diagonal entries two $+1$ and one $-1$.
+The second diagonal entries have modulus one and product $-1$.

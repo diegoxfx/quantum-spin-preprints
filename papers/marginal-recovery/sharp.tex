@@ -1,0 +1,159 @@
+\section{An exact formula in finite particle sectors}\label{sec:sharp}
+
+Take $n$ orthogonal modes and let $c_i$ be left exterior
+multiplication by the $i$th basis vector from $\bigwedge^k\C^n$
+to $\bigwedge^{k+1}\C^n$, for $0\le k<n$. The wedge bases are
+orthonormal. Put
+\[
+ h=n-k,\qquad d=\binom nk,\qquad
+ V_i=c_i/\sqrt h,\qquad
+ s_n=(k+1)/h .
+\]
+Each input basis state has $h$ vacancies and each output basis state
+has $k+1$ particles. Hence $V$ is an isometry and $\bcap(V)=s_n I$.
+No superselection restriction on the laboratories is imposed.
+
+For any Schmidt vector $w$, let $w^{[n]}$ be the least concentrated
+probability vector of length $n$ that majorizes $w$. Use decreasing
+order and pad shorter vectors with zeros in all comparisons. A vector
+majorizes another if each of its initial partial sums is at least
+as large. To compute $w^{[n]}$, keep the first $j$ weights and make
+the last $n-j$ equal to $r=(1-\sum_{i\le j}w_i)/(n-j)$, stopping at
+the first $0\le j<n$ for which $w_{j+1}\le r$. Such a $j$ exists
+at the latest at $n-1$. Each removed leading weight was larger than
+the preceding average, so the remaining average decreased. The
+result thus majorizes $w$. Conversely the partial sums of every
+decreasing vector of length $n$ majorizing $w$ are at least those
+of $w^{[n]}$ up to $j$, and thereafter lie above the chord from
+$j$ to $n$ by concavity. This proves the least-concentrated property.
+For $L\le n$ the operation just pads $w$.
+
+\begin{theorem}\label{th:finite}
+Let $S$ be a uniform $h$-element subset of $[n]$. For every resource
+and all three criteria the exact value on this code is
+\begin{equation}\label{eq:finite}
+             \left(\E_S\sqrt{\frac{n}{h}\sum_{i\in S} w^{[n]}_i}\right)^2 .
+\end{equation}
+It equals one exactly when $\max_i w_i\le1/n$ if $1\le k<n$.
+\end{theorem}
+\begin{proof}
+For any measurement row $G$ of Section~\ref{sec:decoder}, set
+$M=\sqrt{D_w}\,G$ and $H=M M^\dagger$.
+Let $\theta$ be the decreasing list of eigenvalues of $H$, omitting
+or appending zeros to have length $n$, possible since $\rank H\le n$.
+The singular values of $(M\otimes I)V$ depend only on $\theta$:
+left unitaries act on the receiver, and right unitaries on $M$
+mix the $c_i$ by input and output unitaries through
+$(\bigwedge^{k+1} U)c_i(\bigwedge^k U)^\dagger=\sum_j U_{ji}c_j$.
+We may take a rectangular diagonal $M$. The squared singular
+values are then $\sum_{i\in S}\theta_i/h$ as $S$ runs through the
+vacancy sets. The best entanglement fidelity contribution is
+\[
+ \mathcal F(\theta)=\frac1h\left(\E_S\sqrt{\sum_{i\in S}\theta_i}\right)^2.
+\]
+This is homogeneous, symmetric and concave. Expand the square with
+two independent subsets. Each term is the geometric mean of two
+nonnegative linear forms, hence concave.
+
+For use in both directions recall that a probability vector is
+majorized by another precisely when it is a convex combination of
+permutations of the latter. To see sufficiency of the partial sum
+conditions, test against any real vector. Sorting both vectors in
+the same order maximizes the pairing by exchanging inverted entries.
+Summation by parts with the decreasing test now gives an upper
+bound by the maximum over permutations of the majorizing vector.
+Convex separation proves membership. Necessity is immediate.
+In particular $\mathcal F$ cannot increase under a move to a
+majorizing vector.
+
+By \eqref{eq:normal}, $\int H\,\dd\mu=n D_w$. The decreasing vector
+$\bar\theta=n^{-1}\int\theta\,\dd\mu$ therefore majorizes $w$:
+on every initial coordinate subspace the trace of a positive matrix
+is bounded by the sum of its corresponding largest eigenvalues.
+Thus $\bar\theta$ majorizes $w^{[n]}$ as well. Concavity and
+homogeneity give
+$\int\mathcal F(\theta)\,\dd\mu\le n\mathcal F(\bar\theta)
+ \le n\mathcal F(w^{[n]})$,
+including continuous measurements by normalizing with $\Tr H$ and
+ignoring zero rows. This is the upper bound in \eqref{eq:finite}.
+
+For equality omit zero resource weights throughout. Let $v=w^{[n]}$,
+which has at most $L$ positive entries. Draw a permutation of its
+positive entries and any necessary zeros on the $L$ resource
+coordinates with mean $w$, possible by the preceding convex hull
+argument. Denote the result by $b$. In index order assign the positive entries to
+the first modes in an independent uniform permutation of $[n]$.
+Write $\pi$ for this injection and choose independent uniform
+signs $\varepsilon_a$.
+Use measurement rows
+\[
+ G_{ai}=\sqrt{n b_a/w_a}\,\varepsilon_a\one_{\{i=\pi(a)\}}
+ \quad\text{if } b_a>0,\qquad G_{ai}=0\quad\text{otherwise}.
+\]
+Averaging over signs, injections and then weights proves
+\eqref{eq:normal}. After polar correction the Kraus density is
+diagonal in the vacancy basis. Its expectation is a scalar matrix by
+permutation symmetry, with scalar the square root of
+\eqref{eq:finite}. As in Section~\ref{sec:decoder}, this gives the
+same weight of the identity channel, proving all three equalities.
+For $1\le h<n$, strict concavity of the square root requires all
+$h$-subset sums to be equal for perfect recovery. Exchanging one
+element shows $v$ must be uniform, precisely the stated condition.
+\end{proof}
+
+To complete Theorem~\ref{th:main}, take
+$h=\lceil(n+1)/(1+s)\rceil$, $k=n-h$ for sufficiently large $n$.
+Then $s_n\le s$ and $h/n\to1/(1+s)$. For the first $L$ coordinates
+the vacancy indicators converge jointly to independent Bernoulli
+variables of probability $1/(1+s)$. Indeed a designated pattern
+with $j$ vacancies has probability
+$(h)_j(n-h)_{L-j}/(n)_L$ in falling factorials.
+Equation~\eqref{eq:finite} tends to \eqref{eq:answer}.
+The infimum permits increasing dimensions. The sharpness argument
+does not require any fixed finite code to be worst.
+
+At $s=1$ we may take $n=2k+1$, in which case input and receiver have
+equal dimensions and $\bcap(V)=I$. Thus even over exactly unital
+receiver channels the worst recovery guarantee is $\fc_1(w)$.
+The sender has access to the environment here. This fact alone does
+not give a simulator for a target channel on an independent input.
+
+\subsection{Reversing the order by taking two copies}
+For $n=3,\ k=1$, both laboratories and the logical input are
+qutrits. Each of the three one-particle basis states goes to an
+equal-amplitude superposition over its two vacant modes, with the
+exterior signs. Consider the auxiliary pairs with probabilities
+\[
+                  p=(3/5,1/5,1/5),\qquad q=(1/2,1/2).
+\]
+One copy of $p$ outperforms a Bell pair. With two copies the order
+reverses for the very same code, even allowing arbitrary joint
+measurements of the auxiliary pairs and the code at the sender.
+Indeed in this case \eqref{eq:finite} is
+$(\sum_{i=1}^3\sqrt{1-w_i^{[3]}})^2/6$. Thus
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Auxiliary probabilities & $w^{[3]}$ & Optimal fidelity (rounded)\\
+\midrule
+$p$ & $(3,1,1)/5$ & $0.97712362$\\
+$q$ & $(1,1,0)/2$ & $0.97140452$\\
+$p^{\otimes 2}$ & $(9,8,8)/25$ & $0.99979793$\\
+$q^{\otimes 2}$ & $(1,1,1)/3$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, two copies of $p$ still have a weight $9/25>1/3$.
+The Bell resource has lower entropy per copy but smaller largest
+weight. This is a comparison per pair at the stated spectra, with
+different local resource dimensions and different entropies. It
+makes no claim of a reversal between resources related by a
+deterministic local conversion in one direction.
+
+The two comparison points can be arbitrarily far apart. For any integer $m\ge2$
+use $n=2^m$ and $k=1$. At a single copy the ordering is the same
+since the score is $(n-\sum_i(1-\sqrt{1-w_i}))^2/(n(n-1))$.
+Exactly $m$ Bell pairs suffice for perfection by the largest-weight
+criterion, whereas $m$ copies of $p$ still fail it. This statement
+compares the one-copy and $m$-copy endpoints without specifying
+the first crossing of the two curves.

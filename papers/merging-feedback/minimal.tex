@@ -1,0 +1,87 @@
+\begin{theorem}[Smallest laboratories for the maximal saving]\label{th:exact}
+For every $d\ge2$ there exists an encoding with
+\[
+ \dim E=d,\qquad \dim D=d+1,\qquad
+ k_{\rm bit}(V,1)=1,\qquad k_{\to}(V,1)=d .
+\]
+Both local dimensions are minimal for this separation, even if the
+perfect rank-one-resource benchmark may use a separable channel.
+The saving of $\log_2 d$ ebits is the maximum at reference dimension $d$.
+\end{theorem}
+\begin{proof}
+The sender bound and maximality follow from Corollary~\ref{cor:ceiling}.
+A receiver of dimension below $d$ cannot recover perfectly at $K=1$
+by the Schmidt rank bound across the receiver cut.
+Suppose $\dim D=d$ and a separable decoder is perfect. A limit suffices
+by closedness of separable channels in finite dimensions, which follows
+from compactness of normalized separable Choi matrices.
+Use product Kraus operators $\bra{e_j}\otimes C_j$, with
+$T_j=(\bra{e_j}\otimes I)V$. Taking the normalized receiver trace
+in completeness gives
+$\sum_j(\tau C_j^\dagger C_j)\proj{e_j}=I_E$. Thus
+\[
+ 1=\sum_j|\tau C_j T_j|^2
+   \le\sum_j(\tau C_j^\dagger C_j)(\tau T_j^\dagger T_j)=1 .
+\]
+All terms saturate Cauchy--Schwarz. Also $C_j T_j$ is scalar, since
+the decoded Choi state is pure and equal to the target. Hence for
+every $C_j\ne0$ either $T_j=0$ or $T_j$ is proportional to a unitary,
+using $T_j\propto C_j^\dagger$ in the nonzero case.
+The displayed sender effects meet Proposition~\ref{prop:oneway} at
+$L=1$. This rules out the separation at $\dim D=d$.
+
+For $d\ge3$ write $X\ket j=\ket{j+1\bmod d}$,
+$Z\ket j=\exp(2\pi i j/d)\ket j$, $U_0=Z$, $U_1=XZ$.
+Use $d-1$ common labels $r=1,\ldots,d-1$ and two separate labels
+$*_0,*_1$ at the receiver. Set
+\begin{equation}\label{eq:minimal}
+ V\ket\psi=\frac1{\sqrt d}\sum_{r=1}^{d-1} X^r\ket\psi_E\ket r_D
+      +\frac1{\sqrt{2d}}\sum_{b=0}^1 U_b\ket\psi_E\ket{*_b}_D .
+\end{equation}
+This is isometric. The receiver's two diagonal Kraus operators each
+multiply the common labels by $1/\sqrt2$, retain their own separate
+label and annihilate the other. Send the outcome $b$ and measure $E$
+in an eigenbasis of $U_b$. For each eigenvector $v$, the $d$ rows
+$\bra v X^r$ for $r=1,\ldots,d-1$ together with $\bra v U_b$ are an
+orthonormal basis. Indeed $U_bX=\exp(2\pi i/d)XU_b$, so the orbit
+under $X$ has distinct eigenvalues. Each conditional map is therefore
+a scaled isometry correctable at $D$ after the forward message.
+
+Let $\Pi(B)=d^{-1}\sum_{r=0}^{d-1}X^{-r}BX^r$ be the orthogonal
+projection onto the commutant of $X$ in Hilbert--Schmidt norm.
+To test scalar compression subtract the scalar part of $B$, since
+the compression preserves normalized traces and the identity.
+For a traceless $B$ in its kernel one must have
+\[
+ \tfrac12(U_0^\dagger B U_0+U_1^\dagger B U_1)=B-d\Pi(B).
+\]
+The left norm is at most $\norm B_2$ in Hilbert--Schmidt norm.
+The squared norm on the right is
+$\norm B_2^2+d(d-2)\norm{\Pi(B)}_2^2$. Therefore $\Pi(B)=0$
+and both conjugations must fix $B$ by equality in the norm bound.
+Commuting with $Z$ and $XZ$ forces $B$ scalar, hence zero.
+Every nonzero effect in a perfect forward protocol must have rank $d$.
+
+For $d=2$ use Pauli matrices $X,Y,Z$ and one qutrit at the receiver:
+\begin{equation}\label{eq:pauli}
+ V\ket\psi=\frac1{\sqrt3}\sum_{P=X,Y,Z} P\ket\psi_E\ket P_D .
+\end{equation}
+The receiver uses the positive square roots of
+$\diag(3/4,1/4,1/2)$ and $\diag(1/4,3/4,1/2)$ in that order of labels.
+For the first outcome the sender measures $X$ and for the second $Y$.
+The conditional Pauli weights are $(1/2,1/6,1/3)$ and
+$(1/6,1/2,1/3)$, respectively. Thus the measured Pauli has zero
+expectation for every logical input, so the two sender outcomes are
+equiprobable and each conditional map is a scalar times an isometry.
+The receiver can invert it. Without the backward message the
+compression of each traceless Pauli is $-1/3$ times itself. This
+again forces every nonzero exact effect to be full rank.
+\end{proof}
+
+\deephead{The same Pauli code in different bases}
+For \eqref{eq:pauli}, the marginal of the reference and sender is
+$(I-\proj{\Phi_2})/3$, the uniform mixture of the other three
+Bell states. A local basis change maps $\Phi_2$ to the singlet,
+so this marginal becomes the symmetric projector divided by three.
+Uniqueness of purification identifies this code, up to local bases,
+with the $d=2$ case of the cloner in \cite[Section~5]{QH}.

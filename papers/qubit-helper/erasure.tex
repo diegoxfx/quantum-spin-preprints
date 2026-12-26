@@ -1,0 +1,97 @@
+\subsection{One receiver measurement for success and timeout}
+\label{sec:timeout}
+Suppose there are $N$ preassigned slots for bits from $D$ to $E$,
+with arbitrary free forward messages. The erasure pattern is drawn externally
+before the protocol, independently of the input and private randomness.
+No action or transmitted bit can affect it. Both parties learn each
+flag after its slot and may adapt to the flags already revealed. Each slot takes a bit, including
+dummy bits. There is no additional signal from timing, silence or
+termination. Delivered bits are correct and storage is ideal.
+Write $q$ for the probability all slots are erased. For independent
+erasures of probability $\epsilon$, $q=\epsilon^N$ for $N\ge1$.
+
+\begin{theorem}\label{thm:timeout}
+For every isometric qubit encoding with a qubit helper, without
+additional shared entanglement, the optimal entanglement fidelity
+in this model is
+\[
+             F_N=(1-q)F_{\LO}+q F_{\to}.
+\]
+This holds even if the receiver must make its binary measurement
+before the erasure pattern is known and the same bit is repeated.
+The best worst-case squared fidelity on purified inputs is $F_N$
+and the least half diamond error is $1-F_N$.
+\end{theorem}
+\begin{proof}
+Condition on the entire independent pattern. If any bit survives
+the protocol is bounded by the unrestricted local optimum. If
+none survives, there is only forward communication. The issue is
+attaining both bounds with a common initial instrument.
+
+\deephead{Preserving a prescribed measurement}
+Fix any projective measurement of $E$ along a unit vector $n$.
+For a uniform-reference state $\beta\le I/2$, we claim that
+$\beta=\sum_{j=0}^1 p_j\beta_j$ with $\beta_j\in\hh$ and
+\begin{equation}\label{eq:keep}
+  (\beta_j)_g=\beta_g
+  \qquad\text{for both eigenvectors $g$ of $\sigma_n$.}
+\end{equation}
+Terms of zero weight may be dropped. If $\rank T\le2$ this
+already holds with one term. The continuation, complementation
+and mixing with $I/4$ used in Theorem~\ref{thm:binary} preserve
+the claim: the same affine transformation is applied to both
+terms and to their mean. They preserve the rank bound for the
+terms. Thus it suffices to consider the boundary case with an
+entangled kernel vector and $\rank T=3$. Use the Schmidt bases
+and the matrices $D_1,S$ in that proof, rotating $n$ accordingly.
+
+In those coordinates $S$ is positive definite. Choose a nonzero
+real symmetric $3$ by $3$ matrix $H$ with
+\[
+             H D_1^\pt n=0,\qquad
+             \Tr[(I-c^2 e_z e_z^\pt)H]=0,
+\]
+where $c$ is the kernel parameter of Section~3.1. There are at
+most four homogeneous constraints in six variables. The trace
+weight is positive definite, so $H$ is indefinite. Both ends of
+the interval $S+tH\succeq0$ are finite and singular, and the
+original $S$ is a convex combination of the two endpoints.
+Each endpoint has the required weighted trace. The explicit
+axis construction of Theorem~\ref{thm:binary} gives a physical
+state at each end with correlation rank at most two.
+Along the segment $T^\pt n=-S D_1^\pt n$ is fixed, as is
+$n^\pt b=-c n_z-c n^\pt T e_z$. Together with the uniform
+reference these fix both matrix elements in \eqref{eq:keep}.
+The state depends affinely on $S$, proving the claim.
+
+\deephead{A common instrument}
+Choose $n$ to attain the forward optimum in
+Proposition~\ref{prop:forward}. For $\rho\le I/2$, steer using
+the decomposition just constructed with $\beta=\rho$.
+For $\rho>0$ with $\rho\not\le I/2$, use instead the balanced
+$\beta$ of \eqref{eq:balanced}. Apply the claim and form the
+same summands $p_j(lW+u\tau_j)$ as in Section~4.3. Since
+$\tau_j=2\beta_j-W$, their partial elements on the fixed basis
+are $p_j$ times those of $\sigma=lW+u\tau$. This proportionality
+survives the inverse congruence on $R$.
+Consequently, in both cases the physical decomposition of
+$\rho$ has summands with elements $p_j\rho_g$. The mean
+concurrence after the fixed measurement is unchanged by this
+refinement, by homogeneity. On delivery the helper uses the
+conditional basis of Theorem~\ref{thm:conc}, attaining $F_{\LO}$.
+On timeout the helper uses the fixed basis, attaining $F_{\to}$.
+In either event a forward sign bit allows polar correction.
+
+For singular states take the uniform-reference approximants of
+Section~4.3. The common binary effects, three helper bases and
+conditional receiver corrections have a convergent subsequence
+in the same compact parametrization, with both scores continuous.
+Both target values are continuous by the spin-flip formulas.
+Finally, mixing the two corrected channels gives the channel
+guarantees by the identity-component argument of Section~4.3.
+\end{proof}
+
+In particular the maximum possible gain over forward recovery is
+$1-q$ times \eqref{eq:maximum}. The result concerns the classical
+return path. It does not assume retransmission of an unknown
+quantum state, and it does not treat unflagged bit flips.

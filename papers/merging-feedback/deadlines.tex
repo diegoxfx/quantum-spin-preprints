@@ -1,0 +1,162 @@
+\section{A deadline for the backward bit}\label{sec:deadline}
+With ideal storage and flagged losses alone, \cite[Theorem~4.6]{QH}
+settles the fixed-slot problem for any qubit message and qubit
+sender. Here the specific Pauli code allows us to include
+undetected flips, a cost for elapsed time and a budget on the
+expected number of attempts.
+
+A late signal can lose its value if the logical register deteriorates
+during the wait. For physical motivation, Stolk et al.\ \cite{Stolk}
+report a coherence loss while waiting for a herald and use the
+received signal to select a correction. We isolate a different,
+mathematically specified control problem. Their measured losses
+are not values of the parameter used below.
+
+Use the Pauli encoding~\eqref{eq:pauli} with $K=1$. In each of at
+most $M$ slots the sender $E$ can either stop or request an attempt
+from $D$. If requested, a transmitted bit is erased with probability
+$\delta$, independently of the state and all other attempts.
+Conditional on delivery it flips with probability $e\in[0,1/2]$.
+Both probabilities hold conditionally on every prior history
+and on either transmitted bit. There is a distinct erasure symbol. The first delivery ends the
+attempts. Forward communication is free, including notification of
+the result. Silence, timing and stopping by $D$ cannot encode
+backward information. The sender can use arbitrary local records
+to choose whether to continue after erasures. All trials return an
+output. There is no retransmission of unknown quantum data.
+
+Operations inside a trial have ideal memory. To separate the cost
+of elapsed time, after $j$ attempted slots a compulsory channel acts
+on the final logical output with no bypass,
+\[
+ \mathcal N_j(\gamma)=v^j\gamma+(1-v^j)\Tr(\gamma)I_2/2,\qquad
+ 0\le v\le1,\quad v^0=1 .
+\]
+The case $v=1$ has no waiting penalty. This effective noise model
+does not cover arbitrary intervening physical storage errors.
+For the entanglement-fidelity test alone an equivalent prescription
+is to depolarize the inaccessible reference by factor $v$ per slot.
+Those channels commute with every protocol step and their adjoints
+act identically on the Bell projector from either side.
+The cost is the expected number of attempted slots on a maximally
+entangled test. The achievable strategies below have the same
+cost for every input.
+
+\begin{theorem}\label{th:deadline}
+Write $a=f_*-1/4$, $b=F(e)-1/4$ with $F(e)$ from
+\eqref{eq:flip}. For $0\le m\le M$ put
+\begin{align}
+ C_m&=\sum_{j=1}^m\delta^{j-1},\\
+ Q_m&=\tfrac14+(1-\delta)\sum_{j=1}^m
+           \delta^{j-1}v^j b+(\delta v)^m a .\label{eq:slots}
+\end{align}
+For every expected slot budget the best squared entanglement
+fidelity is the largest ordinate of a point in the convex hull of
+$(C_m,Q_m)$ with abscissa at most that budget. This holds also
+for the worst purified input with a uniform expected slot budget.
+The minimum half diamond error of the averaged channel equals
+one minus the optimal fidelity.
+\end{theorem}
+
+\begin{proof}
+First fix a deadline $m$: try until the first delivery or exhaustion.
+At $m=0$ the forward protocol suffices. Otherwise, perform the
+symmetric receiver instrument of Corollary~\ref{cor:flip} once,
+retain its outcome $b'$ and resend the same classical bit until
+delivery or timeout. On delivery use the specified $X$ or $Y$
+measurement. On timeout measure $Z$. Indeed the parameters of
+that instrument have $t_{b'0}+t_{b'1}=2/3$. Thus the $Z$ parameter
+$1-t_{b'0}-t_{b'1}=1/3$ gives the optimal forward fidelity $f_*$
+after polar correction for each $b'$. Report the chosen basis
+and sign forward in every case. The averaged channel conditional
+on any arrival time, and that on timeout, are Pauli mixtures as
+in Theorem~\ref{th:noisy}. The additional depolarization is a
+Pauli mixture as well. Its completely depolarizing component has
+entanglement fidelity $1/4$. This proves achievability of every
+listed point and their mixtures, including the other two criteria
+by testing on a Bell pair and using convexity.
+
+For the converse run the decision process on a counterfactual
+transcript in which every requested bit is erased. This is a
+forward-only tree. For a sender history $h$ in this tree with
+cumulative effect $M_h$ on the original qubit, let
+$w_h=\Tr M_h/2$. Its probability on the maximally entangled test
+is $w_h$, because the Pauli encoding gives a uniform sender
+marginal, and all receiver operations on the erased path sum to
+a channel. Shared classical randomness may be fixed
+and averaged. Write $H$ for the random number of requests made
+on this path, with $0\le H\le M$.
+
+At a prefix requesting slot $j$, condition on arrival in that
+slot. The proof of Theorem~\ref{th:noisy} applies \emph{at this
+individual prefix}. Indeed after summing the refined rank-one
+effects only over $a$ at fixed $h$, the totals used there are
+$\sum_b p_b=w_h$ and $\sum_b S_{by}=w_h/3$. Dividing by $w_h$
+gives the identical optimization. The earlier receiver operations
+with erased messages can be grouped into the instrument chosen
+at that prefix. Hence the score contribution before multiplying
+by the arrival probability is at most $w_h F(e)$. At a stopping
+history without delivery the refined forward bound is $w_h f_*$
+since every rank-one sender effect gives this ratio. For either
+type, the completely depolarizing output component contributes
+$w_h/4$, by tracing its product with the Bell projector. This
+argument does not assume that the selected sender record has
+input-independent probability for other test states.
+
+The sum of $w_h$ over requesting histories at slot $j$ is
+$\Pr(H\ge j)$, and over stops after $j$ erasures is $\Pr(H=j)$.
+Multiplying by $\delta^{j-1}(1-\delta)$ for delivery and by
+$\delta^j$ for stopping without delivery gives an upper bound of
+$\E Q_H$ at cost $\E C_H$. This proves the convex hull claim.
+A maximally entangled test also bounds worst-input fidelity from
+above, and the ideal Bell projector lower bounds half diamond
+error by one minus the fidelity.
+\end{proof}
+
+\begin{cor}\label{cor:retry}
+For $0<\delta<1$, define the threshold
+\[
+ v_c=\frac{a}{(1-\delta)b+\delta a}.
+\]
+Without a tighter cost budget, if $v<v_c$ it is optimal to use
+no backward attempt. For $v>v_c$ it is optimal to allow the full
+deadline. At equality all fixed deadlines tie.
+\end{cor}
+\begin{proof}
+The increment $Q_{m+1}-Q_m$ equals
+$(\delta v)^m[v((1-\delta)b+\delta a)-a]$. When it is positive,
+the gain per additional expected slot is the bracket times $v^m$,
+which is nonincreasing. Thus in this regime a binding intermediate
+budget can be attained by mixing adjacent deadlines. For $v=1$
+the whole curve reduces to
+\[
+ Q_m=F(e)-\delta^m(F(e)-f_*).
+\]
+For $\delta=0$ only the first attempt matters, and for $\delta=1$
+the forward strategy is optimal, directly from \eqref{eq:slots}.
+\end{proof}
+
+For example $\delta=1/5$, $e=1/100$ give $v_c\simeq0.97057146$.
+At $v=1$, the first fixed deadline attaining $0.998$ is three,
+with an average of $1.24$ attempts. Randomizing between deadlines two and three
+attains precisely $0.998$ with the minimum average cost
+$(0.998-f_*)/[0.8(F(e)-f_*)]\simeq1.21587183$. The following
+values are rounded to eight decimal places.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$&$C_m$&$Q_m(1)$&$Q_m(.99)$&$Q_m(.97)$\\
+\midrule
+0 & 0    & .97140452 & .97140452 & .97140452\\
+1 & 1    & .99327811 & .98584533 & .97097977\\
+2 & 1.20 & .99765283 & .98870461 & .97089736\\
+3 & 1.24 & .99852777 & .98927074 & .97088138\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check in \texttt{binary.py} encloses these values with rational
+bounds. When $v=1$ and only the binary pass record is seen,
+independent fixed-deadline trials have the same endpoint comparison
+as Proposition~\ref{prop:samples} with $F(e)$ replaced by $Q_m$.
+If the referee observes the arrival times as well, a separate
+statistical analysis is required.

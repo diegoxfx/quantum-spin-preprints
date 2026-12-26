@@ -1,0 +1,84 @@
+\section{Separable recovery on the extremal codes}\label{sec:sepcode}
+Return to Section~\ref{sec:sharp} with $1\le k<n$, $h=n-k$,
+$d=\binom nk$, $m=\binom n{k+1}$, $E=\C^n$ and
+$D=\cH_{k+1}$, where $\cH_j=\bigwedge^j\C^n$.
+Write $V=h^{-1/2}\sum_i\ket i_E\otimes c_i$.
+With one copy of the
+encoding, supply auxiliary spaces $A,B$ in the state
+$\ket{\Phi_L}=L^{-1/2}\sum_{a=1}^L\ket{a,a}$, with $A$ at the
+sender. Denote the resulting isometry by $J=V\otimes\ket{\Phi_L}$,
+permuting factors as necessary. We charge the initial resource, with
+no catalyst, postselection, or further shared entanglement. The
+exterior powers specify the code. The local operations are those
+of ordinary finite-dimensional quantum information, without an
+additional particle superselection rule.
+
+The decoder should return a state of $\cH_k$ at the receiver.
+A separable decoder is a trace-preserving channel with product
+Kraus operators across $EA:DB$, the sender output being discarded.
+It includes any protocol by local operations and classical
+communication (LOCC) and limits of such channels. A product
+decomposition by itself does not give a distributed protocol.
+Forward communication allows only messages from sender to receiver.
+Use the three criteria of Section~\ref{sec:intro}, optimized now
+over the indicated class of channels.
+
+\begin{theorem}\label{th:sep}
+For every one of the three scores, the separable optimum is
+\begin{equation}\label{eq:exact}
+       F_\sep=1-\frac{\binom{n-L}{h}}{\binom nh}
+             =1-\frac{\binom{k}{L}}{\binom nL}
+             \qquad(1\le L\le n).
+\end{equation}
+An infeasible subset size has binomial coefficient zero. The optimum
+equals one precisely when $L\ge k+1$, also allowing $L>n$.
+For $L=1$ the unrestricted LOCC optimum is $h/n$.
+\end{theorem}
+
+\begin{prop}\label{prop:fwd}
+For $1\le L\le n$, let $j$ count the first $L$ modes in a uniformly
+random $h$-subset of $[n]$. The forward optimum for each score is
+\begin{equation}\label{eq:forward}
+            F_{\to}=\frac{n}{Lh}(\E\sqrt j)^2 .
+\end{equation}
+For $1<L<n$ and $h\ge2$ this is strictly smaller than $F_\sep$.
+The least rank for perfect forward recovery is $n$.
+\end{prop}
+
+The largest exact rank saving between these two classes on the
+family is therefore a factor $n/2$ at $k=1$. Section~\ref{sec:tri}
+also gives a physical advantage from interaction for $k=1,n=3$.
+At $L=2$ the separable decoder is perfect, but we have only a
+lower bound on the unrestricted LOCC fidelity.
+
+A rank estimate gives only the converse. The main issue is to
+obtain a complete separable instrument on the full input space,
+including the part orthogonal to the occupied code. Put
+\[
+ P=VV^\dagger,\qquad Q=\proj{\Phi_L},\qquad N=nmL^2,\qquad
+ T_g=(\bra g\otimes I)J ,
+\]
+where $g$ is a vector on $EA$. For $1\le L\le n$ let
+$r=d-\binom{n-L}h$. Proposition~\ref{prop:rank} gives
+\begin{equation}\label{eq:rank}
+                       F_{\eff}\le r/d.
+\end{equation}
+The proof in Sections~\ref{sec:average}--\ref{sec:complete}
+constructs a channel attaining this bound in all three criteria.
+
+\begin{proof}[Proof of Proposition~\ref{prop:fwd}]
+In \eqref{eq:finite} the first $L$ weights are $1/L$ and the
+remaining ones vanish. The sum over the vacancies is $j/L$,
+which gives \eqref{eq:forward}.
+
+Cauchy--Schwarz on the event $j>0$ gives
+$(\E\sqrt j)^2\le\Pr(j>0)\E j$ with $\E j=Lh/n$.
+Equality requires $j$ to be constant on this event. For
+$1<L<n$ and $2\le h<n$, both $\min(L,h)$ and $\min(L,h)-1$
+have positive probability. For $L<n$ the variable $j$ is never
+constant on the entire space, so perfection is impossible. At
+$L=n$ the score is one. A larger uniform pair can also be reduced
+to rank $n$ by a uniform measurement on $n$-subsets at the sender
+and coordinated relabeling. Explicitly scale each coordinate
+projection by $\binom{L-1}{n-1}^{-1/2}$.
+\end{proof}

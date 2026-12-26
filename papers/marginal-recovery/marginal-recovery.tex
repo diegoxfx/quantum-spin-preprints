@@ -1,0 +1,151 @@
+\input{header}
+\newcommand{\bcap}{\mathcal B}
+\newcommand{\fc}{\mathsf F}
+\newcommand{\BE}{\mathsf B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\X}{\mathcal X}
+\newcommand{\PM}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathrm{id}}
+\newcommand{\mn}{\mathrm{min}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\eff}{\mathrm{e}}
+\newcommand{\idc}{\mathrm{id}}
+\newcommand{\Kra}{\mathcal K}
+\newcommand{\trn}{\mathrm{Tr}}
+\newcommand{\LO}{\mathrm{loc}}
+\begin{abstract}
+A sender and a receiver hold an isometric encoding of an unknown
+quantum state. They share an arbitrary pure auxiliary pair and may
+send classical messages to the receiver. Suppose only that the
+receiver marginal on a uniform logical input has largest eigenvalue
+at most $s$ divided by the input dimension. We find the exact
+dimension-free guarantee for recovery. It is the square of the expected square root of a scaled sum
+of independent Bernoulli variables weighted by the Schmidt
+probabilities of the resource.
+The same answer holds for entanglement fidelity, worst purified
+input, and one minus half diamond error. We prove an operator
+comparison for independent positive matrices with two moment
+bounds. Exterior multiplication between two particle sectors gives
+matching finite codes in the limit. For tensor powers of the resource
+we find both error exponents and the critical window. The resulting
+exponent curves compare resources by their R\'enyi entropies of
+orders between $1/2$ and $2$ and determine the entire Schmidt spectrum.
+For the same exterior codes we also compute the optimal recovery
+by complete separable channels with a maximally entangled auxiliary
+pair. For $k$ particles in $n$ modes the least auxiliary rank
+for perfect recovery falls from $n$ to $k+1$ when $1\le k<n$.
+A protocol on three modes exhibits a strict advantage of feedback
+over forward communication.
+\end{abstract}
+
+\section{The recovery problem}\label{sec:intro}
+Let $V:\C^d\to E\otimes D$ be an isometry, where $E$ is held by a
+sender and $D$ by a receiver. Write $V_i=(\bra i\otimes I)V$ in an
+orthonormal basis of $E$ and put
+\[
+ \bcap(V)=\sum_i V_i V_i^\dagger,\qquad
+ \sum_i V_i^\dagger V_i=I_d.
+\]
+The density matrix at the receiver on the maximally mixed input is
+$\bcap(V)/d$. We put one restriction on the code,
+\begin{equation}\label{eq:cap}
+                         \bcap(V)\le s I_D,\qquad s>0 .
+\end{equation}
+All dimensions are finite and may vary. The parties know the code.
+They share one additional pair $\sum_{a=1}^L\sqrt{w_a}\ket{a,a}$,
+where $w$ is a probability vector. They may perform local operations
+with unlimited classical communication from $E$ to $D$. They have
+no other shared resource. The receiver should return a $d$-dimensional
+state. There is no success flag, catalyst, or credit for residual
+entanglement.
+
+For the induced channel $\Lambda$ with Kraus operators $C_j$ put
+$f_\rho(\Lambda)=\sum_j|\Tr \rho C_j|^2$, the squared overlap on
+any purification of an input density matrix $\rho$. Define
+\[
+ F_{\rm e}(V,w)=\sup_\Lambda f_{I/d}(\Lambda),\qquad
+ F_{\min}(V,w)=\sup_\Lambda \min_\rho f_\rho(\Lambda),\qquad
+ F_{\diamond}(V,w)=1-\inf_\Lambda\tfrac12\norm{\Lambda-\Id}_\diamond .
+\]
+The last error maximizes the change of a measurement probability
+over inputs with arbitrary reference. Testing the original purification
+with its projector gives $F_{\diamond}\le F_{\min}\le F_{\rm e}$.
+
+\begin{theorem}[Sharp marginal guarantee]\label{th:main}
+Let $B_a$ be independent indicators of probability $1/(1+s)$. For
+each of the three criteria $F$,
+\begin{equation}\label{eq:answer}
+ \boxed{\quad
+ \inf_{V:\ \bcap(V)\le s I} F(V,w)
+ =\fc_s(w):=\left(\E\sqrt{(1+s)\sum_{a=1}^L w_a B_a}\right)^2 .
+ \quad}
+\end{equation}
+For every eligible code there is a finite protocol whose average
+channel equals $\fc_s(w)\Id+(1-\fc_s(w))\Lambda'$ for a channel
+$\Lambda'$. The decomposition does not require an accessible label.
+\end{theorem}
+
+In particular the worst achievable fidelity with a maximally
+entangled pair of rank $L$ is
+\[
+  b_{L,s}^2,\qquad
+  b_{L,s}=\E\sqrt{(1+s)N/L},\quad N\sim{\rm Bin}(L,1/(1+s)).
+\]
+At $L=1$ this gives $1/(1+s)$. Since the expectation before squaring
+is symmetric concave in $w$, uniform weights are best at fixed rank.
+Some values rounded to six places are
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$s\backslash L$ &1&2&4&8&16&32\\
+\midrule
+$1/2$&.666667&.863471&.956548&.982681&.991820&.996006\\
+$1$&.500000&.728553&.895581&.962824&.983379&.991959\\
+$2$&.333333&.542846&.764842&.910498&.965088&.983684\\
+$4$&.200000&.354510&.568458&.784455&.917344&.966013\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s=1$ and a rank-two resource $(x,1-x)$, the answer is
+$(1+\sqrt{x}+\sqrt{1-x})^2/8$. These guarantees take the infimum
+over codes after optimizing the decoder for the known code. They do
+not estimate the fidelity of an arbitrary code-independent decoder.
+
+\deephead{Relation to prior work}
+We use polar correction for a measured environment \cite{GW}.
+When the reference is maximally entangled with the input, the task
+is a non-catalytic form of one-shot state merging \cite{YM,BCY}.
+The equivalence of optimized error measures for recovery has been
+studied by Picozzi \cite{DP}. We construct the identity component
+directly. The matrix result below has a scalar antecedent in the
+two-point comparisons of Pinelis \cite{Pin}. The sharp codes use
+creation matrices, familiar from the work of Haagerup and Itoh
+\cite{HI,BBLM}. In Section~\ref{sec:rates} we vary the auxiliary pair in a
+way reminiscent of pure entanglement concentration \cite{HK,KH}.
+Here the requirement is recovery for \emph{all} codes under a
+marginal bound. Even a maximally entangled resource of any fixed
+finite rank has strictly positive worst error.
+
+\deephead{Two optimizations}
+Sections~\ref{sec:comparison}--\ref{sec:rates} optimize a forward
+decoder for a known encoding and then take the worst case over
+encodings. Sections~\ref{sec:sepcode}--\ref{sec:tri} fix the
+particle code that witnesses sharpness and enlarge the class of
+decoders. Proposition~\ref{prop:rank} links the questions. The rank
+obstruction it gives for every resource is tight for uniform weights
+on this code. A separable completion need not be a local protocol.
+
+\input{comparison}
+\input{decoder}
+\input{sharp}
+\input{rates}
+\input{scope}
+\input{separable}
+\input{twirl}
+\input{completion}
+\input{three}
+\input{refs}
+\end{document}

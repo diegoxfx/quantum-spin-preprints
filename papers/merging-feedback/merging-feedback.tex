@@ -1,0 +1,94 @@
+\input{header}
+\begin{abstract}
+A receiver who can send a single classical bit can save the entire
+$\log_2 d$ ebits allowed by the reference dimension $d$ in exact,
+non-catalytic one-shot state merging. This holds for every $d\ge2$ in the smallest possible local dimensions
+$d$ and $d+1$. For a qubit input and qubit sender the largest loss in squared fidelity
+without feedback at $K=1$, relative to perfect one-bit recovery, is $(3-2\sqrt2)/6$.
+For a qubit encoding attaining this loss we solve the recovery problem with
+a noisy return channel with finite input and binary output, including forward messages
+before its use, and give sharp binary test sizes. With flagged
+erasures of a return bit we determine the full optimal tradeoff
+between expected attempts and fidelity under an elapsed-time penalty.
+Even at the same fixed positive infidelity the worst saving is unbounded
+over finite dimensions. We quantify how this singular behavior changes
+when the forward protocol is allowed a little more error. For any target
+squared fidelity $0<q\le1$, requiring only $q(1-\delta)$ in the forward
+direction gives a worst ratio of resource ranks
+$1/(4\delta)+O(1)$ as $\delta\downarrow0$, uniformly in $q$.
+The lower examples need one feedback bit and no auxiliary entanglement.
+The upper estimate holds even against separable channels. The same
+law applies to arbitrary pure sources and to worst-input recovery of
+an unknown quantum state, including in normalized diamond distance.
+\end{abstract}
+
+\section{What does one backward message buy?}
+Classical feedback can tell a remote laboratory \emph{which basis} to
+measure without revealing the logical state. A central difficulty in
+pricing this information is that the forward protocol may measure its
+resource jointly with the whole sender system in an arbitrary basis.
+A lower bound obtained by fixing that basis can miss the best strategy.
+
+We allow an auxiliary maximally entangled pair of rank $K$, charging
+$\log_2 K$ ebits. Let $k_c(V,q)$ be the least rank needed for a target
+squared entanglement fidelity $q$ in communication class $c$ for a pure
+source encoded by $V$. The reference is initially maximally mixed unless
+specified otherwise. Our main comparison is
+\[
+ \sup_V\frac{k_{\to}(V,q(1-\delta))}{k_c(V,q)}
+ =\frac{1}{4\delta}+O(1),\quad
+ c\in\{\mathrm{bit},\mathrm{int},\mathrm{sep}\},\qquad\delta\downarrow0 .
+\]
+The supremum is over finite systems of arbitrary dimension. The
+denominator permits a single backward bit, unrestricted interaction,
+or even separable operations, respectively. At $\delta=0$ the
+supremum is infinite for every fixed $q$ in $(0,1]$. There is no
+conflict. At $q<1$ the benchmark protocol itself may use the error
+allowance. If it is instead perfect and the forward target is fixed
+strictly below one, the rank ratio is bounded.
+
+\deephead{Prior work and scope}
+Gour and Spekkens \cite{GS} exhibited a receiver measurement selecting
+between two assisting bases. Their example already gives a separation
+here after relabelling their $B,C,A$ as reference, sender and receiver.
+The receiver can correct each maximally entangled branch locally.
+Yamasaki and Murao \cite{YM} explicitly separated forward and interactive
+non-catalytic state merging by one ebit. Their error parameter
+$\varepsilon$ corresponds to $q=1-\varepsilon^2$. In another model
+Farber and Gour \cite{FG} obtain an unbounded fixed-error advantage
+for classical communication in compression without receiver side
+information. Here forward communication is free on both sides of the
+comparison, and the extra message travels backwards.
+
+Our proof uses environment-assisted polar correction \cite{GW} and the
+convex hull of channels of bounded Kraus rank, also studied for randomized
+simulation \cite{KK}. The decoupling approach of Berta, Cheng and Yao
+\cite{BCY} gives useful bounds when an initial entanglement budget is
+specified. We seek a dimension-independent comparison to the \emph{actual}
+performance of a possibly imperfect interactive decoder, uniformly down
+to arbitrarily small target fidelities. The main ingredients are a
+two-constraint matrix optimization, a Gaussian measurement with operator
+moment bounds, and a family of finite phase labels whose third moments
+obstruct all forward measurements. The main comparisons concern a single instance. Only the testing
+subsections use repeated trials. The noisy return channel in
+Section~\ref{sec:noisy} is a specific extension of the noiseless model.
+We make no experimental claim.
+
+\input{model}
+\input{examples}
+\input{upper}
+\input{lower}
+\input{worst}
+\input{deadlines}
+\section{Scope of the estimates}
+The coefficient $1/4$ concerns the loss of \emph{squared} fidelity.
+The explicit sufficient rank in Theorem~\ref{th:upper} and necessary
+ranks from Theorem~\ref{th:lower} need not agree at finite error.
+The adverse phase family is large. The qubit--qutrit example
+in \eqref{eq:pauli} gives a small ideal test with a sharp forward
+ceiling strictly below one at rank one. Neither observation
+certifies a laboratory implementation. A verification script checks
+finite instances of the maps, the mixed phase moments and the reported
+constants. The results for arbitrary dimension follow from the proofs.
+\input{refs}
+\end{document}

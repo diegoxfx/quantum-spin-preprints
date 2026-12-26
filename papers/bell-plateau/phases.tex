@@ -1,0 +1,167 @@
+\section{What every optimal success must do}\label{sec:phases}
+The two free scales $a,d_0$ in the leaf formula are invisible to
+the scalar price. In an optimal tree their moduli can nevertheless
+be determined. We work with exact successes announced at finite times.
+Statements about transcripts hold almost surely. Local outcomes may be
+refined to single Kraus operators, including projection of any discarded
+systems. Keep a fixed Bell frame, with local output unitaries absorbed
+in the maps.
+
+\begin{theorem}[Normal form of the successful operation]\label{thm:phase}
+In the interval of Theorem~\ref{thm:main}, an exact LOCC protocol attaining $1/4$
+has, on every nonzero success up to null sets, the form
+\eqref{eq:leaf} with
+\[
+      G=N=I,\qquad b=e=0,\qquad |a|=|d_0|=1.
+\]
+Under the law conditioned on success the two phases are terminal
+values of two complex martingales starting at zero in the closed
+unit disk. Only $A$ can move the first martingale and only $C$
+the second, one coordinate at a time. In particular
+\begin{equation}\label{eq:phase-moments}
+  \E a=\E d_0=\E(a d_0)=\E(a\ol{d_0})=0 .
+\end{equation}
+Conversely any such classical tree terminating almost surely with
+both coordinates on the circle gives an optimal instrument.
+For an existing optimum this construction reproduces the refined
+successful operation on the designated output registers, including
+its transcript, up to local output frames and ignoring branches of
+zero probability on the input. It requires only $A,C$ to perform
+quantum measurements before a single final test by $D$.
+\end{theorem}
+
+\subsection{Two vectors with no loss}
+By the equality case of the price estimate, $G=N=I$ and $b=e=0$.
+For the moment set $u_*=1/\bar a$, $v_*=1/\bar d_0$, which need not
+yet be phases. Write $e_i$ for physical coordinate vectors at
+the indicated site, and define
+\[
+ p_A=c e_2+e_4,\qquad p_C=e_2+c e_4\quad\text{at }D,\qquad
+ j_A=M\jj=-k e_2+\ell e_3,\quad j_C=Y\jj=-k e_2-\ell e_3.
+\]
+In tensor products we silently restore the order $A,C,D$. The
+two squares in the $K$ price are the images of
+\[
+  r_A=(-s\,e_1\otimes e_1+e_3\otimes p_A)_{AD}\otimes j_C,
+  \qquad
+  r_C=(s\,e_1\otimes e_3+e_3\otimes p_C)_{CD}\otimes j_A .
+\]
+Call the normalized success effect on $A,C,D$ $T(u_*,v_*)$.
+Its $B$ factor is the identity. Put $\phi(x)=x e_1+e_3$ and
+$j_A(x)=-k e_2+\ell\phi(x)$, $j_C(x)=-k e_2-\ell\phi(x)$.
+Direct multiplication gives
+\begin{align}
+ T r_A&=2\,\phi(u_*)_A\otimes j_C(v_*)\otimes
+                      (p_A-s e_1/u_*), \label{eq:ra}\\
+ T r_C&=2\,j_A(u_*)\otimes\phi(v_*)_C\otimes
+                      (p_C+s e_3/v_*). \label{eq:rc}
+\end{align}
+In particular, $\la r_i,T r_i\ra=4$ for $i=A,C$.
+Each actual success effect is a positive scalar times $T\otimes I_B$.
+Its success probability is half that scalar. The scalar masses
+therefore sum to $1/2$. Since $\|r_i\|^2=2$, the successful
+effects already exhaust the identity on $r_i\otimes\C^2_B$.
+
+At a prefix let the effects on $A,C,D$ be $X,Y',Z$. Its effect
+dominates the integral of the successful effects below it. The
+positive difference annihilates both test spaces, first at the root
+and then at almost every prefix by decomposing the root difference
+into positive operators at that cut. Thus at a prefix with positive
+success mass the $B$ effect is a positive multiple of $I$: contract
+the equality on either test vector in $A,C,D$. After absorbing
+this scalar, for one $\lambda>0$ we have
+\begin{equation}\label{eq:node-test}
+ (X\otimes Y'\otimes Z)r_i
+      =\lambda\,\E_{\rm s}[T r_i\mid\text{prefix}],\qquad i=A,C ,
+\end{equation}
+where $\E_{\rm s}$ uses the success-conditioned law. The entries
+are integrable even before we prove bounded moduli, by the finite
+trace budget of the successful effects. These arguments also hold
+at each finite level with effect densities and conditional laws.
+For example take the reference record law for the maximally mixed
+input, treating completed histories as absorbing, and apply the
+positive-difference argument at that level. The countably many
+levels require only one null-set exclusion.
+
+\subsection{Why the scale cannot change}
+Let $x=\E_{\rm s}[u_*\mid\text{prefix}]$. We follow $A$ until
+$|x|=1$. Starting from the identity, the following relations
+are preserved until that first hit, including the $A$ matrix
+at the hit:
+\begin{equation}\label{eq:maintain}
+    X=\xi\,J(x),\qquad
+    J(x)=\begin{pmatrix}1&0&x\\0&1&0\\\bar x&0&1\end{pmatrix},
+    \qquad Z e_1=\gamma e_1,\quad Zp_A=\gamma p_A
+\end{equation}
+for some $\xi,\gamma>0$. Indeed the $A$ factor of
+\eqref{eq:node-test} for $r_C$, taking coordinates $C_3,D_2$,
+always gives $Xj_A$ proportional to $j_A(x)$ with a nonzero
+factor. In particular $x$ is determined by $X$.
+
+When $A$ moves, contract the $r_A$ equation at $C_2$. By
+\eqref{eq:ra} its right side is a nonzero multiple of
+\begin{equation}\label{eq:tworows}
+ e_1\otimes(-s e_1+x p_A)
+       +e_3\otimes(-s y e_1+p_A),\qquad
+ y=\E_{\rm s}[1/u_*\mid\text{prefix}].
+\end{equation}
+By the current $Z$ relations its left side is proportional to
+$-s X e_1\otimes e_1+X e_3\otimes p_A$ for the new $X$.
+Comparing columns gives equal, positive diagonal entries in positions
+1 and 3, no component along $e_2$ in either column, and
+$X_{13}=xX_{33}$. Hermiticity, positivity and the earlier $j_A$
+test give exactly $X=\xi J(x)$, hence $|x|\le1$.
+
+When $D$ moves with $|x|<1$, the two rows of the same equation give
+\[
+ -s Z e_1+xZp_A=\gamma(-s e_1+xp_A),\qquad
+ -s\bar x Z e_1+Zp_A=\gamma(-s y e_1+p_A)
+\]
+with a common nonzero factor. Subtraction shows $Ze_1$ is parallel
+to $e_1$ and $Zp_A-\gamma p_A$ is parallel to $e_1$.
+Hermiticity and $p_A\perp e_1$ force $Zp_A=\gamma p_A$, and the
+first equation gives $Ze_1=\gamma e_1$ with $\gamma>0$.
+Moves by $B,C$ preserve the relations since $x$ is determined by $X$.
+
+At $|x|=1$, $J(x)$ has a kernel. Every subsequent successful
+$A$ effect has support in its range, forcing $u_*=x$ by the leaf
+formula. If the boundary has not been reached, $X$ is invertible
+whereas a terminal success has rank two, so every success reaches
+the boundary. Interchange $A,C$, use $p_C,e_3$ at $D$ and reverse
+the sign of $s$ in the two rows to conclude $|v_*|=1$ as well.
+Now $u_*=a$ and $v_*=d_0$. Each conditional mean moves only at
+its own site and freezes at the circle. Their product and the product
+with one conjugated are bounded martingales, giving
+\eqref{eq:phase-moments} by bounded convergence.
+
+\subsection{Realizing the law}
+Use the prescribed classical law as a reference measure on the
+tree. At an $A$ step with transition probabilities $\pi_j$ and
+conditional means $x_j$ we have
+$\sum_j\pi_j J(x_j)=J(x)$, by real affinity. Thus a local instrument
+can replace the current cumulative effect by the indicated children.
+For instance, take square roots and compose with the inverse square
+root of the parent on its support, completing arbitrarily on the
+unused complement. The same holds for $C$, with integrals for
+continuous outcomes. Simulate any other steps by classical randomness.
+In this realization the physical and reference probabilities of
+every prefix before $D$'s test agree on $\Th$. Indeed, with
+$P_{ij}$ projecting onto positions $i,j$,
+\[
+ \rho_{AC}=(P_{23}\otimes P_{12}+P_{12}\otimes P_{23})/8 .
+\]
+This follows by tracing out the disjoint flag halves at $D$ and
+using $MM^\dagger=YY^\dagger=P_{23}$. Each $J(x)$ has unit diagonal.
+For any other input the physical probability still running is at
+most four times its reference counterpart because
+$\|J(x)\|_{\rm op}\le2$ at each site. Thus termination is almost sure.
+
+At a terminal pair choose the maps with effects $J(a),J(d_0)$
+from \eqref{eq:leaf} and use $B=I$. Test at $D$ with
+$[a h,f,d_0 z,g]/\sqrt2$, which has orthonormal rows.
+The combined success effect is $T(a,d_0)\otimes I_B$ times half
+the reference mass. This gives success probability $1/4$ times that
+mass, and the same successful Kraus maps as in the original protocol
+after local polar isometries. This proves Theorem~\ref{thm:phase}.
+The theorem does not identify a unique distribution of phases or
+a unique failure operation.

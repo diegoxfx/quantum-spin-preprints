@@ -1,0 +1,92 @@
+\subsection{For a qubit input a single bit in each direction suffices}
+The convex hull in Proposition~\ref{prop:min} has a useful short
+decomposition. In this subsection $d=2$. For a state $\rho$ with
+uniform reference, write the helper Bloch vector as $b$ and the
+real correlation matrix as
+\[
+ T_{ij}=\Tr[\rho(\sigma_j\otimes\sigma_i)] .
+\]
+These data determine the state. Call
+$\frac12\sum_{\pm}\proj{\pm n}\otimes\eta_\pm$ a basis preparation,
+where $\ket{\pm n}$ are the orthogonal reference rays along the
+unit Bloch axis $n$, and $\eta_\pm$ are arbitrary qubit states.
+Equivalently these are normalized Choi states of classical-quantum
+(CQ) channels in the convention of \cite{Rus}. The reference basis
+is conjugated when passing to the channel measurement.
+
+\begin{theorem}\label{thm:binary}
+If $\rho\le I/2$, the minimum number of basis preparations in
+a convex decomposition of $\rho$ is $\max\{1,\rank T\}$.
+In particular perfect recovery needs at most one classical bit in
+each direction. A backward message is necessary exactly when
+$\rank T=3$ among these perfectly recoverable states.
+\end{theorem}
+\begin{proof}
+Each basis preparation has correlation matrix of rank at most one.
+This proves the lower bound. For sufficiency it is enough to
+handle a state with a zero eigenvalue. Indeed, except for the
+trivial state $I/4$, continue the line from $I/4$ through $\rho$
+to the boundary of $0\le\beta\le I/2$. This preserves the uniform
+reference and the rank of $T$. If the boundary has eigenvalue
+$1/2$, replace $\beta$ by $I/2-\beta$. This negates $b,T$ and
+maps each basis preparation to one with the complementary
+qubit outputs $I-\eta_\pm$. Returning along the line to $\rho$
+only mixes each output with $I/2$ and requires no additional
+preparations.
+
+Choose a unit kernel vector. If it is product, choose bases
+making it $\ket{00}$. The uniform reference gives
+$\bra{01}\rho\ket{01}=1/2$. Since $\rho\le I/2$, this is a
+maximum eigenvector, and the state is already a basis preparation.
+Otherwise take Schmidt bases in which the kernel vector is
+\[
+ \sqrt{(1+c)/2}\ket{00}+\sqrt{(1-c)/2}\ket{11},\qquad 0\le c<1 .
+\]
+By the qubit result in Proposition~\ref{prop:min} the state has
+a pure product ensemble. Write $n$ for the unit Bloch vector
+of a reference ray and $m(n)$ for that of its helper partner.
+Each product is orthogonal to the kernel vector by positivity.
+The helper ray is therefore the unique ray orthogonal to the
+partial inner product with the reference ray. With $s=\sqrt{1-c^2}$
+and $D_1=\diag(s,-s,s^2)$ this gives
+\[
+ m(n)=-c e_z-\frac{D_1 n}{1+c n_z}.
+\]
+Indeed the opposite ray has Bloch vector
+$(s n_x,-s n_y,c+n_z)/(1+c n_z)$. The uniform reference says
+$\E n=0$. Consequently
+\[
+ S=\E\frac{nn^\pt}{1+c n_z}\succeq0,\qquad
+ T=-D_1 S,\qquad b=-c e_z-c T e_z,\qquad
+ \Tr[(I-c^2 e_z e_z^\pt)S]=1 .
+\]
+For the last equality use $(1-c^2 n_z^2)/(1+c n_z)=1-c n_z$.
+Take a spectral decomposition $S=\sum_i\lambda_i n_i n_i^\pt$
+with positive eigenvalues only. Use the axis $n_i$ with probability
+$\lambda_i(1-c^2 n_{i,z}^2)$ and then the two reference rays
+$\pm n_i$ equiprobably with partners $m(\pm n_i)$. The displayed
+trace identity normalizes the probabilities. The opposite rays
+restore $\E n=0$ and contribute exactly $\lambda_i n_i n_i^\pt$
+to $S$. This recovers $T$ and $b$, hence the state, with just
+$\rank S=\rank T$ basis preparations.
+
+For $\rank T\le2$ a left null direction of $T$ gives a projective
+helper measurement leaving the reference uniform, so no backward
+message is needed. For rank three group the three basis preparations
+into a pair and a singleton. Each normalized group has correlation
+rank at most two. The receiver can steer to these two states and
+announce the group by one bit. The helper returns the sign of
+the appropriate spin measurement. Conversely any forward protocol
+may be refined to rank-one helper effects, since no receiver
+information reaches the helper. A nonzero such effect along $n$
+would require $T^\pt n=0$ for a uniform conditional reference.
+For invertible $T$ this fails for every direction, even in the
+limit: with helper effects $I+n\cdot\sigma$ the continuous loss
+$p-\ff(M)$ of Section~2 is strictly positive on the unit sphere,
+and the weights of a complete rank-one measurement sum to one.
+\end{proof}
+
+Thus the number of convex terms in a CQ decomposition and the
+number of receiver labels in a recovery protocol need not agree.
+The rank formula allows mixed preparations, and does not count
+the number of rank-one Kraus operators or pure product terms.

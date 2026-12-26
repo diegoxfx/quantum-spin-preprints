@@ -1,0 +1,96 @@
+\section{The limiting laws of successful effects}\label{sec:laws}
+We can also identify the joint laws, retaining the constraint that
+each act is local. Use the four local effects rescaled as in
+Theorem~\ref{thm:limit}, with probability computed on the specified
+input and conditioned on success. Regard a phase pair as its
+corresponding normalized tuple of effects, a continuous injection
+from the two circles by $X_{13}=a$, $Y'_{13}=d_0$.
+
+\begin{theorem}\label{thm:laws}
+For a fixed $c$ as in Theorem~\ref{thm:limit},
+the set of weak limits of successful LOCC effect laws for probability
+tending to $1/4$ and fidelity tending to one equals the weak closure
+of the laws from finite-depth \emph{exactly} optimal phase protocols
+of Theorem~\ref{thm:phase}. In particular \eqref{eq:phase-moments}
+holds in every limit. This concerns the measured input-weighted
+law, without a claim about the action of zero-density branches on
+other inputs.
+\end{theorem}
+\begin{proof}
+One inclusion is immediate. For the other, use the same reference
+law and limiting argument as in Theorem~\ref{thm:limit}, changing
+the stop to the first threshold in \emph{either} of the two
+arguments, again stopping at termination if earlier. Thus the
+preceding node is regular for both sides. At the stop each of the
+two martingales of type $\mathcal D$ has zero expectation and
+nonnegative limiting value. Both vanish in the joint limit.
+
+In fact $Q=0$ is impossible at this stop in the first limit for
+fixed $\delta$. The preceding $X,Y'$ are invertible by their
+regular forms. A new $A$ effect with $Q=0$ would have to kill
+both $e_1,e_3$ by the $r_A$ test, and also $j_A$ by the $r_C$
+test. This contradicts its trace. The $C$ case is symmetric.
+A new $D$ effect would have to annihilate $e_1,p_A,e_3,p_C$,
+which span $\C^4$. A $B$ step leaves the two tests unchanged.
+It follows that at the stop
+\[
+       X=J(x),\quad Y'=J(y),\quad Z=I,\quad Q=1/4.
+\]
+Indeed $Z$ acts by a scalar on each of the two test planes.
+The eigenvectors $p_A,p_C$ have inner product $2c>0$, so both
+scalars coincide and the trace fixes their value. Now evaluate
+$\la r_A,E'r_A\ra=8Q$ with the displayed effects. When
+$\delta\downarrow0$ at least one of $|x|,|y|$ is one, since
+the least eigenvalues being tested are $1-|x|,1-|y|,1,1$,
+and termination with positive density also forces singularity.
+
+The stopped law is the same under reference and actual conditional
+success weighting in this limit because $Q=1/4$. Let $\mu$ be
+its law of $(x,y)$. The martingale identities for the two vector
+tests, conditional on the stop, pass to joint limits against
+continuous functions. By Theorem~\ref{thm:limit}, the terminal
+law under actual success is supported on phase pairs. From the
+$C_3,D_2$ coordinates of \eqref{eq:rc} and the $A_3,D_4$
+coordinates of \eqref{eq:ra} their conditional means are $x,y$.
+Hence at least one phase is deterministic conditionally on $(x,y)$.
+The two conditional laws are therefore a product.
+
+It remains to realize approximating stopped laws by classical
+martingales. On every finite-depth prelimit tree define
+\[
+  h(X)=\tfrac12(X_{11}+X_{33}),\qquad
+  \chi(X)=X_{13}/h(X)
+\]
+with $\chi=0$ at a zero denominator. Then $|\chi|\le1$. Weight
+the reference law up to the stop by the bounded martingale
+$h(X)h(Y')$ starting at one. Under this new probability law
+$(\chi(X),\chi(Y'))$ is a pair of disk martingales moving one
+coordinate at a time. Indeed $h(X)\chi(X)=X_{13}$ and one
+local effect moves. The stopped laws tend along a diagonal
+subsequence to $\mu$, since on the limiting canonical effects
+$h=1$ and $\chi$ reads the corresponding coordinate.
+
+For clarity, these approximating stopped laws can be completed
+to the desired terminal law, with no depth cost depending on the
+accuracy after the stop. Couple their disk pairs $(x',y')$ to
+$(x,y)\sim\mu$ so that the distance tends to zero in probability.
+Such couplings follow by matching mass in finite partitions of
+arbitrarily small diameter with $\mu$-null boundaries. Given
+$(x',y')$ sample the coupled pair by public randomness. For each
+coordinate, modify its desired conditional phase law of mean $x$
+to have mean $x'$. If $|x|<1$ and
+$t=|x'-x|/(1-|x|)\le1$, keep the desired law with weight $1-t$
+and add weight $t$ on a circle law of mean $x+(x'-x)/t$.
+Use the original law if $t=0$. Otherwise, including $|x|=1$,
+use any two-point circle law of mean $x'$ (for instance the
+antipodal points on its radius). At $|x|=1$ the mean squared
+distance to $x$ is $2-2\Real(\bar x x')$. These choices give
+convergence of the modified laws: on $|x|\le1-\epsilon$ the
+mixture error tends to zero, on the circle use the squared distance,
+and the remaining open strip has $\mu$-mass tending to zero with
+$\epsilon$. Apply the same procedure to $y$ and use independent
+draws conditional on the coupling. The resulting two successive
+local steps have the required means even with the extra public
+record. Theorem~\ref{thm:phase} now gives finite-depth exact
+protocols converging to the prescribed law.
+\end{proof}

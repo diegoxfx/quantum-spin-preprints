@@ -1,0 +1,57 @@
+\section{Sample size at small advantage}
+Return to the prepared interval $4/5\le c\le15/17$, now without
+the rank-order restriction. Let $q=1/4$, $v=3/16$ and take the
+independent error-free comparator at correct probability $q+g$,
+achievable for small $g>0$ by independently thinning its announcements.
+Let $n_*(g)$ be the least fixed sample size at the two error
+tolerances $\alpha,\beta_{\rm II}\in(0,1/2)$. By \cite{plateau},
+writing $\chi=12\sqrt{(1-c)/(1+c)}-3$,
+\begin{align*}
+ \beta_c&=\tfrac{119}{1500}(1-\chi)+\tfrac3{20}\chi
+              -\tfrac2{125}\chi(1-\chi),\\
+ a_+&\le a_c=\sqrt{\tfrac32}\,
+   \frac{\sqrt{1-c^2}(1+\beta_c+2c\beta_c)}
+        {2(1+\beta_c+c\beta_c)},\qquad
+ \kappa_c=1+a_c^2/(2v).
+\end{align*}
+The cited estimate bounds the probability of a guess, hence also
+the probability of a correct guess. For $z_t=\Phi^{-1}(t)$ one has
+\begin{equation}\label{eq:sample}
+ \begin{aligned}
+ v(z_{1-\alpha}+z_{1-\beta_{\rm II}})^2
+ &\le\liminf_{g\downarrow0}g^2 n_*(g)\\
+ &\le\limsup_{g\downarrow0}g^2 n_*(g)
+ \le v(z_{1-\alpha^{\kappa_c}}+z_{1-\beta_{\rm II}})^2 .
+ \end{aligned}
+\end{equation}
+For the upper bound take $z>z_{1-\alpha^{\kappa_c}}$ and
+$C>v(z+z_{1-\beta_{\rm II}})^2$.
+With $n=\lceil C/g^2\rceil$ use the event of Theorem~\ref{th:tail}.
+The false-positive bound is strictly below $\alpha$ eventually,
+and the miss probability tends to $\Phi(z-\sqrt{C/v})<\beta_{\rm II}$
+under the alternative. Take the infima. For the lower bound use the
+independent zero-error local null at $q$. The sample size must diverge
+since at bounded size the two laws approach one another. The standardized
+optimal threshold tends to $z_{1-\alpha}$ by the central limit theorem,
+with ties giving vanishing mass. Along any subsequence with
+$g^2 n_*(g)\to C<\infty$, the corresponding miss probability tends to
+$\Phi(z_{1-\alpha}-\sqrt{C/v})$, which must be at most $\beta_{\rm II}$.
+
+At $.05$ and $.0002$ the common lower constant is about $5.04067$.
+The upper constants are about $5.71910$ at $15/17$ and $6.18798$ at
+$4/5$, less than $1.135$ and $1.228$ times the lower one, respectively.
+The script \texttt{quantiles.py} verifies the comparisons using rational
+bounds on the normal integral and the exponential series. It uses
+Machin's formula for $\pi$, the alternating integral series with
+consecutive truncations beyond the decreasing tail, and the positive
+series for $\log20=2\operatorname{arctanh}(19/21)$ with a geometric
+remainder. The numbers in \eqref{eq:sample} concern a limit. They do
+not certify finite sample sizes at the available fixed advantages.
+
+For the rank-order restriction Theorem~\ref{th:linear} yields
+$a_-=a_+=0$. Thus the lower constant in \eqref{eq:sample} is exact
+for that restricted comparison. For unrestricted LOCC we do not know
+whether the physical small-error slope exists or equals the available
+upper bound. These results assume neither that collective processing
+of inputs is harmless nor that ideal preparations are experimentally
+available.

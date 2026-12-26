@@ -1,0 +1,127 @@
+\section{How many label trials suffice?}\label{sec:tests}
+This section uses only logical dimension two and the ensemble
+\eqref{eq:ensemble}, with the four real Pauli labels. We compare
+LOCC with the specific optimal SEP decoder just constructed.
+The referee announces $q$, selects a fresh independent uniform
+label and supplies the ideal state. The next input is unavailable
+until the laboratories give a classical guess. They can adapt to
+classical history but have no shared entangled memory or extra
+shared resource conditional on the full past. The analysis records
+whether the guess was correct. In the two-laboratory setting we
+can even keep the full labels and guesses.
+
+\begin{theorem}\label{thm:103}
+For a false positive probability at most $.05$ against every such
+local strategy and a missed detection probability at most $.0002$
+against the specified SEP strategy, the smallest maximum number
+of trials is $103$. This allows the referee to choose $q$ adaptively
+from the permitted records, to randomize and to stop early.
+With $q=333/500$ fixed, rejecting LOCC on $103$ correct guesses
+suffices. If perfect answers under SEP are desired, $104$
+consecutive correct guesses at $q=2/3$ suffice.
+\end{theorem}
+
+Let $a=a(q)=\sLO(q)$, $b=b(q)=\sSE(q)$ and
+$t=a(2/3)=1/2+\sqrt2/3$. At $q=333/500$ the two errors of the
+all-correct rule are bounded by $a^{103}<.04975$ and
+$1-b^{103}<.00004$. This uses the conditional one-trial bound
+and independent repetitions of the comparator.
+At $q=2/3$ we have $t^{104}<.04894$ and zero missed detections.
+
+For the converse include the independent optimal local decoder,
+with a fresh measurement at each chosen $q$, among the nulls.
+In the unsplit case use environment rows
+$(1,\pm\sqrt2,0)/2$ and $(1,0,\pm\sqrt2)/2$.
+Their squared singular values at the receiver are $q/4$ and
+$(q+2r)/4$ in one order or the other, giving the same optimum.
+The polar-corrected maps are diagonal, as are those of the
+specified SEP comparator on the code. Thus for both strategies
+and each label the only possible error is a flip of its phase bit.
+The label is uniform and adds no further information. For split
+helpers the lower bound is stated for the correct/incorrect bit
+only. In that case the two sign measurements attain the required
+Bernoulli parameter.
+
+\subsection{An adaptive testing lower bound}
+Let $R_n(x)$ be the infimum of $x\alpha+\beta$ for these two simple
+conditional experiments using at most $n$ trials, with errors
+$\alpha,\beta$ in the order of the theorem, and $x>0$.
+One has $R_0(x)=\min(x,1)$. For a given $q$ the first observation
+requires at least
+\[
+ bR_{n-1}(xa/b)+(1-b)R_{n-1}\big(x(1-a)/(1-b)\big)
+\]
+with a zero-weight term omitted. One may take the infimum over
+$q$ since randomization cannot reduce it. Stopping early is
+covered by allowing subsequent observations to be ignored.
+
+Put $B_0=0$, $B_n=B_{n-1}+c(B_{n-1})$ with
+$c(B)=\max\{.022(1-B),.011,.011B\}$. We claim that
+\begin{equation}\label{eq:risk}
+ R_n(x)\ge \frac1{\max\{1,B_n+1/(xt^n)\}} .
+\end{equation}
+This is exact at zero trials. For induction set $B=B_{n-1}$,
+$h=1/(xt^n)$, $k=tb/a$ and $l=t(1-b)/(1-a)$ when $b<1$.
+Since $b\ge a$ we have $k\ge l$. By induction the risk is at least
+\[
+ W=\frac b{\max\{1,B+kh\}}+\frac{1-b}{\max\{1,B+lh\}} .
+\]
+When $b=1$ retain just the first term with $k=t/a\le1$.
+When both denominators are one the claim holds. Otherwise it
+suffices to bound $1/W-(B+h)$ by $c(B)$.
+
+For $B+lh\le1\le B+kh$ put $y=B+kh-1$. Direct simplification gives
+\[
+ 1/W-(B+h)=(1-B)(1-1/k)
+                 +y\big(b/(1+(1-b)y)-1/k\big).
+\]
+The second term is at most
+$(\sqrt{bk}-1)_+^2/(k(1-b))$ by maximizing over $y\ge0$.
+Thus an upper bound is $(1-B)H+G$, where
+\[
+ H=(1-1/k)_+,\qquad G=\frac{(bk-1)_+^2}{4k(1-b)} .
+\]
+The inequalities $H+G\le.022$ and $H/2+G\le.011$ suffice by
+linear interpolation on $[0,1/2]$ and monotonicity on $[1/2,1]$.
+
+For $B+lh\ge1$ let $M=bl+(1-b)k=tb(1-b)/(a(1-a))$ and
+$A=bk+(1-b)l-1$. Since $kl=tM$,
+\[
+ 1/W-(B+h)=\frac{BAh-(1-t)Mh^2}{B+Mh}
+             \le B\,U,\qquad U=\frac{A_+^2}{4(1-t)M}.
+\]
+For a positive numerator replace the denominator by $B$ and
+maximize the parabola. When $B=0$ the sign is nonpositive.
+It remains to check $U\le.011$.
+
+\paragraph{Rational bounds on a closed interval.}
+To remove a removable singularity at $q=2/3$ put
+$L=1+2s^2$, $q=2s^2/L$, $w=1/(2L)$, $j=1-s$ for
+$s\in[0,1]$. Thus $b=1-j^2w$. Rationalizing gives
+\[
+ v=\frac{(1+s)(4/3-q)}{6L(t+a-1)}=\frac{t-a}{j},
+ \qquad Y=v-tjw(1+b).
+\]
+Use the first expression for $v$ at $j=0$. Substitution gives
+\[
+ H=\frac{j(v-tjw)_+}{tb},\quad
+ G=\frac{Y_+^2}{4awtb},\quad
+ U=\frac{[(1-a)Y+atj^3w^2]_+^2}{4(1-t)tbwa(1-a)} .
+\]
+The short check \texttt{adaptive.py} divides $[0,1]$ into 2048
+equal intervals. It uses the endpoints for increasing $a,b,q,L$
+and decreasing $j,w$ and rounds square roots outwards at
+$10^{-14}$. On each interval take an upper bound for $Y$ before
+bounding $(1-a)Y$, using the lower bound on $1-a$ for a negative
+upper bound on $Y$. The three resulting rational maxima for
+$H+G,H/2+G,U$ are below $.022,.011,.011$.
+This proves \eqref{eq:risk}. At $n=102$, $x=.3$ the certified
+lower bound exceeds $.015244$, whereas the proposed error levels
+require at most $.3(.05)+.0002=.0152$. This proves
+Theorem~\ref{thm:103}.
+
+The comparison is about the specified observations and fresh
+trusted states. It does not imply a way of implementing the SEP
+measurement by local laboratories. The lower bound gives no
+restriction on collective trials, access to apparatus records,
+or a different experimental design using other input states.

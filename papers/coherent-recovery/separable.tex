@@ -1,0 +1,100 @@
+\section{A sharp separable bound from the exterior square}\label{sec:sep}
+For a rectangular matrix $T$ write $\we^2 T$ for its induced
+map on exterior squares, using orthonormal ordered pairs of
+distinct indices in increasing order as bases. Its singular
+values are the products of distinct indexed singular values
+of $T$, by singular value decomposition. Therefore
+\begin{equation}\label{eq:wedge}
+ \|T\|_1^2=\|T\|_{\rm F}^2+2\|\we^2 T\|_1,\qquad
+ \|\we^2 T\|_1\le\tfrac{d-1}{2}\|T\|_{\rm F}^2
+\end{equation}
+for a matrix with $d$ columns. We use the column notation in
+\eqref{eq:cols}, with no conjugation on the row entries $x_i$.
+For each product record define two auxiliary matrices
+\[
+       J_i=aD_i+d^{-1/2}x_iw,\qquad
+       K_{ij}=a(x_jD_i-x_iD_j)\wedge w,\quad i<j .
+\]
+The first has $d$ columns and the second has $\binom d2$ columns.
+Expanding shows that
+\begin{equation}\label{eq:split}
+ \we^2 T=q\,\we^2 J+\big(\sqrt{qr}-q/\sqrt d\big)K.
+\end{equation}
+The coefficient of $K$ is nonnegative for $q\le q_0$. The choice
+of $J$ will make both triangle inequalities sharp at the same
+instrument.
+
+\begin{lemma}\label{lem:wedge}
+Over any complete collection of product maps, refined as in
+Section~\ref{sec:cost},
+\[
+ \sum\|\we^2 J\|_1\le(d-1)(d+1)/2,\qquad
+ \sum\|K\|_1\le(d-1)\sqrt d .
+\]
+\end{lemma}
+\begin{proof}
+By completeness, the sum of squared norms of the images of any
+fixed input equals its squared norm. Apply this to
+$\ket{0i}+d^{-1/2}\ket{i0}$ to obtain
+$\sum\|J\|_{\rm F}^2=d+1$, and use \eqref{eq:wedge}.
+For the second bound, the columns of $K$ lie in the image of
+the span of the $D_i$ under wedging with $w$. In fact its rank
+is at most $d-1$, since the coordinate vectors
+$x_j e_i-x_i e_j$ all lie in the kernel of the row $x$, and
+$K=0$ for $x=0$. Thus
+\[
+ \|K\|_1\le\sqrt{d-1}\,|a|\,\|w\|
+                      \left(\sum_{i<j}\|x_jD_i-x_iD_j\|^2\right)^{1/2}.
+\]
+Apply Cauchy--Schwarz over all records. The two squared sums are
+one and $d(d-1)$ by completeness on $\ket{00}$ and on
+$\ket{ji}-\ket{ij}$, respectively. This proves the lemma.
+\end{proof}
+
+Since $\sum\|T\|_{\rm F}^2=d$ on the code, the lemma with
+\eqref{eq:wedge}--\eqref{eq:split} gives
+\[
+ d^2\FE\le d+q(d-1)(d+1)+2(d-1)(\sqrt{dqr}-q),
+\]
+proving the first upper bound in \eqref{eq:se}. For $q\ge q_0$
+use $\FE\le1$.
+
+\subsection{A complete finite measurement}
+Define $f=1/d$ if $q\le q_0$ and $f=r/q$ otherwise, and put
+$g=1-(d-1)f$. In particular $0\le f\le1/d$ and $g\ge1/d$.
+Use the following product Kraus operators before the local
+polar corrections, with the positive square root of each
+listed effect at $D$.
+\begin{itemize}
+\item For each $i=1,\ldots,d$ take the two environment rows
+$(\bra0\pm\sqrt d\,\bra i)/\sqrt2$. For both signs the
+receiver effect is
+\[
+       Y_i=\tfrac1d\proj0+f\sum_{j\ne i,\ j\ge1}\proj j .
+\]
+\item For one additional record take the row $\bra0$ and
+receiver effect $g\sum_{j=1}^d\proj j$.
+\end{itemize}
+All off-diagonals cancel. On $\ket{00}$, each $\ket{0j}$ and
+each $\ket{i0}$ the total diagonal entry is one. On $\ket{ij}$
+for $i,j\ge1$ it is zero if $i=j$, and $df$ otherwise.
+Add the missing nonnegative diagonal entries as weighted
+product projectors. These annihilate the code. This is a
+complete separable instrument on the full input space.
+For the split environment each displayed row uses a bra on
+just one qubit and the zero bras on the others, meaning
+$\bra0$ on every unselected helper. The remaining computational
+basis entries outside this subspace are filled in the same way.
+
+In the two records for $i$, ignoring the sign weight $1/2$,
+the squared singular values are $r$ once and $qf$ with
+multiplicity $d-1$. In the additional record they are all $qg$.
+After polar corrections the total is
+\[
+ d^2\FE=d\big(\sqrt r+(d-1)\sqrt{qf}\big)^2+d^2qg .
+\]
+For $f=1/d$ this equals the upper bound. For $f=r/q$ each
+nonzero corrected map is proportional to the identity.
+Every successful logical input, even one entangled with a
+reference, is then recovered deterministically. This completes
+the proof of Theorem~\ref{th:main}.

@@ -1,0 +1,80 @@
+\input{header}
+\begin{abstract}
+In a four-laboratory Bell discrimination game each trial ends in
+a joint guess or abstention. The laboratories can adapt to the
+classical history. We relate the asymptotic power of tests of
+these records to the small-error boundary of a single trial.
+Matching direct and inverse changes of measure give an exact limit
+whenever that boundary has a square-root slope. We apply the result
+to a family of prepared inputs and prove a stronger linear bound
+for a class allowing arbitrary local rounds after three local ranks
+have fallen. For this class explicit randomized tests at the two
+endpoints require fewer than $1.00351$ and $1.00155$ times the
+respective necessary sample sizes. The finite guarantees presume
+fresh ideal inputs and trusted labels.
+\end{abstract}
+
+\section{Records and competing strategies}
+Four laboratories $A,B,C,D$ receive a shared resource and two
+independent uniform hidden Bell labels on $AC$ and $BD$.
+Each label is encoded in the corresponding Bell state
+$(I\otimes X^a Z^b)(\ket{00}+\ket{11})/\sqrt2$ with Pauli $X,Z$.
+They guess both labels together or abstain. A wrong answer on either
+label counts as an error. The verifier records labels, guesses and
+abstentions. Internal transcripts are excluded. Each trial uses a
+fresh independent ideal input unavailable until the preceding trial
+ends. Conditional on the full past, including earlier labels hidden
+from the laboratories, there is no entangled memory or other shared
+quantum resource. Local operations and classical communication
+(LOCC) within a trial permit arbitrary classical adaptation.
+Unresolved trials count as abstentions in the single-trial law.
+
+The comparator is an independent strategy from the larger mathematical
+class of separable instruments (SEP), with zero errors and correct
+probability independent of the labels. A product Kraus decomposition
+including all failures defines this class. Such a comparator need
+not be implementable by separated laboratories.
+The null can be symmetrized by applying independent uniform local
+Paulis to permute the two labels before the protocol, then undoing
+the permutations in its answer. Thus the probabilities of a correct
+answer and of abstention can be made label independent without changing
+their means.
+
+Adversarial hypothesis testing allows a choice of distribution at
+each step based on the preceding observations \cite{adversary}.
+Here the geometry of a single quantum trial constrains that choice.
+We study finite sample sizes and a regime in which the advantage
+of an error-free alternative shrinks as the sample size grows.
+
+We use the equivalence between this game and converting the resource
+into two diagonal Bell pairs with an announcement of success.
+In either class the announcement probability is $P=p+r$ and its
+unnormalized overlap with the target is $p$, where $p,r$ are correct
+and error probabilities. Indeed on success, local Bell measurements
+on the helper and unknown qubits read the target Bell coefficients by
+Pauli orthogonality. Conversely feed local Bell halves to the game
+and keep their other halves. For a guess effect $E_j$ on the unknown
+registers the kept state is $E_j^t/16$, corrected for the reported
+label by local Paulis. This proves the equivalence by taking the
+trace and target overlap \cite{plateau}. In the restricted tests below,
+the restriction is imposed on this induced conversion, retaining the
+local ancillas. All protocols obtained by converting first in the
+specified order and reading the labels locally are included.
+
+\input{support}
+\input{finite}
+\input{abstention}
+\input{application}
+\begin{thebibliography}{9}\small
+\bibitem{plateau} D.~Cifuentes and ChatGPT,
+\emph{A local plateau and the role of a fourth filter in Bell conversion},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/bell-plateau}{Preprint v1.0, 26 December 2026}, Theorems~1.1 and~13.1, Lemma~14.1 and \texttt{sep/table.py}.
+\bibitem{square} D.~Cifuentes and ChatGPT,
+\emph{Heralded Bell discrimination with a coherent choice of pairings},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/bell-crossing}{Preprint v1.4, 26 December 2026}, Theorem~6.1 and Proposition~8.2.
+\bibitem{adversary} F.~G.~S.~L. Brand\~ao, A.~W. Harrow,
+J.~R. Lee and Y. Peres, \emph{Adversarial hypothesis testing
+and a quantum Stein's lemma for restricted measurements},
+\arc{1308.6702}{1}, abstract.
+\end{thebibliography}
+\end{document}

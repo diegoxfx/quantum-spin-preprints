@@ -1,0 +1,132 @@
+\section{A quantitative local obstruction for the two-to-three cloner}
+We construct a separately convex lower bound on expected loss along
+the tree of Section~2. All receiver states $\beta$ are supported
+on $\Sy^3$, since initially this holds and each update preserves
+the conditional mean and positivity. For $s=|x|^2$ define
+\begin{equation}\label{eq:potential}
+ D_0=p+1-s,\qquad
+ V_0(x,\beta)=\frac{2\norm X_{\hs}^2}{3D_0}+
+                    \frac{(1-s)^2}{504}.
+\end{equation}
+Set the fraction to zero when $D_0=0$, a continuous extension
+since $\norm X_{\hs}\le p$. At the root $V_0=1/504$.
+
+\begin{lemma}
+At a refined leaf $V_0\le p-\ff(M)$.
+\end{lemma}
+\begin{proof}
+Here $s=1$. For $p>0$, let $z_i\ge0$ be the square roots of
+the three eigenvalues of $M/p$. It suffices to prove
+\[
+ \sum_i z_i^4+\tfrac12(\textstyle\sum_i z_i)^2\le 11/6,
+                 \qquad \sum_i z_i^2=1.
+\]
+On the boundary with $z_3=0$ the left side is
+$3/2+z_1z_2-2z_1^2z_2^2\le13/8$. At an interior stationary point
+all $z_i$ solve the same cubic $4z^3-2\lambda z+\sum_i z_i=0$.
+There are at most two distinct positive roots, since the quadratic
+coefficient is zero. For $z_2=z_3$ the ratio of the sum of squared
+deviations of $(z_i^2)$ to that of $(z_i)$ is
+$(z_1+z_2)^2\le3/2$ by $z_1^2+2z_2^2=1$, unless both sums vanish.
+This is the desired inequality after expansion. The cases of equal
+entries and $p=0$ hold directly.
+\end{proof}
+
+\begin{lemma}\label{lem:conv}
+The function $V_0$ is convex in each of $x$ and $\beta$ separately
+on the Bloch ball and the states supported on $\Sy^3$.
+\end{lemma}
+\begin{proof}
+Convexity in $\beta$ follows from the quadratic-over-linear form.
+We prove convexity in $x$ in the open ball and pass to the boundary
+by continuity. Let $a_i,T_{ij},C_{ijk}$ be the expectations in
+$\beta$ of one, two and three Pauli matrices on distinct sites.
+The tensors are symmetric in their indices, $|a|\le1$ and
+$T(w,w)\le |w|^2$ by the operator norm. On the first two sites
+identify a traceless Hermitian $X$ supported on $\Sy^2$ by
+\[
+ Y_i=\Tr(J_i X),\qquad G_{ij}=\Tr[(\sigma_i\otimes\sigma_j)X].
+\]
+Then $G$ is real symmetric and traceless since
+$\sum_i\sigma_i\otimes\sigma_i=2\,\mathrm{Swap}-I$.
+Pauli orthogonality gives
+$\norm X_{\hs}^2=|Y|^2/2+\norm G_{\rm F}^2/4$.
+There are $3+5=8$ real coordinates, so these also give the dual
+norms below. For the actual $X$ of Section~2,
+\begin{equation}\label{eq:YG}
+ p=1+a\cdot x,\qquad Y=a+Tx,\qquad
+ G=T+C(\cdot,\cdot,x)-p I_3/3 .
+\end{equation}
+
+Fix a unit direction $h$, and put $q=x\cdot h$, $t=q^2$,
+$w=x-qh$, $v=|w|^2$, $R_0=1-v$, $A=a\cdot h$,
+$z=1+a\cdot w$, $B=R_0+z$. Thus
+$D_0=B-t+qA$ and $\partial_h D_0=-u$ with $u=2q-A$.
+Let $L=\partial_h X$. Pick $\kappa=0$ for $z\ge R_0$ and
+$\kappa=1$ otherwise. Define linear functionals on the traceless
+space using the coordinates of their argument,
+\[
+ \ell(X)=Y\cdot(h+\kappa q w/3)+G(h,x),\qquad
+ m(X)=-G(h,h)-\kappa Y\cdot w/3 .
+\]
+By \eqref{eq:YG} the third moments cancel in $\ell(L)+m(X)$:
+\[
+ \ell(L)+m(X)=
+ \begin{cases}
+ z/3,&\kappa=0,\\
+ (1-T(w,w))/3,&\kappa=1
+ \end{cases}
+ \ \ge\ \frac{\max\{z,R_0\}}3 .
+\]
+In particular the second case uses
+$q\,w\cdot Th-w\cdot Y=-a\cdot w-T(w,w)$.
+Put $y=R_0/\max\{z,R_0\}\le1$.
+
+Half the directional second derivative of the first term in
+\eqref{eq:potential} is
+\begin{align*}
+ \frac23\left(\frac{\norm{L+uX/D_0}_{\hs}^2}{D_0}
+             +\frac{\norm X_{\hs}^2}{D_0^2}\right)
+ &\ge \frac{2R_0^2}{27 y^2 H},\\
+ H&=D_0\|\ell\|_*^2+D_0^2\|m-u\ell/D_0\|_*^2 .
+\end{align*}
+This is Cauchy--Schwarz applied to $\ell(L+uX/D_0)+(m-u\ell/D_0)(X)$.
+Writing $L_0=2+2v$, $M_0=8/3+2\kappa v/9$, the dual inner products
+are $\|\ell\|_*^2=L_0+t M_0$, $\|m\|_*^2=M_0$ and
+$\la m,\ell\ra_*=-q M_0$. For the matrix terms one takes the
+symmetric traceless part of $hx^\pt$ and $hh^\pt$ and multiplies
+their Frobenius inner products by four. Hence
+\[
+ H=(B+3t-3qA+A^2)L_0+\big((B+t)^2+D_0t\big)M_0 .
+\]
+We give details of a uniform estimate to keep the constant
+independently checkable. We have $yB\le2R_0$ and $y^2 A^2\le R_0$.
+Indeed $\sqrt{R_0}|A|-a\cdot w\le1$ by Cauchy--Schwarz.
+Also $B,D_0\le9/4$ by $2-r^2+r\le9/4$ at $r=|w|,|x|$ respectively.
+With $L_0\le4$ and $M_0\le26/9$, expansion now gives
+\begin{align*}
+ y^2H
+ &\le R_0(3L_0+4R_0M_0)+12\sqrt{tR_0}+35t\\
+ &\le (56/3)R_0+53t.
+\end{align*}
+Here $12+(9/2+1+9/4)26/9<35$,
+$3L_0+4R_0M_0\le50/3$ by substitution, and
+$12\sqrt{tR_0}\le 2R_0+18t$. Consequently
+\[
+ \frac{2R_0^2}{27 y^2 H}
+ \ge\frac{R_0^2}{252(R_0+3t)}
+ \ge \frac{R_0-3t}{252}.
+\]
+Half the second derivative of the remaining term in $V_0$ is
+$-(R_0-3t)/252$, proving the lemma.
+\end{proof}
+
+At every step Jensen's inequality applies to the coordinate
+updated under the reference law. Thus
+$1/504\le\E V_{0,\rm end}\le\E[p-\ff(M)]_{\rm end}\le1-F$,
+proving \eqref{eq:interval} for finite trees and by continuity for
+limits. The script \texttt{check.py} verifies the scalar identities
+in the last estimate and checks representative encodings, product
+effects and the potential in finite dimensions. The proof above is
+uniform in the number of rounds. The gap between the two endpoints
+of \eqref{eq:interval} is unresolved.

@@ -1,0 +1,69 @@
+\section{Exact delivery probabilities at a deadline}
+Suppose individual share erasures are independent with probability
+$p<1$. Give the receiver $M\ge2$ slots for data shares including
+the arriving share. As a baseline, keep every earlier received
+share unaltered until final decoding and abort when there is no
+room to continue. Let $P_M(n)$ be the probability of exact delivery
+within $n$ transmissions for this baseline.
+\begin{prop}
+With an empty sum interpreted as zero,
+\[
+ P_M(n)=\sum_{j=1}^{\min(M-1,\lfloor n/2\rfloor)}
+     (1-p)p^{j-1}\Pr\{\mathrm{Bin}(n-j,1-p)\ge j\}.
+\]
+At an unlimited deadline $P_M(\infty)=1-p^{M-1}$. With the
+decoder of Theorem~\ref{th:memory} and $M=3$, the probability at
+every deadline equals $P_\infty(n)$, the same expression with
+upper limit $\lfloor n/2\rfloor$. Its limit is one.
+\end{prop}
+\begin{proof}
+At each level retry the first transmission until successful.
+The number $j$ of second transmissions through the first successful
+one has law $(1-p)p^{j-1}$. Conditional on $j$, the required
+length is $j$ plus the time for $j$ successes on an independent
+sequence of first transmissions. This splitting follows by sampling
+separate independent streams for first and second attempts.
+The uncompressed decoder needs $j+1$ slots at the last step.
+The two-level decoder follows the very same loss transcript and
+always has space. This proves both formulas.
+\end{proof}
+
+The expected number of transmissions without a cap is
+$(2-p)/(1-p)^2$ as in \cite{YLZ}. Completion means two consecutive
+successful transmissions. For instance put $p=1/5$, with three
+slots including the port. Exact delivery probabilities are
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Deadline & Store every share & Two-level decoder\\
+\midrule
+4 & .89600000 & .89600000\\
+6 & .95539200 & .97177600\\
+8 & .95973376 & .99250176\\
+10 & .95998607 & .99802317\\
+Unlimited & .96000000 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry counts delivered messages, with fidelity one on delivery.
+A missed deadline counts as failure. In particular, the improvement
+at ten transmissions is about $3.804$ percentage points with the
+same three data slots. This is an analytic illustration for a fixed
+scheme, independent of any estimate of present hardware quality.
+
+\deephead{What has to be ideal}
+The physical port must expose a complete share on success, and
+the receiver must have time for its local operations. A missing
+classical flag is a different uncertainty from a missing quantum
+share. Memory errors, false heralds, multiple concurrent sessions
+and changes to the encoding are outside the comparison. In
+particular, the memory lower bound does not constrain protocols
+that first distribute entanglement and later teleport the input.
+
+\deephead{Verification}
+The accompanying \texttt{check.py} verifies the pair identity on
+all basis amplitudes, the correction rule under composition, the
+conditional scores of the finite instruments, and the table against
+an exact recursion. These finite tests supplement the proofs.
+The sources below establish the code and related methods. We
+make no claim that the particular application has priority.

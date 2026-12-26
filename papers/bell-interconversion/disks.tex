@@ -1,0 +1,253 @@
+\section{Three local martingales hitting a common sphere}\label{sec:disks}
+We solve a problem independent of the quantum reduction. Write
+$r$ for the target radius and $1/R=(1-r)/(1+r)$. Each of three
+points in a real Euclidean closed unit ball can move to a random
+point of its current conditional mean. Only one point moves per
+step, in any adaptive order, and the complete record is public.
+Success requires all three points to agree on the sphere of
+radius $r$ at a finite step. There need be no common bound on
+the number of steps. In the degenerate case $r=0$, for arbitrary
+initial positions $x_i$ the answer is $\prod_i(1-\|x_i\|)$ by
+separate concavity. Attain it by sending each point to zero or
+to the unit sphere along its initial ray, keeping zero fixed.
+
+\begin{theorem}\label{thm:disk}
+Suppose $0<r\le1$, with $1/R=0$ at $r=1$. For any three initial points $s_i n$ on a
+common diameter in any positive finite dimension, with $n$ a unit
+vector and $-r\le s_i\le r$, the maximum probability of success is
+\begin{equation}\label{eq:diskvalue}
+  \frac{1+3/R}{4}+
+       \frac{1-1/R}{4r^2}(s_1s_2+s_2s_3+s_3s_1).
+\end{equation}
+Four steps suffice. More generally, when $r<1$ and $|s_i|\le1$ clip the $s_i$
+to $[-r,r]$ in \eqref{eq:diskvalue} and multiply by
+$\prod_i\min\{1,(1-|s_i|)/(1-r)\}$.
+\end{theorem}
+\begin{proof}
+At $r=1$ the formula follows by scaling every process by
+$0<\lambda<1$, applying the upper bound at $r=\lambda$ and
+then taking $\lambda\uparrow1$. The same construction below
+works at $r=1$, declaring failure whenever there is a minority.
+Hence assume $0<r<1$ and first consider the smaller ball.
+Independently send each point to one of $\pm rn$ with its
+prescribed mean. If one sign differs from the other two, send
+the minority point to the majority point with probability
+$1/R$ and otherwise to the unit sphere on its original side.
+Since the chance of three equal signs is
+$(1+\sum_{i<j}s_i s_j/r^2)/4$, this gives \eqref{eq:diskvalue}.
+
+\paragraph{A separately concave polynomial.}
+For three vectors $x,y,z$ let $a=x\wedge y$, $b=y\wedge z$,
+$d=z\wedge x$. Here
+$\langle x\wedge y,v\wedge w\rangle
+=(x\cdot v)(y\cdot w)-(x\cdot w)(y\cdot v)$.
+In the plane these exterior products are signed determinants.
+Define
+\begin{align}
+ S&=x\cdot y+y\cdot z+z\cdot x,\qquad
+ Q=\|a+b+d\|^2-2(\|a\|^2+\|b\|^2+\|d\|^2),\nonumber\\
+ F(x,y,z)&=\frac{2r-r^2+S+\theta Q/(4r)}{2r(1+r)},\qquad
+ \theta=\begin{cases}0&r<1/2,\\1&r\ge1/2.\end{cases}
+ \label{eq:price-disk}
+\end{align}
+The correction vanishes on a common diameter, where $F$ equals
+\eqref{eq:diskvalue}. For fixed $y,z$ the expression for $Q$ is
+\[
+ -\|x\wedge(y+z)\|^2+2\langle b,x\wedge(y-z)\rangle-\|b\|^2.
+\]
+This proves separate concavity by symmetry.
+
+The polynomial is nonnegative whenever at least two points have
+norm at most $r$. Indeed reduce those two to the boundary of that
+smaller disk by separate concavity. Divide the three points by
+$r$ and put $T=1/r$, writing the resulting points after a rotation
+or reflection as $X$, $Y=(u,v,0,\ldots)$, $Z=(u,-v,0,\ldots)$,
+where $|X|\le T$ and $u^2+v^2=1$, embedding in a plane if needed.
+Denote $2T-1+S(X,Y,Z)+\theta Q(X,Y,Z)/(4T)$
+by $G$, so $F=G/(2T+2)$. With $\theta=0$,
+$G\ge2(1-|u|)(T-1-|u|)\ge0$. With $\theta=1$, expansion gives
+\[
+ TG=(u X_1+u^2+T-1)^2+(T^2-1)+u^2(1-|X|^2)\ge0.
+\]
+Here $Q(X,Y,Z)=-4u^2(|X|^2-X_1^2)-8uv^2 X_1-4u^2v^2$.
+Without the restriction on two of the points, $F$ can be negative.
+
+\paragraph{Two directional tests.}
+For unit vectors $n_1,n_2$ put
+\[
+ e=\begin{cases}
+ ((1+r)n_2-(1-r)n_1)/2 & r<1/2,\\
+ n_2 & r\ge1/2,
+ \end{cases}\quad
+ L_1(x)=\frac{1-n_1\cdot x}{1-r},\quad
+ L_2(y)=\frac{1-e\cdot y}{1-r e\cdot n_2}.
+\]
+Both tests are nonnegative and affine because $\|e\|\le1$.
+We prove below that for every unit $u$
+\begin{equation}\label{eq:terminal}
+        L_1(ru)L_2(ru) F(rn_1,rn_2,ru)\ge1 .
+\end{equation}
+It follows that for \emph{all} current points, and every finite
+depth, the probability of a future success is bounded by
+\begin{equation}\label{eq:two}
+        L_1(x)L_2(y)F(rn_1,rn_2,z).
+\end{equation}
+This function is separately concave, nonnegative throughout the
+unit ball and at least one on success. Its conditional mean
+cannot increase. The order of the three sites in this test is free.
+
+\paragraph{Using the tests without a restriction on jump sizes.}
+For $\|y\|,\|z\|\le r$ and arbitrary $x$, we first prove the bound
+\begin{equation}\label{eq:one}
+                L_1(x)F(rn_1,y,z).
+\end{equation}
+Use induction on the number of remaining steps. On a success
+choose $n_2=u$ in \eqref{eq:terminal}, so $L_2(ru)=1$.
+A move of $x$ is covered by affinity. Suppose $y$ moves, fixing
+$x,z$. The infimum of \eqref{eq:two} over $n_2$ is a concave
+continuous function $g(y)$ on the entire unit ball, since the
+sphere is compact and the functions are affine in $y$. On
+$\|y\|=r$ it is at most \eqref{eq:one}, by taking $n_2=y/r$.
+On $\|y\|\le r$ take the smaller of $g$ and \eqref{eq:one},
+and outside take $g$. The resulting function is concave.
+Indeed on any segment it is concave on the inner piece and
+equals $g$ at its endpoints on the sphere. At an entrance the
+right slope can only decrease relative to $g$, and at an exit
+the left slope can only increase. Equivalently compare the
+one-sided secant slopes with those of $g$. This function bounds
+all child values by induction and \eqref{eq:two}, so Jensen
+proves \eqref{eq:one}. The $z$ move uses the other ordering.
+
+If all three points are in the radius-$r$ ball, the bound is
+$F(x,y,z)$ itself. Again use induction. For a move of $x$,
+a child $x'=tn_1$ outside that ball is covered by
+\eqref{eq:one} and the chord inequality
+\[
+ F(tn_1,y,z)\ge \frac{1-t}{1-r}F(rn_1,y,z)
+\]
+using $F(n_1,y,z)\ge0$. An interior child is covered by the
+inductive bound. This proves the claim since $F(ru,ru,ru)=1$.
+The argument includes continuous outcome laws and jumps across
+the entire sphere. For unbounded rounds apply the bound to every
+finite truncation and take the increasing limit.
+
+\paragraph{Initial points outside the smaller ball.}
+One such point is covered by \eqref{eq:one} using its own direction.
+For two such points on the common diameter use \eqref{eq:two}
+with both tests radial, also when $r<1/2$. To justify the extra choice for $r<1/2$
+in the parallel case, putting $c=n_1\cdot u$ gives
+$F(rn_1,rn_1,ru)=(1+rc)/(1+r)$. The radial tests work because
+$(1-rc)^2(1+rc)\ge(1-r)(1-r^2)$.
+For opposite directions the value is $1/R$ and
+$1-r^2c^2\ge1-r^2$. If all three are outside, use the three
+radial tests multiplied by the value at the three clipped points.
+With all signs equal that value is one and each test on a hit is
+at least one. With mixed signs the value is $1/R$ and an opposite
+pair of tests already contributes at least $R$.
+To attain these bounds first send each exterior point to the nearer
+endpoint on its diameter with probability $(1-|s_i|)/(1-r)$
+and to the unit sphere on the same side otherwise. On joint
+success use the smaller-ball protocol. The initial moves at
+these sites replace their initial random sign choices.
+
+\paragraph{Planar reduction for the terminal inequality.}
+Put $a=n_1\cdot u$, $b=n_2\cdot u$, $d=n_1\cdot n_2$ in the
+rest of the proof. On unit vectors the correction is
+$Q=(S+1)(S-3)$ by the exterior product identity. When $\theta=1$
+fix $a$ and $b+d$. Increasing $b$ as far as the positive
+semidefinite Gram condition allows preserves $F$ and can only
+lower $L_1L_2$. The extreme Gram matrix is singular. For
+$\theta=0$ clear the strictly positive denominators of
+\eqref{eq:terminal}. At fixed $a,b$ the inequality is affine
+in $d$, so again its worst case is at a singular Gram matrix.
+Thus three vectors in a plane suffice.
+
+\paragraph{Terminal inequality for $r\ge1/2$.}
+Let $A,B$ be the directed angles from $u$ to $n_1,n_2$ and
+$v=1+\cos A+\cos B+\cos(A-B)$. On three unit vectors the
+determinants obey $Q=(S+1)(S-3)$, by expanding the sine products.
+Thus
+\[
+ F(rn_1,rn_2,ru)=\frac{2(1-r)+r(1-r)v+r^2v^2/4}{2(1+r)} .
+\]
+Put $p=\tan(A/2)$, $q=\tan(B/2)$ and use continuity at the
+exceptional angles. Introduce
+\[
+ t=|pq|,\quad y=(|p|-|q|)^2,\quad U=1+\sigma t,\quad
+ D=(1+t)^2+y,\quad E=(1+Rt)^2+Ry ,
+\]
+where $\sigma$ is the sign of $pq$ (either sign if zero).
+Then $v=4U/D$ and the two normalized linear factors in \eqref{eq:terminal}
+have product $E/D$. After clearing the denominator,
+\eqref{eq:terminal} is equivalent to
+\begin{equation}\label{eq:poly}
+ P=(R+1)(Rt^2-1)D^2+E\big(2UD+(R-1)U^2\big)\ge0 .
+\end{equation}
+In fact the left side of \eqref{eq:terminal} minus one is $rP/(R D^3)$.
+
+\paragraph{Checking the signs.}
+For $\sigma=+1$ the polynomial has nonnegative coefficients
+in $t,y$ for $R\ge3$. This also follows by taking $\sigma=-1$
+first. The two values differ by $4tE(D+R-1)$.
+For the minus sign the coefficients of $y^2,y,1$ are respectively
+\begin{align*}
+ P_2={}&R-1-2Rt+R(R+1)t^2,\\
+ P_1={}&R(R-1)-2(R^2-2R+3)t+(5R^2-7R-2)t^2\\
+ &\quad+2R(R+1)(t^3+t^4),\\
+ P_0={}&2R(R-2)t+(R^3-2R^2+4R-9)t^2
+                  -2(R^3-5R^2+3R+3)t^3\\
+ &\quad+(R+1)(R^2+2R-1)t^4+2R(R+2)t^5+R(R+1)t^6 .
+\end{align*}
+The quadratics in the first two lines are positive by completing
+the square. The products of constant and quadratic coefficients
+minus the squares of half the linear coefficients are
+$R(R^2-R-1)$ and
+$4h^4+40h^3+139h^2+200h+96$, where $h=R-3$.
+For $P_0$ put $J=R^3-5R^2+3R+3$.
+When $J\le0$ all coefficients are nonnegative.
+When $J>0$ subtract $Jt^2(1-t)^2$. The remaining coefficients
+of $t^2,t^4$ are $3R^2+R-12$ and $8R^2-2R-4$, respectively,
+and the cubic disappears. This proves \eqref{eq:poly}.
+
+\paragraph{Terminal inequality for $0<r<1/2$.}
+Use the same directed angles and half-angle variables $p,q$.
+Write
+\[
+ c=e\cdot u=((1+r)b-(1-r)a)/2,\qquad
+ f=e\cdot n_2=((1+r)-(1-r)d)/2 .
+\]
+We must prove
+\[
+ W=(1-ra)(1-rc)\big(1+r(d+a+b-1)/2\big)-(1-r^2)(1-rf)\ge0 .
+\]
+With $A=1-r^2$, direct substitution gives
+\begin{align*}
+ \frac{(1+p^2)^3(1+q^2)^2}{2r^2}\,W
+={}& A(2p^2+q^2)+2(3-r^2)p^2q^2
+       +2(1-r)(p^4+p^2q^4)\\
+ &+2(3-r)p^4q^2+(1-r)(r+3)p^4q^4
+       +A(p^6q^2+p^6q^4)\\
+ &+A(pq^3+p^5q)+(1-r)(3r+1)p^3q\\
+ &+(3+4r-3r^2)p^3q^3+2(r+1)p^5q^3 .
+\end{align*}
+For an explicit sign check put $P=|p|$, $Q=|q|$ in the
+following estimates only. The first two lines dominate
+\[
+ \tfrac34(2P^2+Q^2)+\tfrac{11}2P^2Q^2+P^4+P^2Q^4+
+ 5P^4Q^2+\tfrac74P^4Q^4+\tfrac34(P^6Q^2+P^6 Q^4).
+\]
+The absolute values of the terms on the last two lines are
+covered by adding the following elementary square inequalities:
+\begin{align*}
+ PQ^3&\le\tfrac34 Q^2+\tfrac13P^2Q^4,&
+ P^5Q&\le\tfrac23P^4+\tfrac38P^6Q^2,\\
+ \tfrac43P^3Q&\le\tfrac13P^4+\tfrac43P^2Q^2,&
+ 2P^3Q^3&\le\tfrac23P^2Q^4+\tfrac32P^4Q^2,\\
+ \tfrac94P^3Q^3&\le\tfrac12P^4Q^4+\tfrac{81}{32}P^2Q^2,&
+ 2P^5Q^3&\le\tfrac34P^6Q^4+\tfrac43P^4Q^2,\\
+ P^5Q^3&\le\tfrac38P^6Q^2+\tfrac23P^4Q^4 .
+\end{align*}
+Here $(1-r)(3r+1)\le4/3$, $3+4r-3r^2\le17/4$ and $2(r+1)\le3$.
+As before the exceptional angles follow by continuity.
+This proves \eqref{eq:terminal} and completes the theorem.
+\end{proof}

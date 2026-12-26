@@ -1,0 +1,115 @@
+\section{A family with computable optimal error}\label{sec:fermions}
+
+Let $n=2k+1$, $h=k+1$, $d=\binom nk=\binom nh$. Use the two adjacent
+particle sectors $\bigwedge^k\C^n$ and $\bigwedge^h\C^n$ with orthonormal
+wedge bases. Let $c_i$ be exterior multiplication on the left by the
+$i$th basis vector. These are the creation matrices used by Haagerup
+and Itoh \cite{HI}, also described in \cite{BBLM}. Define
+\[
+ V_i=c_i/\sqrt h,\qquad
+ \Phi_n(\rho)=\sum_{i=1}^n V_i\rho V_i^\dagger .
+\]
+Every input basis element has $h$ vacant modes and every output basis
+element has $h$ occupied modes. Hence the channel is trace preserving
+and unital. The $V_i$ are pairwise orthogonal in the Hilbert--Schmidt
+inner product with squared norms $d/n$.
+
+\begin{theorem}[Exact finite formula]\label{th:fermions}
+Let $1\le L\le n$. Draw an $h$-element subset of $\{1,\ldots,n\}$
+uniformly and let $R$ count its intersection with $\{1,\ldots,L\}$.
+Then
+\begin{equation}\label{eq:hyper}
+ D_L(\Phi_n)=C_L(\Phi_n)
+ =1-\frac{n}{h}\left(\E\sqrt{R/L}\right)^2 .
+\end{equation}
+For $L\ge n$ both errors vanish.
+\end{theorem}
+\begin{proof}
+Let $\Pi$ project onto the span of the vectorized $V_i$. Then
+$J(\Phi_n)/d=\Pi/n$. Use a maximally entangled input and test this
+projector on the output. The target passes with probability one.
+For any isometric list $U=(U_l)_{l=1}^L$ the pass probability is
+\[
+ \Tr(\Pi J_U/d)=n\sum_{i,l}|\tau V_i^\dagger U_l|^2,\qquad
+ \tau=\Tr/d .
+\]
+Maximizing over all lists also gives the maximum over their mixtures.
+By Euclidean duality in the coefficients and then trace-norm duality,
+this maximum is
+\begin{equation}\label{eq:test}
+ f=n\max_{\substack{H\in\C^{L\times n}\\\Tr H^\dagger H=1}}
+       \big(\tau |(H\otimes I)V|\big)^2 .
+\end{equation}
+Indeed a norm-one coefficient matrix gives a linear pairing with
+the displayed stack. The polar partial isometry of any such stack can
+be completed to an isometry from dimension $d$ to $Ld$.
+
+The singular values in \eqref{eq:test} depend only on those of $H$.
+Unitary mixing of rows is immaterial, and unitary mixing of the
+creation matrices is implemented by unitaries on the input and
+output sectors. Explicitly
+$(\bigwedge^h U)c_i(\bigwedge^k U)^\dagger=\sum_j U_{ji}c_j$
+for a mode unitary $U$. With $x_i$ the at most $L$ nonzero squared
+singular values placed on the first $L$ coordinates and padded by
+zeros, the squared modulus is unitarily equivalent to
+$h^{-1}\sum_i x_i c_i^\dagger c_i$. Its eigenvalues are
+$h^{-1}\sum_{i\in S}x_i$ for the $h$-element vacancy sets $S$.
+The normalized trace of the square root is symmetric concave in
+$x_1,\ldots,x_L$ with sum one. Thus $x_i=1/L$ on those coordinates
+maximizes it. This gives $f=(n/h)(\E\sqrt{R/L})^2$. The test proves
+$D_L(\Phi_n)\ge1-f$.
+
+For attainability choose a maximizing list and average its channel
+under mode permutations and independent diagonal phases that are
+third roots of unity, acting by the corresponding input and output
+exterior powers. This finite group preserves $\Pi$ and hence the
+test probability. Denote the averaged normalized Choi matrix by $J'$.
+We verify that $J'\ge f\Pi/n$.
+
+In the vectorized matrix basis $\ket{T}\bra{S}$, with $|T|=h$ and
+$|S|=k$, the diagonal phase character is the indicator of $T$ minus
+the indicator of $S$, modulo three. The character of $c_i$ is the
+$i$th coordinate vector. Its entire character space is spanned by the
+matrix units with $i\notin S$, $T=S\cup\{i\}$, because a negative
+coordinate cannot be mistaken for a positive one modulo three.
+Within this space use the signed basis $c_i\ket S\bra S$. All mode
+permutations fixing $i$ permute these basis elements transitively,
+with no residual sign by the exterior-power identity. The only fixed
+line is therefore the span of $c_i$. The invariant operator $J'$ maps
+this line to itself. Permuting $i$ shows the eigenvalue is the same
+on every such line and the test probability sets it to $f/n$.
+Positivity on the orthogonal complement proves the desired domination.
+Thus $C_L(\Phi_n)\le1-f$. The case $L\ge n$ uses the target itself.
+\end{proof}
+
+\begin{cor}[Lower bound through second order]\label{cor:fermions}
+For $B_L$ binomial with $L$ trials of probability $1/2$,
+\begin{equation}\label{eq:binomial}
+ \sup_{d,\Phi}D_L(\Phi)\ \ge\
+ 1-\left(\E\sqrt{2B_L/L}\right)^2
+ =\frac{1}{4L}+\frac{7}{32L^2}+O(L^{-3}) .
+\end{equation}
+\end{cor}
+\begin{proof}
+At fixed $L$ let $n=2k+1$ tend to infinity in \eqref{eq:hyper}.
+The vacancy indicators on the first $L$ coordinates converge jointly
+to independent fair bits, by sampling without replacement. For the
+expansion put $Z=2B_L/L-1$, the mean of $L$ independent symmetric
+signs. Its odd moments vanish, $\E Z^2=1/L$,
+$\E Z^4=3/L^2-2/L^3$ and $\E Z^6=O(L^{-3})$ by counting equal labels.
+On $[-1,1]$ the Taylor polynomial of $\sqrt{1+z}$ through degree
+five has uniform error bounded by a constant times $|z|^6$,
+by continuity of the remainder ratio at both endpoints and at zero.
+It follows that
+\[
+ \E\sqrt{1+Z}=1-\frac{1}{8L}-\frac{15}{128L^2}+O(L^{-3}).
+\]
+Squaring proves \eqref{eq:binomial}. Only after taking the supremum
+for each fixed $L$ do we let $L$ grow.
+\end{proof}
+
+For example, the three-mode channel has $D_1=C_1=1/3$.
+In the large-mode limit the errors for $L=1,2$ in this family tend to
+$1/2$ and $1-(1/2+\sqrt{2}/4)^2$, respectively. The construction is a
+channel between sectors of equal dimension. The simulator is allowed
+general local quantum operations and need not conserve particle number.

@@ -1,0 +1,141 @@
+\input{header}
+\newcommand{\loc}{\mathrm{LOCC}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\FE}{F_{\rm e}}
+\newcommand{\sLO}{F_{\loc}}
+\newcommand{\sSE}{F_{\sep}}
+\newcommand{\keti}{\ket{i}}
+\newcommand{\we}{\mathop{\bigwedge}\nolimits}
+\newcommand{\Trn}{\operatorname{Tr}}
+\newcommand{\adju}{\operatorname{adj}}
+\begin{abstract}
+An unknown qudit travels coherently to either a receiver or an
+accessible environment. We determine the best entanglement fidelity
+of recovery at the receiver, both by local operations with arbitrary
+classical communication and by complete separable instruments.
+One measurement of the environment attains the local optimum.
+The separable optimum is strictly larger at every nontrivial
+transmission probability $q$, and equals one exactly for
+$q\ge d/(d+1)$, where $d$ is the logical dimension. Both optima
+survive splitting the environment into $d$ separate qubits.
+The proof for local protocols uses the roots of an averaged
+characteristic polynomial. For separable operations a bound on
+the second exterior power is attained by a finite measurement.
+The same formulas give optimal discrimination probabilities for
+an orthogonal encoded Bell basis. For two qutrits and a logical
+qubit at $q=2/3$, separable recovery is perfect while any local protocol,
+including a limit of protocols, has entanglement fidelity at most
+$1/2+\sqrt{2}/3$. A binary decision test for this label task
+has an exact adaptive trial budget of 103 at specified error
+levels. With shared entanglement we find a family of one-shot
+merging problems where feedback reduces the exact cost
+from $2\log_2 K$ to $\log_2 K$ ebits, for every integer $K\ge2$.
+At allowed infidelity $\eta$, the supremum of the saving over this
+erasure family is $\tfrac12\log_2(1/\eta)-2+o(1)$ ebits
+as $\eta$ tends to zero. Finally we determine the sharp recovery
+tradeoff for a detector that learns the location of the message,
+both with and without access to its classical outcome.
+\end{abstract}
+
+\section{One message and two accessible outputs}
+Let $d\ge2$ be an integer and write $r=1-q$, $0\le q\le1$.
+At the environment $E$ and the receiver $D$ reserve the basis
+vector $\ket0$ for a flag orthogonal to the $d$ message levels.
+The input is the image of one logical system under the isometry
+\begin{equation}\label{eq:V}
+ V_q\keti=\sqrt q\,\ket0_E\keti_D+\sqrt r\,\keti_E\ket0_D,
+                    \qquad 1\le i\le d .
+\end{equation}
+Ignoring $E$ gives the erasure channel with erasure probability $r$.
+We retain both outputs, including coherence between the two
+locations. All local operations may mix flags with message levels.
+The model assumes neither dephasing of this superposition nor a
+local particle-number restriction.
+
+A decoder returns a $d$-dimensional quantum system at $D$. Its
+performance is the entanglement fidelity $\FE$ of the resulting
+logical channel $\mathcal C$ at the maximally mixed input,
+\[
+ \FE(\mathcal C)=
+ \la\Phi_d|(\mathcal C\otimes\mathrm{id})(\proj{\Phi_d})|\Phi_d\ra,
+ \qquad \ket{\Phi_d}=d^{-1/2}\sum_{i=1}^d\ket{ii}.
+\]
+The reference is inaccessible. The laboratories have local
+ancillas and classical communication, with no additional shared
+entanglement. LOCC permits arbitrary local instruments with a
+classical history, one laboratory acting at a time. We allow
+standard Borel outcome spaces and finite-dimensional registers
+at each finite step. A protocol can announce outputs at finite
+times with no common depth bound. We also treat limits of
+finite protocols in the topology of channels. SEP requires
+product Kraus maps for the complete operation, including all
+records that are discarded in a particular realization. Both
+decoders are trace preserving.
+
+\begin{theorem}\label{th:main}
+The optimal entanglement fidelities are
+\begin{align}
+ \boxed{\displaystyle
+ \sLO(q)=\frac{(\sqrt{q+dr}+(d-1)\sqrt q)^2}{d^2}} \ ,\qquad
+    q_0&=\frac d{d+1},\label{eq:lo}\\
+ \sSE(q)&=
+ \begin{cases}
+ \displaystyle\frac{d+(d-1)\big((d-1)q+2\sqrt{dqr}\big)}{d^2},
+                              &0\le q\le q_0,\\[2mm]
+ 1,& q_0\le q\le1 .
+ \end{cases}\label{eq:se}
+\end{align}
+Both are attained by finite instruments. The local optimum needs
+only one-way communication towards $D$. Both formulas are unchanged
+if the flag of $E$ is encoded by $\ket{0}^{\otimes d}$ and level
+$i$ by a single excitation at laboratory $i$, with all $d$ helpers
+acting separately.
+\end{theorem}
+
+The separation is strict for $0<q<1$. In the first regime the
+difference is
+\[
+ \sSE-\sLO=\frac{(d-1)q}{d^2}
+       \left(1-\frac{2\sqrt q}{\sqrt{q+dr}+\sqrt{dr}}\right)>0
+           \quad(0<q\le q_0),
+\]
+since $dr\ge q$. In the second regime use strict Cauchy--Schwarz
+in \eqref{eq:lo} for $q<1$. In particular for $d=2$ one obtains
+\[
+ \sLO=\tfrac12(1+\sqrt{2q-q^2}),\qquad
+ \sSE=\tfrac12(1+q/2+\sqrt{2qr})\quad(q\le2/3).
+\]
+At $q=2/3$, SEP transmits every superposition with certainty.
+The optimal local fidelity is $1/2+\sqrt2/3\simeq .971405$.
+An accessible, coherent erasure flag is essential to the task.
+The results concern a single use and make no assertion about
+asymptotic communication rates.
+
+\input{context}
+\section{A common objective for product maps}\label{sec:cost}
+For Kraus operators $T$ of a channel on the logical input and output,
+direct expansion gives $\FE=d^{-2}\sum_T|\Tr T|^2$. A product
+decoder can be refined until the map at $E$ is a single row
+$(a,x_1,\ldots,x_d)$. At $D$ write the columns of the cumulative
+map as $w,D_1,\ldots,D_d$. The resulting matrix on the input is
+\begin{equation}\label{eq:cols}
+      T_i=\sqrt q\,a D_i+\sqrt r\, x_i w,\qquad i=1,\ldots,d.
+\end{equation}
+For now the rows at $D$ can have any common output dimension.
+At the end the trace bound $|\Tr T|\le\|T\|_1$ uses the sum of
+singular values. It is attained by undoing the isometry in the
+polar decomposition, completing the local map arbitrarily off
+the image of $T$. Thus if a branch is known, the optimal
+contribution to $d^2\FE$ is $(\Tr\sqrt{T^\dagger T})^2$.
+For an upper bound we can refine unrecorded environments and
+use this contribution on every product branch. All sums over
+records can equally be integrals of Kraus densities.
+\input{roots}
+\input{separable}
+\input{extensions}
+\input{merging}
+\input{messages}
+\input{statistics}
+\input{monitor}
+\input{sources}
+\end{document}

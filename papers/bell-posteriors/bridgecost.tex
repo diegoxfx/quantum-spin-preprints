@@ -1,0 +1,47 @@
+\paragraph{A second version of the visit bill.}
+We will use the preceding bound for one part of the weight
+and a second bound for the remaining part. In the latter put
+\[
+       d=8,\qquad j=.0015+.047u,\qquad m_0=j/d .
+\]
+When $x_c\ge0$, before minimizing the lower estimate for
+$D(b'+k,b')+2kx_c$ add
+\begin{equation}\label{eq:add}
+ m_0\{2d(x_c-a_e)+2d(B_1-A)-2d^2(1-r-B_1)-(g-B_1)\}.
+\end{equation}
+This can only weaken a lower bound up to the controlled deficit
+by \eqref{eq:bridge}. When $x_c<0$ add only
+$-m_0[2d^2(1-r-B_1)+(g-B_1)]$, using $B_1\le1-r$ and the
+case $d=0$ of \eqref{eq:bridge}.
+
+In the positive branch, $-2ja_e\ge-2jM_0$.
+In the two endpoint tests for \eqref{eq:tilted}, $B,k$ therefore
+become $B+j,k+j$ inside the variable part. At $|x_c|=M_0$ the
+bound stays $-(B-k)^2$. At zero it suffices to have
+$(1+\alpha_r)(B-k)^2\ge(B+j)^2$. The ratio
+$(B+j)/(B-k)$ is largest at $S=0$. Both cases of $\alpha_r$
+are checked with $B-k=b'r-k(1-r)$ there. Thus the
+scalar terms of \eqref{eq:add} remain available after the same
+telescoping argument. In comparing the two signs the positive
+branch now carries an extra $2j(B_1-A)\le j(1-r)$.
+The verifier checks
+\[
+  2k[2(b'-kr)-(1+2b')(1-r)(1+.32v_r)]\ge j(1-r).
+\]
+Consequently the same tail subtraction pays for using the
+positive branch in both cases. The additional conditional lower
+bound is precisely
+\[
+ m_0\{(1+2d^2)B_1+2d(B_1-A)-2d^2(1-r)-g\}.
+\]
+
+In the matching law,
+\[
+             \E_s[g\,;\,X_r]\le Q+\Pr_s(\ans\cap X_r)+o(1).
+\]
+Indeed the left side is the visit probability in the other
+matching law by stopping. Discard the unvisited answers of that
+law from total mass one. On answers the two terminal densities
+agree in the limit by Lemma~\ref{lem:leaf}, including zero-weight
+answers. The absolute difference integrated over answers tends
+to zero, uniformly bounding the error on any subset.

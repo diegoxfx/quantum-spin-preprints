@@ -1,0 +1,131 @@
+\section{A hand-checkable boundary at three tenths}\label{sec:complexedge}
+\begin{prop}\label{prop:threshold}
+Suppose $0\le H_0\le3/10$ and, in some compatible frames,
+\[
+      F_0\le H_0,\qquad 1-2H_0\le\Real\prod_i\bb_i^{\rm orig},
+\]
+where the original entries are used on the right.
+Then $2p\le H_0$ for every completion.
+\end{prop}
+\begin{proof}
+Assume a strict violation. Independently keep fewer hits so that
+the new rewards decrease strictly from above to $H_0$. All other
+outcomes can be treated as failures. Every member of the sequence
+violates $2p\le F_0$. The divided masses $m$ tend to
+$m_*=H_0/(2\om)$, with $m_*\ge1/5$ by Lemma~\ref{lem:fifth}.
+We have $\om\ge1-2H_0$, so $m_*\le3/8$. Write $R_s=\Es R$
+and similarly for other hit integrals. In every member
+\[
+       1-2H_0\le\om(1-h)\le\om(1-2m+R_s/2).
+\]
+Thus $R_s/2\ge j_*=(14m_*/3-1)_+$ because $m\ge m_*$ and
+$2/H_0-2\ge14/3$. Also
+$R_s\le3S\le Y^2\le(9m/4)^2$ by \eqref{eq:newangles} and
+\eqref{eq:compact}. Passing to the limit gives $m_*<1/4$, since
+$14m/3-1-81m^2/32$ is positive throughout $[1/4,3/8]$.
+Restrict to the tail $m<1/4$.
+
+\deephead{Two endpoints}
+Let $x$ be the largest of the $y_i$ and $v$ the second largest.
+Then $D_*\le x(Y-x)^2/4$. Since $x\le2m$, we obtain
+\[
+ Y<2m+m(Y-x),\qquad
+ v\le\min\{x,4(2m-x)/3\},\qquad
+ j_*\le3Y(Y-x)/2\le(9/8)(2m-x).
+\]
+The last inequality uses $Y\le9/16$. For any index $k$ we have
+\[
+ Q\le(R-R_k^{\rm h})/2+\sqrt{2R_k^{\rm h}(R-R_k^{\rm h})}
+   \le 2R/3+7R_k^{\rm h}/3,\qquad
+ M_k/2\le R-R_k^{\rm h}\le (9R-3Q)/7 .
+\]
+The first step follows by summing the three bounds
+$Q_k^{\rm h}\le\sqrt{R_i^{\rm h}R_j^{\rm h}}$.
+For $\lambda=\lambda_m$ it follows that
+\begin{align}
+ \tfrac12\Es\sum_k\lambda(y_k)M_k
+   &\le l Q_s+k_0 R_s,\label{eq:twopairs}\\
+ l&=(10\lambda(v)-3\lambda(x))/7,\quad
+ k_0=(9\lambda(x)-2\lambda(v))/7.\nonumber
+\end{align}
+Indeed use $\lambda(v)$ on all terms and add only the excess
+at the largest index. The right side is convex and nondecreasing
+in both coordinates \emph{after integration}, since
+$R_s/2<Q_s\le R_s$ by \eqref{eq:qr}, \eqref{eq:budget} and
+Cauchy--Schwarz. Its maximum is bounded by the larger endpoint
+value for
+\[
+             (x,v)=(8m/7,8m/7),\qquad
+             (x,v)=(2m-8j_*/9,32j_*/27).
+\]
+If the second endpoint has first coordinate smaller than $8m/7$,
+the first alone suffices. Otherwise increase $v$ to its upper
+bound, use monotonicity up to $8m/7$, and convexity from there.
+Take a subsequence using the same choice of endpoint.
+
+\deephead{Two scalar comparisons}
+Use the corresponding $l,k_0$ in \eqref{eq:twopairs}. They are
+nonnegative since $\lambda(2m)/\lambda(0)\le15/7$.
+By \eqref{eq:cov}, \eqref{eq:budget} and \eqref{eq:qh},
+\begin{equation}\label{eq:lastsign}
+             0>(1-l)Q_s-k_0 R_s-\chi_s+3C_s .
+\end{equation}
+Let $\theta=1-l-2k_0$. If $\theta>0$ and $3-5l-6k_0>0$
+then \eqref{eq:lastsign} is impossible, because
+$R_s\le 2Q_s-2\chi_s$ and $Q_s\ge5\chi_s/2$.
+For another comparison put $U=\Es u$. We have
+\[
+ C_s\ge U^2/(2m),\quad
+ Q_s\ge R_s/2+\chi_s+3U^2/(2m),\quad \chi_s\le2U-U^2/m .
+\]
+Consequently for $\theta>0$,
+\[
+ 0>\theta R_s/2-2lU+(3-l/2)U^2/m
+ \ge \theta j_*-l^2m/(3-l/2).
+\]
+Thus $(3-l/2)\theta j_*-ml^2>0$ also suffices.
+
+\deephead{Checking the endpoints}
+All needed signs are strict at $m_*$ and hence hold on the tail
+by continuity. Here are details for checking them. In this
+calculation write $m$ for the limit, $j=14m/3-1$,
+$d_z=2-(1-m)(1+z)$, $D'=7d_xd_v$, $L=D'l$, $K=D'k_0$.
+Use
+\[
+ T=D'-L-2K,\qquad W_1=3D'-5L-6K,\qquad
+ W_2=(6D'-L)Tj-2mL^2 .
+\]
+Check $T$ on each interval, $W_1$ on its portion $m\le2/9$
+and $W_2$ on $m\ge2/9$. The minima of the Bernstein
+coefficients, in respective degrees $4,4,9$, are
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$(x,v)$ & interval & $T$ & $W_1$ & $W_2$\\\midrule
+$(8m/7,8m/7)$ & $[0,1/4]$ & $29/56$ & $415/6561$ & $389421392/1162261467$\\
+$(2m,0)$ & $[0,3/14]$ & $37/49$ & $36/49$ & ---\\
+$(2m-8j/9,32j/27)$ & $[3/14,1/4]$ & $967/3888$ & $312377/14348907$ & $143483029/1088391168$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, on $[a,b]$ expand $P(a+(b-a)z)=\sum p_i z^i$.
+The degree-$n$ coefficient of index $r$ is
+$\sum_{i\le r}p_i\binom ri/\binom ni$.
+The Bernstein basis is nonnegative and sums to one.
+The optional script \texttt{edge.py} repeats these eight
+short rational checks. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:covariance}\ref{it:covsmall}]
+At $\rr(M)=1$ take an eigenline for a maximizing eigenvalue,
+transport it by $X_2,X_1,X_0$, and use these nonzero lines as
+first coordinates. The resulting upper triangular matrices have
+first entries $a_i(1+\mathrm i\eta)$ with $a_i>0$,
+$\prod a_i=1$, after distributing the phase equally. This follows
+from the defining cosine in $\rr$. Their second entries give
+the other eigenvalue. Now $\prod(D_i+s_i)=\prod(2-a_i)\le1$
+by AM--GM, and
+$2H=1+3\eta^2-\Real\prod\bb_i^{\rm orig}$.
+Apply Proposition~\ref{prop:threshold} with $H_0=H$.
+\end{proof}

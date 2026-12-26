@@ -1,0 +1,115 @@
+\input{header}
+\begin{abstract}
+We approximate unital quantum channels by classical mixtures of
+channels with Kraus rank at most $L$. Equivalently, each draw may use
+a pure quantum environment of dimension $L$. The worst optimal half
+diamond distance over all finite dimensions is
+$1/(4L)+7/(32L^2)+O(L^{-3})$. Both terms remain the same under the
+stronger requirement that the average simulator dominate a multiple
+of the target in completely positive order. The upper bound uses a
+support-function argument, a rectangular completion of its optimizer
+and Gaussian moments. For a matching obstruction we determine the
+exact error of a channel adding a fermion between two adjacent
+particle sectors. A finite comparison also gives exact auxiliary qubit counts at
+several tolerances, including five qubits at one percent.
+We give the exact dimension-free error for
+Schur targets, which differs at second order.
+\end{abstract}
+
+\section{The simulation problem}
+A laboratory may sample a classical label, apply the corresponding
+unitary to a system and a pure auxiliary system, and discard the latter.
+The auxiliary dimension limits the Kraus rank on each draw. Every
+channel with that rank bound is implementable in this way, by extending
+its Stinespring isometry to a unitary. We allow arbitrary classical
+randomness and do not count gates. The average channel, with no
+postselection, is the operational output.
+
+Write $\mathcal M_L(d)$ for the convex hull of completely positive
+trace-preserving maps on $d$ dimensions of Kraus rank at most $L$.
+A channel is unital if $\Phi(I_d)=I_d$. Define
+\begin{align}
+ D_L(\Phi)&=\min_{\Psi\in\mathcal M_L(d)}\tfrac12\norm{\Psi-\Phi}_\diamond,
+ \label{eq:diamond}\\
+ C_L(\Phi)&=\min\{\eta\in[0,1]:\exists\Psi\in\mathcal M_L(d),\
+              \Psi-(1-\eta)\Phi\text{ completely positive}\}.
+ \label{eq:dom}
+\end{align}
+Half diamond distance is the largest change of a measurement
+probability on any input including an untouched reference. Equivalently
+one maximizes half the trace norm of the difference of the two outputs
+over density matrices on the system and a reference of dimension $d$,
+by purification, Schmidt decomposition and trace-norm duality.
+The second criterion asks that the simulator equal
+$(1-\eta)\Phi+\eta\Lambda$ for some channel $\Lambda$, as follows by
+taking the trace. In particular $D_L\le C_L$. No success record is
+implied by such a decomposition of the average.
+
+Let $D_L^*$ and $C_L^*$ denote the respective suprema over all finite
+dimensions and all unital targets. The simulator components need not
+be unital.
+\begin{theorem}\label{th:main}
+For every $L\ge1$ and $B_L\sim\mathrm{Binomial}(L,1/2)$,
+\begin{equation}\label{eq:envelope}
+ 1-\big(\E\sqrt{2B_L/L}\big)^2\ \le\ D_L^*\ \le\
+ C_L^*\ \le\ \frac{1}{L+1}.
+\end{equation}
+In particular $D_1^*=C_1^*=1/2$. As $L\to\infty$,
+\begin{equation}\label{eq:asym}
+ \begin{aligned}
+ D_L^*&=\frac{1}{4L}+\frac{7}{32L^2}+O(L^{-3}),\\
+ C_L^*&=\frac{1}{4L}+\frac{7}{32L^2}+O(L^{-3}).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+The two-term statement does not assert equality of the two worst
+errors at each finite $L$. The proof of the upper bounds is in
+Sections~\ref{sec:geo}--\ref{sec:mom}. The matching example is in
+Section~\ref{sec:fermions}. For a small error tolerance $\epsilon$
+the least universally sufficient environment dimension in either
+criterion is $1/(4\epsilon)+O(1)$ as $\epsilon\downarrow0$.
+A dimension $L=2^b$ uses $b$
+auxiliary qubits. The worst case allows the target dimension to grow
+with the budget.
+
+\deephead{Relation to earlier work}
+Kotowski and Kotowski \cite{KK} formulate the same convex hull as a
+model of randomization and identify approximate diamond-distance
+simulation as a direction for investigation. Their main results
+concern an accessible success flag and an exact conditional channel.
+The present approximation of the unconditional output does not supply
+that flag. For $L=1$ one obtains mixtures of unitary channels, a
+long-studied question related to quantum Birkhoff problems
+\cite{YDX}. The endpoint constant is consistent with the positive
+noncommutative Grothendieck inequality and the creation-matrix
+examples of Haagerup and Itoh \cite{HI,BBLM}. For phase noise the
+underlying scalar constant is a rank-constrained positive semidefinite
+Grothendieck constant \cite{FL}. We include proofs in channel notation.
+
+The support argument is related to environment measurements in
+one-shot state merging. A rectangular matrix applied to a Kraus list
+mixes the environmental degrees of freedom, and a polar correction
+controls its trace norm. For simulation the resulting inequality has
+to hold for every linear test of a Kraus list. This quantifier is
+what yields domination of a whole channel.
+
+\input{geometry}
+\input{moments}
+\input{fermions}
+\input{schur}
+\input{budgets}
+\section{Limits and reproducibility}
+The upper proof is existential. In particular the polar isometry used with each Gaussian draw can depend on the
+support test. The law of the Gaussian matrix is fixed. Finite-dimensional
+separation yields a single mixture working for the channel, without
+giving an efficient synthesis algorithm. The guarantee is for classical
+randomization with an unobserved environment. Neither the rank of the
+average map nor the number of classical labels is bounded by $L$.
+No laboratory validation is assumed.
+
+The accompanying script checks the particle-sector construction and
+the finite test for small dimensions, and evaluates the bounds and
+expansion coefficients. The algebraic arguments establish uniformity
+over unbounded dimension.
+\input{refs}
+\end{document}

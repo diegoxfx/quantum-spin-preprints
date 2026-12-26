@@ -1,0 +1,102 @@
+\section{Proof by stopping before a useful helper measurement}
+\deephead{Sufficiency}
+The real affine space of trace-one Hermitian matrices here has
+dimension $4d^2-1$. By Carath\'eodory's theorem write
+$\rho=\sum_j w_j\beta_j$ with at most $4d^2$ terms in $\hh$.
+In a Schmidt basis across $RE:D$ let $D$ use the effects
+$(\rho^{-1/2}w_j\beta_j\rho^{-1/2})^\pt$, using the inverse on
+the support and identifying the two Schmidt supports. They sum
+to the support projection. Assign the unused orthogonal complement
+to one outcome. Positive square roots leave a pure state per
+outcome with $RE$ marginal $\beta_j$. Given $j$, the helper measures
+the indicated spin and reports the sign. The remaining pure state
+on $RD$ has uniform reference and is corrected by a local isometry
+on its Schmidt support. This proves (ii)$\Rightarrow$(iii).
+The implication (iii)$\Rightarrow$(i) is immediate.
+
+\deephead{An artificial probability law}
+Represent a finite protocol as a tree with cumulative local maps
+$A:E\to E'$ and $B:D\to D'$ at the current node. Local environments
+may be retained, with later operations ignoring them. At the end
+refine the helper into rows by projecting every unobserved helper
+register in a basis. This does not change the score after averaging.
+Complete instruments even on histories that have zero physical
+probability. For general measurable outcomes in finite dimensions
+the same calculations use densities of the completely positive
+maps with respect to their trace measures and conditional integrals.
+
+Run the tree on the product state $I_E/2\otimes\psi_D$ instead.
+Under this reference law set
+\[
+ P=\frac{A^\dagger A}{\Tr(A^\dagger A)/2}=I+x\cdot\sigma,\qquad
+ \beta=\frac{\Tr_{D'}[(I\otimes B)\proj{\psi}(I\otimes B^\dagger)]}
+                 {\Tr(B\psi_D B^\dagger)}.
+\]
+Zero denominators have zero reference mass and also zero physical
+mass. Initially $x=0$ and $\beta=\rho$. At each step only one of
+$x,\beta$ changes and its conditional mean is its previous value,
+by local completeness and cancellation of the denominator. Moreover
+$|x|\le1$ and $|x|=1$ at every refined leaf. All expectations below
+use this law.
+
+The physical reference matrix per unit reference probability, its
+likelihood ratio and its traceless part are respectively
+\[
+ M=\Tr_E[(I\otimes P)\beta],\qquad p=\Tr M,\qquad X=\Dlt M.
+\]
+These too are martingales by separate affineness. In particular
+$0\le p\le2$ and $X$ starts at zero. Define
+$\ff(M)=(\Tr\sqrt M)^2/d$. The largest possible overlap contribution
+from this marginal is at most $\ff(M)$, by tracing down to $R$ in
+the fidelity with $\Phi_d$ or by the Schmidt decomposition. This
+value is achieved for a pure $RD'$ branch by a polar correction.
+Thus $F\le\E\ff(M_{\rm end})$.
+
+\begin{lemma}\label{lem:cost}
+With the Hilbert--Schmidt norm,
+\[
+ U:=\E\norm{X_{\rm end}}_{\hs}^2
+   =\sum_k\E\norm{X_k-X_{k-1}}_{\hs}^2\le4(1-F).
+\]
+\end{lemma}
+\begin{proof}
+Orthogonality of martingale differences gives the equality. If
+$p>0$, let $u_i$ be the eigenvalues of $M/p$. Cauchy--Schwarz
+applied to $|\sqrt{u_i}-1/\sqrt d|(\sqrt{u_i}+1/\sqrt d)$ gives
+$\sum_i|u_i-1/d|\le2\sqrt{1-\ff(M)/p}$. The sum of the squares
+of the deviations is at most half the square of this sum of absolute
+values, by splitting positive and negative parts of equal mass.
+Hence $\norm X_{\hs}^2\le 2p(p-\ff(M))\le4(p-\ff(M))$, including
+$p=0$. Take expectations at the end and use $\E p=1$.
+\end{proof}
+
+\deephead{Necessity}
+For a density matrix $\beta$ define the continuous function
+\[
+ m(\beta)=\min_{|n|=1}\norm{\Dlt\Tr_E[(I\otimes\sigma_n)\beta]}_{\hs}.
+\]
+Stop at the first node with $m(\beta)\le\tau$, or at the leaf if
+none occurs. Use $S$ for this time. During every helper step up to
+and including the stopping step, the pre-step value is greater than
+$\tau$ and the squared change in $X$ is at least $\tau^2$ times
+the squared change in $x$. Receiver steps leave $x$ fixed. Applying
+orthogonality to the stopped martingales gives
+\[
+ \Pr\{m(\beta_S)>\tau\}\le\E|x_S|^2\le U/\tau^2,\qquad
+ \E\norm{(\beta_S)_R-I/d}_{\hs}\le\sqrt U+\sqrt U/\tau .
+\]
+For the first inequality use the unit length at the leaf. For the
+last one the traceless correction from $x$ has Hilbert--Schmidt
+norm at most $|x|$ by projecting orthogonally after using the trace
+norm bound $\norm{\Tr_E[(I\otimes x\cdot\sigma)\beta]}_1\le|x|$.
+This bound follows by duality against Hermitian contractions.
+
+Take finite protocols with $F\to1$ and choose $\tau\downarrow0$
+so that $U/\tau^2\to0$. The stopped laws on the compact state
+space have a weakly convergent subsequence. The bounds and continuity
+imply that its limit is supported on $\hh$. Every stopped law has
+mean $\rho$ by bounded stopping. Hence $\rho\in\co\hh$, since the
+convex hull of a compact set in this dimension is compact. This
+proves Theorem~\ref{thm:main}. The use of a qubit is essential here:
+one nonzero null direction on a qubit gives a complete projective
+measurement preserving uniformity in every outcome.

@@ -1,0 +1,210 @@
+\section{Two orders of covariance}\label{sec:cov}
+We turn to Theorem~\ref{th:covariance}. In what follows $M$
+denotes $X_0X_1X_2$. To keep the two normalizations distinct
+we set out the local coordinates again.
+In any compatible frames write at a site
+\[
+ \begin{split}
+ x&=\Real X_{11},\quad s=(P_{11}+Q_{11})/2-x,\quad
+ D=(P_{22}+Q_{22})/2,\\
+ \bb&=X_{22},\qquad f=X_{21}-P_{21},\qquad d=X_{12}-Q_{12}.
+ \end{split}
+\]
+Positivity gives $s\ge0$, $|\bb|\le D$ and
+\begin{equation}\label{eq:gramlocal}
+ |d|^2\le 2sQ_{22},\qquad |f|^2\le 2sP_{22}.
+\end{equation}
+Indeed these are Gram inequalities using the difference of the
+two first-coordinate vectors. Consider the auxiliary cost
+\[
+      F_0=\tfrac12\left(\prod_i(D_i+s_i)-\Real\prod_i\bb_i\right).
+\]
+If any $D_i=0$ the marginal rules out hits and $F_0\ge0$.
+Otherwise set $\om=\prod_i D_i$ for the input.
+
+\subsection{Two normalizations of the same identity}
+First divide the measure in \eqref{eq:complete} by $\om$ and
+each input by its own $D_i$. Terminal effects are unchanged.
+Call this the divided measure. A missing terminal factor in a
+product test stands for $D_i'$. Hits have mass $m=p/\om\le1$
+by testing $\prod_i D_i'$. Write
+\[
+ y_i=s_i/D_i,\qquad Y=\sum_i y_i,\qquad S=\sum_i y_i y_j,
+ \qquad D_*=\prod_i y_i
+\]
+using the original input ratios. Henceforth unprimed entries of
+the input in moment calculations are divided, so $D_i=1$.
+Tests in \eqref{eq:complete} are products of three real or complex
+linear observables on the real spaces of Hermitian matrices.
+
+A second law is obtained by weighting the divided measure by
+$\prod_i D_i'$ and dividing each terminal effect by its $D_i'$.
+This tilted law is a probability law and leaves the hit integrals
+unchanged. In this law multilinear moments in distinct sites of
+$1,\bb,f,d$ factor as at the input, including conjugations.
+Indeed the three numerators vanish wherever a local $D_i'$ does.
+For nonnegative $s$ moments the omission of zero-density leaves
+can only decrease the integral. We use $\Es,\Ef$ for integrals on
+hits and failures without renormalizing either set. Failure
+integrals use the divided measure unless the tilted law is
+specified.
+
+\subsection{Angular identities on one hit}
+Put
+\[
+ z_i=(U_i)_{11}=x_i+\mathrm i\,t_i,\quad
+ \alpha_i=1-x_i,\quad
+ A=\sum_i\alpha_i,\quad B=\sum_i\alpha_i\alpha_j,\quad C=\prod_i\alpha_i,
+ \quad u=2-A .
+\]
+Thus on hits $s_i'=\alpha_i$ and
+$R_i^{\rm h}=|d_i'|^2=|f_i'|^2=1-|z_i|^2$.
+Set $R=\sum_iR_i^{\rm h}$.
+
+The next estimates use the real Gram matrix in
+Lemma~\ref{lem:angular}. In the rest of this section and
+Sections~\ref{sec:complexedge}--\ref{sec:cert}, completion
+means \eqref{eq:complete} with separable remainder.
+\begin{lemma}
+For every hit,
+\begin{align}
+ A\ge3/2,\qquad u^2\le2C,\qquad
+ 2-\alpha_i\le2(\alpha_j+\alpha_k),\label{eq:newgram}\\
+ B+2C\ge2u,\qquad R+\sum_i t_i^2\le3B .\label{eq:newangles}
+\end{align}
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{lem:angular} substitute $u=2-A$. The proof
+of \eqref{eq:angles} bounds $\sum_i(1-x_i^2)$ by $3B$.
+This sum is exactly $R+\sum_i t_i^2$.
+\end{proof}
+
+Since $U_iU_j=-U_k^\dagger$ and the three determinants multiply
+to one, we have
+\[
+ d_i'f_j'=-\bar z_k-z_i z_j,\quad
+ \prod_i\bb_i'=\overline{\prod_i z_i},\quad
+ \sum_i|z_i|^2+2\Real\prod_i z_i=1.
+\]
+The last relation follows by taking absolute squares in the first.
+Use the hit quantities
+\[
+ \begin{split}
+ Q_k^{\rm h}&=-\Real(d_i'f_j')=u+\alpha_i\alpha_j-t_i t_j,\quad
+ Q=\sum_k Q_k^{\rm h},\quad H_k^{\rm h}=\alpha_k Q_k^{\rm h},\\
+ W&=u^2+\sum_i t_i^2,\qquad
+ J_{\rm h}=\tfrac12\sum_i(t_i-t_j)^2,\qquad
+ \chi=2-A-B-C+R/2 .
+ \end{split}
+\]
+Here the scalar $Q$ is distinct from the local matrix blocks $Q_i$.
+By expansion,
+\begin{align}
+ R&=2(B+u)-W,\qquad \chi=2u-W/2-C,\nonumber\\
+ Q&=3u+B-\sum_i t_i t_j,\qquad Q-R/2-\chi=u^2+C+J_{\rm h},\label{eq:qr}\\
+ Q&\ge\tfrac52\chi,\qquad
+ \sum_k H_k^{\rm h}=\chi+3C+J_{\rm h} .\label{eq:qh}
+\end{align}
+Indeed $Q-5\chi/2=B-2u+5C/2+5u^2/4+
+\sum t_i^2/4+J_{\rm h}\ge0$ by \eqref{eq:newangles}.
+The last identity follows by expanding
+$\sum H_k^{\rm h}=2u-u^2+3C-\sum\alpha_k t_i t_j$ and using
+\begin{equation}\label{eq:phase}
+        2C-u^2=\sum_i t_i^2-2\sum_i x_k t_i t_j ,
+\end{equation}
+which is the difference of the real and complex Gram determinants.
+
+\subsection{Consequences of a violation}
+Suppose $2p>F_0$. In divided units this says
+\begin{equation}\label{eq:violation}
+  4m>Y+S+D_*+h,\qquad h=1-\Real\prod_i\bb_i .
+\end{equation}
+Define the nonnegative deficits
+\[
+ a=Y-\Es A,\quad \beta=S-\Es B,\quad \gamma=D_*-\Es C,\quad
+ e_{\rm f}=\Ef\left(\prod_iD_i'-\Real\prod_i\bb_i'\right).
+\]
+Since $h=2m-\Es R/2+e_{\rm f}$, the exact budget is
+\begin{equation}\label{eq:budget}
+                 \Es\chi>a+\beta+\gamma+e_{\rm f}.
+\end{equation}
+In particular $D_*>0$, for otherwise $C=0$ almost everywhere
+on hits and $u=0$ there. Also
+\begin{equation}\label{eq:compact}
+  3m/2\le Y<9m/4,\qquad y_i<2m,\qquad
+  Y<2m+\sqrt{2mD_*}.
+\end{equation}
+Indeed $Y<\Es(A+\chi)$ and
+$A+\chi\le 2+u-u^2\le9/4$. Alternatively $A+\chi\le2+u$
+and $\Es u\le\sqrt{2mD_*}$. For the individual bound use
+$y_i\le a+\Es\alpha_i$ and
+$\chi\le2u\le2-\alpha_i$ by \eqref{eq:newgram}.
+
+\subsection{The joint covariance inequality}
+For $m<1$ put
+\[
+ M_k=|d_i'-\bar f_j'|^2\quad\hbox{on hits},\qquad
+ \lambda_m(v)=\frac{m(1+v)}{2-(1-m)(1+v)} .
+\]
+The denominator is positive for $0\le v\le2m$.
+We claim that
+\begin{equation}\label{eq:cov}
+ \Es\left(Q+\sum_k H_k^{\rm h}\right)
+ \le 2(a+\beta)+\tfrac12\Es\sum_k\lambda_m(y_k)M_k .
+\end{equation}
+To prove it, use the tilted law for the first order. Write
+$n_k=d_i'-\bar f_j'$ and use $\E$ for this law.
+Factorization and \eqref{eq:gramlocal} give
+\[
+ \Es Q\le 2a-\tfrac12\sum_k\Ef |n_k|^2
+             -\sum_k\Real\big((\E d_i')(\E f_j')\big).
+\]
+For the second order, on any product of positive effects,
+\[
+       \sum_k s_k'\Real(d_i'f_j')\le 2\sum_k s_i's_j'D_k'.
+\]
+For $D_i'=1$ and $s_i'>0$ apply $2uv\le u^2+v^2$ with
+$u=|d_i'|\sqrt{s_j's_k'/s_i'}$ and
+$v=|f_j'|\sqrt{s_i's_k'/s_j'}$. Sum and use
+\eqref{eq:gramlocal}. Homogeneity and continuity give the full
+claim. Integrate in the divided measure, retaining all terms even
+when $D_k'=0$. This gives
+\[
+ \Es\sum_k H_k^{\rm h}\le2\beta-\sum_k y_k\Real\big((\E d_i')(\E f_j')\big).
+\]
+Here the tilted means equal the divided input entries. On adding,
+bound the negative real products by $|\E n_k|^2/4$. With
+$w=\Ef n_k$, $v=\Es n_k$ in the tilted law, the remaining term
+per coordinate is bounded by
+\[
+ \sup_w\left(-\frac{|w|^2}{2(1-m)}
+       +\frac{1+y_k}{4}|w+v|^2\right)
+   =\frac{\lambda_m(y_k)}{2m}|v|^2
+   \le\tfrac12\lambda_m(y_k)\Es M_k .
+\]
+This proves \eqref{eq:cov}.
+
+\begin{lemma}\label{lem:fifth}
+Every violation of $2p\le F_0$ has $m>1/5$.
+\end{lemma}
+\begin{proof}
+For $m\le1/5$, write $\lambda_0=\lambda_m(0)$,
+$\lambda_2=\lambda_m(2m)$ and $L=(9\lambda_2-\lambda_0)/8$.
+By convexity use the secant on $[0,2m]$. As $M_k\le2R$ and
+$\sum M_k=2(R+Q)$, \eqref{eq:compact} yields
+\[
+ \tfrac12\sum_k\lambda_m(y_k)M_k\le\lambda_0Q+LR .
+\]
+The endpoint formulas $\lambda_0=m/(1+m)$,
+$\lambda_2=m(1+2m)/(1-m+2m^2)$ give
+$17\lambda_0+27\lambda_2\le12$ and $\lambda_0+2L\le1$
+by monotonicity of the two endpoints. Thus
+\[
+ (1-\lambda_0)Q-LR+\chi
+  \ge(1-\lambda_0-2L)Q+(1+2L)\chi
+  \ge(7/2-5\lambda_0/2-3L)\chi .
+\]
+The final coefficient is at least two. Integrate, using
+\eqref{eq:qh} and $\Es\chi>0$ before comparing coefficients.
+This contradicts \eqref{eq:cov} and \eqref{eq:budget}.
+\end{proof}

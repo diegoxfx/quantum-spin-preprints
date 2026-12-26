@@ -1,0 +1,91 @@
+\section{The coincident endpoint}\label{sec:end}
+Here and throughout this section all directions are unit vectors.
+Call half the expectation of a normalized success effect in a
+trace-one test state its cost. A cost at least one on all
+successes bounds the probability by $1/4$.
+At $c=1$, $h=z=(1,0)^t$, $f=g=(0,-1)^t$. The proof of
+Lemma~\ref{lem:leaf} still applies. Write $\nu=\Tr G/2$.
+
+Take independent uniform mixtures over indices 1 and 2 of $A,C$,
+the vector $(\ket1+\ket3)/\sqrt2$ at $D$, and $h$ at $B$.
+The cost is
+\[
+       \nu^2\|Hh\|^2\|H(f+(b+e)h/2)\|^2\ge\nu^2\ge1
+\]
+by the determinant of the two columns inside the norms.
+This proves the endpoint value and forces $G=I$ almost surely
+on nonzero successes at the optimum.
+Next use $(\ket{0,2,0}+\ket{2,0,2})/\sqrt2$ at $A,C,D$ and $f$
+at $B$. With $G=I$ the cost equals
+\[
+       (1+(|b|^2+|e|^2)/4)\|Hf\|^2\|Hh\|^2\ge1 .
+\]
+The free moduli have cancelled. Thus $b=e=0$ and $N$ is diagonal.
+Finally mix the first test with $B$ changed to $f$ and the second
+with $B$ changed to $h$, giving equal weight to each. The cost
+is $(\|Hh\|^4+\|Hf\|^4)/2\ge1$, with equality only for $N=I$.
+These implications can be applied successively because in an
+optimal instrument the integral of cost against the removed
+success weights is at most $1/2$, and these weights sum to $1/2$.
+
+\subsection{A one-sided quantitative bound}
+For $\ell^2<3/203$ we show
+\begin{equation}\label{eq:edge}
+       \sSE\le\frac{1+128\ell^2}{4(1-203\ell^2/3)}.
+\end{equation}
+Write $U_*=|b|^2+|e|^2$, $d'=\ell|b-e|/(2k)$,
+$\delta=\nu^2-1$, and
+\[
+ a_1=h^tGh,\quad a_2=z^tGz,\quad
+ u=h^tGf/a_1,\quad v=z^tGg/a_2,\qquad
+ F=(f^tGf)(g^tGg).
+\]
+Keep the first test above with $B$ in the first Cartesian
+coordinate, and use a variant with both $A,C$ fixed at index 1.
+When $d'\le1$ the costs are at least
+$k^2(1-d')^2\nu^2$ and $k^2(1-d')^2 F$, respectively,
+since the second component of $f+g+bh+ez$ is $-2k+\ell(b-e)$.
+The second test with $B$ in the second Cartesian coordinate
+has cost at least $k^2 H_0$, where
+\begin{align*}
+ 4H_0&=\|(U\otimes U)(2h\otimes z-b f\otimes z-e h\otimes g)\|^2\\
+     &=a_1a_2|2-u b-v e|^2+(a_2/a_1)|b|^2+(a_1/a_2)|e|^2 .
+\end{align*}
+For the bound project at $D$ by the determinant against the
+image of the $B$ vector divided by its norm. Both $h,z$ have
+first component $k$. For the equality decompose $Uf,Ug$ along
+$Uh,Uz$ and their respective perpendiculars. Completing squares,
+with $J_0=1+a_1^2|u|^2+a_2^2|v|^2$ and
+$(b_*,e_*)=2(a_1^2\bar u,a_2^2\bar v)/J_0$, yields
+\[
+ H_0\ge \frac{a_1a_2}{J_0}
+      +\frac14\left(\frac{a_2}{a_1}|b-b_*|^2+
+                       \frac{a_1}{a_2}|e-e_*|^2\right).
+\]
+The first term is at least $1/F$ since
+$a_1a_2F=(1+a_1^2|u|^2)(1+a_2^2|v|^2)$.
+
+Mix the three tests with weights $2/3,1/6,1/6$ in this order.
+Suppose $d'\le1/8$. If $\nu\ge5/4$ the cost divided by $k^2$
+is at least $\frac23(1-d')^2(5/4)^2+(1-d')/3>1$.
+Otherwise the eigenvalues of $G$ are between $1/2$ and 2,
+with half-difference $\sqrt\delta$. Thus $a_i\in[1/2,2]$,
+$|a_1u|,|a_2v|\le\sqrt\delta$ and $|b_*|^2+|e_*|^2\le32\delta$.
+The residual from completing squares is at least
+$U_*/32-2\delta$. Its negative term is absorbed by the
+$\delta$ term of the first test. The divided cost is at least
+\[
+      1-\tfrac53d'+U_*/192\ge 1-\frac{200\ell^2}{3k^2}
+\]
+using $d'\le(\ell/k)\sqrt{U_*/2}$. The cost is therefore at
+least $1-203\ell^2/3$.
+
+To cover $d'>1/8$ add two tests of weight $64\ell^2$ each to the
+mixture. Keep the uniform mixtures at $A,C$ and take
+$(f,\ket1)$ and $(g,\ket3)$ respectively at $B,D$.
+Their costs before weighting are at least
+$\nu^2|b|^2/2,\nu^2|e|^2/2$ by the determinant bound.
+When $d'>1/8$ their contribution is at least
+$32\ell^2 U_*>k^2$. Dividing the combined test by its trace
+$1+128\ell^2$ gives \eqref{eq:edge}. Since $\ell^2=(1-c)/2$,
+this proves (iv).

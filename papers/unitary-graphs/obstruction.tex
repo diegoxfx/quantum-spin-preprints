@@ -1,0 +1,109 @@
+\section{Why a local matrix replacement has a cost}\label{sec:obstacle}
+The preceding argument switches to a bound on the entire
+continuation at a contact. One might instead try to correct
+each cross block separately while preserving its value on graphs.
+The following obstruction is independent of the preceding
+certificates.
+
+\begin{theorem}\label{th:obstruction}
+Let $n\ge3$. At each site let $d_i(E)$ be real and $T_i(E)$ be
+a complex two-by-two matrix, both finite functions of the full
+local trace-four effect. Require
+\[
+      d_i(\gp(U))=1,\qquad T_i(\gp(U))=U
+      \qquad (U\in U(2)).
+\]
+Write $\tau=\Tr/2$. If the function
+\[
+      \mathcal V(E_1,\ldots,E_n)=\prod_i d_i(E_i)
+                     -\Real\tau\big(T_1(E_1)\cdots T_n(E_n)\big)
+\]
+is nonnegative and separately concave, then
+$\mathcal V(I_4,\ldots,I_4)>1+1/4000$.
+\end{theorem}
+This applies to site-dependent functions without imposing any
+covariance, continuity or locality of their derivatives. The bound
+is on this class of upper bounds. It does not imply any protocol
+with a physical probability above $1/4$.
+
+\begin{proof}
+Suppose the initial value is at most $1+\epsilon$,
+$\epsilon=1/4000$. Put $O=I_4$. Fix all but one site at graphs.
+For the remaining site, suppress its index and set
+\[
+             F_U(E)=d(E)-\Real\tau(U^\dagger T(E)).
+\]
+This function is nonnegative and concave for each unitary $U$
+because the product around the other sites can be prescribed.
+So is $d$, by averaging $U,-U$. Splitting all the other sites
+at the root into independent equal signs $\gp(\pm I)$ gives
+$d(O)\le1+\epsilon$.
+
+Use the constants
+\[
+ a=397/403,\qquad \omega=(397+40\mathrm i\sqrt3)/403,\qquad
+ x=806/517,\qquad r=357/517,\qquad c=1+x/2 .
+\]
+Directly $|\omega|=1$ and $|x-2r\omega|=1-r$.
+Let $P_j$ now denote the coordinate projector at $j=1,2$.
+For a sign $\sigma$, take $E_j^\sigma$ with both diagonal
+blocks $(1-r)I+2rP_j$ and cross block $\sigma xP_j$.
+For each $\theta=\omega,\bar\omega$, this is a mixture with
+weights $r,1-r$ of two positive effects. The first has both
+diagonal blocks $2P_j$ and cross block $2\sigma\theta P_j$.
+The second has identity diagonal blocks and cross block
+$\sigma zP_j$, $z=(x-2r\theta)/(1-r)$. It is an equal mixture
+of two graphs, filling the other coordinate with $\pm1$.
+
+Apply $F_U$ with $U=\sigma\theta P_j\pm P_{3-j}$.
+Discard the first component by nonnegativity. Evaluate the
+second using the two graphs. Averaging the two phases and
+auxiliary signs gives
+\[
+ d(E_j^\sigma)-a\sigma\Real T(E_j^\sigma)_{jj}/2
+ \ge 1-r-\Real[\bar\theta(x-2r\theta)]/2=1-ax/2 .
+\]
+Set $D_j=\E_\sigma d(E_j^\sigma)$,
+$L_j=\E_\sigma[\sigma T(E_j^\sigma)]$ for a fair sign.
+Write $\bar d=(D_1+D_2)/2$ and $t=\sum_j\Real(L_j)_{jj}/2$.
+We have $\bar d-at/2\ge1-ax/2$ and $\bar d\le d(O)$.
+
+For independent signs $\sigma,\rho$ set
+$U_{\sigma\rho}=\sigma P_1+\rho P_2$. The average of
+$E_1^\sigma,E_2^\rho$ plus $x\gp(-U_{\sigma\rho})/2$ is
+$cO$. Write $d_{\sigma\rho},T_{\sigma\rho}$ for the averages of the values
+of $d,T$ at these two effects in the same laboratory.
+Using the corresponding convex decomposition of $O$ in $F_U$
+for all $U$ gives
+\[
+ d_{\sigma\rho}
+   +\tfrac12\nuc{T_{\sigma\rho}-xU_{\sigma\rho}/2-cT(O)}
+      \le1+c\epsilon ,
+\]
+where the norm is the unnormalized trace norm. Using the test
+$U=U_{\sigma\rho}$ before maximizing and averaging gives
+$\bar d-t/2\le1-x/2+c\epsilon$. Elimination of $t$ yields
+$\bar d\ge1-ac\epsilon/(1-a)$. Multiply the matrix difference
+inside the norm by either sign and take the mean to get
+\[
+          \nuc{L_j-xP_j}\le4(1+c\epsilon-\bar d)
+          \le4c\epsilon/(1-a)<0.12 .
+\]
+
+Restore the site labels. There is at least one other site besides
+sites 1 and 2, so nonnegativity with the remaining graphs varied
+freely yields $\nuc{T_1(E)T_2(F)}\le2d_1(E)d_2(F)$.
+By averaging with independent signs and taking the triangle
+inequality,
+\[
+                     \nuc{L_{1,j}L_{2,j}}\le2D_{1,j}D_{2,j}.
+\]
+For at least one $j$ the product on the right before the factor
+two is at most $(1+\epsilon)^2$, by the geometric mean of the two
+products and $\bar d_i\le1+\epsilon$. Yet for both coordinates,
+\[
+ \nuc{L_{1,j}L_{2,j}}\ge x^2-2x(0.12)-(0.12)^2
+ >1.55^2-2(1.56)(.12)-(.12)^2>2(1+\epsilon)^2 .
+\]
+This contradiction proves the result.
+\end{proof}

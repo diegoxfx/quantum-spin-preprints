@@ -1,0 +1,117 @@
+\section{Operational consequences}
+\subsection{Decoding a Bell label}
+Choose a uniform label $j$ from a basis of $d^2$ unitaries
+$P_j$ orthogonal under the trace inner product. For instance,
+use the powers of a cyclic shift times the powers of a diagonal
+Fourier phase. Give the laboratories
+\begin{equation}\label{eq:ensemble}
+                  (V_q\otimes P_j)\ket{\Phi_d}.
+\end{equation}
+The last system is now supplied to the receiver as well.
+These are orthonormal inputs, and there is no further resource.
+For two laboratories their dimensions are $(d+1)$ and $d(d+1)$.
+The task is to identify the entire label.
+
+\begin{cor}\label{cor:labels}
+The optimal average success probabilities are exactly
+\eqref{eq:lo} and \eqref{eq:se}, including split helpers.
+\end{cor}
+\begin{proof}
+Recover the message and measure in the indicated Bell basis
+at the receiver. The probability of success at each label is
+the entanglement fidelity, since the last unitary commutes
+with the recovery.
+
+Conversely write $M_j$ for the effective effect on the encoded
+input and the last system for guess $j$. Supply half of a
+local Bell pair at the receiver in place of that last system,
+keeping the other half. For a reference maximally entangled
+with the logical input, the resulting subnormalized state on the reference
+and kept half for outcome $j$ is
+\[
+        \big[(V_q^\dagger\otimes I)M_j(V_q\otimes I)\big]^t/d^2 .
+\]
+This follows by expansion of the two pairs, with ordinary
+transpose in the input bases. Apply $P_j^t$ to the kept half.
+The target overlap becomes precisely the original joint
+probability of label $j$ and guess $j$, since
+$P_j^t\ol{P_j}=I$. Sum over $j$. This procedure uses only local
+operations beyond the measurement and hence preserves the model.
+Any abstention can be replaced by a guess.
+\end{proof}
+
+\subsection{A worst-case channel statement}
+For either operational class in Theorem~\ref{th:main}, denote its
+optimum by $F_*$. The least possible half diamond distance to the
+identity channel is exactly $1-F_*$. Here half diamond distance
+is the maximal output trace distance with an unrestricted reference,
+with trace distance normalized by $1/2$. The lower bound follows
+by using $\ket{\Phi_d}$ and projecting back onto it.
+For the upper bound, average an optimal corrected channel over
+input conjugation by the $d^2$ shift-phase operators and inverse
+output conjugation. These input operations are feasible because
+$V_q$ intertwines them with the same two operators at $E,D$
+extended to fix the flags. For separate helpers, a permutation
+of the excitation coordinates is implemented by relabelling the
+roles in the protocol, and a phase by a local phase shift.
+
+In the shift-phase operator basis conjugation acts by distinct
+characters, so averaging cancels all off-diagonal coefficient
+products in the Kraus expansions. This leaves a probability
+mixture of unitary conjugations, of identity weight $F_*$
+by orthogonality. Convexity of trace distance gives the bound.
+The same mixture has entanglement fidelity at least $F_*$
+for every input state, including every purification with a
+reference. Its value at the maximally mixed state proves that
+this worst-case guarantee is optimal.
+
+\subsection{Three equal one-site marginals can hide different values}
+Let $d=2$ and allow the reference to take part in the operations
+as a third laboratory. Here the aim is to obtain a Bell pair
+between the reference and the receiver, with the best overlap.
+Even with this extra participation the two optima in
+Theorem~\ref{th:main} do not improve. To see this, use the
+homogeneous concurrence of a pure vector of Schmidt rank at
+most two, defined as twice the product of its two Schmidt
+amplitudes. A pure vector of mass $m$ and concurrence $C$ has
+Bell overlap at most $(m+C)/2$ by singular values. Equality is
+possible in its Schmidt frames.
+
+Refine the helper to rows and both outputs to qubits. For each
+product record the concurrence on the initial purification is
+$|\det A_R|\,|\det T|$ with $A_R$ the accumulated map on the
+reference and $T$ as in \eqref{eq:cols}. The first factor is at
+most $h(A_R)=\Tr(A_R^\dagger A_R)/2$.
+For LOCC, simulate each reference step with probabilities given
+by the child to parent ratios of $h$, ignoring zero parents.
+Their product supplies exactly the terminal weight $h(A_R)$.
+This gives an allowed protocol on $E,D$ whose determinant sum
+dominates the original average concurrence. For SEP take the
+partial trace divided by two over $R$ in the completeness
+identity, which supplies the same weights for a complete
+separable instrument on $E,D$. The best determinant sum equals
+$2F_*-1$ by \eqref{eq:wedge} and polar correction. This proves
+the assertion, with the original decoder attaining equality.
+Truncation and continuity give the same conclusion for limits.
+
+At $q=1/2$ the marginal at $R$ is $I/2$ and those at $D,E$ are
+both $\diag(1/2,1/4,1/4)$. Another pure state with precisely these
+three one-site density matrices is
+\[
+ \frac1{\sqrt2}\ket a_{RD}\ket0_E+
+ \frac12\ket{b_+}_{RD}\ket1_E+
+ \frac12\ket{b_-}_{RD}\ket2_E ,
+ \qquad
+ \ket a=\frac{\ket{00}+\ket{11}}{\sqrt2},\quad
+ \ket{b_\pm}=\frac{\ket{10}\pm\ket{02}}{\sqrt2}.
+\]
+The three displayed vectors on $RD$ are orthonormal. Reading $E$
+in the indicated basis gives a perfect Bell pair in known local
+frames. For \eqref{eq:V} at the same marginals the local optimum
+is $(2+\sqrt3)/4$ and even the separable optimum is below one.
+Thus single-copy assisted Bell distillation cannot be read off
+from the individual marginals alone. This rules out one kind
+of formula in the direction of the question in
+\cite[p.~18]{bd} about a one-shot analogue of the asymptotic
+entropy formula. It does not characterize general tripartite
+inputs.

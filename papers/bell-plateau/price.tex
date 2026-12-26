@@ -1,0 +1,153 @@
+\section{A function that pays for local splits}\label{sec:price}
+Let $\ii,\jj$ be the first and second coordinate vectors in
+$\C^2$. Index qubit entries by $0,1$ and physical columns
+$A_i,C_i,D_i$ by $1,2,\ldots$. A matrix norm without a subscript
+is Frobenius, and $t,\dagger$ denote transpose and adjoint.
+Use the following angular coordinate and coefficients
+\begin{align*}
+ \qa&=\ell/k,\qquad \Ra=1+\qa^2,\qquad \chi=12\qa-3,\\
+ \beta&=\tfrac{119}{1500}(1-\chi)+\tfrac3{20}\chi
+                -\tfrac2{125}\chi(1-\chi),\qquad w=c\beta,\qquad
+ p=.083+.19\chi,\\
+ \Dt&=1+w+\beta,\qquad \zeta=c+(2c^2+c-1)\beta,\qquad
+ \Bt=\diag(k^2,\ell^2),\quad \Bs=\diag(\ell^2,k^2).
+\end{align*}
+Here $p$ is a mixing coefficient. The interval $\sco$ corresponds to
+$0\le\chi\le1$ and $c=(1-\qa^2)/\Ra$, $s=2\qa/\Ra$.
+We will use the bounds
+\begin{equation}\label{eq:weights}
+ \begin{gathered}
+ .07\le w\le .12,\quad \Dt\le1.27,\quad 2\beta\Dt\le.381,\\
+ 0<\zeta-c<\min(.163,.53s^2),\qquad p^2+\zeta^2<1 .
+ \end{gathered}
+\end{equation}
+A terminating decimal denotes the exact rational in an inequality.
+For a direct check multiply each difference by $\Ra^4$ and express
+it in the Bernstein basis
+$\binom{d}{j}\chi^j(1-\chi)^{d-j}$ of degree $d=10$.
+Indeed $2c^2+c-1=(2-6\qa^2)/\Ra^2$ and the scaled differences
+have degree at most ten. The controls are nonnegative, strictly
+positive for the strict upper bounds. Positivity of $\zeta-c$
+also follows directly. The check is in \texttt{ball\_uniform.py}.
+Throughout the local certificates, interpolation at degree $d$
+uses rational evaluation at the $d+1$ nodes $j/d$ and inversion
+of the Bernstein evaluation matrix. At $c=15/17$ we have
+$\Dt=431/375$, $\zeta=6353/6375$ and
+$1-\zeta^2-p^2=547/520200000$.
+
+Write $N=B^\dagger B$, $\nu=\Tr N/2$, $I_A=AM$, $I_C=CY$.
+Let $L$ be the weighted average, for the two signs, of
+\[
+ \left\|(I_A\otimes\ol{I_C})
+ \left(\sqrt{(1-\zeta)/2}\,\ii\otimes\ii
+       \ \pm\sqrt{(1+\zeta)/2}\,\jj\otimes\jj\right)\right\|^2
+\]
+with weights $(1\pm p/\sqrt{1-\zeta^2})/2$. The conjugation in
+this definition is a device for evaluating a real function of
+effects. It requires no physical antiunitary. Define
+\begin{align*}
+ R&=-s A_1D_1^t+A_3(cD_2+D_4)^t,&
+ S&=s C_1D_3^t+C_3(D_2+cD_4)^t .
+\end{align*}
+Let $P_A,P_C$ project onto $A_3,C_3$ respectively, taking the
+zero projection for a zero vector. Our three nonnegative quantities
+are
+\begin{align}
+ V&=\frac{\nu\sqrt L}{4s}
+ \sqrt{\|R\|^2\|S\|^2-\|P_A R S^\dagger P_C\|^2},
+ \label{eq:V}\\
+ K_N&=\big(\|I_C\jj\|^2\|R\|^2+\|I_A\jj\|^2\|S\|^2\big)/8 ,
+ \label{eq:KN}\\
+ P_N&=\tfrac14\big\|
+  k A_1\otimes I_C z\otimes D_1
+ +\ell I_A h\otimes I_C z\otimes D_2 \nonumber\\
+ &\hspace{39mm}{}+k I_A h\otimes C_1\otimes D_3
+ -\ell I_A h\otimes I_C z\otimes D_4\big\|^2.\label{eq:PN}
+\end{align}
+The price is
+\begin{equation}\label{eq:price}
+          \prc=V+w N_{11} P_N+\beta(\Tr N\Bt)K_N .
+\end{equation}
+The projection in \eqref{eq:V} keeps additional positive terms
+when the two neighbouring maps have unequal singular values.
+The two other summands will compensate the first variation at a
+flat success.
+
+\begin{lemma}\label{lem:price}
+The initial price is $\Dt/2$. For any single-site instrument the
+sum or integral of the child prices is bounded by the parent price.
+\end{lemma}
+\begin{proof}
+Initially $L=\nu=1$, $\|R\|^2=\|S\|^2=2$ and the projected
+cross norm is $2c$. Thus $V=1/2$ and direct substitution gives
+$P_N=K_N=1/2$. The last two terms in \eqref{eq:price} are positive
+and linear in each cumulative effect separately. A local instrument
+splits just one such effect into positive summands.
+
+For $V$, the radicand is nonnegative by matrix Cauchy--Schwarz.
+At a $D$ split the quantities $\|R\|^2$, $\|S\|^2$ and
+$P_A R S^\dagger P_C$ are real linear in its effect. The map $(a,b,X)\mapsto\sqrt{ab-\|X\|^2}$
+is concave and homogeneous on $a,b\ge0$, $ab\ge\|X\|^2$.
+Indeed, after replacing $a,b$ by their half-sum and half-difference
+this is the Lorentz-cone reverse triangle inequality, which follows
+from ordinary Cauchy--Schwarz and
+$(uv-rq)^2-(u^2-r^2)(v^2-q^2)=(uq-vr)^2$ for $u\ge r,v\ge q$
+nonnegative. The $B$ dependence is linear.
+
+When $A$ acts, the term subtracted from the radicand is
+\[
+ \frac{|A_3^\dagger R S^\dagger C_3|^2}{\|A_3\|^2\|C_3\|^2}.
+\]
+The numerator is the squared modulus of a linear functional of
+the effect at $A$, and the denominator is linear and nonnegative.
+The ratio is convex by weighted Cauchy--Schwarz. At a zero
+denominator the numerator vanishes and the same inequality holds
+with value zero. Hence the radicand is concave and homogeneous of
+degree one in that effect. The geometric mean with the nonnegative
+linear $L$ is concave and homogeneous of degree one. The argument
+for $C$ is identical. These inequalities apply to integrals using
+the integral forms of Cauchy--Schwarz, or by restricting Jensen's
+inequality to the support face of the parent.
+\end{proof}
+
+\begin{theorem}[Price of a leaf]\label{thm:leafprice}
+For all $c$ in a neighbourhood of $\sco$, every leaf in
+\eqref{eq:leaf} satisfies $\prc\ge\Dt$. Equality holds precisely
+when $G=U^\dagger U=I$, $N=H^\dagger H=I$ and $b=e=0$.
+\end{theorem}
+
+The proof follows in Section~\ref{sec:scalar} and the appendix.
+Here we give the operational implications.
+
+\begin{proof}[Local bound, including vanishing conditional error]
+For exact successes the leaf price is at least $2\Dt$ times the
+physical probability. Sum over disjoint successful records and use
+Lemma~\ref{lem:price}, truncating at finite depths and then taking
+the increasing limit. The result is at most $1/4$. Equality requires
+equality of the leaf estimate on almost every nonzero success.
+
+For a sequence with vanishing conditional error, refine every
+announced output to product Kraus maps into the four qubits,
+incorporating the corrections and measuring any discarded
+environments. Normalize each local factor to Frobenius norm one
+and give the resulting quadruple the product of its four original
+squared norms as mass. The resulting success measures have mass at
+most $3\cdot2\cdot3\cdot4=72$, by the trace of completeness. On the
+compact space of normalized quadruples take a weakly convergent
+subsequence along a limit of success probabilities $p_{\rm s}$.
+The unnormalized success density is a continuous integral of the
+output projectors. If $p_{\rm s}>0$ its limit is $p_{\rm s}$ times
+the target projector. Positivity forces almost every limiting output
+to be collinear with the target, allowing the zero vector.
+
+The price is continuous on the open set $A_3,C_3\ne0$. Set it
+equal to zero outside this set to obtain a nonnegative lower
+semicontinuous minorant. Every exact nonzero success belongs to
+this open set by Lemma~\ref{lem:leaf}. The integral of the minorant
+in the limit is at most $\Dt/2$ by lower semicontinuity of integrals
+under weak convergence (equivalently, approximate the minorant
+from below by continuous functions). It is at least $2\Dt p_{\rm s}$
+by Theorem~\ref{thm:leafprice}. This proves the claimed bound for
+limits, including the closure of finite-round instruments.
+Proposition~\ref{prop:quarter} attains it.
+\end{proof}

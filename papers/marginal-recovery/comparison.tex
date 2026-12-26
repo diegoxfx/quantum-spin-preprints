@@ -1,0 +1,120 @@
+\section{A two-point comparison in matrix order}\label{sec:comparison}
+
+We use the order of self-adjoint matrices. The matrices in a sum
+need not commute and their distributions can be different.
+
+\begin{theorem}\label{th:matrix}
+Let $Y_1,\ldots,Y_L$ be independent positive semidefinite random
+matrices of the same finite order with
+\[
+ \E Y_i=I,\qquad \E (Y_i-I)^2\le s_i I,\qquad s_i\ge0 .
+\]
+Let $Z_i$ be independent scalars taking values $0,1+s_i$ with
+$\Pr(Z_i=1+s_i)=1/(1+s_i)$. Given $w_i\ge0$, write
+$T=\sum_i w_iY_i$ and $Z=\sum_i w_i Z_i$. Then
+\begin{align}
+ \E(\lambda I+T)^{-1}&\le \E[(\lambda+Z)^{-1}] I
+                   &&(\lambda>0),\label{eq:res}\\
+ \E T^\alpha&\ge (\E Z^\alpha) I &&(0<\alpha<1).\label{eq:pow}
+\end{align}
+Both are sharp, as seen with $Y_i=Z_i I$.
+\end{theorem}
+
+\begin{proof}
+Terms with zero weight can be omitted. A zero variance bound gives
+$Y_i=I$ almost surely and adds a deterministic shift to the resolvent.
+We can therefore take $s_i,w_i>0$ in the proof of \eqref{eq:res}.
+
+\deephead{One coordinate}
+Work in the product of the individual probability spaces and denote
+integration in coordinate $i$ by $\E_i$. Let $u$ be a square-integrable
+vector function of finite energy $\E\la u,T u\ra$. Conditional
+Cauchy--Schwarz, tested against a constant vector in that coordinate,
+gives
+\[
+          \E_i\la u,Y_i u\ra\ \ge\ \norm{\E_i(Y_i u)}^2 .
+\]
+Indeed the other factor is $\E_i\la v,Y_i v\ra=\norm v^2$. Put
+$R_i f=\E_i[(Y_i-I)f]$. By the same scalar duality and the second
+moment bound, $\norm{R_i f}^2\le s_i \E_i\norm f^2$.
+
+The commuting orthogonal projections $\E_i$ give the decomposition
+$u=\sum_{S\subseteq[L]}u_S$, with
+\[
+ u_S=\prod_{i\notin S}\E_i\prod_{i\in S}(I-\E_i)u .
+\]
+The component $u_S$ depends only on $S$ and has zero mean in each
+of its coordinates. For $i\notin S$ the term $R_i u_{S\cup\{i\}}$
+lies in the same subspace as $u_S$. Orthogonality after conditional
+integration therefore gives
+\[
+ \E\la u,Y_i u\ra\ge
+ \sum_{S:\ i\notin S}\norm{u_S+R_i u_{S\cup\{i\}}}_{L^2}^2 .
+\]
+Using $\norm{x+y}^2\ge t\norm x^2-t\norm y^2/(1-t)$ for $0<t<1$,
+we obtain for every such edge $S\to S+i=S\cup\{i\}$ the bound
+\begin{equation}\label{eq:edge}
+ \norm{u_S+R_i u_{S+i}}_{L^2}^2
+ \ge t_{S,i}\norm{u_S}_{L^2}^2
+      -s_i\frac{t_{S,i}}{1-t_{S,i}}\norm{u_{S+i}}_{L^2}^2 .
+\end{equation}
+All conditional expectations here exist by the moment assumptions.
+Only the full $u$ needs to have finite energy.
+
+\deephead{Choosing all edge coefficients}
+Consider the scalar two-point variables in the theorem.
+In the orthonormal basis $1,(Z_i-1)/\sqrt{s_i}$, multiplication by
+$Z_i$ has matrix
+$\left(\begin{smallmatrix}1&\sqrt{s_i}\\ \sqrt{s_i}&s_i\end{smallmatrix}\right)$.
+In the product basis indexed by subsets, expand the function
+$(\lambda+Z)^{-1}$ with coefficients $(-1)^{|S|}a_S$. Integration
+of the scalar exponential gives
+\[
+ a_S=\int_0^\infty e^{-\lambda x}
+ \prod_{i\notin S}\frac{s_i+e^{-w_i(1+s_i)x}}{1+s_i}
+ \prod_{i\in S}\frac{\sqrt{s_i}(1-e^{-w_i(1+s_i)x})}{1+s_i}
+ \,\dd x.
+\]
+All $a_S$ are positive and $\sqrt{s_i}a_{S+i}<a_S$ by comparison of
+the integrands. Set $t_{S,i}=1-\sqrt{s_i}a_{S+i}/a_S\in(0,1)$.
+Multiplying the expansion by $\lambda+Z$ yields for every subset
+\begin{equation}\label{eq:cancel}
+ \lambda+\sum_{i\notin S}w_i t_{S,i}
+       -\sum_{i\in S} w_i s_i
+          \frac{t_{S-i,i}}{1-t_{S-i,i}}
+       =\frac{\one_{\{S=\varnothing\}}}{a_\varnothing},
+ \qquad S-i=S\setminus\{i\}.
+\end{equation}
+In fact an incident edge in the scalar product basis contributes
+$1-\sqrt{s_i}a_{S+i}/a_S$ at its lower end and
+$s_i-\sqrt{s_i}a_{S-i}/a_S$ at its upper end, before weighting.
+This explains the choice of signs and the denominator in
+\eqref{eq:edge}.
+
+\deephead{Returning to matrices}
+Add \eqref{eq:edge} with weights $w_i$ and the energy term
+$\lambda\E\norm u^2$. By \eqref{eq:cancel} all nonconstant
+coefficients disappear. Thus
+\[
+ \E\la u,(\lambda I+T)u\ra\ge\norm{\E u}^2/a_\varnothing .
+\]
+For a fixed vector $v$ take $u=(\lambda I+T)^{-1}v$, of finite
+energy since the inverse is bounded by $I/\lambda$. The left side
+is $\la \E u,v\ra$. Cauchy--Schwarz proves
+$\la v,\E u\ra\le a_\varnothing\norm v^2$. Since
+$a_\varnothing=\E[(\lambda+Z)^{-1}]$, this is \eqref{eq:res}.
+Finally use
+\[
+ x^\alpha=\frac{\sin(\pi\alpha)}{\pi}
+       \int_0^\infty \lambda^{\alpha-1}
+       \big(1-\lambda/(\lambda+x)\big)\,\dd\lambda
+       \qquad (x\ge0).
+\]
+The scalar identity follows by scaling and the beta integral.
+Apply spectral calculus and integrate nonnegative quadratic forms.
+The first moments imply finiteness. This proves \eqref{eq:pow}.
+\end{proof}
+
+The comparison controls every direction of the expected matrix,
+which will allow a single correction for unknown inputs.
+A trace bound alone would only give an averaged overlap.

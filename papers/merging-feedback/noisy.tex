@@ -1,0 +1,222 @@
+\subsection{What if the return bit is noisy?}\label{sec:noisy}
+Consider the Pauli encoding~\eqref{eq:pauli} at $K=1$. We now allow
+arbitrary forward communication \emph{before and after} one mandatory
+use of an independent classical channel $W(y\mid b)$ from $D$ to $E$.
+The input alphabet is finite and the output $y$ is binary. The sender
+can report $y$ in its forward message. There is no backward information
+in timing, silence, or other channels. The use can be ignored.
+Write $g(t)=\sqrt{1-t^2}$.
+
+\begin{theorem}[Binary return channel]\label{th:noisy}
+The optimal squared entanglement fidelity is
+\begin{equation}\label{eq:noisy}
+ F(W)=\frac12+\frac12
+ \max\sum_{b,y} W(y\mid b)\sqrt{p_b^2-z_{by}^2},
+ \quad
+ \begin{cases}
+ \sum_b p_b=1,\\
+ \sum_b z_{by}=1/3 & (y=0,1),\\
+ 0\le z_{by}\le p_b .
+ \end{cases}
+\end{equation}
+The same protocol is optimal in worst purified-input fidelity and
+achieves optimal half diamond error $1-F(W)$. The fidelity exceeds
+$f_*$ exactly when two rows of $W$ differ. It is one exactly when
+there are two opposite deterministic rows. Only the two extreme
+values of $W(0\mid b)$ are needed.
+\end{theorem}
+\begin{proof}
+Collect the forward history before the channel into $h$. Conditional
+on $h$, the receiver's operations up to its choice of $b$ give
+effects $T_{b|h}$ summing to the identity. They may be deferred until
+$h$ is known, retaining a local purification of the operation for
+each $b$. For each $h,y$ refine the sender's entire history to
+rank-one effects $M_{hay}$ on its original qubit, including the
+prefix and with final index $a$. Then
+$\sum_a M_{hay}=M_h$ is independent of $y$, and $\sum_h M_h=I$.
+Forward communication after the channel can be collected at the end.
+These reductions allow all local ancillas and private randomization.
+Shared randomness can be conditioned upon. Sums may equivalently be
+integrals with matrix densities with respect to the trace measures.
+
+Omit the channel probability for a moment. For
+$M=M_{hay}=\lambda(I+n\cdot\sigma)$ with $\|n\|=1$, put
+\[
+ G=V^\dagger(M\otimes T_{b|h})V=q I+v\cdot\sigma,\qquad s=-n\cdot v .
+\]
+Thus $q\ge\|v\|\ge |s|$. The polar argument of
+Proposition~\ref{prop:oneway} bounds this contribution by
+$(q+\sqrt{q^2-\|v\|^2})/2$. For fixed $b,y$, the sum of $q$ over
+$h,a$ is a number $p_b$ independent of $y$, with $\sum_b p_b=1$.
+For each $h,a,y$, summing $G$ over $b$ gives
+$\lambda(I-n\cdot\sigma/3)$ by Pauli conjugation.
+Consequently $S_{by}=\sum_{h,a}s$ satisfies $\sum_b S_{by}=1/3$.
+
+The function $\sqrt{q^2-s^2}$ is concave and homogeneous on
+$q\ge |s|$ (it is the geometric mean of $q+s$ and $q-s$).
+Summing therefore bounds the radical contribution by
+$\sqrt{p_b^2-S_{by}^2}$. Replacing $S_{by}$ with
+$z_{by}=(S_{by})_+/(3\sum_c (S_{cy})_+)$ only increases this bound,
+since $0\le z_{by}\le |S_{by}|$. Restoring channel probabilities gives
+\eqref{eq:noisy} as an upper bound. It is uniform over the prefix,
+including limits.
+
+Conversely, ignore zero weights, write $t_{by}=z_{by}/p_b$ and let
+the receiver use the positive square roots of the effects
+\[
+ T_b=\tfrac32 p_b\,\diag(1-t_{b0},1-t_{b1},t_{b0}+t_{b1})
+\]
+on the labels $X,Y,Z$. These sum to $I_3$. Send $b$ through $W$.
+For $y=0,1$ the sender measures $P_y=X,Y$, respectively, and
+reports $y$ and its sign. Before multiplication by the channel
+probability the two Gram matrices are
+$p_b(I\mp t_{by}P_y)/2$. Polar correction hence attains the bound.
+For each $b,y$ the normalized corrected channel has Kraus operators
+$\sqrt{(I\mp t_{by}P_y)/2}$. Summing over the signs gives a mixture
+of the identity and conjugation by $P_y$, with identity weight
+$(1+g(t_{by}))/2$. The final identity weight is $F(W)$.
+The maximally entangled input distinguishes each Pauli error from the
+identity. Convexity and the same input give both worst-case claims.
+
+Identical rows give no information. Otherwise start with equal
+weights on two differing rows and $z_{by}=p_b/3$. In a column where
+the rows differ, move a small positive amount of $z$ from the larger
+channel entry to the smaller one. The objective increases to first
+order. Perfect fidelity requires $z_{by}=0$ whenever $W(y\mid b)>0$,
+which requires opposite deterministic rows and is sufficient by the
+perfect bit protocol. Every intermediate row is a convex combination
+of the extreme rows and can be simulated by private randomization,
+keeping the intended label for correction.
+\end{proof}
+
+\begin{cor}[A symmetric flip]\label{cor:flip}
+If the bit flips with probability $e\in[0,1/2]$, then
+\begin{equation}\label{eq:flip}
+ F(e)=\tfrac12+\tfrac12
+ \max_{0\le t\le1/3}\{(1-e)g(t)+e\,g(2/3-t)\}.
+\end{equation}
+A protocol tuned to an upper bound on $e$ is minimax for all smaller
+flip probabilities. In particular, as $e\uparrow1/2$,
+\[
+ F(e)-f_*=\frac{\sqrt2}{54}(1-2e)^2+O((1-2e)^4).
+\]
+\end{cor}
+\begin{proof}
+Average a maximizer with its simultaneous interchange of input and
+output labels, using concavity. Then $p_b=1/2$ and the two $t_{by}$
+values for correct and incorrect transmission sum to $2/3$.
+Assign the smaller to correct transmission. At fixed $t$ the payoff
+is nonincreasing in $e$, proving the minimax assertion. For the
+expansion put $r=1-2e$, $m=1/3$, $t=m-x$. Allow both signs of
+$r,x$ locally. The unique maximizer is analytic by $g''(m)<0$ and
+odd by symmetry, with $x=r g'(m)/g''(m)+O(r^3)$. The optimized
+quadratic coefficient is $-g'(m)^2/(4g''(m))=\sqrt2/54$.
+\end{proof}
+
+\subsection{Binary decisions under noise and calibration uncertainty}
+Each trial uses a fresh Pauli instance and the trusted Bell projector
+above. The decision sees only pass or fail. The protocols can adapt to
+past classical information, without a shared quantum resource or
+quantum memory carried between trials. There is no postselection.
+We compare forward-only communication with the designed noisy-bit
+protocol, at false positive probability $\alpha=1/20$ and missed
+detection probability $\beta=1/5000$.
+
+\begin{prop}\label{prop:samples}
+The least maximum number of trials, allowing early stopping and
+randomization, is the least $n$ for which the upper-tail binomial
+test of pass probability $p=f_*$ against $q=F(e)$ at size $\alpha$
+has power at least $1-\beta$. This is optimal even when one can design
+the alternative protocol adaptively. For the fixed optimal construction,
+under the broader statistical hypotheses of conditional pass probability
+at most $p=f_*+\rho$ versus at least $q=F(e)-\rho$, the same rule
+is minimax when $p<q$. For $p\ge q$ the hypotheses overlap
+and the minimum is $+\infty$. In particular, at $e=1/2$ the
+ideal return channel gives no advantage and no finite test can
+meet both error limits.
+\end{prop}
+\begin{proof}
+For the statistical hypotheses, couple each trial to a fresh uniform
+variable. The pass count is stochastically bounded above under the
+null by $\mathrm{Bin}(n,p)$ and below under the alternative by
+$\mathrm{Bin}(n,q)$. Both independent endpoints are included. For
+these endpoints the likelihood ratio increases with the pass count,
+so allocating the rejection probability to the largest counts first
+is optimal. Unused trials can be padded.
+
+For the ideal model, the independent endpoints are achieved by the
+optimal decoders. Moreover any alternative design has conditional
+pass probabilities $s_i\le F(e)$ given the binary history.
+Generate this law by independently thinning each pass of the endpoint
+alternative with retention probability $s_i/F(e)$ given the simulated
+history. Use the very same stochastic transformation on the endpoint
+null. The result is a legitimate forward law, since every conditional
+probability in $[0,f_*]$ can be realized. In fact, after the optimal
+two-outcome forward measurement the corrected Kraus operators are
+diagonal in one basis. Following them with the off-diagonal swap in
+that basis gives zero overlap. Mixing the two decoders suffices.
+This comparison uses the past binary outcomes, available for adaptation.
+Any test of the alternative design would thus yield a test of the
+independent endpoints with at least the same guarantees.
+\end{proof}
+
+In the following table $k$ is a failure count. Reject the forward
+hypothesis for fewer than $k$ failures, accept it for more, and reject
+with the specified probability at equality. The coins are rounded
+down so the tests remain valid. At $e=\rho=0$ we deliberately
+use a zero boundary coin. All $104$ passes are required even
+though the false-positive constraint has some slack.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$e$ & $\rho$ & $F(e)$ rounded & Minimum $n$ & $k$ & Boundary coin\\
+\midrule
+0 & 0 & 1 & 104 & 1 & 0\\
+.01 & 0 & .99874651 & 309 & 4 & .770692577703\\
+.05 & 0 & .99410315 & 707 & 13 & .677674348940\\
+.10 & 0 & .98904912 & 1493 & 32 & .870335230971\\
+.20 & 0 & .98109316 & 6404 & 161 & .960702061759\\
+.30 & 0 & .97564399 & 38128 & 1037 & .523134773294\\
+.40 & 0 & .97245509 & 663013 & 18736 & .719970081594\\
+.45 & 0 & .97166660 & 10818062 & 308446 & .758437871529\\
+\midrule
+0 & .0001 & 1 & 165 & 2 & .004858869151\\
+0 & .001 & 1 & 279 & 4 & .005899201050\\
+0 & .005 & 1 & 869 & 13 & .927491671736\\
+0 & .01 & 1 & 4817 & 74 & .931846370215\\
+0 & .014 & 1 & 1065699 & 15351 & .523726922928\\
+\bottomrule
+\end{tabular}
+\end{center}
+The radius $\rho$ is an absolute perturbation bound on the final
+conditional pass probability, in opposite adverse directions under
+the two hypotheses. For example, a per-history total variation
+guarantee on this binary record suffices. A mean calibration error
+over a run alone does not imply such a guarantee. For a perfect return
+bit the overlap threshold is $\rho=(1-f_*)/2$, about $0.014298$.
+
+The script \texttt{binary.py} brackets the stationary point of
+\eqref{eq:flip} by bisection of the squared derivative equality
+with its two sides nonnegative. It encloses square roots by integer
+square roots. Binomial weights relative to the mode are propagated
+with outward rounding in both directions. Decreasing ratios bound the
+uncomputed parts by geometric series. The script verifies feasibility
+at $n$ with endpoints made slightly harder and impossibility at
+$n-1$ with endpoints made slightly easier. The all-pass rule is
+verified above. These are finite-sample statements for a specified
+measurement and error model.
+
+For orientation let $\Phi$ be the standard normal distribution
+function and $z_s=\Phi^{-1}(s)$. At $\rho=0$ the minimum satisfies
+\[
+ \lim_{e\uparrow1/2} (1-2e)^4 n
+   =\frac{81}{2}(z_{1-\alpha}+z_{1-\beta})^2 .
+\]
+Indeed for $n(q-p)^2\to C>0$, binomial standardization under the
+two endpoints gives limiting power
+$\Phi(\sqrt{C/(p(1-p))}-z_{1-\alpha})$. The central limit theorem
+applies also to $q\to p\in(0,1)$ by boundedness, and the limiting
+normal law is continuous. Bracketing the desired power from both
+sides and using monotonicity in $n$ proves the limit since
+$p(1-p)=1/36$ and the squared gap has leading coefficient $1/1458$.

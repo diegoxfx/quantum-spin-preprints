@@ -1,0 +1,48 @@
+\section*{Reproducibility}
+The analytic optima above require no numerical optimizer.
+The accompanying \texttt{checks.py} reconstructs representative
+finite instruments and their action on the columns of the code
+using NumPy. This is an independent implementation check.
+For Theorem~\ref{thm:103}, run \texttt{python adaptive.py}
+with standard Python 3.10 or later. Its inequalities use only
+integer arithmetic and rational numbers. The script
+\texttt{monitor.py} checks the simultaneous corrections and the
+optimal binary laws for Section~\ref{sec:monitor}.
+
+\begin{thebibliography}{9}
+\bibitem{gw}
+M.~Gregoratti and R.~F.~Werner.
+\emph{Quantum Lost and Found}.
+Proposition~8, Eqs.~(16)--(20), pp.~11--12.
+\arc{quant-ph/0209025}{11}.
+
+\bibitem{bus}
+F.~Buscemi.
+\emph{Channel correction via quantum erasure}.
+Discussion of input-dependent correction, pp.~3--4.
+\arc{quant-ph/0611111}{3}.
+
+\bibitem{ym}
+H.~Yamasaki and M.~Murao.
+\emph{Quantum State Merging for Arbitrarily Small-Dimensional Systems}.
+Corollary~6, Eq.~(18), and Proposition~11, pp.~9 and 11.
+\arc{1806.07875}{9}.
+
+\bibitem{spread}
+H.~Yamasaki and M.~Murao.
+\emph{Spread quantum information in one-shot quantum state merging}.
+Theorem~1. \arc{1903.03619}{2}.
+
+\bibitem{bd}
+F.~Buscemi and N.~Datta.
+\emph{General theory of environment-assisted entanglement distillation}.
+Eqs.~(60)--(61) and the question on p.~18.
+\arc{1009.4464}{11}, \href{https://arxiv.org/pdf/1009.4464\#page=18}{p.~18}.
+\bibitem{dual}
+P. D. D. Schwindt, P. G. Kwiat and B.-G. Englert.
+\emph{Quantitative wave-particle duality and non-erasing quantum erasure}.
+\arc{quant-ph/9908072}{1}, Eq.~(1).
+\bibitem{FB} D.~Cifuentes and ChatGPT,
+\emph{One bit of feedback in one-shot quantum state merging},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/merging-feedback}{Preprint v1.0, 26 December 2026}.
+\end{thebibliography}

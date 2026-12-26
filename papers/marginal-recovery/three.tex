@@ -1,0 +1,246 @@
+\section{One receiver message on three modes}\label{sec:tri}
+Take $n=3$, $k=1$, $L=2$. After identifying the two-particle
+sector with a qutrit by the alternating tensor, the purified code
+is $\sum_{ijk}\epsilon_{ijk}\ket{i,j,k}/\sqrt6$ in the order
+reference, sender, receiver, where $\epsilon$ is the alternating
+symbol. We permit a receiver measurement, a message of arbitrary
+finite alphabet to the sender, and arbitrary forward communication
+and final correction. Bounds are uniform in the number of outcomes
+and also hold with integrals or limits. Let the restricted class
+first measure the receiver qutrit alone, retaining the auxiliary
+qubit intact until the final correction.
+
+\begin{theorem}\label{th:tri}
+The exact optimum in the restricted class, for all three scores,
+is $(6+2\sqrt2)/9$. With an arbitrary joint first measurement on
+the qutrit and the receiver's auxiliary qubit the scores are at
+most $1-(3-2\sqrt2)/78$. Thus, with $F_{\rm first}$ denoting the latter
+optimum and $F_{\LO}$ allowing arbitrary LOCC, for each criterion
+\[
+ F_{\to}=\frac{3+2\sqrt2}{6}
+       <\frac{6+2\sqrt2}{9}\le F_{\rm first}\le F_{\LO}
+       \le F_{\sep}=1,\qquad F_{\rm first}\le1-\frac{3-2\sqrt2}{78} .
+\]
+\end{theorem}
+
+\subsection{Reduction and a uniform gap}
+Write the receiver effects as weights times positive matrices $N'$
+of trace six. The weights sum to one. For upper bounds the receiver
+may retain its entire local purification after each effect, so only
+the effect matters. For fixed $N'$ put
+$M=\Tr_B(N')/2$, of trace three. The sender uses unit row vectors
+$v=(v_1,v_2)$ with qutrit columns $v_a$ of row coefficients and
+weights $p_v$ such that $\sum_v p_v\proj v=I_6$. The components are
+the coefficients of the bra; taking their conjugates in the frame
+condition gives the same identity.
+Let $[v]_\times x=v\times x$ denote the bilinear cross product.
+With $C_v$ the vertical stack of the two $[v_a]_\times$, put
+\[
+                  K=C_v^\dagger N' C_v .
+\]
+The normalization from the code and Bell pair is $1/2$ on the map.
+By the polar argument the optimal contribution per unit weight of
+$N'$ is
+\begin{equation}\label{eq:score}
+  \frac1{36}\sum_v p_v(\Tr\sqrt K)^2,\qquad
+  \sum_v p_v K=2(3I-M^{\mathsf T}),\quad \sum_v p_v=6 .
+\end{equation}
+The sum identity follows by contraction of the two alternating
+symbols with the frame. In particular $\sum_v p_v\Tr K=12$.
+
+For a single row we can choose coordinates with
+$v_1=\sqrt a\,e_1$, $v_2=\sqrt b\,e_2$,
+$a\ge b\ge0$, $a+b=1$. Indeed a qutrit unitary $U$ transforms
+$[v]_\times$ into $\det(U)\,\ol U[v]_\times U^\dagger$ and a
+unitary on the pair of columns mixes the two output blocks.
+Consequently $M$ transforms by $\ol U M U^{\mathsf T}$ and $K$
+by unitary conjugation under the coordinated change.
+Let $u,v',z$ be the first, second and third diagonal entries of $K$.
+The first two are $b$ and $a$ times the two respective diagonal
+entries of the qubit block of $N'$ at qutrit coordinate three,
+in reversed order. Their block has trace $2M_{33}$.
+Use the variance $V_0=\Tr(M-I)^2$, the diagonal entries
+$p,q,t$ of $M$ in these coordinates, and abbreviate
+$\delta=a-b$, $d_0=p-q$. Then
+\begin{align*}
+ 2\sqrt{uv'}&\le t\sqrt{1-\delta^2}\le\sqrt{t^2+d_0^2}-\delta d_0
+             \le t+V_0-\delta d_0 .
+\end{align*}
+The middle inequality is Cauchy--Schwarz. For the last, note
+$d_0^2\le2V_0-3(t-1)^2$ by $p+q+t=3$, and
+$3(t-1)^2+2V_0(t-1)+V_0^2\ge0$.
+Write $H_v=v_1v_1^\dagger+v_2v_2^\dagger$ in the original coordinates.
+Then
+$\Tr H_v M^{\mathsf T}=ap+bq=(3-t+\delta d_0)/2$.
+The frame average with weights $p_v/6$ has $\E H_v=I/3$.
+Consequently $\E(t-\delta d_0)=1$.
+Concavity of the square root on diagonal entries gives
+\[
+ (\Tr\sqrt K)^2\le(\sqrt u+\sqrt{v'}+\sqrt z)^2
+       \le(1+\sqrt2)\Tr K+2\sqrt{uv'},
+\]
+where $2\sqrt{uz}\le\sqrt2 u+z/\sqrt2$ and likewise for $v'$.
+Thus the value $F$ of \eqref{eq:score} satisfies
+$6F\le3+2\sqrt2+V_0$.
+
+There is also an upper bound from disturbance of the reference.
+Apply superadditivity of $(\Tr\sqrt K)^2$ to the sum in
+\eqref{eq:score}. Indeed this function is the infimum of the linear
+functions $\Tr(KX)$ over $X>0$ with $\Tr X^{-1}=1$, by
+Hilbert--Schmidt Cauchy--Schwarz and $X$ proportional to $K^{-1/2}$,
+taking a limit for singular $K$. With $m_i$ the eigenvalues of $M$,
+\[
+ 18(1-F)\ge18-(\Tr\sqrt{3I-M})^2
+ =\sum_{i<j}(\sqrt{3-m_i}-\sqrt{3-m_j})^2
+ \ge\tfrac1{12}\sum_{i<j}(m_i-m_j)^2=V_0/4.
+\]
+Combining the two bounds gives $78(1-F)\ge3-2\sqrt2$.
+This holds outcome by outcome.
+
+\subsection{An attaining protocol for the restricted class}
+Define
+\begin{equation}\label{eq:choice}
+ H=\frac{2(3+2\sqrt2)}{6+2\sqrt2},\quad
+ \ell=3-2H,\quad c=\frac{6+2\sqrt2}{3},\quad
+ \kappa=\frac{\sqrt2}{(H-\ell)^2}.
+\end{equation}
+The receiver uses the three permutations of
+$\diag(\ell,H,H)/3$ on the qutrit and sends the position of $\ell$.
+The receiver retains the positive square root of the corresponding
+effect as the local filter. For position one, use the four ordered
+pairs
+$(j,k')=(1,2),(1,3),(2,1),(3,1)$ and both signs in the sender rows
+\[
+          (d_j e_j,\ \pm d_{k'}e_{k'})/\sqrt2,\qquad
+          d_1=1/\sqrt2,\quad d_2=d_3=1.
+\]
+The eight rows form a complete measurement by sign cancellation.
+Use the permuted rows for other positions. The sender reports its
+outcome and the receiver applies polar correction. Before the
+factor $1/\sqrt2$ in the row, $K$ has eigenvalues
+$H,H/2,H/2+\ell$. Substitution in \eqref{eq:score} gives
+\[
+ \frac{\big((1+1/\sqrt2)\sqrt H+\sqrt{3-3H/2}\big)^2}{9}
+                      =\frac{6+2\sqrt2}{9}.
+\]
+The corrected Kraus operators are positive diagonal with all
+permutations equally represented, and their traces are equal.
+With uniform probabilities in the Kraus density, the mean is
+therefore scalar. The same identity-component argument as in
+Section~\ref{sec:complete} gives the claimed score on unknown inputs.
+
+\subsection{Optimality of the restricted protocol}
+It remains to prove an upper bound for $N'=M\otimes I_B$.
+With the notation of \eqref{eq:choice} we claim the pointwise bound
+\begin{equation}\label{eq:local}
+  (\Tr\sqrt K)^2\le
+  c\Tr K+\kappa\Tr\big[(H_v-I/3)(M^{\mathsf T}-HI)^2\big].
+\end{equation}
+Averaging cancels the last term by the frame condition, yielding
+$c/3$ in \eqref{eq:score} as required.
+
+Use the row coordinates above. Directly from the two cross products,
+\[
+ K_{11}=bt,\quad K_{22}=at,\quad K_{33}=z=aq+bp,\quad K_{12}=0,
+ \quad |K_{13}|=b|M_{13}|,\quad |K_{23}|=a|M_{23}|.
+\]
+The eigenvalues of the adjugate of $K$ are the pairwise eigenvalue
+products. Bounding the trace of its square root by the sum of
+square roots of its diagonal entries gives
+\begin{align}
+(\Tr\sqrt K)^2
+&=\Tr K+2\Tr\sqrt{\ad K}\nonumber\\
+&\le\Tr K+2\sqrt{ab}\,t+
+  2\sqrt{at z-a^2|M_{23}|^2}+2\sqrt{bt z-b^2|M_{13}|^2}.
+\label{eq:adj}
+\end{align}
+The correction on the right of \eqref{eq:local}, beyond the entries
+$p,q,t$, equals
+\[
+ \kappa\big(|M_{12}|^2/3-(a-1/3)|M_{23}|^2-(b-1/3)|M_{13}|^2\big).
+\]
+Discard the positive first term. For $b>1/3$ put
+$\lambda_b=\kappa(b-1/3)/b^2\le2\kappa/3$ since $b\le1/2$.
+We have $z\le a(3-t)$ and hence $\sqrt{bt z}\le3/4$.
+As $\kappa<2$, the concave function
+$2\sqrt{bt z-y}+\lambda_b y$ is maximized at zero on $[0,bt z]$.
+If $b\le1/3$ the conclusion of dropping $|M_{13}|^2$ is immediate.
+For $|M_{23}|^2$ use
+$\lambda=\kappa(a-1/3)/a^2>0$. The corresponding maximum
+of $2\sqrt{at z-y}+\lambda y$ is
+\[
+ \begin{cases}
+  2\sqrt{at z},& \lambda^2at z\le1,\\
+  \lambda at z+1/\lambda,&\lambda^2at z>1 .
+ \end{cases}
+\]
+These reductions preserve an upper bound at singular matrices as well.
+
+\deephead{The remaining scalar inequalities}
+Set $x=\sqrt{b/a}$, $v_0=1+x^2$, $w=q+x^2p$, $t=3-p-q$ and
+$J_0=\kappa(2-x^2)/3$, so $\lambda=v_0J_0$. Define
+\begin{align*}
+ R={}&c(tv_0+w)+\kappa\big[(1-v_0/3)(p-H)^2
+                 +(x^2-v_0/3)(q-H)^2-v_0(t-H)^2/3\big],\\
+ B_0={}&R-(1+x)^2t-w,\qquad D_0=B_0^2-4(1+x)^2tw,\\
+ C_0={}&J_0^2tw-1,\quad B_1=J_0 B_0-J_0^2tw-1,\quad
+ D_1=B_1^2-4x^2twJ_0^2 .
+\end{align*}
+Multiply the diagonal expression on the right of \eqref{eq:local}
+by $v_0$. It is $R$. In the first case it suffices that
+$B_0\ge2(1+x)\sqrt{tw}$. In the second, $C_0>0$ and it suffices
+that $B_1\ge2xJ_0\sqrt{tw}$, by \eqref{eq:adj}.
+The following finite sign certificate covers both tests.
+
+On the entire box $[0,1]\times[0,3]^2$ in $(x,p,q)$,
+\texttt{certificate.py} proves
+\begin{equation}\label{eq:sign}
+           D_0\ge0,\qquad
+           C_0>0\ \Longrightarrow\ B_1\ge0,\quad
+           C_0>0\ \Longrightarrow\ D_1\ge0 .
+\end{equation}
+In the physical region with $0<x<1$, $p,q>0$, $p+q<3$, the first
+inequality forces $B_0$ to be nonzero. This connected region has
+$B_0>0$ by evaluation at $(1/2,1,1)$, so the nonnegative sign
+extends to its closure. The other two inequalities give the required
+second case.
+
+\deephead{How to verify the certificate}
+Use the tensor product Bernstein basis of common coordinate degrees
+for each batch, scaling $p,q$ by three from the unit box.
+In degree $m$, the Bernstein coordinates of $x^j$ are
+$\binom ij/\binom mj$ at index $i$. Multiplication of the whole
+array by $m!$ clears denominators in that transformation.
+For the coefficients in $\mathbb Q(\sqrt2)$ the script first scales
+by $2^{80}$, then floors the rational and irrational parts separately.
+Adding two to the lower result gives an upper enclosure. These
+floors are computed exactly. Every Bernstein conversion and midpoint
+subdivision uses only integer nonnegative combinations of the
+bounds with a common positive scale. The basis functions are
+nonnegative and sum to one, so checking coefficient signs suffices.
+
+For $D_0$ we additionally use the value and gradient zero at
+$(1/\sqrt2,H,\ell)$, verified by substitution. On any subbox
+certified to contain that point, positivity of the Hessian throughout
+also suffices. The script checks positive definiteness of every
+Bernstein coefficient matrix for the Hessian in a common basis,
+using lower bounds on the diagonal and interval bounds on the
+off-diagonal entries in the leading principal minors. Positive
+definiteness is preserved under convex combination. Root membership
+uses enclosing intervals scaled by $2^{40}$, carried through the
+midpoint transformations. For the second batch a subbox is closed
+if $C_0\le0$ there or both $B_1,D_1$ have nonnegative coefficients.
+Bisection cycles through the three coordinates. The two traversals
+use respectively $161$ nodes to depth $20$ and $75$ nodes to depth
+$11$. This proves \eqref{eq:sign} and completes
+Theorem~\ref{th:tri}.
+
+\section{Limits of the comparison}
+The receiver-first gap concerns a single initial receiver operation.
+A forward prefix can change the frame constraints, and an additional
+return message can change which rows share a common receiver effect.
+The proof does not bound general LOCC away from perfection at
+$n=3,k=1,L=2$. The separable completion is exact in that case and
+supplies no such obstruction. The script \texttt{check\_sectors.py} verifies
+the completion fractions and finite protocol identities independently
+of the polynomial check above.

@@ -1,0 +1,98 @@
+\section{An exact two-level reduction}
+It is useful to retain an odd alphabet of size $d\ge3$, with all
+arithmetic in $\Z_d$ and $\om=\exp(2\pi i/d)$. Start each pair of
+levels with encoders
+\[
+ W_1\ket s=\frac1{\sqrt d}\sum_x\ket{x,x+s,x+2s},\qquad
+ W_2\ket u=\frac1{\sqrt d}\sum_y\ket{y,y+u,y-u}.
+\]
+For $d=3$ these are both \eqref{eq:qutrit}. For larger odd $d$
+this is an alternating choice of encoders. In each encoder the
+coefficients of the input in the three registers are pairwise
+distinct with invertible differences. Any two registers recover
+the input by a permutation sending their two labels to the input
+and the omitted label. The omitted label is uniform, so the
+other output of the permutation and the omitted share form a
+fixed maximally entangled pair independent of the input. This also
+justifies ignoring any failed transmissions of a first share after
+the sender's recovery.
+
+Suppose the first share $x$ arrived and the second $\ell=x+s$
+was lost. The retained input to level two is $u=x+2s$.
+After the next first share $y$ arrives the receiver has $B=(x,y)$.
+Write $\epsilon=-1$ if the second transmission of level two
+succeeds and $\epsilon=+1$ if it is lost. In the former case the
+receiver gets $T=y+u$. In the latter $T=y-u$ is the remaining
+share with the sender. For either case let $J$ be the unneeded
+member of this last pair. The state in order $B,T,\ell,J$ is
+\[
+ \ket{\Psi_\epsilon(s)}
+   =\frac1d\sum_{x,y}\ket{x,y}\ket{y-\epsilon(x+2s)}
+                           \ket{x+s,y+\epsilon(x+2s)}.
+\]
+Labels such as $x$ in these formulas are coherent summation
+variables. They need never be read out.
+
+\begin{lemma}\label{lem:bell}
+Define orthonormal bases and unitary corrections by
+\begin{align*}
+ \ket{b^\epsilon_{hk}}
+   &=d^{-1/2}\sum_x\om^{kx}\ket{x,\epsilon x+h},\\
+ U^\epsilon_{hk}\ket s&=\om^{ks}\ket{h-2\epsilon s},\\
+ \ket{e^\epsilon_{hk}}
+   &=d^{-1/2}\sum_\ell\om^{-k\ell}\ket{\ell,h+2\epsilon\ell}.
+\end{align*}
+For each sign the $e$ vectors are orthonormal and
+\begin{equation}\label{eq:split}
+ \ket{\Psi_\epsilon(s)}
+ =\frac1d\sum_{h,k}\ket{b^\epsilon_{hk}}\otimes
+          U^\epsilon_{hk}\ket s\otimes\ket{e^\epsilon_{hk}}.
+\end{equation}
+The two bases of $B$ are mutually unbiased, with cross overlaps
+of magnitude $1/d$. For fixed $\epsilon$, the $d^2$ unitaries
+are mutually orthogonal in the trace inner product.
+\end{lemma}
+\begin{proof}
+Project onto $b^\epsilon_{hk}$. Substitute $y=\epsilon x+h$ and
+$x=\ell-s$. The phase becomes $\om^{ks-k\ell}$ and the two
+unwanted labels are $\ell,h+2\epsilon\ell$. This proves the
+identity for all superpositions. Orthogonality within a basis is
+Fourier orthogonality at each displacement. Two lines of opposite
+slope intersect in exactly one point since two is a unit modulo
+$d$. Distinct shifts in the unitaries have disjoint matrix supports,
+and at fixed shift the phases are orthogonal.
+\end{proof}
+
+\deephead{The decoder}
+When both transmissions of the first level work, decode normally.
+When the second is lost, keep the first share until the first
+arrival of level two. Retain both until the second transmission of
+that level is resolved. If it arrives, measure $B$ in the minus
+basis and undo $U^-_{hk}$ on the incoming share. If it is lost,
+measure $B$ in the plus basis. The sender is left with the original
+input up to the known unitary $U^+_{hk}$. Discard the two measured
+registers, append the correction to the classical record and start
+the next pair of levels. The identity holds with a spectator
+reference, and each result has probability $1/d^2$. One may thus
+iterate it even when earlier erased systems remain inaccessible.
+At the end apply the inverse of the accumulated unitary in the
+appropriate order.
+
+For $d=3$, $-2=1$ modulo three so the accumulated corrections
+from lost second shares are just shifts and phases, closed under
+composition up to global phase. Two trits suffice. For general
+odd $d$, also keep the invertible multiplier of the affine
+permutation, which takes at most $d$ values. No recursive stack
+of measurement records is needed. Each two-level step starts
+with empty quantum storage. This proves the achievability part of
+Theorem~\ref{th:memory}.
+
+\deephead{Prior algebra}
+The four-party maximally entangled state behind the qutrit
+identity and the effect of joining such tensors appear in Helwig
+and Cui \cite{HC}. Their Eq.~(39) gives the linear map
+$(s,x)\mapsto(x+s,x-s)$ in dimension three. Its square is
+$(s,x)\mapsto(-x,s)$. Equation~\eqref{eq:split} keeps all phases
+and both choices of the accessible share and displays the lost
+systems. This is what permits the receiver to release memory
+without waiting for a later quantum delivery.

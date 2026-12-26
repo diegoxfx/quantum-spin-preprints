@@ -1,0 +1,233 @@
+\section{The intermediate annulus}\label{sec:annulus}
+Here $1/32\le\rho\le2$. We give a matrix test whose degree
+stays low by keeping the product $q=uv$ as an auxiliary coordinate.
+Introduce the scalars
+\begin{align*}
+ X&=\beta\Tr(\Bt\Kt),&Y_*&=\beta\Tr(\Bs\Kt),&
+ Q&=\beta^2s^2\det\Kt,\\
+ B_*^{\,0}&=s^2\Omega E_0/(4\Dt),&&&
+ \alpha&=2\beta\Dt .
+\end{align*}
+In this appendix abbreviate $B_*^{\,0}$ by $B_0$.
+Formula \eqref{eq:kstar} gives
+$\theta=\beta K_*-Y_*=\sqrt{B_0^2+2B_0 X+Q}-B_0$.
+Set
+\[
+ h_*=\frac{\beta s}2(rT-2k^2x^2)\,
+       \Real\left[s+(cA_0-J)u+(\bar J-cC_0)v+s^3 q\right].
+\]
+Then $|h_*|\le\sqrt Q$. Indeed the expression inside the real
+part is $\det[w_1,w_2]$ when $q=uv$. Retain just the two outer
+products of $w_1,w_2$ in \eqref{eq:K}.
+The remaining estimate $|rT-2k^2x^2|\le r\sqrt F$ follows from
+Cauchy--Schwarz on $(k\sqrt{1+y^2},\ell r\pm kx)$, whose squared
+norms are $rA_0,rC_0$.
+
+For a real parameter $\lambda$,
+\begin{equation}\label{eq:inv}
+ \theta\ge\inf_{0<\lambda\le1}
+ \left[\lambda(X+\alpha h_*)+
+       \tfrac12\big(1/\lambda-2+(1-\alpha^2)\lambda\big)B_0\right].
+\end{equation}
+If $B_0>0$, substitute $\lambda=B_0/\sqrt{B_0^2+2B_0 X+Q}$
+in the right side before taking the infimum, and use
+$Q\ge2\alpha B_0 h_*-\alpha^2 B_0^2$. Equivalently expand the
+square root as $B_0/(2\lambda)+\lambda(B_0^2+2B_0 X+Q)/(2B_0)$
+at that value. For $B_0=0$ take $\lambda\downarrow0$.
+
+\subsection{The four-dimensional form}
+Write
+\[
+ L_0=A_0|u|^2+C_0|v|^2+2c\Real(\bar u\bar Jv),\qquad
+ L_3=2c\Imag(\bar u\bar Jv).
+\]
+Direct expansion of \eqref{eq:v0} gives
+$8W_2=L_0^2+L_3^2+(A_0|u|^2-C_0|v|^2)^2$.
+For $\mu_0\ge0$ and real $g_0,j_0$ define
+\begin{align*}
+ V_c^2=\Omega\big[&E_0+W_1+Z_0|q|^2
+ -\mu_0(|u|^2+|v|^2+2\Real q)\\
+ &+(g_0 L_0+j_0 L_3)/n-2(g_0^2+j_0^2)/n^2\big].
+\end{align*}
+When $q=uv$ the penalty subtracts $\mu_0|u+\bar v|^2$ and
+completing two squares gives $V_c^2\le V_0^2$. This notation
+does not require $V_c^2$ to be nonnegative.
+
+Our certificate treats $u,v,q$ as independent complex variables.
+For all $0<\lambda\le1$ and $0\le\tau\le41/32$ it supplies
+multipliers $\mu_0,g_0,j_0$ making the following Hermitian form
+in $(1,u,v,q)$ strictly positive:
+\begin{align}
+ V_c^2+2\tau(wP_0+Y_*-\Dt)+\tau^2
+ &+2\tau\lambda(X+\alpha h_*)\nonumber\\
+ &+\tau\big(1/\lambda-2+(1-\alpha^2)\lambda\big)B_0 .
+ \label{eq:gram4}
+\end{align}
+For $V_0\le\Dt<41/32$ choose $\tau=V_0>0$, put $q=uv$, increase
+$V_c^2$ to $V_0^2$ and divide by $2\tau$. The positive margin is
+uniform in $\lambda$, so \eqref{eq:inv} gives strict
+\eqref{eq:seven}. For $V_0>\Dt$ the result already holds.
+
+For comparison with the verifier the diagonal expansions are
+\begin{align}
+ Y_*/\beta=\tfrac r2\big[&
+ (2-s^2)T-s\Real((A_0J+cF)u-(C_0\bar J+cF)v)\nonumber\\
+ &+s^2F(A_0|u|^2+C_0|v|^2)\big],\label{eq:Y}\\
+ X/\beta=r\big[&
+ s^2 T/2+\tfrac s2\Real((cF-A_0J)u+(C_0\bar J-cF)v)\nonumber\\
+ &+F\big((1-s^2/2)(A_0|u|^2+C_0|v|^2)
+                              +2c\Real(\bar u\bar Jv)\big)\big].
+ \label{eq:X}
+\end{align}
+The absent mixed quadratic in \eqref{eq:Y} follows from
+$h^t\Bs z=0$. It suffices to consider $x,y\ge0$. Changing the
+sign of $y$ conjugates $u,v,q$ and reverses $j_0$. Changing the
+sign of $x$ uses $(u,v,q)\mapsto(-\bar v,-\bar u,\bar q)$ and
+interchanges $A_0,C_0$.
+
+\subsection{Polynomial coordinates and Bernstein boxes}
+For uniformity in the overlap change variables by
+\[
+ \lambda=\frac{\ell'}{1+\alpha\ell'},\qquad
+ 0<\ell'\le\frac1{1-\alpha}\le13/8,\qquad \mu_0=3s^2m_0 .
+\]
+Here $\mu_0$ in the penalty denotes an auxiliary variable, independent
+of the angular ratio $k/\ell$. We take $0\le m_0\le1$.
+Multiplying \eqref{eq:gram4} by $1+\alpha\ell'$ gives
+\begin{align*}
+ &(1+\alpha\ell')\big[V_c^2+2\tau(wP_0+Y_*-\Dt)+\tau^2\big]\\
+ &\qquad+2\tau\ell'(X+\alpha h_*)
+       +\tau\big(1/\ell'-2+\ell'+2\alpha(1-\ell')\big)B_0 .
+\end{align*}
+We certify the whole interval up to $13/8$.
+Use $(t',x',y')=(t,x,y)/n$ and $e'=1-t'^2-x'^2-y'^2=1/n^2$.
+In the vector $(1,nu,nv,n^2 q)$ the new form divided
+by $n^4$ has polynomial coefficients of total degree at most eight
+in the primed coordinates. The fifteen matrices of \texttt{mats.py}
+multiply, in order,
+\[
+\begin{gathered}
+ 1,\ \tau,\ \tau^2,\ \tau(1/\ell'-2+\ell'),\
+ m_0,\ g_0,\ j_0,\ g_0^2+j_0^2,\\
+ \ell',\ \ell'\tau,\ \ell'\tau^2,\ \ell'm_0,\ \ell'g_0,\
+ \ell'j_0,\ \ell'(g_0^2+j_0^2).
+\end{gathered}
+\]
+Each is stored as four real diagonals, then the real and imaginary
+parts of the upper triangle in lexicographic order.
+The substitutions and degree bound follow by expanding
+\eqref{eq:Y}--\eqref{eq:X}. The script \texttt{identities.py}
+reconstructs the form from the two vectors $w_1,w_2$.
+
+There are two tetrahedra with vertices the origin and
+$(\pm8/5,0,0),(0,8/5,0),(0,0,8/5)$, using one sign per
+tetrahedron. These cover the required domain since
+\[
+ 1/1025\le t'^2+x'^2+y'^2\le4/5,\qquad
+ |t'|+x'+y'\le\sqrt{12/5}<8/5 .
+\]
+At barycentric index $(8-a-b-c',a,b,c')$ the degree-eight Bernstein
+coefficient of $t'^i x'^j y'^k$, with $d=i+j+k$, is
+\[
+ (\pm1)^i(8/5)^d\binom ai\binom bj\binom{c'}k
+                    \frac{i!j!k!(8-d)!}{8!}.
+\]
+There are 165 coefficients. This formula follows by expanding the
+missing power of the sum of barycentric coordinates, equal to one.
+When vertex $a$ is replaced by the midpoint of vertices $a,b$,
+the coefficient at multi-index $I$ becomes the average of those
+at $I-j e_a+j e_b$ with weights $\binom{I_a}j/2^{I_a}$.
+This is the binomial expansion in the symmetric multilinear
+form. Both halves of each cut are checked.
+
+\subsection{Uniform control of the angular dependence}
+Write $Z_a=\Ra^{10}(\Ra+2\beta)$. Multiplication of each matrix
+component by $Z_a$ makes it a polynomial of degree at most 26 in
+$\chi$. Here $\Dt=(\Ra+2\beta)/\Ra$. Using the numerator convention
+of Appendix~\ref{sec:ball}, the two matrices for $E_0$ and
+$W_1+Z_0|q|^2$ have bounds $(4,8)$ before multiplication by
+$\Omega$, which has bound $(4,9)$. The factor $\alpha$ adds
+at most $(1,4)$. The terms of $wP_0+Y_*-\Dt$ have bound
+$(5,12)$ since $w/c=\beta$. For $X+\alpha h_*$ the bound
+$(6,16)$ suffices. The $B_0$ terms have denominator dividing
+$\Ra^9(\Ra+2\beta)$ and degree at most 19 in the numerator.
+Multiplication by $\alpha$ here cancels $\Ra+2\beta$.
+The terms of the four auxiliary multipliers satisfy the same
+overall bound by inspection.
+
+For each resulting ratio $B/Z_a$, \texttt{interval.py} computes
+a degree-12 polynomial $A$ matching the ratio at thirteen nodes.
+The degree-38 controls of $B-Z_a A$ are obtained by degree
+elevation and the Bernstein product rule
+\[
+ (UV)_l=\sum_{i+j=l}\frac{\binom di\binom mj}{\binom{d+m}l}U_iV_j
+\]
+for degrees $d,m$. This follows directly by multiplying the basis
+functions. The maximum absolute residual control divided by the
+minimum control of $Z_a$ is strictly less than $10^{-12}$, checked
+in rationals. The resulting uniform component error bound
+survives all convex subdivisions in the primed variables.
+
+On an interval $[\ell'_0,\ell'_1]$ replace $1/\ell'$ by its
+lower tangent $(2d-\ell')/d^2$, where $d$ is the midpoint if
+$\ell'_0>0$ and $\ell'_1$ otherwise, increased to $1/64$
+if smaller. This is valid on the physical region since
+$\tau B_0\ge0$. Test both endpoints in $\ell'$, and in $\tau$
+the three degree-two Bernstein pairs $(\tau,\tau^2)$
+\[
+   (\tau_0,\tau_0^2),\quad(\tau_1,\tau_1^2),\quad
+      ((\tau_0+\tau_1)/2,\tau_0\tau_1).
+\]
+We thus verify $13\cdot165\cdot6=12870$ Hermitian matrices per cell,
+with one common multiplier triple on the cell.
+The product Bernstein basis is nonnegative with sum one, so the
+matrix throughout the cell is a convex combination of those tested.
+
+\subsection{Integer verification and roundoff margin}
+The supplied trees are proof data in preorder. The letters
+\texttt{S,T,B} bisect a tetrahedron edge, $\tau$, or $\ell'$,
+respectively. A \texttt{P} node must miss the closed annulus,
+checked by squared distances of the coordinate box to the origin.
+Each coordinate has fixed sign on a tetrahedron.
+An \texttt{L} record supplies three integers in units $1/U_*$.
+No numerical optimization or floating-point input is used in
+acceptance. All choice parameters are checked by \texttt{verify.cpp}.
+
+Take $S_*=2^{48}$ for coefficients and $U_*=2^{40}$ for parameters.
+Vertices have units $1/(5U_*)$. Every required midpoint is checked
+for exact divisibility and the tree depth is limited to 58.
+Initial interpolant controls have modulus below 24 and are rounded
+down from rationals. Every subdivision is a convex dyadic average
+followed by one downward rounding. Including the interpolation
+error, the error per component is bounded by $10^{-12}+59/S_*$.
+Truncation of the reciprocal tangent, squares and products, using
+$\tau\le41/32$ and $\ell'\le13/8$, gives an error at most $4/U_*$
+in each of the fifteen factors. Their computed absolute values sum
+to less than 210, using $0\le m_0\le1$, $|g_0|,|j_0|\le1$ and
+the checked bound 170 on the fourth factor. The component error
+in the combined form is bounded by
+\[
+ 210(10^{-12}+59/S_*)+15\cdot24\cdot4/U_*+1/S_*<1.6\cdot10^{-9}.
+\]
+Its spectral norm is at most eight times this bound, below the
+diagonal margin $2^{23}/S_*$ subtracted before elimination. In each complex Schur
+complement integer division introduces less than one unit per
+real component. Subtracting eight further diagonal units covers
+this perturbation by the row-sum bound. Positive pivots certify the
+original matrices by backward induction.
+
+Subdivision sums have magnitude at most $256\cdot24 S_*$.
+The cubic intermediate in the tangent has magnitude at most
+$(13/4)U_*^3$. All entries in elimination are checked to have magnitude
+below $2^{61}$ before storage, so sums of two products fit in signed
+128 bits. The program checks arithmetic right shifts at compilation.
+Over both trees it accepts 68846 terminal cells, prunes 38598,
+reaches depth 43 and tests 886048020 matrices.
+
+To see openness keep the two domains, subdivisions, multipliers
+and reciprocal tangents fixed. At either endpoint of $\sco$
+all the resulting exact tetrahedral and scalar control matrices
+are strictly positive definite by the margin just proved. There
+are finitely many and they vary continuously. The parameter
+bounds $\Dt<41/32$ and $1/(1-\alpha)<13/8$ are strict.
+Hence this proof also covers a neighbourhood of $\sco$.

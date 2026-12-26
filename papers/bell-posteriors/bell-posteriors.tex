@@ -3,7 +3,7 @@
 We bound the probability of producing two diagonal Bell pairs from a
 single coherent superposition of the two nearest-neighbour matchings
 of a square. Under local operations and classical communication,
-the probability of a heralded answer is strictly below $0.297745$ at
+the probability of a heralded answer is strictly below $0.2977423$ at
 unit conditional fidelity. The bound is uniform in the number of
 rounds and applies to sequences with vanishing conditional error.
 A pair of simultaneous Pauli insertions gives an analytic bound
@@ -43,7 +43,7 @@ Denote the supremum at $F=1$ by $p_{\rm ex}$.
 For the conversion in \eqref{eq:task},
 \[
  \boxed{\quad \tfrac14\le p_{\rm ex}=p_{\rm lim}
-       <\tfrac{59549}{200000}.\quad}
+       <\tfrac{2977423}{10000000}.\quad}
 \]
 This also bounds exact conversion in the closure of finite-round LOCC.
 \end{theorem}
@@ -85,13 +85,14 @@ singular values of projected states. All estimates needed for the
 new upper bound are proved below. The comparison with separable
 operations is contextual and plays no role in the proof.
 
-\deephead{Changes in version 1.2}
-The bounds in versions 1.0 and 1.1 were $0.3003$ and $0.297799$,
-respectively. We allow both the terminal predictor and the weight
-of its squared error to depend nonlinearly on the imbalance. We
-also adapt the auxiliary slope to the phase observed on the first
-visit to a level. The proof below includes the new numerical argument
-in full, with a single rational certificate.
+\deephead{A further bound from the other matching}
+The previous estimates in versions 1.0, 1.1 and 1.2 were
+$0.3003$, $0.297799$ and $0.297745$. We keep the nonlinear
+terminal predictor and the auxiliary slopes adapted to the sign
+at a visit. We add a Gram constraint involving a vector from the
+other matching, and apply it to part of the visit weight.
+The numerical change is small. The new constraint is also
+available as a separate inequality in \eqref{eq:bridge} below.
 
 \section{Effects, exact answers and changes of measure}
 Use $I/256$ as a reference input. Refine each local instrument into

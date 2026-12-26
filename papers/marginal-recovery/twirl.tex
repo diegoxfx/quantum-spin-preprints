@@ -1,0 +1,59 @@
+\section{Four scalar conditions for completeness}\label{sec:average}
+
+Apply $\ol U\otimes\bigwedge^{k+1}U$ on $ED$ and
+$\ol W\otimes W$ on $AB$ for independent unitaries $U,W$ of orders
+$n,L$. These are local unitaries across $EA:DB$.
+They preserve the code subspace and act on its input by
+$\bigwedge^k U$. In particular $P$ and $Q$ are invariant on their
+respective pairs. We average products of positive effects under this
+action with normalized Haar measure.
+
+\begin{lemma}\label{lem:comm}
+The commutant on $ED$ is spanned by $I,P$. The commutant on $AB$
+is spanned by $I,Q$.
+\end{lemma}
+\begin{proof}
+Under diagonal phases the basis vectors $\ket i\ket T$ on $ED$ have
+characters with exponents $\one_T-e_i$, where $|T|=k+1$. If
+$i\notin T$ this character determines the vector uniquely.
+A commuting operator acts by one scalar on all such vectors by mode
+permutations. For each $k$-set $K$ the character $\one_K$ occurs on
+the block with signed basis $\ket i\otimes c_i\ket K$, $i\notin K$.
+The permutations fixing $K$ pointwise act by all permutations of this
+basis. Therefore a commuting operator is scalar on the sum line,
+which belongs to $P$, and scalar on the orthogonal complement
+in that block. The scalars are independent of $K$ by permutations.
+
+If $h\ge2$, take $i,j\notin K$ distinct. The action of a real
+$45$-degree rotation on $\ket i\otimes c_j\ket K$ has a nonzero
+component along the difference of the $i$ and $j$ signed basis
+vectors. Thus the difference scalar equals the one from $i\notin T$.
+If $h=1$, $P=I$. This proves the first assertion in all cases.
+The same argument with exterior degree one (the case $k=0$)
+on $L$ modes gives the second assertion, including $Q=I$ for $L=1$.
+\end{proof}
+
+Set $\gamma=(k+1)/n$ and $\alpha=\gamma/h=d/(nm)$. Let
+$M=\proj g\otimes B'$ be a seed with $g$ a unit vector on $EA$
+and $B'\ge0$ on $DB$. A sum of such seeds, with coefficients
+absorbed into $B'$, averages to $I/N$ exactly when the following
+four trace coordinates sum to the indicated numbers:
+\begin{equation}\label{eq:four}
+ \left(\Tr M,\quad h\Tr PM,\quad L^2\Tr QM,\quad
+          hL^2\Tr(P\otimes Q) M\right)
+                  \ \longrightarrow\ (1,\gamma,1,\gamma).
+\end{equation}
+Here and below an identity on missing factors is understood.
+Indeed the four invariant matrices span the commutant of the product
+action by successive averaging, and the coordinates on $I/N$
+are obtained by taking ranks. The trace pairing on this span is
+nondegenerate even when the listed matrices are dependent.
+
+After multiplying by $N$, these conditions give a complete product
+measurement. One can choose finitely many rotations: the average
+of the joint list of rotated seed matrices lies in the convex hull
+of a compact set in finite real dimension. A finite convex
+combination suffices. When a logical projector is to be averaged as
+well, include it in the same list. This reasoning establishes a
+finite separable instrument. It does not implement the selection
+of a product outcome by LOCC.

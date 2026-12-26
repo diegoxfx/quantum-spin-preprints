@@ -1,0 +1,192 @@
+\section{A linear error bound after local support selection}\label{sec:support}
+We describe both inputs in link notation. On the coherent square
+there are two flag blocks at every site, and the normalized state is
+the difference of the flag-zero $AB,CD$ and flag-one $AD,CB$
+products of Bell states, divided by $\sqrt2$. A local flag phase
+interchanges the two relative signs. For a cumulative product of
+local Kraus maps the resulting amplitudes are
+\begin{equation}\label{eq:links}
+ \frac{X_{ij} W_{kl}-Z_{il} Y_{kj}}{\sqrt8},\qquad
+ X=A_0 B_0^t,\quad Y=C_1 B_1^t,\quad
+ Z=A_1 D_1^t,\quad W=C_0 D_0^t .
+\end{equation}
+Each block has two columns and $D=[D_1,D_0]$ uses this order.
+The prepared states have the same expression with
+$A_0=AM,\ A_1=AE,\ C_0=CE,\ C_1=CY_0,\ B_0=B_1=B$.
+Here for $0<c<1$ put $a=\sqrt{(1+c)/2}$ and $b=\sqrt{(1-c)/2}$, and
+\[
+ M=\begin{pmatrix}0&0\\b&-a\\a&b\end{pmatrix},\quad
+ Y_0=\begin{pmatrix}0&0\\-b&-a\\a&-b\end{pmatrix},\quad
+ E=\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix}.
+\]
+Taking the local maps to be identities defines the two initial states.
+The prepared state has local ranks $(3,2,3,4)$.
+
+Use arbitrary rounds of LOCC, retaining local environments so that
+each public branch is described by single local maps. Until all of
+$A,B,C$ have cumulative ranks at most two, require the cumulative
+effect at $D$ to be block diagonal, $D_1^\dagger D_0=0$. This is a
+condition on a realization with its retained environments. It need not
+survive an arbitrary early readout of a discarded system. Once the
+three ranks have fallen, any local order and any further filters are
+allowed. In particular $D$ can act many times before or after that
+point. At the final announcement refine remaining environments of
+$A,B,C$ first, then those of $D$, with local output corrections
+absorbed into the maps.
+
+For the square the zero-error obstruction at this order of
+support selection is related to \cite[Proposition~8.2]{square}.
+We will control the loss of target overlap explicitly for both
+inputs, including protocols with further operations after selection.
+
+\begin{theorem}\label{th:linear}
+For either input, let $P$ be the probability of announcing two
+diagonal Bell pairs, and $R_e$ the announced probability minus the
+unnormalized target overlap. Every protocol of the stated class
+and every limit of its flagged operations satisfies
+\begin{equation}\label{eq:linear}
+                    P\le\tfrac14+32R_e .
+\end{equation}
+The constant term is attained at zero error. For the prepared inputs
+this holds throughout $0<c<1$.
+\end{theorem}
+
+\begin{proof}
+\deephead{A budget on prefixes}
+For any two-column matrix put $d(T)=\sqrt{\det T^\dagger T}$ and set
+\[
+ m=\sqrt{d(A_0)d(A_1)d(B_0)d(B_1)d(C_0)d(C_1)}.
+\]
+This quantity is superadditive under individual splits at the first
+three sites. Indeed $\sqrt{\det}$ is superadditive on positive two by
+two matrices by whitening one summand and using arithmetic--geometric
+mean on the two eigenvalues, followed by continuity. Combine the two
+blocks by Cauchy--Schwarz. The same proof applies to integrals by
+concavity and homogeneity. Before the three ranks have fallen use
+$m\Tr(D^\dagger D)/16$, initially $1/4$. A zero $m$ stays zero.
+
+When the three ranks have fallen and $m>0$, use two-row frames there
+and write
+\[
+ P_1=B_0 A_0^t A_1^{-t},\qquad
+ P_2=B_1 C_1^t C_0^{-t},\qquad
+ P_1^{-1}P_2=V_1\diag(t_1,t_2)V_2^\dagger ,
+\]
+where $t_1,t_2>0$. Freeze this singular value decomposition and set
+$T=[V_1^t,V_2^t]^t/\sqrt2$, the vertical stack divided by $\sqrt2$.
+A measurable choice can be made by projecting coordinate vectors
+onto the eigenspaces in a fixed order and orthonormalizing.
+The ratio is invariant under subsequent invertible changes of the
+three output frames because the two $P_i$ acquire the same left factor
+at $B$. At the switch use the new budget $m\norm{DT}_F^2/8$.
+It equals the old one since $D_1^\dagger D_0=0$. Indeed the last
+operation triggering the switch was at $A,B$ or $C$, leaving the
+effect at $D$ unchanged. The new budget is again superadditive.
+A further loss of rank makes $m=0$.
+
+\deephead{A nearly successful leaf}
+Use the alternating matrix $\epsilon$ with $\epsilon_{01}=1$ and
+$\epsilon_{10}=-1$, and $\mathcal O_{ijkl}=\epsilon_{ik}\epsilon_{jl}$.
+Write the numerator in \eqref{eq:links} as
+$\mathcal T=\lambda\mathcal O+\mathcal T_\perp$ with the remainder
+orthogonal, and put $\delta=\norm{\mathcal T_\perp}_F/|\lambda|$ when
+$\lambda\ne0$. The probability and error mass are
+$|\lambda|^2(1+\delta^2/4)/2$ and $|\lambda|^2\delta^2/8$.
+If $\lambda=0$ or $\delta>.36$, the probability is at most $32$
+times its own error mass, since $1+4/.36^2<32$. Otherwise all links
+are invertible. A singular link would give rank at most three on
+one of the $AB|CD$ or $AD|CB$ cuts, at distance at least $|\lambda|$
+from the target, whose four singular values on that cut are equal.
+In particular $m>0$ and the switch has occurred.
+
+We use the following local estimates from the algebraic correction
+argument of \cite{plateau}, subsection \emph{Correcting a nearly
+successful product}, through its two symmetry estimates. We state
+their scope carefully since the later estimates there use a smaller
+cutoff. With $e=\delta/\sqrt{1-\delta^2}$ one can write
+\begin{align}
+ Y&=\xi(I+E')X,\quad \Tr E'=0,\quad
+ D=\alpha[F_1P_1,F_2P_2],\quad \alpha=\lambda/(\xi\det X),
+ \nonumber\\
+ F_{1,2}&=(I+J\mp L')/(1+\det E'),\qquad
+ \norm{E'}_{\rm op}\le e,\nonumber\\
+ &\norm J_F\le(1+e)\delta/\sqrt2,\quad
+ |\Tr J|\le e\delta,\quad \norm{L'}_F\le(1+e)\delta .
+ \label{eq:correction}
+\end{align}
+To recall the derivation, contract $A,B$ with unit covectors
+$x^t,y^t$ satisfying $x^t X y=0$. The surviving tensor lies within
+$\delta|\lambda|$ of a product vector of norm $|\lambda|$.
+Projection in the $C$ factor bounds the sine of the angle between
+$Yy$ and $Xy$ by $\delta$. Every line $y$ is available. In an
+orthonormal basis making the diagonal entries of $YX^{-1}$ equal
+(obtain it using a Pauli direction orthogonal to the two traceless
+Hermitian parts), each off-diagonal is at most $e$ times the common
+diagonal modulus. This proves the first factorization.
+Divide the $C,D$ maps by $\xi,\alpha$ respectively and then scale
+$A,C$ by the same square root of $1/\det X$. These changes normalize
+the determinant of $X$ and the target amplitude to one.
+In these scales write $Z=XF_1^t,\ W=(I+E')XF_2^t$.
+Adding and subtracting the $F_i$ defines $J,L'$ above.
+
+Applying $I-E'$ on $C$ gives the sum of
+$(I+J)_D\mathcal O$ and
+$X_{ij}(X(L')^t)_{kl}+X_{kj}(X(L')^t)_{il}$, antisymmetric and
+symmetric in $AC$ respectively. The $E'_C\mathcal O$ term is symmetric
+there and antisymmetric in $BD$. The antisymmetric $AC$ projection
+therefore gives the bound on $J$, and pairing with $\mathcal O$
+gives the trace bound using $\mathcal T_\perp\perp\mathcal O$.
+The doubly symmetric projection has norm at most $(1+e)\delta$.
+It has norm at least $\norm{L'}_F$. Indeed simultaneous unitary
+changes on $A,C$ and on $B,D$ reduce $X$ to
+$\diag(\sqrt u,\sqrt v)$ with $uv=1$, up to a phase, conjugating
+$L'$ unitarily. For diagonal entries $x,y$ of the new $L'$ the
+projected squared norm contains
+$4u^2|x|^2+4v^2|y|^2+|x+y|^2$.
+This dominates $|x|^2+|y|^2$. The two off-diagonal squared moduli
+have coefficients $2(1+v^2)$ and $2(1+u^2)$. This proves
+\eqref{eq:correction} for the required cutoff by undoing the scales.
+
+\deephead{Paying for the leaf}
+On $0\le\delta\le.36$,
+$e\le1.073\delta$, $\norm J_F\le.981\delta$ and
+$K=L'(I+J)^{-1}$ satisfies $u_*=\norm K_{\rm op}\le2.15\delta<1$.
+Put $w_j=(t_j-1)/(t_j+1)$ and $v_j=(I+J)P_1V_1 e_j$ for coordinate
+vectors $e_j$. The columns of $DT$ are
+\[
+ \frac{\alpha(1+t_j)}{\sqrt2(1+\det E')}(I+w_jK)v_j .
+\]
+The inequality $(1+t_j)(1-u_*|w_j|)\ge
+2\sqrt{t_j}\sqrt{1-u_*^2}$ follows by squaring and using
+$(|w_j|-u_*)^2\ge0$. Bound the sum of the two squared column norms by
+twice their product from below and use
+$\norm{v_1}\norm{v_2}\ge|\det(I+J)\det P_1|$. This gives
+\[
+ \norm{DT}_F^2\ge
+ 4|\alpha|^2\sqrt{|\det P_1\det P_2|}
+ \frac{|\det(I+J)|(1-u_*^2)}{|1+\det E'|^2}.
+\]
+Since $m\sqrt{|\det P_1\det P_2|}=|\det X\det Y|$, multiplying by
+$m/8$ bounds the budget below by
+\[
+ \frac{|\lambda|^2}2
+ \frac{(1-(1.073+.981^2/2)\delta^2)(1-2.15^2\delta^2)}
+      {1+1.073^2\delta^2}
+ \ \ge\ \frac{|\lambda|^2}2(1-7.4\delta^2),
+\]
+using $|\det J|\le\norm J_F^2/2$. Thus the probability minus the
+budget is at most $30.6$ times the error mass. Summation, first
+truncating at finite depth and then taking increasing limits, proves
+\eqref{eq:linear}. The bound is closed under limits.
+
+For attainment, on the square measure the four flags in the Hadamard
+basis and select the parity giving the difference of the two matchings.
+Measure $D$ last. The alternating identity gives two singlets with
+total probability $1/4$. On a prepared input use at $A$ the two maps
+$[\pm h,f,h]/\sqrt2$ with $f=(b,-a)^t,\ h=(a,b)^t$, and at $C$
+the maps $[\pm z,g,z]/\sqrt2$ with $g=(-b,-a)^t,\ z=(a,-b)^t$.
+Send both signs and test $[\pm h,f,\pm z,g]/\sqrt2$ at $D$ using
+the matching signs. The two local instruments are complete and
+the last map has orthonormal rows. Each joint success has probability
+$1/16$ by \eqref{eq:links}.
+\end{proof}

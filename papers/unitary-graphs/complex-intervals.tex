@@ -1,0 +1,190 @@
+\section{Finite verification for the triangular case}\label{sec:cert}
+The file \texttt{asym.cpp} certifies that the necessary conditions
+above cannot hold together. We detail the reduction, including the
+bounds needed to check integer signs independently of the
+floating-point search.
+
+\subsection{Uniform ranges}
+Let $g_\Sigma=\sum_i g_i$. Sum \eqref{eq:H1} by Cauchy--Schwarz
+and substitute \eqref{eq:mom} to get
+\[
+ (A_0+B_0+1+2c+e+J)^2\le2A_0(B_0+6-g_\Sigma).
+\]
+Expand, cancel $2A_0B_0$ and apply AM--GM. This gives
+\[
+ A_0\le10-2g_\Sigma,\qquad B_0+4c+2e+2J\le4-g_\Sigma.
+\]
+Since \eqref{eq:gminor} yields $-g_\Sigma\le\sqrt{27+6B_0}$,
+we have $B_0\le7+\sqrt{60}<15$, $A_0<32$, $|g_i|<6$ and
+$T_2<300$. Consequently
+\[
+ \lambda_i\le\min(1-m,32\ell_i,15y_i),\quad
+ 0\le\nu_i\le32,\quad -17\le q+Z-A_0\le80.
+\]
+For the last comparison use $q\ge(A_0+1)/2$, $Z\ge-1/2$,
+$Z\le T_2/4$ and the scalar estimate
+\[
+ q-A_0\le\sqrt{A_0(B_0+6-g_\Sigma)/2}-A_0
+ \le(B_0+6-g_\Sigma)/8 .
+\]
+
+We use the following refinements of \eqref{eq:compact}.
+First $m>3(1+Y+S+D_*)/20$ since $2p>F_0>3/10$.
+Next $|q+Z-A_0|D_*\le\sqrt{2mD_*}$.
+For the upper side use $\Es u$. For the lower side
+$q+Z-A_0\ge-q$ by the definition of $e$ and $Z\ge-c/2$,
+and $D_*q\le\sqrt{2mD_*c}$. Thus for $0<v<2$
+\[
+     (2+v)m\ge Y-D_*/(2v),\qquad (2-v)m\le Y+D_*/(2v).
+\]
+Finally $h\ge1-(1-m/2)^3$. Indeed if $\Real\prod\bb_i>0$,
+give the input second entries equal arguments $\varphi/3$ with
+$\varphi=\arg\prod\bb_i$, using compatible phases of the second
+coordinate. The sum of their real parts is at most $3-3m/2$ by
+the angular bound applied to the second coordinates of hits, and
+$|\bb_i'|\le D_i'$ on failures. Apply AM--GM to their moduli
+and $\cos\varphi\le\cos^3(\varphi/3)$. Nonpositive real product
+is immediate. Since $1-(1-m/2)^3\ge7m/8$ for $0\le m\le1$,
+the initial lower bound $8(Y+S+D_*)/25$ can also be improved
+by substituting a lower bound $m_0$ in
+\[
+       m\ge\big[Y+S+D_*+1-(1-m_0/2)^3\big]/4
+\]
+five times.
+
+\subsection{The affine relaxation}
+Eliminate $q$ by the definition of $e$, $H_2$ by the sum in
+\eqref{eq:mom} and $f_2^{\,t}$ by \eqref{eq:correlations}.
+Write $g_i=g_i^+-g_i^-$ with its nonnegative parts. For $k=0,1$
+put $J_k^H=H_k+a_k+1+(b_i-g_i)/2$. These are nonnegative by
+\eqref{eq:H1}. The 34 nonnegative variables, in column order,
+are listed with conservative upper bounds used by the verifier.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+Group & $a$ & $b$ & $\nu$ & $c$ & $e$ & $J^H$ & $g^+$ & $G$ & $Z_i$ & $g^-$ & $r$ & $v$ & $f^t+v$ & $\Delta$\\
+\midrule
+Count & 3 &3&3&1&1&2&3&3&3&3&3&3&2&1\\
+Cap &104&51&104&1&26&300&73&31000&104&20&300&8&160&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $J^H$ use $J_k^H\le2a_k+2+b_i+|g_i|$.
+For $G_i$ use \eqref{eq:G} with $r_i^{\rm pos}\le1$,
+$y_i\le4$, $\nu_i\le32$, $\lambda_i\le1$. For the phase
+columns use \eqref{eq:phasecap} and $4c+2J<15$.
+
+On an interval box write $m_0,m_1$ for lower and upper bounds
+on $m$, and $\Lambda_i$ for upper bounds on $\lambda_i$.
+All tests $z\le\sqrt{ab}$ with $a,b\ge0$ are weakened to
+$2hz\le h^2 a+b$ for a finite selection of positive dyadic $h$.
+For \eqref{eq:K} first bound the first square root by
+$(h(C_i^P-G_i)+G_j/h)/2$, using $\Lambda_i$ in $C_i^P$.
+The program clears positive denominators as needed. Its
+\texttt{geo} routine and explicit loops specify the tested
+directions. Only necessary inequalities are used. In particular,
+negative $H_k$ or $Q_k$ do not justify pruning a box.
+
+Here are details of the other linearizations.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $s_\lambda=\sum\lambda_i$ use
+$1-m\ge1-(1-s_\lambda/3)^3$ by AM--GM. Thus
+$1-m\ge s_\lambda(1-b+b^2/3)$ for $b=\max\Lambda_i$.
+The same bound holds for $b=1-\sqrt[3]{m_0}$. The cube root
+is rounded down. In the bound following \eqref{eq:gminor} the
+tangent with $h\ge1$ reads
+\[
+ (h^2-1)(y_k b_k-\lambda_k)+2y_k T_j^{(k)}
+                   +\mu_k(4-2h|g_i|)\ge0 .
+\]
+The first two terms are nonnegative. Replacing $\mu_k$ by
+$1-\Lambda_k$ is safe in either sign of the parenthesis.
+\item In \eqref{eq:Vj} test $\delta=v/\mu_k$ for $v>0$.
+Because $\mu_k\le1$ and $T_j^{(k)}\ge0$,
+\[
+  2D_* Z_i\ge 2vD_*T_j^{(k)}-2vy_j g_j
+       -v^2[P_{11,j}/(1-\Lambda_k)-m].
+\]
+In \eqref{eq:Q1} and \eqref{eq:Q2} use $P_{11,i}\ge m_0$
+where it multiplies a subtracted $\lambda_k$ or $\nu_k$.
+In \eqref{eq:theta} increase the coefficient of $G_i$ by using
+$m_1$ and $1-\Lambda_k$. The variant uses an interval for
+$(1-v/\mu_k)^2$ and bounds $B_i^D(v)$ above. In this
+variant the code weakens $-2(v/\mu_k)D_*T_i^{(k)}$ to
+$+2v D_*T_i^{(k)}$, valid because $T_i^{(k)}\ge0$.
+\item For \eqref{eq:G}, use an upper bound on $|g_i|$ obtained
+from $6$ and the tangent bounds for $\sqrt{3+2/y_i}$, and
+on $\lambda_i/y_i$ from $15$, $32h_i$ and $\Lambda_i/y_i$.
+The code also keeps $g_i$ and instead bounds
+$\nu_i\le\min(32,\Lambda_i/\ell_i)$, since
+$2+g_i+\lambda_i/y_i\ge0$. Quotients with zero lower denominator
+are skipped. For an additional constraint test \eqref{eq:Vj}
+at the preceding cyclic pair, with parameter $-h\lambda_i$,
+$h>0$. This gives
+\[
+  2D_* Z_k\ge -2h\lambda_i D_* T_i^{(j)}
+       +2h\lambda_i\mu_j y_i g_i
+       -h^2\lambda_i^2(\mu_jP_{11,i}-m).
+\]
+For $g_i\ge0$ bound $P_{11,i}\le1+2y_i$ and
+$\lambda_i^2\le\Lambda_i\lambda_i$. For $g_i<0$
+the contribution of $\lambda_i y_i g_i$ to the upper bound
+is already nonpositive. Thus
+\begin{align*}
+ G_i\le {}&
+ [2y_i+\Lambda_i+h\Lambda_i(1+2y_i-m_0)/2]r_i^{\rm pos}\nu_i\\
+ &+\frac{t}{1-\Lambda_j}(Z_k/h+\Lambda_i T_i^{(j)}).
+\end{align*}
+\end{enumerate}
+For auditing the covariance rows, the code uses
+$U_k=w_k+t\,\texttt{beta}$ and $N_k=1+3w_k+t\,\texttt{xi}$.
+Substitution into \eqref{eq:theta} determines both expressions.
+The variables \texttt{r}, \texttt{r2}, \texttt{corr},
+\texttt{dlt}, \texttt{save} represent $r_i^{\rm pos},r_i,f_i^{\,t},
+\Delta,Z_i$, respectively.
+
+\subsection{Covering a compact parameter box}
+\input{coordinates}
+The program starts with the 31 closed intervals of length $1/8$
+for $Y$, four equal intervals for $u$ and two for $p'$.
+Both orders give $496$ boxes. It intersects each $\lambda_i$
+interval with \eqref{eq:tests} and the individual caps above.
+For example, given lower bounds $l_j,l_k$ on the other two,
+$\lambda_i\le1-m_0/[(1-l_j)(1-l_k)]$.
+If needed it splits $q+Z-A_0$ at $1/2$, with the corresponding
+mass bound from \eqref{eq:mom}. All further divisions in
+$Y,u,p'$ or the three $\lambda_i$ use closed subintervals with
+overlapping endpoints. The choice of which interval to divide
+uses ordinary floating point. Both parts must pass.
+
+\subsection{Exact acceptance}
+The interval calculations use outward rounding in units of
+$2^{-25}$ with signed 128-bit intermediate products. The code
+requires arithmetic right shift of negative integers.
+An invalid interval or an out-of-range checked coefficient
+aborts the computation. For each affine inequality
+$a_0+\sum a_j x_j\ge0$ use the upper endpoint of every coefficient,
+a relaxation since all $x_j\ge0$. A floating-point simplex
+procedure, which may reuse a previous basis, suggests
+nonnegative integer multipliers. The acceptance test itself sums
+the upper rows with those multipliers in integer units. For the
+sum $v$ the required strict sign is
+\[
+                     v_0+\sum_{v_j>0}v_j U_j<0 ,
+\]
+where $U_j$ are the column caps above. This is incompatible with
+feasibility. There are at most 35 weights below $2^{44}$, the
+coefficient magnitudes are at most $2^{59}$, and the sum of the
+caps is below $100000$. Thus $35\cdot 100001\cdot2^{44+59}<2^{127}$.
+The score of the simplex procedure cannot authorize a discard.
+A failed check at a subdivision limit reports an unresolved box.
+
+For the supplied executable source the complete run gave
+$1\,867\,804$ box evaluations, $1\,137$ early interval exclusions
+in the initial size tests, $933\,757$ integral dual certificates
+and maximum depth 20. Other direct tests include empty bands and
+inconsistent mass ranges. No box was unresolved. The counts need
+not be identical across compilers. The required outcome is
+successful termination of all 496 boxes. This proves
+$2p\le F_0$ and hence Theorem~\ref{th:covariance}\ref{it:tri}
+by the initial trace comparison.

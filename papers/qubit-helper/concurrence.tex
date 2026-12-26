@@ -1,0 +1,319 @@
+\section{Exact collaborative concurrence and recovery fidelity}\label{sec:conc}
+In this section $R,E$ are qubits and $D$ has arbitrary finite
+dimension. First allow an arbitrary normalized pure state
+$\ket\psi_{RED}$, without the uniform reference constraint.
+For a possibly unnormalized pure state $\phi$ of a qubit and any
+other system, use homogeneous concurrence
+$c(\phi)=2\sqrt{\det\phi_R}$, where $\phi_R$ is its unnormalized
+qubit marginal. Write $C$ for its convex roof (minimum sum over
+subnormalized pure components), and $C_a$ for its concave roof
+(maximum sum). For two qubits $C$ is the usual concurrence, with
+the spin-flip formula of Wootters \cite{Woo}. The square of $C_a$
+is the square \emph{after} maximizing the mean concurrence.
+
+Let $C_{\rm loc}$ be the supremum of the mean pure-branch
+concurrence between $R$ and a qubit at $D$ after collaboration
+by $E,D$ with the reference untouched. Count all outcomes.
+Allow local instruments and classical messages as above and
+refine to pure output records. Define $C_{\rm sep}$ by complete
+product Kraus instruments. The corresponding values with $R$
+also allowed to participate will be addressed below.
+
+\begin{theorem}\label{thm:conc}
+For every pure state of two qubits $R,E$ and a finite system $D$,
+\begin{equation}\label{eq:conc}
+ \boxed{\,C_a(\psi_{RD})^2\ \le\ C_{\rm loc}^2=C_{\rm sep}^2
+    =4\det\psi_R-C(\psi_{RE})^2\,}.
+\end{equation}
+The collaborative optimum is attained by one binary instrument
+at $D$, a conditional projective measurement at $E$ and local
+isometries on the occupied receiver supports. Allowing $R$ to
+participate cannot improve the concurrence.
+For the original recovery task, $\psi_R=I/2$ and $\rho=\psi_{RE}$,
+\begin{equation}\label{eq:closed}
+ \boxed{\displaystyle F_{\LO}=F_{\SE}
+          =\tfrac12\big(1+\sqrt{1-C(\rho)^2}\big).}
+\end{equation}
+One bit in each direction suffices, also for an imperfect optimum.
+The same value is the best worst-case squared fidelity over purified
+inputs, and the best half diamond error is one minus this value.
+\end{theorem}
+
+In particular, writing $(A,B,C)=(R,E,D)$ for the parties in
+Chi et al.\ \cite{Chi}, this gives the inequality asked about in
+their concluding paragraph. Zhu et al.\ \cite{Zhu} give
+inequalities involving the tangle, with a sufficient condition
+for that same direction in Eq.~(12). We require no comparison
+between tangle and squared concurrence of assistance. Gour, Meyer
+and Sanders \cite{GMS} study assistance with two qubit
+\emph{beneficiaries} and an arbitrary-dimensional helper.
+Here the arbitrary dimension belongs to the receiving beneficiary.
+The distinction matters: the first inequality in \eqref{eq:conc}
+can be strict. We make no priority claim.
+
+\subsection{A bound after changing the reference coordinates}
+A decomposition of $\psi_{RD}$ into pure states is implementable
+by measuring the purifying qubit $E$ by the Schmidt-inverse
+construction of Section~2 with roles exchanged. A pure branch
+can always be compressed isometrically at $D$ to a qubit on its
+occupied support. This proves $C_a\le C_{\rm loc}$.
+
+For a $2$ by $2$ invertible matrix $L$ on $R$ with $\det L=1$,
+replace the input vector formally by $(L\otimes I)\ket\psi$.
+Every protocol on $E,D$ commutes with this change, and it
+preserves $c$ on each subnormalized output, since the qubit
+matrix transforms as $M\mapsto LML^\dagger$. The convex roof
+on $RE$ is also unchanged by the bijection of decompositions.
+There is no physical filter, success conditioning or need to
+touch $R$. Put
+\[
+ \sigma=(L\otimes I)\rho(L^\dagger\otimes I),\quad
+ t=\Tr\sigma,\quad l=\lambda_{\max}(\sigma),\qquad
+ U(\sigma)=
+ \begin{cases}
+ t,&l\le t/2,\\
+ 2\sqrt{l(t-l)},&l>t/2.
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:filterbound}
+For $\rho=\psi_{RE}$ the separable mean concurrence is at most
+$U(\sigma)$ for every such $L$.
+\end{lemma}
+\begin{proof}
+For the transformed vector choose a unit product vector across
+$RE:D$ with squared overlap $l$. Under the refined product
+maps $K_i=I_R\otimes\bra{g_i}\otimes B_i$, write $t_i$ for
+the squared norm of the $i$th transformed output and $l_i$
+for its larger squared Schmidt coefficient. Completeness gives
+$\sum_i t_i=t$ and
+\[
+ \sqrt l\le\sum_i\|K_i w\|\sqrt{l_i}\le\sqrt{\sum_i l_i},
+\]
+where $w$ is the chosen product vector. This uses the product
+property of $K_i w$ and $\sum_i\|K_iw\|^2=1$.
+For $s=\sum_i l_i\ge\max(l,t/2)$ the mean concurrence satisfies
+\[
+ \sum_i2\sqrt{l_i(t_i-l_i)}
+ \le2\sqrt{s(t-s)}\le U(\sigma)
+\]
+by Cauchy--Schwarz. There is no normalization of the transformed
+input in this argument.
+\end{proof}
+
+Even if the reference also acts, its local operators give no
+advantage. Refine to product rows at $E$ and qubit outputs at
+the two beneficiaries. A qubit operator $A_i$ at $R$ multiplies
+the corresponding branch concurrence by $|\det A_i|$, at most
+$u_i=\Tr(A_i^\dagger A_i)/2$. Replacing the reference operators
+by identities and weighting the other product Kraus maps by
+$\sqrt{u_i}$ gives a complete separable instrument on $ED$ by
+the normalized reference trace. This bounds even three-party
+separable collaboration. Mixed outputs evaluated by convex-roof
+concurrence are bounded by refining the records.
+
+\subsection{A stationary point and a balanced state}
+Assume for now $\rho_R=I/2$ and $\rho>0$. If $\rho\le I/2$,
+Theorem~\ref{thm:binary} gives a perfect protocol with
+$C_{\rm loc}=1$ and $C(\rho)=0$. Otherwise $U(\rho)<1$.
+Minimize $U(\sigma)$ over the determinant-one filters.
+A minimum exists: if the largest singular value of $L$ diverges,
+the two largest eigenvalues of $\sigma$ are both bounded below by
+$\lambda_{\min}(\rho)\|L\|_{\rm op}^2$ by positive order.
+Thus $U$ diverges. Here $\|\cdot\|_{\rm op}$ denotes operator norm.
+Also $t=\Tr(L^\dagger L)/2\ge1$. At a minimizer we must therefore
+have $l>t/2$, so $l$ is simple. Write
+\[
+       \sigma=lW+u\tau,\qquad u=t-l>0,\qquad
+       W=\proj w,\quad \tau\ge0,\quad \Tr\tau=1,\quad \tau W=0.
+\]
+Here $w$ denotes the top eigenvector on $RE$.
+
+For every traceless Hermitian $H$ replace $L$ by
+$\exp(hH/2)L$. At $h=0$, first-order eigenvalue perturbation
+gives $l'=l\Tr(HW_R)$. Since $t'=\Tr(H\sigma_R)$,
+$u'=u\Tr(H\tau_R)$. The logarithmic derivative of $lu$ vanishes,
+so the sum of the two trace-one marginals is scalar. Consequently
+\begin{equation}\label{eq:balanced}
+ W_R+\tau_R=I,\qquad \beta=(W+\tau)/2,\qquad
+ \beta_R=I/2,\qquad 0\le\beta\le I/2 .
+\end{equation}
+The last bound uses orthogonal supports. We next use this state
+twice, to determine the concurrence left with the helper and
+to construct the receiver instrument.
+
+\begin{lemma}\label{lem:saturation}
+Under \eqref{eq:balanced},
+$C(\sigma)=(l-u)c(w)$ and
+\[
+             4\det\sigma_R-C(\sigma)^2=4lu .
+\]
+\end{lemma}
+\begin{proof}
+The balanced state is separable by Proposition~\ref{prop:min}
+and its proof. Thus $\sigma=(l-u)W+2u\beta$ gives the upper
+bound. For the reverse bound use Schmidt bases in which
+$w=\sqrt a\ket{00}+\sqrt b\ket{11}$, $a+b=1$.
+The remaining subspace is spanned by
+$z=\sqrt b\ket{00}-\sqrt a\ket{11}$, $\ket{01}$ and $\ket{10}$.
+If $r=\bra z\tau\ket z$, then $\Tr_E\tau=I-W_R$ gives
+\[
+ \tau_{01,01}=b(1-r),\quad \tau_{10,10}=a(1-r),\qquad
+ \sigma_{00,11}=(l-ur)\sqrt{ab}.
+\]
+Every two-qubit matrix $\sigma\ge0$ satisfies
+\[
+ C(\sigma)\ge
+ 2\left(|\sigma_{00,11}|-\sqrt{\sigma_{01,01}\sigma_{10,10}}\right).
+\]
+Indeed, expand each pure concurrence as twice the absolute
+determinant of its coefficient matrix, use the reverse triangle
+inequality, sum and apply Cauchy--Schwarz to the last two
+coefficients. Substitution gives $2(l-u)\sqrt{ab}$ as required.
+Finally the eigenvalues of $\sigma_R$ are $la+ub$ and $lb+ua$.
+Their product is $lu+(l-u)^2ab$. This proves the identity.
+\end{proof}
+
+\subsection{Saturating the bound with two binary messages}
+By Theorem~\ref{thm:binary} and its proof, decompose $\beta$
+as $\sum_j p_j\beta_j$ with at most two states of $\hh$.
+Each $\beta_j\le I/2$ since it is an average of basis preparations.
+But $\bra w\beta\ket w=1/2$, so every positive-weight $\beta_j$
+has $w$ as an eigenvector of eigenvalue $1/2$. Thus
+$\beta_j=(W+\tau_j)/2$ and $\sum_j p_j\tau_j=\tau$, with
+$\tau_j$ trace-one states orthogonal to $W$.
+Instead of steering the balanced state, decompose the actual
+transformed state as
+\[
+                \sigma=\sum_j p_j(lW+u\tau_j).
+\]
+This is a positive decomposition, hence can be steered by $D$.
+More explicitly, conjugate every summand by $L^{-1}\otimes I$
+to obtain a decomposition of the original $\rho$. Apply the
+construction of Section~2 to these subnormalized summands.
+After the formal reference change their marginals are precisely
+the displayed summands. The physical probabilities are their traces
+in the original coordinates. The $p_j$ are the weights of the balanced
+state decomposition.
+
+For fixed $j$ let $g$ run over the two helper basis vectors given
+by membership of $\beta_j$ in $\hh$. With subscripts $g$ denoting
+partial matrix elements on $E$ we have
+\[
+      W_g+(\tau_j)_g=s_g I_2,\qquad \sum_g s_g=1 .
+\]
+As $W_g$ has rank at most one, $\Tr W_g\le s_g$. The traces
+sum to one, so equality holds for each $g$. Therefore the two
+terms are $s_g$ times complementary rank-one projections whenever
+$s_g>0$. The conditional transformed marginal has eigenvalues
+$p_j s_g l,p_j s_g u$. Summing its pure-branch concurrences
+gives $2\sqrt{lu}=U(\sigma)$. The inverse reference change
+preserves each homogeneous concurrence and leaves the receiver
+able to compress each occupied support to a qubit. By
+Lemma~\ref{lem:saturation} and determinant invariance this proves
+\eqref{eq:conc} for full rank with uniform reference.
+
+\deephead{Boundary and arbitrary reference}
+For singular $\rho$ with uniform reference approximate by
+$(1-\varepsilon)\rho+\varepsilon I/4$. Use canonical
+purifications in $D=\C^4$, continuous by the matrix square root.
+Both the optimal binary-protocol Bell score and the SEP Bell
+score are continuous. Indeed the latter maximizes a linear
+functional over a fixed compact set of channels. For the former
+one can use a single two-outcome receiver effect and its complement
+with positive square roots, two helper directions and four
+receiver channels from $\C^4$ to a qubit, again a compact
+parametrization. Extra isometries can be absorbed into those
+last channels. Equivalently for concurrence one may sum
+$2\sqrt{\det M}$ for the four conditional reference matrices
+before correction. For any refined pure branch with squared
+Schmidt coefficients $r_1,r_2$, the optimal Bell score via
+polar correction is
+$(r_1+r_2+2\sqrt{r_1r_2})/2$. Thus each class with local
+correction has optimal Bell score $(1+C_{\rm class})/2$.
+The concurrence $C(\rho)$ is continuous by \cite{Woo}. Taking
+limits proves the result including attainment at deficient rank.
+Minimal purifications can always be embedded in the four-dimensional
+receiver or identified with the occupied subspace of any other
+purification. This involves no shared entanglement.
+
+For a nonuniform nonsingular $\psi_R$ take the determinant-one
+filter $L=(\det\psi_R)^{1/4}\psi_R^{-1/2}$. The transformed vector
+has squared norm $2\sqrt{\det\psi_R}$ and becomes uniform on $R$
+after normalization. Applying the result just proved and rescaling
+all homogeneous concurrences gives \eqref{eq:conc}. If $\psi_R$
+has rank one the reference is product and all terms vanish.
+The argument also proves \eqref{eq:closed}.
+
+\deephead{Channel guarantees}
+For a uniform reference use the binary protocol with polar
+corrections, so its logical Kraus matrices $H_i$ can be taken
+positive with $\sum_i H_i^2=I$. Write $f=\sum_i(\Tr H_i/2)^2$,
+the entanglement fidelity. The two by two Cayley--Hamilton
+identity gives
+\[
+    \sum_i(\Tr H_i/2)H_i
+       =\tfrac12(1+\sum_i\det H_i)I=fI .
+\]
+A unitary recombination of the Kraus list with first row
+$(\Tr H_i/(2\sqrt f))_i$ therefore gives a first Kraus operator
+$\sqrt f I$. The channel is a mixture with weight $f$ on the
+identity, giving purified-input fidelity at least $f$ and half
+diamond error at most $1-f$. The maximally entangled test bounds
+these quantities in the reverse directions by its overlap and the
+two-outcome Bell projector. This completes Theorem~\ref{thm:conc}.
+
+
+\input{forward}
+
+\deephead{An explicit family attaining the boundary}
+Let $\rho=p\Phi_2+(1-p)I_4/4$, where here $\Phi_2$ denotes the
+Bell projector, $0\le p\le1$, and let $D$ purify it. For any
+unit vector $g$ at $E$, the conditional reference matrix has
+eigenvalues $(1\pm p)/4$. Thus every rank-one helper measurement
+has the same mean concurrence $\sqrt{1-p^2}$ and
+$C_a(\psi_{RD})=\sqrt{1-p^2}$. The normalized Bell-diagonal
+concurrence \cite{Woo} gives $C(\rho)=\max(0,(3p-1)/2)$.
+Consequently
+\[
+ F_{\to}=\frac{1+\sqrt{1-p^2}}2,\qquad
+ F_{\LO}=F_{\SE}=\frac{1+\sqrt{1-\max(0,(3p-1)/2)^2}}2 .
+\]
+For $1/3<p<1$ both recoveries are imperfect and the second
+is strictly better. At $p=2/3$ the increase is from
+$(3+\sqrt5)/6$ to $(2+\sqrt3)/4$. This gap concerns collaboration
+with the receiver. It does not contradict the equality for
+ordinary assistance when all three systems are qubits.
+
+The maximum in \eqref{eq:maximum} occurs at $p=(1+2c_*)/3$.
+
+\deephead{A decoder for the extremum}
+For $1/3\le p\le1$ purify the marginal using a receiver register
+with orthogonal labels $I,X,Y,Z$ for the Bell states
+$(I\otimes P)\ket{\Phi_2}$, with respective weights
+$(1+3p)/4,(1-p)/4,(1-p)/4,(1-p)/4$.
+Equivalently the encoder coherently applies $P$ to the unknown
+qubit with the square roots of these weights as amplitudes,
+sending that qubit to $E$ and the label register to $D$.
+At $D$ use the positive square roots of the two effects
+\[
+ \diag(1/2,0,1,1/2),\qquad \diag(1/2,1,0,1/2)
+\]
+in this order of labels. On receiving the outcome bit the helper
+measures $X$ in the first case and $Y$ in the second.
+In each case every surviving nonidentity label anticommutes with
+the measured Pauli. For either outcome its reference amplitude
+is orthogonal to that of the identity label. Since different
+labels are orthogonal at the receiver, the normalized branch
+Schmidt weights are $(1+3p)/4$ and $3(1-p)/4$. The helper sends
+its sign bit and the receiver applies the polar correction.
+This attains the claimed optimum without measuring the individual
+labels, which would destroy the needed coherence.
+If the return bit is erased with a public flag, measuring $Z$
+instead leaves Schmidt weights $(1+3p)/4+(1-p)/4=(1+p)/2$
+and $(1-p)/2$ in every branch. Thus this same initial measurement
+also attains $F_{\to}$ on timeout. The next subsection proves
+a simultaneous optimum for all qubit encodings with a qubit helper.
+
+The script \texttt{concurrence.py} checks explicit binary decoders,
+helper measurements, the spin-flip identities and the extremal example.

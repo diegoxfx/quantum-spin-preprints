@@ -1,0 +1,31 @@
+\section{Certificates for the plateau}\label{sec:reproduction}
+The accompanying directories \texttt{loc} and \texttt{sep} are
+independent. Use Python with assertions enabled, NumPy and
+\texttt{python-flint}. Only \texttt{loc} needs a C++ compiler.
+The exact checks can be run from the paper directory with
+\begin{verbatim}
+python -B loc/check.py
+python -B loc/robust.py
+python -B sep/upper.py
+python -B sep/continuous.py
+python -B sep/table.py
+\end{verbatim}
+The first command requires a little-endian platform with support
+for signed 128-bit integers and arithmetic signed right shifts.
+For Zig, add \texttt{--zig --cxx zig}. The temporary tables and
+executable are built during verification. The two tree files
+contain cell choices and auxiliary multipliers. Every discarded
+cell and every accepted cell is checked. The full annulus test is
+the longest calculation. The checks of formulas at independent
+nodes supplement the degree arguments in the appendices.
+
+The separable checks use only Python and \texttt{python-flint}.
+Run \texttt{upper.py} first. It checks the parameter branch,
+the eigenvalues, the alternating extension and all Gram matrices.
+The completion check \texttt{continuous.py} uses the already proved
+branch and its central multiplicity. The table check uses rational
+endpoints of the root boxes. The four integer files in \texttt{sep}
+are predictors and certificates. No optimization software, network
+access or stochastic search is required. Numerical diagnostics
+printed as decimals are for readability. All proof decisions use
+integers or rationals.

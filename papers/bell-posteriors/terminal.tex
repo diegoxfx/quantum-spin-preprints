@@ -1,18 +1,20 @@
 \subsection{Terminal budget}
 Use the law of Section~\ref{sec:ends}, with one matching fixed. Write
-\[
- A_D=2b_D^2+4b_D+1,\quad C_4=\alpha(1+b)^2-B_2^2,\quad
- C_Q=C_4-B_2^2J(1).
-\]
+\begin{align*}
+ A_D&=2b_D^2+4b_D+1,\quad
+ \mathcal C(t)=\lambda\alpha[t+g_0(t)]^2-2\int_0^tG_0(y,y)\,\dd y,\\
+ c_1&=\mathcal C'(0),\qquad
+ \widehat C(t)=\mathcal C(t)-c_1t,\qquad C_Q=\widehat C(1).
+\end{align*}
 Let $z$ be the regularized terminal variable of \eqref{eq:z} below.
 On positive exact answers it tends to $\rho$, and on zero-weight
 answers with $P>0$ to one. With subscript $\mathrm{end}$ marking
 terminal values, we claim
 \begin{align}
  \E_s D_{*,{\rm end}}
- &\le U_0+\lambda C_Q Q+
- \lambda\E_s[\evt_\ans(C_4z^4-B_2^2 J(z))]+o(1),\label{eq:upper}\\
- U_0&=L+\gamma p-2p^2/L+2L(1-v)(B_2-b)^2-2\lambda\alpha b(1-p).
+ &\le U_0+C_Q Q+
+ \E_s[\evt_\ans\widehat C(z^2)]+o(1),\label{eq:upper}\\
+ U_0&=L+\gamma p-2p^2/L+2L(b_D-b)^2-2\lambda\alpha b(1-p)+c_1L.
  \nonumber
 \end{align}
 
@@ -29,7 +31,7 @@ The two contributions to $L_e$ cancel. Exchange the two edges for
 $L_f$. At $\rho=0$ use $\ell_0(0)=0$. Thus
 \begin{equation}\label{eq:termplus}
  D_{*,{\rm end}}\longrightarrow
- (A_D+2\zeta)\rho^2+\gamma h/P+\lambda(C_4\rho^4-B_2^2J(\rho)).
+ A_D\rho^2+\gamma h/P+\mathcal C(\rho^2).
 \end{equation}
 
 \deephead{Failures of positive matching weight}
@@ -37,25 +39,26 @@ We have $t,s\to1$, $n-cm\to0$, $X_i\to\Re c$ and
 $R_i^\circ\to2(\Im c)^2$. Also $L_e,L_f\to0$ because
 $\bra{m_i}D_i^\circ\ket{m_i}=t_i-1$. Near this corner the
 denominator of the fraction in \eqref{eq:phase2} is comparable to
-$(1-t)+(1-s)$ and $g(s)/(s g_1)=1+O(1-s)$. By contracting against
+$(1-t)+(1-s)$ and $D/(sV_0(s))=1+O(1-s)$.
+This follows from $V_0(1)=D$, the positive derivative of $tV_0(t)$
+and the uniform positive bounds on $J(t,s)$. By contracting against
 $(I-\Pi_i)m_i$,
 \[
  |I_i+\Im c|\le(1-t_i)|c|+\sqrt{1-t_i}\norm{n-cm}.
 \]
-The fraction tends to zero, so $\Gamma_B\to-(\Im c)^2/(B g_1)$.
+The fraction tends to zero, so $\Gamma_B\to-(b_0+2r(1))(\Im c)^2$.
 Using $P|c|^2=P'$ at the limit, the coefficient of $P(\Im c)^2$
 left over is
 \[
- 2-4\gamma+4r(1)-1/(Bg_1)-\lambda\alpha=h_1-\lambda\alpha\le0
+ 2-4\gamma+4r(1)-(b_0+2r(1))-\lambda\alpha=h_1-\lambda\alpha\le0
 \]
-by $1/(Bg_1)=1/B+2r(1)$ and $d_*>\delta$.
+by the definition of $\gamma$ and $d_*>\delta$.
 The posterior tends to $\Re c-b$ on either edge. Consequently,
 writing unregularized quantities on the right,
 \begin{align}
  \limsup_{\eps\downarrow0}P D_{*,{\rm end}}
- &\le(2b_D^2+2\zeta)P-4b_D\Re C+P'\nonumber\\
- &\quad+\lambda\big[\alpha P'-2\alpha b\Re C+
-    \{\alpha b^2-B_2^2(1+J(1))\}P\big].\label{eq:termminus}
+ &\le2b_D^2P-4b_D\Re C+P'\nonumber\\
+ &\quad+\lambda\alpha\big[P'-2b\Re C+b^2P\big]-\Phi(1,1)P.\label{eq:termminus}
 \end{align}
 The same limits with $c=-1$ give \eqref{eq:termplus} for
 zero-weight answers with $P>0$ at $\rho=1$.
@@ -92,6 +95,8 @@ near the corner. Away from it $M_B^{-1}$ is bounded. This also handles
 $P=P'=0$ and justifies the order of limits and reverse Fatou.
 Finally use $\E[\evt_\fail\Re C]=1-p-Q$,
 $\E_s[\evt_\ans z^2]=L-Q+o(1)$ and $b=p/L$ in
-\eqref{eq:termplus}--\eqref{eq:termminus}. The terms in $Q$ outside
-the square brackets of \eqref{eq:termminus} cancel, and those inside
-give $\lambda C_Q Q$. This proves \eqref{eq:upper}.
+\eqref{eq:termplus}--\eqref{eq:termminus}. The terms linear in $Q$ from
+the prediction and compensation have coefficient
+$\lambda\alpha(1+b)^2-\Phi(1,1)=\mathcal C(1)$. The remaining
+linear contribution from $c_1$ uses
+$Q+\E_s[\evt_\ans z^2]=L+o(1)$. This gives \eqref{eq:upper}.

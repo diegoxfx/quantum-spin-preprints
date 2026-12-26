@@ -1,0 +1,150 @@
+\section{The game and the contact bound}\label{sec:game}
+There are three sites, indexed by $0,1,2$ in cyclic order.
+Each carries a positive semidefinite Hermitian matrix of trace four
+written in blocks of size two,
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\ X_i^\dagger&Q_i\end{pmatrix},\qquad
+ \Gp(U)=\begin{pmatrix}I&U\\ U^\dagger&I\end{pmatrix}.
+\]
+A hit is a triple of graphs $\Gp(U_i)$ with $U_i\in U(2)$ and
+$U_0U_1U_2=-I$. Give the hits a nonnegative measure of total mass
+$p$, allowing the zero measure. The quantity to bound is $V=2p$.
+An admissible completion has remainder
+\begin{equation}\label{eq:rem}
+ R=E_0\otimes E_1\otimes E_2
+    -\int_{\rm hits}\Gp(U_0)\otimes\Gp(U_1)\otimes\Gp(U_2)\,\dd\mu .
+\end{equation}
+Unless stated otherwise $R$ must be separable, that is, a sum of
+products of three positive factors. By trace normalization this
+is equivalent to a probability law of terminal effects with
+$\E\bigotimes_i E'_i=\bigotimes_i E_i$, the uncounted outcomes
+being arbitrary. The weaker PPT requirement is positivity of $R$
+also after transposition on every subset of sites, including the
+empty subset. No product decomposition of a PPT remainder is assumed.
+
+Write
+\[
+ Y=X_0X_1X_2,\qquad H=1-\tfrac12\Real\Tr Y,\qquad
+ \rr(Y)=\max_{\lambda\in\Sp Y}|\lambda|\cos^3(\arg(\lambda)/3),
+\]
+with principal argument and value zero for the zero eigenvalue.
+The function $\rr$ is continuous, including on the negative real
+axis. In $\rr\le1$ we have $H\ge0$ since
+$\cos(3t)\le\cos^3 t$ for $|t|\le\pi/3$. The trace expression is
+multiaffine and takes the value two on a hit. It is insufficient
+globally. For example $P_i=Q_i=X_i=\diagop(2,0)$ gives $H=-3$.
+
+We permit compatible changes of frame by unitaries $V_i$, namely
+\[
+ X_i\mapsto V_i^\dagger X_i V_{i+1},\quad
+ P_i\mapsto V_i^\dagger P_i V_i,\quad Q_i\mapsto V_{i+1}^\dagger Q_i V_{i+1}.
+\]
+These preserve the game, $H$ and $\rr$. Reversing the cycle and
+transposing each $X_i$ also works, by transposing the full local
+effect and exchanging its two blocks. Put $z_i=(X_i)_{11}$ and
+$b_i=(X_i)_{22}$. A condition used below is
+\begin{equation}\label{eq:balanced}
+ z_i=a_i(1+\mathrm i\eta),\qquad a_i>0,\qquad
+ \prod_i a_i=1,\qquad \eta\in\mathbb R .
+\end{equation}
+On $\rr=1$ we can make the $X_i$ upper triangular and enforce
+\eqref{eq:balanced}. Take a maximizing eigenvalue $\lambda$ and
+transport its eigenline by $X_2,X_1,X_0$ in succession. None of
+the images vanish. Use these lines as first coordinates and adjust
+their phases so that all $z_i$ have argument $\arg(\lambda)/3$.
+The product condition follows. If the cross blocks are already
+simultaneously diagonal in compatible frames, exchange the two
+coordinates throughout if necessary. In the case of only two
+diagonal cross blocks, \eqref{eq:balanced} will be a direct
+hypothesis as $\prod z_i$ need not be an eigenvalue.
+
+\begin{theorem}\label{th:contact}
+One has $V\le H$ in each of the following situations.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:diag} The remainder is PPT, \eqref{eq:balanced}
+holds, and all three $X_i$ are diagonal. More generally one
+$X_i$ may be arbitrary if its $a_i\ge1$.
+\item\label{it:small} The remainder is separable, $\rr=1$ and
+$H\le1/25$. The $X_i$ may be complex with no further restriction.
+\item\label{it:near} The remainder is separable,
+\eqref{eq:balanced} holds, at least two $X_i$ are diagonal,
+and $\max_i|a_i-1|\le10^{-5}$.
+\item\label{it:real} All data are real, the remainder is separable,
+and at every site
+\[
+ X_{11}=1,\quad X_{12}=0,\quad P_{11}=Q_{11},\quad P_{22}=Q_{22}.
+\]
+The lower left entry of $X$ and the off-diagonal entries of $P,Q$
+are unrestricted subject to positivity. One may instead use the
+opposite triangular orientation throughout.
+\end{enumerate}
+\end{theorem}
+Here and below an entry without a site index is local to one site.
+In (iv) the hits are real orthogonal graphs. A complex separable
+remainder for real inputs and real hits may be replaced by a real
+separable one by taking real parts independently on each factor of
+a decomposition. In (i) and (iii) no triangularity of the unrestricted
+cross block is required. The proof gives additional margins in (i).
+For the finite parts of the proof, the complete certificates are
+\texttt{check\_graphs.py} with its five named integer arrays and
+\texttt{check\_triangular.cpp}. Sections~\ref{sec:prices},
+\ref{sec:translate} and \ref{sec:intervals} describe the checks.
+
+\subsection{Local trees and the square}
+In a local tree only one effect changes per step, with the parent
+as conditional mean. Thus the product of the effects is a martingale.
+This includes local quantum operations with classical communication
+(LOCC) under the reference law of maximally mixed inputs, keeping
+local effects normalized to trace four. In particular, each subtree
+has a separable remainder. For a binary split from an interior node
+of $\rr\le1$, mark the first point of $\rr=1$ along each of the two
+segments from the parent to the children, if present. At a mark
+stop testing for further contacts along that direction.
+
+\begin{cor}\label{cor:tree}
+Start at $E_i=I_4$. In a finite binary local tree assume that at
+every such first contact the completion satisfies one of the cases
+of Theorem~\ref{th:contact}, using the subdivision below. Then
+$p\le1/2$. This is sharp. The upper bound also holds for hits
+announced on finite prefixes by truncation.
+\end{cor}
+\begin{proof}
+For a split with distinct endpoints, replace each child by the mark
+in its direction, or by the child itself if there is no mark.
+First split to the two new endpoints with their barycentric weights
+at the parent. At a new mark next resolve the original endpoints
+with the barycentric weights of the mark on the original segment
+and run the corresponding original subtrees. The unconditional
+original weights are unchanged by uniqueness of the barycentric
+coordinates. Degenerate splits need no change. Apply the theorem
+at a mark to this whole continuation. On an unmarked path the
+terminal $H$ is nonnegative and pays two on hits. Since $H$ is
+affine in the varying block, induction gives $V\le H_{\rm root}=1$.
+For equality split each site in turn into graphs of $\pm I$ with
+equal weights. The only contacts are at $Y=I$ and half the outcomes
+have $Y=-I$.
+\end{proof}
+
+To explain the normalization, let $\Ph=(\ket{00}+\ket{11})/\sqrt2$.
+Consider the four-site conversion of \cite{patterns,ranks}, from
+\[
+ (\ket{0000}\Ph_{AB}\Ph_{CD}+\ket{1111}\Ph_{AD}\Ph_{CB})/\sqrt2
+                   \quad\hbox{to}\quad \Ph_{AC}\Ph_{BD}.
+\]
+Suppose $B$ reads its flag first in the Hadamard basis and keeps
+the qubit without further filtering. The sign is absorbed in a local
+flag phase. On normalized graph leaves at $A,D,C$, choose the output
+maps $[I,U_0],[I,U_1^{\mathsf T}],[I,U_2]$, up to local output
+isometries. The transpose at $D$ uses the full-effect transpose and
+block exchange above as a change of effect coordinates. For a hit,
+$U_0U_1=-U_2^\dagger$. Applying $U_2^\dagger$ at $A$ and
+$U_2^{\mathsf T}$ at $B$ to the difference of the two data matchings realizes the
+output superposition with these maps. The difference is a product
+of two singlets by
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$
+for $J_{01}=-J_{10}=1$ and zero diagonal. Its squared norm after
+the factor $1/\sqrt2$ is $1/2$. Hence each hit contributes half its
+reference mass as physical success probability. Under the conditions
+of Corollary~\ref{cor:tree} the bound on these successes is $1/4$.
+It does not control arbitrary filters within a graph, unrestricted
+success supports or first contacts outside the stated classes.

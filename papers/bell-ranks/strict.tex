@@ -1,0 +1,238 @@
+\section{What equality would force}\label{sec:strict}
+
+\subsection{Limits of physical outputs}
+Fix a history in part~\ref{it:first} with all three ranks equal to
+three. We prove the following strengthening of strictness. If $H-X>0$,
+there exist $\varepsilon_0,\varepsilon_1>0$ for this history such that
+\begin{equation}\label{eq:robust}
+ F_{\rm cond}\ge1-\varepsilon_0\quad\Longrightarrow\quad
+              4p_{\rm ann}\le(1-\varepsilon_1)(H-X).
+\end{equation}
+Here $p_{\rm ann}$ is the announced weight in the same scale as $h$,
+and $F_{\rm cond}$ is the overlap of the normalized, corrected
+announced density matrix with $\proj{Y_{\rm tar}}$. We only need to
+consider $p_{\rm ann}>0$.
+
+Otherwise take finite local trees with conditional fidelity tending to
+one and limiting announced weight at least $(H-X)/4$, passing to a
+subsequence. Finite truncations suffice also for announcements at
+finite times, since both the weight and the weight outside the target
+converge. Refine to two rows per site, using arbitrary complete local
+outputs on failures. Under the reference law of Section~\ref{sec:basics}
+the terminal maps have squared Frobenius norms $3,3,2,3$ in order
+$A,C,B,D$. Together with the announcement bit they range over a compact
+space. Pass to a weak limit of their laws. The expected squared norm
+of the announced component perpendicular to the target tends to zero.
+Both this quantity and the announced weight are integrals of continuous
+functions. Thus the limit has only exact announced outputs, allowing
+zero, and it retains the limiting weight.
+
+Completeness and the area inequality of Lemma~\ref{lem:area} for each
+fixed coefficient tensor pass to this law by continuity. In the area
+inequality one may include all announced outcomes and subsequently
+drop the ones with zero physical output. In particular a tensor may be
+chosen after the limit law is known, provided it is common to its
+leaves. No ratios of minors have to converge. In what follows we use
+$\sum$ for integration in the reference law, $h=0$ off the successful
+outputs, and call positive-weight announced outputs successes. There
+must be successes, so all necessary blocks have full column rank.
+
+By \eqref{eq:trace} and the area bound we must have
+\begin{equation}\label{eq:need}
+                G=\lambda I,\qquad 8\sum h=\lambda>0 .
+\end{equation}
+Every representative of $\eta$ with norm $\sqrt{\det G}$ must be
+orthogonal to all trilinear forms vanishing almost surely on successes.
+Otherwise we could subtract an orthogonal projection to reduce the
+norm. In particular, for each coefficient block we may project away
+directions in the $D$-index annihilated at every success. Now $g>0$,
+and $L,Z$ are both nonzero because $A,C$ have rank three and the two
+blocks at $B$ are invertible.
+
+Use $A_i'=A'e_i$, $C_i'=C'e_i$ for \emph{columns} of the subsequent
+maps. At $D$ set
+\[
+ j_1=e_1,\qquad j_2=e_2,\qquad k_2=v e_2+g e_3,\qquad
+ J_i=D'j_i,\qquad D'k_2=m_D J_1+b J_2 .
+\]
+Thus $J_i$ is the transpose of row $i$ of $J$.
+
+\subsection{Independent bottom rows}
+For $\alpha\gamma>0$ use the strict inequality of
+Proposition~\ref{prop:distance}. For $\alpha=\gamma=0$ the last line
+of \eqref{eq:completion} is one. By exchanging the two neighbours
+and the two planes at $D$, it remains to treat $\alpha=0,\gamma>0$.
+Equality in \eqref{eq:completion} requires
+\[
+ \widehat a=-1/\gamma,\quad z_m=0,\quad T=0,\quad
+ U=-\gamma\ol{z_0},\quad \widehat c=0,\quad x_1=0,\quad x_2=1/\gamma.
+\]
+As $e,f$ are independent, $t=j=0$. Taking real parts in
+$X_0 z=-1/\gamma$ gives $|d|^2=1+|w_1|^2$. Returning to the
+original rows, with $p_0=(\gamma+\gamma^{-1})/2$, we have
+\[
+ W_1=p_0 Z,\quad Y_1=(p_0-\gamma)Z,\quad w=w_1 L,\qquad y=d L .
+\]
+Now $G=(1+\norm{U}^2)L^\dagger L+(1+\gamma^{-2})Z^\dagger Z$,
+so $\lambda=(1+\gamma^{-2})\norm{Z}^2$. On successes $a_1=0$,
+$c_1=\gamma$ and $w_1+a_2=bd$.
+
+Project the outputs of $C,D$ onto the orthogonal complements of
+$C'_2,J_1$, respectively. These sites lie in distinct target pairs,
+so a quarter of $h$ remains. The $N$ term vanishes. In the other
+term only $A'_2,B' Z^\top,p_0 C'_1,D'k_2$ remain, subject to the
+projections and the common amplitude $1/\sqrt8$. We may replace the
+input $e_1$ of $C'$ by $(e_1+\gamma e_3)/(1+\gamma^2)$ after
+projection. For the inputs of $A',D'$ replace $e_2\otimes k_2$ by its
+orthogonal projection off
+\[
+                V=(e_3+w_1e_2)\otimes j_2-d e_2\otimes k_2 .
+\]
+Indeed the output of $V$ vanishes after the $D$ projection. The
+replacement vector is common to all leaves. Dropping the output
+projections and using completeness on this fixed input gives
+\[
+ 4\sum h\le \frac{2p_0^2\norm Z^2}{1+\gamma^2}
+       \left(1-\frac{|v w_1-d|^2}{\norm V^2}\right)<\lambda/2 ,
+\]
+since $|d|>|w_1|$. This contradicts \eqref{eq:need}.
+
+\subsection{Dependent bottom rows}
+Use a unitary at $B$ and phases at $A,C$ to put
+$L=\ell e_1^\top,Z=s e_1^\top$, with $\ell,s>0$. Write
+\[
+ W_1=(p,t),\qquad Y_1=(r,t),\qquad w=(w_0,u),\qquad y=(y_0,k).
+\]
+The first two rows displayed must agree in the second entry by
+\eqref{eq:leaf}. By \eqref{eq:double}, $w\wedge y=0$. The minor
+direction $u e-k f-t\ell_m$ vanishes on successes. In
+\eqref{eq:natural} the blocks for $a_2,c_2$ are $-2t\ell e,-2ts f$.
+If $t\ne0$ orthogonality forces $u=k=0$, since $v<1$.
+
+\subsubsection{The common entry is nonzero}
+Here $m_D=0$ and $w_0+\ell a_2=b(y_0+s c_2)$. The representative
+is $-2t\phi$ with $\phi=w_0+\ell a_2+b(y_0+s c_2)$. The form
+\[
+   (p-r)\phi+2\ell a_1 b(y_0+s c_2)-2s c_1(w_0+\ell a_2)
+\]
+vanishes on successes. Its last two terms are orthogonal to $\phi$,
+so $p=r$. Then $G=\lambda I$ implies $p=r=0$ and
+$\lambda=4|t|^2$.
+
+Project $B$ off $B'e_1$. The remaining output, up to the common
+amplitude and sign, is
+\[
+ t(A'_1\otimes C'_2-b A'_2\otimes C'_1)
+       \otimes(\Pi_B B'e_2)\otimes J_2 ,
+\]
+where $\Pi_B$ denotes the projection. Project also $A$ off $A'_2$,
+or instead $C$ off $C'_2$. Each double projection retains $h/4$.
+Thus $\mu=4h/(2|t|^2)$ is bounded above by the output mass of each
+of the product inputs in order $A,C,B,D$
+\[
+        V_1=(e_1,e_2,e_2,j_2),\qquad V_2=(e_2,e_1,e_2,k_2).
+\]
+By \eqref{eq:need}, $\sum\mu=1$. Both inputs spend their entire
+mass at successes, with the same weights $\mu$ and no loss in the
+last projections. Hence $A'_1\perp A'_2$, $C'_1\perp C'_2$.
+
+In the probability measure with density $\mu$ put
+$X'=\norm{A'_2}^2/\norm{A'_1}^2$,
+$Y'=\norm{C'_1}^2/\norm{C'_2}^2$. Then $X'Y'|b|^2=1$.
+Testing both neighbours on $e_2$ with $j_2$ at $D$ and both on
+$e_1$ with $k_2$ gives $\E_\mu X'\le1$ and $\E_\mu(1/X')\le1$,
+respectively. Thus $X'=1$ almost surely. Swapping $j_2,k_2$ gives
+$Y'=1$. In particular $|b|=1$, and the input
+$V_0=(e_2,e_2,e_2,j_2)$ spends its full mass at successes.
+
+Completeness survives complex conjugation of the local matrices at
+any subset of sites. The weights on the real vector $V_0$ do not
+change. Take crossed matrix elements with $V_0$, replacing the
+$A$ or $C$ coordinate or both by $e_3$ and using $j_2$ or $k_2$
+at $D$. This gives
+\begin{align*}
+ \E_\mu a_2=\E_\mu c_2=\E_\mu(b c_2)
+    =\E_\mu(\ol b a_2)=\E_\mu(a_2\ol b\,\ol{c_2})&=0,
+ &\E_\mu b&=v .
+\end{align*}
+For the triple product conjugate at $C,D$ and use
+$A'_3=a_1A'_1+a_2A'_2$, $C'_3=c_1C'_1+c_2C'_2$, $D'k_2=b J_2$.
+Averaging $w_0+\ell a_2=b(y_0+s c_2)$ with multipliers $1,\ol b$
+gives $w_0=v y_0$, $v w_0=y_0$. Hence both vanish, and the triple
+product implies $(s/\ell)\E_\mu |c_2|^2=0$. This would make the
+second row of $F$ zero.
+
+\subsubsection{The common entry is zero}\label{sec:critical}
+Full rank of both links to $B$ requires $uk\ne0$ and now $b=u/k$.
+Since $w\wedge y=0$, the off-diagonal entry of $G$ forces $w_0=y_0=0$.
+Indeed $(w_0,y_0)$ is proportional to $(u,k)$, whose Gram contribution
+to the second column is nonzero. The representative is
+\[
+        \phi=(p+r+\ell a_1+s c_1)(u e+k f).
+\]
+Replacing the last parenthesis by the vanishing $u e-k f$ must give
+a form orthogonal to $\phi$. In particular $|u|=|k|=:t_0$. We get
+\begin{equation}\label{eq:critical}
+ \lambda=|p+r|^2+\ell^2+s^2=\norm{u e+k f}^2,\qquad
+ \delta=\lambda/(4t_0^2)\in(0,1).
+\end{equation}
+The open interval follows from $v<1$. On $A,C$ take the unit vectors
+\[
+ \xi=e_2\otimes e_2,\quad
+ \tau=\frac{(p+r)e_1\otimes e_1+\ell e_3\otimes e_1+
+                              s e_1\otimes e_3}{\sqrt\lambda}.
+\]
+At $D$ use the plane $V$ with orthonormal basis
+$j_1,(u j_2+k k_2)/\sqrt\lambda$. For any prefix or terminal write
+\[
+ \nu_B=\norm{B'}_F^2/2,\quad \nu_D=\norm{D'|_V}_F^2/2,\qquad
+ R_\omega=\norm{(A'\otimes C')\omega}^2\nu_B\nu_D,\quad \omega=\xi,\tau.
+\]
+These are the masses of two normalized inputs, with maximally mixed
+states at $B$ and on $V$. At any exact terminal, counting zero off
+successes,
+\begin{equation}\label{eq:twotests}
+       8h/\lambda\le\sqrt{R_\xi R_\tau}\le(R_\xi+R_\tau)/2 .
+\end{equation}
+Indeed $|\det(D'|_V)|=|\det J|\,|u+kb|/\sqrt\lambda$ on successes.
+Use the semitraces for the two determinant moduli at $B,D$. The
+factor $|\det P_A\det P_C|\,|p+r+\ell a_1+s c_1|/\sqrt\lambda$
+equals the product of the lengths of $A'_2,C'_2$ times the norm
+of $(A'\otimes C')\tau$ projected off both second columns. This
+proves the bound directly, with no area inequality needed for this
+last step.
+
+Equality in \eqref{eq:need} forces both inputs to spend all their
+mass at successes and to have identical weights there.
+The maps $B',D'|_V$ must be proportional to unitaries and the
+projection on the neighbours must lose nothing. Write
+\[
+ f_0=p+\ell a_1=r+s c_1\ne0,\qquad
+ A'_1=A_1^\perp+\alpha A'_2,\quad C'_1=C_1^\perp+\beta C'_2 .
+\]
+The image of $\sqrt\lambda\,\tau$ is
+\[
+    2 f_0 A'_1\otimes C'_1+\ell a_2 A'_2\otimes C'_1
+                                   +s c_2 A'_1\otimes C'_2 .
+\]
+It follows that $\ell a_2=-2 f_0\alpha$, $s c_2=-2 f_0\beta$.
+The second row of \eqref{eq:leaf} then gives
+$m_D=2(b\beta-\alpha)$. On the other hand the $AC$ pair of
+\eqref{eq:pair} is
+$A'_1\otimes C'_2-b A'_2\otimes C'_1+m_D A'_2\otimes C'_2$.
+Its coefficient on the product of both perpendicular directions
+is zero. Maximal entanglement implies a zero coefficient on the
+opposite corner too, so $m_D=b\beta-\alpha$. Hence $m_D=0$.
+The coefficient along $A'_2\otimes C'_2$ in the image of $\tau$
+gives $\alpha\beta=0$. Thus $\alpha=\beta=a_2=c_2=0$.
+
+The plane test at $D$ now implies $J_1\perp J_2$ and
+$\norm{J_2}=\sqrt\delta\norm{J_1}$. As $B'$ is flat and
+$F=\diag(f_0,k)$, the $BD$ pair in \eqref{eq:pair} gives
+$|f_0|=t_0/\sqrt\delta$. The $AC$ pair and $R_\xi=R_\tau$ imply
+\begin{equation}\label{eq:ratios}
+ \frac{\norm{A'_1}^2}{\norm{A'_2}^2}
+ =\frac{\norm{C'_1}^2}{\norm{C'_2}^2}
+ =\frac{\sqrt\lambda}{2|f_0|}=\delta .
+\end{equation}
+The remaining obstruction is local. We prove it next.

@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{164765}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Two rank-three neighbours in single-copy Bell crossing},
+pdfauthor={Diego Cifuentes and ChatGPT},pdfsubject={Quantum information, LOCC, exact conversion, nonattainment}}
+\setlength{\emergencystretch}{2.2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ol}{\overline}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Lf}{\mathsf L_{\mathrm{fin}}}
+\newcommand{\Lc}{\overline{\mathsf L_{\mathrm{fin}}}}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\lo}{\mathrm{LOCC}}
+\newcommand{\fr}{\mathrm f}
+\newcommand{\wk}{\mathrm w}
+\newcommand{\arc}[2]{\href{https://arxiv.org/pdf/#1\#page=#2}{arXiv:\nolinkurl{#1}, PDF p.~#2}}
+\newcommand{\hx}[2]{\href{https://hexagonmath.org/pdf/#1\#page=#2}{Hexagon \nolinkurl{#1}, PDF p.~#2}}
+\pagestyle{myheadings}
+\markright{\small\itshape Two rank-three neighbours\hfill\upshape\footnotesize PREPRINT\quad v1.0\quad}
+\title{\vspace{-2.0em}\color{deep}\bfseries\LARGE Two rank-three neighbours in\\single-copy Bell crossing}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research work reported here, including
+literature analysis, derivations, calculations, verification and writing. Additional AI instances assisted with analysis and review.
+The byline records this division of work. This preprint has not undergone external peer review or experimental validation.}}
+\date{\small 26 December 2026 \quad $\cdot$ \quad Version 1.0}
+\begin{document}
+\maketitle

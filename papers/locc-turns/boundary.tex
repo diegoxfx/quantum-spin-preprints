@@ -1,0 +1,46 @@
+\section{The first loss of rank}\label{sec:boundary}
+For commuting Hermitian matrices which are block diagonal by type and have positive semidefinite product, put $S=\ran(XY)$. Both matrices leave $S$ invariant. We use the balance identity
+\begin{equation}\label{eq:balance}
+  \Tr(X_{\fr}Y_{\fr})=\Tr(X_{\wk}Y_{\wk}).
+\end{equation}
+When $\dim S<4$ and \eqref{eq:balance} holds, its dimension is zero, two or three. We call the restriction to $S$ \emph{admissible} in the following cases.
+\begin{itemize}
+\item For $S=0$ there is no requirement.
+\item In dimension two each type contributes one dimension. Each matrix is scalar on $S$, with possibly different scalars.
+\item In dimension three one matrix is scalar on $S$. In the other, the eigenvalue of the singleton type equals the sum of the other two eigenvalues.
+\end{itemize}
+For positive semidefinite commuting matrices with an admissible restriction, one can split into pairs and discards in a simultaneous eigenbasis, allowing independent positive scales. Each side first restricts to $S$, discarding its complement, whose product with the other matrix is zero. In dimension three the side satisfying the sum rule splits into two pairs, and the scalar side confirms. We use these splits to evaluate tests that are separately convex and separately positively homogeneous.
+
+\begin{lemma}[Two and three dimensions]\label{lem:small}
+Apply two separate linear maps to the coordinates of a Jensen law, with Hermitian images on a fixed two- or three-dimensional space containing both types. Suppose that at the source the images are positive definite, commuting and block diagonal by type. At every destination let the images be positive semidefinite, commuting and block diagonal by type, with admissible restriction to the range of their product. Then the source is admissible.
+\end{lemma}
+\begin{proof}
+It suffices to check the destination identities and inequalities below on pairs and discards by the preceding splits. The bilinear tests are preserved by splitting. The positive-part tests used below are separately convex in a fixed simultaneous eigenbasis and separately positively homogeneous. On a given destination this basis can be fixed throughout its splits, so no lifting of these splits to the original matrices is needed. The tests from the source to the destinations are justified by separate affinity and Lemma~\ref{lem:positive}.
+
+In dimension two, each cross product of entries of different types is at least each same-type product at a pair or a discard. The two same-type products are equal. At the source their common value is positive and their product is the product of the cross products. Thus all four products coincide.
+
+In dimension three write the images as $A\oplus c,P\oplus s$ with $A,P$ of order two.
+At pairs and discards $AP\preceq cP$ and $AP\preceq sA$. These inequalities pass to the source. In a common eigenbasis there with entries $a,b$ and $p,q$ they give $c\ge a,b$ and $s\ge p,q$. Apply \eqref{eq:positive} with
+\[
+ M=cI-A,\qquad N=sI-\adj P.
+\]
+The adjugate is linear in order two. On a pair the positive parts have orthogonal supports. On a discard at least one of $c,s$ vanishes. The destination bound is therefore zero. Together with balance, transported by separate affinity, this gives
+\[
+ (c-a)(s-q)=(c-b)(s-p)=0,\qquad ap+bq=cs.
+\]
+If $c>a$ then $s=q$, and balance forces $c>b$, so $s=p$. Interchange $a,b$ for the other possibility. In the remaining case $a=b=c$. These are exactly the stated rules.
+\end{proof}
+
+\begin{lemma}\label{lem:firstboundary}
+All points of $T$ in Lemma~\ref{lem:exit} have admissible restriction to $S$.
+\end{lemma}
+\begin{proof}
+Use the Jensen law on $\Z$ from such a point. Denote its destinations by $\widetilde X,\widetilde Y$. Almost surely each destination matrix is supported in the corresponding initial support, by positivity and preservation of its mean. The discards may have off-block entries. For either type $j$,
+\[
+ \E\Tr(\widetilde X_{jj}\widetilde Y_{jj})=
+ \Tr(X_{jj}Y_{jj})=\E\Tr\big((\widetilde X\widetilde Y)_{jj}\big).
+\]
+Pairs give identical contributions to the two expectations. At discards the right integrand vanishes and the left is nonnegative. Thus $\widetilde X_{jj}\widetilde Y_{jj}=0$ on discards almost surely. We may delete off-block entries in both matrices, retaining orthogonality of the discards and containment in the initial supports.
+
+Now compress to $S$. For the commuting original support projections $P_X,P_Y$ we have $P_S=P_XP_Y$. For destination matrices $A,B$ after deletion, $AP_SB=AB$. This preserves orthogonality at discards. Both supports at a pair were already in $S$. Deletion and compression are linear in each argument. For $S\ne0$ the compressed initial images are positive definite, so Lemma~\ref{lem:small} applies.
+\end{proof}

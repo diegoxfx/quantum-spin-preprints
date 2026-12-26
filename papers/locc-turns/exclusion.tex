@@ -1,0 +1,64 @@
+\section{An explicit error bound on the first interval}\label{app:exclusion}
+The gap in Theorem~\ref{thm:povm} is uniform over the number of turns for each fixed parameter. For $1/2<t<2/3$ one can give a numerical lower bound by a direct stopping argument.
+Set $f_0=(2-3t)(2t-1)/(2+2t)^2$. For equal priors the error obeys
+\begin{equation}\label{eq:errorbound}
+       p_{\rm err}\ \ge\
+       \frac{(2+2t)^2}{27}\,\frac{f_0^4}{4(432+57 f_0)^2}
+\end{equation}
+for every measurement in $\Lc$. For $t=3/5$ this lower bound equals $1/8462500670131200$. It certifies strict positivity and is too small to serve as a practical estimate of the error.
+
+\subsection{A stopped inequality}
+Use normalized diagonal vectors $x=(a,b,c,u)$, $y=(p,q,s,v)$ as in Theorem~\ref{thm:povm}. In this appendix $s$ is one entry of $y$. Write
+\[
+ \begin{gathered} A=(a+b-c-2u)_+,\quad B=(p+q-s)_+,\quad f=AB,\\
+ g=\max\{(a-c-u)_+,(b-c-u)_+,(p-s-v)_+,(q-s-v)_+\}.\end{gathered}
+\]
+Let $Q$ be the maximum of the nine quantities
+\[
+\begin{gathered}
+ |ap+bq-cs-uv|,\\
+ (a-c-u)_+p,\quad(b-c-u)_+q,\quad(p-s-v)_+a,\quad(q-s-v)_+b,\\
+ (a-u)_+(p-s)_+,\quad(b-u)_+(q-s)_+,\quad
+ (c-a)_+(s-q)_+,\quad(c-b)_+(s-p)_+.
+\end{gathered}
+\]
+Both $f,Q$ are separately convex, and $Q$ vanishes on diagonal pairs and discards.
+If $m$ is the least of the eight entries, then
+\begin{equation}\label{eq:min}
+                         f\le3m+2g+3Q .
+\end{equation}
+Indeed $A\le\min(a,b)+g$, $A\le c+2g$, $A\le(a-u)_++g$ and $A\le(b-u)_++g$.
+Hence $A(p-s)_+,A(q-s)_+\le Q+g$. Since $A,B\le1$, this implies $f\le\min(p,q)+Q+g$ and $f\le s+2Q+2g$. For $u,v$ and $f>0$ use
+\[
+ f\le(a+b-c)(p+q-s)=ap+bq-cs+(c-a)(s-q)+(c-b)(s-p).
+\]
+Here $ap+bq-cs\le Q+uv$. In either remaining product the positive parts contribute at most $Q$. Two negative parts contribute at most $\min(u,v)+g$, since $a,b\le c+u+g$, $p,q\le s+v+g$ and all differences have modulus at most one. This proves \eqref{eq:min}.
+
+Stop at the first $m\le\delta$ or at the end, for $\delta>0$ below the least initial entry.
+At this stop $\sigma$ the passive vector has all entries greater than $\delta$. The active terms of $g$ are at most $Q_\sigma/\delta$. The other two are unchanged from the parent and bounded using the parent's $Q$. At the root $g=0$. Thus $g_\sigma\le\max_{j\le\sigma} Q_j/\delta$.
+Writing $T$ for the final time, $Q_j\le\E[Q_T\mid\mathcal F_j]$. For the maximum $M$ of these conditional expectations, stopping at first crossing gives
+$r\Pr(M\ge r)\le\E[Q_T\,1_{M\ge r}]$. Integration gives $\E M^2\le2\E(Q_T M)$, hence $\E M\le2\sqrt{\E Q_T^2}$. Since $m_\sigma\le\delta+m_T$, Jensen at the stop and \eqref{eq:min} yield
+\begin{equation}\label{eq:stop}
+              f_0\le3\delta+3\E m_T+(3+4/\delta)\sqrt{\E Q_T^2}.
+\end{equation}
+
+\subsection{Cost of a complex leaf}
+For this unbounded-depth estimate refine final effects locally to rank one, retaining the label. Write the factors as $\xi,\eta$ with $\norm{S_A\xi}=\norm{S_C\eta}=1$ and
+\[
+ \ell=\norm{(I-P_b)(\xi\otimes\eta)}^2,\qquad L=\E\ell .
+\]
+We claim $m_T\le\ell$ and $Q_T\le18\sqrt\ell$. For label zero, $\sum_i x_i y_i=t\ell$ since the support of $M_0$ is exactly the unequal-index space on this open interval. Each test defining $Q$, as well as $m_T$, is at most the sum. Use $Q_T\le1$.
+
+For either sign, apply the two contractions and sign change of \eqref{eq:span}, giving unit vectors $z,w$ with $x_i=|z_i|^2,y_i=|w_i|^2$. Their product is within $\sqrt\ell$ of that span. For $\bar i$ the other index of the same type, absence of the corresponding entries, symmetry and the diagonal relation give
+\[
+ \sum_i x_i y_{\bar i}\le\ell,\qquad
+ 1-|\langle z,w\rangle|^2\le 2\ell,\qquad
+ |z_1w_1+z_2w_2-z_3w_3-z_4w_4|\le2\sqrt\ell .
+\]
+The first inequality implies $m_T\le\ell$. With $r_i=|z_i w_i|$ we have $1-\sum_i r_i\le2\ell$ and
+$\norm{x-r}_1,\norm{y-r}_1\le2\sqrt\ell$ by Cauchy--Schwarz on the differences of moduli.
+Keep the larger $r_i$ of each type. The sum of the two smaller ones is at most $\sqrt\ell$ because $2(r_1r_2+r_3r_4)\le\ell$. The two larger ones differ by at most $3\sqrt\ell$ by the last displayed inequality. For $\ell\le1$, $r$ is therefore within $7\sqrt\ell$ in $\ell^1$ of the vector with masses $1/2,1/2$ on the two retained indices. Indeed for the large entries use their difference plus the deficit of their sum from one, then add the two small entries. Each of $x,y$ is within $9\sqrt\ell$ of this same vector. Each test defining $Q$ is one-Lipschitz in the sum of the two $\ell^1$ distances on the simplices. Since $Q$ vanishes on the ideal pair, this proves the claim. For $\ell>1$ the bounds are immediate.
+
+Choose $\delta=f_0/6$, less than every initial entry. For $L\le1$, \eqref{eq:stop} gives
+$f_0/2\le(57+432/f_0)\sqrt L$. The resulting lower bound on $L$ holds trivially for $L>1$.
+Using $R=(2+2t)^2 L$ in \eqref{eq:risk} proves \eqref{eq:errorbound}, extended by continuity to $\Lc$. For example if a fraction $\nu$ of the ideal measurements is replaced by a uniform random answer, the exclusion error is exactly $\nu/3$. Membership of this noisy measurement in $\Lc$ requires $\nu$ to be at least three times the right side of \eqref{eq:errorbound}.

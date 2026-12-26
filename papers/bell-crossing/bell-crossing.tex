@@ -21,10 +21,12 @@ full coherence and no extra GHZ bits, separable instruments answer
 exactly with optimal probability $1/3$. The unrestricted local
 optimum remains open. We prove it lies in $[1/4,0.31)$, including
 limits of finite-round local protocols with classical communication.
-A companion paper sharpens the upper bound to $0.297799$. We give a linear error bound for tests
+A companion paper sharpens the upper bound to $0.297745$. We give a linear error bound for tests
 with abstentions and prove the sharp value $1/4$ for several
 classes with repeated interventions. We also bound protocols by
-their ability to predict a success phase, study partial flag
+their ability to predict a success phase. A fixed product of the
+phases at two neighbors already gives the sharp quarter bound.
+We study partial flag
 information and determine the minimum number of complete records
 at probability $1/4$. Exact discrimination needs $2056$ records
 and the corresponding state conversion needs $16$.
@@ -104,7 +106,7 @@ limits of finite-round protocols, is
 Theorem~\ref{thm:gap} and Proposition~\ref{prop:strict} give the
 upper bound. More recent results give the stronger comparison
 \[
- \tfrac14\le p_{\rm ex}=p_{\rm lim}<0.297799,
+ \tfrac14\le p_{\rm ex}=p_{\rm lim}<0.297745,
 \]
 where $p_{\rm ex}$ is the finite-round supremum at zero error and
 $p_{\rm lim}$ is the limiting supremum as conditional error tends
@@ -127,6 +129,9 @@ the costs of keeping complete records in the two tasks.
 Sections~\ref{sec:balanced}--\ref{sec:projective} give additional
 conditions for the quarter bound, including a restriction on
 projective operations in the original local space.
+Theorem~\ref{th:partialphases} allows a choice between one joint
+phase on an edge and two individual phases on a diagonal, made at a
+stopping line with a vanishing cross block.
 Section~\ref{sec:overlap} changes the input to partly distinguishable
 flags. Section~\ref{sec:restart} returns to the original input and
 gives bounds conditioned on intermediate measurements.
@@ -230,6 +235,8 @@ obstruction below.
 \input{compatibility}
 \input{forecast}
 \input{twoforecast}
+\input{partialphases}
+\input{jointphase}
 \input{projective}
 \input{halfreadout}
 \input{overlap}

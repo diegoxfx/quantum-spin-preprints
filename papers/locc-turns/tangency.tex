@@ -1,0 +1,94 @@
+\section{Tangency on both sides of each integer parameter}\label{app:tangency}
+We prove the remaining assertion of Proposition~\ref{prop:uniform} using the tuple operations of Section~\ref{sec:bound}. Write $r>0$ for a small parameter and use $J_*$ for exchange and $I$ for inversion. All mixtures in this appendix are convex combinations.
+
+\subsection{At the first endpoint}
+The tuples
+\[
+ R=(r/2,(1-r)/2;r,1-r),\qquad
+ T_*=(r,(1-r/2)/2;r,1-r/2)
+\]
+are respectively the mixtures of $W_*,Z_*$ with weights $r,1-r$ and of $L,Z_*$ with weights $r/2,1-r/2$. Hence for $0<d<1$
+\begin{equation}\label{eq:seed}
+ B_d=I\big(dI(R)+(1-d)I(T_*)\big)
+ =\big(r/(1+d),w/2;r,w\big),\quad
+ w=\left(\frac d{1-r}+\frac{1-d}{1-r/2}\right)^{-1}.
+\end{equation}
+Taking $d=1-r$ with second type first gives
+\[
+ s=\frac14+\frac{r^2}{4-r^2},\qquad
+ F_{\rm achieved}=1+2(s-1/4)-r(s-1/4).
+\]
+This proves the right derivative at $s_1$ by the upper bound $2\sqrt s$. The left derivative follows from $F=4s$.
+
+\subsection{Two starting tuples}
+For $n\ge2$ put
+\[
+ m_n=\lceil n/2\rceil,\qquad z_n=1+(-1)^n/m_n,\qquad \tau_n=2/(1+z_n).
+\]
+Here $z_n$ is a scalar, independent of the notation for matrix roots in \eqref{eq:root}.
+We use an auxiliary parameter $0<c<1$ at even indices and $0<c<z_{n-1}$ at odd indices. Parameters are fixed before taking $r$ small.
+
+For the approach from the left take \eqref{eq:seed} with $d=r$ and set
+\[
+ w=\frac{(2-r)(1-r)}{2-2r+r^2},\qquad
+ P_2^-(c)=I\big((c/w)B_r+(1-c/w)L\big).
+\]
+Here $w>c$ for sufficiently small $r$. Before the displayed outer inversion the second coordinates in $a,v$ equal $c/2,c$. The first coordinates have common limit $2-2c$. Their variations from that limit are
+\[
+ \delta v=-\frac{c r^2}{1-r},\quad
+ \delta a=\delta v-\frac{c r^2}{w(1+r)},\quad
+ \rho_-=\frac{\delta v}{\delta a}=\frac{(1+r)(2-r)}{4-r}.
+\]
+
+For the approach from the right put
+\begin{align*}
+ R'&=(1-r)L+r Z_*,& T'&=(1-r/2)L+(r/2)M_*,\\
+ C_r&=I((1-r)I(R')+r I(T'))=(b,r/(2-r);b,r),&
+ b&=\frac{2(2-r)}{2+r},\\
+ P_2^+(c)&=I\big(\lambda C_r+(1-\lambda)Z_*\big),&
+ \lambda&=2(1-c)/b .
+\end{align*}
+Again $\lambda\in(0,1)$ for small $r$. Before the outer inversion the first coordinates are both $2-2c$. The second coordinates in $a,v$ now vary from $c/2,c$ by
+\[
+ \delta a=\frac{2(1-c)r^2}{(2-r)^2},\qquad
+ \delta v=\frac{(1-c)r^2}{2-r},\qquad
+ \rho_+=\frac{\delta v}{2\delta a}=\frac{2-r}{4}.
+\]
+
+\subsection{Propagation}
+Use the same sign throughout either sequence, suppressed below. With parity referring to the starting index,
+\begin{align*}
+ n\text{ even}:\quad P_{n+1}(c)
+   &=I\big(\lambda P_n(1/z_n)+(1-\lambda)L\big), &\lambda&=c/z_n,\\
+ n\text{ odd}:\quad P_{n+1}(c)
+   &=I\big(\lambda J_*P_n(1)+(1-\lambda)L\big), &\lambda&=c .
+\end{align*}
+All input parameters and weights satisfy their intervals. At $r=0$ the limiting values of $P_n(c)=(a;v)$ are
+\[
+ v^0=(1,z_n),\qquad a^0=\big(1/(2-z_nc),\ z_n/c\big).
+\]
+This follows by direct substitution for both starting tuples. At the next stage, after the indicated permutation if any, $v^0/a^0=(1,z_{n+1})$, since $z_{n+1}=1/z_n$ for even $n$ and $z_{n+1}=2-z_n$ for odd $n$. Mixing with $L$ preserves the ratios and leaves the reference $v$ equal to $(2-z_{n+1}c,c)$. Inversion gives the formula.
+
+Exactly one coordinate varies, possibly after a permutation. Track its ratio of relative variations
+$K=(\delta v/v^0)/(\delta a/a^0)$.
+Every mixture with $L$ preserves $K$ since the variations acquire the same factor and the reference ratio $v^0/a^0$ is unchanged. Inversion changes the sign of $\delta a$ and sends $K$ to $1-K$, by
+\[
+             \frac{(1+Kx)/(1+x)-1}{1/(1+x)-1}=1-K,\qquad x=\delta a/a^0 .
+\]
+There are $n-1$ inversions counting the outer inversion in the starting tuple, so the final $K$ is $1-\rho_\pm$ for even $n$ and $\rho_\pm$ for odd $n$.
+
+Set $c=\tau_n$ at the final index. Both reference ratios equal $\tau_n$, so
+\[
+ S_0=2/\tau_n^2,\qquad V_0=2/\tau_n,\qquad
+ V-V_0=\tau_n K(S-S_0).
+\]
+For even $n$ put the first type first, so $s=2/S$, $F_{\rm achieved}=sV$ and $\tau_n=t_n$.
+For odd $n$ put the second type first, so $s=S/2$, $F_{\rm achieved}=V$ and $\tau_n=1/t_n$.
+Substitution gives
+\begin{equation}\label{eq:exacttan}
+ F_{\rm achieved}=2t_n+\frac{2\rho_\pm}{t_n}(s-s_n),\qquad
+ s<s_n\ \text{for the minus sign},\quad s>s_n\ \text{for the plus sign}.
+\end{equation}
+The signs follow by tracking the $n-1$ sign reversals of $\delta a$. For each fixed $n$, $\abs{s-s_n}$ has exact order $r^2$ because the initial variation has this order and all later mixtures and inversions have nonzero derivative on the varying coordinate at its reference value. For sufficiently small $r$ the value stays in the adjacent interval and continuity covers a one-sided neighborhood. Since $2\rho_\pm=1+O(r)$, comparison with $2\sqrt{s}$ proves \eqref{eq:tangent} and Proposition~\ref{prop:uniform}.
+
+Finally the straight chord between consecutive known optima is strictly improvable at every interior point. Near its right endpoint the tangent slope of $2\sqrt s$ is strictly smaller than the chord slope. Equation~\eqref{eq:tangent} therefore gives a point strictly above the chord. Interpolating this point with either original endpoint proves the assertion throughout the open interval.

@@ -1,0 +1,289 @@
+\section{Recovering the two ratios without a classical flag}\label{app:rigidity}
+This appendix proves Proposition~\ref{prop:data} for the channel
+\eqref{eq:channel}. An arbitrary Kraus expansion may mix together
+the five auxiliary directions and the terms carrying the coherences.
+We show that product structure, the Choi support and one partial
+transpose control this mixing to first order.
+
+\subsection{Two linear tests}
+Apply inverse congruence by the local operator bases of
+\eqref{eq:channel}. Identify the coordinate vector of a product with
+$M=AB^\pt$ for $A,B\in\C^4$. In this appendix $A,B$ denote
+coordinate vectors and $e_{ij}$ denotes a matrix unit. Put
+\begin{align*}
+ \tU&=\Sp\{F_{12},F_{21},F_{13},F_{23},F_{32},
+    e_{11},e_{22},e_{33},e_{13}+e_{31},e_{23}+e_{32}\},\\
+ \tV&=\Sp\{F_{12},F_{21},F_{13},F_{23},F_{32},
+    e_{11},e_{22},e_{33},e_{13},e_{31},e_{23},e_{32}\}.
+\end{align*}
+The target in coordinates has range $\tU$. Its partial transpose
+at the second laboratory has range contained in $\tV$ by direct
+expansion, since the second factor of each $F$ is real.
+For normalized local Kraus operators define
+\[
+          \delta=\dist(AB^\pt,\tU)+\dist(A\ol B^\pt,\tV)
+\]
+using Frobenius distances. The norms of $A,B$ stay in a fixed compact
+subinterval of $(0,\infty)$. The coordinate Choi matrix of the protocol
+is the reference expectation of $[A\otimes B]$. On each product the
+second test uses $[A\otimes\ol B]$. The coordinate change and partial
+transpose are bounded linear maps. Testing on the projections onto
+$\tU^\perp,\tV^\perp$ gives
+\begin{equation}\label{eq:deltas}
+                             \E\delta^2=O(\eps).
+\end{equation}
+
+\begin{lemma}\label{lem:rigid}
+For every normalized pair, at least one of the following alternatives
+holds with a uniform constant.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item The two factors are within $O(\delta)$ of the respective
+       factors of one of the five $F$ directions up to bounded scalars.
+ \item The pair satisfies $M_D=O(\delta)$, where
+ \begin{equation}\label{eq:MD}
+ M_D=|A_4|+|B_4|+|A_1B_2|+|A_2B_1|+
+              \sum_{1\le i<j\le3}|A_i B_j-A_j B_i|.
+ \end{equation}
+\end{enumerate}
+\end{lemma}
+Near the intersection of the two families in (ii), a bound on mixed
+products is useful even when a single small amplitude is much larger
+than $\delta$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:rigid}]
+Define linear forms on a matrix $M$ by
+\[
+ \begin{aligned}
+ \alpha&=(M_{44}+M_{14}-M_{24})/2,\quad
+ \beta=M_{44}-\alpha,\quad r=M_{14}-\alpha,\\
+ K&=M_{41}-\beta,\qquad l=M_{43}+\alpha-K,\quad k=K-l .
+ \end{aligned}
+\]
+They recover the coefficients $\alpha,\beta,k,l,r$ of the listed five
+$F$ terms, in that order, on their span plus the upper left
+three-by-three block. This proves independence of the generators in
+each list, in particular Choi rank ten for \eqref{eq:channel}.
+Write
+\[
+       Z=M-\alpha F_{12}-\beta F_{21}-kF_{13}-lF_{23}-rF_{32}.
+\]
+To belong to $\tV$ it is necessary and sufficient that
+\begin{align}
+ \begin{array}{lll}
+ M_{14}=\alpha+r,& M_{24}=\beta+r,& M_{34}=-\beta,\\
+ M_{41}=\beta+K,& M_{42}=\alpha+K,&
+ M_{43}=-\alpha+k+2l,\quad M_{44}=\alpha+\beta,
+ \end{array}&\label{eq:rows}\\
+                 M_{12}=\alpha+\ii k,\qquad M_{21}=\beta+\ii l .&
+                                                       \label{eq:off}
+\end{align}
+Membership in $\tU$ requires in addition
+\begin{equation}\label{eq:sym}
+ \begin{aligned}
+ M_{13}+\alpha-\ii k+r&=M_{31}+\beta+l,\\
+ M_{23}-2\ii l+r&=M_{32}+l.
+ \end{aligned}
+\end{equation}
+These conditions say that the fourth row and column of $Z$ and
+its $12,21$ entries vanish, with the two indicated symmetries for
+$\tU$. Thus the equations for $AB^\pt$ and the first two groups
+for $A\ol B^\pt$ hold with errors $O(\delta)$, using the forms of the
+matrix under test. Local rescalings bounded above and away from zero
+preserve the estimates.
+
+\smallskip\noindent\textbf{Exact zeros.}
+Suppose first that $\delta=0$ and both fourth coordinates are nonzero.
+Normalize them to one. From \eqref{eq:rows}, with $\alpha=t$,
+\[
+ A=(t+r,1-t+r,t-1,1),\qquad
+ B=(1-t+K,t+K,-t+k+2l,1).
+\]
+The conjugated test preserves $t$ as read from $A_1-A_2$ and conjugates
+it as read from $B_2-B_1$, so $t$ is real. Its other forms are
+$r,\ol k,\ol l$ for the respective coefficients. Writing $r=R+\ii\rho$
+with $R,\rho$ real, \eqref{eq:off} and the conjugate of the second
+test give
+\begin{equation}\label{eq:kr}
+ \begin{aligned}
+ k&=\rho B_2,\qquad l=\rho B_1,\qquad K=\rho(1+2K),\\
+ (t+R)(t+K)&=t,\qquad
+ (1-t+R)(1-t+K)=1-t.
+ \end{aligned}
+\end{equation}
+Since $1-2\rho\ne0$, $K$ is real, hence so are $B,k,l$.
+Imaginary parts in \eqref{eq:sym} give $\rho(B_3+1)=k=2l$.
+If $\rho\ne0$ this requires $B_2=2B_1$. The case $t=1/2$
+would force $B_1=B_2=0$, contradicting the equation for $K$.
+Subtracting the last two equations in \eqref{eq:kr} yields
+$(2t-1)(R+K)=0$, so $R=-K$ and $K^2=t(t-1)$. Then
+$B_1B_2=K$ and $B_1+B_2=1+2K$ force $4B_1^2-3B_1+1=0$,
+impossible over the reals. Thus $\rho=K=k=l=0$.
+If $t=1/2$, \eqref{eq:kr} gives $R=1/2$ and the first equation of
+\eqref{eq:sym} would have sides $1/2$ and $1/4$. Hence
+$R=0$ and $t=0$ or $1$, giving $F_{21}$ or $F_{12}$.
+
+If one fourth coordinate vanishes, then $\alpha+\beta=0$ and
+\[
+          \alpha-\beta=(A_1-A_2)B_4=-A_4(B_1-B_2),
+\]
+so both coefficients vanish. For $A_4=0,B_4=1$,
+\eqref{eq:rows} gives $k=l=0$, $A=rq(0)$, and
+\eqref{eq:off}--\eqref{eq:sym} give $B_1=B_2=0,B_3=-1$.
+This is $F_{32}$. For $A_4=1,B_4=0$ we have $r=0$ and
+$B=kq(1)+lq(2)$. Here $K=k+l\ne0$ since otherwise
+\eqref{eq:off} forces $k=l=0$. Rescale $B$ to have $K=1$.
+Then $A_1=\ii k,\ A_2=\ii l$ and \eqref{eq:sym} reduces to
+$\ii kl=A_3+l=-\ii kl$. Thus $kl=0$, giving $F_{13}$ or $F_{23}$.
+Finally if $A_4=B_4=0$ all five coefficients vanish.
+The product is symmetric with zero $12,21$ entries. Its factors
+are proportional to a common direction $(z_1,z_2,z_3,0)$ with
+$z_1z_2=0$, exactly as required in (ii).
+
+\smallskip\noindent\textbf{Stability.}
+It suffices to prove the bounds along sequences approaching each
+of these zeros. Indeed, if the ratio of the smaller defect to $\delta$
+were unbounded, the boundedness of both defects would force
+$\delta\to0$ along a subsequence. A further subsequence would
+converge to one of the zeros. All the normalizations used below are
+bounded above and away from zero on the corresponding subsequences.
+
+\smallskip\noindent\emph{Near $F_{12},F_{21}$.}
+Normalize both fourth coordinates to one. The two tests give
+$\im t=O(\delta)$ by \eqref{eq:rows}, so we can take its real part
+at this cost. Equations \eqref{eq:kr} now hold to $O(\delta)$.
+As $\rho\to0$, $1-2\rho$ stays away from zero, implying the
+imaginary parts of $K,k,l,B$ are $O(\delta)$. The imaginary parts
+in \eqref{eq:sym} give $\rho(B_2-2B_1)=O(\delta)$. The parenthesis
+tends to $1$ or $-2$, so $\rho,K,k,l=O(\delta)$. Subtracting the
+last two equations of \eqref{eq:kr} gives $R=O(\delta)$ because
+$2t-1$ stays away from zero. Hence $t(t-1)=O(\delta)$, proving
+the required bounds on the factors.
+
+\smallskip\noindent\emph{Near $F_{13},F_{23}$.}
+Set $A_4=1$ and rescale $B$ to make $K=1$. By \eqref{eq:rows},
+\[
+               (A_1-A_2)B_4=-(B_1-B_2)+O(\delta).
+\]
+Comparing with the conjugate of the second test gives $B_4=O(\delta)$
+since the imaginary part of $A_1-A_2$ tends to $1$ or $-1$.
+Equations \eqref{eq:rows}--\eqref{eq:off} now give
+$\alpha,\beta,r=O(\delta)$ and
+\[
+ B=(1,1,k+2l,0)+O(\delta),\qquad
+          (A_1,A_2)=(\ii k,\ii l)+O(\delta).
+\]
+Equation \eqref{eq:sym} implies $\ii kl=A_3+l+O(\delta)
+=-\ii kl+O(\delta)$. Since $kl=O(\delta)$ and $k+l=1$, the
+factors have the asserted precision.
+
+\smallskip\noindent\emph{Near $F_{32}$.}
+Set $B_4=1$ and rescale $A$ to make $r=1$. Write $h=A_4$.
+If $h=O(\delta)$ fails, pass to a subsequence with
+$\delta=o(|h|)$. In this paragraph use $\simeq$ for equality
+up to $o(|h|)$. As $B_1,B_2\to0$ and $B_3\to-1$,
+\eqref{eq:rows} gives
+\[
+ \alpha\simeq\beta\simeq h/2,\qquad K\simeq-h/2,\qquad
+ k+2l\simeq-h/2,\qquad k\simeq-h/2,\qquad l\simeq0 .
+\]
+The same holds in the second test since the limit of $B$ is real.
+As $A_1,A_2\to1$, \eqref{eq:off} in the two tests gives
+\[
+     B_1\simeq\ol B_1\simeq h/2,\qquad
+     B_2\simeq\ol B_2\simeq(1-\ii)h/2 .
+\]
+This would require $\im h=o(|h|)$ and $\im((1-\ii)h)=o(|h|)$,
+which is impossible. Thus $A_4=O(\delta)$. All the coefficients
+except $r$ are $O(\delta)$ by \eqref{eq:rows}, with
+$A=q(0)+O(\delta)$. Finally \eqref{eq:off}--\eqref{eq:sym} give
+$B=p_2(0)+O(\delta)$.
+
+\smallskip\noindent\emph{Near the symmetric directions.}
+Normalize the same nonzero coordinate to one at both sites. Choose
+the first if nonzero at the limit, then the second if nonzero,
+otherwise the third. Denote the common normalized limit by $z$.
+Suppose along a subsequence that $m=M_D>0$ with $\delta=o(m)$.
+The five coefficients are $O(m)$ by \eqref{eq:rows}, and
+$A_i-B_i=O(m)$ for $i=1,2,3$ by the minors involving the
+normalized coordinate in \eqref{eq:MD}. Write $\simeq$ for
+equality up to $o(m)$ for the remainder of this proof.
+
+If $z_1=1$ or $z_2=1$, write $\sigma=z_1-z_2=\pm1$ and $h=B_4$.
+Comparing the first two rows and columns in both tests gives
+\[
+      A_4\simeq-h\simeq-\ol h,\qquad
+          \alpha\simeq\sigma h/2,\qquad\beta\simeq-\sigma h/2.
+\]
+If $h=o(m)$ all coefficients are $o(m)$, hence so are all terms
+of \eqref{eq:MD} by \eqref{eq:off}--\eqref{eq:sym}, a contradiction.
+We can thus take $|h|/m$ bounded away from zero. The equation
+$A_3B_4\simeq-\beta$ forces $z_3=\sigma/2$. The limit is now real.
+In both tests \eqref{eq:rows} gives
+\[
+                 K\simeq-h/2,\qquad k+2l\simeq0,\qquad
+                 k\simeq-h,\qquad l\simeq h/2.
+\]
+For $z_1=1$ we have $A_1=1$, so
+$B_2\simeq\ol B_2\simeq\alpha+\ii k$ by \eqref{eq:off}.
+For $z_2=1$ we get $B_1\simeq\ol B_1\simeq\beta+\ii l$.
+Both contradict $h\simeq\ol h$ and the lower bound on $|h|/m$.
+
+It remains to consider $z_1=z_2=0$, so $A_3=B_3=1$.
+Every product of a fourth coordinate and one of the first two
+is $o(m)$. Hence \eqref{eq:rows} gives
+\[
+ \alpha\simeq\beta\simeq r\simeq K\simeq0,\qquad
+       B_4\simeq0,\qquad l\simeq A_4,\qquad k\simeq-A_4.
+\]
+On the other hand
+\[
+ A_1B_2-A_2B_1=(A_1-B_1)B_2-(A_2-B_2)B_1=o(m)
+\]
+since $B_1,B_2\to0$. Subtraction in \eqref{eq:off} now gives
+$-2\ii A_4\simeq0$. Again all five coefficients are $o(m)$
+and \eqref{eq:off}--\eqref{eq:sym} give the contradiction $m=o(m)$.
+This last step controls mixed products even when the individual
+amplitudes would be too large.
+\end{proof}
+
+\subsection{From the two tests to terminal effects}
+Choose a valid alternative in Lemma~\ref{lem:rigid} by taking the
+smaller defect, with a fixed tie rule. In (i) assign type zero.
+The real-frame triples of the input effects are within $O(\delta)$
+of nonnegative triples supported on the indicated pair of indices,
+by the input bras of the $F$ terms. All coordinate maps of the
+effects are Lipschitz on our compact domain, and $31$ is absent.
+
+In (ii), when $\delta$ is small the two vectors of first three
+coordinates are proportional to within $O(\delta)$ with the ratio
+bounded above and away from zero. Use the minors containing the
+largest of the first three coordinates of $A$. Thus the two mixed
+products in \eqref{eq:MD} imply $|A_1A_2|+|B_1B_2|=O(\delta)$.
+The real-frame triples differ by $O(\delta)$ from
+\[
+          (|A_1|^2,|A_2|^2,|A_3|^2),\qquad
+          (|B_1|^2,|B_2|^2,|B_3|^2).
+\]
+Indeed the mixed term in output row zero contains the product
+of the first two amplitudes, and each correction in output row
+one contains the fourth amplitude. Assign type 1 if $|A_1|\ge|A_2|$,
+type 2 otherwise. We may set the unselected one of the first two
+coordinates of both triples to zero at cost $O(\delta)$, since
+the smaller squared modulus at $A$ is at most $|A_1A_2|$.
+For the selected index $i$ we have
+$\big||A_iB_3|^2-|A_3B_i|^2\big|=O(\delta)$.
+All bounds on the triples extend to larger $\delta$ by compactness.
+
+Finally the linear form $\ell(M)=Z_{23}=M_{23}-2\ii l+r$
+annihilates the five auxiliary directions and equals
+$A_2B_3+O(\delta)$ in (ii). Testing the target on this form gives
+$v$. Consequently
+\[
+ \E|\ell(AB^\pt)|^2=v+O(\eps),\qquad
+             \E_2|A_2B_3|^2=v+O(\sqrt\eps)
+\]
+by \eqref{eq:deltas} and the bound on the second squared modulus
+in type 1. This proves \eqref{eq:amount}--\eqref{eq:errors}
+before correction and gives $O(\sqrt\eps)$ expected negative parts.
+Lemma~\ref{lem:correct} preserves the estimates at this order,
+completing the proof of Proposition~\ref{prop:data}.

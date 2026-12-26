@@ -1,0 +1,189 @@
+\section{Excluding asymptotic saturation}\label{sec:strict}
+The equality conditions in the angular estimates identify two
+possible sets of normalized successes. We show that reaching either
+set with positive limiting mass requires a nonvanishing loss in
+conditional Jensen's inequality. All derivatives and norms below
+refer to real coordinates, including the two coordinates of each
+complex number.
+
+\subsection{A probability law on the normalized cones}
+After the fixed combinations, exchanges and rotations let
+$x=(x_1,x_2,x_3)$ with
+\[
+ x_i=(r_i,f_i,w_i)\in K,\qquad
+ K=\{(r,f,w):-1\le r\le1,\ |f\pm w|\le1\pm r\}.
+\]
+This is a compact convex section with $l=1$. Give a child of the
+active cone with reference probability $\pi_j$ and mass $l_j$
+probability $\pi_j l_j/l_{\rm par}$, where the denominator is the
+active parent's mass. Add a terminal child whose two masses are
+the deficits between the parent's masses and the reference means
+of the two child masses, and whose two cross entries vanish.
+Its probability is its own half-sum of masses divided by $l_{\rm par}$.
+Omit zero weights. The two deficits are nonnegative by separate
+concavity of the masses, and the two cross entries have zero deficit
+by linearity. These statements persist under componentwise
+combination. Thus the mean of the normalized children is the parent.
+Integrals work in place of sums.
+
+Under this auxiliary law $x$ is a martingale starting at zero, with
+one active cone at a time. Pad terminal paths by constant states.
+Each ordinary leaf has density $\prod_i l_i$ relative to the reference
+law. Its physical reward in the new law is $b=h/\prod_i l_i$ on a
+counted success and zero otherwise, including the added children.
+Zero mass precludes a positive counted success. In particular
+$\E b=p$ and $2b\le G\le1$.
+
+Let $\mathcal H_i(x;\xi)$ be the negative quadratic coefficient of
+$12F$ for a move in block $i$ along $\xi$ as in \eqref{eq:squares}.
+It is nonnegative and depends only on the passive blocks for fixed
+$\xi$. For the active increments $\Delta_t$ we have exactly
+\begin{align}
+ \E\sum_t\mathcal H_{i_t}(x_t;\Delta_t)&=12(1-\E F_{\rm end}),
+ \label{eq:loss}\\
+ \E\sum_t\norm{\Delta_t}^2&=\E\norm{x_{\rm end}}^2\le9.
+ \label{eq:variation}
+\end{align}
+Use quadratic dependence on the active block for the first identity
+and orthogonality of martingale differences for the second. These
+estimates are uniform over all finite depths.
+
+\subsection{Two possible sets of limiting successes}
+Suppose there is a sequence of pairs and protocols with
+$p_n\to1/(2H)$. The separable bound forces every limit of $\delta_n$
+to be at least $\pi/2-2z$. Pass to a subsequence with convergent
+centered angles, using the three-cone reduction even if the
+threshold is approached from below. Choose the signs as above,
+passing to a fixed sign case. The limiting angles satisfy the
+inequalities of Section~\ref{sec:complementary}.
+
+In the one-negative case the strict product estimate gives
+$F\ge(H+\eta)G$ on the limiting patterns for some $\eta>0$. For
+nonnegative angles with $U>0$ we likewise have $V\ge(H+\eta)G$.
+Use the tests of the limit, expressed in the centered coordinates.
+They are valid on the whole cone, so can be applied to every tree.
+The normalized evaluations on successes converge uniformly as
+functions of the $r_i$ and the three unit phases of product $-1$,
+by continuity on a compact set. The resulting absolute error is
+$o(1)$ also in expectation in the auxiliary law. The initial value
+one would then imply $1\ge 2(H+\eta)p_n-o(1)$, a contradiction.
+
+Only $\theta_1=\theta_2=\theta_3=z$ remains. Use the limiting
+mixture $V$. Equality in $V\ge HG$ for $G>0$ requires $r_i=0$ for
+every $i$. Indeed, the loss with coefficient $3q^2-2q^3>0$ in
+\eqref{eq:Fangular} used $3G^2\le E$, and equality for positive
+$d_i$ forces all $d_i=1$. By the same uniform convergence,
+$\E V_{\rm end}\to1$. The two terms of this fixed mixture have
+expectations at most one and $1-\alpha>0$. Thus
+\begin{equation}\label{eq:zeroloss}
+ \E\sum_t\mathcal H_{i_t}(x_t;\Delta_t)\longrightarrow0 .
+\end{equation}
+
+Pass to a weak limit of the joint terminal law of $x,b$, the
+success indicator and the pattern label on the compact space.
+On the limiting marked successes the pattern relations hold by
+continuity. We have $V\ge 2Hb$ almost surely with equality in
+expectation and $\E b=1/(2H)$. Where $b>0$ this requires equality
+in $V\ge HG\ge2Hb$. Hence the limiting law of $x$ has mass at least
+$1/H$ on the union of the two sets
+\[
+ \mathcal S_{c',s'}=
+ \{(0,c'u_i,\mathrm i s'u_i)_{i=1}^3: |u_i|=1,\ \prod_i u_i=-1\},
+ \qquad (c',s')\in\{(c,s),(s,c)\}.
+\]
+
+\subsection{Directions of zero curvature}
+Fix either pair, denoting it by $(c,s)$ for this subsection and the
+next. In particular $c,s>0$ and $c^2+s^2=1$. Write $\mathcal S$
+for its set. At $x\in\mathcal S$ rotate both passive phases to one
+and compensate in the active block to preserve the product. The
+polynomial is invariant under these phase rotations. For an active
+direction $(\rho,-\mathrm i\eta,\zeta)$ in the rotated coordinates,
+\eqref{eq:squares} becomes
+\[
+ |\rho+s^2\eta-c^2\zeta|^2+2s^2|\eta+\rho|^2+2c^2|\zeta-\rho|^2 .
+\]
+Thus in the original coordinates the real kernel is spanned by
+$v_i=(1,-\mathrm i u_i,-u_i)$. Define
+\begin{align*}
+ a_i&=f_i(1+\mathrm i r_i/c),\quad e_i=w_i+r_if_i/c,\quad
+ R=(r_1,r_2,r_3),\\
+ P(x)&=\big((|a_i|^2-c^2,\ e_i-\mathrm i(s/c)a_i)_{i=1}^3,\
+                  a_1a_2a_3+c^3\big).
+\end{align*}
+On $\mathcal S$, $P=0$ and $D_i P[v_i]=0$.
+
+We claim that in a neighborhood of $\mathcal S$ relative to $K^3$,
+\begin{equation}\label{eq:conecontrol}
+ \norm R\le L\norm{P(x)}
+\end{equation}
+for some finite $L$. Suppress the site index and put $d_0=\norm P$.
+The first components give
+\[
+ |f|^2=c^2+O(d_0+r^2),\qquad
+ w=\mathrm i(s/c)f-(1+s/c)rf/c+O(d_0).
+\]
+The constant and linear multiples of $f$ here are orthogonal as
+real vectors. Therefore $|f|^2+|w|^2=1+O(d_0+r^2)$ and
+$\Re(f\bar w)=-(c+s)r+O(d_0+r^2)$. Squaring both cone constraints
+gives $2|r-\Re(f\bar w)|\le1+r^2-|f|^2-|w|^2$.
+It follows that $(1+c+s)|r|\le C(d_0+r^2)$ with a uniform constant.
+Shrinking the neighborhood absorbs the quadratic term, proving
+\eqref{eq:conecontrol}.
+
+\subsection{A logarithmic bound for finite jumps}
+For sufficiently small $\lambda>0$ put
+\[
+ d(x)=\norm P^2+\lambda\norm R^2,\qquad g_e(x)=-\log(e+d(x)),
+ \qquad 0<e\le1 .
+\]
+The zero set of $d$ is exactly $\mathcal S$. We claim that constants
+$A,B$ independent of $e$ suffice for the bound
+\begin{equation}\label{eq:log}
+ D_i^2 g_e(x)[\xi,\xi]\le A\norm{\xi}^2+(B/e)\mathcal H_i(x;\xi)
+\end{equation}
+in any active direction. Consider unit directions first. At pairs
+$x\in\mathcal S$, $\xi$ in the active kernel,
+$|D_i r_i[\xi]|=1/\sqrt3$ and $D_iP[\xi]=0$. Near this compact
+set \eqref{eq:conecontrol} gives
+\[
+ \frac{|D_i d[\xi]|^2}{e+d}\le8\norm{D_iP[\xi]}^2+8\lambda^2 L^2.
+\]
+Also
+\[
+ D_i^2d[\xi,\xi]=2\norm{D_iP[\xi]}^2+
+ 2\la P,D_i^2P[\xi,\xi]\ra+2\lambda |D_i r_i[\xi]|^2 .
+\]
+Choose $8\lambda^2 L^2<\lambda/12$. On an open neighborhood of
+the kernel pairs we have $8\norm{D_iP[\xi]}^2<\lambda/12$ and
+$D_i^2d[\xi,\xi]>\lambda/3$. There
+\[
+ D_i^2g_e[\xi,\xi]=
+ \frac{|D_i d[\xi]|^2/(e+d)-D_i^2d[\xi,\xi]}{e+d}\le0 .
+\]
+Outside this neighborhood with $x$ sufficiently close to $\mathcal S$,
+$\mathcal H_i$ has a positive minimum by compactness. The Hessian of
+$g_e$ is bounded by a constant times $1/e$ since
+$|D_i d[\xi]|^2\le C d$ and $D_i^2d$ is bounded.
+Away from $\mathcal S$ the positive minimum of $d$ gives a bound
+independent of $e$. This proves \eqref{eq:log} by homogeneity.
+
+The whole segment of an active jump lies in $K^3$, with
+$\mathcal H_i(\cdot\,;\Delta_t)$ constant along it. Integrating
+\eqref{eq:log} with Taylor weight $1-t$ and conditioning removes
+the linear term. By \eqref{eq:variation},
+\[
+ \E g_e(x_{\rm end})\le g_e(0)+9A/2+
+            \frac{B}{2e}\E\sum_t\mathcal H_{i_t}(x_t;\Delta_t).
+\]
+Pass to the weak limit at fixed $e$ and use \eqref{eq:zeroloss}.
+The resulting upper bound is uniform in $e$ since $d(0)>0$.
+Positive limiting mass on $\mathcal S$ would force divergence as
+$e\downarrow0$, because $g_e=-\log e$ on $\mathcal S$ and
+$g_e\ge-\log(1+\max d)$ everywhere. This excludes both sets,
+contradicting the mass lower bound and proving Theorem~\ref{th:patterns}.
+
+The uniform gap applies to limits of probabilities with exact counted
+answers in each protocol, and by truncation to successes announced
+on finite prefixes. No passage from near-unit fidelity to exact
+prescribed patterns is used.

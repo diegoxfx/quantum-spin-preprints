@@ -1,0 +1,172 @@
+\section{Four families and a common boundary}\label{sec:targets}
+Throughout let
+\[
+ 0<u,v<1,\qquad y>v,\qquad d^A=(1,1,1),\quad d^B=(u,y,1),\quad
+ T=(u,v).
+\]
+Write $d=d^B$ when no superscript is present and $[w]=ww^\dagger$,
+without normalizing $w$. The two tensor factors always belong to two
+different laboratories, $A$ and $B$. For a channel we group output and
+input of each laboratory together, identifying a local operator $L$
+with $\sum_{jk}L_{jk}\ket{j}\ket{k}$.
+
+\subsection{Three answers and two qutrits}
+Use the orthonormal bases $1,2,3$ and write $ij=\ket{i}\ket{j}$. Set
+\begin{equation}\label{eq:three}
+ M_\pm=\frac12\left(\sum_{j=1}^3[jj]
+       +\sum_{i=1}^2 T_i[\,i3\ \pm d_i^{-1/2}\,3i\,]\right),\qquad
+ M_0=I-M_+-M_- .
+\end{equation}
+The sum of the two sign effects is diagonal, with entries one on $jj$,
+$T_i$ on $i3$, $T_i/d_i$ on $3i$, and zero on $12,21$. This proves
+positivity and completeness.
+
+There is also a channel. Put $q(1)=q(2)=0,\ q(3)=1$. The maps
+$D\ket j=\ket{q(j)}\bra j$ and $E\ket j=\ket{1-q(j)}\bra j$ embed
+the local labels isometrically into orthogonal spaces of vectorized
+operators. The Choi matrix is
+\begin{equation}\label{eq:smallchannel}
+ J_3=2(D\otimes D)M_+(D\otimes D)^\dagger
+              +(E\otimes E)M_0(E\otimes E)^\dagger .
+\end{equation}
+The only off-diagonal terms couple $i3$ to $3i$ and disappear on
+tracing out the outputs. The diagonal totals are one on every input.
+Thus this is a trace preserving completely positive map.
+
+\subsection{A real frame for each qubit}
+At either site, using its own weights, take $r_1,r_2$ to be the columns of
+\[
+       (\diag(d_1^{\rm site},d_2^{\rm site})
+                       +\mathbf 1\mathbf 1^\pt)^{-1/2},
+         \qquad \mathbf 1=(1,1)^\pt,\qquad r_3=r_1+r_2 .
+\]
+The $P_i=[r_i]$ form a basis of the real symmetric matrices and
+$\sum_i d_i^{\rm site}P_i=I$. Both facts follow by congruence using the
+invertible two-column matrix. In the next formula $ij$ stands for the
+vector $r_i^A\otimes r_j^B$. This list of nine vectors is redundant.
+
+\subsection{Seven answers and two qubits}
+Allow $\gamma_1+\gamma_2=1$ with $d_i\gamma_i\ge T_i^2$. For $i=1,2$
+and $\sigma=\pm1$, four of the effects, followed by the other three,
+are
+\begin{equation}\label{eq:seven}
+\begin{aligned}
+ N_{i,\sigma}
+  &=\tfrac12\big\{d_i[ii]+\gamma_i[33]
+      -\sigma T_i(\ket{ii}\bra{33}+\ket{33}\bra{ii})
+      +T_i[\,i3+\sigma\,3i\,]\big\},\\
+ N_{0,1}&=y[12]+u[21],\qquad
+ N_{0,2}=(1-u)[13]+(y-v)[32],\qquad N_{0,3}=(1-v)[23].
+\end{aligned}
+\end{equation}
+Here $\ket{ij}$ also means the frame vector $ij$.
+Positivity follows from the inequalities on $\gamma$ and the sum is
+$\sum_{ij}d_j[ij]=I$. We allow a choice of $\gamma$ when specifying
+the region in parameter space, and will fix it explicitly on the
+nonlinear boundary.
+
+\subsection{A channel from two qubits to two qubits}
+At each laboratory take the following ordered basis of operators
+\[
+ D_1=\ket0\bra{r_1},\quad D_2=\ket0\bra{r_2},\quad
+ D_3=\ket1\bra{r_3},\quad E=\ket1\bra{r_1}.
+\]
+In these coordinates put
+\[
+ p_1(z)=(z,0,0,1),\qquad p_2(z)=(0,z,-1,1),\qquad q(z)=(1,1,z,0).
+\]
+These operators have input bras $\bra{r_1},\bra{r_2},\bra{r_3}$,
+respectively. The three output vectors are $(z,1)^\pt,(z,-1)^\pt$
+and $(1,z)^\pt$. Using juxtaposition for the product between laboratories,
+define
+\[
+\begin{array}{lll}
+ F_{12}=p_1(1)p_2(1), & F_{21}=p_2(1)p_1(1),
+                       & F_{32}=q(0)p_2(0),\\
+ F_{13}=p_1(\ii)q(1), & F_{23}=p_2(\ii)q(2).&
+\end{array}
+\]
+The following Choi matrix has no extra output flag.
+\begin{equation}\label{eq:channel}
+\begin{aligned}
+ J_2={}&\sum_{j=1}^3 d_j[D_jD_j]
+       +\sum_{i=1}^2T_i[D_iD_3+D_3D_i]\\
+      &+\tfrac y4[F_{12}]+\tfrac u4[F_{21}]
+       +\tfrac{1-u}4[F_{13}]+\tfrac{1-v}{10}[F_{23}]
+       +(y-v)[F_{32}].
+\end{aligned}
+\end{equation}
+For the five $F$ terms the denominators are the squared norms of their
+product output vectors. The coherences in the first line vanish under
+the output trace and the remaining weights give
+$\sum_{ij}d_jP_i^A\otimes P_j^B=I$. All vectors in the definition are
+interpreted in the physical Hilbert space before taking outer products.
+
+\subsection{The threshold}
+Write $a=(1-u)/u$ and $\Gamma(s)=(1-\et^{-2s})/2$.
+For $u+v\le1$ set $G(u,v)=v$. For $u+v>1$ define $G$ and the particular
+second weight $\gamma_2^*$ in \eqref{eq:seven} by the following table.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Case & Parameters & $G(u,v)$ & $\gamma_2^*$\\
+\midrule
+I & $s=-\log(1-v)\ge a,\quad c=s/a$
+    & $cs$ & $\Gamma(s)/c$\\[2pt]
+II & $0<s\le a,\quad k=u(1+s),\quad v=1-k\et^{-s}$
+    & $1+k(s-1)$ & $1-k+k\Gamma(s)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In case II the right side defining $v$ increases strictly on $s>0$ from
+$1-u$ to $1-\et^{-a}$ at $s=a$. Thus the cases cover the indicated
+domain and agree where they meet. We call the points
+\begin{equation}\label{eq:contact}
+                 (u_s,v_s,y_s)=((1+s)^{-1},1-\et^{-s},s)
+                  \qquad (s>0)
+\end{equation}
+the contacts. In both cases $G(u,v)>v$. The weights $\gamma^*$ are
+admissible at $y=G(u,v)$. At a contact this follows from
+$(1-\et^{-s})^2<s\Gamma(s)$ by strict Cauchy--Schwarz on $[0,s]$ and
+from $s>\tanh s$ for $\gamma_1^*>u_s$. In I, increasing $c$ from 1 at fixed $s$ decreases $\gamma_2^*$
+and keeps $y\gamma_2^*$ fixed. The first constraint follows from
+$\Gamma(s)<s/(1+s)\le s/(1+a)$. In II the data
+$(u,v,y,\gamma_2^*)$ interpolate with weights $k,1-k$ between the
+contact and $(0,1,1,1)$, preserving both positive two-by-two blocks.
+
+\begin{theorem}\label{th:boundary}
+Each of \eqref{eq:three}, \eqref{eq:smallchannel} and \eqref{eq:channel}
+belongs to $\Lc$ exactly for $y\ge G(u,v)$, and to either $\Ld$ or
+$\Lf$ exactly for $y>G(u,v)$. The same equivalences hold for the
+\emph{existence} of an admissible $\gamma$ in \eqref{eq:seven}.
+At every fixed $u+v>1,\ y=G(u,v)$, \eqref{eq:order} and
+\eqref{eq:tail} hold, taking $\gamma=\gamma^*$ for \eqref{eq:seven}.
+The lower bounds hold uniformly over all admissible $\gamma$, including
+choices depending on the depth. At these parameters no such choice
+belongs to $\Ld$.
+\end{theorem}
+
+This theorem implies Theorem~\ref{th:first}. The constants may
+depend on the fixed boundary point. In particular, the rate makes
+no uniform assertion as $s$ tends to zero or infinity.
+
+\begin{cor}\label{cor:log}
+For each signature in Theorem~\ref{th:first}, no class between $\Lf$
+and $\Lc$, inclusive, is semialgebraic.
+\end{cor}
+\begin{proof}
+The channel and effect formulas are semialgebraic in $u,v,y$ and,
+where used, $\gamma$, taking real and imaginary parts. This includes the
+positive inverse square root on positive matrices. If the class were
+semialgebraic, so would be its preimage and the projection eliminating
+$\gamma$, by real quantifier elimination. Restrict to $u=1/2$,
+$3/4<v<1$ and $y>v$. The relative boundary is
+$y=[-\log(1-v)]^2$, regardless of which boundary points are included.
+This graph cannot be semialgebraic. A nonempty semialgebraic graph
+with empty interior lies in the zero set of a nonzero polynomial, as
+seen by expanding its sign conditions. Substitution of
+$v=1-\et^{-s},y=s^2$ would give a nontrivial finite sum of polynomials
+in $s^2$ times $\et^{-js}$ vanishing for all sufficiently large $s$.
+Divide out the slowest exponential to get a nonzero polynomial tending
+to zero.
+\end{proof}

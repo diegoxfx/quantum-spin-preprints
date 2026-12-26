@@ -1,0 +1,213 @@
+\section{How much a single turn can accomplish}\label{sec:depth}
+Keep $u+v>1$ and $y=G(u,v)$ for this section. Put $z=(p,l,q)$,
+and number the blocks $p$ and $(l,q)$ by 1 and 2. The following
+lemma is the source of the exponent in the lower bound.
+
+\begin{lemma}\label{lem:test}
+There is a continuous nonnegative function $B$ with compact support in
+the open orthant and $B(z_0)>0$. For each small $\tau>0$ and block
+$i=1,2$ there is a continuous $B_{i,\tau}$, supported in a fixed
+compact subset of the open orthant, with
+\begin{equation}\label{eq:test}
+ \norm{B_{i,\tau}-B}_\infty\le 2\tau,\qquad
+ B_{i,\tau}-C\tau^{-2} H_K\ \text{convex in block }i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first build a test near $z_*$, then extend its positive set to
+$z_0$. In a neighborhood of $z_*$ write $K_i=-\nabla_i^2 H_K$.
+In \eqref{eq:X} the dependence on $p$ is affine. Differentiation in
+the other block, with $j=p\et^{-s}/l^2$, gives
+\[
+ (H_K)_{qq}=-\frac{p\et^{-3s}}{l^4(1+s)},\qquad
+ \det K_2=\frac{p\et^{-3s}}{l^4(1+s)}(1-j),\qquad
+ F=\log j+s(1-1/j).
+\]
+In \eqref{eq:Y}, with $w=l\et^{s/2}/\sqrt p$, one obtains
+\[
+ K_1=\frac{\et^{-s}(1-w)(sw+1)}{p w(s+1)},\qquad
+ F=(s-1)(1-w)-2\log w,\qquad
+ (H_K)_{qq}=-\frac{\et^{-3s/2}}{(1+s)\sqrt p\,l}.
+\]
+The null direction of $K_2$ here is $(l,q-p)$, since the function
+is affine on the ray of fixed $s$ from $(0,p)$ in that block and is
+concave. The partial Hessians meet continuously. At the interface
+$j=w=1$, the second-block null direction for \eqref{eq:X} is also
+$(l,q-p)$ by differentiation, and the $qq$ entries agree.
+Consequently, in a small ball about $z_*$
+\begin{equation}\label{eq:strict}
+ K_1\succeq c_0 F I\ \text{if }F\ge0,\qquad
+ K_2\succeq c_0(-F)I\ \text{if }F\le0
+\end{equation}
+for $c_0>0$. Indeed $1-w$ and $1-j$ vanish to first order in the
+corresponding signed distances measured by $F$. At $z_*$,
+$F_p=(1+s)/p$ and $\nabla_2F\cdot(l,q-p)=-(1+s)$.
+Thus $K_i+\nabla_i F\nabla_i F^\pt$ is positive definite there
+for both blocks.
+
+\paragraph{A test at the interface.}
+Choose large $L,M>0$ and shrink the ball $U$ so that, on $U$,
+for $i=1,2$ and all $|b|\le1$,
+\begin{equation}\label{eq:convexlocal}
+ -2I+2L\nabla_i F\nabla_i F^\pt+(2L F-b)\nabla_i^2 F+M K_i\succeq0 .
+\end{equation}
+One may first take $2L=M$ large at $z_*$, then use continuity.
+Require $|F|\le1/(4L)$ on $U$. Choose $\rho$ smaller than half
+its radius. Use
+\[
+ B(z)=(\rho^2-\norm{z-z_*}^2+L F(z)^2-|F(z)|)_+
+\]
+on $U$ and zero elsewhere. It is zero on a collar of the boundary
+of $U$. To handle a turn of type $i$, replace $|F|$ by
+$g_{i,\tau}(F)$ in this formula. For a smooth probability density
+$\phi$ supported in $[1,2]$ set
+\[
+ g_{1,\tau}(r)=\int |r-\tau x|\phi(x)\,dx,\qquad
+ g_{2,\tau}(r)=g_{1,\tau}(-r).
+\]
+The change is at most $2\tau$ and the functions still vanish on a
+fixed collar. The derivative of $g$ has absolute value at most one.
+Its second derivative is nonnegative, bounded by $C_0/\tau$ and
+supported where the corresponding $K_i$ dominates $c_0\tau I$
+by \eqref{eq:strict}. In the Hessian before taking the positive part,
+\eqref{eq:convexlocal} with $b=g'$ leaves only
+$-g''\nabla_i F\nabla_i F^\pt$ to absorb. The extra
+$(C/\tau^2-M)K_i$ suffices. Taking the maximum with
+$-C H_K/\tau^2$ preserves convexity in that block. Outside $U$
+the latter expression applies. Local convexity on each segment
+therefore gives \eqref{eq:test}. If $z_0=z_*$ the proof is complete.
+
+\paragraph{Extending along the segment in case I.}
+Take a smaller ball $V$ about $z_*$ on which all the tests just
+constructed are at least $b_0>0$ for small $\tau$. Choose $p_h<c$
+close to $c$ such that $(p_h,l_0,y)$ lies in $V$, and $p_b<1$
+close to 1. The segment $p_b\le p\le p_h$ at $(l,q)=(l_0,y)$
+is strictly in \eqref{eq:X}, with $K_2$ positive definite.
+For $p<p_h$ take the maximum of each test with
+\[
+                B'=\eta(p-p_b-A[(l-l_0)^2+(q-y)^2])_+ .
+\]
+For large $A$ the nonzero part stays in a small compact neighborhood
+of this segment and near the final section it lies in $V$. Then take
+$\eta>0$ small enough that $B'\le b_0/2$. The maxima agree with the
+old tests on a collar at $p_h$, so we leave the tests unchanged for
+$p\ge p_h$. The added expression is convex in $p$. Its other block
+has bounded negative curvature before taking the positive part,
+absorbed by $CK_2/\tau^2$ on the compact neighborhood.
+
+\paragraph{Extending along the segment in case II.}
+Let $m=(s-1)\et^{s/2}$. The segment lies on $p=1,\ q=p+ml$.
+Choose $l_b$ slightly below $l_0$ and $l_h$ just below $\et^{-s/2}$
+so that the final section on the segment lies in $V$. The truncated
+segment stays strictly in \eqref{eq:Y}, with $K_1>0$ and $K_2$ of
+rank one. For $0<l<l_h$ take the maximum of each test with
+\[
+        B'=\eta\left((l-l_b)_+^2-
+           A[(p-1)^2+((q-p)/l-m)^2]\right)_+ .
+\]
+As before choose $A$ large and then $\eta>0$ small. The first block
+is controlled by $K_1$. For $l>l_b$, before the outer positive
+part the second derivative on the null vector $(l,q-p)$ is
+$2\eta l^2$, since the quotient is constant along that ray.
+It is uniformly positive up to $l_b$ from above on the compact
+neighborhood. In the transverse direction $K_2$ is uniformly
+positive. A Schur complement therefore proves convexity after
+subtracting $C H_K/\tau^2$ for sufficiently large $C$. At $l_b$
+the added test is bounded between zero and $\eta(l-l_b)_+^2$,
+so its derivative across that section is zero. It pastes to zero
+without a downward jump in derivative. The collar at $l_h$ works
+as before. In both extensions the same maximum is used for all
+tests, preserving the uniform error and giving $B(z_0)>0$.
+\end{proof}
+
+\subsection{Cost and duration}
+Write $\cB=RS B(p,l,q)$, extended by zero when $RS=0$. By compact
+interior support and \eqref{eq:price},
+\[
+               0\le\cB\le C\min(RS,PY,RY).
+\]
+In particular $\E\cB_{\rm end}\le C\sqrt\eps$ by
+\eqref{eq:errors}. Initially $\cB_0=B(z_0)>0$. Applying the perspective
+of \eqref{eq:test} in the active block, and using that $XY$ and $RS$
+are martingales, gives the conditional inequality
+\begin{equation}\label{eq:step}
+  \cB\le \E_{\rm now}\cB'+4\tau RS+
+       C\tau^{-2}\big(\Psi-\E_{\rm now}\Psi'\big).
+\end{equation}
+Here a prime denotes the next step. The term $4\tau RS$ pays for the
+two replacements of $B$ by the test for the current speaker.
+
+Sum to depth $m$ of the refined tree. Since $RS$ has mean one, the
+cost up to this cut is at most $\mathcal D$ from \eqref{eq:gap}.
+Branches still active at the cut contribute to the bounded test at
+most a constant times their probability. Allowing for the two
+refinement turns yields
+\begin{equation}\label{eq:sum}
+ B(z_0)\le C\sqrt\eps+C\Prob_{\mathrm{mix}}(N>m-2)
+                    +4\tau m+C\tau^{-2}\sqrt\eps .
+\end{equation}
+Take $\tau=c_1/m$ with $c_1>0$ sufficiently small. If $N\le n$, use
+$m=n+2$ to obtain $\eps\ge c_2(n+2)^{-4}$. For almost sure
+termination, take $m=\lfloor c_3\eps^{-1/4}\rfloor$ for a small fixed
+$c_3>0$. This gives \eqref{eq:tail}, and hence the lower bound on
+the expected duration. The same lower bound applies to the largest
+expected duration over inputs.
+
+\subsection{Why a single linked tree cannot attain the boundary}
+The tail bound already excludes almost surely finite stopping. We
+now address a limit of one linked sequence, which need not stop.
+Choose a realization of the first instrument and of each link,
+retaining the fine history. At each stage continue according only to
+the original instrument label, ignoring any further coarse graining
+used for comparison. The pairs of normalized input effects on this
+one tree are bounded martingales and converge almost surely.
+
+At comparison stages use pairs of positive local Choi matrices
+normalized to trace equal to the respective input dimension for a
+channel, or pairs of normalized local effects with the comparison
+label for a POVM. These describe the CP maps or effects conditioned
+on the fine history, including any local output processing. Tracing
+out unused local memory at comparison leaves the input effect
+unchanged. There is no need to append terminal refinements to the
+tree. These objects lie in a fixed compact space, so take a weakly
+convergent subsequence of their laws. The limit law decomposes the
+target Choi matrix or each target effect. The corresponding input
+effects have the distribution of the almost sure martingale limits,
+by continuity.
+
+For \eqref{eq:seven} the limiting product effects are already rank one.
+Their ranges lie in the support of the corresponding label by positivity.
+On a sign label this is a subspace of the symmetric subspace after the
+local congruence of Section~\ref{sec:local}. It contains no subspace
+$x\otimes V$ or $V\otimes x$ with $x\ne0$ and $\dim V>1$.
+The other labels have at most the two independent matched product
+directions described earlier. For \eqref{eq:three} the same assertion
+holds for the sign labels, after multiplying the second vector's
+coordinates by $(\sqrt u,\sqrt y,\pm1)$ to obtain a symmetric
+subspace. For its label 0 the estimate $RY=0$ follows from absence
+of $31$, whatever the ranks.
+
+For \eqref{eq:channel} every product of vectors in the two local
+Choi ranges satisfies $\delta=0$ in Appendix~\ref{app:rigidity}
+after the change of basis. Indeed we can refine within the ranges,
+and both support tests vanish in expectation. Equivalently the
+range of the pair is in $\tU$, and its partially conjugated range
+is in $\tV$, by positivity. In the exact classification each nonzero
+local ray permits just one partner. The five auxiliary rays on either
+side are distinct and outside the two symmetric families. Thus both
+local ranks are one. For \eqref{eq:smallchannel} the product of ranges
+lies entirely in $DD$ or entirely in $EE$, by absence of the crossed
+sectors. In $DD$ symmetry after rescaling again forces rank one.
+In $EE$ absence of $31$ suffices.
+
+Thus the zero-error terminal tests apply to the limit law. In
+particular the original uncorrected coordinates there are nonnegative.
+They are already nonnegative at every finite prefix by conditional
+expectation, so no martingale correction is needed. The bounded
+supermartingale $\Psi$ has initial value $v$ and final expectation
+at least $v$. Equality of expectations holds at every step.
+Taking expectations in \eqref{eq:step} and letting $\tau$ tend to
+zero at any fixed step, we see that the expectation of $\cB$ cannot
+decrease. This contradicts its strictly positive initial value and
+zero limiting expectation, by bounded convergence. The argument
+excludes $\Ld$ on the entire nonlinear boundary.

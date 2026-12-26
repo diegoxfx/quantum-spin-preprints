@@ -1,0 +1,115 @@
+\section{A translation that can be iterated}\label{sec:translation}
+Keep the original trace-one coordinates as the underlying space. At each stage $X,Y$ now denote separate linear transforms of those coordinates, without renormalization.
+Set
+\[
+ d=\Tr X_{\fr}-\Tr X_{\wk},\qquad e=\Tr Y_{\wk}-\Tr Y_{\fr}.
+\]
+In a simultaneous eigenbasis by type let $X_i,Y_i$ be the paired eigenvalues.
+The \emph{coordinate bounds} say that each entry of each matrix is at most the sum of the two entries of the other type in the same matrix. These conditions are basis independent. In particular $X_i\ge d$ for $i$ of type $\fr$ and $Y_j\ge e$ for $j$ of type $\wk$.
+
+Our induction uses compact $T\subset K$ with the exit property and the following hypotheses.
+\begin{enumerate}
+\item On $K$ the current matrices are nonzero, positive semidefinite, commuting, block diagonal by type and balanced.
+\item $T$ contains every point where either matrix is singular. At such points the restriction to the range of the product is admissible.
+\item Any remaining points of $T$, called exceptional, have $d,e<0$ and obey the coordinate bounds.
+\end{enumerate}
+The initial sets of Lemma~\ref{lem:exit} satisfy these hypotheses, by Lemma~\ref{lem:firstboundary}.
+
+\subsection{Restriction to the coordinate bounds}
+Every point of $K\setminus T$ satisfies the bounds. For instance apply \eqref{eq:positive} to a law on $T$ with
+\[
+ M=X_{\fr}-(\Tr X_{\wk})I,\qquad N=Y_{\fr}.
+\]
+On a terminal, entries where both matrices are positive obey the bound by admissibility on the common support or the exceptional assumption. Entries with a zero give no positive contribution. At the source $Y_{\fr}$ is positive definite, forcing the desired upper bound. Interchange types or sides for the others.
+
+Intersect $K,T$ with the closed set of coordinate bounds. This removes only terminals and preserves the exit property. Indeed an eligible open set is open in the old $K$, since the nonterminal part did not change, and its closure is unchanged. At an exit one current matrix is inherited from this closure. It is positive definite and satisfies the bounds. If the other matrix is singular its support equals the common support, so admissibility gives its bounds as well. If both are positive definite use the interior or exceptional bounds. Thus the exit law remains in the restricted set. We continue to use $K,T$ for these restricted sets.
+
+\subsection{A threshold at the boundary}\label{sec:threshold}
+Throughout the restricted $K$,
+\begin{align}
+ (d-X_j)_+(Y_j-e)_+&=0 &&(j=3,4),\label{eq:weak}\\
+ (e-Y_i)_+(X_i-d)_+&=0 &&(i=1,2).\label{eq:strong}
+\end{align}
+To see this it suffices to verify the assertions on $T$, since Lemma~\ref{lem:positive} applies to the sum over indices in each line. For \eqref{eq:weak} use $M=dI-X_{\wk}$ and $N=Y_{\wk}-eI$. Interchanging sides and types together gives the second test.
+
+Exceptional terminals satisfy the assertions immediately. At a discard the coordinate bounds and disjointness force each matrix to have exactly one positive entry of each type, with equal values, so $d=e=0$. For two common directions write, after relabeling,
+\[
+ X=(a,b,a,c),\quad Y=(s,u,s,v),\qquad bu=cv=0,\quad a,s>0.
+\]
+Then $d=b-c\le a,\ e=v-u\le s$. At index 4, $d>c$ forces $b>0$, hence $u=0$ and $Y_4=e$. This proves \eqref{eq:weak}, and the symmetry gives \eqref{eq:strong}.
+For triples, rescale each matrix by a positive number and permute within types. The full list up to simultaneous interchange of sides and types is
+\begin{equation}\label{eq:triples}
+\begin{array}{c|c|cc}
+ X&Y&d&e\\ \hline
+ (1,1,1,0)&(a,b,a+b,v)&1&v\\
+ (a,b,a+b,0)&(1,1,1,v)&0&v-1\\
+ (0,a+b,a,b)&(v,1,1,1)&0&1-v\\
+ (0,1,1,1)&(v,a+b,a,b)&-1&-v
+\end{array}
+\qquad a,b>0,\quad v\ge0 .
+\end{equation}
+In the first row $X_3=d,\ Y_4=e$ and $X_1=X_2=d$. In the second $v\le2$ by the coordinate bounds, so $e\le1$. In the third $e\le1$ and $X_1=d=0$. In the fourth $d,e\le0$. This proves both tests.
+
+\subsection{Translating and controlling the new boundary}
+Set
+\begin{equation}\label{eq:shift}
+                  X'=X-dI_4,\qquad Y'=Y-eI_4.
+\end{equation}
+These separate linear transformations are invertible because $d,e$ do not change. Commutation and the type blocks persist. In the balance difference the additional terms are $-ed+de=0$.
+In the first type $X'_i\ge0$, and in the second $Y'_j\ge0$. By \eqref{eq:weak}--\eqref{eq:strong}, whenever one translated entry is negative the opposite one is zero. Hence $X'Y'\succeq0$ throughout $K$, and the restrictions of both matrices to $S'=\ran(X'Y')$ are positive definite.
+
+\begin{lemma}\label{lem:oldterm}
+At points of $T$ the translated restriction to $S'$ is admissible if $\dim S'\le3$. If $\dim S'=4$ the translated point satisfies the exceptional condition.
+\end{lemma}
+\begin{proof}
+At old exceptional points positive constants are added, preserving the coordinate bounds. At discards both shifts vanish.
+In the two-direction case above the translated entries are
+\[
+ (a-b+c,c,a-b+c,2c-b),\qquad(s-v+u,2u-v,s-v+u,u).
+\]
+The two products outside the pair both equal $2cu$. If $cu>0$ then $b=v=0$ and $d,e<0$, giving an exceptional point. Otherwise the new common support is the original pair or empty.
+
+In the first row of \eqref{eq:triples} the translated product vanishes. In the second the three relevant entries of $Y'$ are $2-v$, leaving a triple or empty support. In the third the relevant entries of $Y'$ are $v$, with the same alternatives. In the last row $v>0$ gives an exceptional point. For $v=0$ the restriction is $(2,2,2)$ opposite $(a+b,a,b)$ on indices 2,3,4. The symmetry accounts for all remaining cases.
+\end{proof}
+
+\begin{lemma}\label{lem:newboundary}
+At every point of $K$ with $\dim S'\le3$, the restriction of $X',Y'$ to $S'$ is admissible.
+\end{lemma}
+\begin{proof}
+For a fixed subspace $S$ split by type set
+\[
+ K_S=\{z\in K:\ran(X'(z)Y'(z))\subset S\}.
+\]
+This set is compact. A Jensen law in $K$ from $K_S$ stays in $K_S$, since
+$\Tr(P_{S^\perp}X'Y')$ is nonnegative with mean zero by separate affinity.
+
+The sets $K_S,T\cap K_S$ inherit the exit property, including the point that shares a matrix in the closure \emph{inside} $K_S$. To see this, extend an eligible relatively open $V$ of $K_S$ to an open subset of $K$ as in Lemma~\ref{lem:exit}. Intersect the extension with shrinking neighborhoods of the relative closure of $V$ disjoint from $T$. The exit laws concentrate on $K_S\setminus V$. In a weak limit every support point is approximated by points of the earlier supports. Their witnesses sharing a matrix have subsequential limits in the relative closure of $V$. This proves the assertion.
+
+Induct on $\dim S'$. Dimension zero is immediate. Old terminals are covered by Lemma~\ref{lem:oldterm}. For a remaining point $z$, let $S=S'(z)$ of dimension two or three. Use an exit in $K_S$ from
+\[
+ V_\delta=\{v\in K_S:\dist(v,T)>\delta,\quad
+                    (X'(v)Y'(v))|_S\succ\delta I_S\}
+\]
+for sufficiently small $\delta>0$. On its closure the translated product has range exactly $S$. Both translated matrices preserve $S$ there and are positive definite on it.
+Each exit point retains one such matrix. If it retains $X'$, then $X'S=S$ and $Y'S=Y'X'S\subseteq S$, so both restrictions preserve $S$. The same holds for a retained $Y'$. Since the product is positive and the matrices commute, both restrictions are positive semidefinite. No sign on $S^\perp$ is needed.
+
+In a weak limit as $\delta\downarrow0$ these restrictions still preserve $S$, are positive semidefinite and commute. The limit law is supported on $T$ and points where the product on $S$ has lost rank. At each such destination the restriction to the range of the product is admissible by Lemma~\ref{lem:oldterm} or induction. Compression to $S$ is linear and respects the types. Lemma~\ref{lem:small} applied to the compressed translated images proves the assertion at $z$.
+\end{proof}
+
+\subsection{Iteration and the integer}\label{sec:integer}
+Put
+\[
+ K'=K\cap\{X',Y'\succeq0\},\qquad
+ T'=K'\cap\big(T\cup\{X'\text{ or }Y'\text{ singular}\}\big).
+\]
+All three induction hypotheses hold by the two lemmas and invertibility of \eqref{eq:shift}.
+An eligible open set of $K'$ is open in $K$ because the translated matrices are positive definite on its closure. The closure is unchanged and misses $T$. At an exit the retained translated matrix is positive definite, so the other is positive semidefinite by commutation and positivity of the product. The exit law remains in $K'$. This proves the exit property and allows repetition.
+
+Suppose (i) of Theorem~\ref{thm:tree} holds. Its root belongs to the initial $K$.
+For this computation only, rescale the two root matrices so that $d=e=1$.
+The bounds are homogeneous in each matrix and each translation is linear.
+Writing $N=t/(1-t)$, the smaller entries are $N/2$ and the larger ones $(N+1)/2$.
+If $N$ is nonintegral, perform $\lfloor N/2\rfloor$ translations. Both matrices remain positive definite, and the signs $d=e=1$ rule out exceptional points, so the root survives every restriction.
+The smaller entries are now $r=(N-2\lfloor N/2\rfloor)/2$, the larger $r+1/2$, with $0<r<1$ and $r\ne1/2$. For $r<1/2$ the bound $Y_j\ge e$ fails on the second type.
+For $r>1/2$ one has $X_j<d$ and $Y_j>e$ there, contradicting \eqref{eq:weak}.
+This proves (i) implies (iii). Section~\ref{sec:construction} proves (iii) implies (ii), and (ii) implies (i) directly.

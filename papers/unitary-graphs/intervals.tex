@@ -1,0 +1,125 @@
+\section{Finite verification for real triangular inputs}\label{sec:intervals}
+This section describes the reduction to linear inequalities with
+interval coefficients. The complete list of tested directions and
+the subdivision algorithm are in \texttt{check\_triangular.cpp}.
+The check uses a floating-point search only to propose multipliers.
+Every accepted exclusion is an integer inequality.
+
+\subsection{Linear relaxation on a box}
+Eliminate $q$ by the definition of $e$ and $H_2$ by
+\eqref{eq:momentrelations}. Use the thirteen nonnegative variables
+\[
+ a_0,a_1,a_2,\ \widetilde b_0,\widetilde b_1,\widetilde b_2,\
+ \nu_0,\nu_1,\nu_2,\ c,e,\ J_0,J_1,
+ \qquad J_k=H_k+a_k+1+\widetilde b_i/2
+\]
+with $(i,j,k)$ cyclic. They have respective upper bounds
+$10,10,10,4,4,4,10,10,10,1,2,24,24$. Indeed
+$|H_k|\le a_k+1+\widetilde b_i/2$ by \eqref{eq:Hbounds}, and
+$A+\tfrac12 B\le12$ alone would give 26 for $J_k$. For the stated
+bound of 24 use $(A+B+1)^2\le2A(B+6)$, which implies
+$A^2+B^2+2B+1\le10A$. In particular
+$A\le5+\sqrt{25-(B+1)^2}$ and
+$A+1+B/2\le 11/2+5\sqrt5/2<12$.
+The code also uses the corresponding lower bound on $H_2$.
+
+All square-root bounds $Z\le\sqrt{XY}$ with $X,Y\ge0$ may be
+relaxed to $h^2 X+Y-2h Z\ge0$ for any finite selection of positive
+dyadic $h$. Apply these tests to \eqref{eq:momentbounds},
+$(2q+c)^2\le2A(B+6)$, \eqref{eq:Hbounds}, \eqref{eq:Qbounds} and
+the second line of \eqref{eq:covbound}. For terms with a reciprocal
+$y_j$ or $y_k$ clear that denominator first. The first line of
+\eqref{eq:covbound} is used at dyadic values of $\theta$. In its
+last term use upper bounds on $m,\lambda_k$ in the coefficient,
+then an upper bound for $G_i/\nu_i$ if that coefficient is
+nonnegative and a lower bound otherwise. Here the quotient denotes
+$r_i(2y_i+\lambda_i)$ also at $\nu_i=0$. In \eqref{eq:projections}
+use upper bounds for the $\lambda$ terms in the factors
+$1-\lambda/2$. It suffices to keep necessary conditions. Every
+resulting row is affine in the thirteen variables.
+
+\subsection{Compact coordinates and interval arithmetic}
+By cyclic relabelling make $y_0$ largest. Keep both orders of the
+other two, denoting the median and smallest indices by $m',s'$.
+Use $Y\in[1/8,4]$ and $0<u,p'\le1$ with
+\[
+ (y_0,y_{m'},y_{s'})=(v,vu,vup'),\quad V_0=1+u+up',
+ \quad v=Y/V_0,\quad L=1+p'+up'.
+\]
+Then
+\[
+ S=v^2uL,\quad D_*=v^3u^2p',\quad t=vup'/L,\quad
+ \sigma=p' V_0/L^2\le1/3,\qquad
+ (w_0,w_{m'},w_{s'})=(up',p',1)/L .
+\]
+The bound on $\sigma$ follows from $S^2\ge3YD_*$. At fixed $Y$,
+$S,D_*,t,\sigma$ are nondecreasing in $u,p'$ on the unit square.
+After removing nonnegative factors the derivative signs are those
+in the following table:
+\[
+\begin{array}{c|cc}
+ &u&p'\\\hline
+ S&1+p'-(1+p'^2)u&1+u^2-(1+u)up'\\
+ D_*&2-u-up'&1+u-2up'\\
+ t&1-u^2p'&1-up'^2\\
+ \sigma&1+p'^2-up'(1+p')&1+u-p'(1+u^2)
+\end{array}
+\]
+Thus endpoint evaluation in the appropriate directions suffices,
+also for each $y_i,w_i$ by the displayed formulas. The expressions
+for $r_i,h_i,\phi_{jk}$ are evaluated after cancellation. For
+example $r_0=p'/[L(1+p')]$ and $h_0=y_{s'}/(1+p')$.
+The closed boxes may include $u=0$ or $p'=0$ in these continuous
+extensions.
+
+The checker uses denominator $2^{25}$, outward rounding and signed
+128-bit products. It requires a compiler supporting \texttt{%
+\_\_int128} and arithmetic right shifts of negative signed integers.
+It bounds $m$ from \eqref{eq:qbounds} and the interval
+\[
+ \max\{1/10,(Y+S+D_*)/4\}\le m\le1 .
+\]
+Infeasible intervals and boxes with $Y+S+D_*>4$ are excluded
+immediately. For each remaining box take a common upper bound
+$\Lambda$ on the three $\lambda_i$, using the individual caps
+following \eqref{eq:projections}. If the single relaxation does
+not close, split the range of $\max_i\lambda_i$ at
+$5/32,1/4,3/8$ up to the common upper bound. In each band above
+the first, try every possible site attaining at least the lower
+threshold, imposing that lower bound at the selected site. Failure
+to certify any required case causes subdivision of the parameter
+box, with both children tested and their common face included.
+
+\subsection{An exact test of each proposed certificate}
+Write each row as $a_0+\sum_j a_j x_j\ge0$ in this paragraph,
+with $0\le x_j\le U_j$. The program takes the upper endpoint of
+each coefficient, which only weakens the constraint. A simplex
+calculation suggests nonnegative integer weights. Let $v$ be the
+sum of the upper rows multiplied by these weights, still in integer
+units. The function \texttt{dual()} accepts only when
+\[
+                         v_0+\sum_{j:v_j>0}v_j U_j<0 .
+\]
+No feasible point could satisfy this combined inequality.
+There are at most fourteen weights below $2^{55}$, coefficient
+magnitudes at most $2^{59}$ and $\sum U_j=123$. Hence
+$14\cdot2^{55+59}(1+123)<2^{127}$ bounds the accumulator.
+Limits on nodes, depth or heuristic pivots do not certify any boxes.
+
+The reference run covered 31 closed slabs of length $1/8$ from
+$1/8$ to 4 in each of the two orders. It used 82436 box evaluations,
+1699 immediate exclusions and 288579 accepted integer certificates,
+with maximum depth 15 and no unresolved boxes. Counts may depend
+on the proposal heuristic. The executable returns failure if any
+part of the cover is unresolved. This excludes \eqref{eq:deficit}
+under the triangular hypotheses and proves
+Theorem~\ref{th:contact}\,\ref{it:real}.
+
+\paragraph{Scope.}
+The contact argument permits arbitrary subsequent separable
+completions wherever the corresponding estimate applies. It gives
+no bound of this form at all other contacts. In particular the
+complex non-diagonal region at larger $H$ is not covered in
+general. Even complete coverage for unitary graphs would leave the
+question of how to control successful effects with other local
+filters in the original four-site conversion.

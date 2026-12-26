@@ -73,91 +73,163 @@ isometric frame. Inserting a Pauli at the active input contracts the
 cyclic matrix $(A^\circ)^\dagger M m_f^\dagger N'\ol{B_0}/\sqrt P$
 against that Pauli, while $c$ is its trace. Its determinant has
 modulus $|\det m_e\det m_f\det M\det N'|/P$. The Pauli identity
-in Section 3 gives the factor four. Hence
-\[
- D(b)\ge -2b^2 r S+\tfrac14(1-r^2)H .
-\]
-In fact the preceding estimate gives twice the positive term shown.
-Start the auxiliary version of Lemma~\ref{lem:weighted} at this
-visit with the next level of the same partition. Its initial weight
-is at most $1-r^2$. The same telescoping as in \eqref{eq:stop}
-bounds the conditional terminal mean of $D(b)$ below by
-$-2b^2 r S$ plus the conditional answer contribution
-$\mathcal P_{\rm v}(R_*,z)/16$. The factor is $(1/4)/4$.
-This uses the full terminal budget once for each tested level,
-with the corresponding nonnegative multiplier below.
-On answers without a visit its terminal value is
-$1/8+(2b^2+4b+7/8)z^2$ up to an error vanishing in weighted mean.
-Indeed $z\to\rho$ by \eqref{eq:rank}, including the convention
-$\rho=1$ at zero-weight answers with positive matching weight.
-Use the terminal convergence of \eqref{eq:success} on all answers,
-so the error is uniform over the visit tests. On failures without a
-visit use $D(b)\ge-2b^2$. Consequently, for nonnegative multipliers
-$t,e$ and
-\[
- X=e/(2b^2),\qquad 0\le f(r)\le(1-r)/r,\qquad
- c_0=X/8,\qquad c_2=X(2b^2+4b+7/8),
-\]
-we have the following estimate, with the last error kept explicit:
-\begin{align}
- &\E_s[t(r-z)+e(r-2z+z^2);\ans\cap X_r]\nonumber\\
- &\quad+\E_s[f(r)(c_0+c_2z^2);\ans\setminus X_r]\nonumber\\
- &\quad+\E_s[f(r)X\mathcal P_{\rm v}(R_*,z)/16\,;\,\ans\cap X_r]\nonumber\\
- &\quad\le(1-r)(t+e)\Pr_s(\fail)+f(r)X B_0(b)
-      +f(r)e\,\Pr_s(\fail\setminus X_r)+o(1).
- \label{eq:level}
-\end{align}
-To see this, add \eqref{eq:sv1}, \eqref{eq:sv2} with multipliers
-$t,e$ to the terminal upper estimate for $D(b)$ from
-\eqref{eq:budget} with multiplier $fX$. The visit term
-$-f e r S$ is covered by $(1-r)e S$.
+in Section 3 gives the factor four.
 
+\subsection{A transverse cost at the first visit}
+Write $D(b_e,b_f)$ for \eqref{eq:D} with separate slopes in the two
+$U_i(b_i)$, and $D(b)=D(b,b)$. Lemma~\ref{lem:step} with $a=0$,
+\eqref{eq:costv} and the auxiliary recovery bound still hold when the
+two slopes are fixed at the start of a subtree. Only the active
+slope enters the drift, since $X_f=\Re(r_f^\top z_f)$ is a martingale
+and $t_f$ stays fixed during the step.
+
+Suppose $r=\rho_e\ge S=\rho_f$. Put $k_i=\sqrt{1-\rho_i^2}$,
+$p_i=\norm{z_{i,\perp}}_i^2$, $M_0=\max_i|a_i|$, $x_c=\Re c$.
+We claim
+\begin{equation}\label{eq:interference}
+ D(0)\ge M_0^2+\alpha_r|M_0^2-x_c^2|+\tfrac14(1-r^2)H,
+ \qquad \alpha_r=\min\left\{\tfrac12,\frac{1+r^2}{4k_e}\right\}.
+\end{equation}
+In longitudinal and transverse coordinates
+$S_i=(W_i^{1/2})^\top W_i^{1/2}=\diag(1,k_i,k_i)$.
+The complex orthogonal map $O_i=S_i^{1/2}W_i^{-1/2}$ preserves
+this splitting. For $Y_0=O_e Z O_f^\top$,
+\[
+ Y_0Y_0^\top=\chi I+(O_e z_e)(O_e z_e)^\top,\qquad
+ Y_0^\top Y_0=\chi I+(O_f z_f)(O_f z_f)^\top .
+\]
+Hence $\norm{Y_0}_F^2\ge|c|^2+2|\chi|$ as in \eqref{eq:point}.
+On the two transverse rows alone the squared norm is at least the
+modulus of the trace of their bilinear Gram matrix, which is at least
+$2|\chi|-k_e p_e$ since $\norm{(O_e z_e)_\perp}^2=k_e p_e$.
+Use the analogous estimate for columns. Expanding
+$V=\norm{S_e^{-1/2}Y_0 S_f^{-1/2}}_F^2$ and dropping the product of
+the two extra nonnegative weights gives
+\[
+ V-|c|^2\ge 2(1/k_e+1/k_f-1)|\chi|-\sum_i(1-k_i)p_i .
+\]
+Take the edge $i$ attaining $M_0$, with other edge $j$. As in the
+proof of \eqref{eq:point}, charge $y_i^2/2$ and $y_j^2/2$ for the
+phase. Using $|\Re(z_{i,\perp}^\top z_{i,\perp})|\le k_i p_i$,
+the two edge terms now give at least
+$M_0^2-q_0/2+(3-k_i)p_i/4$ and $q_0/2+3(1-k_j)p_j/4$.
+After adding the estimate for $(V-|c|^2)/4$, at least $p_i/2$
+is left in addition to $M_0^2$ and the term in $|\chi|$.
+By the determinant estimate $|\chi|\ge k_e k_f H$, so paying
+$k_e^2H/4$ leaves a coefficient of $|\chi|$ at least
+\[
+ (2/k_e+2/k_f-2-k_e/k_f)/4\ge(2/k_e-k_e)/4 .
+\]
+Finally $|M_0^2-x_c^2|\le |(a_i+\mathrm i y_i)^2-c^2|
+\le p_i+|\chi|$ by factoring the difference of squares.
+This proves \eqref{eq:interference}.
+
+\subsection{Choosing a slope from the observed sign}
+In this subsection and the visit integrals let $b'=.70$, independently
+of $b=p/L$. At a first visit to $r\in[r_0,1)$, $r_0=.44$, take $e$
+to be the edge reaching $r$, and set
+\begin{align*}
+ u&=(r-r_0)/(1-r_0),\quad v_r=1-(1-u)^3,\quad
+ \kappa=.087+.021[1-(1-u)^2],\quad k=r\kappa,\\
+ \sigma&=\begin{cases}1& x_c\ge0,\\-1& x_c<0,\end{cases}\qquad
+ B=b'(r+S)+\sigma kr,\quad J=b'-k,\qquad Q_0=J-\kappa .
+\end{align*}
+The certificate checks $Q_0>0$ and $(1+\alpha_r)Q_0^2\ge J^2$.
+For the second branch of the minimum, square the comparison
+$(1+r^2)Q_0^2\ge4k_e(J^2-Q_0^2)$. Since $B\ge rJ>k$, we get
+$(B-k)^2\ge B^2/(1+\alpha_r)$. Thus
+\begin{align}
+ D(b'+\sigma k,b')+2\sigma kx_c
+ &\ge (b'+\sigma k)^2r^2+b'^2S^2-(B-k)^2
+             +(1-r^2)H/4 .\label{eq:tilted}
+\end{align}
+Indeed the variable part of the lower bound is
+$M_0^2+\alpha_r|M_0^2-x_c^2|-2BM_0+2k|x_c|$.
+It is concave on $0\le|x_c|\le M_0$ and increasing thereafter.
+At the two endpoints, minimization over $M_0$ gives
+$-B^2/(1+\alpha_r)$ and $-(B-k)^2$.
+
+Use the fixed slopes of \eqref{eq:tilted} from the visit onward.
+Write $\E_\tau$ for the conditional expectation under the matching
+law at the visit and $A=\E_\tau[(1-z^2)\evt_\ans/2]$, with
+expressions restricted to answers where necessary. We have
+\[
+ \E_\tau X_{e,{\rm end}}=x_c+A+o_{L^1}(1),\qquad
+ \E_\tau t_{e,{\rm end}}=1-2A+o_{L^1}(1).
+\]
+For the first identity subtract $\Re c_{\rm end}$ before conditioning.
+The difference has limiting value $(1-z^2)/2$ on answers and zero
+on failures by Section~\ref{sec:ends} and the terminal calculation.
+The weighted absolute error vanishes also at $P=0$ by the bound in
+$\sqrt{PP'}$. The second identity follows from the terminal
+imbalances. Conditional expectation contracts the absolute error,
+uniformly in the visit and refinement. If the visited edge depends
+on the history, bound the error by the sum for both fixed labels.
+
+At the visit the next auxiliary weight is at most $1-r^2$. The last
+term of \eqref{eq:tilted} therefore pays the initial weight in
+Lemma~\ref{lem:weighted}. Telescope as in \eqref{eq:stop}, giving the
+conditional recovery $\E_\tau[\evt_\ans\mathcal P_{\rm v}(R_*,z)/16]$.
+To return to $D(b')$ at termination add
+$2\sigma k X_{e,{\rm end}}-(2\sigma b'k+k^2)t_{e,{\rm end}}$.
+Besides recovery we obtain the lower bound, up to the stated error,
+\begin{equation}\label{eq:bothsigns}
+ -2b'^2rS+2\sigma k\big[(1+2b'+\sigma k)A
+   -b'(1-\sigma r)(1-\sigma S)-\sigma k(1-\sigma r)\big] .
+\end{equation}
+The negative branch minus the positive branch is
+$4k[b'(1+rS)-kr-(1+2b')A]$.
+The certificate checks
+$2(b'-kr)\ge(1+2b')(1-r)(1+.32v_r)$.
+Since $\E_\tau[(1-z)\evt_\ans]\le1-r$, we may always use the
+positive branch of \eqref{eq:bothsigns} after subtracting
+\[
+ 2k(1+2b')\E_\tau[(1-z)(z-.32v_r)_+\evt_\ans].
+\]
 
 \subsection{Integrating the visit inequalities}
-In this subsection use $b'=.685$ as the slope in \eqref{eq:level}
-and in the auxiliary budget $B_0(b')$. Put $u=(r-r_0)/(1-r_0)$.
-Let $T,E_0$ be the polynomials in $u$ with the following coefficients
-in increasing order:
+Let $T,E_0$ be the degree-nine polynomials in $u$ specified in
+\texttt{visits()} of \texttt{check\_bound.py} in ascending powers.
+Put $E=rE_0$, $w=(1-r)E_0/(2b'^2)$. Add \eqref{eq:sv1},
+\eqref{eq:sv2} and the terminal upper bound \eqref{eq:budget} for
+$D(b')$ with respective multipliers
+\[
+ T,\qquad E-2kb'w,\qquad w .
+\]
+All three are nonnegative by the certificate, using
+$b'\ge\kappa(1-r)$. The coefficient of $S$ in the sum cancels.
+On unvisited answers use \eqref{eq:success}, which gives terminal
+value $1/8+c_*z^2$ with $c_*=2b'^2+4b'+7/8$, up to a vanishing
+weighted error. On unvisited failures use $D(b')\ge-2b'^2$.
+On visited paths split the constant terms of \eqref{eq:bothsigns}
+between failures and answers. Define
 \begin{align*}
- T:\ &(.61728690,2.01237796,-38.02034637,478.61660884,-3158.15723747,\\
- &11882.55182277,-25856.23291583,31798.16879947,\\
- &-20436.30271218,5328.22605409),\\
- E_0:\ &(.00968692,-.92034224,30.77028101,-449.83614983,3372.35507765,\\
- &-13938.28784863,32536.89485463,-42175.93289153,\\
- &28235.45612053,-7604.75204077).
+ J_0(r)&=\int_{r_0}^r w(v)\,\dd v,\quad J_1=J_0(1),\quad I(r)=J_1-J_0(r),\\
+ S_*&=\int_{r_0}^1(1-r)(T+E+2k^2w)\,\dd r,\\
+ \mathcal B(r,z)&=w\big\{k[1+4b'z-(1+4b')z^2]+k^2(2r-1-z^2)\\
+ &\hspace{32mm}{}-2k(1+2b')(1-z)(z-.32v_r)_+\big\}.
 \end{align*}
-Both are nonnegative by the certificate. Use $t=T$, $e=E=rE_0$,
-$X=E/(2b'^2)$ and $f=f_{\rm v}=(1-r)/r$ in \eqref{eq:level}.
-Define
-\begin{align*}
- Z_j(r)&=\int_{r_0}^r v^j T(v)\,\dd v,\qquad
- Y_j(r)=\int_{r_0}^r v^j E(v)\,\dd v,\\
- J_0(r)&=\int_{r_0}^r f_{\rm v}(v)X(v)\,\dd v,\qquad
- J_1=J_0(1),\qquad I(r)=J_1-J_0(r),\\
- S_*&=Z_0(1)-Z_1(1)+Y_0(1)-Y_1(1),\qquad
- c_*=2b'^2+4b'+7/8 .
-\end{align*}
-Here the integral $J_0(r)$ replaces the earlier step notation. With
-the primitives evaluated at $r$, set
+The term $2k^2w(1-r)$ in $S_*$ accounts for the visited failure
+cost after the $2kb'w$ terms cancel. The visited answer integrand
+is $T(r-z)+E(r-2z+z^2)+\mathcal B(r,z)$, besides recovery.
+Consequently, writing the variable of integration as $v$, put
 \begin{equation}\label{eq:visdef}
 \begin{aligned}
- \mathcal V(r,z)={}& Z_1-zZ_0+Y_1-(2z-z^2)Y_0\\
- &+I(r)(1/8+c_* z^2)+J_0(r)\mathcal P_{\rm v}(r,z)/16 .
+ \mathcal V(r,z)={}& I(r)(1/8+c_*z^2)+J_0(r)\mathcal P_{\rm v}(r,z)/16\\
+ &+\int_{r_0}^r[T(v)(v-z)+E(v)(v-2z+z^2)+\mathcal B(v,z)]\,\dd v .
 \end{aligned}
 \end{equation}
-Summing \eqref{eq:level} over left endpoints with the interval lengths
-as weights gives, as the mesh tends to zero,
+Summing over left endpoints with interval lengths as weights gives
 \begin{equation}\label{eq:vis}
  \E_s[\mathcal V(R_*,z)\,;\,\ans]\le S_*Q+J_1 B_0(b')+o(1).
 \end{equation}
 Indeed a left endpoint is visited exactly when it is less than $R_*$.
-The extra recovery factor is bounded and independent of the level
-being integrated. All Riemann errors are uniform in $R_*,z$. On
-failures the lengths of unvisited intervals sum to at most
-$1-\max_i\rho_{i,{\rm end}}$, whose failure mean tends to zero by
-the rank-one convention and Section~\ref{sec:ends}. For each finite
-mesh the refined process uses the original terminal law. The terminal
-posterior is its designated predictand, so the errors from that law
-are independent of the mesh. One may send the mesh to zero along
-the sequence of regularized trees. No convergence of stopping times
-or running maxima is needed.
+The recovery factor is bounded and independent of the level integrated.
+All Riemann errors are uniform in $R_*,z$. On failures the lengths of
+unvisited intervals sum to at most $1-\max_i\rho_{i,{\rm end}}$,
+whose failure mean tends to zero by Section~\ref{sec:ends}.
+The remaining unvisited failure cost has bounded multipliers.
+For every finite mesh the terminal law is unchanged, and the
+terminal posterior is its designated predictand. Thus one may send
+the mesh to zero along the sequence of regularized trees. No
+convergence of stopping times or running maxima is required.

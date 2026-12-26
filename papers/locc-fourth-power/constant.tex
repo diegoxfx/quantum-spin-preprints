@@ -1,0 +1,112 @@
+\subsection{The leading loss within the construction}
+The construction admits a sharper comparison between choices of step
+lengths and amplitudes. This comparison fixes the two orders of
+elementary splits and concerns coherence at a contact.
+
+\begin{prop}\label{prop:coefficient}
+Let $V_s=\et^s-1-s^2/(1-\et^{-s})$. At the contact
+\eqref{eq:contact} the equal mesh with \eqref{eq:tune}, in either
+order or their mixture, satisfies
+\begin{equation}\label{eq:coefficient}
+        \lim_{m\to\infty}m^4(v_s-C_2)=\frac{s^6}{72V_s}.
+\end{equation}
+No smaller limit inferior is possible under the following changes.
+One may use any $m$ lengths $h_j$ adding to $s$ with
+$0<d/m\le h_j\le D/m$ for fixed $d,D$, either order at each step
+starting with the forward order, and any nonnegative $c_j$ subject
+to $B_2=v_s,\ b_m=s$. One may also mix such trees, with the two
+constraints imposed only on average. In the latter relaxation we
+compare the scalar moment problem, even if a mixture is infeasible
+as a physical tree.
+\end{prop}
+\begin{proof}
+Write $s_j=\sum_{i<j}h_i$ and replace $h,r_0$ at each step by
+$h_j,\et^{-h_j}$. The weights are
+$H_j=(1-\et^{-h_j})\et^{-(s-s_j-h_j)}$ and $K_j$ is still the
+product of the subsequent factors in construction order. These satisfy
+\eqref{eq:K}. The relative factor estimates preceding \eqref{eq:V}
+are uniform, since $s_j\ge dj/m$. Thus $K_j=\et^{s-s_j}+o(1)$
+uniformly and the same Riemann sums give $V=V_s+o(1)$.
+
+For $c_j=1$ the two recursions for the excess have multipliers whose
+products over any consecutive range are $1+O((\log m)/m)$.
+Taylor expansion of each increment gives
+\[
+            h_j^3/3+O\big(h_j^5+h_j^4/(s_j+h_j)\big).
+\]
+For the reversed steps use $s_j-\delta_+\ge s_j/2$ and the
+bounded ratio $h_j/s_j$. The error sums to $O(m^{-3}\log m)$,
+including the first step. Consequently
+\[
+       \Delta=\tfrac13\sum_j h_j^3+O(m^{-3}\log m)
+              \ \ge\ s^3/(3m^2)+O(m^{-3}\log m).
+\]
+For the equal mesh, Taylor expansion in \eqref{eq:fourth} gives
+$v_s-C_2=\Delta^2/(8V)+O(m^{-6})$, proving \eqref{eq:coefficient}.
+
+For the converse, include a mixing probability in the weight $H_j$
+and sum over all trees as well as over $j$, with integrals if needed.
+Use the resulting mean $\bar K$ and mean excess $\Delta$. The two
+constraints imply
+\[
+ \Delta=\sum H_j(K_j-\bar K)(1-c_j),\qquad
+             2(v_s-C_2)=\sum H_j(1-\sqrt{c_j})^2 .
+\]
+Along any subsequence with bounded scaled loss, $\sqrt{c_j}$ tends
+to one in the weighted $L^2$ norm. Since $K_j$ are uniformly bounded,
+\[
+ \Delta^2\le 2(v_s-C_2)\sum H_j(K_j-\bar K)^2(1+\sqrt{c_j})^2
+            =2(v_s-C_2)(4V_s+o(1)).
+\]
+This proves the limit inferior. The result does not compare all
+possible LOCC protocols or determine the leading coefficient of $d_n$.
+\end{proof}
+
+\subsection{Almost one turn per mesh step}\label{sec:pairing}
+There is a useful saving in the number of messages. Denote the
+forward order by $\mathrm F$ and the reversed order by $\mathrm R$.
+For even $m$ use the two words
+\[
+          (\mathrm F\mathrm R)^{m/2},\qquad
+          (\mathrm F\mathrm R)^{m/2-1}\mathrm F\mathrm F .
+\]
+On the continuing path, $\mathrm F\mathrm R$ in construction order is
+$BAAB$, and subsequent pairs also produce adjacent occurrences of $B$.
+The same coincidences hold in execution order. Successive instruments
+of the same laboratory can be composed into one, retaining the joint
+label. A path exiting early uses only a prefix followed by a bounded
+number of operations. Thus each word takes at most $m+O(1)$ turns.
+Both words have the same limit \eqref{eq:coefficient} on the equal
+mesh by the uniform estimates in Proposition~\ref{prop:coefficient}.
+We show that they also bracket the required weight of $33$.
+
+Write $g(t)=\Gamma(t)/t$ with $g(0)=1$, and $t=s_j+h$ for the
+midpoint of a consecutive pair. Set
+\[
+       q=\frac{t-\delta_+}{t-\delta_-},\qquad b=(1-r_0)^2/2 .
+\]
+Combining the two recurrences for $e_j$ gives
+\[
+ e_{j+2}=r_0^4 q\,e_j+b(1-r_0^2 q)
+      -r_0^2g(t)\frac{t(\delta_+-\delta_-)}{t-\delta_-}.
+\]
+As $t\ge h$, $1-q=O(h^3/t)=O(h^2)$ uniformly. The additive
+increment is $h^3(1-g(t)/3)+O(h^4)$ by Taylor expansion.
+All products of the $q$ factors are $1+o(1)$. A Riemann sum gives,
+for the first word,
+\[
+    \lim_{m\to\infty}\frac{e_m}{h^2}
+          =L_s=\frac12\int_0^s\et^{-2(s-t)}(1-g(t)/3)\,dt .
+\]
+In the last step of the second word the multiplier changes by
+$O_s(h^2)$ acting on $e_{m-1}=O_s(h^2)$. The additive increment
+changes from $h^2(1-g(s))/2+O_s(h^3)$ to its negative up to
+$O_s(h^3)$. Thus the second limit is $L_s-(1-g(s))<0$, since
+\[
+       0<L_s\le\Gamma(s)/2<1-g(s).
+\]
+The last inequality follows from $\Gamma(s)<s/(1+s)$ as above.
+For large even $m$ a mixture of these words therefore sets the
+desired mass exactly. This choice achieves \eqref{eq:coefficient}
+while asymptotically halving the message count of the uniform-order
+constructions. It uses a new protocol at each resolution.

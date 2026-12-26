@@ -1,0 +1,216 @@
+\section{An explicit loss at the separable equality cases}\label{sec:cubic}
+We quantify the last assertion of Theorem~\ref{th:sep}. The
+estimate uses a positive matrix with one extra row and column.
+It applies without a restriction on the order of local actions.
+
+\begin{prop}\label{prop:cubic}
+For every history satisfying all three conditions \textup{(a)--(c)} of Theorem~\ref{th:sep},
+put $h_0=1/\delta-1\in(0,1/2]$. For the conditional success
+probability, also in the limit of unit conditional fidelity,
+\begin{equation}\label{eq:cubic}
+ \frac{p_{\rm LOCC\,|\,history}}{p_{\rm SEP\,|\,history}}
+ \le 1-\frac{h_0^3(2-h_0)}{16-16h_0-3h_0^2+2h_0^3}.
+\end{equation}
+In particular, at $\delta=2/3$ in \eqref{eq:conditioned} the
+separable optimum is $8/29$ and the local supremum is at most
+$39/145$.
+\end{prop}
+
+\subsection{An auxiliary agreement problem}
+Use two pairs $(X,R),(Y,S)$ consisting of a positive semidefinite
+matrix of order two and a nonnegative scalar. In this section $X,Y$
+denote these matrices, independently of the link notation. Each step
+decomposes just one pair into positive summands, allowing integrals.
+A hit requires $R,S>0$ and
+$X/R=Y/S=tP$ for $t>0$ and a rank-one orthogonal projection $P$.
+Its matrix reward is $RS\,tP$. Other terminals have zero reward.
+Let $T$ be the sum of all matrix rewards in the current subtree.
+
+At the physical history use the rotated coordinates $0,1$ of
+Section~\ref{sec:separation}. At each prefix let $X,Y$ be the
+Grams of their images at $A,C$ divided by $2\delta$ and put
+$R=\norm{A'_2}^2$, $S=\norm{C'_2}^2$. The weight
+$w=\nu_B\nu_D$ can be absorbed into both entries of the first
+pair. Indeed a turn at either $B$ or $D$ splits this scalar weight,
+and the other two sites split the respective Grams and masses.
+Initially $R=S=w=1$ and
+\[
+ X=\frac1{2\delta}\begin{pmatrix}1&x\\x&1\end{pmatrix},\qquad
+ Y=\frac1{2\delta}\begin{pmatrix}1&y\\y&1\end{pmatrix}.
+\]
+Thus $0\prec X,Y\preceq I$, $\Tr X=\Tr Y=1+h_0$ and $\Tr(XY)=1$.
+
+Consider any positive exact success, before absorbing $w$.
+Project the first columns at $A,C$ off the respective second
+columns as in Section~\ref{sec:critical}. The $AC$ pair in
+\eqref{eq:pair} has a zero entry in the corner perpendicular to both
+second columns. Its two off-diagonal moduli agree by maximal
+entanglement, and $b=1$, so
+\[
+ a_*=\norm{A_1^\perp}^2/R=\norm{C_1^\perp}^2/S .
+\]
+Equation~\eqref{eq:leaf} gives $f_0=p+\ell a_1=r+s c_1$.
+The projections of the two coordinate images at either site have
+common ratio $z=\omega f_0/\sqrt{K_*}$, without any assumption on
+$|z|$. Their Grams give
+\[
+ X\succeq RtP,\qquad Y\succeq StP,\qquad
+ P=\frac1{1+|z|^2}\begin{pmatrix}1&z\\\bar z&|z|^2\end{pmatrix},
+ \quad t=\frac{a_*(1+|z|^2)}{2\delta}.
+\]
+The determinant identity in \eqref{eq:leaf}, with
+$|\det J|=\sqrt\delta|\det(D'|_V)|$ and
+$|\det P_A\det P_C|=a_*RS$, gives
+\[
+                8h/\lambda\le wRS\,a_*|z|/\delta\le wRS\,t .
+\]
+Here $|\det F|=t_0|f_0|$ and the determinant moduli at $B$ and
+on $V$ are bounded by the respective semitraces. Split off the
+positive differences in $X,Y$ in two auxiliary steps, assigning
+zero scalar to each difference. The surviving reward has trace
+$wRS\,t$ after absorption. This is an upper comparison and requires
+no physical implementation of the extra steps. At the root
+$\Tr T$ therefore dominates $8\sum h/\lambda$, the ratio in
+\eqref{eq:cubic} for exact successes.
+
+\subsection{A path to the boundary}
+At every prefix we have
+\begin{equation}\label{eq:agreeblock}
+ 0\preceq T\preceq SX,RY,\qquad
+ \begin{pmatrix}
+  Y^\top\otimes X &\operatorname{vec} T\\
+  (\operatorname{vec} T)^\dagger & RS
+ \end{pmatrix}\succeq0 ,
+\end{equation}
+where vectorization stacks columns. On hits use
+$P^\top\otimes P=(\operatorname{vec}P)(\operatorname{vec}P)^\dagger$,
+and on other leaves use $T=0$. Each condition is preserved by
+summing over a split of one pair, and by interpolating between
+parent and child while also interpolating $T$.
+
+Set $q=2h_0/(4-3h_0)\in(0,2/5]$ and, using fresh scalar letters
+for this estimate, put
+\begin{align*}
+ x&=1-qh_0,\quad y=x+q,\quad C=[2x+q(2x+q)]^{-1},\\
+ A&=Cx^2,\qquad d=Cq,\qquad B=d(x+q/2).
+\end{align*}
+Consider the separately linear expression
+\[
+ L=ARS+B(S\Tr X+R\Tr Y)+C\Tr(XY)-d\Tr(X\operatorname{adj}Y).
+\]
+Its root value $A+2B(1+h_0)+C-d(2h_0+h_0^2)$ equals the right
+side of \eqref{eq:cubic}.
+
+It suffices to prove $\Tr T\le L$ under \eqref{eq:agreeblock} on
+the boundary of $0\preceq X,Y\preceq2I$ in normalized coordinates
+$R=S=1$. Indeed a strict violation at the root has a strictly
+violating child by additivity. For integrals choose a child in
+the positive-measure violating set where the conditional identities
+hold. The segment to that child retains the violation and
+\eqref{eq:agreeblock}. Divide by the positive scalars along this
+path, replacing $T$ by $T/(RS)$. A scalar cannot reach zero on a
+violating path without leaving the bounded region. If the associated
+matrix stays nonzero its normalized top eigenvalue diverges, and
+if both vanish then $L=T=0$ at that endpoint. A hit is on the
+boundary or outside by its rank. A failure inside has $L\ge0$ by
+writing $X$ as a mixture of boundary matrices at fixed $Y$, using
+the boundary estimate with $T=0$. Thus a finite path from a
+violation would encounter a boundary violation. Truncation covers
+successes announced at finite times.
+
+\subsection{The two boundary faces}
+Diagonalize $X=\diag(a,b)$ and write $u,v$ for the diagonal of
+$Y$, $s,t$ for that of $T$ in the same basis. The $11,22$ compression
+of \eqref{eq:agreeblock} gives
+\begin{equation}\label{eq:agreeellipse}
+ 0\le s\le\min(a,u),\qquad 0\le t\le\min(b,v),\qquad
+                  s^2/(au)+t^2/(bv)\le1 ,
+\end{equation}
+with $0/0=0$. The test does not require commutation. By symmetry
+it suffices to consider $b=0$ and $a=2$.
+
+If $b=0$ we need
+$A+B(a+u+v)+Cau-dav\ge\min(a,u)$.
+Check $v=0,2$ by affinity. At fixed $a,v$ the difference is
+piecewise linear in $u$ with positive slope for $u\ge a$, so
+$u=0,a$ suffice. At $u=0$ the corners in $a,v$ work by $B\ge d$.
+At $u=a$ the two differences are $C(a-x)^2,C(a-y)^2$, using
+$2B+2Cx=1$ and $2B=C(y^2-x^2)$.
+
+Suppose $a=2$. For $2u+bv\ge4$, \eqref{eq:agreeellipse} gives
+$s+t\le\sqrt{2u+bv}$. Its derivative in $u$ is at most $1/2$,
+while that of $L$ is $B+2C-db\ge1/2$. Thus this range reduces to
+the join. For $2u+bv\le4$ use
+\[
+                 s+t\le u+\min(b,v,\sqrt{bv(1-u/2)}).
+\]
+Indeed $s+\sqrt{bv(1-s^2/(2u))}$ is increasing on $[0,u]$ in
+this range. The zero endpoints are immediate, and the bound equals
+two at the join since $bv/2\le\min(b,v)$.
+
+Write $\tau=1-u/2$, $c=2d$, $l=B-c\le0$,
+$K=A+4B+4C-2$ and $Q=2(1-B-2C)$. The difference to prove
+nonnegative becomes
+\begin{equation}\label{eq:agreeface}
+ K+Q\tau+l(b+v)+c\tau b+Cbv-\min(b,v,\sqrt{\tau bv}),\qquad bv\le4\tau .
+\end{equation}
+For a lower bound take $b\le v$, as only $c\tau b$ is asymmetric.
+If $b\le\tau v$ the minimum is $b$, and it suffices by affinity to
+test $b=0$ and $b=\tau v$. The first is the zero face already proved.
+If $\tau v\le b\le v$ with $\tau bv>0$, keep $bv$ fixed and
+increase $v$ until $b=\tau v$. This is possible by $bv\le4\tau$
+and cannot increase \eqref{eq:agreeface}, since $b+v$ increases,
+$b$ decreases and the minimum is unchanged. The zero cases again
+reduce to the zero face.
+
+Set $b=\tau v$ and $w=1-\tau$. Expression \eqref{eq:agreeface} is
+\[
+ C(1-w)(v-y)^2+w[D_0-(2c-B)(v-y)]+cw^2v,\qquad
+ D_0=(1-3c)y/2-Q .
+\]
+Here $D_0\ge0$ and $d\le B\le c$, as verified below.
+For $v\le y$ all terms are nonnegative. For $v>y$ put
+$r=2-B/c$. The last term covers the negative term when
+$w\ge r(1-y/2)$ since $1-y/v\le1-y/2$. Otherwise the sum of
+the two square terms is at least $2w(v-y)\sqrt{C(1-w)cv}$.
+It suffices that
+\[
+             r(1-y/2)+cr^2/(4Cy)\le1 .
+\]
+Using $r\le3/2$, $c/C=2q$ and $y\ge1+q/2$ bounds the left side by
+$3/4-3q/8+9q/[8(1+q/2)]$, increasing up to $39/40$ at $q=2/5$.
+
+For the signs just used,
+$1\le B/d=1+q(1/2-h_0)\le6/5$. With $N=4+10q-5q^3>0$ we have
+\[
+ C=\frac{2+3q}{N},\quad B+2C-c-\tfrac12=\frac{2-q-2q^2}{N},\quad
+ D_0=\frac{(2-5q)(4+10q+4q^2-5q^3-q^4)}{2(2+3q)N}.
+\]
+The latter two quantities are nonnegative on $[0,2/5]$.
+This proves the exact bound.
+
+\subsection{Passage to vanishing error}
+For clarity we give the finite-dimensional approximation step.
+Under the reference law refine announced outputs to two rows with
+corrections included, as in Section~\ref{sec:strict}. For any
+$\eps>0$, except on a set of vanishing reference probability, each
+announced terminal is within $\eps$ in effect operator norm at every
+site and in physical weight of an exact terminal, allowing zero
+output. Indeed the weight perpendicular to the target is continuous
+on a compact space and has mean tending to zero on announcements.
+Use a finite net of the zero set to make the selection measurable.
+
+Replace each normalized local effect $E$ throughout by
+$\widetilde E=(1-\eps)E+\eps I$, taking $0<\eps<1$.
+A split with reference probabilities $\pi_j$ can be realized by
+$\sqrt{\pi_j}\sqrt{\widetilde E_j}\widetilde E^{-1/2}$, starting
+at the identity. The same formula uses densities for general
+outcomes. If $K_*$ denotes a selected exact local map in this
+paragraph, then $\widetilde E\succeq(1-\eps)K_*^\dagger K_*$
+at the terminal. Apply the contraction
+$\sqrt{1-\eps}\,K_*\widetilde E^{-1/2}$ at each site and discard
+exceptions and filter failures. This realizes the selected products
+with weight factor $(1-\eps)^4$ under the original reference law.
+The loss vanishes by first passing along the sequence and then
+sending $\eps$ to zero. The exact bound allows these extra turns,
+which proves Proposition~\ref{prop:cubic}.

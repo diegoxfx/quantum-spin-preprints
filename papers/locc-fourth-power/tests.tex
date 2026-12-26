@@ -1,0 +1,48 @@
+\section{Reproducibility}\label{app:tests}
+All proofs are analytic. Three accompanying programs provide checks
+of the formulas and of the implementation details.
+
+\begin{itemize}
+\item \texttt{support.py} uses exact arithmetic in SymPy. It checks
+the coefficient extraction in Appendix~\ref{app:rigidity}, the two
+codimensions 6 and 4 and the real differential ranks in fixed
+projective charts at sixteen products. The ranks at the five
+auxiliary products, ten regular symmetric samples and their crossing
+are respectively 12, 10 and 8. The proof of stability at the crossing
+uses the mixed-product argument, beyond this rank computation.
+\item \texttt{protocol.py} propagates both triples at every leaf,
+checks all nine coefficient totals and performs the physical readouts.
+For five sets of parameters and five resolutions, both mixtures
+are tested against the full four matrix formulas using NumPy.
+Each entry of the calculated matrices is checked against the
+prediction with $v$ replaced by $C_2$ \emph{only in the coherences}.
+The program also checks positivity, normalization and trace preservation.
+\item \texttt{coefficient.py} independently computes the contact sums in
+reverse order with 60-digit decimal arithmetic for $s=1/2,1,2$.
+For example, at $s=1$, $m=4096$, the alternating word starting in
+the forward order gives $m^4(v_s-C_2)\simeq0.10189558$.
+\end{itemize}
+
+Here are rounded errors for the paired construction of
+Section~\ref{sec:pairing} at the point in Theorem~\ref{th:first}.
+The column $p$ is the mixing weight on the word ending in
+$\mathrm F\mathrm F$. The symbols $M_3$ and $M_2$ denote the
+three- and seven-outcome measurements on qutrits and qubits,
+respectively. Errors use the operator norms specified after that theorem.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $p$ & $M_3$ & $J_3$ & $M_2$ & $J_2$\\
+\midrule
+8   & 0.35590 & $1.176\,10^{-5}$ & $2.351\,10^{-5}$ & $4.799\,10^{-6}$ & $1.176\,10^{-5}$\\
+16  & 0.33183 & $7.673\,10^{-7}$ & $1.535\,10^{-6}$ & $3.132\,10^{-7}$ & $7.673\,10^{-7}$\\
+32  & 0.31973 & $4.846\,10^{-8}$ & $9.691\,10^{-8}$ & $1.978\,10^{-8}$ & $4.846\,10^{-8}$\\
+64  & 0.31367 & $3.035\,10^{-9}$ & $6.070\,10^{-9}$ & $1.239\,10^{-9}$ & $3.035\,10^{-9}$\\
+128 & 0.31064 & $1.898\,10^{-10}$ & $3.796\,10^{-10}$ & $7.748\,10^{-11}$ & $1.898\,10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are errors of particular protocols. For instance, the last two
+entries for $J_2$ differ by a factor close to sixteen. The infima
+over all protocols in Theorem~\ref{th:first} may be smaller.

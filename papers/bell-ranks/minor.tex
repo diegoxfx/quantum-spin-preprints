@@ -1,0 +1,136 @@
+\section{Three three-dimensional sites}\label{sec:minor}
+
+\subsection{An area bound}
+For a map $U$ to two rows let $w(U)$ be the column of its two-row
+minors in any fixed signed order.
+\begin{lemma}\label{lem:area}
+For a multilinear form $T$ of the $w(U)$ at sites with input
+dimension at most three, the sum of its absolute values on selected
+leaves of a local tree is at most the Frobenius norm of its coefficients.
+Additional sites of input dimension two may contribute factors
+$|\det U|$ at these leaves.
+\end{lemma}
+\begin{proof}
+At an intermediate node apply each current matrix of order-two minors
+to the corresponding input index of the coefficient tensor. Keep
+the output row-pair indices, take the Frobenius norm and multiply by
+the semitraces of the effects of the extra sites. At a leaf this
+dominates the claimed value. With one ordinary site moving, the
+squared norm is $\Tr(T_0\bigwedge^2 E)$ for its effect $E$ and a
+positive semidefinite $T_0$ obtained as a Gram matrix of the other
+indices. Its square root is superadditive in $E$. To see this, put
+two effects with positive definite sum in simultaneous diagonal form
+by congruence, absorbing the congruence into $T_0$. On diagonal entries
+$x_i$ the function becomes
+\[
+       \sqrt{d_1 x_2x_3+d_2 x_1x_3+d_3 x_1x_2},\qquad d_i\ge0 .
+\]
+For positive coefficients write $x_i=d_i y_i$. Up to a constant this
+is the square root of $(\sum y_i)^2-\sum y_i^2$, superadditive on
+the nonnegative orthant by Cauchy--Schwarz. Continuity covers singular
+sums and zero coefficients. The extra semitraces are additive and
+dominate the determinant moduli. Iterate over the tree. Concavity
+and homogeneity give the corresponding argument for integrals.
+\end{proof}
+
+\subsection{The two row planes}
+When $D$ has rank three, the two row planes at $D$ in \eqref{eq:form}
+share a line. They span three dimensions since the two flag frames
+at $D$ together have rank three. In orthonormal bases we may write
+\begin{equation}\label{eq:planes}
+ J_0=[I,0],\quad K_0=[\diag(1,v),g e_2],\qquad
+ 0\le v<1,\qquad g=\sqrt{1-v^2}.
+\end{equation}
+Indeed one row can be chosen common, and the two residual unit rows
+can be phased to have nonnegative inner product. For rank two pad
+one column and take $v=1$. At success write
+\[
+ D'^\top=\binom{J}{\rho J},\qquad b=v+g\rho_2,\quad m_D=g\rho_1,\qquad
+ Q=\begin{pmatrix}1&0\\m_D&b\end{pmatrix}.
+\]
+The three minor columns after taking out $\det P_A,\det P_C,\det J$
+are $(1,a_1,a_2),(1,c_1,c_2),(1,\rho_1,\rho_2)$ up to order and
+sign. In coefficient space use the ordered axes for
+$(1,\rho_2,\rho_1)$, with
+\[
+ e=(1,0,0),\quad f=(v,g,0),\quad e'=(0,1,0),\quad
+ f'=(g,-v,0),\quad e_m=(0,0,1),\quad \ell_m=g e_m .
+\]
+Thus $e,f,\ell_m$ represent $1,b,m_D$. Complex coefficient evaluation
+is bilinear. Lengths and orthogonal projections are Hermitian.
+
+Write the rows of $W$ as $W_1,w$ and of $Y$ as $Y_1,y$, and set
+$x=W_1+Y_1$. Then $G$ is the Gram matrix of the columns of
+\[
+                   [L;Z;x;w+v y;g y] .
+\]
+It suffices, by \eqref{eq:leaf} and Lemma~\ref{lem:area}, to represent
+$\eta=4 b\det F$ on the successful leaves by a trilinear form in the
+three minor columns of coefficient norm at most $\sqrt{\det G}$.
+A first such representative, without the norm condition yet, is
+\begin{equation}\label{eq:natural}
+       (x+a_1 L+c_1 Z)\wedge(w+b y+a_2 L+b c_2 Z).
+\end{equation}
+Here a wedge of two rows is their determinant. The first row in
+\eqref{eq:natural} is $2F_1$ and the second is $2b F_2+m_D F_1$,
+where $F_i$ denotes a row. Terms with two minors from the same
+site vanish. Expanding the remaining coefficients gives squared
+norm
+\begin{equation}\label{eq:double}
+                  \det G+|L\wedge Z|^2-g^2|w\wedge y|^2 .
+\end{equation}
+In the Cauchy--Binet expansion, the minor of the last two rows is
+omitted and the one of the first two counted twice. This settles
+the upper bound when $L,Z$ are dependent.
+
+\subsection{Four usable relations}
+Suppose $L,Z$ are independent. Multiply all five rows on the right
+by the inverse of $[L;Z]$. Both the amplitude and the reference
+area scale in modulus by the same determinant, and the row identity
+is preserved. In these coordinates $L=(1,0),Z=(0,1)$ and
+$W_1+a_1 L=Y_1+c_1 Z$ fixes $a_1=\alpha,c_1=\gamma$ independently
+of the leaf. Rephase the two bottom basis vectors at $A,C$ to make
+$\alpha,\gamma$ nonnegative, compensating by the two column phases
+in the row normalization. Write
+\[
+ A_*=1+\alpha^2,\quad C_*=1+\gamma^2,\qquad
+ x=(x_1,x_2),\quad w=(w_1,t),\quad y=(d,j),\quad
+ p=x_1+\alpha,\quad q=x_2+\gamma .
+\]
+Define three coefficient vectors
+\[
+ X_0=d f-w_1 e+p\ell_m/2,\quad Y_0=t e-j f-q\ell_m/2,\quad
+ Z_0=2pt e-2qd f-pq\ell_m.
+\]
+On a successful minor column of $D$ they take the values
+$a_2,b c_2,\eta$, respectively. The first two assertions are
+the two entries of the second row in \eqref{eq:leaf}, and the last
+follows on eliminating $b c_2$ from the determinant.
+
+\begin{prop}\label{prop:distance}
+Let $D_*$ be $\det G$ in the canonical coordinates $L=(1,0)$,
+$Z=(0,1)$. Then
+\begin{equation}\label{eq:distance}
+\begin{split}
+ \min_{\beta,\delta,\sigma,\omega\in\C}\big\{&
+ \norm{Z_0-\beta X_0-\delta Y_0}^2
+ +A_*\norm{\beta e-\omega Y_0}^2+C_*\norm{\delta f-\sigma X_0}^2\\
+ &\hspace{25mm}+ A_* C_*\norm{\sigma e+\omega f}^2\big\}
+ \ \le\ A_* C_* D_* .
+\end{split}
+\end{equation}
+The inequality is strict for $\alpha\gamma>0$ and $v<1$.
+\end{prop}
+
+To see why this suffices, the reduced columns at $A,C$ are
+$(\sqrt{A_*},a_2)$ and $(\sqrt{C_*},c_2)$ after orthonormal
+changes of coordinates, with a zero component suppressed. The four
+blocks in \eqref{eq:distance} are coefficients of
+$1,a_2,c_2,a_2c_2$ after scaling. Indeed one can subtract
+$\beta(X_0-a_2 e)+\delta(Y_0-c_2 f)$ from $Z_0$ and also
+$\sigma c_2(X_0-a_2 e)+\omega a_2(Y_0-c_2 f)$.
+Dividing the objective by $A_* C_*$ gives the squared norm on
+the reduced columns. The last two corrections use both neighbours.
+Proposition~\ref{prop:distance} therefore proves
+$8\sum h_l\le\sqrt{\det G}$ before canonical normalization as
+well, proving the non-strict part of Theorem~\ref{th:main}\ref{it:first}.

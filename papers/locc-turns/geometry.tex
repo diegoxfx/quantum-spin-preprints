@@ -1,0 +1,49 @@
+\section{Sixteen points and a line}\label{sec:geometry}
+Identify the affine span of the probability simplex $\Delta_3$ with $\R^3$ by dropping the last coordinate. Let $e_i$ be its four original vertices and $m_{ij}=(e_i+e_j)/2$. In $Q=\Delta_3\times\Delta_3$ consider
+\begin{align}
+ D_*&=\{(e_i,e_j):1\le i,j\le4,\ i\ne j\}
+ \ \cup\ \{(m_{ij},m_{ij}):i\le2<j\},\label{eq:points}\\
+ \ell(s)&=(x(s),x(-s)),\qquad
+ x(s)=\tfrac14(1+s,1+s,1-s,1-s).\label{eq:line}
+\end{align}
+We view $\ell$ as an affine line for all real $s$ in the ambient affine space.
+The \emph{lamination hull} $L$ is obtained by all finite iterations of joining two points that agree in one block by their entire segment. The \emph{functional hull} $H$ is the set where every finite real separately convex function on $\R^3\times\R^3$ is bounded above by its maximum on $D_*$. Thus $L\subseteq\ol L\subseteq H$, since such functions are continuous. These definitions use the two entire blocks as the allowed directions.
+
+\begin{theorem}\label{thm:geometry}
+For every $L\subseteq G\subseteq H$ one has
+\begin{equation}\label{eq:sparse}
+ \{s\in\R:\ell(s)\in G\}=\{0\}\ \cup\
+                  \{\pm(2n+1)^{-1}: n=0,1,2,\ldots\}.
+\end{equation}
+The same holds for the lamination and functional rank-one convex hulls in the full space of real $2\times6$ matrices after embedding each point $(x,y)$ as
+$\iota(x,y)=\left(\begin{smallmatrix}x&0\\0&y\end{smallmatrix}\right)$
+with row blocks of length three. In particular none of these hulls is semialgebraic or definable in any o-minimal expansion of the real field.
+\end{theorem}
+\begin{proof}
+The functional hull lies in the ordinary convex hull, so only $\abs s\le1$ need be considered. Interchanging the two blocks negates $s$. At $s=1$ the supports are disjoint. Any pair of probability vectors with disjoint supports can be split into the corresponding pairs of different vertices, one side and then the other. At $s=0$ split the first vector equally between $m_{13}$ and $m_{24}$, and do the same on the other side. The results are pairs or disjoint supports. For $0<s<1$ let $t=(1-s)/(1+s)$, so the diagonals of $z_t$ are $\ell(s)$. If $s=1/(2n+1)$ with $n\ge1$, Section~\ref{sec:construction} gives a finite tree. Replace finite splits by binary splits with the same passive side and split discards into vertex pairs. This proves the inclusion in $L$.
+
+For any remaining $s$ in this open interval define on $Q$
+\[
+ v(z)=\inf\{\E\,\dist(Z_{\rm end},D_*):\
+             \text{finite binary trees in } Q \text{ from }z
+             \text{ with single-block splits}\}.
+\]
+Here each step is a barycentric split of one block, leaving the other fixed.
+By concatenation $v$ is separately convex, and $0\le v\le\dist(\cdot,D_*)$. In particular it is bounded. On compact subsets of the interior it is Lipschitz by the one-dimensional convex slope bounds in each coordinate. Theorem~\ref{thm:tree} gives $v(\ell(s))>0$ since every point of $D_*$ gives a diagonal terminal in $\Z$.
+
+For clarity we construct a global separating function. With center $c=\ell(0)$ put $T_\lambda z=c+\lambda(z-c)$ for $\lambda<1$ sufficiently close to one. Then $v\circ T_\lambda$ strictly separates $\ell(s)$ from $D_*$ by interior continuity and the upper bound on $v$. This function is defined and Lipschitz on a slightly enlarged homothetic copy $Q'$ of $Q$ mapped into the interior $\operatorname{int}Q$. On $Q'$ take the maximum of this function and $B\dist(\cdot,Q)$, and outside $Q'$ take only the latter. For large $B$ the latter dominates on a collar of the boundary of $Q'$. The resulting $f$ is globally Lipschitz and separately convex, since it is locally convex on every allowed line. On $Q$ the separating values are unchanged. This excludes $\ell(s)$ from $H$.
+
+For the ambient rank-one assertion, splits in one block give rank-one segments after embedding. Conversely smooth $f$ by convolution with a compactly supported smooth probability kernel with sufficiently small support. Separate convexity and strict separation persist. The smoothed $f$ has globally bounded Hessian because the original function is Lipschitz. Use the extension
+\[
+ \Phi\begin{pmatrix}x&u\\v&y\end{pmatrix}
+      = f(x,y)+B'(\norm u^2+\norm v^2).
+\]
+For a rank-one direction $(\dot x,\dot u,\dot v,\dot y)$ in the same block notation,
+$\norm{\dot x}\norm{\dot y}=\norm{\dot u}\norm{\dot v}$ by factoring the direction as a column times a row. Its mixed Hessian contribution from $f$ has absolute value at most
+$2\sup\norm{D_{xy}^2 f}_{\rm op}\norm{\dot u}\norm{\dot v}$.
+The pure contributions are nonnegative. A finite $B'$ therefore makes $\Phi$ rank-one convex everywhere. Points with $\abs s>1$ are already separated by affine functions. This proves the ambient claim.
+
+A semialgebraic set on a line is a finite union of points and intervals, by partitioning at the zeros of its finitely many nonzero defining polynomials. The same finiteness is part of o-minimality. Equation~\eqref{eq:sparse} violates it.
+\end{proof}
+
+In fact, for each $n\ge1$ and any integer depth smaller than $n+2$, the point $\ell(1/(2n+1))$ lies at strictly positive Euclidean distance from all roots of that depth ending in $D_*$, even with arbitrary finite branching. Here the count is for splits by entire blocks. Further binary splits or the final decomposition of discards can increase depth. We make no minimum-depth claim for trees required to terminate at the sixteen points themselves.

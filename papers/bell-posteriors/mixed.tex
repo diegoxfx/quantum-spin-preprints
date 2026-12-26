@@ -1,19 +1,21 @@
 \subsection{Choice of parameters}
-For the rest of the proof take the candidate $p=.297799$, with
-$L=1-2p$ and $b=p/L$ as above. All finite decimals are exact rationals.
-Use the constants and functions
+We test the candidate $p=59549/200000=.297745$, with $L=1-2p$
+and $b=p/L$. All finite decimals are exact rationals. Set
 \begin{align*}
- a&=.083735,\quad \theta=.48355,\quad \tau=.11101,\quad
- 1/B=1.233605,\quad B_2=.8547,\\
- b_R&=\tau/(2B),\quad g(s)=1-\tau s,\quad g_1=1-\tau,\quad
- \ell_0(s)=\frac{as}{1-\theta s},\quad r(s)=\frac{b_R s}{g(s)},\\
- h_*(s)&=\ell_0(s)+r(s),\qquad h_1=h_*(1),\quad
- \lambda=a+b_R,\quad \delta=1-\lambda/h_1,\\
- d_*&=\delta+.0000001,\quad \alpha=1/(1-d_*),\quad
- v=\lambda/\delta,\quad 4\gamma=2-1/B-\ell_0(1)+r(1),\\
- b_D&=(1-v)B_2+vb,\qquad \zeta=v(1-v)(B_2-b)^2 .
+ a&=.08425554,\quad \theta=.493,\quad \tau=.02285735,\quad
+ b_R=.0694279,\\
+ b_0&=1.22599789,\quad c_0=1.24416352,\quad b_D=.80530605,\\
+ \xi&=.0183722,\quad \xi_2=-.0062484,\quad\eta=.065,\\
+ g(s)&=1-\tau s,\quad\ell_0(s)=\frac{as}{1-\theta s},\quad
+ r(s)=\frac{b_Rs}{g(s)},\quad h_*(s)=\ell_0(s)+r(s),\\
+ h_1&=h_*(1),\quad\lambda=a+b_R,\quad\delta=1-\lambda/h_1,\quad
+ d_*=\delta+10^{-7},\\
+ \alpha&=1/(1-d_*),\qquad 4\gamma=2-b_0-\ell_0(1)+r(1).
 \end{align*}
-Here $v$ is a scalar, replacing the increment notation in Section 3.
+The two functions for the real prediction are
+\begin{equation}\label{eq:predictor}
+ g_0(t)=bt+\xi t(1-t)+\xi_2t(1-t)^2,\qquad f(t)=t+\eta t(1-t).
+\end{equation}
 We have $0<\lambda<\delta<d_*<1$, $a\ge b_R>0$ and
 $0<\tau\le\theta\le1/2$. On $[0,1]$,
 \begin{equation}\label{eq:hupper}
@@ -25,45 +27,30 @@ This mean is concave by minimizing the weighted sum of those two
 numbers times $x^2,y^2$ respectively, with the weighted mean of
 $x,y$ equal to one. Use the chord between its endpoint values.
 
-For a polynomial $A(s)=\sum_{j=0}^{16}f_j s^{j+1}$ take
-\begin{align*}
- (f_j)={}&(1,.05414864,.03727965,.01344776,.00519279,.00198692,\\
- &.00076116,.00029154,.00011167,.00004277,.00001638,.00000627,\\
- &.00000240,.00000092,.00000035,.00000013,.00000005).
-\end{align*}
-For $m=\max(t,s)$, $n_0=\min(t,s)$ define
-\[
- \Psi(t,s)=(n_0-m)A(m)+2\int_0^m A(y)\,\dd y,\qquad
- J(z)=\sum_{j=1}^{16}\frac{2f_j}{j+2}z^{2j+4}.
-\]
-Thus $\Psi(z^2,z^2)=z^4+J(z)$. The function $\Psi(t,s)-tA(s)$
-is constant for $t\le s$. For $t\ge s$ its derivative in $t$ is
-$A(t)+(s-t)A'(t)-A(s)\le0$ and its second derivative is
-$(s-t)A''(t)\le0$. The first derivative agrees at the join. Composition
-with $t=|x|^2$ is concave, whence
-$\E_s\Delta\Psi\le A(s)\E_s u^2$.
-
 \subsection{A common posterior and a modified phase term}
-Define
+For the phase correction define the scalar functions below, writing
+$V_0$ to distinguish the function from the double projection $V$:
 \begin{align*}
- M_B&=\begin{pmatrix}
- -B t g(s)&-(B/g_1)g(t)g(s)\\
- -(B/g_1)g(t)g(s)&-B s g(t)
- \end{pmatrix},&
- \Gamma_B&=\mathfrak I^\top M_B^{-1}\mathfrak I .
+ U(t)&=2r(t),\quad D=(c_0+U(1))/b_0,\quad k_0=(D-1)/U(1)>0,\\
+ V_0(t)&=1+k_0U(t),\quad A_s=c_0+U(s),\quad
+ J(t,s)=A_s+V_0(s)U(t),\\
+ M_B&=\frac1{J(t,s)}
+ \begin{pmatrix}-tV_0(t)&-D\\-D&-sV_0(s)\end{pmatrix},
+ \qquad\Gamma_B=\mathfrak I^\top M_B^{-1}\mathfrak I .
 \end{align*}
-The matrix is invertible since $g(t)g(s)>stg_1^2$ under
+The matrix is invertible since $D^2=V_0(1)^2>tsV_0(t)V_0(s)$ under
 regularization. Write $X_i=\Re(r_i^\top z_i)$ in this calculation.
-With the same posterior $N$ for both edges, set
+With the symmetric function $\Phi$ in \eqref{eq:phi} below and the
+same posterior $N$ for both edges, set
 \begin{equation}\label{eq:post}
 \begin{aligned}
  D_*={}&\sum_{i=e,f}\big[(1-\gamma)U_i(0)
    -(1/2-\gamma)\Re(z_i^\top z_i)-2b_D X_i+b_D^2 t_i\big]\\
- &+\gamma(V-|c|^2)+\Gamma_B+\zeta(t+s)\\
+ &+\gamma(V-|c|^2)+\Gamma_B\\
  &+\ell_0(s)L_e+\ell_0(t)L_f+r(s)R_e^\circ+r(t)R_f^\circ
-    -\lambda B_2^2\Psi(t,s)\\
- &+\lambda\left[\alpha N^2+\frac{(F_e-N)^2}{d_*-\delta t}
-                         +\frac{(F_f-N)^2}{d_*-\delta s}\right].
+    -\Phi(t,s)\\
+ &+\lambda\left[\alpha N^2+\frac{(F_e-N)^2}{d_*-\delta f(t)}
+                         +\frac{(F_f-N)^2}{d_*-\delta f(s)}\right].
 \end{aligned}
 \end{equation}
 Its initial value is nonnegative.
@@ -78,7 +65,7 @@ Conditionally on each parent we have
 \begin{proof}
 By the square expansions of Lemma~\ref{lem:step} and
 \eqref{eq:cyclic}, the drift of the first two lines of
-\eqref{eq:post} without $\Gamma_B+\zeta(t+s)$ is the conditional mean of
+\eqref{eq:post} without $\Gamma_B$ is the conditional mean of
 \[
  (1-\gamma)Q_P+\gamma Q_\Pi+\gamma G
  +(x_0-b_Du)^2+y^2+(1-2\gamma)R_f(q_f).
@@ -121,56 +108,149 @@ Since $1-2\gamma-b_Rc_*\ge a/(1-\theta)+2b_R$, all transverse
 costs are covered.
 
 \deephead{Phase}
-Put $j=\Delta I_f$. The available imaginary terms are
+Let $j=\Delta I_f$. We have available
 \[
- (1+h_*(s))y^2+[2-4\gamma-\ell_0(s)+r(s)]j^2/s
- \ \ge\ (1+h_*(s))y^2+j^2/(Bs).
+ (1+h_*(s))y^2+[2-4\gamma-\ell_0(s)+r(s)]j^2/s .
 \]
-This uses monotonicity of $\ell_0-r$ and the choice of $\gamma$.
-For $s>0$ the exact identity
+For $s>0$ use inversion to write
 \begin{equation}\label{eq:phase2}
- \Gamma_B+2r(t)I_f^2/s
- =-\frac{I_f^2}{Bs}+
- \frac{[I_e-g(s)I_f/(s g_1)]^2}{B g(t)g(s)^2/(s g_1^2)-B t g(s)}
+ \Gamma_B+U(t)I_f^2/s
+ =-\frac{A_s}{V_0(s)}\frac{I_f^2}{s}
+   +\frac{[I_e-DI_f/(sV_0(s))]^2}{E_s(t)},\quad
+ E_s(t)=\frac{D^2/(sV_0(s))-tV_0(t)}{J(t,s)} .
 \end{equation}
-follows by inversion and $2Bb_R=\tau$. The first term costs
-$j^2/(Bs)$. The denominator of the second term is positive and
-affine in $t$ with slope $-M(s)$, where
+The first term is covered because $A_s/V_0(s)\le
+2-4\gamma-\ell_0(s)+r(s)$, a certified polynomial sign after clearing
+denominators. For the fraction we show that
+$x\mapsto E_s(|x|^2)+|x|^2/(1+h_*(s))$ is concave on the unit ball.
+Write
 \[
- M(s)=B g(s)\left(1+\frac{\tau g(s)}{s g_1^2}\right),\qquad
- (1+h_*(s))M(s)\ge1 .
+ n=2k_0 b_R-\tau,\quad L_s=2b_R V_0(s)/A_s-\tau,\quad
+ m_0=s+2b_R D^2/A_s .
 \]
-The last sign is checked in Section~\ref{sec:cert}. The drift of the
-expression being squared is the mean of $-uy$. At the supporting
-slope $l$ of the parent, the drift of the perspective is at least
-the mean of $-2luy+M(s)l^2u^2\ge-y^2/M(s)$. At $s=0$ we have
-$I_f=j=\Gamma_B=0$ throughout this step.
+Then $0\le L_s\le1$ by checking affine inequalities at zero and one.
+Division using $V_0(t)=(1+nt)/g(t)$ gives
+\[
+ s A_s E_s(t)=D^2/V_0(s)-m_0t
+       -(ns-L_s m_0)\frac{t^2}{1+L_s t}.
+\]
+For $q(t)=t^2/(1+L_st)$ the two half second derivatives in the
+tangential and radial directions are $q'$ and $q'+2tq''$. Both are
+nonnegative. The larger equals $t(6+3L_st+L_s^2t^2)/(1+L_st)^3$,
+increasing with derivative $6(1-L_st)/(1+L_st)^4$. Thus it suffices
+that both
+\[
+ m_0,\qquad m_0+(ns-L_s m_0)\frac{6+3L_s+L_s^2}{(1+L_s)^3}
+\]
+dominate $s A_s/(1+h_*(s))$. These are the two phase curvature tests
+of Section~\ref{sec:cert}. Consequently the conditional mean of
+$\Delta E_s$ is at most that of $-u^2/(1+h_*(s))$. The linear form
+inside the square in \eqref{eq:phase2} has mean increment equal to the
+mean of $-uy$. Using the supporting plane of the quadratic perspective
+at the parent, with slope parameter $l$ equal to that linear form
+divided by $E_s(t)$, gives a drift at least the mean of
+\[
+ -2luy+l^2u^2/(1+h_*(s))\ge-(1+h_*(s))y^2 .
+\]
+At $s=0$ we have $I_f=j=\Gamma_B=0$ throughout this step.
 
-\deephead{Real terms}
-The cost at the passive edge is $h_*(s)(\Delta F_f)^2/s$.
-Both $F_f$ and $N$ are martingales in this step. Completing the
-square in $\Delta N$ shows that the $\alpha N^2$ and passive
-perspective terms pay this amount by \eqref{eq:hupper} and
-$1/\alpha+d_*=1$. For the active perspective use the supporting
-slope $l=(F_e-N)/(d_*-\delta t)$ at the parent. Its contribution
-is at least the mean of
-$\lambda[2lu(x_0-bu)+\delta l^2u^2]\ge-v(x_0-bu)^2$. Now
+\deephead{Real terms at the passive edge}
+Both $F_f$ and $N$ are martingales during the step. Since
+$1/\alpha+d_*=1$ and $s\le f(s)\le1$, minimizing over $\Delta N$
+shows that the two terms for $\alpha N^2$ and the passive
+perspective pay at least the conditional mean of
 \[
- (x_0-b_Du)^2-v(x_0-bu)^2+\zeta u^2=(1-v)(x_0-B_2u)^2 .
+ \frac{\lambda(\Delta F_f)^2}{1-\delta f(s)}
+ \ge \frac{\lambda(\Delta F_f)^2}{1-\delta s}
+ \ge h_*(s)(\Delta F_f)^2/s .
 \]
-The terms still available dominate the product correction, since
+The last inequality uses \eqref{eq:hupper}, with the ratio extended
+to $s=0$. The remaining real contribution before the active
+perspective and $-\Phi$ is the mean of
+$(1+h_*(s))x_0^2-2b_D u x_0+b_D^2u^2$.
+
+\deephead{Curvature for the active edge}
+Write $\mathcal L_\nu$ for half the second derivative in a unit
+direction $\nu$ of $x$, where $t=|x|^2$. Define the pair
+$(b_\nu,W_\nu)=(\mathcal L_\nu g_0,\delta\mathcal L_\nu f/\lambda)$.
+The radial values are
+\[
+ b_{\rm r}(t)=b+\xi(1-6t)+\xi_2(1-12t+15t^2),\qquad
+ W_{\rm r}(t)=\delta[1+\eta(1-6t)]/\lambda .
+\]
+The tangential pair is the average of the radial pair at $tu^2$
+over $0\le u\le1$, by integrating the derivative of $u g_0'(tu^2)$
+and likewise for $f$. For a general direction take the convex
+combination with radial weight $(x\cdot\nu)^2/t$, zero at the origin.
+In particular $W_\nu\ge\delta(1-5\eta)/\lambda>1$.
+
+For $h=h_*(s)$ set
 \begin{align*}
- (1-v)(x_0-B_2u)^2+h_*(s)x_0^2
- &\ge B_2^2u^2\,\frac{(1-v)h_*(s)}{1-v+h_*(s)}\\
- &=\lambda B_2^2u^2s\frac{1-\bar r s}{1-\omega s-\chi s^2}
- \ge\lambda B_2^2u^2 A(s),\\
- \bar r&=(a\tau+b_R\theta)/\lambda,\qquad
- \omega=\theta+\tau-\lambda/(1-v),\\
- \chi&=\lambda\bar r/(1-v)-\theta\tau .
+ \mathcal D_s(B,W)
+ &=\inf_{w,l\in\R}\big[(1+h)w^2-2b_Dw+b_D^2
+                  +2\lambda l(w-B)+\lambda^2l^2W\big]\\
+ &=b_D^2-B^2/W-(b_D-B/W)^2/(1+h-1/W).
 \end{align*}
-Indeed $\omega,\chi>0$, $\omega+\chi<1$, and the quotient after
-$s$ has coefficients $c_0=1$, $c_1=\omega-\bar r>0$ and
-$c_j=\omega c_{j-1}+\chi c_{j-2}$. Direct rational comparison
-gives $c_j\ge f_j$ through $j=16$. The drift inequality for $\Psi$
-finishes the proof.
+This function is jointly concave as an infimum of affine functions
+of $(B,W)$. Use the polynomial
+$D_0(t,s)=\sum_{i=0}^{12}\sum_{j=0}^{11}d_{ij}t^is^j$
+specified by the rational array \texttt{Dlow} of the accompanying
+\texttt{check\_bound.py}, with powers increasing down rows and across
+columns. Put
+\[
+ G_0(t,s)=\int_0^1D_0(tu^2,s)\,\dd u
+          =\sum_{i,j}\frac{d_{ij}}{2i+1}t^is^j .
+\]
+The two properties needed are
+\begin{align}
+ D_0(t,s)&\le\mathcal D_s(b_{\rm r}(t),W_{\rm r}(t)),
+                    &&0\le t,s\le1,\label{eq:radialD}\\
+ (G_0)_{22}(y,t)&\ge (G_0)_{12}(t,y),
+                    &&0\le y\le t\le1.\label{eq:radialG}
+\end{align}
+Subscripts denote partial derivatives. For \eqref{eq:radialD} let
+$J_0=(1-\theta s)(1-\tau s)$, $P_0=J_0h_*(s)$ and $T_0=J_0+P_0$.
+The sign checked is
+\[
+ b_D^2(W_{\rm r}P_0-J_0)+2b_Db_{\rm r}J_0-b_{\rm r}^2 T_0
+ -(W_{\rm r}T_0-J_0)D_0\ge0,
+\]
+where $W_{\rm r}T_0-J_0>0$. In \eqref{eq:radialG} substitute $y=tu$.
+Both tests are on the unit square.
+
+With $m=\max(t,s)$ and $n=\min(t,s)$ define
+\begin{equation}\label{eq:phi}
+ \Phi(t,s)=2\int_0^m G_0(y,y)\,\dd y-\int_n^m G_0(y,m)\,\dd y .
+\end{equation}
+For $t\le s$ we have $\Phi_t=G_0(t,s)$. For $t>s$,
+\[
+ G_0(t,s)-\Phi_t(t,s)
+   =\int_s^t[(G_0)_2(y,t)-(G_0)_2(t,y)]\,\dd y.
+\]
+Its derivative in $t$ is nonnegative by \eqref{eq:radialG}. Both
+the difference and its derivative vanish at the join. Hence
+$\Phi_t\le G_0$, $\Phi_{tt}\le(G_0)_1$ with two continuous derivatives
+in $t$. Now $G_0+2t(G_0)_1=D_0$, and $G_0$ is at most $\mathcal D_s$
+of the tangential pair by Jensen's inequality. Combining the two
+directions by concavity gives
+$\mathcal L_\nu\Phi\le\mathcal D_s(b_\nu,W_\nu)$.
+
+\deephead{Finite increments}
+At the supporting parameter $l=(F_e-N)/(d_*-\delta f(t))$ of the
+active perspective at the parent, its drift is at least the mean of
+\[
+ 2\lambda l(u x_0-\Delta g_0(t))+\lambda\delta l^2\Delta f(t).
+\]
+Indeed $N$ is a martingale and the drift of $X_e$ is the mean of
+$u x_0$. When $u>0$ keep $w=x_0/u$ and $\nu=\Delta x/u$ fixed along
+the child segment. The curvature bound gives at every point
+\[
+ \mathcal L_\nu[\Phi+2\lambda l g_0-\lambda\delta l^2 f]
+ \le (1+h)w^2-2b_D w+b_D^2+2\lambda l w.
+\]
+Taylor's formula with integral remainder bounds the increment minus
+the differential at the parent by the right side times $u^2$.
+That differential has mean zero. When $u=0$ the bracket is unchanged
+and $(1+h)x_0^2\ge0$. Combining the estimates proves
+\eqref{eq:mainres} without restricting the size of a step.
 \end{proof}

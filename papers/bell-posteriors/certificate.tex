@@ -1,17 +1,16 @@
 \section{A rational certificate}\label{sec:cert}
 Write
 \[
- K=.90767,\qquad H_*=K+S_*+4\lambda C_Q/\gamma,\qquad
- F_4=4\lambda C_4/\gamma .
+ K=.91898,\quad H_*=K+S_*+4C_Q/\gamma,\qquad
+ F_4=4[t^2]\widehat C(t)/\gamma .
 \]
-We prove the following scalar inequality on the whole rectangle
-$r_0\le r\le1$, $0\le z\le1$:
+We prove the following inequality on $r_0\le r\le1$, $0\le z\le1$:
 \begin{equation}\label{eq:env}
- \mathcal P(r,z)+\mathcal V(r,z)+H_*z^2-F_4z^4+
-        (4\lambda B_2^2/\gamma)J(z)\ge K.
+ \mathcal P(r,z)+\mathcal V(r,z)+H_*z^2-4\widehat C(z^2)/\gamma\ge K.
 \end{equation}
-The comparisons in one variable below are rational polynomial signs.
-The last subsection specifies the verification method.
+The certificate checks $\mathcal C''\ge0$ on $[0,1]$ and
+$-\sum_{j\ge3}([t^j]\mathcal C(t))\,t^{j-3}\ge0$ on $[0,.32^2]$.
+Thus for $0\le z\le.32$ the last term is bounded below by $-F_4z^4$.
 
 \subsection{Lower estimates for the recovery terms}
 For $0\le z\le.2$ the auxiliary version of \eqref{eq:rec} obeys
@@ -26,14 +25,23 @@ is at most $Q_{\rm v}$. The loss from replacing $r^2$ by $r^2-z^2$
 in the numerator with this denominator is at most $2P_{\rm v}z^2$,
 since $P_{\rm v}Q_{\rm v}\ge r(1-r)$ by the certificate. Use
 $2z^2\le.4z$ and $(1-z)^2\le1$.
-Define
+For $0\le z\le.32$ use $(z-.32v_r)_+\le z(1-v_r)$, so
+\[
+ \mathcal B(r,z)\ge
+ w\{k[(1-z)^2+2(1+2b')v_r z(1-z)]+k^2(2r-1-z^2)\}.
+\]
+Write $\int$ for $\int_{r_0}^r\dd v$ acting on the following
+integrand, with all functions inside evaluated at $v$. Define
 \begin{align*}
- D_{\rm v}&=J_0 P_{\rm v}/16,\qquad
- U=Z_1+Y_1+I/8+D_{\rm v},\\
- V_0&=Z_0+2Y_0+2.4D_{\rm v},\qquad W=Y_0+c_* I+D_{\rm v}.
+ D_{\rm v}&=J_0 P_{\rm v}/16,\qquad a_*=2(1+2b')w k v_r,\\
+ U&=\int [v(T+E)+w(k+k^2(2v-1))]+I/8+D_{\rm v},\\
+ V_0&=\int [T+2E+2wk-a_*]+2.4D_{\rm v},\\
+ W&=\int [E+w(k-k^2)-a_*]+c_*I+D_{\rm v}.
 \end{align*}
-Thus $\mathcal V\ge U-V_0z+Wz^2$ in this range and
-$0\le D_{\rm v}\le.02$.
+Then $\mathcal V\ge U-V_0z+Wz^2$ for $z\le.2$ and
+$0\le D_{\rm v}\le.02$. For $z\le.32$ the same bound holds with
+all $D_{\rm v}$ terms omitted from its coefficients. We check
+$W-D_{\rm v}\ge0$ throughout.
 
 For the main term abbreviate $G=G(r)=(1-r)\mu(r)$, $g_*=G(1-r)$,
 the latter denoting multiplication. Put
@@ -75,19 +83,16 @@ The second uses $C'\le C$ as before. Use $C/A\le1.25$ for the last
 inequality in \eqref{eq:k2}.
 
 \subsection{Reduction to one-dimensional signs}
-Put $z_0=.065$ and define
+Put $z_0=.075$ and define
 \[
  M=A_*+U-K,\quad N=D_0+V_0,\quad D=H_*+K_2+W-z_0^2F_4 .
 \]
 For $r_0\le r\le1$ the certificate gives
 \begin{align}
- &0\le N\le2.04,\quad 0<D\le17.5,\quad 4DM\ge N^2,\nonumber\\
+ &0\le N\le2.23,\quad 0<D\le17.5,\quad 4DM\ge N^2,\nonumber\\
  &2z_0[D-F_4(2\cdot.1^2-z_0^2)]\ge N.\label{eq:signs}
 \end{align}
 Here positivity of $D$ also follows from $H_*-z_0^2F_4>.19$.
-In particular $M\ge N^2/70$. We may drop the nonnegative term
-containing $J(z)$ until the last interval.
-
 \begin{enumerate}
 \item For $0\le z\le z_0$ the excess over $K$ in \eqref{eq:env}
 is at least $M-Nz+Dz^2\ge0$.
@@ -95,23 +100,23 @@ is at least $M-Nz+Dz^2\ge0$.
 $M-Nz+(H_*+K_2+W)z^2-F_4z^4$. Its derivative is nonnegative by
 the second line of \eqref{eq:signs}.
 \item For $.1\le z\le.2$ use
-$N^2/70-Nz+(H_*-.19)z^2-F_4z^4$.
-It decreases in $N$ and increases in $z$ because $2.04/35<.1$ and
-$2\cdot.1(H_*-.19-2F_4\cdot.2^2)>2.04$. At $N=2.04,z=.1$ it is positive.
-\item For $.2\le z\le.32$ retain only $\beta(r)(1-z)^2$ in the
-main recovery and discard the auxiliary recovery. The loss in
-the constant part of $\mathcal V$ is $D_{\rm v}\le.02$. Use
-$M\ge0$, $A_*-\beta(r)\le.2$ and $2A_*+Z_0+2Y_0\le N\le2.04$.
-It suffices that
+$M-Nz+(H_*+A_*-.19+W)z^2-F_4z^4$.
+The certificate checks its sign at $.1$ and
+$2\cdot.1(H_*-.19-2F_4\cdot.2^2)>2.23$, so it is increasing.
+\item For $.2\le z\le.32$ retain $\beta(r)(1-2z)$ from the
+main recovery and omit the auxiliary recovery. Since $D_0\ge2A_*$
+and $W-D_{\rm v}\ge0$, the excess is at least
 \[
- -.2(1-2z)-.02+z[(H_*-F_4\cdot.32^2)z-2.04]>0.
+ M-Nz+(H_*-.32^2 F_4)z^2-(A_*-\beta(r))(1-2z)-D_{\rm v}.
 \]
-This holds at $.2$ and the polynomial is increasing from there.
-\item For $z\ge.32$ use $\mathcal V\ge-S_*$ by
-$r-z\ge r-1$ and $r-2z+z^2\ge r-1$. The function
-$H_*w-F_4w^2+(4\lambda B_2^2/\gamma)J(\sqrt w)$ is concave in
-$w=z^2$ since $2F_4>(4\lambda B_2^2/\gamma)\sum_{j=1}^{16}2(j+1)f_j$.
-It exceeds $K+S_*$ at $.32^2$ and equals it at one.
+The certificate checks the value at $.2$ and
+$2\cdot.2(H_*-2F_4\cdot.32^2)>2.23$, giving a positive derivative.
+\item For $.32\le z\le1$ bound $(z-.32v_r)_+$ by $z$ to get
+$\mathcal B(r,z)\ge-2wk^2(1-r)$. The other visited terms use
+$r-z,r-2z+z^2\ge r-1$, so $\mathcal V\ge-S_*$.
+The function $H_*t-4\widehat C(t)/\gamma$ is concave in $t=z^2$.
+It exceeds $K+S_*$ at $.32^2$ by the fourth-order estimate and
+equals it at one.
 \end{enumerate}
 
 \subsection{Exact arithmetic and conclusion}
@@ -122,7 +127,10 @@ through degree $n$ in $y$, the Bernstein coefficients on $[0,1]$ are
 $\sum_{k\le j}a_k\binom jk/\binom nk$ for $0\le j\le n$.
 Nonnegative coefficients suffice since the basis is nonnegative
 and sums to one. If needed the program bisects by repeated adjacent
-averaging, checking both children. The strict check for $\mu/r$ also
+averaging, checking both children. For the two bivariate tests
+\eqref{eq:radialD}--\eqref{eq:radialG} use the tensor product basis
+and alternate axes when bisecting. These tests close with four
+rectangles and one rectangle respectively. The strict check for $\mu/r$ also
 requires positive endpoint coefficients in each accepted interval.
 For the main projection test use $\kappa$ in the first branch and
 $r$ in the second, clearing powers of the positive denominator
@@ -134,13 +142,13 @@ positive multiplier $Z^2R_2$, and the derivative test uses $ZR_2$.
 
 Taking the expectation of \eqref{eq:env} on answers and using
 \eqref{eq:upper}, \eqref{eq:stop}, \eqref{eq:vis} and
-$\E_s[z^2\,;\,\ans]=L-Q+o(1)$ cancels the fourth powers and
-the $J$ terms. The choice of $H_*$ cancels $Q$. Taking limits gives
+$\E_s[z^2\,;\,\ans]=L-Q+o(1)$ cancels the terms in
+$\widehat C(z^2)$. The choice of $H_*$ cancels $Q$. Taking limits gives
 \[
  U_0\ge\frac\gamma4\big[K-H_*L-J_1 B_0(b')\big].
 \]
-The right side exceeds the left by more than $10^{-8}$, with
-difference approximately $3.32816\cdot10^{-7}$. This excludes the
+The right side exceeds the left by more than $0.000010476$,
+with difference approximately $1.04763848\cdot10^{-5}$. This excludes the
 candidate limiting probability. If a larger limiting probability
 were possible, independent random discarding of answers would yield
 the excluded one, preserving conditional fidelity. This proves

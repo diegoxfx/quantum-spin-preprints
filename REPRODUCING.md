@@ -19,9 +19,9 @@ python -B verify.py --python --paper werner-threshold
 python -B verify.py --all
 ```
 
-The last command checks the manifest and runs 83 Python programs and four C++17 checks in `papers/`. It works offline once dependencies and the compiler are installed. The separate two-qutrit check below requires the original data file. Use `--python` for standalone Python checks or `--cpp` for the compiled checks, including the Python driver of the antisymmetric-pair certificate. Repeat `--paper` to combine directories. Standalone scripts run in their source directory in fresh processes. Binaries and the copy of the driver paired with the shared library are temporary.
+The last command checks the manifest and runs 92 Python programs and six C++17 checks in `papers/`. It works offline once dependencies and the compiler are installed. The separate two-qutrit check below requires the original data file. Use `--python` for standalone Python checks or `--cpp` for the compiled checks, including the Python driver of the antisymmetric-pair certificate. Repeat `--paper` to combine directories. Standalone scripts run in their source directory in fresh processes. Binaries and the copy of the driver paired with the shared library are temporary.
 
-For C++ use a GCC- or Clang-compatible executable on `PATH` as `c++`, set `CXX` to its executable path, or set `ZIG` to the path of the Zig executable. If `ZIG` is set it takes precedence. The tested Windows build used Zig 0.14.1, C++17, optimization level 3, floating-point contraction disabled and no fast-math options. For example, in PowerShell with Zig on the search path, run
+The triangular graph check requires signed 128-bit integers and arithmetic right shifts, checked at compile time. For C++ use a GCC- or Clang-compatible executable on `PATH` as `c++`, set `CXX` to its executable path, or set `ZIG` to the path of the Zig executable. If `ZIG` is set it takes precedence. The tested Windows build used Zig 0.14.1, C++17, optimization level 3, floating-point contraction disabled and no fast-math options. For example, in PowerShell with Zig on the search path, run
 
 ```powershell
 $env:ZIG = (Get-Command zig).Source
@@ -63,16 +63,21 @@ The all-copy argument, operational assumptions, public transcript and security p
 
 | Folder | Main check and its limits |
 | --- | --- |
-| [bell-crossing](papers/bell-crossing/) | Integer tests of finite identities and count thresholds, algebraic and numerical checks of filters, phases and stopping bounds. `check_horizon.cpp` concerns a specified class of count tests. |
-| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational inequalities for the strict bound 0.297799 by adaptive Bernstein subdivision and exact arithmetic. The parameters are included in the script. |
+| [bell-crossing](papers/bell-crossing/) | The scripts check finite identities, record thresholds, filters, phases and stopping bounds. `check_joint_phase.py` verifies the discriminant identity and 78 positive coefficients for the adjacent phase product. `check_horizon.cpp` concerns a specified class of count tests. |
+| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational comparisons for 0.297745, including two bivariate Bernstein signs, projection and visit estimates, and a final margin greater than 0.000010476. The parameters and the polynomial array are in the script. |
 | [bell-restrictions](papers/bell-restrictions/) | `check_polynomials.py` checks two scalar polynomials. `check_scalar.py` verifies the identities used for the joint instrument. `check_sep.py` tests the 32 successful product maps and 256 diagonal cells. |
-| [bell-patterns](papers/bell-patterns/) | `check_patterns.py` verifies the separate concavity calculation, the success values, the angular identity and the uniform rational estimates in SymPy. |
+| [bell-patterns](papers/bell-patterns/) | `check_patterns.py` verifies identities for separate concavity, success values and angular evaluation in SymPy. `check_angles.py` brackets the root and 1/(2H) by rational Taylor bounds. The exclusion of an extremizing sequence is analytic. |
 | [bell-seven](papers/bell-seven/) | `check_determinant.py` uses the standard library to check `squares.json`. Expect 104 Gram certificates, 1,160 positive definite blocks, 15,917 pivots and 2,508 nonzero power coefficients. `check_scalar.py` checks the scalar expansions with SymPy. |
+| [bell-ranks](papers/bell-ranks/) | `certificate.cpp` uses outward integer rounding in six variables. The reference run visited 159,949 boxes, with 2,692 empty, 77,283 verified, zero open and maximum depth 66. |
+| [unitary-graphs](papers/unitary-graphs/) | `check_graphs.py` verifies five JSON certificates, 1,779 Bernstein boxes and the rational bounds near equal scales. `check_triangular.cpp` covers 62 slabs in two cyclic orders. Its simplex search proposes multipliers. Integer tests certify every accepted exclusion. Counts can vary with the compiler. |
 | [antisymmetric-pair](papers/antisymmetric-pair/) | See the [two-part verification](#four-party-antisymmetric-pair-certificate) above for the strategy and upper bound. |
 | [exchange-crossing](papers/exchange-crossing/) | `check_exchange.py` tests small instances of the exchange, code, geometry, flag and Bell constructions. It does not verify the asymptotic inputs. |
 | [coherent-erasure](papers/coherent-erasure/) | `check_interference.py` tests finite communication protocols, masks, tomography and intensity profiles numerically. |
 | [heralded-closure](papers/heralded-closure/) | `check_four.py` cross-checks the analytic four-outcome formula at 43 rational parameters through depth 18. |
 | [diamond-rates](papers/diamond-rates/) | `check_cycle.py` tests the four-label cycle by exact rational calculations for turn budgets from 3 to 20. |
+| [locc-turns](papers/locc-turns/) | `certificate.py` reads the 82 instructions of `table.tex` and checks local splits, Bell conditions and interpolation with fractions. The three selected trees have 52, 356 and 164 useful leaves. |
+| [qubit-exclusion](papers/qubit-exclusion/) | `check_minors.py` verifies the determinant polynomial at 145 integer arguments using the degree bound in the paper. `examples.py` reproduces numerical examples with NumPy. |
+| [locc-fourth-power](papers/locc-fourth-power/) | `support.py` checks exact linear and tangent-space constraints in SymPy. `protocol.py` compares output matrices numerically. `coefficient.py` independently computes contact losses with decimal arithmetic. |
 | [spin-screening](papers/spin-screening/) | `check_series.py` checks small spin systems. `check_xx.py` uses ball arithmetic for XX entropy differences. To include the additional distance-80 rows, run `python -B check_xx.py --long` in this directory. |
 | [squared-influences](papers/squared-influences/) | `check_metric.py` uses six three-qubit examples to test the curvature identity, endpoint order and geometric-mean comparison numerically. This does not bound the uniform constants. |
 | [weighted-transport](papers/weighted-transport/) | `check.py` compares the binomial formula with small dense calculations and evaluates finite examples. The uniform tail bounds are analytic. |

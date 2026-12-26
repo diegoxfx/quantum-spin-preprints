@@ -1,0 +1,243 @@
+\section{A test on three compressed matrices}\label{sec:balance}
+For a separable remainder we may use any multilinear functional
+nonnegative on products of positive factors. We now use only the
+compression of $M$ to $r,u,v$. Consider
+\begin{equation}\label{eq:balancedprice}
+ \PP=F_0-\tfrac14\Real\sum_i(c_i d_j b_k+d_i c_j D_k).
+\end{equation}
+We keep both cyclic terms, including the term without $b_k$.
+The following two estimates are useful in different parts of the
+boundary.
+
+\begin{lemma}\label{lem:positive}
+On products of arbitrary positive semidefinite complex matrices in
+coordinates $r,u,v$,
+$\PP\ge3S_2/8+S_3/2$.
+\end{lemma}
+\begin{proof}
+By multilinearity take rank-one factors. By homogeneity normalize
+$D_i=|u_i|^2+|v_i|^2=1$, treating zeros by continuity. Write
+$B_0=\prod|b_i|$, $\Phi=\arg\prod b_i$, $h=1-B_0\cos\Phi$. Then
+\[
+ 2\PP=h+r^\dagger Wr+S_2+S_3,\qquad
+ W_{ii}=1,\quad W_{ij}=w_i=v_i\bar u_j+u_i\bar v_j b_k,
+ \qquad W_{ji}=\bar w_i .
+\]
+Here $r$ collects the three first coordinates of the compressed
+columns. If $p_i=|v_i u_j|$ and $q_i=|u_i v_j b_k|$, then
+$w_i=e^{\mathrm i\theta_i}(p_i+q_i e^{\mathrm i\Phi})$
+with $\sum_i\theta_i=-\Phi$ modulo $2\pi$. We may assume the
+factors nonzero by continuity.
+
+When $\Phi=0$, the three $p_i+q_i$ are the inner products of
+three real unit vectors. Explicitly let $z_i=(|u_i|,|v_i|)^{\mathsf T}$,
+let $J$ exchange the two coordinates, and let $f_i$ have factors
+$e_0,Jz_j,z_k$ at positions $i,j,k$ with $e_0=(1,0)^{\mathsf T}$.
+Use $(f_i+J^{\otimes3}f_i)/\sqrt2$. The phases of sum zero can
+be absorbed by diagonal conjugation, so $\det W(0)\ge0$.
+For any phase $|w_i|\le1$, making the principal minors of order
+two nonnegative.
+
+Write $x=\cos\Phi$. Using $p_iq_i=B_0/4$,
+$\prod p_i=B_0/8$, $\prod q_i=B_0^2/8$ and
+$p_i q_j q_k=B_0p_i^2/2$ in $1-\sum|w_i|^2+2\Real\prod w_i$ gives
+\[
+ \det W-\det W(0)=
+ B_0(1-x)\left[\tfrac54-\sum_i p_i^2-\tfrac12 B_0(1+x)\right]\ge-3h/4 .
+\]
+Indeed $B_0(1-x)\le h$ and $\sum p_i^2\le1$, since the three
+cyclic events specifying $v$ at $i$ and $u$ at $j$ for independent
+bits of probabilities $|v_i|^2,|u_i|^2$ are disjoint. If $W$ has
+a negative eigenvalue $-\delta$, the other two eigenvalues $b,c$
+are nonnegative by interlacing. The sum of principal minors gives
+$bc\ge\delta(b+c)=\delta(3+\delta)$, whence
+$3\delta^2\le-\det W\le3h/4$. Thus $W\succeq-\sqrt h\,I/2$.
+
+It remains to bound $h+r^\dagger Wr+S_2/4$ below by zero. If
+$|r_i|>|r_j|+|r_k|$, reduce $|r_i|$ to that sum at fixed phase.
+This can only decrease the expression since the derivative of the
+quadratic in this modulus is at least $2(|r_i|-|r_j|-|r_k|)$.
+For moduli satisfying the triangle inequalities, Heron's formula
+gives $4S_2\ge S_1^2$ where $S_1=\sum|r_i|^2$. The resulting lower
+bound is $(\sqrt h-S_1/4)^2$.
+\end{proof}
+
+\subsection{Angles and the value on hits}
+On a hit write $z_i=x_i+\mathrm i y_i$, $\alpha_i=1-x_i$ and
+\[
+ A=\sum\alpha_i,\quad B=\sum_i\alpha_i\alpha_j,\quad C=\prod\alpha_i,\quad
+ e_i=1-|z_i|^2,\quad X=\sum_i e_i,\quad Y_1=\sum_i e_i(\alpha_j+\alpha_k).
+\]
+We use $Y_1$ for a scalar independent of the matrix $Y$. We have
+$s_i=\alpha_i$, $D_i=1$ and $|c_i|^2=|d_i|^2=e_i$.
+
+\begin{lemma}\label{lem:angular}
+On every hit,
+\begin{align}
+ A&\ge3/2,\qquad 2C\ge(A-2)^2,\qquad
+ 2-\alpha_i\le2(\alpha_j+\alpha_k),\label{eq:gram}\\
+ A+B/2+C&\ge2,\qquad X\le3B,\label{eq:angles}\\
+ 2(\PP-2)&\ge(AB+3C+Y_1)/4.\label{eq:gainbal}
+\end{align}
+\end{lemma}
+\begin{proof}
+The real Gram matrix of $e_1,U_0e_1,U_0U_1e_1$ (real parts of
+the inner products) has off-diagonal entries $x_0,x_1,-x_2$
+on the successive pairs. Its determinant is $2C-(A-2)^2$.
+The squared norm of the alternating sum of the three vectors is
+$2A-3$. Use $U_jU_k=-U_i^\dagger$ and the triangle inequality for
+$(I-U_jU_k)e_1$ to get the third bound in \eqref{eq:gram}.
+
+We prove \eqref{eq:angles} for the real Gram region, replacing $X$
+by the larger $\sum(1-x_i^2)$. Each difference to be proved
+nonnegative is increasing in each $\alpha_i$. For the second,
+the derivative of $3B-\sum(1-x_i^2)$ is
+$2A+\alpha_j+\alpha_k-2>0$. Increase one $x_i$ until the real Gram
+becomes singular, which must happen by $x_i=1$. There
+$2C=(A-2)^2$, and
+$\sum(1-x_i^2)=4-2A+2B-2C$. Both assertions reduce to
+$B+2C\ge2(2-A)$.
+
+For $A\ge2$ this is immediate. Otherwise realize the three
+vectors in a plane and let the principal signed angles from the
+first to the second, the second to the third, and the third to
+the negative of the first be $\theta_i$. They have cosines $x_i$.
+Their sum may be taken to be $\pi$ by simultaneous reversal,
+since absolute sum $3\pi$ with a common sign would force $A=6$.
+The identity $2-A=4\prod\sin(\theta_i/2)>0$ forces all three
+angles positive, as two negative angles cannot occur.
+For $t_i=\cot(\theta_i/2)$ the addition formula gives
+$\prod t_i=\sum t_i$ and
+$\sum_i t_i t_j-1=1/\prod\sin(\theta_i/2)$.
+Dividing the desired inequality by $C$ gives
+$(7+\sum t_i^2)/2\ge\sum_i t_i t_j-1$.
+Multiplying the difference by $2\sum t_i$ gives
+\[
+ (\textstyle\sum t_i)^3+9\prod t_i
+       -4(\textstyle\sum t_i)\sum_i t_i t_j
+ =\sum_i t_i(t_i-t_j)(t_i-t_k)\ge0 .
+\]
+The last sign follows by ordering the three numbers and grouping
+the two largest terms of the cyclic expression.
+
+For the payoff use $U_iU_j=-U_k^\dagger$ and
+$\prod b_i=\overline{\prod z_i}$ by the determinant product. Then
+\[
+ c_i d_j b_k=-|z_k|^2-\overline{\prod z_i},\qquad
+ d_i c_j=-\bar z_k-z_i z_j,\qquad
+ \sum|z_i|^2+2\Real\prod z_i=1.
+\]
+The last identity follows by taking absolute squares in the second.
+In \eqref{eq:balancedprice} the real part of the cyclic sum on
+hits is $-\Real\prod(1+z_i)$. Expanding gives
+\[
+ 2(\PP-2)=B+\tfrac32 C-\tfrac12\sum_i\alpha_k y_i y_j
+            \ge(AB+3C+Y_1)/4 .
+\]
+Use $2y_i y_j\le y_i^2+y_j^2$,
+$y_i^2=2\alpha_i-\alpha_i^2-e_i$ and
+$\sum_i\alpha_i^2(\alpha_j+\alpha_k)=AB-3C$.
+\end{proof}
+In particular,
+\begin{equation}\label{eq:subtracted}
+                    V\le\PP-3S_2/16-3S_3/8
+\end{equation}
+for any separable remainder. Indeed the right side is nonnegative
+on products and at least two on hits by the two lemmas.
+
+\section{Translation for the small trace region}\label{sec:translate}
+We prove part~\ref{it:small} under the more general hypotheses
+\begin{equation}\label{eq:smallcondition}
+ H\le1/25,\qquad L\le1,\qquad \prod|b_i|\ge1-2H,\qquad F_0\le H .
+\end{equation}
+They hold on the stated boundary by triangularization and
+\eqref{eq:Fzero}. Choose complex $w_i$ from the input and keep them
+fixed throughout the completion. Translate each compressed
+coordinate $r_i$ to $r_i-\bar w_i u_i$ by congruence. Put
+$N=\sum|w_i|^2$ and $U_i^{\rm d}=M_{uu,i}$. The new data are
+\[
+ s_i'=s_i-\Real(\bar w_i c_i)+U_i^{\rm d}|w_i|^2,\qquad
+ c_i'=c_i-2U_i^{\rm d}w_i,\qquad d_i'=d_i+\bar w_i b_i ,
+\]
+with $b_i,D_i$ unchanged. Write $\PP'$ for \eqref{eq:balancedprice}
+on the translated matrices. It is nonnegative on positive products
+by Lemma~\ref{lem:positive}.
+
+\subsection{Loss at a hit}
+Here $U_i^{\rm d}=1/2$. Put $t_i=\alpha_j+\alpha_k$ and
+$L_i=(1+\alpha_j)(1+\alpha_k)$. The decrease of $2\PP$ is at most
+\[
+ \sum_i |w_i|g_i+N,\qquad
+ g_i=L_i\sqrt{e_i}+\sqrt{e_j}+\sqrt{e_k}.
+\]
+For the product of the $l_i$ telescope after clipping $l_i'$ at
+$l_i$ from above, so the decrease is at most
+$\sum_i |w_i|\sqrt{e_i}L_i$. For the mixed terms each neighboring
+square root occurs twice with multiplier at most $1/2$, and the
+quadratic terms cost at most $\sum_i |w_i w_j|\le N$.
+Define
+\[
+ r_i^*=2+\alpha_i,\quad Z_i=L_i r_i^*+r_j^*+r_k^*,\quad
+ F_i^*=(L_i Z_i+Z_j+Z_k)/r_i^*,\quad K=23/2.
+\]
+Cauchy--Schwarz with weights $L_i r_i^*,r_j^*,r_k^*$ gives the
+first inequality in
+\begin{equation}\label{eq:bern}
+ \sum g_i^2\le\sum_i F_i^* e_i\le K(AB+3C+Y_1).
+\end{equation}
+The second is verified below. With $M_*=AB+3C+Y_1$ we obtain
+\[
+ 2(\PP'-2)\ge M_*/4-\sqrt{K M_* N}-N\ge-25N/2 .
+\]
+
+\subsection{Verification of the gradient bound}
+The remaining sign is affine in each $e_i$ with
+$0\le e_i\le\alpha_i(2-\alpha_i)$. Test the vertices, using symmetry
+and omitting the trivial zero vertex. Clear denominators to obtain
+\[
+ P_m=\Big(\prod r_i^*\Big)
+ \Big[K(AB+3C)-\sum_{i=0}^{m-1}(F_i^*-Kt_i)\alpha_i(2-\alpha_i)\Big],
+ \qquad m=1,2,3 .
+\]
+Each variable occurs with degree at most three. In the summand
+indexed by $i$ the division leaves $r_j^*r_k^*$, while
+$L_i Z_i+Z_j+Z_k$ has degree at most one in $\alpha_i$ and at most
+two in each other variable. We check signs on $[0,2]^3$ subject
+to the five inequalities \eqref{eq:gram}, writing
+$T_i=2t_i-2+\alpha_i$ for the last three left sides after subtraction.
+
+The program \texttt{check\_graphs.py} converts values at
+$0,2/3,4/3,2$ in each axis to cubic Bernstein coefficients.
+For four values $a,b,c,d$ the inner coefficients are
+$(-5a+18b-9c+2d)/6$ and the same expression in reversed order.
+After clearing denominators it bisects cyclically by midpoint
+averaging, scaling each new coefficient by eight. A box is discarded
+if all coefficients of a required nonnegative constraint are
+strictly negative. For each $m$ it suffices that the coefficients
+of $P_m$ be nonnegative, or those of
+$P_m-(65/4)T_i\prod r_j^*$ for some $i$. The Bernstein basis is
+nonnegative and sums to one. The check terminates with 1779 leaves
+and maximum depth 20. Exhausting the depth limit without a sign
+would raise an error.
+
+\subsection{The gain at the input}
+Set $d=1-2H\ge23/25$. Since
+$d\le\prod|b_i|\le L\le1$ and $|b_i|\le D_i\le l_i$, each
+$|b_i|/l_i\ge d$ and $s_i/l_i\le1-d$. From
+$|b_i|^2\le4U_i^{\rm d}(D_i-U_i^{\rm d})$ we obtain
+$U_i^{\rm d}/l_i\ge(1-\sqrt{1-d^2})/2>0$.
+Choose $w_i=c_i/(2U_i^{\rm d})$ at the input. Then $c_i'=0$,
+$s_i'=s_i-U_i^{\rm d}|w_i|^2\ge0$. For
+$x_i=U_i^{\rm d}|w_i|^2/l_i\le1-d$ we have
+$1-\prod(1-x_i)\ge\sum x_i-\sum_i x_i x_j\ge d\sum x_i$.
+Consequently
+\[
+ F_0-\PP'=\tfrac L2(1-\prod(1-x_i))\ge\alpha N,\quad
+ \alpha=\tfrac14d^2(1-\sqrt{1-d^2})\ge\tfrac3{20}(23/25)^2>1/8.
+\]
+In particular $\alpha>(25/8)H$. Since $\PP'\ge0$, the factor
+$1-25N/8$ is positive. Combining the hit and input estimates gives
+\[
+ (1-25N/8)V\le\PP'\le H-\alpha N\le (1-25N/8)H ,
+\]
+which proves part~\ref{it:small}.

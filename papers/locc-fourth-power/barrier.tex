@@ -1,0 +1,115 @@
+\section{A price for the two triples}\label{sec:price}
+The proof uses a function that is concave in either laboratory's
+variables with the other laboratory fixed. This suffices for a
+supermartingale because only one laboratory acts in a turn. The
+explicit formula away from the relevant boundary has several pieces.
+We separate this global extension from its local use.
+
+\begin{lemma}[Extension]\label{lem:extension}
+For $K>0$ put
+\[
+ g_K(l)=
+ \begin{cases}
+ l^2/2&0\le l\le K,\\
+ Kl-K^2/2&l\ge K .
+ \end{cases}
+\]
+There is a continuous function $H_K(p,l,q)$ on the closed positive
+orthant, concave in $p$ and jointly concave in $(l,q)$, nondecreasing
+in $q$, such that with $m=\min(p,q)$
+\begin{equation}\label{eq:extension}
+       \max\{-g_K(l),m-Kl\}\le H_K(p,l,q)\le m-g_K(l).
+\end{equation}
+On any fixed compact subset of the positive orthant where
+$q>p-l\sqrt p$, for all sufficiently large $K$ it is given by the
+two formulas below, with
+\[
+                   F(p,l,q)=\log(p/l^2)-q/p .
+\]
+For $F\le0$ use
+\begin{equation}\label{eq:X}
+  s\et^s=q/l^2,\qquad
+  H_K=p\big[1-(1+s/2)\et^{-s}\big]-l^2/2 .
+\end{equation}
+For $F\ge0$ use
+\begin{equation}\label{eq:Y}
+ q=p+(s-1)\sqrt p\,l\et^{s/2},\qquad
+ H_K=p-\tfrac12(3+s)\sqrt p\,l\et^{-s/2}.
+\end{equation}
+Both parameters $s$ are positive and unique on the stated domain.
+The formulas agree to first order at $F=0$.
+\end{lemma}
+The proof is in Appendix~\ref{app:potential}. The bound at large $l$
+keeps the price finite even when one of the normalizing weights below
+goes to zero.
+
+Fix a constant $\beta>0$ and put $\lambda=\beta^2/2$. In the interior
+write
+\begin{equation}\label{eq:price}
+        p=P/R,\quad l=\beta Y/S,\quad q=Q/S,\qquad
+        \Psi=\lambda XY+RS H_K(p,l,q).
+\end{equation}
+This is the perspective in each triple of the function in
+Lemma~\ref{lem:extension}, plus a bilinear function. It is separately
+concave. Its second term extends as zero at $R=0$ and
+$-K\beta RY$ at $S=0$. Indeed \eqref{eq:extension} places it between
+$-RSg_K(l)$ and $\min(PS,RQ)-RSg_K(l)$. These extensions agree at
+the corner. Hence the price is a bounded supermartingale on the
+corrected process.
+
+Two bounds valid everywhere are
+\begin{equation}\label{eq:pay}
+   \Psi\ge-K\beta(RY-XS)_+,\qquad
+   \Psi\ge\min(PS,RQ)-K\beta RY .
+\end{equation}
+For the first use $\lambda XY=(\beta l/2)XS$,
+$RSg_K(l)=\beta(g_K(l)/l)RY$ and $g_K(l)/l\le\min(K,l/2)$, with
+limits as needed. The second follows from $H_K\ge m-Kl$.
+Use the first inequality on types 0 and 1 and the other on type 2.
+Proposition~\ref{prop:data} gives
+\begin{equation}\label{eq:terminal}
+                   \E\Psi_{\rm end}\ge v-C\sqrt\eps .
+\end{equation}
+Constants denoted by $C$ may increase from one occurrence to the next.
+They are independent of the depth and error.
+
+\subsection{Choosing the price at the root}
+Fix $u+v>1$. Use the case and parameters in Section~\ref{sec:targets}.
+For now take $y=G(u,v)$. The root in the three variables is
+$z_0=(1,l_0,y)$, where $l_0$ below fixes $\beta=l_0/u$. We also give
+a point $z_*$ on the interface $F=0$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & $l_0$ & $z_*$\\
+\midrule
+I & $\sqrt c\,\et^{-s/2}$ & $(c,\sqrt c\,\et^{-s/2},cs)$\\
+II & $k\et^{-s/2}$ & $(1,\et^{-s/2},s)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In I, hold $l,q$ fixed and vary $p$ from 1 to $c$.
+The entire segment is in \eqref{eq:X}, since $q/l^2=s\et^s$ and
+$p\le l^2\et^s=c$. In II, vary the factor $k$ from its initial
+value to one in $(1,k\et^{-s/2},1+k(s-1))$. This segment is in
+\eqref{eq:Y}. In both cases the same $s$ works throughout.
+The condition $q>p-l\sqrt p$ holds on both segments. For I it
+suffices to check $p=c$ by convexity of $p-l\sqrt p$ and the
+inequality $s>1-\et^{-s/2}$ (include $p=0$ as the other endpoint).
+For II use $(s-1)\et^{s/2}>-1$. Fix $K$ sufficiently large for a
+compact neighborhood of the segment.
+
+At the root, substituting \eqref{eq:X} gives
+$1-(1+s/2)\et^{-s}+a l_0^2/2=1-\et^{-s}$. In case II,
+\eqref{eq:Y} gives $1-(3+s)k\et^{-s}/2+l_0^2/(2u)=1-k\et^{-s}$.
+In particular
+\begin{equation}\label{eq:gap}
+   \Psi_0=v,\qquad
+   0\le\mathcal D:=\Psi_0-\E\Psi_{\rm end}\le C\sqrt\eps .
+\end{equation}
+Now if $y<G(u,v)$, keep the same $\beta,K$. The initial price is
+strictly smaller than $v$ by monotonicity and the strictly positive
+$q$ derivative at the boundary. By \eqref{eq:terminal} this excludes
+arbitrarily accurate approximation. When $u+v\le1$, the domain
+already requires $y>G(u,v)$.

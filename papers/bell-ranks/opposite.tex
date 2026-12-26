@@ -1,0 +1,246 @@
+\section{Four dimensions opposite a fixed support}\label{sec:opposite}
+
+We prove part~\ref{it:second} without using the scalar certificate.
+In fact $B,D$ may first apply a complete separable instrument between
+them. The other two sites wait until $D$ has fixed a rank-two
+support on the branches being counted. The continuation can be a
+complete separable instrument on all four sites. We first give the
+proof with $D$ alone acting next.
+
+\subsection{A matrix inequality}
+For a positive definite $2\times2$ matrix $G_0$, a column $v_0$ and
+a row $L$, let $M_0=G_0-v_0L$, and let $r\ge d$ be the eigenvalues
+of $(M_0+M_0^\dagger)/2$. Set
+\[
+ s^2=\frac{\norm L^4}{L G_0^{-1}L^\dagger},\qquad
+ b=\frac{\det G_0}{1+v_0^\dagger G_0^{-1}v_0},
+\]
+with $s=0$ if $L=0$.
+\begin{lemma}\label{lem:localineq}
+We have $r>0$ and $2 b\le r(\sqrt{d^2+s^2}+d)$. For two such
+triples, using subscripts $1,2$ in place of $0$,
+\begin{equation}\label{eq:matrix}
+        \norm{M_1+M_2}_F^2+s_1^2+s_2^2\ge8\sqrt{b_1b_2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $L=0$ the first assertion follows from $b\le\det G_0$.
+Otherwise use a unitary to write
+\[
+ L=(\ell,0),\quad\ell>0,\qquad
+ G_0=\begin{pmatrix}h+|z|^2/t&z\\\ol z&t\end{pmatrix},\qquad h,t>0 .
+\]
+Write $v_0=(v_1,v_2)^\top$. Put $K=ht$, $w=z-\ell\ol{v_2}/2$,
+$p=|z-w|^2/t$, $D_0=-rd$, $\alpha=v_0^\dagger G_0^{-1}v_0$.
+Then $s^2=\ell^2 h$, $r\ge t>0$ and
+\[
+ \alpha s^2=h\ell^2 |v_2|^2/t+|\ell v_1-z\ell v_2/t|^2
+                   \ge4hp+(h+D_0/t-p)^2 .
+\]
+Indeed the real part in the second modulus is
+$h-p+|w|^2/t-\Real(M_0)_{11}$, and $w$ is the upper off-diagonal
+entry of the Hermitian part. Multiply by $t^2$ and minimize in
+$tp\ge0$ to obtain
+\[
+     \alpha s^2 r^2\ge \alpha s^2t^2\ge4KD_0+(K-D_0)_+^2,
+ \qquad x_+=\max(x,0).
+\]
+With $a=s^2r^2$, this gives
+$b\le K a/(a+4KD_0+(K-D_0)_+^2)$. The right side increases for
+$0<K<D_0$, when applicable. For $K\ge D_0$ the derivative has
+the sign of $a+D_0^2-K^2$. The maximum at $K=\sqrt{D_0^2+a}$ is
+$(\sqrt{D_0^2+a}-D_0)/2$, proving the claim.
+
+For the second assertion put $z_i=\sqrt{d_i^2+s_i^2}$.
+Taking the Hermitian part and bounding the trace cross term below
+gives
+\[
+ \norm{M_1+M_2}_F^2+s_1^2+s_2^2
+ \ge r_1^2+z_1^2+r_2^2+z_2^2+2r_1d_2+2r_2d_1 .
+\]
+Indeed the two Hermitian parts are $d_i I+(r_i-d_i)P_i$ with
+rank-one projections and $\Tr(P_1P_2)\ge0$.
+Drop $(r_1-z_2)^2+(r_2-z_1)^2$ to get
+$2r_1(z_2+d_2)+2r_2(z_1+d_1)$. The arithmetic--geometric mean
+inequality and the first assertion give \eqref{eq:matrix}.
+\end{proof}
+
+\subsection{The estimate for a single outcome}
+Use \eqref{eq:form}, now allowing up to four columns of $J_0,K_0$.
+Choose a unit vector $h_A$ perpendicular to $W\ker L$ for
+$L\ne0$, and $h_C$ perpendicular to $Y\ker Z$ for $Z\ne0$.
+These directions exist, and the respective images of the kernels
+are nonzero by the full rank of $M,S$. If a row vanishes the
+corresponding vector can be arbitrary. Choose these directions
+\emph{before} the instrument at $D$.
+
+Fix a contributing rank-two outcome $D_i$.
+Define $J=J_0D_i^\top$, $K=K_0D_i^\top$, $Q=KJ^{-1}$.
+Later successful filters at $D$ are invertible on this support and
+do not change $Q$. We shall show
+\begin{equation}\label{eq:outcome}
+ 16\sum_{l\mid i} h_l\le
+ \norm{J^\dagger Y+K^\dagger W}_F^2
+ +\norm L^2\norm{K^\dagger h_A}^2+\norm Z^2\norm{J^\dagger h_C}^2 .
+\end{equation}
+The $h_l$ include the physical weight of outcome $i$. The right
+side is a positive linear functional of its effect. By completeness
+it sums, including the analogous nonnegative expressions on discards,
+to $\Tr G=4(H-X)$ under the flatness assumption.
+
+\subsubsection{Independent rows}
+Equation \eqref{eq:leaf} determines $a,c$ uniquely, since
+$aL-QcZ=QY-W$ and $L,Z$ are independent. We may insert the
+orthogonal projectors onto the corresponding two input planes at
+$A,C$ before the continuation. They preserve all successful maps,
+and compressing the complete instrument to those planes preserves
+completeness. With $D_a=(I+aa^\dagger)^{-1/2}$ and similarly $D_c$,
+the two pairs before subsequent filters have matrices
+\[
+                  D_a Q\epsilon D_c^\top,\qquad F^\top\epsilon J ,
+\]
+by \eqref{eq:pair}, with common amplitude $1/\sqrt8$.
+
+For a product of pairs with this amplitude and matrices $U,V$,
+twice the success weight of any separable continuation is at most
+$\sigma_{\min}^2(U)\sigma_{\min}^2(V)$. Indeed diagonalize the
+pairs by local unitaries with the smaller singular value last.
+If $P\diag(s_1,s_2)T^\top$ is $\beta$ times a unitary, then
+$|\beta|^2\le s_2^2(P^\dagger P)_{22}(T^\dagger T)_{22}$.
+For invertible filters solve for $P$ and use
+$(H^{-1})_{22}H_{22}\ge1$ on $H=T^\dagger T$. Singular filters
+give no success. Apply the inequality twice and evaluate product
+completeness on the four second basis vectors. In our case, using
+the determinant modulus on the first pair,
+\[
+ 2\sum_{l\mid i}h_l\le
+          m\frac{|\det Q|}{\sqrt{(1+\norm a^2)(1+\norm c^2)}},
+ \qquad m=\sigma_{\min}^2(F^\top\epsilon J).
+\]
+
+Put $X_1=QF$, $X_2=F$, $(a_1,a_2)=(a,c)$,
+$(L_1,L_2)=(L,Z)$ just within this argument. Apply
+Lemma~\ref{lem:localineq} with $G_i=X_i^\dagger X_i$ and
+$v_i=X_i^\dagger a_i$. Then
+\begin{align*}
+ M_1+M_2&=F^\dagger(Y+Q^\dagger W),&
+ \sqrt{b_1b_2}&=\frac{|\det Q|\,|\det F|^2}
+                         {\sqrt{(1+\norm a^2)(1+\norm c^2)}},\\
+ s_1^2&=\norm L^2\norm{X_1^\dagger h_A}^2,&
+ s_2^2&=\norm Z^2\norm{X_2^\dagger h_C}^2 .
+\end{align*}
+For instance $X_1\ker L=W\ker L$, so $h_A$ is proportional to
+$X_1^{-\dagger} L^\dagger$, of squared length $L G_1^{-1}L^\dagger$.
+Since $F^\top\epsilon F=(\det F)\epsilon$,
+$JJ^\dagger\succeq m FF^\dagger/|\det F|^2$.
+Multiply \eqref{eq:matrix} by $m/|\det F|^2$ and use these
+inequalities to obtain \eqref{eq:outcome}.
+
+\subsubsection{Dependent rows}
+Apply a common unitary on the right to get $L=(0,\ell)$, $Z=(0,z)$,
+including zeros. For the first columns $w,y$ of $W,Y$ we have
+$w=Qy\ne0$. Use the notation
+\[
+ H_0=I+Q^\dagger Q,\quad D_\circ=Y+Q^\dagger W,\quad d=H_0 y,\quad
+ \delta_Q=\frac{4|\det Q|}{\det H_0}\le1 .
+\]
+The first column of $D_\circ$ is $d$. On successes
+\[
+  \det(H_0)\det F=\det(D_\circ+Q^\dagger a L+c Z).
+\]
+The expression on the right is constant plus a linear form in
+each of $a,c$, with no mixed term. Thus its coefficient matrix in
+$(1,a_1,a_2),(1,c_1,c_2)$ has rank at most two. Its squared
+Frobenius norm is
+\[
+ \mathcal R=|\det D_\circ|^2+|z|^2\norm d^2+
+                   |\ell|^2 d^\dagger\adj(Q^\dagger Q)d .
+\]
+Indeed the variable part is the wedge of $d$ with
+$\ell Q^\dagger a+zc$ in the second column.
+
+For this matrix the area bound applies even to a complete
+\emph{separable} continuation. To see this take a singular value
+decomposition in the two minor spaces. With the signed order
+$(23,31,12)$ the action of a unitary $U$ in dimension three is
+$\det(U)\ol U$, which ranges over all unitaries (one can choose a
+square root of a determinant). Hence in suitable local bases the
+form, now on the actual minors, is
+\[
+             s_1 m_{23} n_{23}+s_2 m_{31} n_{31}
+\]
+for the two sites, with $s_1^2+s_2^2=\mathcal R$. This is the
+bilinear pairing via $\epsilon\otimes\epsilon$ of the images of
+$e_3\otimes e_3$ and $s_1 e_2\otimes e_2+s_2 e_1\otimes e_1$.
+Bound by the product of their norms. On the other sites bound
+later determinant moduli by their semitraces. Cauchy--Schwarz
+and completeness with the two maximally mixed inputs give total
+at most $\sqrt{\mathcal R}$. A missing third input dimension can
+always be added with an abort on its complement. By \eqref{eq:leaf},
+\begin{equation}\label{eq:dep}
+                 8\sum_{l\mid i} h_l\le|\det J|\,\delta_Q\sqrt{\mathcal R}.
+\end{equation}
+
+Set $P=\norm L^2 Q^\dagger h_A h_A^\dagger Q+
+\norm Z^2 h_C h_C^\dagger$. We claim
+\[
+                 \delta_Q^2\mathcal R\le\det(P+D_\circ D_\circ^\dagger).
+\]
+For the $z$ term, when nonzero,
+\[
+      \delta_Q\norm{H_0 y}\le y^\dagger H_0 y/\norm y
+                                  =|\det[h_C,d]| .
+\]
+In fact, with eigenvalues $s_1,s_2$ of $H_0$, the ratio
+$\norm{H_0 y}\norm y/(y^\dagger H_0 y)$ is bounded by
+$(s_1+s_2)/(2\sqrt{s_1s_2})$ using Cayley--Hamilton and the
+arithmetic--geometric mean inequality. Multiplication by $\delta_Q$
+gives, with $t_i=1/s_i$, the bound
+$2(t_1+t_2)\sqrt{(1-t_1)(1-t_2)}\le1$.
+For the $\ell$ term apply the same inequality to $Q^{-1},w$.
+The factor $\delta_Q$ is unchanged, and
+$Q^{-\dagger}d=(I+Q^{-\dagger}Q^{-1})w$. Multiply by $|\det Q|$
+to get
+\[
+     \delta_Q\sqrt{d^\dagger\adj(Q^\dagger Q)d}
+                   \le|\det[Q^\dagger h_A,d]| .
+\]
+Both squared bounds and $|\det D_\circ|^2$ occur in the
+Cauchy--Binet expansion of the claimed determinant. After congruence
+by $J$, use twice the square root of the determinant bounded by
+the trace in \eqref{eq:dep}. This proves \eqref{eq:outcome}.
+
+\subsection{Two preliminary actors and a test without flatness}
+The proof of \eqref{eq:outcome} used no normalization of the
+full-row-rank matrices $K_0,J_0$ in \eqref{eq:form}. Put
+\begin{align*}
+ U_A&=\norm{K_0^\dagger W}_F^2+\norm L^2\norm{K_0^\dagger h_A}^2,\\
+ U_C&=\norm{J_0^\dagger Y}_F^2+\norm Z^2\norm{J_0^\dagger h_C}^2,\qquad
+ c_0=\Real\Tr(W^\dagger K_0 J_0^\dagger Y).
+\end{align*}
+We get $16\sum h_l\le U_A+U_C+2c_0$. Replacing $R,S$ by
+$tR,S/t$ for $t>0$ preserves the physical state and $c_0$, changing
+the first two terms to $t^2U_A,t^{-2}U_C$. Infimizing gives
+\begin{equation}\label{eq:nonflat}
+ 4\sum h_l\le\frac{\sqrt{U_AU_C}+c_0}{2}.
+\end{equation}
+Thus for \eqref{eq:main} it suffices to have
+\[
+ 2\sqrt{U_AU_C}\le
+ \tfrac12(\norm M_F^2\norm N_F^2+\norm S_F^2\norm R_F^2)
+\]
+since $X=-c_0/2$. Flat $R,N$ of arbitrary scales satisfy this by
+the arithmetic--geometric mean inequality.
+
+The same argument applies to a complete separable instrument
+between $B,D$ before the neighbours act. Keep the directions
+$h_A,h_C$ fixed. At a contributing result the $B$ filter is
+invertible after compression. Right multiplication by its transpose
+on $W,L,Y,Z$ preserves the two lines $W\ker L,Y\ker Z$ for the
+nonzero rows. Therefore the chosen directions still work. Each
+quantity $U_A,U_C,c_0$ is linear on the tensor product of the
+two effects. On discarded outcomes the same expressions, with the
+fixed directions, still give a nonnegative right side in
+\eqref{eq:nonflat} by Cauchy--Schwarz. Sum using completeness and
+Cauchy--Schwarz for the geometric means. This also allows arbitrary
+alternation of the two sites up to the indicated cut, by truncation.

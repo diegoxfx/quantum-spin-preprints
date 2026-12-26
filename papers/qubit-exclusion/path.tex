@@ -1,0 +1,99 @@
+\section{How much progress can one turn make?}\label{sec:path}
+For $k=n,\ldots,1$ set
+\begin{equation}\label{eq:residual}
+\begin{aligned}
+ W_{4(n-k)}&=(\chi_k,\chi_k),&
+ W_{4(n-k)+1}&=(\zeta_k,\chi_k),\\
+ W_{4(n-k)+2}&=(\zeta_k,\zeta_k),&
+ W_{4(n-k)+3}&=(\chi_{k-1},\zeta_k).
+\end{aligned}
+\end{equation}
+Also set $W_{4n}=(u,u)$. These are the successive residual pairs
+of the construction. We establish a pointwise bound, which will
+also control the full distribution of communication cost.
+
+\begin{lemma}\label{lem:path}
+On any path from $Z_n$ with $ad>0$, $D=B=0$ and only one block
+changing per step, the pair $(x/a,y/d)$ at step $j\le4n$ is at
+least $W_j$ entry by entry.
+\end{lemma}
+\begin{proof}
+Write the rescaled triples as $(1,b,c),(1,e,f)$, reusing the
+letters in these scales. Thus $U=b-c,\ V=e-f$ and $c=e+UV$.
+At each step,
+\begin{equation}\label{eq:difference}
+ \Delta b=(1+V)\Delta U,\quad \Delta c=V\Delta U,\quad
+ \Delta e=-U\Delta V,\quad \Delta f=-(1+U)\Delta V .
+\end{equation}
+First clip the coordinates $U,V$ to the interval $[-1,0]$.
+Compute \eqref{eq:difference} with the clipped values, starting in
+both cases from $b=c=e=f=n$. The excesses of the original values
+over the clipped calculations are respectively
+\[
+                 U_+,\quad(-1-U)_+,\quad V_+,\quad(-1-V)_+.
+\]
+To verify this formula, split any step at its intersections with the
+boundary of the square. A horizontal or vertical segment between
+allowed endpoints stays in the square and its four rays. In the
+square the increments agree. On the ray $U>0,V=0$ only $b$ changes,
+by $\Delta U$, and on $U<-1,V=-1$ only $c$ changes, by $-\Delta U$.
+The other two rays follow from the last two formulas in
+\eqref{eq:difference}. Summing proves the assertion.
+
+Fix the sequence of speakers. After clipping, each final entry
+is multiaffine in the list of numbers written successively into
+the active coordinate. Each term of \eqref{eq:difference}
+multiplies a change in one variable by a function of the other.
+Allow independent choices anywhere in $[-1,0]$ for the entire
+list. The minimum for any one entry occurs at endpoints. This
+gives a walk around the four vertices with possible stationary steps.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.8cm,y=1.7cm,>=stealth,
+ every node/.style={font=\small},lab/.style={fill=white,inner sep=2pt}]
+ \fill[deep!5](-1,-1) rectangle (0,0);
+ \draw[black!50,densely dashed] (0,0)--(.39,0) (0,-1)--(0,-1.55)
+    (-1,-1)--(-1.39,-1) (-1,0)--(-1,.55);
+ \draw[->,deep,thick] (-.02,0)--(-.98,0) node[midway,above=2pt]{$b\mapsto b-1$};
+ \draw[->,deep,thick] (-1,-.04)--(-1,-.96) node[midway,left=3pt]{$e\mapsto e-1$};
+ \draw[->,deep,thick] (-.98,-1)--(-.02,-1) node[midway,below=2pt]{$c\mapsto c-1$};
+ \draw[->,deep,thick] (0,-.96)--(0,-.04) node[midway,right=3pt]{$f\mapsto f-1$};
+ \foreach \x/\y in {0/0,-1/0,-1/-1,0/-1}
+   \fill[deep] (\x,\y) circle (1.65pt);
+ \node[above right] at (0,0) {$(0,0)$};
+ \node[above left] at (-1,0) {$(-1,0)$};
+ \node[below left] at (-1,-1) {$(-1,-1)$};
+ \node[below right] at (0,-1) {$(0,-1)$};
+ \node[deep] at (-.5,-.5) {$(U,V)$};
+\end{tikzpicture}
+\caption{The four steps of the residual branch. A reverse traversal
+of an edge restores the unit. The dashed rays are the parts of $B=0$
+outside the square.}
+\label{fig:square}
+\end{figure}
+
+A forward traversal subtracts one successively from $b,e,c,f$
+as in Figure~\ref{fig:square}. A reverse traversal undoes the
+corresponding subtraction. After canceling successive reversals
+and deleting stationary steps, the net walk makes at most $j$
+forward steps, or goes backwards. Every entry is therefore at
+least its value after $j$ forward steps, namely the corresponding
+entry in \eqref{eq:residual}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:triangle}]
+The nonnegative martingale $ad$ has strictly positive initial mean
+at $Z_n$. At a terminal in $\D$ only $uu$ can carry positive $ad$.
+On paths to that point $ad>0$ throughout, up to a null set.
+Lemma~\ref{lem:path} rules out arrival before $4n$.
+For a common finite depth bound, retain the law of the entire
+padded history, including the chosen speakers. Take a weakly
+convergent subsequence. The terminal condition becomes exact and
+one-block changes persist. Conditional mean identities pass to
+the limit by testing against continuous functions of the past
+and the speaker selected for the step. The limit may randomize
+the choice of speaker. The same path argument still applies.
+Sections~\ref{sec:construct} and~\ref{sec:phase} prove the other
+claims.
+\end{proof}

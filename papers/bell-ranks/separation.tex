@@ -1,0 +1,124 @@
+\section{Exactly when a separable instrument attains the critical bound}
+\label{sec:separation}
+
+There is a genuine operational difference in
+Section~\ref{sec:critical}. To state it independently of how the
+case arose, fix \eqref{eq:form} and \eqref{eq:planes} with
+\begin{equation}\label{eq:data}
+ \begin{gathered}
+ W=\diag(p,u),\quad Y=\diag(r,k),\quad L=(\ell,0),\quad Z=(s,0),\\
+ \ell,s>0,\qquad |u|=|k|=t_0>0,\qquad b=u/k,\qquad v<1 .
+ \end{gathered}
+\end{equation}
+Require \eqref{eq:critical} and put $K_*=t_0^2/\delta$ as above.
+These conditions give $H-X=\lambda/2$.
+
+\begin{theorem}\label{th:sep}
+For data satisfying \eqref{eq:data} and \eqref{eq:critical}, every
+complete separable continuation with exact success satisfies $8\sum h\le\lambda$. Equality is possible if and
+only if
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $b=1$ and $v=2\delta-1$,
+\item $|p|^2+\ell^2=|r|^2+s^2=K_*$,
+\item for a common unit phase $\omega$, the numbers
+$x=\omega p/\sqrt{K_*}$, $y=\omega r/\sqrt{K_*}$ are real with
+\[
+        |x|,|y|\le 2\delta-1,\qquad 1+xy=2\delta^2 .
+\]
+\end{enumerate}
+Such histories exist precisely for $2/3\le\delta<1$.
+At each one the separable optimum exceeds the local supremum even
+in the limit of unit conditional fidelity.
+\end{theorem}
+
+\begin{proof}
+For these data \eqref{eq:twotests} is a direct inequality for product
+leaves, requiring no LOCC area estimate. Its equality consequences up
+to \eqref{eq:ratios} follow from product completeness alone. Thus the
+identity product effect is in $\K$, with $P=Q=\delta$ in the proof of
+Lemma~\ref{lem:cone}. Both coordinate Grams are positive definite.
+The partial-transpose argument there gives $q=1$, proving (b).
+After a common phase rotation of the two coordinates labelled $1$,
+\eqref{eq:pq2} gives real $x,y$ with $1+xy=2\delta^2$.
+The bounds on $P,Q$ following \eqref{eq:pq2} now give (c).
+They imply $2\delta^2\ge1-(2\delta-1)^2$, so $\delta\ge2/3$.
+
+On the $D$ side, $D'^\dagger D'/\norm{J_1}^2$ is the same
+matrix $T_D$ at every success. Indeed $j_1,j_2,k_2$ form a basis
+whose image Gram is fixed up to scale. Test completeness with $\xi$
+and the mixed qubit at $B$, retaining the whole $D$ input. Successes
+contribute $T_D$ since their $R_\xi$ masses sum to one and
+$\nu_D=\norm{J_1}^2$. Hence $T_D\preceq I$. Its compression to $V$
+is the identity, so positivity of $I-T_D$ and rank two imply
+$T_D=\Pi_V$. In particular $k_2-b j_2$ is orthogonal to $u j_2+k k_2$,
+giving $v(\ol b-b)=0$. Since $\delta=(1+v\Real b)/2>1/2$, this
+forces (a).
+
+For sufficiency project $D$ onto $V$ and identify the displayed
+orthonormal basis of $V$ with a qubit. The complement is a failure.
+Then $D'k_2=D'j_2$, $\norm{D'j_2}^2=\delta$ and $B$ need not act.
+On $A,C$ use the rotated coordinates $0,1$ above and the third
+coordinate $e_2$ \emph{without} the factor $\sqrt\delta$.
+Let $P_\sigma$ denote the coordinate projector onto
+$(1,\sigma)^\top/\sqrt2$, $\sigma=\pm1$, and $P_*$ the projector
+onto the last coordinate. For each sign, map the three labelled
+vectors at both sites to
+\[
+   \sqrt\delta\,e_1,\qquad \sigma\sqrt\delta\,e_1,\qquad e_2 .
+\]
+Weight the product map by $\sqrt{\pi_\sigma}$ where
+$m=(x+y)/(1+xy)$, $\pi_\sigma=(1+\sigma m)/2$.
+Thus $f_0=\sqrt{K_*}\ol\omega\sigma$, $a_2=c_2=m_D=0$.
+Equations \eqref{eq:leaf} and \eqref{eq:pair} give two Bell pairs
+after unitary corrections, with $h_\sigma=\pi_\sigma\lambda/8$.
+
+The successful local Grams before weighting are $2\delta P_\sigma+P_*$.
+The entire remainder on $A,C$ on this branch is the sum over the
+two signs of the product Grams below.
+\begin{align*}
+ &(1+\sigma x)(1-\sigma y)\,P_\sigma\otimes P_{-\sigma},\\
+ &(1+\sigma x-\delta(1+\sigma m))\,P_\sigma\otimes P_*,\\
+ &(1+\sigma y-\delta(1+\sigma m))\,P_*\otimes P_\sigma .
+\end{align*}
+All coefficients are nonnegative by (c). The equal-sign terms are
+covered since $4\delta^2\pi_\sigma=(1+\sigma x)(1+\sigma y)$.
+Thus the sum including successes is
+$(X\oplus1)\otimes(Y\oplus1)$, the coordinate Gram of the identity.
+For a basis matrix $T$ a coordinate Gram $H$ means the physical
+effect $T^{-\dagger}HT^{-1}$. Each failure therefore remains
+separable, and the instrument is complete. The strict local result
+is \eqref{eq:robust}.
+
+For each $2/3\le\delta<1$ take $K_*=1$, $u=k=\sqrt\delta$,
+$v=2\delta-1$ and
+\[
+ p=x=\sqrt{|2\delta^2-1|},\quad
+ r=y=\operatorname{sgn}(2\delta^2-1)x,\qquad
+ \ell=s=\sqrt{1-x^2}.
+\]
+Here $|2\delta^2-1|\le(2\delta-1)^2$, and direct substitution
+gives \eqref{eq:critical} with $\lambda=4\delta^2$.
+\end{proof}
+
+\paragraph{Physical realization.}
+With $\iota=\binom I0$ the inclusion of the first two rows, use
+local maps at the original input given by
+\[
+        A=[M,\iota],\qquad B=[I,I],\qquad
+        C=[\iota,S],\qquad D=[J_0^\top,K_0^\top].
+\]
+They reproduce the four links, with ranks $3,2,3,3$ in that order.
+Scale each to a contraction and add a local failure outcome. This
+gives the history with positive probability by LOCC. Common changes
+of scale cancel upon conditioning. For the real family in the proof,
+division of each map by $\sqrt2$ suffices. Before scaling,
+$H=(1+\delta)/2$ and $X=-(xy+\delta v)/2$, so the mass of the
+history is $(3+3\delta-4\delta^2)/4$. Consequently
+\begin{equation}\label{eq:conditioned}
+       p_{\rm SEP\,|\,history}
+              =\frac{2\delta^2}{3+3\delta-4\delta^2}.
+\end{equation}
+It starts at $8/29$ and tends to one. With the displayed scaling,
+the total successful weight from keeping just this history is
+$\delta^2/32$. In particular \eqref{eq:conditioned} is not the
+probability from the original state.

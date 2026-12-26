@@ -1,0 +1,120 @@
+\section{Two laboratories and three answers}\label{sec:povm}
+We now use ordinary complex quantum systems. No auxiliary entanglement is shared.
+Write $\Lf$ for finite-round local operations and classical communication (LOCC), with arbitrary finite depth, and $\Lc$ for its norm closure in the specified finite-dimensional output space. A turn consists of a local instrument at a single site. The actor may depend on the history. Classical processing and final local unitaries cost no turns. A public decision must be determined by the classical history, so any local readout needed for it counts. A randomized choice at the start can be part of the first instrument.
+
+\subsection{The measurement}
+On both input spaces $\C^4$ fix orthonormal bases with indices as in Section~\ref{sec:trees}.
+Write $[u]=uu^\dagger$ for a column vector, including unnormalized vectors. For $i\le2<j$ and $\sigma=\pm1$, put
+\[
+ a_{ij}^\sigma=\sqrt t\,\ket i+\sigma\ket j,\qquad
+ b_{ij}^\sigma=\ket i+\sigma\sqrt t\,\ket j.
+\]
+For $1/2\le t<1$ consider the three effects
+\begin{equation}\label{eq:povm}
+ M_\epsilon(t)=\frac1{8t}\sum_{i\le2<j}\sum_{\sigma=\pm1}
+        [a_{ij}^\sigma]\otimes[b_{ij}^{\epsilon\sigma}],
+ \qquad \epsilon=\pm1,\qquad M_0=I-M_+-M_- .
+\end{equation}
+For each $i,j$ the contribution to $M_\epsilon$ is $1/(4t)$ times the sum of projectors in the unnormalized convention onto
+\[
+ \sqrt t(\ket{ii}+\epsilon\ket{jj}),\qquad
+              \epsilon t\ket{ij}+\ket{ji}.
+\]
+In particular the effects are rational functions of $t$. The sum $M_++M_-$ is diagonal with entries one on equal indices, zero on different indices of the same type, $t/2$ on $\ket{ij}$ and $1/(2t)$ on $\ket{ji}$. The deficit is nonnegative and diagonal in a product basis, proving separability of all three effects. Denote their range projections by $P_b$, $b\in\{+,-,0\}$.
+
+\begin{theorem}\label{thm:povm}
+For $1/2\le t<1$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item The POVM \eqref{eq:povm} belongs to $\Lc$.
+\item It belongs to $\Lf$.
+\item The infimum LOCC error for excluding three equally likely mixed states
+$\rho_b=(I-P_b)/\Tr(I-P_b)$ is zero. The error is the probability of announcing the prepared label.
+\item $t=n/(n+1)$ for an integer $n\ge1$.
+\end{enumerate}
+At these points the least worst-case number of turns is $n+2$ for both implementation and perfect exclusion. Even the infimum exclusion error with at most $n+1$ turns is positive. Separable measurements exclude perfectly throughout the interval.
+\end{theorem}
+
+\begin{proof}
+First describe the product vectors in the supports. Multiply the first and second local columns by
+\[
+ S_A=\diag(1,1,\sqrt t,\sqrt t),\qquad S_C=\diag(\sqrt t,\sqrt t,1,1)
+\]
+respectively, and on the second side also multiply second-type coordinates by $\epsilon$ for label $\epsilon$.
+The transformed support of $M_\epsilon$ is spanned by
+\begin{equation}\label{eq:span}
+                (\ket i+\sigma\ket j)^{\otimes2},\qquad i\le2<j,\quad \sigma=\pm1 .
+\end{equation}
+Any nonzero product in this span has proportional factors by symmetry. For $z\otimes z$ the missing same-type entries require $z_1z_2=z_3z_4=0$. Also $z_1^2+z_2^2=z_3^2+z_4^2$ by a linear relation on the tensor entries. Over $\C$ this leaves exactly the rays in \eqref{eq:span}. A product in the support of $M_0$ has disjoint coordinate supports since all diagonal-index entries vanish. At $t=1/2$ there are further zeros, which do not affect this implication.
+
+For a local measurement with effects $N_b$, keep the cumulative positive effects $E,F$ on the two input spaces along a branch.
+An outcome can keep an arbitrary local dilation. In this description each step splits just one effect into positive summands, and the product effects of the terminal histories with a given label sum to $N_b$. For continuous outcomes one uses densities with respect to finite trace measures and the same identities as integrals. Define vectors and masses
+\[
+ x=\diag(S_A E S_A),\quad y=\diag(S_C F S_C),\qquad
+ s_x=\sum_i x_i,\quad s_y=\sum_i y_i .
+\]
+Here $\diag$ of a matrix is its diagonal vector. Use the auxiliary law of mass $s_xs_y/(2+2t)^2$ at a node, ignoring zero mass. The pair of normalized vectors $x/s_x,y/s_y$ gives a diagonal tree from $z_t$.
+The nonnegative quantity
+\begin{equation}\label{eq:risk}
+ R(N)=\sum_b\Tr((I-P_b)N_b)
+   =(2+2t)^2\E\frac{\Tr((I-P_b)(E\otimes F))}{s_xs_y}
+\end{equation}
+is comparable to the exclusion error by fixed positive constants. For $1/2<t<1$ the ranks of $P_+,P_-,P_0$ are $7,7,12$. Indeed there are three independent equal-index directions and four cross-type directions in each sign support. The error then lies in $[R/27,R/12]$.
+
+The integrand in \eqref{eq:risk} is continuous on the compact normalized parameter space $s_x=s_y=1$. At a zero the product range lies in the indicated support. For a sign outcome both factors have rank one, since the support contains only finitely many product rays and fixing one nonzero vector still allows every vector in the opposite range. The normalized diagonals thus form a pair. For label zero one has $E_{ii}F_{ii}=0$ for every $i$, giving a discard.
+By compactness, vanishing mean cost forces vanishing mean distance to $\Z$. This argument requires no extra turn to refine a leaf.
+Theorem~\ref{thm:tree} now proves (iii) implies (iv) and the depth lower bound. Approximation of \eqref{eq:povm} makes $R$ tend to zero, so (i) implies (iii).
+
+For sufficiency, implement the splits of Section~\ref{sec:construction} as diagonal effects with scaled coordinates $x,y$. A split of a cumulative vector into summands is implemented by taking entrywise ratios of each summand to its parent and applying the positive square roots of these relative effects. At zero parent entries complete arbitrarily off the occupied support.
+On a pair $i,j$ the physical cumulative effects are
+\[
+ E=\alpha(t\proj i+\proj j),\qquad F=\beta(\proj i+t\proj j)
+\]
+for positive, branch-dependent $\alpha,\beta$. On discards the supports are disjoint.
+Randomly permute the two indices in each type, independently between types and identically at both sites. The sums of $\alpha\beta$ are then the same for all four pairs. Completeness at $\ket{ii}$ gives their common value $1/(2t)$, since two pairs use $i$.
+
+On a useful branch measure the signs of the coherent pair in the basis
+$(\ket i\pm\ket j)/\sqrt2$ at each site and output their product. On a discard output zero. This gives \eqref{eq:povm} with the stated factor $1/(8t)$. The first actor can include the permutation in the first message. At extraction the active party can read its sign in the same instrument. The passive party confirms and reads its sign in one turn, with failure reported as zero. Thus the construction uses at most $n+2$ turns. This proves (iv) implies (ii), and (ii) implies (i).
+\end{proof}
+
+\subsection{A two-dimensional section}\label{sec:plane}
+In the ordered basis $\ket{ij},\ket{ji}$ of each cross-type plane the sign effect is
+\[
+ \frac14\begin{pmatrix}t&\epsilon\\\epsilon&1/t\end{pmatrix}.
+\]
+Replace $t,1/t$ in all four such planes by $x,y$, holding the equal-index part fixed and retaining the definition of $M_0$. This is an injective affine family. It is a POVM exactly when
+\[
+ x,y>0,\qquad xy\ge1,\qquad x,y\le2.
+\]
+Each point $(t,1/t)$ of Theorem~\ref{thm:povm}(iv) is exposed within this section, since the linear form $x/t+ty$ is at least two on the entire feasible region, with equality only there. The intervening open arcs of the hyperbola are missing even in the local closure.
+
+\begin{cor}\label{cor:semi}
+Every class of three-outcome POVMs on $\C^4\otimes\C^4$ between $\Lf$ and $\Lc$, inclusive, is nonsemialgebraic. This holds already on the displayed real affine section, while permitting complex protocols.
+\end{cor}
+\begin{proof}
+Substitution of \eqref{eq:povm} in a finite Boolean combination of polynomial sign conditions gives such a combination in $t$ after clearing positive denominators. On $(1/2,1)$ its solution set would consist of infinitely many isolated points by Theorem~\ref{thm:povm}, which is impossible.
+\end{proof}
+As in Theorem~\ref{thm:geometry}, this obstruction extends to o-minimal definability. In particular there is no single exact representation by finitely many fixed-size linear matrix inequalities with finitely many auxiliary real variables. Positivity is expressed by principal minors, and projection preserves semialgebraicity by the Tarski--Seidenberg theorem. These conclusions allow hierarchies of approximations with increasing size.
+
+\subsection{A channel with qubit outputs and no classical label}\label{sec:channel}
+For $i\le2<j$ define
+\[
+ A_{ij}=\sqrt t\,\ket0\bra i+\ket1\bra j,\qquad
+ C_{ij}=\ket0\bra i+\sqrt t\,\ket1\bra j .
+\]
+Let $q(u)$ equal zero or one according to the type of $u$. Define the channel $\Gamma_t$ by the following product Kraus operators
+\begin{equation}\label{eq:channel}
+ \frac{A_{ij}\otimes C_{ij}}{\sqrt{2t}},\qquad
+ \sqrt{\bra{uv}M_0\ket{uv}}\,
+          \ket{1-q(u),1-q(v)}\bra{uv}\quad (u\ne v).
+\end{equation}
+Completeness follows from the diagonal entries of $M_++M_-$. At an integer parameter use the permutation-averaged protocol above, compressing a confirmed pair coherently to a qubit at each site. On discards read the indices and prepare the indicated states. This realizes \eqref{eq:channel} in finite depth.
+
+\begin{cor}\label{cor:channel}
+For $1/2\le t<1$, $\Gamma_t\in\Lc$ exactly at $t=n/(n+1)$ with $n\ge1$. Every class of channels from $4\otimes4$ to $2\otimes2$ between $\Lf$ and $\Lc$ is nonsemialgebraic.
+\end{cor}
+\begin{proof}
+Group each output with its own input in the Choi space. The four local operator directions
+$\ket{q(u)}\bra u$ and the four directions $\ket{1-q(u)}\bra u$ give two orthogonal sectors. The Choi range uses only first-sector times first-sector and second-sector times second-sector. A product in the range must be in one of these joint sectors since otherwise it has a nonzero cross component. In the first, after scaling columns by $S_A,S_C$, the generators have the form $(\ket i+\ket j)^{\otimes2}$ in these operator coordinates. The argument for \eqref{eq:span} applies. In the second, the two index sets are disjoint.
+
+If local channels converge to $\Gamma_t$, their unnormalized Choi matrices have vanishing trace outside that range. Refine the local terminal maps into product Kraus operators. The argument of \eqref{eq:risk} applies to their vectorizations with the projector onto the Choi range. Now $s_x,s_y$ are squared Frobenius norms after column scaling, and the vectors $x,y$ consist of the squared scaled column norms. Zeros of the normalized cost again give only pairs and discards. Theorem~\ref{thm:tree} proves necessity. Choi entries of \eqref{eq:channel} are rational in $\sqrt t$ since the single-index weights occur squared in the vector outer products. The proof of Corollary~\ref{cor:semi} applies with this new parameter.
+\end{proof}

@@ -1,0 +1,239 @@
+\subsection{Two kinds of partial prediction}\label{sec:partialphases}
+We now fix a partial prediction at one stopping line. Unlike
+Proposition~\ref{prop:twoforecast}, the result below has no extra
+terminal moment hypothesis. The prediction is kept fixed in the
+subtree, so the two results allow different update rules.
+
+\begin{theorem}\label{th:partialphases}
+In the single-copy model of Section~\ref{sec:forecast}, choose one
+of the following conditions on an exact successful product map:
+\begin{enumerate}
+ \item prescribed determinant phases $\lambda_i,\lambda_j$ at two
+ opposite sites,
+ \item a prescribed product $\lambda_i\lambda_j$ at two adjacent sites.
+\end{enumerate}
+For either condition fixed at the root, the largest total LOCC
+probability of the matching successes is $1/4$. The same upper bound
+holds if one chooses the condition, sites and unit phase values
+from the history at a stopping line on which at least one cross
+block $X_i$ vanishes at each node. The vanishing site may vary.
+No restrictions are imposed on other outcomes, subsequent
+interventions or the number of finite rounds.
+\end{theorem}
+
+Here a stopping line meets each path to be counted exactly once.
+For indications of success on finite prefixes one can truncate and
+then take the increasing limit. In particular, prescribing two
+individual phases on adjacent sites suffices by taking their
+product. For two opposite sites the separable value with those
+phases fixed is still $1/3$ by Theorem~\ref{th:phases}.
+
+\paragraph{Common setup.}
+Use the order $1,2,3,4=A,D,C,B$ and write the cumulative local maps
+as $[A_i,B_i]$. We use unnormalized effects for which a local split
+sums to the parent. Write $\tau=\Tr/2$, $\norm X^2=\tau(X^\dagger X)$
+also for rectangular matrices, $g_i=\norm{A_i}^2$, $h_i=\norm{B_i}^2$
+and $X_i=A_i^\dagger B_i$. The real inner product is
+$\Re\tau(X^\dagger Y)$. On positive exact successes of weight $h$,
+\[
+ D=\prod_i\sqrt{|\det X_i|}=2h,\qquad\prod_i\lambda_i=1.
+\]
+By symmetry take sites $1,3$ for the first condition and $1,2$ for
+the second. A symmetry interchanging the matchings also interchanges
+flag blocks and conjugates the determinant phases. Multiplying
+the $B_i$ by unit scalars of product one reduces the specified
+values to one, as in Section~\ref{sec:phases}. This can be done
+separately in each subtree. At the root the flag protocol, undoing
+the phase changes, attains $1/4$.
+
+We construct nonnegative functions $F$ on cumulative effects
+satisfying $F_{\rm par}\ge\sum F_{\rm child}$ for each local
+split and $F\ge2D=4h$ on the counted leaves. If a local block loses
+column rank, no positive exact descendant is possible. At the
+stopping line we will bound the appropriate $F$ by the common cost
+\begin{equation}\label{eq:precost}
+ \norm{A_1A_4^{\mathsf T}}\norm{A_3A_2^{\mathsf T}}
+ \norm{B_1B_2^{\mathsf T}}\norm{B_3B_4^{\mathsf T}} .
+\end{equation}
+This cost is the geometric mean of the two matching weights. It
+starts at one and is superadditive for a local split by
+Cauchy--Schwarz. On any matching edge with endpoint blocks $U,V$ we
+may change them to $UC,VC^{-\mathsf T}$, $\det C=1$, throughout
+the subtree. This leaves the edge product, zero cross blocks,
+determinant phases and effect additivity intact. With full column
+rank choose $C$ making $(UC)^\dagger UC$ scalar. Then the product
+of the two changed norms equals $\norm{UV^{\mathsf T}}$.
+These changes can be made independently on the four edges because
+the two incident edges use different flag blocks.
+
+Write $X^\#=J\bar XJ^\dagger=\operatorname{adj}(X)^\dagger$
+and $\mathbb H=\{X:X^\#=X\}$. The involution is multiplicative and
+$q$ of Section~\ref{sec:phases} is the orthogonal projection onto
+$\mathbb H$ in $\mathbb H\oplus\mathrm i\mathbb H$. In particular
+\[
+ \norm{q(X)}^2=(\norm X^2+\Re\det X)/2.
+\]
+The adjugate in order two is linear, isometric and self-adjoint
+for the real inner product. It preserves the two subspaces.
+
+\paragraph{A quadratic estimate used twice.}
+For two matrices $U,V$ with two columns set $t=\norm U^2\norm V^2$.
+For $v\in\mathbb H$,
+\begin{equation}\label{eq:twoweights}
+ \inf_{L\in\mathbb H}\left[
+ \norm{U(v+\mathrm iL)V^{\mathsf T}}^2+2t\norm L^2\right]\le t\norm v^2.
+\end{equation}
+For $t>0$, diagonalize the two Grams by special unitaries, which
+preserve $\mathbb H$ in these coordinates. After division by $t$
+the four entry weights are $(1\pm a)(1\pm b)$ with $0\le a,b\le1$.
+On the diagonal pair $z,\bar z$ of $v$, the correction adds
+$u,-\bar u$. Minimizing in $u$ gives the coefficient
+$1+ab-(a+b)^2/(3+ab)\le1$ of $|z|^2$, since $(a+b)^2\ge4ab$.
+The off-diagonal pair needs no correction as its coefficient is
+$1-ab$. The assertion for $t=0$ is immediate.
+
+\subsection{The potential for opposite phases}
+Set $t_1=h_2g_4$, $t_3=g_2h_4$. For $v,w\in\mathbb H$ define
+\begin{align*}
+ \mathcal M(v,w)=\inf_{L,N\in\mathbb H}\big\{
+ &\norm{\bar B_2(v+\mathrm iL)A_4^{\mathsf T}
+       -\bar A_2(w+\mathrm iN)B_4^{\mathsf T}}^2\\
+ &+2t_1\norm L^2+2t_3\norm N^2\big\}.
+\end{align*}
+It is a nonnegative quadratic form, being a squared distance to a
+linear subspace in an enlarged space. For fixed correctors the
+expression is positive and linear in either even-site effect, with
+the other fixed. The infimum gives separate concavity and homogeneity.
+By \eqref{eq:twoweights}, $\mathcal M(v,0)\le t_1\norm v^2$ and
+$\mathcal M(0,w)\le t_3\norm w^2$.
+
+Put $\beta_j=\sqrt{g_jh_j}$ for $j=1,3$,
+$v=q(X_1^\dagger)/\beta_1$, $w=q(X_3)/\beta_3$. Their norms are at
+most one by \eqref{eq:qphase}, since the normalized Frobenius and
+operator norms agree in $\mathbb H$. With fixed $\rho>0$ put
+\begin{equation}\label{eq:diagonalpotential}
+ 2F=\beta_1\beta_3\big[\rho t_1(1-\norm v^2)
+   +\rho^{-1}t_3(1-\norm w^2)+\mathcal M(\sqrt\rho\,v,w/\sqrt\rho)\big],
+\end{equation}
+taking zero when $\beta_1\beta_3=0$. This function is nonnegative
+and separately concave homogeneous at the even sites. At site 1,
+up to a positive factor, it has the form
+\[
+ c\beta_1+\ell(q(X_1^\dagger))-
+         \rho\,Q(q(X_1^\dagger))/\beta_1,\quad
+ Q(v)=t_1\norm v^2-\mathcal M(v,0)\ge0.
+\]
+Here $\ell$ is real linear and
+$c=\rho t_1+\rho^{-1}[t_3(1-\norm w^2)+\mathcal M(0,w)]\ge0$.
+The negative quadratic perspective is concave and nondecreasing in
+the denominator. Apply concavity of $\beta_1$ and argue likewise at
+site 3. If a cross block vanishes the mixed contribution in
+$\mathcal M$ vanishes, directly for an odd site and by orthogonality
+of the two terms in the norm for an even site. Thus
+$2F\le\beta_1\beta_3(\rho t_1+\rho^{-1}t_3)$. Choose
+$\rho=\sqrt{t_3/t_1}$ at the stopping node and keep it fixed below.
+This gives $F\le\prod_i\sqrt{g_i h_i}$, equal to
+\eqref{eq:precost} in the balanced edge coordinates described above.
+
+\paragraph{Evaluation on a counted leaf.}
+Use the determinant roots $a_i,b_i$ for $A_i,B_i$ of
+\eqref{eq:qsym}, so $\prod a_i=\prod b_i$. Denote the common
+matrix $M$ there by $H$, chosen positive by a common unitary
+rotation of the even outputs (right polar decomposition).
+The odd normalized blocks are $K_1,K_2,K_3,K_4$ in that order.
+The phases of $\bar a_jb_j$ at $j=1,3$ are signs $\sigma_j$.
+The two coefficients $\sigma_1\bar b_2a_4$ and
+$\sigma_3\bar a_2b_4$ have the same phase by the equality of root
+products. The minus sign of $A_2/a_2$ in \eqref{eq:qsym} therefore
+turns the difference into a sum.
+
+For $j=1,3$ take $(k,l)=(2,1),(3,4)$ respectively and, within
+each group, define
+\begin{align*}
+ n_j&=\norm{K_k}\norm{K_l},\quad U=H K_k^{-\dagger},\quad
+ V=H K_l^{-\dagger},\quad A=UU^\dagger,\quad B=VV^\dagger,\quad Z=H^2,\\
+ m_j&=\tau(A)\tau(B),\quad W_j=q(K_k^\dagger K_l),\quad
+ s_j=n_j^2-\norm{W_j}^2=(\tau(A^{-1}B)-1)/2\ge0 .
+\end{align*}
+The last identity follows by the formula for $\norm{q(\cdot)}^2$
+and $\tau(P^{-1})=\tau(P)$ for determinant one in order two.
+Since $K_k^\dagger K_l=U^{-1}ZV^{-\dagger}$,
+$UW_jV^\dagger=(Z+AZ^{-1}B)/2$. We have $\beta_j=|a_jb_j|n_j$,
+$t_1=|b_2a_4|^2m_1$ and $t_3=|a_2b_4|^2m_3$.
+Set $x_1^2=\rho |b_2a_4|n_3/(|a_2b_4|n_1)$, $x_1>0$,
+$x_3=1/x_1$. Substitution into \eqref{eq:diagonalpotential},
+absorbing the same real factors and signs into the correctors,
+gives
+\begin{equation}\label{eq:oppminimum}
+ \frac{2F}{D}=\inf_{L_j\in\mathbb H}\left[
+ \sum_j x_j^2m_j(s_j+2\norm{L_j}^2)
+ +\norm{\sum_j x_j U_j(W_j+\mathrm iL_j)V_j^\dagger}^2\right].
+\end{equation}
+
+\paragraph{A single real projection.}
+Write $P=\sum_j x_j^2m_js_j$. It suffices to treat $P<4$.
+Apply $\norm Y^2\ge2c\Re\tau(Y)-c^2$ for real $c$ in the second
+term of \eqref{eq:oppminimum}. The squared norm of the projection
+of $U^\dagger V$ on $\mathrm i\mathbb H$ is
+\[
+ (\tau(AB)-1)/2=m_j-1-s_j=m_j k_j^2,\qquad
+ k_j=\sqrt{1-(1+s_j)/m_j}.
+\]
+Completing squares in the $L_j$ gives
+\begin{equation}\label{eq:oppline}
+ \frac{2F}{D}\ge P+c\sum_jx_j h'_j-c^2\Big(1+\tfrac12\sum_j k_j^2\Big),
+ \qquad h'_j=\tau Z+\Re\tau(AZ^{-1}B).
+\end{equation}
+In Pauli coordinates $A=a_0I+\mathbf a\cdot\sigma$,
+$B=b_0I+\mathbf b\cdot\sigma$ with
+$a_0b_0=m_j$ and $a_0^2-|\mathbf a|^2=b_0^2-|\mathbf b|^2=1$.
+Using $Z^{-1}=\operatorname{adj} Z$ gives
+\[
+ h'_j=2\tau(Z C_j),\qquad C_j=(m_j-s_j)I-
+                 (a_0\mathbf b+b_0\mathbf a)\cdot\sigma/2.
+\]
+The squared length of its Pauli vector is
+$m_j^2-(a_0^2+b_0^2+2m_j(1+2s_j))/4\le m_j^2k_j^2$.
+For $C=\sum_j x_j C_j$, $X=x_1+x_3$, $T=\sum_jx_js_j$ and
+$R=\sum_jx_jm_jk_j^2$, the triangle and Cauchy--Schwarz inequalities give
+\[
+ \tau C=X+R,\qquad
+ \det C\ge(X+R)^2-\Big(\sum_j x_jm_jk_j\Big)^2
+       \ge X^2+(X-T)R,
+\]
+using $\sum_jx_jm_j=X+T+R$. We show below that
+\begin{equation}\label{eq:oppdet}
+ X^2+(X-T)R\ge(4-P)\Big(1+\tfrac12\sum_j k_j^2\Big)>0 .
+\end{equation}
+Thus $C>0$ and $\sum_j x_j h'_j=2\tau(ZC)\ge2\sqrt{\det C}$.
+Optimizing in $c$ in \eqref{eq:oppline} proves $2F/D\ge4$.
+
+\paragraph{Proof of \eqref{eq:oppdet}.}
+Order the groups so $x=x_1\le y=x_3$, $xy=1$, and let $e=y-x$,
+$z_j=x_js_j$. From $m_j\ge1+s_j$ and completion of a square in
+$z_1-z_3$ we have
+\[
+ P\ge\sum_j(z_j^2+x_jz_j)\ge T^2/2+XT/2-e^2/8 .
+\]
+Thus $T<X$ since $P<4$. If $e\ge2$ then $X^2\ge8$ suffices.
+Otherwise put $d=(4-P)/2$, $c_j=x_j(X-T)$. Since
+$m_j\ge1/(1-k_j^2)$ and
+$du-c_ju/(1-u)\le(\sqrt d-\sqrt{c_j})_+^2$ for $0\le u<1$,
+it suffices to show
+\[
+ \sum_j(\sqrt d-\sqrt{c_j})_+^2\le e^2+P .
+\]
+If both $c_j<d$, sum the upper bounds $d-c_j$ to obtain
+$XT-P-e^2\le P$. If neither is below $d$ the assertion is immediate.
+Otherwise only the smaller $c_1$ contributes. When $P\ge4/3$ use
+$d\le P$. When $P<4/3$,
+\[
+ d-c_1=xe+xT-P/2\le xe+P/2+e^2/8\le e+P/2.
+\]
+Indeed $xT\le XT/2\le P+e^2/8$, and $xe+e^2/8\le e$ since
+$x>\sqrt2-1>1/7$ and $e=(1-x)(1+x)/x$. Hence
+\[
+ (\sqrt d-\sqrt{c_1})^2\le(e+P/2)^2/d
+       \le(e^2+P)(1+P/4)/d\le e^2+P.
+\]
+This completes the opposite-site estimate.

@@ -1,0 +1,208 @@
+\section{A dual inequality for the four corrections}\label{sec:dual}
+
+\subsection{The dual variables}
+In this section $D_*$ denotes the determinant from
+Proposition~\ref{prop:distance}. Write
+\[
+ U=w_1 e+d f,\quad T=t e+j f,\qquad
+ D_*=1+|x_1|^2+|x_2|^2+\norm U^2+\norm T^2+
+       \norm{x_1T-x_2 U}^2+|U\wedge T|^2
+\]
+where the last wedge is in the first two coordinates.
+For vectors in $\C^3$ use juxtaposition for the bilinear pairing.
+Let $z=(z_0,z_m)\in\C^2\oplus\C$ and take $u,b_*,H_*\in\C^3$
+satisfying
+\begin{equation}\label{eq:dcon}
+ X_0 z=e u=:\widehat a,\qquad Y_0 z=f b_*=:\widehat c,
+ \qquad Y_0 u=f H_*,\qquad X_0 b_*=e H_* .
+\end{equation}
+Then \eqref{eq:distance} is equivalent to
+\begin{equation}\label{eq:dualm}
+ \Delta:=D_*+A_*C_*\norm z^2+C_*\norm u^2+
+       A_*\norm{b_*}^2+\norm{H_*}^2-2\Real(Z_0 z)\ \ge0
+\end{equation}
+for all such vectors. Indeed the squared distance to a subspace
+is the maximum of twice the real pairing minus the squared dual norm
+over its annihilator. This follows by orthogonal projection and
+completion of a square, conjugating the dual coordinates when using
+the bilinear pairing. Apply this with the four weights in
+\eqref{eq:distance} and scale the dual vectors by $A_* C_*$.
+The maximum is attained.
+
+Write $u=\widehat a e+u' e'+u'' e_m$,
+$b_*=\widehat c f+b' f'+b''e_m$ and
+\[
+ \Bv=C_*(|u'|^2+|u''|^2)+A_*(|b'|^2+|b''|^2)+\norm{H_*}^2 .
+\]
+The identity
+\[
+ Z_0 z=(x_1 T-x_2 U)z_0+(\alpha T-\gamma U)z_0+
+               (x_1+\alpha)\widehat c-(x_2+\gamma)\widehat a
+\]
+gives
+\begin{equation}\label{eq:completion}
+\begin{aligned}
+ \Delta={}&\norm{x_1T-x_2 U-\ol z_0}^2+|U\wedge T|^2
+       +\norm{T-\alpha\ol z_0}^2+\norm{U+\gamma\ol z_0}^2\\
+ &+|x_1-\ol{\widehat c}|^2+|x_2+\ol{\widehat a}|^2
+       +\alpha^2\gamma^2\norm{z_0}^2+A_* C_*|z_m|^2+\Bv\\
+ &+1+|\alpha\widehat c|^2+|\gamma\widehat a|^2
+                    -2\Real(\alpha\widehat c-\gamma\widehat a).
+\end{aligned}
+\end{equation}
+For $\alpha\gamma=0$ the last line is a square, proving the
+proposition in that case. Henceforth both numbers are positive.
+
+\subsection{Two symmetric equations}
+Drop just the first two squares in \eqref{eq:completion}, calling the
+remainder $\cost$. Put $W_*=\alpha\gamma z_0$,
+$n=\alpha\gamma z_m$, $R_*=\norm{W_*}^2$.
+Introduce the following two rows of scalars. The notation is local to
+this reduction and the appendix.
+\[
+\begin{array}{c|cccc}
+i&a_i^*&q_i&\xi_i&(p_i,h_i)\\ \hline
+1&\gamma^2&-\gamma\widehat a&\gamma\ol{x_2}&(eW_*,e'W_*)\\
+2&\alpha^2&\alpha\widehat c&\alpha\ol{x_1}&(fW_*,f'W_*)
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+i&K_i&D_i&s_i\\ \hline
+1&\gamma(t+vj)&\gamma g j&\gamma(t-vj)\\
+2&-\alpha(d+v w_1)&-\alpha g w_1&-\alpha(d-v w_1)
+\end{array}
+\]
+For the remainder of this section write $a_i$ for $a_i^*$.
+Set $V_i=g(a_i+\ol{\xi_i})/2$. With $j'=3-i$,
+\begin{equation}\label{eq:scaled}
+ a_i q_{j'}=p_i s_i-h_i D_i-n V_i .
+\end{equation}
+This follows by resolving $X_0,Y_0$ into their parallel and transverse
+components in \eqref{eq:dcon}. Let
+\[
+ M_*=1-|1-q_1|^2-|1-q_2|^2,\qquad
+ N_*=\frac{(1+a_1)(1+a_2)}{a_1 a_2}.
+\]
+Then
+\begin{equation}\label{eq:energy}
+ \cost=-M_*+R_*+N_*|n|^2+\Bv+
+ \sum_{i=1}^2\frac{|K_i-\ol{p_i}|^2+|D_i-\ol{h_i}|^2+|\xi_i-q_i|^2}{a_i}.
+\end{equation}
+We will rule out $\cost\le0$ if $g>0$, and $\cost<0$ if $g=0$.
+In a putative exception $0\le R_*\le M_*$ and $M_*>0$. Indeed if $M_*=0$, vanishing of the squares and \eqref{eq:scaled} imply
+$q_1=q_2=0$, a contradiction. Put $u_i=\Real q_i>0$,
+$X_i=|q_i|$, $J_*=u_1 u_2$. In particular
+\[
+     2J_*-M_*=(1-u_1-u_2)^2+\sum_i(\Imag q_i)^2\ge0 .
+\]
+
+\subsection{The scalar certificate}
+In an expression indexed by $i$, let $j'=3-i$. Set
+$c_i=a_i/(1+a_i)$, $b_i=1-c_i$, $\eta_*=1/5$.
+The following auxiliary weights will be chosen in
+Appendix~\ref{app:verify}. Take $l_i>0$, $\theta=l_1+l_2$,
+$\delta_i\ge0$, and write
+\[
+\begin{aligned}
+ d_i&=1-l_i^2 R_*-\frac{(1-l_i u_i)^2}{1+a_i\theta l_i},
+ &H_i&=\theta l_i+\frac{2l_i u_i-l_i^2(u_i^2+R_*)}{a_i},\\
+ T_i&=(1+\delta_i)l_i u_i,
+ &S_i&=\frac{(a_i+X_i)^2}{a_i(1+a_i)},\\
+ P_*&=1-\tfrac14\sum_i b_i(l_i^2 R_*+c_{j'} T_i^2),
+ &C_i&=\delta_i l_i u_i/X_i .
+\end{aligned}
+\]
+\begin{lemma}[Scalar check]\label{lem:scalar}
+Weights exist with $d_i>0,\ l_i(u_i^2+R_*)\le2u_i,\ P_*>0$
+such that, for
+\begin{align*}
+ E_0&=2J_*\theta-M_*+(1-\theta^2)R_*,
+ &E_1&=l_1 l_2 R_*/2,\\
+ E_2&=(1-\eta_*)R_*\frac{H_1 H_2}{H_1+H_2},
+ &F_1&=\tfrac14 R_*\sum_i l_i^2 S_i,\\
+ E_3&=\sum_i\left(2C_i X_i(u_{j'}-R_*/a_i)
+                  -\frac{4 C_i^2 X_i^2 R_*}{\eta_* d_i a_i}\right),
+ &F_2&=\tfrac14\left(\sum_i T_i\sqrt{c_{j'} S_i}\right)^2 ,
+\end{align*}
+we have
+\begin{equation}\label{eq:scalar}
+ E_0\ge0,\qquad P_*(E_0+E_1+E_2+E_3)\ \ge\ \tfrac{17}{16}(F_1+F_2).
+\end{equation}
+\end{lemma}
+The proof is the integer subdivision in Appendix~\ref{app:verify}.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:distance}]
+The last two equations in \eqref{eq:dcon} read
+\[
+ f H_*=-q_1 s_1/a_1-(D_1 u'+V_1 u'')/\sqrt{a_1},\qquad
+ e H_*=-q_2 s_2/a_2+(D_2 b'+V_2 b'')/\sqrt{a_2}.
+\]
+For arbitrary complex multipliers $\lambda_i$, completing squares
+in $\Bv$ gives
+\[
+ \Bv\ge 2\Real\sum_i\lambda_i q_i s_i/a_i
+   -\norm{\lambda_1 f+\lambda_2 e}^2
+   -\sum_i|\lambda_i|^2 b_i(|D_i|^2+|V_i|^2)/a_i.
+\]
+Average the estimates for $\lambda_i=l_i p_i$ and
+$\lambda_i=l_i p_i\ol{q_i}/q_i$. The first vector norm squared is
+$\theta\sum_i l_i|p_i|^2-l_1 l_2 g^2 R_*$, since
+$\norm{p_1 f-p_2 e}^2=g^2 R_*$. The second is at most
+$\theta\sum_i l_i|p_i|^2$. The averaged first term is, by
+\eqref{eq:scaled},
+$2\theta J_*+2\Real\sum_i l_i u_i(h_iD_i+nV_i)/a_i$.
+As $|p_i|^2+|h_i|^2=R_*$, putting $A_i=K_i-\ol{p_i}$ yields
+\[
+\begin{aligned}
+ Q_i&=|A_i|^2+(1+a_i\theta l_i)|h_i|^2+(1-b_i l_i^2 R_*)|D_i|^2
+                       -2(1-l_i u_i)\Real(h_iD_i),\\
+ \cost&\ge E_0+g^2 E_1+N_*|n|^2+
+ \sum_i\frac{Q_i+|\xi_i-q_i|^2-2l_i u_i|n V_i|-b_i l_i^2 R_*|V_i|^2}{a_i}.
+\end{aligned}
+\]
+Completing the $D_i$ square gives $Q_i\ge a_i H_i|h_i|^2$, since
+\[
+ 1-\frac{(1-l_i u_i)^2}{1-b_i l_i^2 R_*}
+ =\frac{2l_i u_i-l_i^2(u_i^2+b_i R_*)}{1-b_i l_i^2 R_*}
+ \ge 2l_i u_i-l_i^2(u_i^2+R_*)\ge0.
+\]
+On $W_*$ the form $\sum_i H_i|h_i|^2$ has trace $H_1+H_2$ and
+determinant $g^2 H_1H_2$. Its smaller eigenvalue is at least the
+determinant divided by the trace. Thus the fraction $1-\eta_*$
+of the $Q_i$ terms contributes at least $g^2 E_2$.
+
+Completing the $h_i$ square instead gives a coefficient
+$d_i+c_i l_i^2 R_*$ on $|D_i|^2$. Consequently
+$Q_i\ge |A_i|^2+d_i|D_i|^2$. When $g>0$, \eqref{eq:scaled} implies
+\[
+ a_i u_{j'}-R_*-|nV_i|\le |p_i A_i-t_iD_i|,\qquad
+ t_i=h_i+2v p_i/g,\qquad
+ g^2(|p_i|^2+|t_i|^2)\le4R_* .
+\]
+The last inequality follows because the matrix with diagonal entries
+$g$, upper entry $2v$ and lower entry zero has operator norm $1+v$.
+Cauchy--Schwarz and $0<d_i\le1$ therefore give
+\[
+ \eta_* Q_i\ge 2g^2 C_i X_i(a_i u_{j'}-R_*-|n V_i|)
+                  -4g^2 C_i^2 X_i^2 R_*/(\eta_* d_i).
+\]
+For $g=0$ the same lower bound is trivial. This supplies $g^2 E_3$
+and increases the coefficient $l_i u_i$ of $|n V_i|$ to at most
+$T_i$. Minimize over $|n|$ and use
+$N_*=1/(c_1c_2)$, $|V_i|\le g(a_i+X_i+|\xi_i-q_i|)/2$.
+Besides $\sum Y_i^2$ for $Y_i=|\xi_i-q_i|/\sqrt{a_i}$, we now
+subtract $g^2(F_1+F_2)$ calculated with each $X_i$ in $S_i$
+increased by $\sqrt{a_i}Y_i$. This is a sum of three squares of
+affine functions of $Y$. Before the factor $g^2$, their constant
+vector has norm $\sqrt{F_1+F_2}$ and their linear coefficient matrix
+has Frobenius norm $\sqrt{1-P_*}$. Hence
+\begin{align*}
+ \cost&\ge E_0+g^2(E_1+E_2+E_3)
+     +\norm{Y}^2-g^2(\sqrt{F_1+F_2}+\sqrt{1-P_*}\norm{Y})^2\\
+ &\ge E_0+g^2\big(E_1+E_2+E_3-(F_1+F_2)/P_*\big)\\
+ &\ge (1-g^2)E_0+\frac{g^2(F_1+F_2)}{16P_*}.
+\end{align*}
+The last expression is nonnegative and is positive if $g>0$,
+since $F_2>0$. This rules out the putative exception and proves
+the proposition.
+\end{proof}

@@ -1,0 +1,266 @@
+\section{Finite protocols with fourth-order error}\label{sec:build}
+We now build actual LOCC protocols. We first specify the coefficients
+of positive effects, then give the final local operations for each
+signature. Throughout this construction use unnormalized effects and
+include branching weights in the coefficients at the site that splits.
+
+\subsection{Coordinates and the final readout}\label{sec:readout}
+For the qubits use the $P_i$ as the three generators of local effects.
+For the qutrits use $[j]$ at $A$ and $[j]/d_j$ at $B$. In both cases
+the starting triples are $(1,1,1),(u,y,1)$. A step splits the active
+triple into nonnegative summands and keeps the passive triple.
+All such steps are physical. Given a cumulative operator $L$ and
+effects $E_j$ summing to $L^\dagger L$, use
+$\sqrt{E_j}L^+$ on the image of $L$ with $L^+$ the pseudoinverse.
+Complete the instrument on its orthogonal complement. Each resulting
+cumulative operator is $\sqrt{E_j}$ by support inclusion. Arbitrary
+output maps with the same effect may be used at a terminal via polar
+decomposition.
+
+At a useful leaf of type $i=1,2$, only coordinates $i,3$ remain on
+either side and they are $(Rr,R),(St,S)$ for ratios $r,t\ge0$.
+Leaves where a different readout is prescribed are called residual
+leaves. Write
+\begin{equation}\label{eq:sums}
+    A_i=\sum_i RSr,\qquad B_i=\sum_i RSt,\qquad
+    C_i=\sum_i RS\sqrt{rt},
+\end{equation}
+where the sums are over the useful leaves of type $i$.
+We arrange $A_i=B_i=T_i$ and $C_1=T_1$. On residual leaves split
+both local effects into their individual generators and communicate
+the labels. Conservation of each bilinear coordinate gives total
+coefficient $d_j$ on the pair $ij$ across all leaves. Thus, after
+the useful leaves, the only off-diagonal pairs remaining have weights
+\[
+ \begin{array}{c|rrrrr}
+     ij&12&21&13&23&32\\ \hline
+     \text{weight}&y&u&1-u&1-v&y-v .
+ \end{array}
+\]
+There is no $31$ since $B_1=u$. Pairs $jj$ complete the corresponding
+diagonal coefficients.
+
+\paragraph{Qutrit measurement.}
+On a useful leaf, after applying the diagonal filters, read the two
+local bases $(\ket i\pm\et^{\ii\phi}\ket3)/\sqrt2$ with a common
+random $\phi$ uniform on $\{0,\pi/2\}$. Announce the product of the
+two signs. The random phase removes the $ii,33$ coherence and preserves
+the $i3,3i$ coherence. The block on $i3,3i$ in sign $\sigma$ is
+\[
+        \frac12\begin{pmatrix} A_i&\sigma C_i/\sqrt{d_i}\\
+                        \sigma C_i/\sqrt{d_i}&B_i/d_i\end{pmatrix}.
+\]
+In residual leaves announce a fair sign for matched labels and zero
+otherwise.
+
+\paragraph{Qubit measurement.}
+At $A$ use the local effects
+$\tfrac R2[\sqrt r\,r_i^A+\ii e\,r_3^A]$ with $e=\pm1$,
+and at $B$ use $\tfrac S2[\sqrt t\,r_i^B+\ii e'\,r_3^B]$.
+These sum locally to the prescribed effects. Announce $i,\sigma=ee'$.
+Expanding the two terms for a given sign gives the coefficients
+$A_i/2,B_i/2$ on $i3,3i$, respectively. The coherences $ii,33$
+and $i3,3i$ have coefficients $-\sigma C_i/2,\sigma C_i/2$ and their
+adjoints. On residual pairs $ii$ for $i=1,2$ choose a fair sign of
+type $i$. Allocate any residual $33$ between types and randomize the
+sign. This determines $\gamma_i$ as the total $33$ coefficient put in
+type $i$. Assign all other pairs as in \eqref{eq:seven}.
+In the boundary construction below there is no residual $33$.
+There $\gamma_i=\sum_i RS$. In the exact constructions with
+$r=t$ the weights are admissible by Cauchy--Schwarz. The prescribed
+boundary weights are also admissible by Section~\ref{sec:targets}.
+
+\paragraph{Channels.}
+For qutrits use $D_j=D\ket j$ in the notation of
+\eqref{eq:smallchannel}, and for qubits use the operators of
+\eqref{eq:channel}. At each useful leaf take the two local maps
+\[
+     \sqrt R(\sqrt r\,D_i+\omega D_3),\qquad
+     \sqrt S(\sqrt{t/\xi_i}\,D_i+\omega D_3),
+\]
+where $\xi_i=d_i$ for qutrits and $\xi_i=1$ for qubits, and $\omega$
+is shared uniformly over the three cube roots of unity. These have
+the required effects by orthogonality of the outputs. In their
+averaged Choi matrix the only off-diagonal terms connect $D_iD_3$
+to $D_3D_i$, with total coefficient $C_i/\sqrt{\xi_i}$. On matched
+residual labels use the $D$ outputs. On unequal residual labels use
+the $E$ outputs in \eqref{eq:smallchannel} or the normalized local
+output vectors of $F_{ij}$ in \eqref{eq:channel}. This gives both
+channels up to the same coherence discrepancy.
+
+In summary, once the diagonal targets and the weight allocation are
+met, the only error in each object is a fixed linear expression in
+$v-C_2$. The implementation of the terminal readouts adds a bounded
+number of turns.
+
+\subsection{Two ways to enlarge a tree}
+In a normalized description the starting triples of a subtree are
+$(1,1,1)$ and $((1+w)^{-1},b,1)$. Here $w,b$ are auxiliary
+parameters. We build trees from the leaves towards the root, so a
+new mixture is executed \emph{before} its subtrees. Inside a subtree
+one may multiply the same coordinate in the two laboratories by
+a common positive factor throughout. This preserves every additive
+split and rescales the associated ratios.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{A split at $B$ with retention $r_0\in(0,1]$.}
+Use the old tree with weight $r_0$ and the vertex $(0,c_j,1)$
+at $B$ with weight $1-r_0$. At the vertex, site $A$ retains its
+second and third coordinates and discards the first as a residual
+leaf. The useful ratios are $1,c_j$ in type 2. Thus
+\[
+   1+w\mapsto(1+w)/r_0,\qquad b\mapsto r_0 b+(1-r_0)c_j .
+\]
+The three type-2 sums are multiplied by $r_0$ and increased by
+$(1-r_0)(1,c_j,\sqrt{c_j})$. The type-2 mass of $33$ becomes
+$r_0\gamma_2+1-r_0$.
+\item \emph{A split at $A$ with factor $D\ge1$.}
+First rescale the second coordinate throughout the old tree by $D$.
+Use this rescaled tree with weight $1/D$ at $A$ and with the remaining
+weight use the vertex $((1+w)^{-1},0,1)$ at $A$. At that vertex
+$B$ retains the first and third coordinates and discards the rest.
+The mean triple at $A$ is $((1+w/D)/(1+w),1,1)$. Rescale the first
+coordinate in both laboratories to restore $(1,1,1)$ at $A$.
+The net change is
+\[
+                  w\mapsto w/D,\qquad b\mapsto Db .
+\]
+All three type-2 sums stay fixed, since the factor $D$ cancels with
+the mixture weight. The type-2 mass of $33$ becomes $\gamma_2/D$.
+\end{enumerate}
+The first-type ratios always coincide and the construction uses
+all of the $31$ coefficient there. Hence its three sums equal
+$(1+w)^{-1}$. Both operations preserve the absence of residual $33$.
+
+\subsection{A mesh ending at the contact}
+Fix $s>0$, an integer $m$ tending to infinity and
+$h=s/m,\ s_j=jh,\ r_0=\et^{-h}$. Start at $w=b=0$, retaining
+coordinates 1 and 3 with unit ratios for type 1 and putting all
+the $33$ mass there. In each step $j=0,\ldots,m-1$ combine the two
+splits to move from $w=s_j$ to $w=s_j+h$.
+In the \emph{forward} construction take $B$ followed by $A$ in construction
+order, with
+\[
+ D_j^{\rm a}=\frac{(1+s_j)\et^h-1}{s_j+h}
+     =\et^h(1-\delta_-/(s_j+h)),\qquad \delta_-=h-1+\et^{-h}.
+\]
+In the \emph{reversed} construction use the same first step and for $j\ge1$
+reverse the order, taking $A$ then $B$, with
+\[
+ D_j^{\rm b}=\frac{s_j}{(1+s_j+h)\et^{-h}-1}
+   =\et^h/(1-\delta_+/s_j),\qquad \delta_+=\et^h-1-h .
+\]
+For sufficiently large $m$, $s_j\ge h>\delta_+$ in the reversed steps
+and all the factors are at least one. We use the two orders to adjust
+the mass of $33$ in the seven-outcome measurement.
+
+\paragraph{Fixing the diagonal data.}
+For each of the two trees put
+\[
+ H_j=(1-r_0)r_0^{m-1-j},\qquad
+ K_j=\prod_{\text{$A$ splits after the $B$ split of step $j$}}D .
+\]
+The product follows construction order. In particular it includes
+the same step's $D$ precisely when $B$ was used first. The preceding
+rules give, with $v_s=1-\et^{-s}$,
+\begin{equation}\label{eq:K}
+ A_2=\sum H_j=v_s,\quad B_2=\sum H_jc_j,\quad
+ C_2=\sum H_j\sqrt{c_j},\quad b_m=\sum H_j K_jc_j .
+\end{equation}
+First take $c_j=1$. Write $\Delta=\sum H_jK_j-s$. In a forward step,
+the excess $b_j-s_j$ is multiplied by
+$(s_j+1-\et^{-h})/(s_j+h)\le1$ and increased by
+\[
+  \frac{2(\cosh h-1)-h^2+2s_j(\sinh h-h)}{s_j+h}=O(h^3).
+\]
+The increment is strictly positive. In a reversed step the multiplier
+is $(1-\delta_+/s_j)^{-1}$ and the increment is
+\[
+                   2(\sinh h-h)+\delta_+^2/(s_j-\delta_+)=O(h^3).
+\]
+These statements follow by substituting the two update rules.
+The products of the multipliers are bounded, since
+$\sum_{j=1}^{m-1}\delta_+/s_j=O(h\log m)$. Therefore in both cases
+$\Delta=O(m^{-2})$.
+
+Uniformly in $j$, $K_j=\et^{s-s_j}+o(1)$. Indeed, after extracting
+$\et^h$ from each factor, its relative error is $O(h/(j+1))$ with
+total $O(h\log m)$, and at most one exponential factor is missing
+in the reversed order. Thus
+\begin{equation}\label{eq:V}
+ \bar K=\frac{\sum H_j K_j}{v_s},\qquad
+ V=\sum H_j(K_j-\bar K)^2\ \longrightarrow\
+          \et^s-1-\frac{s^2}{1-\et^{-s}}>0 .
+\end{equation}
+The limit follows by Riemann sums and is strictly positive by the
+nonconstancy of the exponential on $[0,s]$. Now choose, separately
+in each construction,
+\begin{equation}\label{eq:tune}
+                         c_j=1-\frac{\Delta}{V}(K_j-\bar K).
+\end{equation}
+These numbers are positive for large $m$. By \eqref{eq:K} this gives
+$b_m=s$ and $A_2=B_2=v_s$ exactly. The coherence error becomes
+\begin{equation}\label{eq:fourth}
+       v_s-C_2=\tfrac12\sum H_j(1-\sqrt{c_j})^2=O(m^{-4}),
+\end{equation}
+because $c_j-1=O(m^{-2})$ uniformly. The correction to the diagonal
+data is first order in $c_j-1$, while the remaining loss is second
+order in the same quantity.
+
+\paragraph{Fixing the $33$ allocation.}
+Let $e_j$ be the type-2 mass after $j$ steps minus $\Gamma(s_j)$.
+This number does not depend on the $c_j$. In a forward step,
+\[
+ r_0 D_j^{\rm a}e_{j+1}
+ =r_0^2e_j-(1-r_0)^2/2+\delta_-\Gamma(s_j+h)/(s_j+h).
+\]
+The total increment after $r_0^2e_j$ is negative. In fact
+$\Gamma(x)/x$ decreases, and at $s_j=0$ the strict inequality
+reduces to $\sinh h>h$. In the first common step $e_1=O(h^3)$
+by Taylor expansion. Since $e_0=0$, the forward construction ends
+strictly below the required mass. In a reversed step,
+\[
+ e_{j+1}=r_0^2(1-\delta_+/s_j)e_j+
+ r_0^2\left((\et^h-1)^2/2-\delta_+\Gamma(s_j)/s_j\right).
+\]
+The increment is positive since $\Gamma(x)/x<1$ and
+$(\et^h-1)^2/2>\delta_+$ by differentiation. At the last step it is
+at least $c_s h^2$ for $c_s>0$ and large $m$, using $s_j\ge s/2$.
+The multipliers are in $(0,1)$. The last increment therefore
+more than compensates for the $O(h^3)$ initial deficit. A public
+mixture of the two trees gives the exact mass $\Gamma(s)$ while
+keeping \eqref{eq:fourth}. The other three signatures require no
+such mixing.
+
+\input{constant}
+
+\subsection{Reaching every parameter in the theorem}
+For case I apply a final $A$ split of factor $D=c$ to the tree at
+the contact. It sends $w=s$ to $a=s/c$, sends $b=s$ to $cs$,
+preserves all type-2 sums, and divides the type-2 mass by $c$.
+For case II use a final $B$ split with retention $k$ and new type-2
+ratios $1,1$. This gives
+\[
+       u=k/(1+s),\quad v=1-k\et^{-s},\quad y=1+k(s-1),
+       \qquad\gamma_2=1-k+k\Gamma(s).
+\]
+The coherence error is multiplied by $k$. All coefficient changes
+are made before using the physical frame at the final root.
+By Section~\ref{sec:pairing}, at most $m+O(1)$ turns suffice.
+Choosing an even $m$ as large as possible subject to this depth gives the upper bounds in
+Theorems~\ref{th:first} and \ref{th:boundary}.
+
+For $u+v>1$ and $y>G(u,v)$ instead use the forward construction with
+$c_j=1$. The first three sums for each type are exact, and the
+required second coordinate at $B$ approaches $G(u,v)$ from above.
+Choose $m$ large enough that this coordinate is smaller than $y$,
+and put the excess in a residual summand with zero third coordinate
+at $B$. For \eqref{eq:seven} use the weights produced by the tree.
+Finally if $u+v\le1$, first take $y=v$. Split $(u,v,1)$ at $B$ as
+\[
+       (u,0,u)+(0,v,v)+(0,0,1-u-v).
+\]
+At the first two vertices have $A$ confirm the indicated coordinate
+together with coordinate 3, giving ratios $1,1$. The other leaves are
+residual. Again any excess $y-v$ is residual. This proves finite
+implementation throughout the required strict region.

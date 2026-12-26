@@ -8,10 +8,10 @@ Pauli tuples the optimal probability is $1/4$ under local operations
 and classical communication, whereas a complete separable instrument
 attains $1/(2+\sqrt2)$. For an arbitrary pair we compute the separable
 optimum from four eigenangles and bound the local probability uniformly
-by $3/11$, with a strict inequality. The proof constructs a separately
-concave polynomial on three normalized cones of local data and controls
-its value under changes of the eigenangles. Neither the measurement
-order nor the number of local turns is fixed.
+below $0.267507$. The proof combines a separately concave polynomial
+on three cones with complementary phase tests. A logarithmic estimate
+excludes even asymptotic saturation of the resulting constant by exact
+successes, uniformly over the measurement order and number of turns.
 \end{abstract}
 
 \section{Problem and results}
@@ -59,13 +59,23 @@ $\exp(\pm\mathrm i\gamma_i)$ with $\gamma_i\in[0,\pi]$. Set
 Write $X,Y_{\rm P},Z$ for the Pauli matrices in the usual order,
 so that $XY_{\rm P}Z=\mathrm i I$.
 
+Choose a root $z$ in $(.26801201179411753,.26801201179411754)$
+of the equation
+\begin{equation}\label{eq:root}
+ Q-\tfrac34q^2+\tfrac16q^3=H,\quad
+ Q=1+c^3+s^3,\quad q=cs,\quad H=1+\cos(\pi/4-z),
+\end{equation}
+where $c=\cos z$ and $s=\sin z$. A sign change is certified below.
 \begin{theorem}\label{th:patterns}
-One has $0\le\delta\le\pi/2$. For any pair of patterns,
+One has $0\le\delta\le\pi/2$. There exists an absolute
+$\varepsilon_*>0$ such that, for every admissible pair,
 \[
  p_{\rm SEP}=\frac{1}{2(1+\cos(\delta/2))},
- \qquad \frac14\le p_{\rm LOCC}<\frac3{11}.
+ \qquad \frac14\le p_{\rm LOCC}\le\frac1{2H}-\varepsilon_*<.267507.
 \]
-Here the two quantities are suprema for the specified pair.
+Here the two quantities are suprema for the specified pair, with exact
+counted answers and arbitrary finite depth in the local case.
+We have $.2675062821438766<1/(2H)<.2675062821438767$.
 For the patterns
 \begin{equation}\label{eq:pauli}
   (I,I,I,I),\qquad (\mathrm i X,\mathrm iY_{\rm P},\mathrm iZ,I)
@@ -74,7 +84,7 @@ the optima are $p_{\rm LOCC}=1/4$ and $p_{\rm SEP}=1/(2+\sqrt2)$.
 The same two values hold whenever $\delta=\pi/2$. Both are attained.
 \end{theorem}
 
-The uniform bound compares the two suprema over pairs of patterns.
+The separation $\varepsilon_*$ is existential. The uniform bound compares the two suprema over pairs of patterns.
 It does not give a strict separation for each pair. For instance,
 if $\delta=0$, both optima are $1/4$. The unrestricted problem permits
 arbitrarily many supports. Its separable optimum is $1/3$
@@ -88,6 +98,8 @@ product across the four sites.
 \input{separable}
 \input{functional}
 \input{angles}
+\input{complementary}
+\input{strict}
 
 \begin{thebibliography}{9}
 \bibitem{crossing}

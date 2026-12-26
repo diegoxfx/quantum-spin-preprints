@@ -1,0 +1,36 @@
+\begin{abstract}
+We give a rational family of separable three-outcome measurements on $\C^4\otimes\C^4$.
+For $1/2\le t<1$, membership in the norm closure of local operations and classical communication (LOCC) is equivalent to $t=n/(n+1)$ for a positive integer $n$.
+At such a point the minimum worst-case number of local turns is exactly $n+2$, even for the weaker task of excluding three mixed states without error.
+It follows that both finite-round LOCC and its closure are nonsemialgebraic in these fixed dimensions.
+The same obstruction applies to channels with two qubit outputs and to a family of four-party conversions with a fixed target of two Bell pairs.
+For the latter we classify equality with the separable optimum and give exact protocols above $99.2\%$ of it everywhere.
+The proof uses a pair of matrix martingales, a stopping argument and an iterated translation.
+It also gives sixteen rational points in $\R^3\times\R^3$ whose lamination and functional separately convex hulls meet a line in exactly the same countably infinite set. The example embeds in $\R^{2\times6}$ for rank-one convexity.
+\end{abstract}
+
+\section{Introduction}
+Consider two parties who receive one of three known states on two four-level systems. Their task is to rule out one label, with the answer announced publicly. They may exchange classical messages and keep local quantum memories. How many local interventions do they need to avoid errors? Our examples have a parameter $t$. At $t=1/2$ three turns suffice, at $2/3$ four are necessary and sufficient, and at $9/10$ the answer is eleven. At $3/5$ the infimum error is strictly positive, even with no finite cap fixed in advance. A complete separable measurement has zero error at all four parameters.
+
+The distinction is visible on a single rational curve of measurements. In the same dimensions, its intersection with finite-round LOCC is identical to its intersection with the closure. This common intersection is infinite and discrete for $1/2<t<1$. Consequently neither local class has a description by a finite Boolean combination of polynomial inequalities, even with arbitrary real coefficients. Section~\ref{sec:povm} gives the formulas, a plane section and a channel version without classical output labels.
+
+We arrived at this question through a different physical problem. Four laboratories start from a superposition of two ways of pairing their data qubits. After two flags have been read, local filtering leaves a one-parameter family of pure states \eqref{eq:state}. For a fixed target of two diagonal Bell pairs, the complete separable optimum is
+$\min(t^2,t/2)/(1+t^2)$. On $1/2\le t<1$ it has exactly the same equality parameters and minimum turn counts as the measurement problem. In particular the turn cost is unbounded along a sequence on which the optimum is attained, yet it drops to two at $t=1$. Sections~\ref{sec:crossing} and~\ref{sec:protocols} give the statements and quantitative protocols.
+
+\paragraph{Method.}
+The common mathematical object is a martingale in which just one of two positive matrices can change at a time. Equality in a physical bound restricts the terminal pairs. A weak limit at fixed depth would give an obstruction only at that depth. Instead we stop near a loss of rank and retain a matrix shared with a point before exit. This controls the possible lower-dimensional boundary values. A translation then reduces $t/(1-t)$ by two while preserving the necessary conditions. A related integer bound on how quickly rank can fall gives the exact depth. The argument permits arbitrary complex effects and does not require a simultaneous basis for the whole protocol. Sections~\ref{sec:trees}--\ref{sec:depth} prove the abstract theorem. Section~\ref{sec:geometry} extracts a consequence for convex hulls in prescribed directions.
+
+\subsection{Relation to earlier results}\label{sec:literature}
+For instrument classes and their closures we refer to Chitambar, Leung, Man\v{c}inska, Ozols and Winter~\cite{locc}. Cohen~\cite{cohen} gives a necessary path condition for local approximation of measurements.
+Chitambar's three-qubit random distillation problem~\cite{chit} already shows a hierarchy of rounds in fixed dimension. Chitambar and Hsieh~\cite{chith} give bipartite mixed-to-pure transformations with prescribed round complexity in a family with growing dimensions. Our exclusion example keeps two local dimensions, the three output labels and the number of input states fixed. The pure-state example keeps both the dimensions and the target fixed, with success heralded.
+
+Two recent preprints of DFR give a finite-round undecidability construction for instruments and locally flagged channels in constant dimensions~\cite{dfr} and uniform approximation bounds for the closure~\cite{rounds}. In the former construction even the nonhalting instances admit implementation with almost sure termination and hence are in the closure. Our obstructions persist in the closure, with a single rational parameter and an explicit membership criterion on the specified curve. The distinction between nonsemialgebraicity and absence of a fixed semidefinite representation is relevant here. Fawzi~\cite{fawzi} proves the latter for separable states in dimensions including $4\otimes4$. In fact that result alone precludes a fixed semidefinite representation for our full local POVM classes. Project to a single effect constrained to have trace one. The image consists precisely of the separable states, since any convex combination of pure product projectors is realized as one effect by randomly choosing a product test. Our result also excludes descriptions by arbitrary finite polynomial sign conditions.
+
+For directional hulls, Angulo and Garc\'ia-Guti\'errez~\cite{angulo} give a finite geometric description in the $2+1$ setting. Meroni and Rai\c{t}\u{a}~\cite{meroni} prove semialgebraicity for triangular $2\times2$ matrices. The lamination result of Basu, Amini Khorasgani, Maji and Nguyen~\cite{basu} assumes one-dimensional complementary subspaces, as clarified in their correction to an earlier announcement. Zyskind~\cite{zy1,zy2} gives a nonsemialgebraic lamination hull in $\R^{66}\times\R^{11}$ and a nonsemialgebraic functional rank-one convex hull of 24 rational $2\times13$ matrices. The feature here is a single set of sixteen rational points, an affine line and simultaneous classification for both hulls in $3+3$ and $2\times6$.
+
+A companion construction \cite{nine} uses nine points and two
+qubits. Its exclusion task has seven labels and its exact depths
+are multiples of four. The three-label task here has consecutive
+depths. The same translation argument controls a Bell conversion.
+
+The flagged square also appears in asymptotic conversion questions~\cite{clawd,cross}. Our four-party result concerns one copy of a specific intermediate state. It does not determine the unrestricted optimum before the two flag readings. All mathematical arguments below are independent of the validity of recent preprints cited for comparison.

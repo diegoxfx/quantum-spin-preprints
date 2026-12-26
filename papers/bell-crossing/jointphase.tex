@@ -1,0 +1,185 @@
+\subsection{The potential for an adjacent phase product}
+We next prove the second assertion of Theorem~\ref{th:partialphases}.
+The construction couples two quadratic minimizations.
+
+\paragraph{Combining two quadratics.}
+Let $M,N$ be nonnegative real quadratics on the same finite
+dimensional Euclidean space, with homogeneous degree-two parts
+represented by $0\le P,Q\le I$. Set
+\[
+ f(M,N)=\inf_X\sup_Y[M(X)+N(Y)-\norm{X-Y}^2].
+\]
+Then $f$ is finite, symmetric, nonnegative, nondecreasing in the
+pointwise order and separately concave in its two arguments.
+Moreover for every vector $p$,
+\begin{equation}\label{eq:combine}
+ f(M,N)\ge\norm p^2+\inf_X[M(X)-2\la p,X\ra]
+                       +\inf_Y[N(Y)+2\la p,Y\ra].
+\end{equation}
+To see this, the joint quadratic part has diagonal blocks $P-I,Q-I$
+and off-diagonal blocks $I$. Its kernel consists of $(u,u)$ with
+$u\in\ker P\cap\ker Q$, since $y=(I-P)x$ and $x=(I-Q)y$ force
+equality of norms. The linear part vanishes on the kernel by
+nonnegativity of each quadratic. There is a stationary point
+$(X_0,Y_0)$. Fixing either variable there, the other attains a
+maximum by concavity in that variable. Along equal shifts of both
+arguments the stationary point is a minimum by convexity of $M,N$.
+For each $X$ we may thus choose $Y=Y_0+X-X_0$ to bound the supremum
+from below by the stationary value. Equality holds at $X=X_0$,
+and the order $\inf_Y\sup_X$ gives the same value. Taking $Y=X$ shows
+nonnegativity. Monotonicity is immediate. For fixed $N$ the infimum
+is over affine functions of $M$, ignoring infinite constants, and
+symmetry treats $N$.
+
+Put $p_0=X_0-Y_0$. For \eqref{eq:combine} evaluate the two infima
+at $X_0+(p-p_0)$ and $Y_0-(p-p_0)$, respectively, as upper bounds
+on the right side. By stationarity and $P,Q\le I$ each shift saves
+at least $\norm{p-p_0}^2$ relative to the unshifted evaluation, whose
+total excess over $f$ is only $\norm{p-p_0}^2$.
+
+\paragraph{The local cost.}
+Fix $\rho>0$ and write $t_0=g_3g_4$, $s_0=g_1g_2$. For $X,Y\in\mathbb H$
+use
+\begin{align*}
+ M(X)&=\inf_{L\in\mathbb H}\left\{
+ \frac{\norm{A_3(X+\mathrm iL)A_4^{\mathsf T}
+             +\sqrt\rho\, B_3 B_4^{\mathsf T}}^2}{t_0}+2\norm L^2\right\},\\
+ N(Y)&=\inf_{L\in\mathbb H}\left\{
+ \frac{\norm{A_1\operatorname{adj}(Y+\mathrm iL)A_2^{\mathsf T}
+             +\rho^{-1/2} B_1 B_2^{\mathsf T}}^2}{s_0}+2\norm L^2\right\},\\
+ 2F&=t_0s_0 f(M,N).
+\end{align*}
+Set $F=0$ if $t_0s_0=0$. These are squared distances for affine
+inputs, so the two quadratics are nonnegative. Their degree-two
+parts obey the required upper bound by \eqref{eq:twoweights}.
+
+For example, at a split by site 3 the child $t_0$ values sum to the
+parent value. For fixed $X$ the product $t_0M(X)$ is an infimum of
+nonnegative linear functions of that effect. The parent quadratic
+dominates the average weighted by $t_0$, omitting zero weights.
+Monotonicity and concavity in $M$ now give superadditivity of $F$.
+The other sites work identically. The same argument holds with
+integrals, using the infimum representation in the varying quadratic.
+If some $X_i=0$ at the stopping node, at least one quadratic has
+zero linear part. If it is $M$, use $\inf_Y\sup_X$ in $f$ with
+$Y=0$ to obtain $f\le M(0)+N(0)$, since $P\le I$.
+For $N$ use the other order. Setting both correctors to zero gives
+\[
+ 2F\le\rho s_0\norm{B_3 B_4^{\mathsf T}}^2+
+                 \rho^{-1}t_0\norm{B_1 B_2^{\mathsf T}}^2 .
+\]
+Minimize here in $\rho$ and retain that value throughout the
+subtree. Balancing the two edges of the first matching as in
+\eqref{eq:precost} bounds $F$ by the common cost. A vanishing edge
+weight rules out any positive counted descendant.
+
+\paragraph{Reduction of a counted leaf.}
+In \eqref{eq:qsym} use again the positive $H$ and the determinant
+roots $a_i,b_i$, and put $U=K_3$, $V=K_1$. Then
+\[
+ A_3/a_3=U,\quad (A_4/a_4)^{\mathsf T}=V^{-1}H,\quad
+ A_1/a_1=V,\quad (A_2/a_2)^{\mathsf T}=-U^{-1}H,\qquad
+ \frac{B_3 B_4^{\mathsf T}}{b_3b_4}
+ =\frac{B_1 B_2^{\mathsf T}}{b_1b_2}=H .
+\]
+Because $\lambda_1\lambda_2=1$, the ratios $b_3b_4/(a_3a_4)$ and
+$b_1b_2/(a_1a_2)$ are real with product one. Absorb their common
+sign into both variables and the correctors. With
+$\eta=\rho|b_3b_4/(a_3a_4)|^2$ we obtain
+\begin{align*}
+ 2F/D&=ts f(M_*,N_*),\quad
+ t=\norm U^2\norm{V^{-1}H}^2,\quad s=\norm V^2\norm{U^{-1}H}^2,\\
+ M_*(X)&=\inf_{L\in\mathbb H}\{\norm{U(X+\mathrm iL)V^{-1}H+
+                               \sqrt\eta\,H}^2/t+2\norm L^2\},\\
+ N_*(Y)&=\inf_{L\in\mathbb H}\{\norm{V\operatorname{adj}(Y+\mathrm iL)
+                           U^{-1}H-\eta^{-1/2}H}^2/s+2\norm L^2\}.
+\end{align*}
+For complex matrices $C,E$ satisfying
+$q(U^\dagger C V^{-\dagger})=q(U^\dagger E V^{-\dagger})=p$,
+put $c=\Re\tau C$, $e=\Re\tau E$. We claim
+\begin{align}
+ f(M_*,N_*)&\ge 2(\sqrt\eta\,c+\eta^{-1/2}e)-\mathcal D(C,E),
+ \label{eq:jointwitness}\\
+ \mathcal D(C,E)&=t\norm{CH^{-1}}^2+s\norm{(\operatorname{adj}E)H^{-1}}^2
+                 -\tfrac12\Re(\det C+\det E).\nonumber
+\end{align}
+In \eqref{eq:combine} use
+$\norm R^2/t\ge2\la CH^{-1},R\ra-t\norm{CH^{-1}}^2$
+and the analogous bound with $-(\operatorname{adj}E)H^{-1}$ for
+the second term. The adjugate of
+$V^\dagger(\operatorname{adj}E)U^{-\dagger}$ is
+$U^\dagger E V^{-\dagger}$. The projections onto $\mathbb H$ therefore
+cancel the two linear terms in $X,Y$. Completing squares in each
+$L$ costs half the squared norm of the respective
+$\mathrm i\mathbb H$ component. Adding $\norm p^2$ and using the
+determinant formula for the projection yields \eqref{eq:jointwitness}.
+
+It suffices to find a pair satisfying
+\begin{equation}\label{eq:targetwitness}
+ 0<\mathcal D(C,E)\le ts\,ce .
+\end{equation}
+Indeed change both signs if necessary to make $c,e>0$. Optimizing
+the common real scale in \eqref{eq:jointwitness} gives
+$f\ge4ce/\mathcal D\ge4/(ts)$. The quadratic $\mathcal D$ is
+positive definite since $s,t\ge1$ and the squared matrix norm
+dominates the determinant modulus.
+
+\paragraph{An explicit pair.}
+Set $A=UU^\dagger$, $B=VV^\dagger$, $Z=H^2$, $u=\tau A$, $v=\tau B$,
+$\alpha=\tau(AZ^{-1})$, $\beta=\tau(BZ^{-1})$. Thus $t=u\beta$,
+$s=v\alpha$ by the trace identity for determinant one.
+Write $g=\tau Z$, $r=g^2-1$ and $\Delta=(t+s)g-1-ts$.
+If $\Delta\le0$, take $C=E=I$. This includes $g=1$.
+Otherwise $r>0$. Put
+\[
+ W=(Z-gI)/\sqrt r,\quad T=(W+A^{-1}WB)/2,\quad
+ C=I+\ell T,\quad E=I-\ell T,\qquad \ell\in\mathbb R .
+\]
+As $W^\#=-W$, we have $q(U^\dagger T V^{-\dagger})=0$.
+The pair cannot vanish. Define
+\[
+ k=(1+\tau(A^{-1}WBW))/2,\qquad
+ d=\Re\tau T=(s-t)/(2\sqrt r).
+\]
+Here $\det T=-k$, $\Re\tau(WT)=k$ by $W^2=I$, $\det W=-1$.
+For the formula for $d$ use $A^{-1}=2uI-A$ in
+$\Re\tau(A^{-1}WB)$. Expansion gives
+\begin{align*}
+ ts\,ce-\mathcal D(C,E)&=-\Delta+2J_0\ell-L\ell^2,\qquad
+ J_0=(t+s)\sqrt r\,k+(s-t)g d,\\
+ L&=k[(t+s)g+2(t^2+s^2)+1]-(s+t)(u+v)(\alpha+\beta)/2+ts\,d^2.
+\end{align*}
+For the quadratic coefficient use
+\[
+ \norm{TH^{-1}}^2=kg+2kt-(u+v)(\alpha+\beta)/2
+\]
+and the same identity for $\operatorname{adj}T$ with $s$ in place of
+$t$. The first follows by writing $T=(I+A^{-1}B')W/2$, $B'=WBW$,
+and substituting $B'A^{-1}B'=2\tau(A^{-1}B') B'-A$ and
+$A^{-2}=2uA^{-1}-I$ in $T^\dagger T$. For the second interchange
+$A,B$, since $\operatorname{adj}T=-(W+B^{-1}WA)/2$.
+We have $L=\mathcal D(T,-T)+ts\,d^2>0$ since $k>0$.
+
+\paragraph{Discriminant.}
+Put $p_0=\sqrt{ts}$, $x=(t+s)/2$, $y=x^2-p_0^2$,
+$B_0=2xg+4(x^2+y)+1$. Using $(u+v)(\alpha+\beta)\ge2x+2p_0$ gives
+\[
+ r(J_0^2-\Delta L)\ge
+ 4(xrk+gy)^2-\Delta[B_0rk-2x(x+p_0)r+p_0^2y].
+\]
+The minimum on the right over real $rk$ equals
+$\Delta P/(16x^2)$ with
+\[
+ P=16xgB_0 y+32x^3(x+p_0)r-16x^2p_0^2y-B_0^2\Delta .
+\]
+We have $x\ge p_0\ge(1+g)/2$ since
+$2u\alpha=\tau(A^2Z^{-1})+g\ge1+g$ and similarly for $v\beta$.
+With $g=1+a$, $p_0=(1+g)/2+b$, $x=p_0+c$ the three variables
+are nonnegative. All nonzero coefficients of $4P$ are positive
+integers. The accompanying \texttt{check\_joint\_phase.py}
+verifies the minimum identity and expands this polynomial exactly.
+There are 78 terms, with partial degrees $6,6,4$ and coefficients
+from 4 to 5552. Thus $J_0^2\ge\Delta L$. Taking $\ell=J_0/L$ proves
+\eqref{eq:targetwitness} and $F\ge2D=4h$. Summing within subtrees
+and then using \eqref{eq:precost} up to the stopping line proves
+Theorem~\ref{th:partialphases}.

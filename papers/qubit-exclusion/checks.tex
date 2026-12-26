@@ -1,0 +1,35 @@
+\section*{Independent checks and examples}
+For the maximally mixed input put $a=\Tr E(u)/2$, $r=\Tr E(p)/2$,
+$b=(1-a)/n$, and $x_k=a+kb$. Taking normalized traces in
+\eqref{eq:tail} gives the optimal mean
+\[
+ 1-x_1(x_1-r)+
+ \sum_{k=1}^n \big[4x_k^2-(4r+b)x_k+r^2+br\big].
+\]
+Indeed the four residual products in each cycle have factors
+$(x_k,x_k)$, $(x_k-r,x_k)$, $(x_k-r,x_k-r)$ and
+$(x_{k-1},x_k-r)$. The tail list duplicates the initial identity
+and omits the second product in the final cycle.
+
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+$n$& Maximum turns & Mean at $I/4$ & $\Pr_{I/4}(T>2n)$ \\
+\midrule
+1 & 4   & 2.311359905   & 0.280248221\\
+2 & 8   & 4.069771899   & 0.390262659\\
+5 & 20  & 8.210330659   & 0.306203082\\
+10& 40  & 14.902510672  & 0.278114240\\
+50& 200 & 68.248098085  & 0.255624601\\
+100&400 & 134.915774447 & 0.252812401\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{python -B check\_minors.py} for the exact determinant
+certificate using the Python standard library. With NumPy installed,
+\texttt{python -B examples.py} reconstructs the physical effects
+at the stopping times, checks their tails and the mean, and prints
+the table. It also tests exclusion at integer and half-integer
+parameters. These floating-point checks illustrate the constructions.
+Only the exact determinant check is used in the proof.

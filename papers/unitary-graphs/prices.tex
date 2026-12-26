@@ -1,0 +1,166 @@
+\section{Positive tests for a PPT remainder}\label{sec:prices}
+A real linear functional on the full tensor product bounds $V$ if
+it is nonnegative on the remainder and at least two on each hit.
+We specify five such functionals by small positive matrices.
+Two will also be used in Section~\ref{sec:near}. Throughout, sums
+indexed by $i,j,k$ run over $(0,1,2),(1,2,0),(2,0,1)$.
+
+\subsection{Coordinates and identities}
+For a local column $(g_1,g_2,h_1,h_2)$ use the real change of coordinates
+\[
+ (t,r,u,v)=2^{-1/2}(h_1+g_1,h_1-g_1,g_2,h_2).
+\]
+Write $M$ for the congruence of the local effect, with the convention
+$M_{ur}=u\bar r$ on a rank-one factor. Define
+\begin{align*}
+ s&=M_{rr}=(P_{11}+Q_{11})/2-\Real z,\qquad
+ D=M_{uu}+M_{vv}=(P_{22}+Q_{22})/2,\\
+ l&=s+D=2-a,\quad a=\Real z,\quad b=2M_{uv}=X_{22},\\
+ c&=2M_{ur}=X_{21}-P_{21},\qquad d=-2M_{rv}=X_{12}-Q_{12}.
+\end{align*}
+Only $l=2-a$ uses the trace constraint. In particular
+$|b|\le D\le l$. Put
+\[
+ L=\prod l_i,\quad S_1=\sum_i s_iD_jD_k,\quad
+ S_2=\sum_i D_i s_j s_k,\quad S_3=\prod s_i,\qquad
+ F_0=\tfrac12(L-\Real\prod b_i).
+\]
+The five functionals $\PP$ have the following input identity when all
+$X_i$ are diagonal except possibly the indicated free site:
+\begin{align}
+ \PP&=F_0-J+\sum_i 4(a_i-1)F_i^{\rm c}(s,D),\label{eq:input}\\
+ J&=\sum_i g_i D_i s_j s_k+g_3 S_3,\qquad
+ F_i^{\rm c}(s,D)=t_{i,ss}s_js_k+t_{ij}s_jD_k+t_{ik}s_kD_j .\nonumber
+\end{align}
+The $g_i$ here are coefficients, unrelated to the local column
+coordinates. Table~\ref{tab:prices} specifies the $t$ values and a
+common lower bound on the four $g$ values in each row.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+File stem & Free site & $10^4(t_{i,ss})$ &
+ $10^4(t_{01},t_{02},t_{10},t_{12},t_{20},t_{21})$ & $\min g\ge$\\
+\midrule
+\texttt{unified\_a} &0&$0,760,760$&$0,0,290,240,290,240$&$.001$\\
+\texttt{unified\_h} &none&$450,450,450$&$450,450,0,120,0,120$&$.001$\\
+\texttt{oblique\_h} &1&$530,4,530$&$530,530,0,4,0,220$&$.00002$\\
+\texttt{near\_a} &0&$0,790,790$&$0,0,190,250,190,250$&$.0001$\\
+\texttt{near\_h} &1&$440,30,1150$&$260,420,0,30,0,290$&$.0001$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of \eqref{eq:input}. For the last two rows
+$g_1=g_2=.035$ and $.008$, respectively.}\label{tab:prices}
+\end{table}
+
+\subsection{Consequences of the identities}
+When at least two cross blocks are diagonal,
+$\Tr Y=\prod z_i+\prod b_i$. In \eqref{eq:balanced},
+$\Real\prod z_i=1-3\eta^2$ and $L\le1$ by $a_i(2-a_i)\le1$. Thus
+\begin{equation}\label{eq:Fzero}
+ H-F_0=(1-L)/2+3\eta^2/2 .
+\end{equation}
+The same formula holds for three upper triangular blocks with
+\eqref{eq:balanced}. If $X_1,X_2$ are diagonal and $a_1,a_2\le1$,
+the first row of the table gives
+$V\le F_0-(S_2+S_3)/1000$, even without \eqref{eq:balanced}.
+In particular, for $z_1=z_2=1$ this bounds $V$ by $H$ independently
+of $X_0$.
+
+Under \eqref{eq:balanced} this covers the case of one high scale
+$a_i\ge1$ with the other two at most one, allowing the high site to
+be free. In the remaining case of part~\ref{it:diag} of
+Theorem~\ref{th:contact}, number the sites so that $a_0\le1$,
+$a_1,a_2\ge1$, with site 1 free if needed. If $L=0$, some $l_i=0$
+and the marginal forbids hits, which have $l_i\ge1$. In this case
+$b_i=0$, $\eta=0$ and $H=1/2$. Otherwise let
+\[
+ p_i=s_i/l_i,\quad q_i=D_i/l_i=1-p_i,\quad
+ \epsilon_i=4(a_i-1)/l_i .
+\]
+Use \texttt{unified\_h} when all three blocks are diagonal, and
+\texttt{oblique\_h} when site 1 is free. In both cases
+\[
+ 0\le F_1^{\rm c}(p,q),F_2^{\rm c}(p,q)\le F_0^{\rm c}(p,q)\le T,
+ \qquad T=.045\ \text{or}\ .053
+\]
+respectively. Indeed $F_0^{\rm c}(p,q)=T(p_1+p_2-p_1p_2)$ and the
+other two terms are at most $Tp_2$ and $Tp_1$. For the elementary
+symmetric functions $e_j$ of $a_i-1$, we have $e_1+e_2+e_3=0$,
+$1-L=2(e_1+e_3)$, $e_3\le0$, and
+\[
+ L\sum_i\epsilon_i=4(e_1-2e_2+3e_3)=6(1-L)+8e_3\le6(1-L).
+\]
+Since $\epsilon_1,\epsilon_2\ge0$, the correction in \eqref{eq:input}
+is at most $L F_0^{\rm c}(p,q)\sum\epsilon_i\le6T(1-L)$.
+Together with \eqref{eq:Fzero} this proves part~\ref{it:diag} with
+the margins
+\begin{align*}
+ V&\le H-.23(1-L)-\tfrac32\eta^2-(S_2+S_3)/1000
+                                       &&\text{(all diagonal)},\\
+ V&\le H-.182(1-L)-\tfrac32\eta^2-(S_2+S_3)/50000
+                                       &&\text{(one high site free)}.
+\end{align*}
+
+\subsection{How the integer arrays certify the functionals}
+Run \texttt{python -B check\_graphs.py} with assertions enabled in
+the directory of the five JSON files in Table~\ref{tab:prices}.
+We describe the finite identities so the test can be implemented
+without any search software.
+
+\deephead{Positivity}
+Each block consists of three signs $\sigma_i$ and a list of words
+of length three in $t,r,u,v$, possibly differences of two words.
+Interpret the words as tensor basis vectors $w_p$. The functional is
+the sum over the blocks of
+\[
+ \sum_{p,q}G_{pq}\,w_p^\dagger
+       \left(\bigotimes_i M_i^{(\sigma_i)}\right)w_q,\qquad
+ M^{(+)}=M,\qquad M^{(-)}=M^{\mathsf T}.
+\]
+The congruence is real and commutes with partial transposition.
+Positive $G$ therefore gives a nonnegative value on every PPT
+remainder by linear extension. The integer field \texttt{x} lists
+the upper triangles of all symmetric matrices $G$ by columns,
+then the scalars in the order of \texttt{names}, then the upper
+triangle of a matrix $Z$ of order 22, with common denominator
+\texttt{den}. Omitted $t$ coefficients are zero. In table order the
+denominators are $200000,200000,2000000,200000,100000$.
+The program verifies positive definiteness by rational elimination
+for each of the 53 blocks per file and for $Z$. The sums of block
+orders are $120,124,124,120,124$.
+
+\deephead{Input identity}
+Replace $4(a-1)$ by $M_{tt}-2D-3s$ for the homogeneous identity.
+A diagonal $X$ imposes exactly $M_{tu}=-M_{ru}$ and $M_{tv}=M_{rv}$.
+The check uses the full real Hermitian basis subject to just these
+relations at the restricted sites, with all basis generators at
+a free site. Multilinearity makes this sufficient.
+
+\deephead{Payoff}
+Compatible phases on the second coordinates reduce the three
+unitaries to determinant one because $\prod\det U_i=1$.
+The check verifies equal characters for all words in a block:
+the letter $u$ at position $i$ contributes $\sigma_i$ units of
+phase $i$, and $v$ contributes $\sigma_i$ units of phase $i+1$,
+up to an immaterial overall sign convention. The functional is
+therefore invariant under the reduction.
+
+Represent the first two special unitaries by $x,y\in S^3$ using
+the real and imaginary parts of $z,w$ for the matrix
+$\left(\begin{smallmatrix}z&w\\-\bar w&\bar z\end{smallmatrix}\right)$,
+and use $U_2=-(U_0U_1)^\dagger$. Prepend a 1 to each real vector,
+giving $\hat x,\hat y$ indexed from 0 to 4. Form $q$ of length 22
+from $(1-\hat x_1)(1-\hat y_1)/2$ followed by the 21 products
+$\hat x_i\hat y_j$ with $i\ge2$ or $j\ge2$ in lexicographic order.
+The payoff identity is
+\[
+                      \PP=2+q^{\mathsf T}Zq .
+\]
+Both sides have degree at most two in each quaternion separately.
+On $S^3$ the eight poles $\pm e_i$ determine the linear terms and
+the sums of the constant and each pure square coefficient. The six
+points $(3e_i+4e_j)/5$ for $i<j$ then determine all mixed terms.
+Testing all $14^2$ pairs is therefore exact interpolation. The
+numbers of nonzero rows across the input and payoff checks are,
+in order, $295,303,315,295,315$.

@@ -1,0 +1,119 @@
+\begin{abstract}
+Four laboratories try to convert a coherent superposition of the two
+edge matchings of a square into two diagonal Bell pairs. Suppose one site
+has fixed a two-dimensional support, the other three have local rank three
+and both links avoiding the fixed site have equal nonzero singular values.
+We bound the success weight of every local
+continuation, with arbitrary alternation of the four laboratories. The
+corresponding probability from the original state has supremum $1/4$ under
+a stopping condition. No protocol with all three ranks exactly three at
+that stop attains it. For each fixed such stop of positive accounting
+weight, a positive gap persists even with vanishing conditional error.
+We characterize the critical inputs on which separable operations attain
+the bound despite this gap. In one realizable conditional state the
+separable optimum is $8/29$ and the local probability is at most $39/145$.
+The proof uses four identities between local minors,
+a six-variable interval certificate in integer arithmetic and two tests
+for equality on physical outputs. When the opposite laboratory has rank
+four and fixes its support before the two neighbours act, a separate $2\times2$ matrix inequality
+gives the quarter bound even with a separable continuation.
+\end{abstract}
+
+\section{The question and the results}
+Write $\ph=(\ket{00}+\ket{11})/\sqrt2$. Each vertex of a square,
+in cyclic order $A,B,C,D$, holds a flag qubit and a data qubit.
+The input and target are
+\begin{equation}\label{eq:state}
+ \psi=\frac{\ket{0000}\ph_{AB}\ph_{CD}+\ket{1111}\ph_{AD}\ph_{CB}}{\sqrt2},
+ \qquad Y_{\rm tar}=\ph_{AC}\ph_{BD}.
+\end{equation}
+An announced success must give the target exactly, up to local
+corrections. There is one copy and no additional shared entanglement.
+The problem is a state conversion associated with the discrimination
+problem in \cite[Sec.~1]{cross}. We allow local operations and classical
+communication (LOCC). A turn is an instrument at one laboratory with later
+choices conditioned on the record. A separable instrument (SEP) is allowed
+only where specified. Its refined Kraus operators are products and their
+effects sum to the identity, including failures.
+
+Retain unobserved local environments. Write the accumulated map at $i$
+as $[i_0,i_1]$, with two columns in each flag block. Its rank is the
+local rank. At rank two the support in the original four-dimensional
+input is fixed on every subsequent path that can succeed. Define
+\[
+ M=A_0B_0^\top,\quad N=C_0D_0^\top,\quad
+ R=A_1D_1^\top,\quad S=C_1B_1^\top .
+\]
+A link is \emph{flat} if it has two equal positive singular values.
+Use $\rnm{T}^2=\norm{T}_F^2/2$ also for rectangular matrices, and put
+\begin{equation}\label{eq:account}
+ H=\tfrac12(\rnm{M}^2\rnm{N}^2+\rnm{R}^2\rnm{S}^2),\qquad
+ X=\tfrac12\Real\Tr(R^\dagger M S^\dagger N).
+\end{equation}
+The norm without a subscript on a vector is Euclidean.
+
+\begin{theorem}\label{th:main}
+At a history where $B$ has rank two, suppose $R,N$ are flat and
+$A,C$ have rank at most three. For each counted success $l$, let
+$h_l$ be the squared norm obtained from \eqref{eq:state} by the
+accumulated maps, including the subsequent physical Kraus operators.
+Then
+\begin{equation}\label{eq:main}
+                  4\sum_l h_l\le H-X
+\end{equation}
+in either of the following regimes.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{it:first} $D$ has rank at most three. All four sites may make
+further local measurements in any order. When all three ranks at
+$A,C,D$ are exactly three and success has positive weight,
+\eqref{eq:main} is strict. At these exact ranks, if $H-X>0$, there
+is even a positive relative gap for all sufficiently high conditional
+fidelities, uniform on compact sets of such histories
+\textup{(}\eqref{eq:robust} and Corollary~\ref{cor:compact}\textup{)}.
+\item\label{it:second} $D$ has rank at most four. Until it fixes rank two, only $B,D$
+act, possibly by a complete separable instrument between them.
+Count successes through these rank-two outcomes at $D$. The continuation for
+each such outcome may be any complete separable instrument.
+\end{enumerate}
+There is no bound on the depth of a finite tree. The probability bounds
+also apply when successes are announced at finite times in an unbounded
+tree.
+\end{theorem}
+
+Throughout, data preceding the history may be rescaled, provided the
+same scales are used for both sides. In particular the right side is
+an accounting quantity. Dividing by the squared norm at the history is
+necessary to obtain a conditional probability.
+
+\begin{cor}\label{cor:global}
+Suppose all successes from \eqref{eq:state} are covered by a stopping
+cut as in Theorem~\ref{th:main}, with $H-X\ge0$ at any earlier discard.
+The success probability is at most $1/4$. If only
+case~\ref{it:first} with three ranks exactly three is used, the
+supremum is $1/4$ and is not attained. If ranks at most three are
+allowed, the bound is attained. For an unbounded preliminary stage
+assume that the cut or discard is reached almost surely under the
+physical input, or that the limiting $H-X$ on paths that miss the cut
+is nonnegative almost surely in the reference law of
+Section~\ref{sec:basics}.
+\end{cor}
+
+The ranks refer to the named history. In particular the flatness requirement
+does not persist as a constraint on later local instruments. A previous
+seven-turn result \cite[Theorem~1.1 and Proposition~3.1]{seven}
+requires the next actor to fix a support on the counted branches. It
+also treats a rank-four neighbour under its own ordering conditions.
+Part~\ref{it:first} removes the next-actor requirement at ranks $(3,3,3)$.
+Part~\ref{it:second} places the fourth dimension at the opposite site.
+Neither result covers unrestricted LOCC from the initial vector.
+
+The proof of part~\ref{it:first} occupies
+Sections~\ref{sec:minor}--\ref{sec:boundary} and
+Appendix~\ref{app:verify}. It is computer-assisted.
+Theorem~\ref{th:sep} in Section~\ref{sec:separation} gives a
+family of realizable conditional states on which complete separable
+instruments attain the bound but local instruments cannot even
+approach it. Proposition~\ref{prop:cubic} gives an explicit
+relative loss throughout this family. Part~\ref{it:second}
+in Section~\ref{sec:opposite} is analytic and independent of the
+interval check. Section~\ref{sec:sharp} proves the corollary.

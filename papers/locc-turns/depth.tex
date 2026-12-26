@@ -1,0 +1,34 @@
+\section{A lower bound on the number of steps}\label{sec:depth}
+Suppose depths of at most $k=n+1$ suffice in Theorem~\ref{thm:tree}(i).
+By padding, take a weak limit of the joint laws of $k+1$ states and $k$ actor labels. The constraint that the passive matrix is unchanged is closed. The martingale identities conditional on the past and the current actor pass to the limit by multiplying increments by continuous functions of that history. The limit is a tree of probability kernels on compact metric spaces, with terminal law on $\Z$. At almost every node the conditional remaining tree witnesses membership in $\K$. Up to and including the first loss of rank both matrices are block diagonal by type. This follows inductively because $XY$ is block diagonal on $\K$ and the unchanged matrix is invertible and block diagonal before the step. We may therefore use the entire iteration above during that part of the tree.
+
+Compute $d,e$ on the original trace-one matrices. Stop the martingale $de$ at the first nonpositive value of either $d$ or $e$, or after step $n$. Initially $de=1/(2n+1)^2$. At a sign loss the stopped product is nonpositive, since only one factor can change. Otherwise it is at most one. Hence the probability that both signs remain strictly positive through step $n$ is at least $1/(2n+1)^2$.
+
+When $d,e>0$ define
+\begin{align*}
+ L_X&=\min\left\{\frac{2\lambda_{\min}(X_{\fr})}{d},\
+               1+\frac{2\lambda_{\min}(X_{\wk})}{d}\right\},\\
+ L_Y&=\min\left\{\frac{2\lambda_{\min}(Y_{\wk})}{e},\
+               1+\frac{2\lambda_{\min}(Y_{\fr})}{e}\right\}.
+\end{align*}
+At the root both levels are $n+1$.
+
+\begin{lemma}\label{lem:level}
+At a block diagonal point of $\K$ with $d,e>0$, if $Y$ is positive definite and $L_Y\ge m$ for an integer $m\ge2$, then $L_X\ge m-1$. The symmetric assertion holds.
+\end{lemma}
+\begin{proof}
+Consider any stage of the iteration where $Y$ is positive definite.
+If $X$ is singular and $d>0$, admissibility forces $X$ to have three equal positive entries, two of the first type and one of the second. Indeed a pair would give $d=0$. On a triple, the sum rule on $X$ gives $d=0$ and a scalar on the other choice of types gives $d<0$. In the only remaining case one second-type entry of $Y$ is exactly $e$, as in the first row of \eqref{eq:triples}. This uses only admissibility before any restriction to coordinate bounds.
+
+Consequently if both second-type entries of $Y$ exceed $e$ then $X$ is positive definite. Both matrices then survive the restriction since the signs exclude exceptional terminals. The coordinate bounds and \eqref{eq:weak} give $X_i\ge d$ for all four entries. If the least second-type entry of $Y$ equals $e$, we still have $X_i\ge d$ on the first type, using the singular case just described if necessary.
+
+If $m=2r$, the second-type entries of $Y$ are at least $re$ and the first-type entries are at least $(r-1/2)e$. We can perform $r-1$ translations. Before each one the preceding argument gives $X'\succeq0$, and $Y'$ stays positive definite. At the last stage the second-type entries of $Y$ are at least $e$ and the first-type entries of $X$ are at least $d$. Undoing the translations gives lower bounds $rd$ and $(r-1)d$ for the first and second types in $X$. Thus $L_X\ge2r-1$.
+
+If $m=2r+1$, the second-type entries of $Y$ are at least $(r+1/2)e$ and the first-type entries are at least $re$. After $r-1$ translations the second-type entries still exceed $e$, so all entries of the current $X$ are at least $d$. Undoing the translations gives $L_X\ge2r$.
+\end{proof}
+
+On the positive-sign event, apply Lemma~\ref{lem:level} at each child with the unchanged matrix as the premise. After $j\le n-1$ steps both levels are at least $n+1-j\ge2$, so both matrices are positive definite. At step $n$ the two ranks are either four and four or three and four in some order. The product has positive trace. In the one remaining step a pair is impossible because both final ranks would have to be two. But discards alone cannot preserve the conditional mean of $\Tr(XY)$. This contradiction completes the proof of Theorem~\ref{thm:tree}.
+
+\begin{remark}\label{rem:compression}
+If some steps leave both matrices unchanged, delete them and count consecutive visits to the same actor as one. The same lower bound holds for this compressed length when the active sites and the intervening inactive steps are specified by the public history before each step. To see this, sample the matrices just before the first active step, just before each subsequent change of active actor and finally at the end. These are stopping times in each finite tree. Optional sampling preserves the conditional mean and the passive matrix remains unchanged on each block. The actor is known at its start. Short branches can be padded. This argument does not permit deleting individual outcomes after learning that their increment was zero.
+\end{remark}

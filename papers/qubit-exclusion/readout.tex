@@ -1,0 +1,99 @@
+\section{From local effects to the two triangles}\label{sec:readout}
+We give a common argument for both quantum applications. Throughout,
+$[v]=vv^\dagger$ without normalization. Fix $q\ge1$ and a scale
+$\gamma>0$. Set
+\begin{equation}\label{eq:frame}
+ \begin{aligned}
+ h_0&=q+\gamma^2,\qquad L=(q^2+2q\gamma^2)^{1/2},\\
+ R&=\frac1{\sqrt{h_0}}\begin{pmatrix}1&-q/L\\0&h_0/L\end{pmatrix},\\
+ r_u&=R^\pt(\gamma,0)^\pt,\qquad
+ r_p=R^\pt(0,1)^\pt,\qquad r_o=R^\pt(1,1)^\pt .
+ \end{aligned}
+\end{equation}
+For $s=(a,b,c)$ let $E(s)=a[r_u]+b[r_p]+c[r_o]$. The three
+generators form a basis of the real symmetric matrices of order two,
+and
+\begin{equation}\label{eq:identity}
+ E(\chi_q)=R^\pt\begin{pmatrix}h_0&q\\q&2q\end{pmatrix}R=I_2.
+\end{equation}
+Use the same frame at each site. Decoding a local positive effect
+means taking the entrywise real part and then applying the linear
+inverse of $E$. The decoded triple can have negative coordinates.
+
+\subsection{Reference law}
+Run the protocol on the product of two maximally mixed inputs. Keep
+local memories and the full history, even if the public output
+forgets it. On a branch of positive reference mass normalize each
+accumulated input effect to trace two. These effects are bounded
+martingales and only the speaker's effect changes in a turn. Indeed,
+an instrument partitions the current effect, and the relative trace
+gives the conditional probability. A deterministic map at the other
+site preserves its effect. The product of the two removed factors
+is the reference mass. The assertions hold with densities and
+integrals for continuous outcomes. Every finite protocol may be
+padded with identities.
+
+At a terminal the same normalization applies to each local
+completely positive map if quantum outputs are kept. In the
+unnormalized Choi convention, its Choi matrix has trace two.
+Averaging the tensor products of these matrices under the reference
+law gives the Choi matrix of the implemented channel, grouping each
+local output with its own input. For a measurement, average the
+products of the input effects on the histories with each label.
+In both cases the terminal data live in fixed compact spaces.
+
+\subsection{Correcting signed coordinates}
+\begin{lemma}\label{lem:read}
+Suppose a sequence of finite protocols has a limiting law of the
+two terminal effects of trace two, along some subsequence. Assume the
+decoded pairs under this law lie almost surely on the nine pairs of
+rays \eqref{eq:terms}. Then $q$ is a positive integer. If the depths
+have a common bound $m$, it satisfies $m\ge4q$.
+\end{lemma}
+\begin{proof}
+Each decoded coordinate $Z$ is a bounded real martingale starting at
+a positive constant. On the same tree construct a nonnegative
+martingale $W$ with the same initial value. For a step from parent
+to child take
+\[
+       W'=\frac{W (Z')_+}{\E[(Z')_+\mid\text{past, speaker}]},
+\]
+with value zero at a zero denominator. Inductively $0\le W\le Z_+$
+by Jensen's inequality. This also verifies the conditional mean at
+a zero denominator. A passive coordinate stays unchanged. At the
+terminal time $N$,
+\[
+ \E\abs{W_N-Z_N}
+ =\E\big((Z_N)_+-W_N+(Z_N)_-\big)=2\E(Z_N)_-\longrightarrow0
+\]
+by the limiting support and boundedness. Here $z_-=\max\{-z,0\}$.
+
+Correct all six coordinates and denote the two resulting triples by
+$x,y$, with sums $s_x,s_y$. Change the reference law by the nonnegative
+martingale $s_xs_y/(1+2q)^2$. Divide the triples by their sums where
+these are positive. The new law ignores zero sums. Conditional means
+of the normalized triples are preserved because only one triple
+changes, and the same is true after conditioning on the speaker.
+Under the original reference law the corrected, unnormalized
+terminal pairs converge in law along the subsequence to the decoded
+limit. Its two sums are positive since the decoded effects have
+trace two. For the change of law,
+\[
+ s_xs_y\,\dist((\pair x,\pair y),\D)
+\]
+extends continuously by zero at a zero sum and vanishes on the
+limiting support. Boundedness gives convergence of the new mean
+terminal distance to zero. The root is $Z_q$ and no turn was added.
+Apply Theorem~\ref{th:triangle}.
+\end{proof}
+
+\paragraph{Physical implementation of a split.}
+Any partition of a nonnegative triple yields a partition of its effect
+by linearity. Given a parent realized by the positive square root
+of its effect $F$, implement a child of effect $F'$ by
+$\sqrt{F'}(\sqrt F)^+$ on the range of $\sqrt F$, where the
+superscript denotes the Moore--Penrose inverse. Complete the instrument
+on the orthogonal complement. This realizes the child square root.
+At the end either site may apply a local unitary specified by the
+record. Polar decomposition therefore allows any prescribed
+two-row map with the same effect.

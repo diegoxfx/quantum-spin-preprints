@@ -1,0 +1,166 @@
+\section{The same terminal estimates for four tasks}\label{sec:local}
+We first derive a common set of constraints for approximate
+implementations. The converse will use only these constraints and
+the fact that one laboratory acts at a time.
+
+\subsection{A probability law on histories}
+Use the product of maximally mixed inputs as a reference. A public
+history has a pair of cumulative local effects on the original inputs.
+Private records can be kept in local memory. Normalize the two effects
+separately to trace equal to the respective input dimension. The
+conditional weight of a child is the trace fraction at the site
+performing the instrument. Thus the two normalized effects are bounded
+martingales, with the passive one unchanged. A deterministic
+trace-preserving operation leaves the effect unchanged. The physical
+sum of product effects is the reference expectation of their normalized
+products. These statements follow from the local completeness relations
+and also hold for conditional integrals.
+
+At a terminal history refine a POVM into rank-one local effects. For a
+channel retain local environments and refine into individual local
+Kraus operators. These refinements leave the delivered object unchanged
+and take at most two more turns. The local vectors or vectorized
+operators then have norm equal to the square root of the local input
+dimension. In particular all terminal products lie in a fixed compact
+set. We may keep completed branches constant at subsequent steps.
+
+For a qutrit take the three diagonal entries of its local effect,
+multiplying the entries at $B$ by $d_1,d_2,1$, respectively. For a
+qubit take the entrywise real part of the effect in the original basis
+and express it in the real frame $P_1,P_2,P_3$ of that site. The two
+triples have starting values $(1,1,1)$ and $(u,y,1)$, respectively.
+They are bounded martingales. In the qubit case the coordinates may
+have negative signs.
+
+\begin{lemma}[Correction]\label{lem:correct}
+A bounded real martingale $Z$ with $Z_0\ge0$ has a nonnegative
+martingale $W$ with the same initial value, $W\le Z_+$, and
+\begin{equation}\label{eq:correct}
+                     \E|W-Z|=2\E Z_-
+\end{equation}
+at bounded or almost surely finite stopping times, and in the limit.
+The process $W$ stays fixed at a step where $Z$ is fixed for all
+outcomes.
+\end{lemma}
+\begin{proof}
+Use $W'=W(Z')_+/\E((Z')_+\mid\text{past})$ with zero at a zero
+denominator. The denominator is at least $Z_+$, so induction gives
+the claimed order and $W$ is zero whenever the denominator vanishes.
+The formula follows from $|W-Z|=Z_+-W+Z_-$ and equality of expectations.
+All variables are bounded.
+\end{proof}
+
+Write $(X,P,R),(Y,Q,S)$ for the corrected triples. The letters $P,Q$
+without subscripts here are scalars. Every bilinear combination
+between the two triples is a bounded martingale. We write $\E_i$ for
+expectation with an indicator of terminal type $i$, without dividing
+by the probability of that type.
+
+\begin{prop}[Terminal data]\label{prop:data}
+Suppose the error is at most $\eps$ for any one of the four objects.
+The refined leaves admit a partition into types $0,1,2$ such that
+\begin{align}
+ \E_2 PS&=v+O(\sqrt\eps),\label{eq:amount}\\
+ \E_1\big(\abs{XS-RY}+PY\big)
+ +\E_2\big(\abs{PS-RQ}+RY\big)
+ +\E_0 RY&=O(\sqrt\eps).\label{eq:errors}
+\end{align}
+Before correction, the expected negative part of every coordinate is
+$O(\sqrt\eps)$. The constants depend on the fixed $u,v,y$, and are
+uniform in admissible $\gamma$. The terminal estimates also hold
+with zero error for a probability law decomposing the target exactly,
+without any tree requirement.
+\end{prop}
+
+\subsection{Proof for qutrits}
+For \eqref{eq:three} keep the sign leaves together provisionally and
+give the remaining leaves type zero. Write $\E_+$ for the sum over
+\emph{both} signs. The support conditions give
+\begin{align}
+ \E_+ PS&=v+O(\eps),\qquad \E_0 RY=O(\eps),\nonumber\\
+ \E_+\big[(\sqrt{XS}-\sqrt{RY})^2
+       +(\sqrt{PS}-\sqrt{RQ})^2+PY\big]&=O(\eps).
+ \label{eq:qutrit}
+\end{align}
+Indeed the two sign effects together put mass $v$ on $23$. The zero
+effect has no mass on $31$, and $21$ is absent on both signs.
+In the effect of sign $\sigma$ the vectors
+$i3-\sigma\sqrt{d_i}\,3i$ are in the kernel. Testing on these vectors
+and taking the reverse triangle inequality gives the two squares.
+All tests have fixed finite norm.
+
+For \eqref{eq:smallchannel} use the orthogonal local sectors $D,E$
+introduced there. On a product of vectorized operators the product of
+the squared masses in $DD,EE$ equals that for $DE,ED$. The two
+crossed sectors have total expected mass $O(\eps)$ by positivity.
+Choose the larger of $DD,EE$ with a fixed tie rule. The other has mass
+at most half the sum of the crossed masses. Thus the total mean mass
+lost by projecting each product to its chosen sector is $O(\eps)$.
+Read $DD$ as the sign group and $EE$ as type zero. The tests above
+apply inside these sectors, now with the positive sign and the factor
+two in \eqref{eq:smallchannel}. To pass to the full diagonal
+coordinates, each pair of input labels has mass equal to the sum of
+its four sector masses by orthogonality of the local output labels.
+The squared change of its square root is bounded by the discarded
+mass. This proves \eqref{eq:qutrit} for the channel as well.
+
+Within the sign group take type 2 if $PS\ge RY$, and type 1 otherwise.
+The expected smaller term is $O(\sqrt\eps)$ since
+$\min(PS,RY)\le\sqrt{RS}\sqrt{PY}$. Cauchy--Schwarz and boundedness
+turn each squared estimate into a mean absolute error in the products
+of order $O(\sqrt\eps)$. This proves the proposition for qutrits.
+
+\subsection{Proof for the seven answers}
+Use the type $i$ of each sign label in \eqref{eq:seven}, and type zero
+for the other three labels. On a sign leaf write the two local
+vectors in their respective bases $r_i,r_3$, absorbing the sign
+$\sigma$ into the second coordinate at $B$. Call the resulting
+coordinate vectors $z,w$. Their norms are bounded above and away from
+zero. Put
+\[
+ \Delta=|z_iw_3-z_3w_i|+
+              |z_i\ol w_3+z_3\ol w_i|.
+\]
+On the two signs of each type $\E_i\Delta^2=O(\eps)$.
+In fact, the target in these coordinates is supported on the symmetric
+subspace. Its partial transpose at the second site is supported on
+the span of $ii,33,i3-3i$ in the coordinate basis. The two omitted
+directions yield exactly the two tests above. The inverse congruence
+and partial transpose are bounded linear maps. Each test on the
+product terms of the approximation is nonnegative.
+
+By the first determinant, $w=\beta z+O(\Delta)$ by orthogonal
+projection. When $\Delta$ is small, $|\beta|$ is separated from zero
+and bounded above. The second test gives
+$\re(z_i\ol z_3)=O(\Delta)$ and likewise for $w$. Thus before
+correction the triples differ by $O(\Delta)$ from the triples with
+entries $|z_i|^2,|z_3|^2$ and $|w_i|^2,|w_3|^2$ in positions $i,3$
+and zero in the remaining position. The two cross products on the
+occupied pair agree to $O(\Delta)$. All these estimates extend to
+larger $\Delta$ by compactness. Reading the $23,23$ coordinate over
+both signs of type 2 gives $\E_2|z_2w_3|^2=v+O(\eps)$.
+
+For either of the first two type-zero answers the two displayed
+product vectors have independent factors on each side. Move them to
+$11,22$ using the local bases they specify. The expected sum of
+squares of the two off-diagonal product coordinates is $O(\eps)$.
+The distance of the two normalized local factors to a matched pair of
+axes is bounded by a constant times the sum of the moduli of these
+coordinates. Indeed a large first component of one vector forces a
+small second component of the other, then its large first component
+forces the remaining second component to be small. Exchange indices
+for the other case. For the last answer project directly onto the
+complement of its one product direction. The original triples are
+therefore within $O(\sqrt\eps)$ in mean of triples supported on one
+of $12,21,13,32,23$. Each has $RY=0$.
+
+This proves the estimates, including those on negative parts, before
+correction. By \eqref{eq:correct} and boundedness, the correction
+changes every product in mean absolute value by $O(\sqrt\eps)$.
+
+\subsection{Proof for the qubit channel}
+Here no label is available to identify the terminal type. We give the
+linear-algebra argument in Appendix~\ref{app:rigidity}. It proves
+Proposition~\ref{prop:data} directly from the Choi matrix and its partial
+transpose, allowing complex local Kraus operators. The rest of the
+converse is common to all four objects.

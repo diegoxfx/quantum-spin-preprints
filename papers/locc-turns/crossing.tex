@@ -1,0 +1,125 @@
+\section{A four-party pure-state conversion}\label{sec:crossing}
+There is a second application in which the matrices cannot be assumed diagonal.
+Let $\ket\Phi=(\ket{00}+\ket{11})/\sqrt2$. The flagged square is
+\[
+ \frac{\ket{0000}_{\rm flags}\ket{\Phi}_{AB}\ket{\Phi}_{CD}
+       +\ket{1111}_{\rm flags}\ket{\Phi}_{AD}\ket{\Phi}_{BC}}{\sqrt2}.
+\]
+Our input is a family of intermediate states. Take $0<t\le1$, $d_0=1,d_1=t$ and use party order $A,B,C,D$, writing the flag before the data bit at $A,C$. Define
+\begin{equation}\label{eq:state}
+\begin{split}
+ \ket{\Psi_t}&=\frac1{\sqrt8}\sum_{b,d=0}^1
+  \left(d_b\ket{1,b}\ket b\ket{0,d}\ket d
+       -d_d\ket{0,d}\ket b\ket{1,b}\ket d\right),\\
+ \ket{\widehat\Psi_t}&=\ket{\Psi_t}/\sqrt{(1+t^2)/2}.
+\end{split}
+\end{equation}
+Filter the data at $A$ by $T=\diag(1,t)$, of success probability $(1+t^2)/2$, and measure the flags at $B,D$ in the Hadamard basis. All four sign outcomes give this normalized state after a flag exchange at $A$ and a relative phase correction.
+Probabilities and turns below start at $\ket{\widehat\Psi_t}$. In particular, this reduction makes no optimality assertion about measuring $B,D$ first on the original square.
+
+The target is $\ket{\Phi}_{AC}\ket{\Phi}_{BD}$ with a public success announcement, allowing outcome-dependent local unitary corrections. There is one copy and no additional shared entanglement. All four laboratories may act. Write $p_{\loc}$ for the supremum of exact success over $\Lf$ and $p_{\SEP}$ for the maximum over complete separable instruments, including all failures. Write $p_{\rm lim}$ for the supremum of limiting success probabilities of sequences in $\Lf$ for which the total accepted output weight orthogonal to the target tends to zero. For positive limiting success this is equivalent to conditional fidelity tending to one.
+
+\begin{theorem}\label{thm:crossing}
+For \eqref{eq:state},
+\begin{equation}\label{eq:sep}
+ p_{\loc}(t)=p_{\rm lim}(t)\le p_{\SEP}(t)
+       =\frac{\min\{t^2,t/2\}}{1+t^2}.
+\end{equation}
+Equality with $p_{\SEP}$ for either local quantity holds exactly on
+\[
+        (0,1/2]\ \cup\ \{n/(n+1):n\ge1\}\ \cup\ \{1\}.
+\]
+There it is attained exactly. The minimum worst-case turn count is three for $0<t\le1/2$, $n+2$ for $t=n/(n+1)$ and two for $t=1$.
+Even for vanishing accepted error there is a strict loss from the separable value with fewer turns. For this lower bound one may delete the $B,D$ turns and combine consecutive visits to the same remaining actor. The allowed total finite depth need not be bounded in advance.
+\end{theorem}
+
+\subsection{Product leaves and two tests}\label{sec:leaves}
+Write $T_4=T\oplus T$ in flag order and $W=T_4^{-1}$. At a product leaf with maps $L_A,L_B,L_C,L_D$ put
+\[
+ E=(L_AT_4)^\dagger(L_AT_4),\qquad F=L_C^\dagger L_C,\qquad
+ w=\tfrac12\Tr(L_B^\dagger L_B)\,\tfrac12\Tr(L_D^\dagger L_D).
+\]
+Let $h$ be the accepted output weight relative to the unnormalized $\Psi_t$, zero for rejections. Completeness, tested against the maximally mixed inputs at $B,D$, gives
+\begin{equation}\label{eq:complete}
+            \sum w E\otimes F=T_4^2\otimes I_4 .
+\end{equation}
+At a node of an LOCC tree these are the cumulative maps on the original inputs.
+
+\begin{lemma}\label{lem:leaf}
+At an exact accepted leaf of positive weight, keeping all local environments, the four maps have rank two. After identifying their ranges isometrically with qubits and writing $L_A T_4=[H_0,H_1]$, $L_C=[G_0,G_1]$ in flag order, all four blocks are invertible and
+\begin{equation}\label{eq:leaf}
+ F=\alpha E,\qquad
+ 2h=\alpha\abs{\det H_0\det H_1\det L_B\det L_D},\qquad \alpha>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A product map with a pure corrected target on the output qubits gives that target tensored with a pure environment. The initial local ranks at $B,D$ are two. Hence the environments there factor out and their qubit maps are invertible.
+Undo these two maps and contract with arbitrary columns $x,y$ at $B,D$. On the full outputs at $A,C$ the resulting matrix, up to the initial scalar, is
+\begin{equation}\label{eq:wedge}
+             H_1x(G_0y)^\pt-H_0y(G_1x)^\pt .
+\end{equation}
+It is a nondegenerate bilinear form in $x,y$ times the fixed Bell matrix tensored with the remaining environment. Its rank is at most two, so a nonzero contraction forces the remaining environment to have Schmidt rank one. For every nonzero $x$ one can choose $y$ with nonzero contraction, and conversely. In that case both displayed columns on each side span the corresponding fixed two-dimensional space. This proves the full rank-two assertion for the local maps and rules out a kernel in any block. No environment readout is added to the protocol.
+
+Taking $y=H_0^{-1}H_1x$ gives rank at most one in \eqref{eq:wedge}, so it must give zero. Thus $G_0H_0^{-1}=G_1H_1^{-1}=K$. With $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ use $uv^\pt-vu^\pt=(u^\pt Jv)J$. The tensor factors into the two matrices $JK^\pt$ and $L_B H_1^\pt JH_0 L_D^\pt$, with global factor $1/\sqrt8$. The first Bell condition gives $K^\dagger K=\alpha I$. Each matrix proportional to a two-dimensional unitary has squared Frobenius norm twice the modulus of its determinant. This gives \eqref{eq:leaf}.
+\end{proof}
+
+Write $P_{\fr},P_{\wk}$ for the two data projections onto values zero and one, respectively, including both flags. If $H_j=[a_j,b_j]$, Hadamard's inequality and arithmetic--geometric mean give
+\begin{equation}\label{eq:firsttest}
+ w\Tr(P_{\wk}E)\Tr(P_{\fr}F)
+  = w\alpha \Big(\sum_j\norm{b_j}^2\Big)\Big(\sum_j\norm{a_j}^2\Big)
+  \ge4w\alpha\abs{\det H_0\det H_1}\ge8h
+\end{equation}
+at a positive exact leaf, since $w\ge\abs{\det L_B\det L_D}$. The inequality from left to right holds on all failures. Its total left side is $4t^2$ by \eqref{eq:complete}.
+For the second test put
+\begin{equation}\label{eq:scaled}
+ \mathsf X=W^{1/2}EW^{1/2},\qquad
+ \mathsf Y=t W^{1/2}FW^{1/2}.
+\end{equation}
+The total of $w\Tr(\mathsf X\mathsf Y)$ is $4t$ by applying the linear functional
+$E\otimes F\mapsto t\Tr(WEWF)$ to \eqref{eq:complete}.
+On exact successes $\mathsf Y=t\alpha\mathsf X$. With
+$Z=\sum_{j=0}^1 H_j T^{-1}H_j^\dagger$,
+\begin{equation}\label{eq:secondtest}
+ w\Tr(\mathsf X\mathsf Y)=wt\alpha\Tr Z^2
+ \ge\tfrac12 wt\alpha(\Tr Z)^2
+ \ge 8w\alpha\abs{\det H_0\det H_1}\ge16h .
+\end{equation}
+Here $\Tr Z\ge4\sqrt{\abs{\det H_0\det H_1}/t}$ by the two trace--determinant bounds and arithmetic--geometric mean. On failures the left side is nonnegative. Thus the total accepted weight is at most $\min(t^2/2,t/4)$. Division by $(1+t^2)/2$ gives the upper bound in \eqref{eq:sep} for exact instruments.
+
+\subsection{Saturation and near saturation}\label{sec:saturation}
+Normalize $\mathsf X,\mathsf Y$ separately to trace one, obtaining $X,Y$, and group the basis by data with the flag inside each type. Give a node auxiliary mass
+\begin{equation}\label{eq:aux}
+             w\,\Tr\mathsf X\,\Tr\mathsf Y/(2+2t)^2 .
+\end{equation}
+Completeness gives a probability law. Local instruments give a tree from $z_t$ because one cumulative effect splits at a time and changes at $B,D$ leave the two coordinates unchanged. Zero auxiliary mass may be omitted. A branch with zero physical probability and positive auxiliary mass is retained with zero weight of success, without any support assumption. At strictly positive mass evaluate all leaf quantities after dividing the four maps by the square roots of their respective factors $\Tr\mathsf X,\tfrac12\Tr(L_B^\dagger L_B),\Tr\mathsf Y,\tfrac12\Tr(L_D^\dagger L_D)$. Thus the normalized tests have $w=1$, $\mathsf X=X,\mathsf Y=Y$. Expectations of normalized weights times $(2+2t)^2$ give the respective unnormalized totals.
+
+Here is a compactness argument that also handles vanishing error.
+Keep local dilations of each announced result and include deterministic final channels by local isometries followed by discarding the environments. This preserves the cumulative input effects. A measurable finite leaf dilation can also be chosen using the positive square root of each local Choi matrix. At a leaf a map from dimension $a$ to a qubit times an environment needs at most $2a$ environment dimensions, by taking the span of its column components in the two output coordinates. Rejected leaves can be put in the same format with the same effects. Since $t>0$, the normalized maps and the finite accept/reject label vary in a compact space. Both the accepted weight and its part orthogonal to the target are continuous. In any weak limit of these terminal laws with vanishing orthogonal weight, almost every accepted leaf has either zero weight or the exact target. The two tests thus hold almost surely in the limit, proving the upper bound also for $p_{\rm lim}$. If the supremum of limiting probabilities equals a bound, a diagonal choice gives a single sequence approaching that bound with vanishing orthogonal weight. Its test is saturated almost surely in every weak limit. This reasoning does not require a uniform bound on the number of turns, outcomes or ancillas.
+
+For $t<1$, saturation of \eqref{eq:secondtest} forces membership in $\Z$ in these limits. At zero weight $\Tr(XY)=0$ implies $XY=0$ by positivity. On positive leaves \eqref{eq:leaf} gives $X=Y$. Equality in the trace--determinant and arithmetic--geometric mean inequalities forces $L_B,L_D$ to be unitary after normalization and
+\[
+                    H_jT^{-1/2}=U_j/2
+\]
+for two unitaries $U_j$. The second Bell condition in Lemma~\ref{lem:leaf} requires
+$T^{1/2} U_1^\pt J U_0 T^{1/2}$ to be proportional to a unitary.
+The two diagonal entries of a two-dimensional unitary have equal moduli. Multiplication by $T^{1/2}$ on both sides scales one diagonal entry by $t$ while leaving the other unchanged. Thus both diagonal entries vanish. Since $U_1^\pt J=(\det U_1) J U_1^\dagger$, the matrix $U_1^\dagger U_0$ is diagonal. The resulting Gram matrix $X$ has one rank-one block of trace $1/2$ in each type. This proves membership in $\Z$. By compactness every sequence saturating the bound has mean terminal distance to $\Z$ tending to zero.
+
+For $1/2\le t<1$, Theorem~\ref{thm:tree} and Remark~\ref{rem:compression} now give the necessary arithmetic condition and the stated depth lower bound. In particular they apply when $B,D$ have arbitrarily many interleaved turns.
+
+\subsection{Recovering exact successes}\label{sec:recovery}
+We include a qualitative proof that $p_{\loc}=p_{\rm lim}$ everywhere. It is a specialization of the heralded recovery principle in \cite{radial}. For this paragraph use the reference law of the maximally mixed product input. At a node write $D_i$ for the cumulative physical effect of party $i$ normalized to trace $d_i$, its local input dimension. The product of the four removed scalars is the reference mass. Conditional on a local step the acting normalized effect has mean its parent. A terminal history retains four normalized maps with these effects. Their product applied to $\widehat\Psi_t$ gives a bounded continuous weight and accepted error on a compact parameter space, using the dilations above.
+
+For any $\eta>0$, consider a sequence with mean accepted error tending to zero. Except on a set of reference mass tending to zero, every terminal tuple is within $\eta$ of a zero-error tuple, by compactness. Include the label in the metric, taking $\eta$ small enough to preserve it. Equivalently use a finite $\eta$-net of the zero-error set and allow distance $2\eta$, giving measurable choices. The selected tuples have effects $D_i^*$ with $\norm{D_i-D_i^*}_{\rm op}\le\delta$ and weights differing by at most $\delta$, where $\delta=\delta(\eta)\downarrow0$ by uniform continuity.
+
+In the entire normalized tree replace each $D_i$ by $\widetilde D_i=(1-\delta)D_i+\delta I$. This fixes the root and preserves every barycentric split with the same reference probabilities. Such a tree is physical. For a split $D=\sum_a p_a D_a$ the site keeping $\sqrt D$ uses the operators $\sqrt{p_a}\sqrt{D_a}D^{-1/2}$, with the same formula for densities and support inverses. At a selected accepted leaf,
+$\widetilde D_i\succeq (1-\delta)D_i^*$.
+Thus the desired local map $K_i^*$ can be realized on that history by the contraction
+$\sqrt{1-\delta}\,K_i^*\widetilde D_i^{-1/2}$, announcing failure on the complementary effect. Reject the exceptional histories and all original rejections.
+The resulting exact protocol loses a factor $(1-\delta)^4$, an additive weight at most $\delta$, and a vanishing contribution from the exceptional histories. First take the limit along the sequence and then let $\eta\downarrow0$. This proves the claimed equality. The additional filters here are used only for the equality of unrestricted suprema.
+
+\subsection{Short protocols at the other parameters}\label{sec:short}
+For $0<t<1/2$ suppose two compressed turns suffice to approach the separable bound. Take the compact limit of the two-step histories together with their terminal maps as above. Saturation of \eqref{eq:firsttest} implies that any leaf with $\Tr(P_{\wk}E)\Tr(P_{\fr}F)>0$ is a positive success, so $F$ is proportional to $E$ and has rank two. For a fixed first actor the other effect remains at its initial full rank until the second step. In the normalized coordinates, conditional expectations of $E,F$ are preserved because the maps from $X,Y$ back to $E,F$ are linear. The initial $E,F$ are positive multiples of $T_4^2,I_4$.
+
+If $A$ acts first, fix a first-step history with $\Tr(P_{\wk}E)>0$.
+Such histories have positive measure whenever that actor starts, by preservation of the mean. At the last step $E$ is fixed. All $F$ with a nonzero first-type block are proportional to $E$, and all others vanish on the first type. Their conditional average is a positive multiple of $I_4$. Hence $E$ has an invertible first-type block and zero off-block part. Its rank is two since positive successes have positive conditional probability. This contradicts $\Tr(P_{\wk}E)>0$. For $C$ first, fix $\Tr(P_{\fr}F)>0$ and use the second-type block of the mean of $E$, obtaining the same contradiction. Missing steps can be padded with constant steps by either actor.
+For $t=1$ one compressed step leaves one matrix full rank, making a positive exact leaf impossible by Lemma~\ref{lem:leaf}, also in a zero-error limit. This proves all lower bounds on turns.

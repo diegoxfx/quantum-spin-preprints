@@ -1,0 +1,87 @@
+\section{A section of two directional hulls}\label{sec:hull}
+The obstruction of Section~\ref{sec:phase} also has a geometric
+consequence. Identify $\Delta$ with a triangle in $\R^2$ using the
+last two coordinates. Use these coordinates for both blocks in
+$\D$. For a finite set in $\R^2\times\R^2$ let $L$ be its
+lamination hull, obtained by finitely many iterations of joining
+points with one block in common by their whole segment. Let $H$
+be its functional hull, the set on which every finite real
+separately convex function on the entire space is bounded above
+by its maximum on the set. Use the same definitions for rank-one
+directions on matrices, replacing the allowed segments and functions
+accordingly.
+
+\begin{theorem}\label{th:hull}
+Every $G$ with $L(\D)\subseteq G\subseteq H(\D)$ has line section
+\begin{equation}\label{eq:hull}
+ \{s\in\R:((s,s),(s,s))\in G\}
+     =\{n/(1+2n): n=0,1,2,\ldots\}\ \cup\ \{1/2\}.
+\end{equation}
+The same equality holds for both hulls and all intermediate sets in
+the full space of real $2\times4$ matrices after embedding by
+\[
+           (x,y)\longmapsto
+                    \begin{pmatrix}x&0\\0&y\end{pmatrix}
+\]
+with row blocks of length two. In particular each such set is
+nonsemialgebraic and is not definable in any o-minimal expansion
+of the ordered real field.
+\end{theorem}
+\begin{proof}
+Both hulls lie in the ordinary convex hull, so $0\le s\le1/2$.
+All listed points are in $L$ by the binary construction of
+Section~\ref{sec:construct}, which uses rank-one segments also
+after embedding.
+
+For any omitted point $z$ in the open interval consider on
+$Q=\Delta\times\Delta$ the function
+\[
+    v(z')=\inf \E\,\dist(Z_{\mathrm{end}},\D),
+\]
+where the infimum runs over finite binary trees from $z'$ with
+one-block splits in $Q$. By prepending a split, $v$ is separately
+convex. It lies between zero and $\dist(\,\cdot\,,\D)$ and is
+locally Lipschitz in the interior by the convex slope bounds in
+each variable. By Theorem~\ref{th:triangle}, $v(z)>0$.
+
+Take a homothety toward an interior center with ratio slightly
+below one. Composing $v$ with it strictly separates $z$ from $\D$
+by interior continuity and the distance bound at $\D$. The composition
+is Lipschitz and separately convex on a slightly enlarged homothetic
+copy $Q'$ of $Q$ mapped into the interior of $Q$. On $Q'$ take the
+maximum of that composition and $C\dist(\,\cdot\,,Q)$, with $C$
+so large that the latter dominates on a neighborhood of the
+boundary of $Q'$ in $Q'$. Continue by $C\dist(\,\cdot\,,Q)$ outside.
+The result is globally Lipschitz and separately convex by local
+convexity on every allowed line, and still separates.
+
+For the matrix assertion smooth this separator by convolution with
+a smooth probability kernel of sufficiently small compact support.
+The resulting $f$ still separates strictly, is separately convex,
+and has globally bounded Hessian by the original Lipschitz bound.
+Extend to all matrices by
+\[
+    \Phi\begin{pmatrix}x&u'\\v'&y\end{pmatrix}=
+       f(x,y)+C'\big(\norm{u'}^2+\norm{v'}^2\big).
+\]
+In a rank-one direction $\norm{\dot x}\norm{\dot y}
+=\norm{\dot u'}\norm{\dot v'}$ by factoring the direction as a
+column times a row. The mixed term in the second derivative of $f$
+has modulus at most $2\sup\norm{D^2_{xy}f}_{\rm op}
+\norm{\dot u'}\norm{\dot v'}$. The pure terms are nonnegative.
+Thus a finite $C'$ makes $\Phi$ rank-one convex, as required.
+The line section violates the defining finiteness property of
+o-minimality.
+\end{proof}
+
+Angulo and Garc\'ia-Guti\'errez study a finite construction for
+$2+1$ convexity \cite{angulo}. Meroni and Rai\c{t}\u{a} prove
+semialgebraicity for finite families of triangular $2\times2$
+matrices \cite{meroni}. The one-dimensional complementary subspaces
+in the result of Basu, Amini Khorasgani, Maji and Nguyen
+\cite{basu} distinguish that setting from the present $2+2$ splitting.
+Zyskind gives a nonsemialgebraic rank-one convex hull of 24 rational
+$2\times13$ matrices \cite{zy2}. Here the same nine rational points
+give \eqref{eq:hull} for both hulls, with an exact depth calculation
+for the underlying two-block process. No minimality claim about
+the number of points or the ambient matrix dimensions is required.

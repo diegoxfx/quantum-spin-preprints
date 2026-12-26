@@ -1,0 +1,127 @@
+\section{A channel with nine product directions}\label{sec:channel}
+Take
+\begin{equation}\label{eq:gamma}
+             \gamma=\frac{8q}{32q-1}
+\end{equation}
+in \eqref{eq:frame}. Then $1/4<\gamma\le8/31$ and
+$L=q+\gamma/4$. Put
+\[
+\begin{aligned}
+ N_u&=\begin{pmatrix}\gamma&0\\0&0\end{pmatrix},&
+ N_p&=\begin{pmatrix}0&1\\0&0\end{pmatrix},&
+ N_o&=\begin{pmatrix}1&1\\0&0\end{pmatrix},\\
+ N_h&=\begin{pmatrix}0&1\\1&1\end{pmatrix},&
+ N_z&=\begin{pmatrix}\gamma&0\\1&1\end{pmatrix},&
+ U_t&=\frac1{\sqrt{1+t^2}}\begin{pmatrix}1&-t\\t&1\end{pmatrix}.
+\end{aligned}
+\]
+For each of the nine pairs $(s_\ell,r_\ell)$ in \eqref{eq:terms},
+use the unnormalized triples. Let $P=q(q+1)/2,\ M=q(q-1)/2$.
+Define
+\begin{equation}\label{eq:channel}
+ \begin{aligned}
+   A_\ell&=U_{t_\ell}N_{s_\ell}R,&
+   B_\ell&=U_{v_\ell}N_{r_\ell}R,\\
+   K_\ell&=\sqrt{\lambda_\ell}\,A_\ell\otimes B_\ell,&
+   \calE_q(\rho)&=\sum_{\ell=1}^9 K_\ell\rho K_\ell^\dagger .
+ \end{aligned}
+\end{equation}
+The parameters are
+\begin{equation}\label{eq:data}
+\begin{array}{c|rrrrrrrrr}
+  s_\ell r_\ell & ph&pu&hp&zp&oh&oz&ho&uo&uu\\ \hline
+  t_\ell &0&1&1&1&0&1&0&0&-1\\
+  v_\ell &-1&1&0&-1&0&-1&0&-1&0\\
+  \lambda_\ell &P&q&M&q&M&q&M&q&1 .
+\end{array}
+\end{equation}
+For instance $A_\ell^\dagger A_\ell=E(s_\ell)$. Directly,
+$\sum_\ell\lambda_\ell s_\ell r_\ell^\pt=\chi_q\chi_q^\pt$
+using column triples. By \eqref{eq:identity} the channel preserves
+trace. This is a separable implementation on the full interval.
+The Choi matrix has entries rational in $q$ over $\mathbb Q$,
+since all scalar square roots in the Kraus operators are squared
+in the projectors.
+
+\subsection{Determining every allowed product direction}
+\begin{lemma}\label{lem:rigid}
+The nine vectors obtained by vectorizing $A_\ell$ and $B_\ell$
+locally and taking their tensor products are linearly independent.
+Their span contains no other nonzero product directions over $\C$.
+\end{lemma}
+\begin{proof}
+First omit the right factor $R$ and the divisors $\sqrt{1+t^2}$ of
+the rotations. Read each two-by-two matrix row by row to obtain
+columns $a_\ell,b_\ell$ of length four. For columns $a,c$ write
+$a\wedge c$ for their six minors $a_i c_j-a_j c_i$, $i<j$, in
+lexicographic order. Form a square matrix with rows indexed by
+$\ell<k$ in lexicographic order, the transposes of
+\begin{equation}\label{eq:wedges}
+              (a_\ell\wedge a_k)\otimes(b_\ell\wedge b_k).
+\end{equation}
+Its determinant is
+\begin{equation}\label{eq:determinant}
+ 4096\gamma^{40}
+ (64\gamma^7+16\gamma^5-116\gamma^4-48\gamma^3-2\gamma^2+25\gamma+6).
+\end{equation}
+Here and below this finite identity can be checked by the supplied
+\texttt{check\_minors.py}. Each entry has degree at most four, so
+degree at most $144$ suffices for the determinant. At the $145$
+integers from zero to $144$ the script forms \eqref{eq:wedges}
+and compares the integer determinant with \eqref{eq:determinant}
+using fraction-free elimination, with row exchanges and exact
+division checks. This verifies a polynomial identity, independently
+of the interval in \eqref{eq:gamma}. For positivity of the parenthesis on that
+interval, replace $\gamma$ by $8/31$ in the negative terms, by $1/4$ in the
+linear term and drop the other positive powers.
+
+All two-row minors of $\sum_\ell c_\ell a_\ell b_\ell^\pt$
+taken on two columns are given jointly by the sum of
+\eqref{eq:wedges} with coefficients $c_\ell c_k$, by Cauchy--Binet.
+Rank at most one forces all these coefficients to vanish. Only one
+$c_\ell$ can be nonzero, which also proves linear independence.
+Restoring the nonzero scalar factors and the invertible local right
+multiplications preserves both conclusions.
+\end{proof}
+
+\subsection{Local cost}
+The Choi rank is nine for $q>1$ and six for $q=1$. Consider any
+sequence of finite local protocols tending to $\calE_q$. Pass to a
+weak limit of the laws of normalized terminal Choi pairs as in
+Section~\ref{sec:readout}. Their average product is the desired
+Choi matrix. Almost surely each product range lies in the target
+support, by positivity and testing against its kernel. A product
+subspace of dimension greater than one contains infinitely many
+product directions. Lemma~\ref{lem:rigid} therefore forces each
+factor to have rank one and each pair to lie on one of the
+specified rays. The input effects are thus proportional to
+$E(s_\ell),E(r_\ell)$ for a common $\ell$. This argument uses the
+support of the channel itself, with no assumption on how a local
+protocol chooses its Kraus representation. Lemma~\ref{lem:read}
+imposes the integer condition and the depth lower bound.
+
+For integer $q=n$ perform the splits of Section~\ref{sec:construct}
+as described after Lemma~\ref{lem:read}. In cycle $k$ their
+weight products, in the order of \eqref{eq:data} up to $uo$, are
+\[
+                      k,\ 1,\ k-1,\ 1,\ k-1,\ 1,\ k-1,\ 1 .
+\]
+They sum over $k$ to the first eight weights and the final residual
+$uu$ has weight one. Apply the specified local rotations and polar
+corrections and discard the record. This gives \eqref{eq:channel} in
+$4n$ binary turns.
+
+\begin{cor}
+In a fixed rational encoding of the sixteen-by-sixteen Choi matrix
+by reduced fractions in binary, the description length at $n$ is
+$\Theta(\log(n+1))$. Both the worst-case depth and the optimal mean
+depth on every input grow exponentially in this length.
+\end{cor}
+\begin{proof}
+Rationality with bounded polynomial degree gives the upper length
+bound. The transition probability from computational input $00$ to
+output $11$ is $q(1-\gamma)^2/(4h_0^2)$, since only $oz$ contributes.
+This diagonal Choi entry lies strictly between zero and $1/(4q)$.
+At an integer its reduced denominator exceeds $4n$. The assertion
+on the mean follows from the next section.
+\end{proof}

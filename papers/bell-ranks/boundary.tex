@@ -1,0 +1,178 @@
+\section{Excluding saturation under local limits}\label{sec:boundary}
+
+\subsection{A compact set of terminal effects}
+For a normalized product effect $E=E_A\otimes E_C\otimes E_B\otimes E_D$
+let $a=\norm{A'_1}^2$, $c=\norm{C'_1}^2$. As in
+Section~\ref{sec:basics}, each local trace equals its input dimension.
+We use three linear tests on $E$ given by
+\[
+ R_*=R_\xi,\qquad R_\tau,\qquad
+ T_*=(a-\delta\norm{A'_2}^2)(c-\delta\norm{C'_2}^2)\nu_B\nu_D .
+\]
+The symbols $R_*,T_*$ here are local to this section. Initially
+$R_*=R_\tau=1$, $T_*=(1-\delta)^2>0$.
+Put $K_*=t_0^2/\delta$ and use input coordinates at $A,C$ given by
+\[
+ \ket0=e_1,\quad \ket1_A=(p e_1+\ell e_3)/\sqrt{K_*},\quad
+ \ket1_C=(r e_1+s e_3)/\sqrt{K_*},\qquad
+ \ket * =\sqrt\delta\,e_2 .
+\]
+These are vector labels, not necessarily orthonormal. Write
+$U=\operatorname{span}(\ket0,\ket1)$ and
+$\chi=\ket{01}+\ket{10}$. Then
+$\tau=\chi/(2\delta)$ and $\xi=\ket{**}/\delta$.
+
+Let $\mathcal S$ consist of the normalized product effects satisfying
+at least one of the following conditions.
+\begin{enumerate}
+\item $R_*=R_\tau=0$.
+\item $R_*=R_\tau$ and, for the same $|z|=1$, the Grams in
+coordinates $0,1$ are $a M_z,c M_z$, where
+\[
+ M_z=\begin{pmatrix}1&z\\\ol z&1\end{pmatrix}.
+\]
+The masses on $\ket *$ are $a,c$, respectively.
+\end{enumerate}
+This set is compact. Every terminal in the limiting law belongs to it
+almost surely. Use \eqref{eq:twotests} for failures and zero outputs,
+and \eqref{eq:ratios}, $a_2=c_2=0$, $z=f_0/\sqrt{K_*}$ for successes.
+
+Set $\K=\operatorname{conv}(\mathcal S)$, also compact. Write
+$d=\dist(E_{\rm fin},\mathcal S)$ in Frobenius norm for a terminal
+of an approximating tree. By continuity $\E d\to0$. At each prefix
+of this tree the conditional expectation of the terminal product
+effect is the current product effect $E_i$. Thus
+\[
+       \dist(E_i,\K)\le \E[d\mid\mathcal F_i].
+\]
+The maximal distance to $\K$ along the whole path tends to zero in
+probability. Indeed, stopping the nonnegative conditional expectation
+at its first crossing of a threshold $b>0$ bounds the crossing
+probability by $\E d/b$. There is no depth factor. This controls
+even the parent of a selected node, without assuming that the parent
+is a stopping time.
+
+\subsection{Products in the convex hull}
+\begin{lemma}\label{lem:cone}
+On every normalized product $E\in\K$ with $R_*>0$ we have
+\[
+                    0\le T_*\le\delta^2 R_* .
+\]
+If $T_*>0$ then both local effects restricted to $U$ are positive
+definite.
+\end{lemma}
+\begin{proof}
+In a convex decomposition into $\mathcal S$, the positive-$R_*$
+terms imply $a,c>0$ by positivity. Let the Grams on the labelled
+$0,1$ coordinates divided by $a,c$ be
+\[
+ X=\begin{pmatrix}1&x\\\ol x&q_A\end{pmatrix},\qquad
+ Y=\begin{pmatrix}1&y\\\ol y&q_C\end{pmatrix}.
+\]
+Put $P=\delta\norm{A'_2}^2/a$, $Q=\delta\norm{C'_2}^2/c$.
+Weight the phases of the positive terms by their convex coefficients
+times their $R_*$ divided by the total $R_*$. Write $M=\E_z M_z$,
+$m=\E_z z$. Testing on $U\otimes\ket *$ and $\ket *\otimes U$,
+with the mixed factors at $B,D$, gives
+\begin{equation}\label{eq:pq}
+                     X\succeq P M,\qquad Y\succeq Q M.
+\end{equation}
+For example the first block for the product $E$ is $ac Q\nu_B\nu_D X$.
+For each positive term the block is its $R_*$ times $\delta^2 M_z$.
+In particular $0<P,Q\le1$.
+
+On $U\otimes U$ the zero terms annihilate $\chi$ after contraction
+with the mixed factors, by $R_\tau=0$ and positivity. Hence
+\[
+        (X\otimes Y)\chi=PQ\,\E_z[(M_z\otimes M_z)\chi]
+                      =2PQ\,(m,1,1,\ol m)^\top ,
+\]
+in coordinate order $00,01,10,11$. Comparing components gives
+\begin{equation}\label{eq:pq2}
+ \begin{gathered}
+ q_A=q_C=q,\quad x\ol y\in\R,\quad 2PQ=q+x\ol y,\\
+             2PQm=x+y,\qquad(q-1)(x+y)=0 .
+ \end{gathered}
+\end{equation}
+In fact $q=1$. In these coordinates the residual
+\[
+       X\otimes Y-PQ\,\E_z[M_z\otimes M_z]
+\]
+is a sum of positive product matrices from the zero terms, after
+the same contraction and scaling. Hence its partial transpose on
+the second site is positive. Its $00,11$ principal minor after that
+transpose has determinant
+\[
+ (1-PQ)(q^2-PQ)-|x\ol y-PQ|^2=-PQ(q-1)^2 ,
+\]
+using \eqref{eq:pq2}. This proves the assertion.
+If $X$ is singular, \eqref{eq:pq} implies $X=M=M_z$ for a single
+phase. Indeed both matrices have first entry one. Then
+\[
+ 4PQ=\chi^\dagger(X\otimes Y)\chi
+       \ge Q\,\chi^\dagger(M_z\otimes M_z)\chi=4Q .
+\]
+Thus $P=1$, giving $T_*=0$. The same applies to $Y$.
+
+Suppose both are positive definite. Rotate $x,y,m$ to the reals by a
+common phase, possible by \eqref{eq:pq2}. Then $|x|,|y|<1$ and
+\[
+   1\pm x\ge P(1\pm m),\qquad 1\pm y\ge Q(1\pm m),\qquad
+   1\pm m=\frac{(1\pm x)(1\pm y)}{1+xy}.
+\]
+It follows that $P\le(1+xy)/(1+|y|)$,
+$Q\le(1+xy)/(1+|x|)$. Again $P,Q\ge1/2$ by $2PQ=1+xy$.
+Now use $T_*/R_*=\delta^2(1/P-1)(1/Q-1)$.
+\end{proof}
+
+\subsection{The last local change}
+Let $\eta_0=(1-\delta)^2/2$. In each approximating tree stop at the
+first prefix with $T_*\le\eta_0$ or $R_*\le\eta_0/2$, or at the
+terminal if earlier. The martingale $T_*$ is uniformly bounded and
+its stopped expectation is $2\eta_0$. Thus the probability of
+$T_*\ge3\eta_0/2$ at stopping is bounded below by a fixed positive
+constant. Select a path in each of a subsequence of trees with this
+property, maximal distance to $\K$ tending to zero and terminal
+distance to $\mathcal S$ tending to zero. The bounds above ensure
+that this is possible.
+
+Take limits of the stopped product and its parent. The root is not in
+$\mathcal S$ and cannot be the stopping point for these paths eventually.
+Both limits are products in $\K$ and they differ in at most one factor.
+Indeed the factors are recovered continuously by normalized partial
+traces, and in each local step only one changes. Passing to a further
+subsequence, if the stop is terminal, its limit is in $\mathcal S$,
+where $T_*>0$ implies $R_*=0$. Otherwise $R_*\le\eta_0/2$ there and
+Lemma~\ref{lem:cone} likewise forces $R_*=0$. In either case also
+$R_\tau=0$.
+
+At the limiting parent, $T_*\ge\eta_0$ and $R_*\ge\eta_0/2$.
+Both neighbours are injective on $U$ by Lemma~\ref{lem:cone}, and
+both second columns are nonzero. At the child $T_*>0$ implies
+$\nu_B\nu_D>0$. Changing only $B$ or $D$ therefore cannot kill
+$R_*$. If only $A$ changes, the injectivity at $C$ and $R_\tau=0$
+force the whole restriction of $A'$ to $U$ to vanish, since $\chi$
+has Schmidt rank two there. Also $R_*=0$ forces the second column
+at $A$ to vanish. This contradicts the fixed positive local trace.
+The same applies to $C$. This rules out the limiting law and proves
+\eqref{eq:robust}, completing part~\ref{it:first}.
+
+\begin{cor}\label{cor:compact}
+The constants in \eqref{eq:robust} can be chosen uniformly on each
+compact family of such histories with $H-X>0$, described by their
+local effects.
+\end{cor}
+\begin{proof}
+Represent each local map by the positive square root of its effect
+on the original four-dimensional site. Local isometries in its polar
+decomposition can be absorbed into the continuation. A protocol
+defined on a support can first check the support locally and abort
+outside it. Along a convergent subsequence of histories the resulting
+unnormalized physical states converge in trace norm and $H-X$ converges
+to a positive number. Applying the same corrected success operation to
+two inputs changes both the announced mass and the mass perpendicular
+to the target by at most the input trace distance in trace norm. This
+is because the two tests pull back to effects between zero and identity.
+A sequence violating uniformity would therefore violate
+\eqref{eq:robust} on the limiting history.
+\end{proof}

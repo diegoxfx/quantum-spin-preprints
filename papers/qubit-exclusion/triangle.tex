@@ -1,0 +1,99 @@
+\section{Nine points on two triangles}\label{sec:triangle}
+Let $\Delta$ be the probability simplex on three letters. Work first on
+$\Delta\times\Delta$. A step chooses the active block using the past and
+possibly a fresh public coin. Conditional on this choice, it changes
+only the active block, preserving its mean. Each tree has a finite
+horizon. We allow random kernels on standard Borel spaces and padding
+by constant steps. The notation $\pair{x}$ means division of a nonzero
+nonnegative vector $x$ by its entry sum. A partition into nonnegative
+summands defines a step after normalization, with probabilities given by
+the relative entry sums.
+
+Write
+\[
+ u=(1,0,0),\quad p=(0,1,0),\quad o=(0,0,1),\qquad
+ h=p+o,\quad z=u+o .
+\]
+For the following ordered list, $sr$ denotes
+$(\pair{s},\pair{r})$. Define
+\begin{equation}\label{eq:terms}
+ \D=\{ph,\ pu,\ hp,\ zp,\ oh,\ oz,\ ho,\ uo,\ uu\},\quad
+ \chi_q=u+qh,\quad Z_q=(\pair{\chi_q},\pair{\chi_q}).
+\end{equation}
+
+\begin{theorem}\label{th:triangle}
+For $q\ge0$, there exist trees with roots tending to $Z_q$ and
+mean terminal distance to $\D$ tending to zero if and only if $q$
+is an integer. For $q=n$ an integer, the minimum common bound on the
+number of steps in any such sequence is $4n$. One exact binary tree
+attains it. The limit point $Z_\infty=hh$ is attained in one step.
+\end{theorem}
+
+\subsection{The construction}\label{sec:construct}
+We use unnormalized triples. For $k=n,n-1,\ldots,1$ put
+$\zeta_k=z+(k-1)h$. Start a cycle with $(\chi_k,\chi_k)$ and
+split off, in order, $p$ on the first side, $p$ on the second,
+$o$ on the first and $o$ on the second. If a split takes the
+indicated summand, the other party finishes by reading out the two
+summands shown in the middle column below. Otherwise continue with
+the residual pair.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Emitted triple and actor & Passive triple & Residual pair\\
+\midrule
+$p$ on $A$ & $u+kh$ & $(\zeta_k,\chi_k)$\\
+$p$ on $B$ & $z+(k-1)h$ & $(\zeta_k,\zeta_k)$\\
+$o$ on $A$ & $z+(k-1)h$ & $(\chi_{k-1},\zeta_k)$\\
+$o$ on $B$ & $u+(k-1)h$ & $(\chi_{k-1},\chi_{k-1})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The eight possible emissions with readout give the first eight
+points of \eqref{eq:terms}. Omit zero summands. In particular the
+last emission for $k=1$ has passive side $u$ and needs no readout.
+The final residual is $uu$. This gives depth $4n$, including depth
+zero when $n=0$. For $hh$, split the first triple into $p$ and $o$.
+
+\subsection{Balance}
+For normalized triples $x=(a,b,c)$ and $y=(d,e,f)$ let
+$r=b-c,\ s=e-f$. Define
+\begin{align}
+ D&=cd-ae-rs,\label{eq:balance}\\
+ B&=r_+(-s)_++(-a-r)_+(d+s)_++(a+r)_+s_++(-r)_+(-d-s)_+ ,
+ \label{eq:barrier}
+\end{align}
+where $x_+=\max(x,0)$. Both functions vanish on $\D$.
+The first is separately affine and the second is nonnegative and
+separately convex, even for signed triples. At every node of an
+exact tree ending in $\D$, both must vanish almost surely. All
+quantities in \eqref{eq:balance}--\eqref{eq:barrier} scale by the
+product of the local scales.
+
+For $ad>0$ use
+\begin{equation}\label{eq:coords}
+ U=r/a,\qquad V=s/d,\qquad w=c/a,\qquad
+               D/(ad)=w-e/d-UV .
+\end{equation}
+At fixed balance ratio $D/(ad)$ the two possible changes follow
+straight lines in $(U,V,w)$ with directions
+\begin{equation}\label{eq:fields}
+             X=\partial_U+V\partial_w,\qquad Y=\partial_V.
+\end{equation}
+In the square $-1\le U,V\le0$ one has $B=0$. The four remaining
+sectors have coordinates $(t,\xi)$ as follows, with $B=ad\,t$.
+\begin{equation}\label{eq:sectors}
+\begin{array}{c|cc}
+ & t & \xi\\ \hline
+ U\ge0,\ V\le0 & -UV &w\\
+ U\le-1,\ V\ge-1 &(-1-U)(1+V)&w+U\\
+ U\ge-1,\ V\ge0 &(1+U)V&w-(1+U)V\\
+ U\le0,\ V\le-1 &U(1+V)&w-UV
+\end{array}
+\end{equation}
+Thus $B=0$ confines $(U,V)$ to the square and four rays.
+The height $w$ changes by $V\,\Delta U$ at balance. In particular,
+the four residual steps in Section~\ref{sec:construct} go once around
+the square, decreasing $w$ by one. The next section excludes noninteger
+initial heights even when the tree need only approach the indicated
+terminals.

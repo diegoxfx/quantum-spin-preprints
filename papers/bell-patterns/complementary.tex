@@ -1,0 +1,121 @@
+\section{Complementary tests for the angular bound}\label{sec:complementary}
+Return to $z,c,s,q,H,Q$ in \eqref{eq:root}. For
+$\delta\le\pi/2-2z$ the separable bound gives $p\le1/(2H)$.
+Suppose now that $\delta\ge\pi/2-2z$. We have
+\[
+ |\theta_i|\le z,\qquad v_i:=\theta_j+\theta_k-\theta_i\le z,\qquad
+ -\sum_i\theta_i\le z
+\]
+by the four inequalities in Section~\ref{sec:uniform}. Changing two
+signs of the $\theta_i$ is allowed. Exchange the two entries at each
+of these sites and negate the corresponding second-pattern
+representatives, replacing $\lambda_i$ by $\pi-\lambda_i$.
+This preserves the product constraint and permutes the four
+inequalities. Hence we can suppose all $\theta_i$ are nonnegative
+or just one is negative. In the latter case $\sum_i|\theta_i|\le z$
+by the inequality for its index.
+
+All evaluations below are on the normalized sections of the three
+cones. The factor $\prod l_i$ will be restored at the end.
+By \eqref{eq:mass}, $2h\le G\prod_i l_i$ on counted answers.
+
+\subsection{Three nonnegative angles}
+Put $U=\sum_i(z-\theta_i)$. We first show that
+\begin{equation}\label{eq:angularQ}
+ Q_\theta=1+\prod_i c_i+\prod_i s_i\ge Q+.09U .
+\end{equation}
+On the cube $[0,z]^3$ the Hessian of $Q_\theta$ has diagonal
+entries at most $-c^3$, and the sum of absolute off-diagonal
+entries in each row is at most $2(s+s^2)<c^3$. Thus $Q_\theta$ is
+concave. The variables $w_i'=z-\theta_i$ obey the triangle
+inequalities and lie in $[0,z]$. Their polytope is the convex hull
+of the origin, $(z,z,z)$ and permutations of $(0,z,z)$. Indeed if
+$\sum w_i'\le2z$, put weight $(w_j'+w_k'-w_i')/(2z)$ on the vertex
+with zero at $i$ and the remaining weight at the origin.
+Otherwise put $1-w_i'/z$ on that vertex and the rest on $(z,z,z)$.
+At the vertices it suffices that
+$(1+c-Q)/(2z)>.09$ and $(2-Q)/(3z)>.09$.
+
+With $q_i=c_i s_i$, $T=s^2$, $L=q(1+c+s)$, we have
+\begin{align*}
+ t_i+t_j-2t_it_j&\le2q^2,\\
+ \sum_i t_i-\sum_{i<j}t_it_j-2\prod_i q_i&\le3q^2-2q^3,\\
+ c_i s_i+c_i s_j s_k+s_i c_j c_k&\le L.
+\end{align*}
+The first follows by monotonicity. For the second, replacing every
+$t_i$ by $T$ increases the part without the product of the $q_i$
+by at least $(1-2T)\sum_i(T-t_i)$. Also
+$q^3-\prod_i q_i\le q^2\sum_i(q-q_i)\le q\sum_i(T-t_i)$, since
+$q^2-q_i^2=(T-t_i)(1-T-t_i)$, and $2q<1-2T$.
+For the third, averaging squares bounds the last two terms by
+$s_i+(c_i-s_i)T$. This expression and $c_i s_i$ increase up to
+$\theta_i=z$.
+
+Substitution into \eqref{eq:angle} with $3G^2\le E$ and
+$\sum_{\rm cyc} d_i|r_jr_k|\le D-E$ yields
+\begin{equation}\label{eq:Fangular}
+ 6F\ge(A+.09U)D+(B+.09U)E,\quad
+ A=Q-L,\qquad B=Q+L-\tfrac32q^2+\tfrac13q^3 .
+\end{equation}
+In particular $A+B=2H$. To improve the smaller coefficient, use
+three further tests. For test $i$ take signs $+,+,-$ with the minus
+at $i$, and the complementary signs, after combination and before
+the centering rotation. Use the bisecting multipliers as in
+Section~\ref{sec:angles}, with geometric masses instead of arithmetic
+masses. That is, average the two products of selected masses minus
+the corresponding real parts of the products of cross entries times
+the multipliers. The tests are nonnegative and separately linear on
+the cones. With initial value one they are supermartingales by the
+same order argument as for $\mathcal P$. On either pattern their
+normalized values are
+\[
+ H_i(1+r_jr_k-r_i r_j-r_i r_k),\qquad H_i=1+\cos(\pi/4-v_i).
+\]
+Indeed $\lambda_j+\lambda_k-\lambda_i=\pi/2-2v_i$. The mixture
+$S$ with weights proportional to $1/H_i$ gives
+\[
+ \bar H\left(1-\tfrac13\sum_{i<j}r_ir_j\right)
+ \ge \bar H D/3,\qquad \bar H=3\Big/\sum_i H_i^{-1}.
+\]
+Now $-z\le v_i\le z$ and $\sum_i(z-v_i)=U$. Bound the convex
+function $1/(1+\cos(\pi/4-v))$ by its chord on $[-z,z]$, and use
+$1/(1+x)\ge1-x$ for $x\ge0$. With $h_0=1+\cos(\pi/4+z)$ this gives
+\[
+ \bar H\ge H-\frac{H(H/h_0-1)}{6z}U\ge H-.292U .
+\]
+
+Let $\alpha=(H-A)/(2H-A)\in(.218,.219)$. Then
+$V=(1-\alpha)F+\alpha S$ satisfies
+\[
+ 6V\ge(H+xU)D+(H+yU)E,\quad
+ y=.09(1-.219),\quad x=y-2(.219)(.292).
+\]
+We have $x<0<y$, $H+3zx>0$ and $H(x+y)+3zxy>0$. Since
+$0\le U\le3z$ the product of the two coefficients is at least
+$H^2$, strictly greater for $U>0$. With $DE\ge9G^2$ we get
+$V\ge HG$.
+
+\subsection{One negative angle}
+In this case $Q_\theta\ge Q_0=2-z^2/2-(z/3)^3$ by
+$\sum_i|\theta_i|\le z$. In the last line of \eqref{eq:angle}
+the two terms containing $s_i$ have sign opposite to the term
+containing $s_j s_k$, allowing zero terms. The absolute value of
+each parenthesis is at most $L_0=q+s$. The losses in the second and
+third lines are at most $z^2E$ and $(z^2+2(z/3)^3)G^2$, respectively.
+Thus
+\[
+ 6F\ge (Q_0-L_0)D+(Q_0+L_0-E_0)E,\qquad
+ E_0=z^2/2+(z^2+2(z/3)^3)/6 .
+\]
+The coefficients are positive and their product exceeds $H^2$.
+These bounds remain true by continuity on the corresponding closed
+region. In both cases the selected nonnegative supermartingale
+starts at one and, after restoring $\prod_i l_i$, pays at least
+$2Hh$. This proves $p\le1/(2H)$.
+
+The companion \texttt{check\_angles.py} verifies the sign change
+in \eqref{eq:root}, the decimal interval for $1/(2H)$ and the
+rational comparisons of this section. It brackets sine and cosine
+by alternating Taylor sums on the indicated small intervals and
+bounds $\sqrt2$ by squaring rational endpoints. No uniqueness of
+the root is needed.

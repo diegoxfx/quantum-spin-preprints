@@ -1,0 +1,123 @@
+\begin{abstract}
+We construct a rational family of separable channels, with one input and one
+output qubit at each of two sites. For a real parameter $q\ge1$, local
+operations and classical communication approximate the channel arbitrarily
+well exactly when $q$ is an integer. At $q=n$ a binary protocol implements
+the channel in $4n$ turns. It simultaneously minimizes every upper tail of
+the duration on every input. The optimal mean is $4n/3+O(1)$ uniformly in
+the input. The same integer condition and worst-case cost hold for perfect
+exclusion of seven separable rank-two states of two qubits. A finite
+determinant calculation enforces the channel's product directions.
+The common geometric argument uses a periodic function on two triangles.
+It also gives nine rational $2\times4$ matrices for which both the
+lamination and the functional rank-one convex hull meet a line in an
+infinite sequence and its limit.
+\end{abstract}
+
+\section{Results and scope}
+Two laboratories each hold one qubit. They may use arbitrary local
+ancillas and local instruments, and send classical messages. They start
+without shared entanglement. How many turns of communication are needed
+when even the input and output dimensions are fixed at two?
+
+A turn consists of an instrument at one laboratory whose outcome may be
+announced to both. The next speaker is specified by public information
+before the turn. Deterministic local operations, classical processing and
+public randomness are free. The decision to stop is public. A classical
+answer must be known from the record, so a local readout needed to
+announce it counts. Consecutive operations of a single speaker can be
+combined. We write $\Lf$ for all finite-depth protocols of local
+operations and classical communication (LOCC) and $\Lc$ for their norm
+closure in the indicated finite-dimensional space of channels or
+measurements. The depth bound may vary along an approximating sequence.
+For channels one may take diamond norm, and for finitely many measurement
+effects any norm on their tuple.
+
+\begin{theorem}\label{th:headline}
+There are explicit families indexed by $q\in[1,\infty)$ with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The separable channel $\calE_q$ of Section~\ref{sec:channel}
+has qubit inputs and outputs at both sites. Only the two output qubits
+are delivered. Its Choi matrix is rational in $q$ over $\mathbb Q$.
+It belongs to $\Lc$ if and only if it belongs to $\Lf$, if and only if
+$q$ is an integer.
+\item At $q=n$ the minimum worst-case depth is $4n$. Even approximation
+with $4n-1$ turns has strictly positive infimum error. A single binary
+protocol minimizes every probability of needing more than $j$ turns on
+every input. Section~\ref{sec:tail} gives its exact tail operators and
+their lower bounds under approximation. Uniformly for all inputs and
+$0\le t\le1$ the minimum tail at $j=\lfloor4nt\rfloor$ is
+$(1-t)^2+O(1/n)$.
+\item For the seven equally likely separable states of
+Section~\ref{sec:exclusion}, each of rank two on two qubits, the task
+is to announce a label different from the prepared label. A separable
+measurement excludes perfectly for every $q$. The infimum local error is
+zero exactly for positive integers $q=n$, with minimum depth $4n$ even
+for vanishing error. The specific seven-outcome measurement there has
+the same membership and depth conditions.
+\end{enumerate}
+\end{theorem}
+
+At each fixed $n$ all approximation statements concern the limit of
+vanishing error. They make no uniform assertion about the depth at a
+fixed positive experimental tolerance as $n$ grows.
+
+\begin{cor}\label{cor:ominimal}
+For two-qubit channels, and separately for seven-outcome measurements on
+two qubits, no class between $\Lf$ and $\Lc$, inclusive, is definable in
+an o-minimal expansion of the ordered real field. In particular these
+classes are not semialgebraic and have no fixed finite semidefinite lift.
+The same definability obstruction applies to zero infimum LOCC
+exclusion error for the stated ensemble size, dimensions and ranks.
+\end{cor}
+\begin{proof}
+The channel, measurement and state families are semialgebraic maps of
+$q$, reading complex entries by their real and imaginary parts. The
+preimage in each case is the set of positive integers. Definable subsets
+of a line in an o-minimal structure are finite unions of points and
+intervals. Projections of finite linear matrix inequality systems are
+semialgebraic by real quantifier elimination.
+\end{proof}
+
+\paragraph{Strategy.}
+A local instrument splits one positive effect and leaves the other
+unchanged. We first study the corresponding martingales in a product of
+two triangles. Nine terminal points admit arbitrarily good approximation
+on a prescribed line precisely at integer levels and their limit. An
+explicit periodic test proves the obstruction even at unbounded depths.
+A walk around a square then bounds the progress per turn. We encode
+these nine alternatives in a channel by choosing the local
+output rotations so that its Choi support contains only nine product
+directions. For exclusion, two product directions per answer suffice.
+The proof allows complex local operations throughout. The last section
+uses the triangles alone to give a statement in the calculus of
+variations.
+
+\paragraph{Related work.}
+Chitambar, Leung, Man\v{c}inska, Ozols and Winter give the instrument
+framework and a two-qubit instrument in the closure outside LOCC
+\cite{locc}. Cohen gives necessary conditions for approximating
+measurements and channels \cite{cohen,channel}. Earlier work gives
+an infinite-round phenomenon in random distillation of three-qubit
+states \cite{chit} and bipartite state transformations of prescribed
+round complexity in growing dimensions \cite{chith}. Manna and
+Das Bhowmik study global versus local exclusion of product
+states \cite{excl}. Here the number of states stays fixed, the
+states are mixed, and a separable measurement succeeds throughout
+the parameter interval.
+
+DFR gives undecidability for exact finite-round implementation in
+constant dimensions, including channels that store local copies of a
+classical flag \cite{dfr}. The nonhalting instances of that construction
+are still in the closure. Our one-parameter membership problem has the
+explicit integer criterion even for the closure. The large exact cost
+is compatible with uniform upper bounds for approximation at positive
+tolerance \cite{rounds}. Our construction does not imply
+undecidability. Section~\ref{sec:hull} discusses related convex hulls.
+A companion paper \cite{steps} obtains consecutive turn counts for
+three labels on two four-level systems and classifies equality in
+a related Bell conversion. The present construction works with
+one qubit per party and also determines the optimal duration tails.
+The proofs below use none of the cited recent preprints as mathematical
+premises.

@@ -1,0 +1,123 @@
+\section{A periodic test for approximation}\label{sec:phase}
+\subsection{Convexity along the two directions}
+Put $g(w)=1-\cos(2\pi w)$. On the square and the sectors
+\eqref{eq:sectors} define
+\begin{equation}\label{eq:F}
+ F(U,V,w)=
+ \begin{cases}
+ (1+V)g(w)-Vg(w+U)-32U(1+U)V(1+V),&\text{on the square},\\
+ e^{-t}(64+g(\xi))-64+128t,&\text{on a sector}.
+ \end{cases}
+\end{equation}
+At the four sides these formulas coincide, using the period of $g$
+on $U=-1$. On each exterior interface $t=0$ and the two phases
+agree modulo one. Hence $F$ is continuous. Its derivative $F_w$ is
+continuous, locally Lipschitz and bounded by $2\pi$ in modulus.
+
+\begin{lemma}\label{lem:phase}
+The function $F$ is convex on every line of either family
+\eqref{eq:fields}.
+\end{lemma}
+\begin{proof}
+In the square,
+\[
+ X^2F\ge(-V)(1+V)(64-4\pi^2),\qquad
+ Y^2F=-64U(1+U).
+\]
+For the first inequality, the two coefficients multiplying $g''$
+are $(1+V)V^2$ and $-V(1+V)^2$. On a sector both $t$ and $\xi$
+are affine on either line and $\xi'\in\{0,t',-t'\}$. Hence the
+second derivative is at least
+$e^{-t}(t')^2(64-4\pi-4\pi^2)\ge0$.
+
+At a side of the square, traverse the transverse line outwards.
+Here $t'\ge0$. The outward derivative of the exterior formula at
+the side is at least $(64-2-2\pi)t'$. At the sides with constant
+$U$, the derivative from the interior is at most $32t'$ since
+the phase derivatives cancel. At the sides with constant $V$,
+it is at most $(32+2\pi)t'$ by
+\[
+      \abs{g(w)-g(w+U)}\le2\pi\min\{-U,1+U\}.
+\]
+At an exterior interface each derivative into the adjacent sector
+is nonnegative. Lines on interfaces and those through a corner
+are covered by continuity from nearby lines of the same family,
+with the slopes in \eqref{eq:fields} varying continuously.
+\end{proof}
+
+\subsection{A uniform estimate for long trees}
+Define on the two triangles
+\[
+ \Psi(x,y)=
+ \begin{cases}
+ ad\,F(U,V,w),&ad>0,\\
+ 128B,&ad=0 .
+ \end{cases}
+\]
+Since $\abs{\Psi-128B}\le66ad$, this extension is continuous.
+It vanishes on $\D$ and has value $g(q)/(1+2q)^2$ at $Z_q$.
+For fixed $x$ it is convex in $y$ by the perspective in $d$.
+For fixed $y$, the same statement holds in $x$ with the ratio
+$D/(ad)$ frozen as below. The tree itself need not preserve this
+ratio.
+
+Consider any sequence of trees as in Theorem~\ref{th:triangle},
+and denote their respective horizons by $N$. The processes $x,y,D$
+are bounded martingales and $B$ is a nonnegative submartingale.
+Compactness and the terminal assumption give
+\[
+   \E\Psi_N\longrightarrow0,\quad \E B_N\longrightarrow0,\quad
+                       \E D_N^2\longrightarrow0 .
+\]
+Fix $0<\eps<1/(1+2q)$ and $\theta>0$. Stop at the first time
+$a\le\eps$, $d\le\eps$ or $\abs D>\theta$, or at the horizon,
+whichever comes first. Denote this time by $\tau$. The probability
+of crossing the balance threshold is at most $\E D_N^2/\theta^2$.
+At an early stop for a small coordinate,
+$\Psi\le66\eps+128B$. Since $\E B_\tau\le\E B_N$ and
+$\Psi_N$ tends to zero in $L^1$,
+\begin{equation}\label{eq:stopped}
+                    \E\Psi_\tau\le66\eps+o(1).
+\end{equation}
+
+A change of $y$ requires only Jensen's inequality. For a change of
+$x$ before stopping put $\delta=D/(ad)$ at the parent. For a child $x'$ use
+\[
+          \widehat\Psi'=a'd F(U',V,e/d+U'V+\delta)
+\]
+when $a'>0$, with value $128B'$ when $a'=0$. This is convex by
+perspective along $X$ and continuity at the boundary. It equals
+$\Psi$ at the parent. Define the conditionally centered variable
+\[
+             L=D'-(a'/a)D=\Delta D-(\Delta a/a)D .
+\]
+For a constant independent of the tree and the parent,
+\begin{equation}\label{eq:increment}
+ \abs{\Psi'-\widehat\Psi'-F_w(U,V,w)L}
+                     \le C_\eps\norm{\Delta x}\,\abs L .
+\end{equation}
+Indeed, for $a'\ge\eps/2$ the two final phases differ by
+$L/(a'd)$. Integrate in $w$ and use local Lipschitz continuity
+of $F_w$. All arguments are in a fixed compact set and both child
+arguments differ from the parent by $O_\eps(\norm{\Delta x})$.
+For $a'<\eps/2$, the bound follows from $\abs{F_w}\le2\pi$ and
+$\norm{\Delta x}\ge\eps/2$, including at $a'=0$ where the two
+child values coincide.
+
+The martingale variance identities give
+\[
+       \E\sum\norm{\Delta x}^2\le1,\qquad
+       \E\sum\abs{\Delta D}^2\le \E D_N^2 .
+\]
+Thus the contribution of $\Delta D$ to the sum of the right side
+of \eqref{eq:increment} is $o(1)$ by Cauchy--Schwarz. That of
+$(\Delta a/a)D$ up to the stop is at most
+$C_\eps\theta/\eps$. Jensen for the frozen function, conditional
+centering of $L$ and \eqref{eq:stopped} now imply
+\[
+                  \frac{g(q)}{(1+2q)^2}
+                     \le66\eps+C_\eps\theta/\eps .
+\]
+Let $\theta$ tend to zero first, then $\eps$. Consequently
+$g(q)=0$ and $q$ is an integer. There was no bound on $N$ in
+the estimates.

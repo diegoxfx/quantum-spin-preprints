@@ -1,0 +1,140 @@
+\section{Alternating changes of two density matrices}\label{sec:trees}
+Split $\C^4=H_{\fr}\oplus H_{\wk}$ into two fixed two-dimensional spaces.
+We refer to the summands as types. Use indices $1,2$ in the first type and $3,4$ in the second.
+Write $\D$ for pairs of positive semidefinite Hermitian matrices of order four, each of trace one.
+Distances use the Euclidean norm of the entries, with the Frobenius norm on each factor. Set
+\begin{align}
+ z_t&=\frac1{2+2t}\big(I_2\oplus tI_2,\ tI_2\oplus I_2\big),\label{eq:root}\\
+ \Z&=\{(X,Y)\in\D:XY=0\}\ \cup\
+ \{(R,R):R=(P_{\fr}\oplus P_{\wk})/2,\ P_j\text{ rank-one projections}\}.
+ \label{eq:terminal}
+\end{align}
+All projections are orthogonal. The two parts of $\Z$ will be called discards and pairs.
+A tree is a finite-horizon martingale with values in $\D$. At each step an actor is chosen
+given the history, possibly using fresh classical randomness. Conditional on that choice
+only the selected coordinate can change, and its conditional mean is its previous value.
+We permit probability kernels on standard Borel spaces. All constructions below have
+finite branching. Stopped paths can be padded by constant steps.
+
+\begin{theorem}[Arithmetic condition and depth]\label{thm:tree}
+For $0<t<1$ the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item There are trees with roots tending to $z_t$ and mean terminal distance to $\Z$ tending to zero.
+\item There is a tree from $z_t$ ending in $\Z$ almost surely, using only diagonal matrices.
+\item $t=n/(n+1)$ for an integer $n\ge1$.
+\end{enumerate}
+At these parameters, the least worst-case number of steps in (ii) is $n+2$.
+Even (i) is impossible with a common bound of $n+1$ steps, allowing arbitrary matrices.
+\end{theorem}
+
+The upper bound in this theorem explains the integer. For the converse it is important to handle an unbounded sequence of finite depths. Fixing a depth and taking a compactness limit would miss this point.
+
+\subsection{A finite construction}\label{sec:construction}
+Use nonnegative unnormalized vectors $x,y$ for the diagonals. A split of one vector into a sum of nonnegative vectors gives a martingale step after normalization. Select summands with probabilities proportional to their entry sums. Multiplying either entire vector by a positive scalar does not affect the normalized state. A pair of indices below always contains one of each type.
+
+If the passive vector has equal positive entries on a pair, the active side can extract a summand of weight $a$ on each index of that pair and zero elsewhere. The passive side then splits into its restriction to the pair and the complementary restriction. This gives a pair leaf and possibly a discard with disjoint supports. Several extractions can be made in one split, provided the residual vector is nonnegative.
+
+At $t=n/(n+1)$ start with $x=(n+1,n+1,n,n)$ and $y=(n,n,n+1,n+1)$.
+The first step splits $x$ into two summands. The first is half the entry in the middle column.
+The other is its permutation by the indicated transposition, which fixes $y$.
+\[
+\begin{array}{ccc}
+\toprule
+ &2x_{\rm first}&\text{transposition}\\ \midrule
+ n\ \text{odd}&(n+1,n+1,n-1,n+1)&(3\ 4)\\
+ n\ \text{even}&(n,n+2,n,n)&(1\ 2)\\
+\bottomrule
+\end{array}
+\]
+Relabel both sides on the second outcome. On the first outcome keep the doubled scale.
+For odd $n$, extract from $y$ the pairs $(1,4),(2,4)$ with weight one each.
+For even $n$, extract $(1,3),(1,4)$ from $y$ with weight one each and then order the residual coordinates as $(3,4,2,1)$. This last relabeling interchanges the two types. The residual states are respectively $\mathrm I(n+1)$ and $\mathrm{II}(n)$ in the table
+\begin{equation}\label{eq:recur}
+\begin{array}{c|cc}
+ &\text{active}&\text{passive}\\ \hline
+ \mathrm I(m)&(m,m,m-2,m)&(m-2,m-2,m,m-2)\\
+ \mathrm{II}(m)&(m,m,m+2,m)&(m,m,m,m-2).
+\end{array}
+\end{equation}
+Here $m$ is positive and even. In $\mathrm I(2)$ discard. In $\mathrm I(m)$ for $m\ge4$ extract $(1,4),(2,4)$ with weight two each, then switch actors. The residual is $\mathrm{II}(m-2)$. In $\mathrm{II}(m)$ extract $(1,3),(2,3)$ with weight two each, then switch actors and interchange positions 3 and 4. The residual is $\mathrm I(m)$. These rules verify all required equalities of the passive entries and use only nonnegative summands.
+There are at most $n-1$ residual extractions after the first two steps, counting each simultaneous set of extractions as one. A final passive confirmation costs one step. The total is at most $n+2$.
+
+\subsection{Jensen laws and a positive-part test}\label{sec:jensen}
+A probability law $\mu$ on $\D$ is a Jensen law from $z$ if
+\begin{equation}\label{eq:jensen}
+       f(z)\le\int f\,d\mu
+\end{equation}
+for every continuous real function on $\D$ convex in each matrix separately.
+There is equality for functions affine in each argument separately, including the real and imaginary parts of the entries of $XY$. Laws at stopping times in finite trees have this property by conditional Jensen. The property is preserved under weak limits with converging starting points.
+For Hermitian $M$ let $M_+$ denote its positive part.
+
+\begin{lemma}\label{lem:positive}
+Let $M=M(X)$ and $N=N(Y)$ be affine Hermitian matrix functions of equal size.
+If $M,N$ commute at the initial point of a Jensen law and on its support, then
+\begin{equation}\label{eq:positive}
+    \Tr(M_+N_+)\big|_{\rm initial}\le \int\Tr(M_+N_+)\,d\mu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Approximate $u_+$ uniformly on bounded intervals by the smooth nonnegative convex functions
+$g_a(u)=(u+\sqrt{u^2+a^2})/2$, $a>0$. Write $F=\Tr(g_a(M)g_a(N))$.
+This is smooth on Hermitian matrices, by smoothness of the positive definite square root.
+If $[M,N]=[V,N]=0$, its second derivative in the first argument in direction $V$ is nonnegative.
+Indeed on each eigenspace of $N$ the trace of $g_a(M)$ has a nonnegative constant weight.
+Convexity of the latter trace follows by diagonalizing the matrix average and applying scalar Jensen to the spectral measures along its eigenvectors. The same applies in the other argument.
+
+On a product of closed balls containing the two ranges, put $S=[M,N]$ and
+\[
+ R=(b+\norm M^2+\norm N^2)\norm S^2 .
+\]
+In direction $V$ of the first argument, with $D=[V,N]$ and the real Frobenius inner product, the second derivative is
+\[
+ 2\norm V^2\norm S^2+8\langle M,V\rangle\langle S,D\rangle
+       +2(b+\norm M^2+\norm N^2)\norm D^2
+ \ \ge\ \norm V^2\norm S^2+\norm D^2
+\]
+for $2b\ge 1+16\max(\norm M^2,\norm N^2)$ throughout the balls.
+The symmetric bound holds in the second argument. For $\eta>0$, the separate second derivatives of
+$F+\eta(\norm M^2+\norm N^2)$ are strictly positive in the unit directions where those of $R$ vanish. By compactness a finite positive multiple of $R$ makes this function separately convex on the balls. Composing with the affine maps and applying \eqref{eq:jensen} eliminates the term in $R$, which vanishes at both ends. Send $\eta$ and then $a$ to zero.
+\end{proof}
+
+\subsection{Retaining the unchanged matrix at an exit}\label{sec:exit}
+Let $\K$ be the set of limits of roots of trees whose mean terminal distance to $\Z$ tends to zero.
+It is compact by a diagonal argument. From every point in $\K$ a weak limit gives a Jensen law on $\Z$.
+Consequently $XY$ is positive semidefinite and block diagonal by type, with equal traces on the two blocks, as these statements hold at the terminals and the product is separately affine.
+In particular $X,Y$ commute.
+
+For compact sets $T\subset K\subset\D$ we shall use the following \emph{exit property}.
+For every relatively open $U$ of $K$ with $\ol U\cap T=\varnothing$ and every $z\in U$, there is a Jensen law from $z$ supported on $K\setminus U$. Each point of its support shares at least one of its original matrices with some point of $\ol U$. Closures here are taken in $K$. This property implies existence of a Jensen law from every point of $K$ to $T$, by exhausting $K\setminus T$ with open sets at positive distance from $T$ and taking a weak limit. On $T$ use point masses. If $T$ is empty the property forces $K$ to be empty.
+
+\begin{lemma}\label{lem:exit}
+The exit property holds for
+\[
+ K=\{(X,Y)\in\K:X,Y\text{ block diagonal by type}\},\qquad
+ T=\{(X,Y)\in K:X\text{ or }Y\text{ singular}\}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $z,U$ as above. Extend $U$ to an open subset $W$ of $\D$ meeting $K$ in $U$ and with $\ol W\cap K=\ol U$. One can use $\dist(p,U)<\dist(p,K\setminus U)$.
+Intersect with an open neighborhood of $\ol U$ whose closure has both least eigenvalues at least $\delta>0$. The closure of $W$ misses $\Z$.
+
+In approximating trees from roots tending to $z$, stop on first leaving $W$, or at the leaf.
+The probability of no exit tends to zero. With probability tending to one, all visited nodes have distance $o(1)$ from $\K$. Indeed the conditional expectation of terminal distance is a nonnegative martingale. Its probability of ever exceeding $\eta$ is at most its initial mean divided by $\eta$, by stopping at the first crossing. Take $\eta\downarrow0$ more slowly than this mean. Every subtree with mean below $\eta$ has root at distance $o(1)$ from $\K$, uniformly by compactness and the sequential definition.
+
+It remains to control the individual off-block entries through arbitrarily many small moves.
+Let $\off$ retain the off-block part and $\diag_{\rm bl}$ the block diagonal part. Both
+$Z=(\off X,\off Y)$ and $Q=\off(XY)$ are martingales.
+Since $Q$ vanishes on $\Z$, orthogonality of increments gives
+$\E\sum\norm{\Delta Q}^2=o(1)$, also after stopping.
+Before exit, when $X$ changes,
+\[
+ \Delta Q=(\off\Delta X)\diag_{\rm bl}Y+(\diag_{\rm bl}\Delta X)\off Y.
+\]
+The diagonal blocks of $Y$ are at least $\delta I$. The same calculation works on the left when $Y$ changes. Writing $v_k=\E_k(\norm{\Delta X}^2+\norm{\Delta Y}^2)$ for the conditional second moment of the stopped increment gives
+\[
+ \E_k\norm{Z_{k+1}}^2\le (1+C v_k)\norm{Z_k}^2+C\E_k\norm{\Delta Q}^2,\qquad C=2/\delta^2 .
+\]
+Divide by $\prod_{j\le k}(1+C v_j)$ and iterate. The expected final squared norm of $Z$ divided by the product tends to zero, since $Z$ tends to zero at the roots. The expected logarithm of the product is at most $C\E\sum v_j\le2C$ by orthogonality and the density matrix norm bound. Thus the final $Z$ tends to zero in probability and in mean square by boundedness. The maximum of its norm up to the stop tends to zero in probability by the maximal inequality for $\norm Z^2$.
+
+Take a joint weak limit of the parent and child at exit, assigning arbitrary values on the negligible event of no exit. The parent lies in $\ol U$ and the child in $K\setminus U$. Sharing a matrix is a closed condition. Compactness therefore gives the required support statement for the child marginal, which is a Jensen law.
+\end{proof}

@@ -1,0 +1,119 @@
+\section{One protocol minimizes every tail}\label{sec:tail}
+For a local protocol let $T$ be the number of turns up to delivery.
+For any input $\rho$, write
+$\Pr_\rho(T>j)=\Tr(\rho P_j)$, where $P_j$ is the sum of the
+product effects of histories needing at least one more turn after
+$j$ turns. For an input with a reference, use its two-qubit reduced
+state. The speaker and the decision to stop depend only on the
+public record and public randomness.
+
+For $\calE_n$ set $Q_j=E(W_j^A)\otimes E(W_j^B)$ with the triples
+in \eqref{eq:residual}. In particular $Q_0=I$. Put
+\begin{equation}\label{eq:tail}
+ P_j^*=
+ \begin{cases}
+ I,&j=0,\\
+ Q_{j-1},&1\le j\le4n-3,\\
+ Q_j,&4n-2\le j<4n,\\
+ 0,&j\ge4n .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{th:tail}
+Every finite local implementation of $\calE_n$ obeys
+$P_j\succeq P_j^*$ for every $j$. For a sequence of finite local
+protocols converging to $\calE_n$, every accumulation point of $P_j$
+at fixed $j$ obeys the same bound. Equality holds simultaneously for
+all $j$ in the protocol of Section~\ref{sec:channel}.
+\end{theorem}
+\begin{proof}
+Fix $j$ and a subsequence realizing a limit of $P_j$. Retain the
+histories through $j$ turns with a termination indicator at every
+step. Include the normalized terminal Choi pair and terminal
+effects even if the actual length exceeds $j$. Extract a weak
+limit of these joint laws. An exact protocol is the constant
+sequence. The terminal data have the support specified by
+Lemma~\ref{lem:rigid}. At an earlier step each accumulated effect
+is the conditional expectation of the terminal effect at that site.
+The same holds for every product of two coordinates, one from each
+site, and for the tensor product of the effects. These identities
+pass to the limit by testing against continuous functions of the
+retained history, including the discrete indicators. The fact that
+only one block changes also persists.
+
+In particular every prefix effect in this limit is real and in the
+nonnegative cone of the three generators. At the terminal $D=0$
+in \eqref{eq:balance}, hence this holds also at each prefix.
+For $B$ in \eqref{eq:barrier}, apply Jensen in the approximating
+protocols, on the decoded triples before any correction. Separate
+convexity holds even with signed coordinates. The continuous
+function $B$ is bounded on the images of effects of trace two, so
+its expectation at each retained step tends to zero. We thus have
+$B=D=0$ almost surely at all the retained steps.
+
+In these trace-normalized coordinates, $ad$ is a nonnegative
+martingale of mean one. At time $t\le\min(j,4n)$ on a path where
+$a_t d_t>0$, almost surely all predecessors also have positive
+product. Lemma~\ref{lem:path} applies because its ratios ignore the
+local scales. Positivity of $E$ on nonnegative triples gives
+\[
+              E(x_t)\otimes E(y_t)\succeq a_t d_t Q_t .
+\]
+When $t<4n$ none of these paths can have terminated by $t$.
+Indeed only $uu$ has positive product $ad$ among the terminals
+and $W_t$ excludes it. Taking $t=j<4n$ and averaging proves the
+lower bound $Q_j$ for the limiting tail operator.
+
+If $1\le j\le4n-3$, take instead $t=j-1$. Each of the two triples
+of $W_t$ has all three entries positive. Every terminal in $\D$
+has a zero in \emph{each} triple. A further step keeps one block
+unchanged. Hence none of the paths with $a_t d_t>0$ can terminate
+even at $j$. By conditional completeness their full prefix effects
+contribute to the tail at $j$. Averaging the displayed inequality
+gives the stronger bound $Q_{j-1}$. All these averages recover the
+physical operators since the reference law includes the factors
+removed by normalization.
+
+For equality, the residual branch of the explicit protocol has effect
+$Q_j$ after $j$ steps. If the last emission needs a further readout,
+it adds $Q_{j-1}-Q_j$. In steps $1,\ldots,4n-3$ its passive triple
+has three positive entries. In the last three steps it is $z,z,u$,
+respectively, so the emitted branch is already final. This gives
+\eqref{eq:tail}.
+\end{proof}
+
+The bounds also hold for exact protocols delivering the output at
+an almost surely finite public stopping time. Truncate later than
+$j$, completing unfinished branches by a fixed local channel.
+The additional error tends to zero since the trace of the unfinished
+effect tends to zero on the maximally mixed input and the input
+dimension is fixed. Truncation leaves $P_j$ unchanged.
+
+\begin{cor}\label{cor:mean}
+Uniformly in $\rho$ and $0\le t\le1$, the minimum of
+$\Pr_\rho(T>\lfloor4nt\rfloor)$ is $(1-t)^2+O(1/n)$.
+The optimal expected length is
+\[
+         \sum_{j=0}^{4n-1}\Tr(\rho P_j^*)=4n/3+O(1).
+\]
+These minima hold also as lower limits under arbitrarily accurate
+approximation for each fixed $n$.
+\end{cor}
+\begin{proof}
+In operator norm $E(u)=O(1/n)$ by \eqref{eq:frame}--\eqref{eq:gamma}.
+By $E(\chi_n)=I$, both $E(p)$ and $E(o)$ lie between zero and
+$I/n$. Consequently $E(\chi_k)$ and $E(\zeta_k)$ are both
+$(k/n)I+O(1/n)$ uniformly at all indices used. Substitute in
+\eqref{eq:tail} and sum. For the lower limit of the expectation,
+summing the first $4n$ tails suffices.
+\end{proof}
+
+For example, at $n=1$ the optimal protocol has tails
+$I,I,E(z)\otimes E(z),E(u)\otimes E(z),0$. It requires four turns
+on its longest path. In general half the maximum depth still
+leaves about a quarter of the runs unfinished for large $n$.
+The explicit protocol transmits one bit per turn. Thus
+\eqref{eq:tail} also minimizes the tails of the number of bits if
+each nontrivial turn sends one binary prefix-code word, with no
+free symbols or information encoded in timing. A turn with a single
+possible message can be absorbed into local deterministic operations.

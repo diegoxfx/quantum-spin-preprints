@@ -1,0 +1,103 @@
+\section{Two diagonal blocks near equal scales}\label{sec:near}
+We prove part~\ref{it:near} of Theorem~\ref{th:contact}. Here
+$\eps=10^{-5}$ and two $X_i$ are diagonal. Thus \eqref{eq:Fzero}
+holds. By Section~\ref{sec:translate} a violation would have
+$2p>H>1/25$. Put $s=\max s_i$, at site 0 after renumbering,
+and $t=s_1+s_2$. We have $t\le2s$ and $s>1/100$ since hits have
+$\sum_i s_i'\ge3/2$ and each marginal mean is preserved. Primes
+in this section denote terminal values. We also have
+\[
+ S_2+S_3\ge s(s_1 l_2+s_2 l_1-s_1s_2)\ge .49st ,
+\]
+by $s_1s_2\le(s_1 l_2+s_2 l_1)/2$ and $l_i\ge1-\eps$.
+If $t=0$ the two sites with $s_i=0$ have $c_i=d_i=0$ by positivity,
+so $\PP=F_0$ in \eqref{eq:balancedprice} already suffices. Hence
+$t>0$. Finally $\sum_i(a_i-1)_+\le1.001\eps$. If there are two
+positive terms their sum is bounded by the product of those two
+$a_i$ minus one, at most $1/(1-\eps)-1$.
+
+\subsection{Localizing any possible violation}
+When the maximum is at a diagonal site, take the free site to be 1,
+using cycle reversal with transposition if needed. Use the row
+\texttt{near\_h} in Table~\ref{tab:prices}. When site 0 is free,
+use \texttt{near\_a}. For either row \eqref{eq:input} forces
+$J<4.004\eps\max_i F_i^{\rm c}$. Directly from the table,
+\[
+ \max_i F_i^{\rm c}\le(1+\eps)
+ \begin{cases}
+ .115t &\text{for \texttt{near\_h}},\\
+ .019s+.079t &\text{for \texttt{near\_a}} .
+ \end{cases}
+\]
+For $t\ge1$ we would have $s\ge1/2$ and
+$J\ge10^{-4}(S_2+S_3)\ge.0000245t$, impossible in either case
+since $s\le1+\eps$. With $t<1$ we have
+$s_1D_2+s_2D_1\ge t(1-\eps-t/2)\ge.499t$.
+For \texttt{near\_h} this gives $J\ge.008(.499)st$, again impossible
+as $s>1/100$.
+
+In the remaining case, with site 0 free,
+\[
+ .035(1-\eps-t/2)st <4.01\eps(.019s+.079t).
+\]
+First $t\le2s$ gives $t<41\eps$. The last bound in
+\eqref{eq:gram} for site 0, integrated on hits where $D'_1=D'_2=1$,
+gives
+\[
+                1/25<2p\le sD_1D_2+2t\le s(1+\eps)^2+2t .
+\]
+Thus $s>1/26$ and $t/s<.011$. Using $1-\eps-t/2>.999$ in the
+previous comparison gives $t<2.3\eps$ and then $s>1/25.1$. In
+particular
+\begin{equation}\label{eq:nearvalues}
+ \rho=(t+\eps)/s<.00083,\quad D_1,D_2\ge.999,\quad
+ p\le.501s,\quad .999st\le S_2\le1.001st .
+\end{equation}
+For $S_2$ use the lower bound $st(1-\eps-t/2)$ and upper bound
+$(1+\eps)(st+t^2/4)$.
+
+\subsection{Using the separable remainder}
+Let $\Es,\Ef$ denote unnormalized integrals over hits and the
+remaining products, respectively. On any terminal product
+$F'_0\ge s'_0D'_1D'_2/2$ by $|b'_i|\le D'_i$. On hits we have
+$\Real\prod b'_i=X/2-1$ in the notation of Lemma~\ref{lem:angular}.
+Thus
+\[
+ F'_0=1+(A+B+C)/2-X/4\ge2-B/2
+\]
+by \eqref{eq:angles}. As $2p>H\ge F_0$, it follows that
+\[
+ R_0=\Ef s'_0D'_1D'_2\le\Es B\le S_2 .
+\]
+At site 0 on hits $|c'_0|^2=|d'_0|^2\le2(2-\alpha_0)
+\le4(\alpha_1+\alpha_2)$. On other products
+$|c'_0|^2,|d'_0|^2\le4s'_0D'_0$. Integrate with weight
+$D'_1D'_2$ and use Cauchy--Schwarz on each part to obtain
+\[
+ \max(|c_0|,|d_0|)D_1D_2\le2\sqrt{pt}+2\sqrt{R_0\prod D_i}.
+\]
+By \eqref{eq:nearvalues} and $\prod D_i\le L\le1$ this gives
+$\max(|c_0|,|d_0|)\le3.5\sqrt{st}$.
+
+For $j,k=1,2$ in either order, $c_j=-P_{21,j}$ and $d_j=-Q_{12,j}$
+at the input. Both off-diagonal entries of these blocks vanish on
+hits. Integrate against $w=s'_0D'_k$. The two principal minors and
+Cauchy--Schwarz give
+\begin{align*}
+ (|c_j|+|d_j|)sD_k
+ &\le\sqrt{\Ef[w(P'_{11,j}+Q'_{11,j})]\,
+                \Ef[w(P'_{22,j}+Q'_{22,j})]}\\
+ &=2\sqrt{R_0\{R_0+2sD_k(a_j-1+s_j)\}} .
+\end{align*}
+Indeed $(P_{11,j}+Q_{11,j})/2-D_j=2(a_j-1+s_j)$ at the input
+and the difference is zero on hits. This yields
+$|c_j|+|d_j|\le3.6\sqrt{t(t+\eps)}$.
+In the balanced test \eqref{eq:balancedprice} we therefore have
+\begin{align*}
+ |\PP-F_0|&\le\tfrac{1+\eps}4
+ \big[2(3.5)(3.6)\sqrt{st}\sqrt{t(t+\eps)}+(3.6)^2t(t+\eps)\big]\\
+ &\le(6.31\sqrt\rho+3.25\rho)st<.185st<(3/16)S_2 .
+\end{align*}
+This contradicts \eqref{eq:subtracted} and $2p>H\ge F_0$.
+The numerical comparisons in this section use rational bounds
+checked by \texttt{verify\_neighborhood} in \texttt{check\_graphs.py}.

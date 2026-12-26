@@ -1,0 +1,155 @@
+\section{Integer certificate for Lemma~\ref{lem:scalar}}\label{app:verify}
+
+The accompanying file \texttt{certificate.cpp} performs the finite
+part of the proof. Here we derive the six-dimensional test, give the
+interval rules and specify how to reproduce the calculation. The test
+includes the factor $17/16$ used for strictness.
+
+\subsection{Compact coordinates}
+Return to the notation of Section~\ref{sec:dual}, $j=3-i$.
+Use
+\[
+\begin{gathered}
+ m=\frac{M_*}{2J_*},\quad z=\frac{R_*}{M_*},\quad
+ \rho=2mz,\quad k=\frac54-\frac z2,\quad\theta=mk,\\
+ d=\frac1{c_1/u_1+c_2/u_2},\quad
+ w_i=\frac{d c_i}{u_i},\quad l_i=\theta w_i .
+\end{gathered}
+\]
+Thus $w_1+w_2=1$, $R_*=J_*\rho$. Reorder the two indices so that
+$u_1\le u_2$. The six coordinates used by the program, in order,
+are
+\[
+    S=u_1+u_2,\quad u_1,\quad m,\quad z,\quad w_1,\quad D=d/(1+d).
+\]
+The first lies between $2-\sqrt2$ and $2+\sqrt2$ by $M_*>0$,
+each $u_i$ lies in $(0,2)$ and the last four are in $[0,1]$.
+In particular $z=1$ is allowed. Write $L=1-D$ and
+\[
+ h_i^*=D-Lw_i u_i=D b_i,\quad Z_i=2-l_i(u_i+\rho u_j),\quad
+ B_i=L l_i+h_i^* Z_i,\qquad B_*=\frac{B_1 B_2}{B_1+B_2}.
+\]
+The tests $Z_i>0$ and $1-l_i^2R_*>0$ imply both restrictions
+on $l_i,d_i$. Indeed direct substitution gives
+\begin{align*}
+ H_i&=\theta B_i/L,\\
+ d_i&=\frac{l_i[u_i Z_i(1-c_i)+c_i\theta(1-l_i^2R_*)]}
+                        {1-c_i+c_i\theta l_i},&
+ f_i=\frac{u_i l_i}{d_i}&=
+       \frac{h_i^*+L l_i^2u_i}{h_i^* Z_i+L l_i(1-l_i^2R_*)}.
+\end{align*}
+The true variables have $w_i,\theta,L>0$ even when an interval
+enclosure touches zero. The $\delta_i\in[0,1/4]$ are auxiliary
+weights chosen on each box. Let
+\begin{align*}
+ t_i^*&=\frac{\rho h_i^*}{L w_i}=\frac{R_*}{a_i u_j},\\
+ A&=\frac{E_0}{J_*\theta}
+        =2zk(1-m^2)+\frac{(1-2z)^2(2-z/2)}{4k},\\
+ C&=\frac{E_3}{J_*\theta}
+       =2\sum_i w_i\delta_i\big[1-t_i^*(1+10\delta_i f_i)\big].
+\end{align*}
+In particular $E_0\ge0$. Using
+$w_i u_i\sqrt{c_j/c_i}=\sqrt{J_* w_1w_2}$ gives
+\[
+ P_*=1-\frac{\theta^2}{4}\sum_i\left(R_* w_i^2 b_i+
+                        J_* w_1 w_2 c_i b_i(1+\delta_i)^2\right).
+\]
+After multiplication by $L/(J_*\theta)$ the second inequality
+in \eqref{eq:scalar} is exactly
+\begin{equation}\label{eq:compact}
+\begin{split}
+ L\bigg[ P_*(A+C)
+    &-\frac{17\theta w_1 w_2}{64}
+           \left(\sum_i(1+\delta_i)(c_i+b_i X_i)\right)^2\bigg]\\
+ +\rho\bigg[P_*\bigg(\frac{L\theta w_1 w_2}{2}+\frac{4B_*}{5}\bigg)
+    &-\frac{17\theta}{64}\sum_i w_i L w_i S_i\bigg]\ \ge0 .
+\end{split}
+\end{equation}
+
+\subsection{Enclosures}
+The initial closed box is
+$[1/2,7/2]\times[0,7/4]\times[0,1]^4$. We spell out the inequalities
+used to contract or discard boxes. All ranges can be enlarged at
+will, so long as outward rounding is used.
+\begin{enumerate}
+\item Bound $u_2=S-u_1$ using $u_1\le S/2\le u_2$ and $u_i\le2$.
+Use $J_*\le S^2/4$ and
+$(1-S)^2\le2J_*(1-m)$ to bound $m$ above, or to discard a box.
+Use $u_i\le2-2m u_j$ to refine upper endpoints. Also
+$0\le R_*\le\min(1,J_*\rho)$.
+\item Enforce $D\ge w_i u_i/(1+w_i u_i)$ since $h_i^*\ge0$.
+Enclose $c_i=Lw_i u_i/D$ in $[0,1]$, using trivial endpoints
+when an interval division is inconclusive. Enclose $w_1w_2$
+and $c_i b_i$ by the quadratic $x(1-x)$, whose maximum is at
+$1/2$. Bound $B_*$ by monotonicity in both inputs, using zero
+for its lower bound if both lower inputs vanish.
+\item Write $N_i=X_i^2/u_i$. The identities for $M_*$ and
+$2J_*-M_*$ give
+\[
+ N_i\le\min\left(2-2m u_j-\frac{(1-u_j)^2}{u_i},
+                           u_i+2(1-m)u_j\right),\quad
+ X_i\le(u_i+N_i)/2 .
+\]
+For the first bound use $M_*=2u_i-X_i^2-|1-q_j|^2$.
+A zero lower bound for the subtracted fraction is always allowed.
+The enclosures for $Lw_i S_i$ use both
+\[
+ Lw_i S_i=Lw_i(c_i+2b_i X_i)+h_i^*b_i N_i
+                       \le Lw_i+h_i^* N_i .
+\]
+The inequality follows from $S_i\le1+X_i^2/a_i$. Terms
+$c_i+\lambda b_i X_i$ for a fixed upper bound of $X_i$ and
+$\lambda\ge0$ attain their maxima at an endpoint of $c_i$.
+\item Choose $\delta_i=0$ unless the denominators for $t_i^*,f_i$
+are bounded away from zero and the numerator upper bound for
+$t_i^*$ is below its denominator lower bound. Otherwise let $a,b$
+be upper bounds for $t_i^*,t_i^* f_i$. Use
+$\min(1/4,(1-a)/(20b))$ rounded down, using $1/4$ for $b=0$.
+If rounding would make the lower contribution to $C$ negative,
+choose zero instead. The previously computed larger coefficient
+in the other terms only worsens their bounds.
+\item Require strict positive lower bounds for $Z_i,1-l_i^2R_*$,
+and $P_*$. Apply \eqref{eq:compact} using lower bounds for the
+two bracketed terms. Multiply a nonnegative lower bound by the
+lower endpoint of its prefactor, a negative one by the upper
+endpoint. Accept the box if the resulting sum is nonnegative.
+\end{enumerate}
+
+\subsection{Arithmetic and reproduction}
+\begingroup\small
+The scale is $B=2^{24}$. All nonnegative endpoints are stored as
+integers in units of $1/B$. For example, \texttt{l} and \texttt{h}
+compute $\lfloor ab/B\rfloor$ and $\lceil ab/B\rceil$, while
+\texttt{dn} and \texttt{up} compute $\lfloor aB/b\rfloor$ and
+$\lceil aB/b\rceil$. For a lower bound on a square across zero
+use the distance to the interval. Truncated subtractions are used
+only with known nonnegative quantities or to separate positive and
+negative parts. In particular the upper bound on $S/2$ uses
+$\lceil S_{\rm code}/2\rceil$. Undefined divisions or overflow
+in the checked products invalidate an attempted verification.
+
+For size bounds, in integer units $J_*\le4B$, $\theta\le5B/4$,
+$\rho\le2B$, and the tests of $l_i(u_i+\rho u_j)$ and $l_i^2R_*$
+use upper bounds at most $15B/2$ and $25B/16$ respectively.
+In the correction calculation the code variable \texttt{A} is
+at most $B$, \texttt{F} at most $33B/8$, and a positive divisor
+is at least one. Thus \texttt{AF} is at most $33B^2/8$ and
+$20\,\texttt{AF}<2^{55}$. The quotient used for the upper bound
+on $c_i$ is at most $2B^2$ before truncation. These possibly large
+integers occur inside guarded products or are capped before use in
+sums. The remaining unguarded sums and constant multiples in the
+score fit in signed 64-bit arithmetic. No decision uses floating point.
+
+If a box is neither discarded nor certified, \texttt{Tree::walk}
+bisects one coordinate and verifies both closed children. The
+choice of coordinate affects the work only. Depth or node exhaustion
+without verification returns failure. A C++17 reproduction is
+\begin{verbatim}
+c++ -std=c++17 -O2 certificate.cpp -o certificate
+./certificate
+\end{verbatim}
+The expected counts are 159949 nodes visited, 2692 empty boxes,
+77283 verified boxes, zero open boxes, maximum depth 66. The 79975
+leaves account for all nodes of the full binary tree. This completes
+the finite verification of Lemma~\ref{lem:scalar}.
+\par\endgroup

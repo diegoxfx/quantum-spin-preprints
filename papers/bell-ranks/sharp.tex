@@ -1,0 +1,53 @@
+\section{Returning to the original square}\label{sec:sharp}
+\begin{proof}[Proof of Corollary~\ref{cor:global}]
+Under the reference law from the original input, each local effect
+has trace four. Both $H$ and $X$ are real multilinear in the four
+effects, so $H-X$ is a bounded martingale with initial value one.
+Stop at the stated cut, including earlier discards. Apply
+Theorem~\ref{th:main} conditionally on the counted histories and
+integrate. Nonnegative contributions on discards or missed paths
+may be dropped. For an unbounded preliminary stage, the four effect
+martingales converge almost surely and in mean by boundedness, and
+so does the accounting quantity. It suffices that the cut or discard
+is reached almost surely under the \emph{physical} input law.
+Indeed its density with respect to the reference law at every prefix
+is $H+X/2$, the squared norm of the filtered state. This is bounded
+and hence its limit is the density on whole paths. On a missed set
+of physical measure zero we have $H_\infty-X_\infty=3H_\infty\ge0$
+almost surely in the reference law. The strict result for three
+exact ranks follows since a positive overall success probability
+requires a positive measure of histories with positive success weight.
+
+For sharpness we spell out the rank-three construction of
+\cite[Sec.~12]{seven}. Take $0<\rho<1$, $f=\sqrt{1-\rho^2}$,
+$q=(1+\rho)/2$, $t_0=(1-\rho)/f$. In turn, $A,C,D$ use
+the two maps
+\[
+            \frac1{\sqrt2}[e_1,e_2,\alpha_i e_1,
+                             \alpha_i(\rho e_2+f e_3)],\qquad
+                   \alpha_i\in\{-1,1\}.
+\]
+The two signs cancel the cross blocks and the two frames are
+isometric, proving completeness. The ranks are three and $R,N$
+are flat. At $B$ use $[I,\alpha_B I]/\sqrt2$, giving the cut.
+The other three sites then attempt $\sqrt q[I,t_0 e_2]$ with
+two-component $e_2$. The squared operator norm is $q(1+t_0^2)=1$.
+Abort on any failure. On passing, each of their accumulated maps
+is $\sqrt{q/2}[I,\alpha_i I]$. Accept if $\prod_i\alpha_i=-1$.
+The identity
+\[
+              \delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}
+                               =\epsilon_{ac}\epsilon_{bd}
+\]
+gives two diagonal singlets. Each accepted sign string has weight
+$q^3/32$. There are eight, giving $q^3/4\to1/4$. At the endpoint
+use $[I,\alpha_i I]/\sqrt2$ directly at all four sites. This gives
+$1/4$ with ranks two, outside the three-exact-ranks condition.
+\end{proof}
+
+This construction approaches the boundary of the rank-three set.
+Corollary~\ref{cor:compact} rules out a sequence confined to a
+fixed compact family with $H-X>0$ as a way of removing the relative
+loss there. It gives no numerical bound independent of the cut.
+In particular, histories in which no admissible cut occurs remain
+a separate issue for the unrestricted problem.

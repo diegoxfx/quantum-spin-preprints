@@ -1,206 +1,433 @@
-"""Exact checks for the posterior bound on local crossing. Python 3.10+, no -O."""
+"""Rational certificate for single-copy local Bell crossing at p = 59549/200000.
+
+Run with Python 3.10 or later: python -B check_bound.py
+All tests use exact fractions. Only the final decimal display is rounded.
+"""
+
 from fractions import Fraction as F
-if not __debug__:
-    raise RuntimeError("Enable Python assertions (run without -O)")
-
-a,invB,theta,b2,tr=map(F,('.083735','1.233605','.48355','.8547','.11101'))
-BR=1/invB
-bR=tr/(2*BR)
-lam=a+bR
-h1=a/(1-theta)+bR/(1-tr)
-delta=1-lam/h1
-d=delta+F('.0000001')
-gam=(2-invB-a/(1-theta)+bR/(1-tr))/4
-alpha=1/(1-d)
-frac=lam/delta
-assert 0<a and 0<bR<=a and 0<tr<=theta<=F(1,2)
-assert gam-a/(2*theta)>=a and gam>0
-assert 1/BR==2-4*gam-a/(1-theta)+bR/(1-tr)
-assert 2-4*gam+4*bR/(1-tr)-invB/(1-tr)==h1
-assert lam<delta<d<1 and lam/(1-delta)==h1
-assert (a*theta+bR*tr)*(1-frac)>=lam**2
-assert 1-2*gam-bR*3/(1+3*tr)>=a/(1-theta)+2*bR
-p,r0,K=map(F,('.297799','.44','.90767'))
-L=1-2*p
-bs=p/L
-C4=alpha*(1+bs)**2-b2*b2
-# Positive corrections in the real-variable product.
-rbar=(a*tr+bR*theta)/lam
-omega=theta+tr-lam/(1-frac)
-chi=lam*rbar/(1-frac)-theta*tr
-eta=omega-rbar
-f=list(map(F,['1.00000000','0.05414864','0.03727965','0.01344776','0.00519279','0.00198692','0.00076116','0.00029154','0.00011167','0.00004277','0.00001638','0.00000627','0.00000240','0.00000092','0.00000035','0.00000013','0.00000005']))
-assert omega>0 and chi>0 and omega+chi<1 and eta>=0
-assert eta>=f[1] and min(f)>0
-cc=[F(1),eta]
-for val in f[2:]:
-    cc.append(omega*cc[-1]+chi*cc[-2])
-    assert cc[-1]>=val
-inc=sum(2*w/(i+2) for i,w in enumerate(f) if i>0)
-CQ=C4-b2*b2*inc
-extra=4*lam*b2*b2*inc/gam
-four=4*lam*C4/gam
-assert C4>CQ>0
-# Basic polynomial operations, coefficients in increasing order.
 from math import comb
-def P(*c):return tuple(map(F,c))
-one=P(1)
-def add(x,y):
-    return tuple((x[i] if i<len(x) else 0)+(y[i] if i<len(y) else 0)
-                 for i in range(max(len(x),len(y))))
-def scale(x,k):return tuple(a*k for a in x)
-def sub(x,y):return add(x,scale(y,-1))
-def mul(x,*ys):
-    for y in ys:
-        z=[F(0)]*(len(x)+len(y)-1)
-        for i,a in enumerate(x):
-            for j,b in enumerate(y):z[i+j]+=a*b
-        x=tuple(z)
-    return x
-def der(x):return tuple(i*x[i] for i in range(1,len(x))) or P(0)
-def bernstein(poly,lo,hi,strict=False):
-    n=len(poly)-1
-    # coefficients after x=lo+(hi-lo)y
-    c=[(hi-lo)**k*sum(poly[j]*comb(j,k)*lo**(j-k) for j in range(k,n+1))
-       for k in range(n+1)]
-    b=[sum(c[k]*F(comb(j,k),comb(n,k)) for k in range(j+1)) for j in range(n+1)]
-    def check(b,depth):
-        if min(b)>=0 and (not strict or (b[0]>0 and b[-1]>0)):return 1
-        if depth>=14 or max(b)<0:raise ValueError("Polynomial sign failure",float(min(b)),float(max(b)))
-        x=[b[0]];y=[b[-1]]
-        while len(b)>1:
-            b=[(p+q)/2 for p,q in zip(b,b[1:])]
-            x.append(b[0]);y.append(b[-1])
-        return check(x,depth+1)+check(y[::-1],depth+1)
-    return check(b,0)
-def mixed_phase():
-    # (1+l(s)+r(s))*BR*g(s)*(1+tr*g(s)/(s*(1-tr)^2)) >= 1
-    s=P(0,1)
-    one=P(1)
-    g=P(1,-tr)
-    gL=P(1,-theta)
-    z=add(mul(gL,g),mul(s,add(scale(g,a),scale(gL,bR))))
-    return bernstein(sub(scale(mul(z,add(s,scale(g,tr/(1-tr)**2))),BR),mul(gL,s)),F(0),F(1))
-print("Phase checks:",mixed_phase())
-# Lower bound on the minimum projection cost on a product vector.
-x=P(0,1)
-x2=mul(x,x)
-def beta(t):
-    h=P(0)
-    for a in reversed(P(1,'0.49094452','0.32675815','0.08734903','-0.06756807','0.99132366','-0.02639332','-1.68829485','-0.89184246','2.02657025','2.92251113','-3.50813002')):
-        h=add(P(a),mul(h,t))
-    return mul(sub(one,t),h)
-def data(t):
-    g=sub(one,scale(t,tr))
-    gt=sub(one,scale(t,theta))
-    D=scale(mul(g,gt),gam)
-    q=mul(gt,add(scale(g,1-gam),scale(t,bR)))
-    m=add(q,scale(mul(g,t),a))
-    return D,q,m # q and m have common denominator D
-D,q,m=data(sub(one,x2)) # x is sqrt(1-r^2)
-den=add(sub(m,D),mul(x,sub(q,D)))
-assert min(gam,1-gam,1-tr,1-theta)>0
-poly=sub(mul(sub(one,beta(sub(one,x2))),D,den),mul(m,D))
-poly=add(poly,scale(mul(x2,sub(mul(add(m,D),add(m,D)),mul(sub(q,D),sub(q,D)))),F(1,4)))
-print("Projection, first branch:",bernstein(poly,F('.345'),F(1)))
-cut=F('.938')
-assert 1-F('.345')**2>=cut**2
-q1=(1-gam+bR/(1-tr))/gam
-m1=q1+a/((1-theta)*gam)
-assert (1+m1)*(1-cut)/2+(q1-1)*F('.345')/2<=1
-D,q,m=data(x2)
-B=beta(x2)
-print("Projection, second branch:",bernstein(sub(mul(add(D,m),sub(one,x)),scale(mul(B,D),2)),cut,F(1)))
 
-# Recovery and terminal envelope
-M=scale(der(B),-1);G=mul(M,sub(one,x))
-A0=sub(one,B)
-print("Monotonicity:",bernstein(M,F(0),F(1)))
-# g=1/sqrt(mu) is convex, ensuring the sharper recovery estimate.
-conv=sub(scale(mul(der(M),der(M)),3),scale(mul(M,der(der(M))),2))
-print("Convexity sign:",bernstein(conv,F(0),F(1)))
-assert B[0]==1 and sum(B)==0 and M[1]>0
-assert M[0]==0 and sum(M)>0
-print("mu/r:",bernstein(M[1:],F(0),F(1),strict=True))
-C=mul(G,x);R=add(A0,C)
-print("Beta slack at r0:",bernstein(sub(A0,P('.10')),r0,F(1)))
-print("C/A:",bernstein(sub(scale(A0,F('1.25')),C),r0,F(1)))
-print("Slope bound:",bernstein(sub(scale(R,F('.8')),mul(G,sub(one,x))),r0,F(1)))
-print("Gain bound:",bernstein(sub(scale(R,F('.2')),mul(A0,C)),r0,F(1)))
-print("Small z:",bernstein(sub(scale(x2,F('.53')),A0),F(0),F('.2')))
-assert F('.53')*F('1.25')**2/(F('2.25')*F('2.03'))<=F('.19')
-assert F('.53')*F('.2')**2/F('.10')<=F('.22')
-def primitive(poly):
-    nonconstant=[c/(i+1) for i,c in enumerate(poly)]
-    return tuple([-sum(c*r0**(i+1) for i,c in enumerate(nonconstant))]+nonconstant)
-# All visit parameters are exact, and the two weights are polynomials.
-u=scale(P(-r0,1),1/(1-r0))
-def change(poly):
-    y=P(0)
-    for a0 in reversed(poly):
-        y=add(P(a0),mul(y,u))
-    return y
-T=change(P('0.61728690','2.01237796','-38.02034637','478.61660884','-3158.15723747','11882.55182277','-25856.23291583','31798.16879947','-20436.30271218','5328.22605409'))
-E0=change(P('0.00968692','-0.92034224','30.77028101','-449.83614983','3372.35507765','-13938.28784863','32536.89485463','-42175.93289153','28235.45612053','-7604.75204077'))
-print("T weight:",bernstein(T,r0,F(1)))
-print("E weight:",bernstein(E0,r0,F(1)))
-E=mul(x,E0)
-bp=F('.685')
-Delta=sub(one,x)
-J0=scale(primitive(mul(Delta,E0)),1/(2*bp**2))
-J1=sum(J0)
-Rev=sub(P(J1),J0)
-Z0=primitive(T);Z1=primitive(mul(T,x))
-Y0=primitive(E);Y1=primitive(mul(E,x))
-S=sum(Z0)-sum(Z1)+sum(Y0)-sum(Y1)
-H=K+S+4*lam*CQ/gam
-expense=J1*((2*bp**2+1)*L-4*bp*p+p/4)
-# Pv is the rational lower bound on the diagonal recovery for beta_v.
-Qv=add(mul(x,P(3,-2)),scale(Delta,F('.2')))
-Pv=add(mul(sub(one,x2),Qv),scale(mul(x2,x,Delta),2))
-Proj=scale(mul(J0,Pv),F(1,16)) # divide by Qv
-# Qv=r(3-2r)+.2(1-r)>0. Check Pv/Qv<=1, and gain<=2*r^2*Pv/Qv.
-print("Auxiliary diagonal cap:",bernstein(sub(Qv,Pv),r0,F(1)))
-print("Auxiliary gain ratio:",bernstein(sub(Pv,mul(x,Delta)),r0,F(1)))
-print("Max contribution of new recovery:",bernstein(sub(scale(Qv,F('.02')),Proj),r0,F(1)))
-U=add(Proj,mul(Qv,add(add(Z1,Y1),scale(Rev,F(1,8)))))
-V=add(scale(Proj,F('2.4')),mul(Qv,add(Z0,scale(Y0,2))))
-W=add(Proj,mul(Qv,add(Y0,scale(Rev,2*bp**2+4*bp+F('.875')))))
-# Original envelope A_*,D_* with common denominator Den
-Den=mul(R,R)
-A=add(mul(B,Den),mul(C,A0,R))
-D=add(scale(A,2),mul(G,Delta,A0,A0))
-R2=add(scale(A0,F('.945')),C)
-RR=mul(R,R2)
-ZD=mul(Den,Qv)
-Const=add(mul(A,Qv),mul(sub(U,scale(Qv,K)),Den))
-Linear=add(mul(D,Qv),mul(V,Den))
-# Quadratic coefficient, denominator ZD*RR, including integrated W and sharp recovery.
-z0=F('.065')
-Qa=add(add(scale(ZD,H-four*z0*z0),mul(W,Den)),mul(sub(D,A),Qv))
-Qb=add(scale(mul(G,Delta,G,Delta,A0,A0,R2),F(10,9)),scale(mul(C,C,Den),F('.52')))
-Quadratic=sub(mul(Qa,RR),mul(Qb,Qv))
-slope=F('2.04')
-print("Max slope:",bernstein(sub(scale(ZD,slope),Linear),r0,F(1)))
-print("Small z, 2:",bernstein(sub(scale(x2,F('.52')),A0),F(0),F('.1')))
-assert F('.52')*F('.1')**2/F('.10')<=F('.055')
-assert F('.52')*F('1.25')**2/(F('2.25')*F('2.195'))<=F('.19')
-assert H-four*z0*z0-F('.19')>0
-print("Quadratic max:",bernstein(sub(scale(mul(ZD,RR),F('17.5')),Quadratic),r0,F(1)))
-print("Discriminant:",bernstein(sub(scale(mul(Quadratic,Const),4),mul(Linear,Linear,RR)),r0,F(1)))
-steep=sub(Quadratic,scale(mul(ZD,RR),four*(2*F('.1')**2-z0*z0)))
-print("Derivative min:",bernstein(sub(scale(steep,2*z0),mul(Linear,RR)),r0,F(1)))
-assert 2*F('.1')*(H-F('.19')-2*four*F('.2')**2)>slope
-assert slope/35<F('.1')
-assert slope**2/70-slope*F('.1')+(H-F('.19')-four*F('.1')**2)*F('.1')**2>0
-assert F('.2')*(F('.2')*(H-four*F('.32')**2)-slope) > F('.2')*F('.6')+F('.02')
-# Above z=.32 use concavity in w=z^2.
-assert sum(2*(i+1)*v for i,v in enumerate(f) if i>0)*4*lam*b2*b2/gam<2*four
-assert (H-four*F('.32')**2)*F('.32')**2>K+S
-assert H-four+extra==K+S
-lower=gam/4*(K-H*L-expense)
-upper=L+gam*p-2*p*p/L+2*L*(1-frac)*(b2-bs)**2-2*lam*alpha*bs*(1-p)
-print("H,S,J1:",float(H),float(S),float(J1))
-print("lower, upper, gap:",float(lower),float(upper),float(lower-upper))
-assert lower-upper>F('.00000001')
-print("Excluded probability:",p)
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO to enable all certificate checks.")
+
+
+# Univariate polynomials in ascending powers.
+class Poly(tuple):
+    def __new__(cls, *coefficients):
+        return super().__new__(cls, map(F, coefficients or (0,)))
+
+    def __add__(self, other):
+        if not isinstance(other, Poly):
+            other = Poly(other)
+        result = [F(0)] * max(len(self), len(other))
+        for terms in (self, other):
+            for i, c in enumerate(terms):
+                result[i] += c
+        return Poly(*result)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Poly(*(-c for c in self))
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return -self + other
+
+    def __mul__(self, other):
+        if not isinstance(other, Poly):
+            return Poly(*(c * other for c in self))
+        result = [F(0)] * (len(self) + len(other) - 1)
+        for i, a in enumerate(self):
+            for j, b in enumerate(other):
+                result[i + j] += a * b
+        return Poly(*result)
+
+    __rmul__ = __mul__
+
+    def __pow__(self, n):
+        assert isinstance(n, int) and n >= 0
+        product = Poly(1)
+        for _ in range(n):
+            product *= self
+        return product
+
+    def __call__(self, x):
+        value = F(0)
+        for c in reversed(self):
+            value = value * x + c
+        return value
+
+    def diff(self):
+        return Poly(*(i * c for i, c in enumerate(self) if i))
+
+    def integral(self, start=0):
+        primitive = Poly(0, *(c / (i + 1) for i, c in enumerate(self)))
+        return primitive - primitive(start)
+
+
+x = Poly(0, 1)
+
+
+def bernstein(coefficients):
+    """Power basis to Bernstein basis on [0, 1]."""
+    n = len(coefficients) - 1
+    return [sum(coefficients[k] * F(comb(j, k), comb(n, k)) for k in range(j + 1))
+            for j in range(n + 1)]
+
+
+def halves(rows):
+    """de Casteljau subdivision along the row index at the midpoint."""
+    left, right = [], []
+    while rows:
+        left.append(rows[0])
+        right.append(rows[-1])
+        rows = [[(a + b) / 2 for a, b in zip(u, v)] for u, v in zip(rows, rows[1:])]
+    return left, right[::-1]
+
+
+def certify(rows, *, square=False, strict=False, depth=0):
+    """Count accepted cells. On a square alternate axes after each bisection."""
+    if all(min(row) >= 0 for row in rows):
+        if not strict or (rows[0][0] > 0 and rows[-1][0] > 0):
+            return 1
+    if depth >= 14:
+        raise AssertionError("Bernstein sign not certified")
+    return sum(certify(list(zip(*part)) if square else part, square=square,
+                       strict=strict, depth=depth + 1) for part in halves(rows))
+
+
+def check(label, poly, lo=0, hi=1, *, strict=False):
+    """Prove nonnegativity (or positivity) on the specified closed interval."""
+    assert lo < hi
+    scaled = poly(Poly(lo, hi - lo))
+    cells = certify([[c] for c in bernstein(scaled)], strict=strict)
+    print(f"{label}: {cells}")
+
+
+def check_square(label, table):
+    # Transform both axes, retaining the original order of the variables.
+    for _ in range(2):
+        table = [bernstein(column) for column in zip(*table)]
+    print(f"{label}: {certify(table, square=True)}")
+
+
+# Parameters. b is the main slope, bp the auxiliary slope used at visits.
+p, r0, K, bp = map(F, (".297745", ".44", ".91898", ".70"))
+L = 1 - 2*p
+b = p/L
+a, theta, bR, tau = map(F, (".08425554", ".493", ".0694279", ".02285735"))
+b0, c0 = map(F, ("1.22599789", "1.24416352"))
+Bc, xi, xi2, eta = map(F, (".80530605", ".0183722", "-.0062484", ".065"))
+ell1, r1 = a/(1-theta), bR/(1-tau)
+gamma = (2 - b0 - ell1 + r1)/4
+lam = a + bR
+h1 = ell1 + r1
+delta = 1 - lam/h1
+d = delta + F("1e-7")
+alpha = 1/(1-d)
+v = lam/delta
+
+
+def parameters():
+    assert p == F(59549, 200000) and L > 0 and 0 < r0 < 1 and bp > 0
+    assert 0 < bR <= a and 0 < tau <= theta <= F(1, 2)
+    assert 0 < gamma < F(1, 2) and gamma - a/(2*theta) >= a
+    assert 1 - 2*gamma - 3*bR/(1+3*tau) >= ell1 + 2*bR
+    assert b0 == 2 - 4*gamma - ell1 + r1
+    assert 2 - 4*gamma + 4*r1 - (b0 + 2*r1) == h1
+    assert lam < delta < d < 1 and lam/(1-delta) == h1
+    assert (a*theta + bR*tau)*(1-v) >= lam**2
+    assert 0 < eta and 1 - 5*eta > v
+
+
+def phase():
+    s = x
+    D = (c0 + 2*r1)/b0
+    k = (D-1)/(2*r1)
+    assert min(k, D, c0) > 0 and D == 1 + 2*k*r1
+    n = 2*k*bR - tau
+    g, h = 1 - tau*s, 1 - theta*s
+    # A and V are the numerators of A_s and V(s) over g. L_s = ell/A.
+    A = c0*g + 2*bR*s
+    V = g + 2*k*bR*s
+    ell = 2*bR*V - tau*A
+    assert all(0 <= ell(t) <= A(t) for t in (0, 1))
+    C = g*h + s*(a*g + bR*h)
+    price = (2-4*gamma)*g*h + s*(bR*h - a*g)
+    check("Passive phase price", V*price - A*g*h)
+    # m0 is the numerator over A. Both tests clear positive denominators.
+    m0 = s*A + 2*bR*D**2*g
+    phase0 = C*m0 - s*h*A**2
+    phase1 = phase0*(A+ell)**3 + C*(n*s*A**2 - ell*m0)*(6*A**2 + 3*A*ell + ell**2)
+    check("Phase curvature at zero", phase0)
+    check("Phase curvature at one", phase1)
+
+
+def beta(t):
+    coeffs = Poly(1, ".49094452", ".32675815", ".08734903", "-.06756807",
+                  ".99132366", "-.02639332", "-1.68829485", "-.89184246",
+                  "2.02657025", "2.92251113", "-3.50813002")
+    return (1-t)*coeffs(t)
+
+
+def projection():
+    def data(t):
+        g, h = 1 - tau*t, 1 - theta*t
+        D = gamma*g*h
+        q = h*((1-gamma)*g + bR*t)
+        return D, q, q + a*g*t  # q, m have the common denominator D.
+
+    cut, edge = F(".938"), F(".345")
+    assert 1 - edge**2 >= cut**2
+    # First use x = sqrt(1-r^2), then x = r.
+    D, q, m = data(1-x**2)
+    den = m - D + x*(q-D)
+    test = (1-beta(1-x**2))*D*den - m*D + F(1, 4)*x**2*((m+D)**2 - (q-D)**2)
+    check("Projection, first branch", test, edge)
+    q1 = (1-gamma+r1)/gamma
+    m1 = q1 + ell1/gamma
+    assert (1+m1)*(1-cut)/2 + (q1-1)*edge/2 <= 1
+    D, q, m = data(x**2)
+    check("Projection, second branch", (D+m)*(1-x) - 2*beta(x**2)*D, cut)
+
+
+# Dlow[i][j] is the coefficient of t^i s^j in the radial lower bound.
+Dlow = [
+    Poly(*("""-0.002264769056 0.1097219745395 0.0022216140635 0.0060520345456
+              0.0016533111041 0.0007474257871 0.0001934747994 0.0002732854467
+              -0.0002072698454 0.0002468258374 -0.000121536489 3.5701775e-05""").split()),
+    Poly(*("""-0.0041999125369 0.0127420841779 -0.0070018732272 0.0004070126264
+              -0.0006074672222 -0.0001686427387 -3.30263007e-05 -0.0001679598113
+              0.0001739281399 -0.0001843895541 9.35864309e-05 -2.61275192e-05""").split()),
+    Poly(*("""-0.0109260840752 0.0252415825609 -0.0049294867771 0.0017327578518
+              -0.000238922035 0.0001068489407 -2.30309512e-05 1.48058715e-05
+              -9.606457e-06 6.3159169e-06 -2.9026878e-06 5.565782e-07""").split()),
+    Poly(*("""-0.0107994803433 0.0153297651132 -0.0026820247386 -0.0003567164774
+              0.0009192222457 -0.0006604553896 0.0003631122637 -0.0001890495757
+              9.00826854e-05 -4.11751938e-05 1.34994718e-05 -2.4931005e-06""").split()),
+    Poly(*("""-0.0192648260758 0.0285012729231 -0.0257610327821 0.0204791792529
+              -0.01371390233 0.0079894985704 -0.0041863228001 0.0020229369869
+              -0.0009180348096 0.00036666209 -0.000108297226 1.61952772e-05""").split()),
+    Poly(*("""0.0320257122829 -0.100897629498 0.139307316376 -0.1247415192372
+              0.087158415579 -0.0515598407382 0.0270210761487 -0.0129535122123
+              0.0057087014408 -0.00218488985 0.0006144135952 -8.87052555e-05""").split()),
+    Poly(*("""-0.1720329385213 0.4582860668804 -0.5926844681075 0.5207560152344
+              -0.3610937502135 0.2126771825638 -0.1109958086367 0.0526801166936
+              -0.0227063455043 0.0083773452078 -0.0022579024188 0.0003133815682""").split()),
+    Poly(*("""0.4542150860495 -1.2330722983854 1.6066877174098 -1.4130055087252
+              0.9789075899712 -0.5756550959717 0.2995171151945 -0.1410840722524
+              0.0597471087369 -0.0213902543352 0.0055524781915 -0.0007423507991""").split()),
+    Poly(*("""-0.8400948928046 2.2625017912107 -2.9311954450434 2.5676759359522
+              -1.7734345788357 1.0400174596307 -0.5393165571469 0.2523851254445
+              -0.1053878974598 0.0368231267472 -0.0092580013953 0.0011965662203""").split()),
+    Poly(*("""1.0186565924314 -2.7374035062583 3.5354098772132 -3.0864243678452
+              2.124944964793 -1.2423836922705 0.6420227593495 -0.2987296627385
+              0.123325193172 -0.0422525665634 0.0103424654054 -0.0012972003328""").split()),
+    Poly(*("""-0.79441699068 2.121737095862 -2.7239247432756 2.3655010269296
+              -1.6213456481369 0.9441612442599 -0.4859423843974 0.2248701430282
+              -0.0919525122455 0.0310086030919 -0.0074250077679 0.0009076228945""").split()),
+    Poly(*("""0.3592758870181 -0.9534701483535 1.2157460498375 -1.0490018584768
+              0.7149791368986 -0.4142718250251 0.2121965057352 -0.0976480800094
+              0.0395990389637 -0.0131824376804 0.0031005639238 -0.0003709266228""").split()),
+    Poly(*("""-0.0735000157471 0.1924736454927 -0.2422725363416 0.2067565595368
+              -0.1396725553059 0.0803203111879 -0.0408686906368 0.0186838013163
+              -0.00751647931 0.0024750724523 -0.0005737422498 6.74401548e-05""").split()),
+]
+
+
+def radial():
+    assert len(Dlow) == 13 and all(len(row) == 12 for row in Dlow)
+    t = x
+    g = b*t + xi*t*(1-t) + xi2*t*(1-t)**2
+    f = t + eta*t*(1-t)
+    assert g(0) == f(0) == 0 and g(1) == b and f(1) == 1
+
+    def radial_part(poly):
+        return poly.diff() + 2*t*poly.diff().diff()
+
+    beta_R = radial_part(g)
+    W = (delta/lam)*radial_part(f)
+    check("Radial W > 1", W-1, strict=True)
+    s = x
+    J = (1-theta*s)*(1-tau*s)
+    P = s*(a*(1-tau*s) + bR*(1-theta*s))
+    T = J + P
+    # Clear W(t)T(s)-J(s) > 0. Rows index powers of t, columns powers of s.
+    test = [[F(0)]*14 for _ in range(14)]
+
+    def accumulate(left, right, factor, i=0, j=0):
+        for h, c in enumerate(left):
+            for l, e in enumerate(right):
+                test[i+h][j+l] += factor*c*e
+
+    accumulate(W, P, Bc**2)
+    accumulate(Poly(1), J, -Bc**2)
+    accumulate(beta_R, J, 2*Bc)
+    accumulate(beta_R**2, T, -1)
+    curvature = [[F(0)]*13 for _ in range(22)]
+    diagonal = [F(0)]*24
+    for i, row in enumerate(Dlow):
+        for j, coef in enumerate(row):
+            accumulate(W, T, -coef, i, j)
+            accumulate(Poly(1), J, coef, i, j)
+            gij = coef/(2*i+1)
+            diagonal[i+j] += gij
+            # G_22(y,t) - G_12(t,y) at y = tu, in powers of t and u.
+            if j >= 2:
+                curvature[i+j-2][i] += j*(j-1)*gij
+            if i*j:
+                curvature[i+j-2][j-1] -= i*j*gij
+    check_square("Radial lower bound", test)
+    check_square("Radial curvature", curvature)
+    C = lam*alpha*(t+g)**2 - 2*Poly(*diagonal).integral()
+    c1, CQ, F4 = C[1], C(1)-C[1], 4*C[2]/gamma
+    assert C(0) == 0 and min(c1, CQ, F4) > 0
+    check("Convex terminal penalty", C.diff().diff())
+    check("Fourth-order estimate", -Poly(*C[3:]), 0, F(".32")**2)
+    return c1, CQ, F4
+
+
+def recovery():
+    r = x
+    B = beta(r**2)
+    mu = -B.diff()
+    assert B(0) == 1 and B(1) == 0 and mu(0) == 0
+    check("Positive mu/r", Poly(*mu[1:]), strict=True)
+    check("Convexity of 1/sqrt(mu)", 3*mu.diff()**2 - 2*mu*mu.diff().diff())
+    G = (1-r)*mu
+    A, C = 1-B, r*G
+    R = A+C
+    gstar = G*(1-r)
+    check("Recovery A", A-F(".10"), r0)
+    check("Recovery C/A", F("1.25")*A-C, r0)
+    check("Recovery slope", F(".8")*R-gstar, r0)
+    check("Recovery gain", F(".2")*R-A*C, r0)
+    for end, coeff, loss in [(".2", ".53", ".22"), (".1", ".52", ".055")]:
+        z, c, e = map(F, (end, coeff, loss))
+        check(f"Recovery up to z = {end}", c*r**2 - A, 0, z)
+        assert c*z**2 <= e*F(".10")
+        assert c*F("1.25")**2 <= F(".19")*F("2.25")*(F("2.25")-e)
+
+    # Astar and D0 have denominator Den. K2 has denominator Den*RR.
+    Den = R**2
+    Astar = B*Den + A*C*R
+    D0 = 2*Astar + gstar*A**2
+    R2 = F(".945")*A + C
+    RR = R*R2
+    K2 = ((D0-Astar)*RR - F(10, 9)*gstar**2*A**2*R2 - F(".52")*C**2*Den)
+    return B, Den, Astar, D0, RR, K2
+
+
+def visits():
+    r = x
+    u = (1/(1-r0))*(r-r0)
+    T = Poly(".60269879190", "3.10748887428", "-70.24210215657", "918.39928133651",
+             "-6050.91997215631", "20727.16242217046", "-39651.22206491703",
+             "42972.61190187012", "-24725.42533566536", "5877.11755296953")(u)
+    E0 = Poly(".00969165676", "-1.13454141277", "54.76085320534", "-992.43832084943",
+              "8001.83776170068", "-30528.11532408687", "62485.81451476216",
+              "-71052.13095868168", "42432.54755532014", "-10395.12750370101")(u)
+    check("Visit weight T", T, r0)
+    check("Visit weight E0", E0, r0)
+    E = r*E0
+    w = (1/(2*bp**2))*(1-r)*E0
+    rise = 1-(1-u)**3
+    kappa = F(".087") + F(".021")*(1-(1-u)**2)
+    k = r*kappa
+    J = bp-k
+    Q = J-kappa
+    check("Positive visit Q", Q, r0, strict=True)
+    check("Interference cap 1/2", F(3, 2)*Q**2 - J**2, r0)
+    cap = Q**4*(1+r**2)**2 - 16*(1-r**2)*(J**2-Q**2)**2
+    check("Transverse interference cap", cap, r0)
+    threshold = 2*(bp-k*r) - (1+2*bp)*(1-r)*(1+F(".32")*rise)
+    check("Sign threshold", threshold, r0)
+    check("Second visit multiplier", bp-kappa*(1-r), r0)
+
+    J0 = w.integral(r0)
+    J1 = J0(1)
+    tail = J1-J0
+    S = ((1-r)*(T+E+2*k**2*w)).integral(r0)(1)
+    assert min(S, J1) > 0
+    # Pv is the numerator of P_v over Qv. Proj represents J0 P_v/16.
+    Qv = r*(3-2*r) + F(".2")*(1-r)
+    Pv = (1-r**2)*Qv + 2*r**3*(1-r)
+    Proj = F(1, 16)*J0*Pv
+    check("Positive auxiliary denominator", Qv, r0, strict=True)
+    check("Auxiliary diagonal cap", Qv-Pv, r0)
+    check("Auxiliary gain", Pv-r*(1-r), r0)
+    check("Auxiliary recovery cap", F(".02")*Qv-Proj, r0)
+
+    # U - V z + W z^2, all three numerators over Qv.
+    adj = 2*(1+2*bp)*w*k*rise
+    cstar = 2*bp**2 + 4*bp + F(".875")
+    U0 = (r*(T+E) + w*(k+k**2*(2*r-1))).integral(r0) + F(1, 8)*tail
+    V0 = (T + 2*E + 2*w*k - adj).integral(r0)
+    W0 = (E + w*(k-k**2) - adj).integral(r0) + cstar*tail
+    U = Qv*U0 + Proj
+    V = Qv*V0 + F("2.4")*Proj
+    W = Qv*W0 + Proj
+    check("Quadratic visit term without auxiliary recovery", W-Proj, r0)
+    return S, J1, Qv, Proj, U, V, W
+
+
+def envelope(CQ, F4):
+    B, Den, Astar, D0, RR, K2 = recovery()
+    S, J1, Qv, Proj, U, V, W = visits()
+    H = K + S + 4*CQ/gamma
+    z0, z1, z2, z3 = map(F, (".075", ".1", ".2", ".32"))
+    slope = F("2.23")
+    loss = F(".19")
+    # Const, Linear, Quadratic are Z M, Z N and Z RR D, respectively.
+    Z = Den*Qv
+    Const = Astar*Qv + (U-K*Qv)*Den
+    Linear = D0*Qv + V*Den
+    Quadratic = ((H-F4*z0**2)*Z + W*Den)*RR + K2*Qv
+    check("Nonnegative slope", Linear, r0)
+    check("Slope upper bound", slope*Z-Linear, r0)
+    assert H-F4*z0**2 > loss
+    check("Positive quadratic coefficient", Quadratic, r0, strict=True)
+    check("Quadratic upper bound", F("17.5")*Z*RR-Quadratic, r0)
+    check("Discriminant", 4*Quadratic*Const-Linear**2*RR, r0)
+    steep = Quadratic - F4*(2*z1**2-z0**2)*Z*RR
+    check("Derivative from .075 to .1", 2*z0*steep-Linear*RR, r0)
+
+    # On [.1, .2], keep both recoveries and use the weaker main estimate.
+    mid = (H-F4*z1**2-loss)*Z + Astar*Qv + W*Den
+    check("Envelope at .1", Const-z1*Linear+z1**2*mid, r0)
+    assert 2*z1*(H-loss-2*F4*z2**2) > slope
+
+    # On [.2, .32], use beta(r)(1-2z) and omit the auxiliary recovery.
+    drop = (1-2*z2)*(Astar-B*Den)*Qv + Proj*Den
+    high = Const - z2*Linear - drop + z2**2*(H-F4*z3**2)*Z
+    check("Envelope at .2", high, r0)
+    assert 2*z2*(H-2*F4*z3**2) > slope
+
+    # Concavity in z^2 reduces the remaining interval to two endpoints.
+    assert (H-F4*z3**2)*z3**2 > K+S
+    assert H-4*CQ/gamma == K+S
+    return H, S, J1
+
+
+def main():
+    parameters()
+    print("Bernstein checks (accepted intervals or rectangles)")
+    phase()
+    projection()
+    c1, CQ, F4 = radial()
+    H, S, J1 = envelope(CQ, F4)
+    expense = J1*((2*bp**2 + 1)*L - 4*bp*p + p/4)
+    lower = gamma/4*(K-H*L-expense)
+    upper = L + gamma*p - 2*p**2/L + 2*L*(Bc-b)**2 + c1*L - 2*lam*alpha*b*(1-p)
+    assert lower - upper > F("0.000010476")
+    print(f"H = {float(H):.15g}, S = {float(S):.15g}, J1 = {float(J1):.15g}")
+    print(f"Lower = {float(lower):.16g}, upper = {float(upper):.16g}")
+    print(f"Gap = {float(lower-upper):.15g} > 0.000010476")
+    print(f"Excluded probability: {p} = {float(p):.6f}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,118 @@
+\section{Attainment and quantitative protocols}\label{sec:protocols}
+For $A,C$ take the orthonormal flag bases
+\[
+ \ket{\fr,\sigma}=(\ket{0,0}+\sigma\ket{1,0})/\sqrt2,\qquad
+ \ket{\wk,\sigma}=(\ket{0,1}+\sigma\ket{1,1})/\sqrt2,\qquad \sigma=\pm1,
+\]
+ordered as $\fr+,\fr-,\wk+,\wk-$. In a useful outcome choose a common pair of indices, one per type. Let $a_{\fr},a_{\wk}$ be the corresponding physical cumulative diagonal effect entries at $A$, and $c_{\fr},c_{\wk}$ those at $C$, zero elsewhere. Each site maps its two chosen directions coherently to its output data qubit with the square roots of these entries. Take $B,D$ idle.
+
+Writing $\Sigma$ for the diagonal of the chosen signs, define
+$L=\diag(\sqrt{a_{\fr}},t\sqrt{a_{\wk}})/\sqrt2$ and
+$M=\diag(\sqrt{c_{\fr}},\sqrt{c_{\wk}})/\sqrt2$.
+The flag blocks in \eqref{eq:wedge} are $L,L\Sigma$ and $M,M\Sigma$.
+The two factor matrices in the output are $LJM^\pt$ and $\Sigma J$ up to signs and the initial factor $1/\sqrt8$. Thus a positive branch succeeds exactly when
+\begin{equation}\label{eq:success}
+       a_{\fr}c_{\wk}=t^2a_{\wk}c_{\fr},\qquad
+       h=a_{\fr}c_{\wk}/8 .
+\end{equation}
+In particular $a_{\fr}=t a_{\wk}$ and $c_{\wk}=t c_{\fr}$ suffice, giving
+$h=t a_{\fr}c_{\fr}/8=t a_{\wk}c_{\wk}/8$.
+
+\subsection{Completing the proof of Theorem~\ref{thm:crossing}}
+For SEP take one branch for each of the four pairs with entries
+\[
+       (a_{\fr},a_{\wk})=(t,1),\qquad (c_{\fr},c_{\wk})=(\beta,t\beta),
+       \qquad \beta=\min\{1,1/(2t)\}.
+\]
+The joint success effect is diagonal with values $2t\beta$ on equal indices, zero on distinct same-type indices, $t^2\beta$ on first--second indices and $\beta$ in the opposite order. Every deficit can be completed by a weighted product projector. Summing \eqref{eq:success} gives total $h=t^2\beta/2$.
+
+For $t\le1/2$ realize these branches in three turns with the following relative effects.
+\begin{enumerate}
+\item $A$ announces a second-type sign $k$. Each of its two effects has weight $1/2$ on both first-type indices and one on just the chosen second-type index.
+\item $C$ announces a first-type sign $j$ with weight one on $j$ and $t$ on $k$. The two effects sum to at most the identity since $2t\le1$. Complete by rejection.
+\item $A$ keeps $j$ with weight $2t$ and $k$ with weight one, and rejects the complement.
+\end{enumerate}
+Unspecified entries are zero and accepted coordinates are kept coherently.
+
+For $t=n/(n+1)$ apply Section~\ref{sec:construction} with scaled physical entries
+\[
+ (a_1,a_2,t a_3,t a_4),\qquad (t c_1,t c_2,c_3,c_4).
+\]
+Each split is implemented by relative effects as in Theorem~\ref{thm:povm}. Each pair leaf satisfies the sufficient ratios in \eqref{eq:success}. All discards have disjoint supports, so completeness gives $\sum a_i c_i=1$ on each original index $i$, summing over useful leaves. The two first-type indices give total $h=2t/8$. The construction uses at most $n+2$ turns.
+At $t=1$ the two sides can each split into a common partition of the four indices into two pairs, accepting equal pair labels. These are two turns with $h=1/4$. Together with Sections~\ref{sec:saturation} and \ref{sec:short} this proves Theorem~\ref{thm:crossing}.
+
+Truncation extends the upper bounds to protocols whose successes are announced after finite histories with unbounded possible duration. The proofs also bound limiting instruments from $\Lc$ since accepted weight and accepted error are continuous in the instrument. In particular, for $1/2<t<1$ the graph of $p_{\loc}$ is not semialgebraic. Its intersection with the rational separable graph would otherwise give a semialgebraic subset of that interval. The same argument applies to $p_{\rm lim}$.
+
+\subsection{Interpolation and a uniform guarantee}\label{sec:bound}
+Put $s=t^2$, $F(s)=4(1+s)p_{\loc}(\sqrt s)$ and $s_n=t_n^2$ with $t_n=n/(n+1)$.
+The upper bound for $F$ on $[1/4,1]$ is $2\sqrt s$.
+Any two achieved values interpolate linearly in $(s,F)$. Indeed for
+$s=\lambda s_a+(1-\lambda)s_b$, site $A$ can first filter its data by
+\[
+ \sqrt\lambda\,\diag(1,\sqrt{s_a/s}),\qquad
+ \sqrt{1-\lambda}\,\diag(1,\sqrt{s_b/s}).
+\]
+The effects sum to the identity. The outcome probabilities are
+$\lambda(1+s_a)/(1+s)$ and $(1-\lambda)(1+s_b)/(1+s)$.
+Concatenating near-optimal protocols also proves concavity of $F$.
+
+\begin{prop}\label{prop:uniform}
+For every $0<t\le1$ there is an exact finite LOCC protocol of success $p$ with
+\[
+          p>0.992\,p_{\SEP}(t),\qquad p_{\SEP}(t)-p<0.001727 .
+\]
+At $t=3/5$ one can take $p>0.219$. For $n\ge2$,
+\begin{equation}\label{eq:tangent}
+       0\le 2\sqrt{s}-F(s)\le C_n\abs{s-s_n}^{3/2}
+       \quad\text{in a neighborhood of }s_n
+\end{equation}
+for a finite $C_n$. In particular $F'(s_n)=1/t_n$. At $s_1$ the left and right derivatives are four and two.
+\end{prop}
+
+We give the protocol rules and the short rational certificate here. Appendix~\ref{app:tangency} proves the local estimate without using that certificate.
+In a diagonal branch use vectors
+\[
+               X=(a_1,a_2,s a_3,s a_4),\qquad Y=(c_1,c_2,c_3,c_4)
+\]
+for its physical effects. This scaling differs from the one used for exact attainment.
+The reward is $8h$, additive over successes and equal to the achieved scaled value at the root. For a pair $i,j$ the condition is $X_iY_j=X_jY_i$, with reward equal to this common value, by \eqref{eq:success}. The rule is symmetric under exchanging sides or types.
+
+Place the two indices of one type first. Call $(a_1,a_2;v_1,v_2)=(a;v)$ feasible if, for arbitrary $y_1,y_2>0$, a tree from
+\[
+          X=(a_1y_1,a_2y_2,1,1),\qquad Y=(y_1,y_2,1,1)
+\]
+yields reward $v_1y_1+v_2y_2$. Here $a$ denotes ratios in the chosen order, and the cumulative vectors can be rescaled separately with the reward scaled by the product. Write $J_*$ for exchanging the first two indices in both $a$ and $v$. The following four tuples are feasible.
+\[
+ L=(2,0;2,0),\qquad W_*=(1/2,0;1,0),\qquad M_*=J_*L,\qquad Z_*=J_*W_*.
+\]
+For $L$ split the first entry of $X$ equally between its two pairs with the last two entries, using the entire corresponding last entry. The other side projects onto each announced pair. For $W_*$ the second side does the splitting, including the discard $(0,y_2,0,0)$, and the first confirms. These splits obey the equality of rewards above.
+
+Convex combinations are feasible by splitting the first vector, with the corresponding weights applied to its last two entries as well. If $a_1,a_2>0$, exchanging sides proves feasibility of
+$I(a;v)=(1/a;v/a)$ entrywise, by using input parameters $y_i/a_i$ in the original tree.
+Thus one may use the rule
+\begin{equation}\label{eq:bracket}
+       [P,Q]_r=I((1-r)P+rQ),\qquad 0<r<1 ,
+\end{equation}
+when the two ratios before inversion are positive. To return to the root, put $S=a_1+a_2$, $V=v_1+v_2$. Average the tuple with its exchange $J_*$ at $y_1=y_2=1$. With the second type first this gives $(s,F_{\rm achieved})=(S/2,V)$.
+With the first type first multiply $X$ by $s=2/S$, giving $(s,F_{\rm achieved})=(2/S,2V/S)$.
+
+The table below specifies all rational input data for the uniform bound.
+Starting with rows $0,1,2,3=L,M_*,W_*,Z_*$ in that order, each successive triple $(i,j,k)$ appends $[\mathrm{row}_i,\mathrm{row}_j]_{k/250}$. Read across rows.
+\input{table}
+Use row 52 with the second type first, then rows 64 and 85 with the first type first, in this order of increasing $s$. They give the following approximate values for orientation.
+\[
+ \begin{array}{c|ccc}
+ &52&64&85\\\hline
+ s&0.2699871670&0.3340438690&0.3802578981\\
+ F_{\rm achieved}&1.0361044233&1.1467196557&1.2262301156
+ \end{array}
+\]
+Add the endpoints $(1/4,1)$ and $(4/9,4/3)$ and interpolate between consecutive points. For each line $ms+c$, the following rational inequalities can be checked directly by \eqref{eq:bracket}, or by the supplied standard-library script \texttt{certificate.py}.
+\begin{equation}\label{eq:cert}
+ m,c>0,\qquad mc>(124/125)^2,\qquad
+ (m+4\delta)(c+4\delta)>1,\qquad\delta=1727/10^6 .
+\end{equation}
+The slack in the last two inequalities exceeds $2.64\cdot10^{-5}$ and $3.91\cdot10^{-6}$ respectively on all four segments. Arithmetic--geometric mean now gives the two uniform claims. At $s=9/25$ interpolation on rows 64 and 85 gives $0.2190030776<p<0.2190030778$ after division by $4(1+s)$.
+
+On every later interval with endpoints $a=t_n,b=t_{n+1}$, $n\ge2$, the line between the two known optima gives probability
+$(t^2+ab)/(2(a+b)(1+t^2))$. Its relative guarantee is at least $2\sqrt{ab}/(a+b)$ and its absolute loss is at most $(b-a)^2/(8(a+b))$. At $a=2/3,b=3/4$ these suffice for both claims. Thereafter $b/a$ and $b-a$ decrease and $a+b$ increases. This proves the uniform estimates. The ideal separable success at $3/5$ is $15/68$, strictly above both local suprema by Theorem~\ref{thm:crossing}.

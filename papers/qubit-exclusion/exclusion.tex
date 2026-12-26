@@ -1,0 +1,105 @@
+\section{Perfect exclusion of seven separable states}\label{sec:exclusion}
+Now only a public classical label is required. Take the frame in
+\eqref{eq:frame} with $\gamma=q$, so $h_0=q+q^2$ and $L=q\sqrt{1+2q}$.
+In this section denote the three real vectors $r_u,r_p,r_o$ by
+$U,P,O$ respectively. Put
+\[
+ H_\pm=P\pm\ii O,\qquad Z_\pm=U\pm\ii O,\qquad
+ m=q(q-1)/2,\quad j=q(q+1)/2,\quad b_\pm=(q\pm m/q)/2 .
+\]
+Here $\ii^2=-1$. Juxtaposition of two vector symbols inside a projector
+denotes their tensor product in site order. All projectors
+$[v]=vv^\dagger$ use the given vectors without renormalization.
+Each row of the following table is one effect, the sum of its
+two entries.
+\begin{equation}\label{eq:seven}
+\begin{array}{c|ll}
+ \text{label}&\text{first term}&\text{second term}\\\hline
+ 1& (j/2)[P H_+]& (m/2)[H_+P]\\
+ 2& (j/2)[P H_-]& m[O H_+]\\
+ 3& q[P U]& (q/2)[Z_-P]\\
+ 4& (q/2)[Z_+P]& (m/2)[H_+ O]\\
+ 5& b_+[O Z_+]& (m/2)[H_- O]\\
+ 6& b_-[O Z_-]& q[U O]\\
+ 7& [U U]& (m/2)[H_-P]
+\end{array}
+\end{equation}
+Call these effects $M_\ell$. All coefficients are nonnegative and
+every label has a nonzero effect even at $q=1$. To check completeness
+take real parts. Each term has a real factor, and the real parts of
+the local projectors correspond to $u,p,o,h,z$ under $E$. Thus the
+sum of real parts is $I$ by the weight identity of
+\eqref{eq:data}. For imaginary parts all cancellations are between
+equal weights on opposite signs, except in the group with $O$ in the
+first factor and $H_+,Z_+,Z_-$ in the second. In that group use
+\[
+ \im[H_+]=O P^\pt-P O^\pt,\qquad
+ \im[Z_+]=O U^\pt-U O^\pt=-q\,\im[H_+],\qquad b_+-b_-=m/q .
+\]
+Here $\im$ denotes entrywise imaginary part.
+
+\subsection{The ensemble}
+In a row with the two directions $a\otimes b,c\otimes d$ retain
+both directions even when a coefficient is zero. On each side the
+two local vectors are independent, as can be checked before the
+invertible transformation $R^\pt$. For example the determinant
+for $Z_+,H_+$ in row 4 is $q+(q+1)\ii$ before that transformation.
+For a nonzero local vector $a$, let $a^\perp$ be any unit vector
+orthogonal to it. Prepare with equal probability one of the seven
+density operators
+\begin{equation}\label{eq:states}
+          \rho_\ell=\tfrac12[a^\perp\otimes d^\perp]
+                        +\tfrac12[c^\perp\otimes b^\perp].
+\end{equation}
+The two summands are independent product directions orthogonal
+to both rays of the row. Each state is separable of rank two and
+its kernel is exactly the span of those rays.
+
+The error of a measurement $(N_1,\ldots,N_7)$ is
+$\sum_\ell\Tr(\rho_\ell N_\ell)/7$. The separable measurement
+\eqref{eq:seven} has zero error for every $q\ge1$.
+
+\subsection{Local implementation at the integers}
+Run the splits of Section~\ref{sec:construct} as partitions of
+effects using the present frame. Each emitted direction is $p$ or
+$o$ and is already rank one. Refine the passive effect in its
+readout turn as follows.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item On $u+r h$, use $[U],(r/2)[H_+],(r/2)[H_-]$.
+\item On $z+r h$ when $B$ emitted $p$, use
+$(r/2)[H_\pm]$ for the two signs and $\tfrac12[Z_\pm]$ for
+the two signs.
+\item On $z+r h$ when $A$ emitted $o$, use
+$r[H_+],(1+r/q)[Z_+]/2,(1-r/q)[Z_-]/2$.
+\end{enumerate}
+Omit zero terms. All entries are positive semidefinite since
+$r=k$ or $k-1$ with $k\le n=q$. Their sums are exactly the required
+effects by the imaginary-part identity. In the last cycle, the
+readout of $z$ after either of the middle two emissions still fits
+within $4n$ turns. The final emission has passive side $u$, requiring
+no additional readout. Summing the weights over $k$ and grouping the
+public results by \eqref{eq:seven} proves exact implementation.
+
+\subsection{Necessity for any successful measurement}
+For protocols with error tending to zero, pass to a weak limit of
+the laws of terminal normalized effect pairs and their labels.
+By positivity each product effect in the limit has range in the
+kernel of the corresponding $\rho_\ell$, almost surely. A span
+of the form in a row of \eqref{eq:seven} has just two product
+directions. Indeed, change the two local bases to take the directions
+to $\ket{00},\ket{11}$. It follows also that no product subspace of
+dimension greater than one lies in the kernel. Thus each local effect
+has rank one in the limiting law, and taking its real part recovers
+the specified ray of triples. Lemma~\ref{lem:read} gives the necessary
+integer condition and the $4n$ lower bound. This argument allows the
+measurement itself to vary and does not require its convergence to
+\eqref{eq:seven}. It proves the remaining claims of
+Theorem~\ref{th:headline}.
+
+The matrices in \eqref{eq:seven} and \eqref{eq:states} have rational
+real and imaginary parts as functions of $s$ upon putting
+$q=(s^2-1)/2$ for $s\ge\sqrt3$. The common radical in each local
+vector cancels in the relevant projectors, using
+$[a^\perp]=I-[a]/\norm a^2$ for normalized orthogonal complements.
+In particular $s=2k+1$, $k\ge1$, gives rational instances of
+$O(\log(k+1))$ bits with exact depth $8k(k+1)$.

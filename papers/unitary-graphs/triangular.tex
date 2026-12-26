@@ -1,0 +1,214 @@
+\section{Real triangular inputs with matched diagonals}\label{sec:triangular}
+We turn to part~\ref{it:real}. We assume a violation and derive a
+finite set of necessary moment inequalities, then certify their
+incompatibility. This argument allows all three cross blocks to have
+nonzero lower left entries. There is no triangularity requirement
+on the terminal effects. The equality of corresponding diagonal
+entries of $P_i,Q_i$ is used at the input only.
+
+\subsection{Normalization and deficits}
+Write $f=X_{21}-P_{21}$ in place of the earlier $c$ and retain
+$d=X_{12}-Q_{12}$. If any input $D_i=0$, its marginal rules out
+hits, and $H=1/2$ since $|b_i|\le D_i$. Otherwise divide each
+input by its $D_i$. Divide the whole completion identity by the
+product of the three original $D_i$ without rescaling individual
+terminal factors. Use $\Es,\Ef$ for the resulting unnormalized
+integrals. In this section the input entries, including $b_i$,
+always refer to the divided matrices. We have
+\[
+ D_i=1,\quad s_i=y_i,\quad P_{11,i}=Q_{11,i}=1+2y_i,\quad
+ X_{11,i}=1+y_i,\quad P_{22,i}=Q_{22,i}=1,\quad d_i=-Q_{12,i}.
+\]
+Indeed $s_i+D_i=1$ before division. Set
+$Y=\sum_i y_i$, $S=\sum_i y_i y_j$ and $D_*=\prod_i y_i$.
+The divided hit mass is $m=p(1+Y+S+D_*)\le1$ by testing
+$\prod_i D'_i$. All moment identities below have one linear
+factor at each site. A missing factor is $D'_i$ unless indicated.
+
+On a hit write $x_i=X'_{11,i}$, $\alpha_i=1-x_i$,
+$u=2-\sum_i\alpha_i$. We have
+\begin{align}
+ d'_if'_j&=-u-\alpha_i\alpha_j,\quad
+ (d'_i)^2=(f'_i)^2=1-x_i^2,\quad \prod_i b'_i=\prod_i x_i,\nonumber\\
+ u^2&=2\prod_i\alpha_i,\qquad u\le1/2 .\label{eq:realangles}
+\end{align}
+The first identity uses the $11$ entry of $U_iU_j=-U_k^{\mathsf T}$.
+For the second line the real Gram matrix of Lemma~\ref{lem:angular}
+now has rank at most two. The product of the three determinants
+is one. Put
+\begin{align*}
+ A_i&=\Es\alpha_i,\quad B_k=\Es(\alpha_i\alpha_j),\quad
+ C=\Es\prod_i\alpha_i,\quad q_*=\Es u,\\
+ a_i^*&=y_i-A_i,\quad b_k^*=y_i y_j-B_k .
+\end{align*}
+By testing products of $s_i,D_i$, all $a_i^*,b_i^*,D_*-C$ are
+nonnegative. Violating $2p\le H$ would give
+\[
+                 4m>Y+S+D_*+1-\prod_i b_i .
+\]
+The last difference is the integral of $\prod D'_i-\prod b'_i$,
+nonnegative everywhere and equal on hits to
+$\sum\alpha_i-\sum_i\alpha_i\alpha_j+\prod_i\alpha_i$. Substitution
+and Cauchy--Schwarz give
+\begin{align}
+ 2q_*&>\sum_i(a_i^*+b_i^*)+D_*+C,\quad
+ q_*^2\le2mC,\quad 2m=Y+q_*-\sum_i a_i^* .\label{eq:deficit}
+\end{align}
+In particular $D_*>0$ and $Y+S+D_*<4$.
+
+\subsection{Excluding small hit mass by covariance}
+Temporarily give the terminal products density $\prod_i D'_i$
+in the divided measure, and divide each terminal factor by its
+own $D'_i$. This gives a probability law, with unchanged hits.
+The variables $d_i',f_i'$ in these new units satisfy
+$\E(d_i'f_j')=(\E d_i')(\E f_j')$ for $i\ne j$, since zero $D'$
+annihilates $d',f'$. Removing such outcomes only decreases the
+available nonnegative $s'$ moments. Write
+$a=\sum a_i^*$, $B=\sum B_i$, $\mathbf d=(d_i')_i$,
+$\mathbf f=(f'_{i+1})_i$, $\mathbf n=\mathbf d-\mathbf f$.
+Then
+\[
+ Q_*=-\Es(\mathbf d\cdot\mathbf f)=3q_*+B,\qquad
+ R_*=\Es\norm{\mathbf d}^2=\Es\norm{\mathbf f}^2=2(B+q_*-C).
+\]
+The latter uses $\sum x_i^2+2\prod x_i=1$. On failures
+$(d_i')^2+(f_i')^2\le4s'_i$ by positivity in the compressed coordinates.
+Hence
+\begin{align*}
+ Q_*&=\Ef(\mathbf d\cdot\mathbf f)-(\E\mathbf d)\cdot(\E\mathbf f)\\
+ &\le2a-\tfrac12\Ef\norm{\mathbf n}^2+\tfrac14\norm{\E\mathbf n}^2\\
+ &\le2a+\frac{\norm{\Es\mathbf n}^2}{2(1+m)}
+ \le2a+\frac{m(R_*+Q_*)}{1+m}.
+\end{align*}
+The penultimate step maximizes
+$-\norm v^2/[2(1-m)]+\norm{v+\Es\mathbf n}^2/4$ in $v=\Ef\mathbf n$
+after Cauchy--Schwarz, with $m=1$ immediate. Rearrangement gives
+\[
+ (1-2m)B+(3-2m)q_*+2mC\le2(1+m)a .
+\]
+For $m\le1/2$ the left side is at least
+$(5-6m)(q_*-C)+3C$ by $B+2C\ge2q_*$ from \eqref{eq:angles}.
+The right side is strictly below $4(1+m)(q_*-C)$ by
+\eqref{eq:deficit}, where $q_*>C$. This is impossible if $m\le1/10$.
+Thus $m>1/10$ and $Y\ge3m/2>1/8$.
+
+\subsection{Scaled moments}
+Return to the divided completion without the temporary density.
+Use the following positive parameters:
+\begin{align*}
+ t&=D_*/S,\quad w_i=t/y_i,\quad \sigma=YD_*/S^2,\quad K_0=\sigma/Y,\\
+ \ell_i&=D_* /(Y-y_i),\quad h_i=\ell_i/y_i,\quad
+ r_i=t/(Y-y_i),\quad \phi_{ik}=y_i/(Y-y_k)\quad(i\ne k).
+\end{align*}
+From now on put
+\begin{align*}
+ a_i&=a_i^*/D_*,\quad b_i^*=D_*\,\widetilde b_i,\quad
+ A=\sum a_i,\quad B=\sum\widetilde b_i,\quad
+ q=q_*/D_*,\quad c=C/D_*,\\
+ e&=2q-A-B-1-c>0,\qquad
+ H_k=-\Es(d'_if'_j\alpha_k)/D_*,\\
+ R_i&=\Es(1-x_i^2)/S,\qquad Q_k=-\Es(d'_if'_j)/S .
+\end{align*}
+The tilde distinguishes normalized deficits from the diagonal
+entries $b_i$. The required identities are
+\begin{align}
+ \sum_i H_i&=2q+c,\qquad R_i=1-w_i+t(H_i-B+\widetilde b_i-c),
+ \nonumber\\
+ Q_k&=w_k+t(q-\widetilde b_k),\qquad 2m=Y+D_*(q-A).
+ \label{eq:momentrelations}
+\end{align}
+Indeed $D_*H_i=\Es(u\alpha_i)+C
+=\Es(1-x_i^2)-B_j-B_k+C$ and $\sum_i u\alpha_i=2u-u^2$.
+The planar Gram has trace three and sum of squared eigenvalues at
+least $9/2$, so $\sum x_i^2\ge3/4$. Thus
+\begin{equation}\label{eq:momentbounds}
+ S\sum R_i\le9m/4,\quad SR_i\le m,\quad
+ t\widetilde b_i\le w_i,\quad 2D_* q\le m,\quad
+ (t q)^2\le c[\sigma+t^2(q-A)] .
+\end{equation}
+The last two use $u\le1/2$ and \eqref{eq:deficit}.
+
+Refine failures to real rank-one factors with columns
+$(g_1,g_2,h_1,h_2)$, writing $\rho=(h_1-g_1)/\sqrt2$, so
+$s'=\rho^2$, $d'=-\sqrt2\rho h_2$, $f'=\sqrt2\rho g_2$.
+Since $X_{12,i}=0$ at the input,
+$D_* H_k=\Ef[X'_{12,i} f'_j s'_k]$.
+Apply Cauchy--Schwarz between $h_{2,i}g_{2,j}\rho_k$ and
+$g_{1,i}\rho_j\rho_k$, and then between $g_{1,i}g_{2,j}\rho_k$
+and $h_{2,i}\rho_j\rho_k$. This yields
+\begin{equation}\label{eq:Hbounds}
+ H_k^2\le2a_k(\widetilde b_i+2),\qquad
+ H_k^2\le2\widetilde b_i(a_k+2/y_j).
+\end{equation}
+For example the first pair of second moments is $D_*a_k$ and
+$(1+2y_i)y_jy_k-B_i=D_*(\widetilde b_i+2)$.
+Summing the first estimates gives $(2q+c)^2\le2A(B+6)$.
+Since $2q+c=A+B+1+2c+e$, minimizing the ratio
+$(A+B+1+2c+e)^2/A$ gives $B+4c+2e\le4$.
+Expansion also yields $A^2-10A+(B+1)^2\le0$, so $A\le10$.
+Consequently
+\begin{equation}\label{eq:qbounds}
+           -9/2\le q-A\le5/4 .
+\end{equation}
+For the upper estimate use
+$\sqrt{A(B+6)/2}-A\le(B+6)/8$.
+
+\subsection{One-site projections}
+Let $L_i$ be evaluation on a unit minimum eigenvector of the
+input block $Q_i$, with $\mu_i=1-\lambda_i=L_i(E_i)$ and
+$\nu_i=\lambda_i/\ell_i$. The functional is one on every hit.
+Since the divided input $Q_i$ has diagonal $1+2y_i,1$ and
+$d_i=-Q_{12,i}$, we have
+$d_i^2=\lambda_i(2y_i+\lambda_i)$ with $0\le\lambda_i\le1$.
+Testing $\prod L_i$, $s_i L_j L_k$ and $s_i s_j L_k$ gives
+\begin{align}
+ m&\le\prod(1-\lambda_i),\quad
+ \widetilde b_k\ge h_k\nu_k,\quad A\ge\nu_k,\nonumber\\
+ a_i&\ge\phi_{ij}(1-\lambda_k/2)\nu_j+
+                 \phi_{ik}(1-\lambda_j/2)\nu_k .\label{eq:projections}
+\end{align}
+For the third inequality use $a_i^*\ge y_i\lambda_k$,
+$a_j^*\ge y_j\lambda_k$. Thus $\lambda_i\le\min(1-m,10\ell_i,4y_i)$,
+using $\widetilde b_i\le4$ as well. If all $\lambda_i\le\Lambda$
+then $1-m\ge(1-\Lambda)\sum_i\lambda_i$ by expansion.
+
+Similarly $SQ_k=\Ef[X'_{12,i} f'_j L_k]$. Cauchy--Schwarz with
+weight $L_k$ between $h_{2,i}\rho_j$ and $g_{1,i}g_{2,j}$, then
+between $h_{2,i}g_{2,j}$ and $g_{1,i}\rho_j$, gives
+\begin{align}
+ Q_k^2&\le2K_0(a_j-\phi_{jk}\nu_k)[(1+2y_i)(1-\lambda_k)-m],
+ \nonumber\\
+ Q_k^2&\le2K_0(1-\lambda_k-m)
+        [a_j+2/y_k-(1+2y_i)\phi_{jk}\nu_k].\label{eq:Qbounds}
+\end{align}
+
+\subsection{Covariance with retained off-diagonal data}
+Weight the divided terminal measure by $Q'_{22,i}P'_{22,j} L_k$,
+giving mass $\mu_k$. Use variables
+$D'=d_i'/Q'_{22,i}$ and $F'=f_j'/P'_{22,j}$. Zero denominators
+annihilate the respective numerators. Their weighted first moments
+and product moment are $\mu_kd_i,\mu_k f_j,\mu_k d_i f_j$ by
+completeness. On failures their weighted second moments are at most
+$2(\mu_k y_i-A_i)$ and $2(\mu_k y_j-A_j)$ by positivity.
+Put $v=\Es(d'_i-f'_j)$ and $U=Q_k-t(a_i+a_j-\nu_k)$.
+Bounding the weighted second moment of $D'-F'$ on failures from
+below by the square of its first moment divided by failure mass gives
+\[
+ S U\le-\mu_k d_i f_j-
+       \frac{[\mu_k(d_i-f_j)-v]^2}{2(\mu_k-m)}
+       \le d_i v-\tfrac{m+\mu_k}{2}d_i^2 .
+\]
+The last step maximizes over $f_j$. At $\mu_k=m$ use
+$\mu_k(d_i-f_j)=v$ directly. Furthermore
+$v^2\le mS(R_i+R_j+2Q_k)$ and $f_j^2\le2y_j$.
+With $G_i=d_i^2/S=r_i(2y_i+\lambda_i)\nu_i$ we obtain, for
+$0<\theta\le1$,
+\begin{align}
+ 2\theta U&\le\theta^2(R_i+R_j+2Q_k)
+          +[m(1-\theta)-\theta(1-\lambda_k)]G_i,\nonumber\\
+ U&\le\sqrt{2(2+\lambda_i/y_i)w_k r_i\nu_i} .\label{eq:covbound}
+\end{align}
+For the first use $2\theta d_iv\le m d_i^2+\theta^2 v^2/m$,
+and for the second use $SU\le-\mu_k d_i f_j\le |d_if_j|$.
+The combination in parentheses also equals
+$1+3w_k+t(4q-c-H_k-B-3\widetilde b_k)$ by \eqref{eq:momentrelations}.

@@ -11,11 +11,12 @@ laboratories need not compute it.
 Use the fixed candidate $p$ and $b=b_*=p/(1-2p)$ in this section.
 For one matching write
 \[
- t_i=\rho_i^2,\quad F_i=\Re(r_i^\top z_i)-bt_i,\quad
+ t_i=\rho_i^2,\quad F_i=\Re(r_i^\top z_i)-g_0(t_i),\quad
  R_i(z)=\norm{z}_{i}^2-\Re(z^\top z),\qquad R_i^\circ=R_i(z_i)
 \]
 where in $\norm{z}_{i}^2$ the subscript $i$ denotes the edge metric
-on the argument $z$. The quadratic form $R_i(\cdot)$
+on the argument $z$, and $g_0$ is given in \eqref{eq:predictor}.
+The quadratic form $R_i(\cdot)$
 is distinct from the residual projection of Section~\ref{sec:ends}.
 All scalars are invariant under the allowed frame changes, and
 $R_i(z_i-br_i)=R_i^\circ$ in a real frame.

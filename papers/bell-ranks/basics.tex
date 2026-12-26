@@ -1,0 +1,99 @@
+\section{Exact outputs and conditional coordinates}\label{sec:basics}
+We collect the identities needed for both arguments. Related
+formulations are in \cite[Lemma~2.1]{restr} and
+\cite[Lemma~2.1 and Secs.~4--5]{seven}.
+
+\subsection{The two-row equation}
+At termination we can refine local environments in orthonormal bases.
+An exact pure target persists at every nonzero refinement. Thus only
+product maps with two output rows per site need be considered. Denote the
+four final links temporarily by $M_f,N_f,R_f,S_f$. In corrected bases a
+success of weight $h>0$ obeys
+\[
+  (M_f)_{ab}(N_f)_{cd}+(R_f)_{ad}(S_f)_{cb}
+      =\zeta\,\delta_{ac}\delta_{bd},\qquad |\zeta|^2=2h.
+\]
+The right side has rank four across $AB:CD$ and $AD:CB$. On each
+cut one summand has rank at most one, forcing the two links of the
+other summand to have rank two. All eight local blocks are therefore
+invertible. With $\epsilon=\Jm$, contract $a,b$ with $x$ and
+$\epsilon M_f^\top x$. This makes $R_f^\top x$ proportional to
+$\epsilon M_f^\top x$ for every nonzero $x$, whence
+$R_f=z M_f\epsilon$ for a nonzero scalar $z$. Contracting $a,d$ with
+$x,M_f^\top x$ gives $N_f M_f^\top=\zeta I$. Substitution gives
+$S_f=z^{-1}N_f\epsilon$. In particular
+\begin{equation}\label{eq:ring}
+ R_f N_f^{-1} S_f M_f^{-1}=-I,\qquad
+                  4h=2|\det M_f\det N_f|.
+\end{equation}
+Both identities survive local unitary basis changes. In the first
+identity later invertible filters on the two-dimensional support of
+any site cancel or act by conjugation. Their determinant moduli must
+still be included in the second identity.
+
+\subsection{Coordinates at the stop}
+If any required flag block has deficient rank there is no positive
+answer. Flatness gives $|X|\le \rnm{R}\rnm{N}\rnm{M}\rnm{S}\le H$
+by Cauchy--Schwarz and the two operator norms. Assume hereafter that
+every block has column rank two. Divide $R,N$ by their respective
+positive singular values and multiply $S,M$, respectively, by the
+same factors. Both matching tensors, $H,X$ and the success equations
+are unchanged. Choose independent orthonormal bases at $A,C$ and write
+\begin{equation}\label{eq:form}
+ M=\binom W L,\quad -S=\binom Y Z,\quad
+ R=\binom I0 K_0,\quad N=\binom I0 J_0,\qquad
+ K_0K_0^\dagger=J_0J_0^\dagger=I.
+\end{equation}
+Here $W,Y$ are square of order two and $L,Z$ are rows of length two.
+If necessary add a zero row. Thus for
+\[
+ G=L^\dagger L+Z^\dagger Z+
+        (J_0^\dagger Y+K_0^\dagger W)^\dagger(J_0^\dagger Y+K_0^\dagger W)
+\]
+we have
+\begin{equation}\label{eq:trace}
+                 \tfrac12\sqrt{\det G}\le\tfrac14\Tr G=H-X .
+\end{equation}
+
+Write $A',C',D'$ for the subsequent maps to two rows and $B'$ for
+the later filter at $B$. A successful leaf necessarily has
+\[
+ A'=P_A[I,a],\quad C'=P_C[I,c],\quad
+ J=J_0 D'^\top,\quad K=K_0 D'^\top,\quad Q=KJ^{-1},
+\]
+where $a,c$ are columns of length two and $P_A,P_C,J,K$ are
+invertible. Invertibility follows from the full final link ranks.
+In this notation \eqref{eq:ring} becomes
+\begin{equation}\label{eq:leaf}
+ F=Y+cZ,\qquad W+aL=QF,\qquad
+ 8h=|\det P_A\det P_C\det B'\det J|\,|4\det Q\det F|.
+\end{equation}
+For example the final links are $P_A(W+aL)B'^\top,P_CJ,P_AK$
+and $-P_C F B'^\top$. Substituting the row identity into the tensor
+in \eqref{eq:state} factors the output into two pairs with matrices
+\begin{equation}\label{eq:pair}
+           P_A Q\epsilon P_C^\top,\qquad B'F^\top\epsilon J ,
+\end{equation}
+up to an overall sign and the common amplitude factor $1/\sqrt8$.
+This is the determinant identity
+$xy^\top-yx^\top=(x^\top\epsilon y)\epsilon$. Both matrices
+in \eqref{eq:pair} are proportional to unitaries at success.
+
+\subsection{Reference law}
+All completeness statements below include rejected outcomes. One can
+work directly with physical scales. Equivalently, send in the maximally
+mixed product state and at each outcome renormalize the effect on the
+original local input of dimension $d$ to trace $d$. Each site effect
+is then a bounded matrix martingale, and a quantity linear over the
+reals in each site effect separately is a martingale because only
+one site acts at a time. The same identities for a complete SEP
+instrument follow by product-effect completeness. A sum of physical
+weights relative to a history equals the conditional expectation of
+the same weights in the reference normalization. All statements about
+continuous outcomes use integrals and hold almost surely. In particular
+norm identities on one fixed input vector persist on refinements,
+and if all mass of this vector is spent at successes, the same is true
+conditionally. The crossed matrix elements with any other vector are
+then recovered by summing over the successes, by Cauchy--Schwarz on
+the discarded part. This applies to product mixed inputs at some
+sites by purification or by averaging over a basis.

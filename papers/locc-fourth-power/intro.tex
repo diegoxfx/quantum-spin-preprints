@@ -1,0 +1,118 @@
+\begin{abstract}
+We give explicit channels and finite-outcome measurements that local
+operations and classical communication can approximate arbitrarily well
+but cannot implement, even as a limit obtained by continuing one tree.
+Examples include a channel with one input and one output qubit at each
+site, a seven-outcome measurement on two qubits and a three-outcome
+measurement on two qutrits. For each family we determine a boundary
+given in part by a squared logarithm. At every point of its nonlinear
+part the optimal error with $n$ turns is of order $n^{-4}$. Achieving
+error $\eps$ requires a positive probability of using at least
+$c\eps^{-1/4}$ turns on the maximally mixed input. The proof compares
+two bounded martingales using a separately concave function and a
+localized test. A finite protocol matches the bound by correcting
+amplitudes while keeping the diagonal entries fixed. Alternating
+the order of the two elementary operations halves the leading
+message count in this construction.
+\end{abstract}
+
+\section{What can a longer conversation achieve?}
+Two laboratories may operate locally on their quantum systems and exchange
+classical messages. They have no shared entanglement at the start. For a
+fixed task, there are two ways in which one might hope to obtain a limit.
+One can fix a protocol and continue it for longer, or design a different
+protocol for each tolerance. We give small systems on which these
+possibilities have different answers, and compute how the best error in
+the second setting depends on the number of turns.
+
+Here a measurement means a positive operator valued measure (POVM).
+Only the classical answer matters. A channel delivers the quantum
+outputs without a record of the local choices. These distinctions
+matter because discarding information can make an instrument easier
+to implement. In particular, a result about an instrument need not
+survive either operation.
+
+For local operations and classical communication (LOCC), a turn
+consists of an instrument at one laboratory with a publicly announced
+outcome. The speaker is chosen from the past record. Local memory,
+local channels, classical processing and shared randomness are free.
+A final readout that needs to be announced counts as a turn. The
+lower bounds allow arbitrary local ancillary systems and classical
+alphabets. The constructions have finite alphabets.
+Let $\Lf$ denote bounded-depth protocols and $\Lc$ their norm closure.
+We use $\Ld$ for the linked definition of LOCC of
+Chitambar et al.\ \cite[Sec.~2.2]{locc}. Starting with a finite protocol,
+each new instrument is obtained by one further conditional local step and
+possible coarse graining. At each stage a coarse graining for comparison
+with the target is allowed. These comparison instruments must converge
+to the target. Thus $\Lf\subseteq\Ld\subseteq\Lc$. In particular, a
+protocol that announces its answer in finite time almost surely on every
+input is covered, by retaining the fine history and truncating.
+
+\begin{theorem}\label{th:first}
+For each of the following signatures there are explicit examples in
+$\Lc\setminus\Ld$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Local inputs & Delivered output & Definition\\
+\midrule
+Two qubits & One of seven answers & \eqref{eq:seven}\\
+Two qubits & One qubit at each site & \eqref{eq:channel}\\
+Two qutrits & One of three answers & \eqref{eq:three}\\
+Two qutrits & One qubit at each site & \eqref{eq:smallchannel}\\
+\bottomrule
+\end{tabular}
+\end{center}
+One may take $u=1/2,\ v=1-\et^{-1},\ y=1$ in all four definitions,
+with $\gamma_2=(1-\et^{-2})/2$ in the first. For each example,
+the infimum error $d_n$ of protocols of depth at most $n$ satisfies
+\begin{equation}\label{eq:order}
+                         d_n=\Theta(n^{-4}).
+\end{equation}
+There are $c,c'>0$ such that any almost surely terminating protocol
+with sufficiently small error $\eps>0$ and duration $N$ satisfies
+\begin{equation}\label{eq:tail}
+                \Prob_{\mathrm{mix}}(N\ge c\eps^{-1/4})\ge c'.
+\end{equation}
+Here the input is maximally mixed. Both the optimal expected duration
+on that input and the optimal worst-case depth have order
+$\eps^{-1/4}$.
+\end{theorem}
+
+Use the largest operator norm of the errors in the effects, or the
+operator norm of the error of the unnormalized Choi matrix. Any other
+fixed norm on the same space, including diamond norm for the channels,
+gives the same orders. These are two-sided bounds up to constants. We
+do not determine an asymptotic leading coefficient.
+
+\paragraph{Context.}
+Chitambar et al.\ exhibit a two-qubit instrument outside LOCC in its
+closure \cite[Sec.~4]{locc}. Cohen studies the limits for channels and
+measurements, gives an example with infinitely many answers and asks
+about finite measurements and channels \cite[pp.~19, 21--22]{cohen}.
+Our finite POVMs disprove the closedness conjecture on p.~22 for
+measurement statistics, one of the two settings discussed on p.~19.
+They allow grouping of product effects. We do not settle the version
+requiring one Kraus operator per answer, a distinction made on
+pp.~4--5 of that paper. Our channels give nonclosedness without a
+classical output. We make no claim about priority. For fixed signatures, DFR gives uniform upper bounds on
+the number of turns for approximation \cite[Theorem~1]{rounds}.
+A related use of local reference states in exact implementation appears
+in \cite{dfr}. Our matching bounds are for particular targets. The
+arguments below do not use any of these results as premises.
+
+The companion examples \cite{steps,nine} have unbounded finite
+depths as their parameters vary. Here we fix one target on a
+nonlinear boundary and determine its approximation error as the
+allowed depth grows.
+
+\paragraph{How the rate arises.}
+The same three coordinates at each laboratory are available from four
+different experiments. The price of a measurement step is a Jensen
+gap in these coordinates. A second test implies that the total gap
+over $n$ steps must be at least of order $n^{-2}$ to reach the required
+outcomes. The operator error controls that gap only through its square
+root. The upper bound explains why the square root is essential.
+One can retune a protocol so the mismatch of order $n^{-2}$ affects
+the output only through a quadratic loss of coherence.

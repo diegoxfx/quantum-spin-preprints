@@ -1,0 +1,140 @@
+\section{The global extension of the price}\label{app:potential}
+Here we prove Lemma~\ref{lem:extension}. A formula with at most linear
+growth in $l$ is useful because a small error in a physical effect need
+not be small relative to its third coordinate. Put
+\[
+           H_K(p,l,q)=K^2 J(p/K^2,l/K,q/K^2).
+\]
+We describe $J$ on the open orthant, using the variables $p,l,q$ for
+its own arguments. Set $c=\min(l,1)$, $\alpha=\log(1/c)$,
+$U=c\alpha$, $L=c(1+\alpha)$ and $g=g_1$.
+
+\subsection{Eight pieces}
+For $p\le P_*$ put $J=pA-g(l)$ with $P_*,A$ given by the first table.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & Range & Parameter & $P_*$ & $A$\\
+\midrule
+X1& $q\le U$ & $s\et^s=q/c^2$ & $c^2\et^s$ & $1-(1+s/2)\et^{-s}$\\
+X2& $U\le q\le L$ & & $c$ & $1-L+q/2$\\
+X3& $q\ge L$ & & $q/(1+\alpha)$ & $1-L^2/(2q)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $p>P_*$ write $b=(q-p)/l$. If $p\le1$, put $t=\log(1/p)$ and
+use Y1, Y2, Y3, Y4 on the successive intervals in $b$ cut by
+$-\sqrt p,\ t-1,\ t$. These are ordered since
+$t\ge1-\et^{-t/2}$. If $p\ge1$, use Y1, Y5, Y4 with cuts $-p,0$.
+The entries coincide at shared endpoints.
+\begin{center}
+\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Parameter & $J$\\
+\midrule
+Y1& & $q-pl^2/[2(p-q)]$\\
+Y2& $b=(s-1)\sqrt p\,\et^{s/2},\quad 0\le s\le t$
+   & $p-(3+s)\sqrt p\,l\et^{-s/2}/2$\\
+Y3& & $p+p(q-p)/2-pl(1+t)$\\
+Y4& $b=f/z,\ f=-\log(pz)\ge0,\ z>0$
+   & $p+pz^2(q-p)/2-lpz(1+f)$\\
+Y5& & $q-l+(1-q/p)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The implicit parameters are unique by strict increase of
+$(s-1)\et^{s/2}$ and $f\et^f$ for nonnegative arguments.
+
+For $l<1$, $P_*$ increases from $l^2$ to $l$ on X1, stays at $l$
+on X2 and increases from $l$ on X3. For $p\ge l$ the Y region ends
+by $q=p(1+\alpha)$, with a possible plateau at $p=l$.
+Thus on Y4, $l\le pz$ by monotonicity of $f/z$ in $z$.
+If $l^2<p<l$, Y ends at $q=p\log(p/l^2)$. The last $b$ is
+$(\log(p/l^2)-1)p/l$, decreasing with $l$ from $t-1$ to $-\sqrt p$
+as $l$ runs between $p$ and $\sqrt p$. Only Y1 and Y2 occur there.
+On Y2 we have $w=l\et^{s/2}/\sqrt p\le1$ by $s\le t$ when $l\le p$
+and by $s\le\log(p/l^2)$ otherwise. On Y3 we have $l\le p$.
+For $l\ge1$, $P_*=\max(1,q)$ and only Y5 is needed beyond it.
+
+On any fixed compact set from Lemma~\ref{lem:extension}, before
+rescaling the arguments, $l/K<1$ and $q/K^2<U$ for large enough $K$.
+In X1 the equation for $s$ is invariant under the rescaling, and the
+cut $p=P_*$ is precisely $F=0$. The cut separating Y1 from Y2 is
+$q=p-l\sqrt p$ in the original variables. In the remaining region
+$p/K^2<l/K$ for large $K$, so Y2 is the only other piece. This
+gives the two asserted formulas.
+
+\subsection{Block concavity}
+On the X pieces $J$ is affine in $p$. The second-block calculation
+for X1 is given at the start of the proof of Lemma~\ref{lem:test}
+with $j=p/P_*\le1$. On X2 for $l<1$ the only nonzero entry is
+$J_{ll}=p/l-1\le0$. On X3 for $l<1$ we have $-J_{qq}=pL^2/q^3>0$
+and the Schur complement in the negative Hessian is
+$1-pL/(ql)\ge0$. For $l>1$, $g$ is affine and $A$ depends concavely
+only on $q$ on each piece.
+
+On Y1 the second block is concave by the perspective of a square,
+and $J_{pp}=-ql^2/(p-q)^3$. On Y2 the formulas in the proof of
+Lemma~\ref{lem:test} apply throughout. In particular the fixed-$s$
+direction is null for the full second-block Hessian, as its gradient
+in the table below is constant on the ray. On Y3 and Y5 the second
+block is affine, with $J_{pp}$ respectively $-1+l/p$ and $-q/p^3$.
+The formula on Y4 is stationary in $z$ with second derivative
+$pl(1+f)/z>0$. At fixed $z$ it is affine in $l,q$, so after
+elimination the second-block Hessian is negative semidefinite by a
+Schur complement. Also
+\[
+        J_{pp}=-z^2+lz/p-\frac{z(l-pz)^2}{pl(1+f)}\le0 .
+\]
+
+For clarity the first derivatives on the Y pieces are
+\begin{center}
+\small\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{@{}llll@{}}
+\toprule
+  & $J_p$ & $J_l$ & $J_q$\\
+\midrule
+Y1 & $ql^2/[2(p-q)^2]$ & $-pl/(p-q)$ & $1-pl^2/[2(p-q)^2]$\\
+Y2 & $1-\et^{-s}[1+(1+s)w]/2$ &
+     $-(1+s)\sqrt p\,\et^{-s/2}$ & $\et^{-s}/2$\\
+Y3 & $1+(q-2p)/2-lt$ & $-p(1+t)$ & $p/2$\\
+Y4 & $1+z^2(q-2p)/2-lzf$ & $-pz(1+f)$ & $pz^2/2$\\
+Y5 & $q/(2p^2)$ & $-1$ & $1-1/(2p)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values and gradients agree on the successive joins of Y1 to Y2 at
+$s=0$, Y2 to Y3 at $s=t$, Y3 to Y4 at $z=1$, Y1 to Y5 at $b=-p$,
+and Y3 to Y5 at $p=1$. The X joins use $s=\alpha$ at $q=U$ and
+$q=L$ between X2 and X3, with $L'=\alpha$ for $l<1$ and zero for
+$l\ge1$. At $P_*$ for $l<1$, X1 meets Y2 at $w=1$, X2 meets Y3
+at $p=l$, and X3 meets Y4 at $pz=l$. Substitution gives the same
+values and the gradient $(A,pA_l-g',pA_q)$. For $l\ge1$, X2 and Y5
+meet at $p=1,q<1$ with common gradient.
+
+The possible jump occurs at $p=q>1$ between Y4 and Y5 for $l<1$,
+or X3 and Y5 for $l\ge1$. The common value is $p-l$.
+From $q>p$ the derivatives in $p,q$ are $1-1/(2p),1/(2p)$, while
+from $q<p$ they are interchanged. The $l$ derivatives agree. Thus
+the derivative drops on crossing in either block. This proves
+concavity along segments. Indeed on a compact interior segment, after
+splitting at $p=1,l=1$, the cuts come from finitely many real
+analytic equalities extending across the relevant subintervals,
+so only finitely many crossings need be considered. On an interval
+lying in a join one can use either formula by continuity.
+
+\subsection{Bounds and extension to zero}
+As $p$ increases to infinity the limit is $q-g(l)$ from Y1 or Y5.
+As $q$ increases to infinity it is $p-g(l)$ from X3. By concavity
+$J$ is nondecreasing in both $p$ and $q$. These limits give the upper
+bound in \eqref{eq:extension} for $K=1$, and the value at $p=0$
+gives the lower bound $-g(l)$. As $l$ decreases to zero the limit
+is $\min(p,q)$. For $q<p$ use Y1. For $q\ge p$ use the pieces with
+$b\ge0$, noting on Y4 that $pz\le1$, $pz(1+f)\le1$ and
+$z(q-p)=lf$. As $l$ tends to infinity the slope is $-1$ from X or
+Y5. Concavity in $l$ now gives $J\ge\min(p,q)-l$. The bounds give
+joint continuity to the faces. The rescaling proves all claims of
+Lemma~\ref{lem:extension}.

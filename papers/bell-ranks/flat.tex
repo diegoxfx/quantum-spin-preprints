@@ -1,0 +1,139 @@
+\section{Four flat links without a fixed support}\label{sec:flat}
+
+We prove \eqref{eq:main} when all four links are flat and each local
+rank is at most three. The continuation may alternate the four sites
+arbitrarily. In this section and Section~\ref{sec:flat-strict} all
+flatness and rank conditions refer to the given history.
+
+\subsection{Frames and orientations}
+
+Use the singular value decomposition of each link to take its two
+flag blocks isometric, with the conjugate basis on the second end of
+the link. Each flag block occurs in just one link. Thus, after pulling
+out the two positive matching amplitudes
+\[
+ \lambda=\rnm{M}\rnm{N},\qquad \mu=\rnm{R}\rnm{S},\qquad
+ \rho=\lambda/\mu,
+\]
+we have preserved the two tensors on which the continuation acts.
+The ranges of the two blocks at each site are unchanged by this choice
+since every block has column rank two. Write $F_i,G_i$ for the new
+flag-zero and flag-one isometries. The planes intersect in at least
+one dimension. Use the cyclic order $A,D,C,B$ and set
+\[
+ X_i=\begin{cases}
+          F_i^\dagger G_i & i=A,C,\\
+          (F_i^\dagger G_i)^\top & i=D,B .
+       \end{cases}
+ \qquad
+ X_i=U_iD_iV_i^\dagger,\quad D_i=\diag(1,t_i),\quad
+ R_i=V_i^\dagger U_{i+1}.
+\]
+Here $0\le t_i\le1$ and $R_i$ denotes a unitary between consecutive
+frames. The physical column bases of the two blocks are $U_i,V_i$
+at $A,C$ and $\bar V_i,\bar U_i$ at $D,B$. In these bases the blocks
+take the form
+\[
+               [e_0,e_1\mid e_0,t_i e_1+\eta_i e_2],
+       \qquad \eta_i=\sqrt{1-t_i^2},
+\]
+with orthonormal local vectors, padding by a zero row if necessary.
+In particular $t_i<1$ exactly at rank three. Set
+\[
+ Q=\prod_i(D_iR_i),\qquad u=\Tr Q=x+iy,\qquad
+ d=\det Q=a+ib,\qquad p=|d|=\prod_i t_i .
+\]
+Contraction in the original link frames gives
+$\Real\Tr(X_A X_D X_C X_B)=x$, so \eqref{eq:account} becomes
+\begin{equation}\label{eq:flat-HX}
+ H=\tfrac12(\lambda^2+\mu^2),\qquad X=\lambda\mu x/2.
+\end{equation}
+
+\subsection{A four-site minor form}
+
+Take the three minors of the subsequent two-row map in basis
+$e_0,e_1,e_2$, in signed column order $01,02,21$, and call the
+resulting vector $w_i=(w_{i0},w_{i1},w_{i2})^\top$. Use the matrix
+\[
+ T_i=\begin{pmatrix}w_{i0}&\eta_i w_{i2}\\
+                     0&t_iw_{i0}+\eta_i w_{i1}\end{pmatrix}
+\]
+at $A,C$ and its transpose at $D,B$. At a nonzero exact success,
+$w_{i0}\ne0$ and Cramer's rule gives the oriented quotient of the
+updated blocks in their local bases as $T_i/w_{i0}$. Returning to
+the original link frames gives $U_i(T_i/w_{i0})V_i^\dagger$.
+Consequently the first identity of \eqref{eq:ring} reads
+\[
+       \prod_i(T_iR_i)=-\rho e I,\qquad
+       e=\prod_i w_{i0} .
+\]
+This holds in any cyclic order, since the factors are invertible at
+success. Define the multilinear form
+\[
+      g=\Big(\prod_i\det R_i\Big)
+              \prod_i(t_iw_{i0}+\eta_i w_{i1}).
+\]
+Taking the determinant of the preceding product and applying the
+second identity of \eqref{eq:ring}, we obtain
+\begin{equation}\label{eq:flat-payment}
+               g=\rho^2e,\qquad 4h=2\lambda^2|e|.
+\end{equation}
+
+Let $f_0=\Tr\prod_i(T_iR_i)$, and let $f_i^{\rm off}$ denote the
+trace obtained by keeping only the off-diagonal entry of $T_i$,
+leaving every other factor unchanged. Each $f_i^{\rm off}$ vanishes
+on every success. Indeed, start the cyclic product at $i$ and cancel
+the original $T_i$. The trace of its strictly triangular part times
+its triangular inverse is zero. Hence
+\[
+                    f=f_0-\tfrac12\sum_i f_i^{\rm off}
+\]
+takes the value $-2\rho e$ there. A coefficient indexed by a word
+with $n$ occurrences of the letter $2$ is multiplied by $1-n/2$
+relative to $f_0$.
+
+Use the Hermitian coefficient inner product linear in its second
+argument. Direct contraction yields
+\begin{equation}\label{eq:flat-products}
+ \|e\|=\|g\|=1,\qquad \langle e,g\rangle=d,\qquad
+ \langle e,f\rangle=u,\qquad \langle g,f\rangle=\bar u .
+\end{equation}
+In the last contraction one replaces $D_i$ by $\diag(t_i,1)$
+and includes the phase $\prod_i\overline{\det R_i}$. The identity
+$\epsilon\bar R_i\epsilon^\dagger=\overline{\det R_i}R_i$,
+where $\epsilon=\Jm$, gives the result. No removed off-diagonal
+term contributes to these inner products.
+
+For real $s$ let
+\[
+ A_s=(1+is)\rho e+(1-is)\rho^{-1}g-f,\qquad T=\rho+\rho^{-1}.
+\]
+At a success $A_s=4\rho e$, so Lemma~\ref{lem:area} gives
+$4\sum h\le\lambda\mu\|A_s\|/2$. For $p<1$, minimizing the quadratic
+in $s$ from \eqref{eq:flat-products} gives
+\[
+ \min_s\|A_s\|^2=T^2-2+2a-2Tx+\|f\|^2-
+                    \frac{(Ty-2b)^2}{T^2-2-2a}.
+\]
+Using $a^2+b^2=p^2$, we have
+\begin{align*}
+ 2(p-a)-y^2+\frac{(Ty-2b)^2}{T^2-2-2a}
+ &=\frac{2(1+a)}{T^2-2-2a}
+           \left(y-\frac{Tb}{1+a}\right)^2
+       +\frac{2(p-a)(1-p)}{1+a}\ge0 .
+\end{align*}
+Thus $\min_s\|A_s\|^2\le(T-x)^2$, with strict inequality if the
+next bound is strict, provided
+\begin{equation}\label{eq:flat-variance}
+                   \|f\|^2-|u|^2\le2(1-p).
+\end{equation}
+Since $T\ge2$ and $x\le2$, this proves the required comparison
+with \eqref{eq:flat-HX} once \eqref{eq:flat-variance} is established.
+For $p=1$ all four support quotients are fixed and unitary.
+Success requires $\lambda=\mu$ and $Q=-I$. In that case the
+squared norm of the input at the history is $H+X/2=\lambda^2/2$,
+so $H-X$ already equals four times the entire available mass.
+
+\input{flat_chain}
+\input{flat_strict}
+\input{flat_alternating}

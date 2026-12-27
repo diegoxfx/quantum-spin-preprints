@@ -1,0 +1,124 @@
+\section{The real reference required by an improving separable instrument}\label{sec:channels}
+One copy of the prepared state \(\Theta_c\), with \(0<m-m_0=\delta\) sufficiently small. The system to be converted and both target Bell pairs are real in the fixed bases. Use the unassisted success form and definitions in Section~\ref{sec:localization}.
+
+\textbf{Conclusion.} Consider complete separable instruments on this input achieving any success probability strictly above \(1/4\) with exact corrected output. For a real simulation of such an instrument, suppose the program consists of one auxiliary rebit per laboratory and is positive under every partial transpose. Require simulation as a channel on all inputs including arbitrary reference systems, equivalently on the normalized Choi input below, with the program returned unchanged and uncorrelated, including on failures. Then the only possible program states are the eight mixed sign sectors of Wootters. Each works for any globally real instrument in this class, and every achievable probability can be obtained with such an instrument by averaging with its conjugate. There is also a stability bound for imperfect channel simulation. The assumptions on the return of the program are essential to the argument.
+
+Use a flag distinguishing success and failure, tensoring a fixed real product output on failures when needed. Group each laboratory's input and output Choi factors. Transpose all factors belonging to the laboratories in a subset \(S\) in the specified bases, denoting the map by \(\Gamma_S\). Outcome flags are diagonal in a classical basis and hence unaffected. A product of real matrices here means real local matrices at all laboratories in the chosen input and output bases, including the auxiliary systems. The simulator is required to have a complete separable Kraus realization by such products. Throughout, a rebit is a two-dimensional system with this real structure. We use ordinary complex extensions of real matrices to analyze them.
+
+\subsection{Every proper partial transpose changes the successful operation}
+
+Let \(J\) be the Choi state of the full flagged instrument. It is obtained from a product of normalized maximally entangled vectors between each input and a reference retained at that site. Let
+\[
+ D_{\rm bad}=|\Theta_c\rangle\langle\Theta_c|^t\otimes
+ (I-|\mathrm{target}\rangle\langle\mathrm{target}|)\otimes
+ |\mathrm{success}\rangle\langle\mathrm{success}|.
+\]
+Use the natural permutation of factors. Then \(\operatorname{tr}(D_{\rm bad}J)=0\). For every nonempty proper \(S\), the matrix \(J^{\Gamma_S}\) is a state because the Choi decomposition is separable across laboratories. It is obtained by conjugating just those local Kraus matrices with indices in \(S\). We prove
+\[
+ b_J:=\min_{\varnothing\ne S\subsetneq\{A,B,C,D\}}
+       \operatorname{tr}(D_{\rm bad}J^{\Gamma_S})\ \ge\ c_1 w>0,
+ \tag{1}
+\]
+with \(w\) as in (2) of Section~\ref{sec:localization} and a uniform positive constant. In particular \(b_J\ge c_2(p-1/4)/\delta\).
+
+Take a normalized success from either contact ball of Section~\ref{sec:localization}, before partial conjugation. Local output unitaries in the leaf representation can be omitted for testing whether the result is locally equivalent to the target. Write a subscript on a parameter for its value after conjugating or leaving it alone at the indicated laboratory. Use the leaf description in Section~\ref{sec:leaves}. Thus \(AM=U_A,\ CY=U_C,\ B=H_B\), and the two matrices \(A R_0D^t,\ C S_0D^t\) after this operation are
+\[
+ U_A L_A H_D^t,\qquad U_C L_C H_D^t ,
+\]
+where
+\[
+ \begin{aligned}
+ L_A&=I+\big[(\rho_A-1)h+(b_D-\rho_A b_A)f\big] h^t,&
+          \rho_A&=a_D/a_A,\\
+ L_C&=I+\big[(\rho_C-1)z+(e_D-\rho_C e_C)g\big] z^t,&
+          \rho_C&=(d_0)_D/(d_0)_C .
+ \end{aligned}
+\]
+The ratios have unit modulus even when the free moduli are unbounded. Both matrices are invertible since their determinants are \(\rho_A,\rho_C\). The output is nonzero, as on the \(AB|CD\) flattening the two terms have ranks one and four. The alternating identity in Section~\ref{sec:leaves} requires \(L_A=L_C\) for an output consisting of the two prescribed maximally entangled pairs up to local unitaries. To see this directly, invert \(U_A,H_B,U_C\) on the first three output sites. The resulting tensor is proportional to
+\[
+ \delta_{ij}(L_C H_D^t)_{kl}-(L_A H_D^t)_{il}\delta_{kj}.
+\]
+If this factors as \(P_{ik}Q_{jl}\) with both matrices invertible, setting \(i=k\ne j\) gives \(P_{ii}=0\). Taking \(i=j=k\) then gives the required equality.
+
+As \(h,z\) are independent, the two updates with right rows \(h^t,z^t\) must both vanish. Thus \(\rho_A=\rho_C=1,\ b_D=b_A,\ e_D=e_C\). Both shears have nonzero imaginary part in these balls. The three conjugation choices at \(A,C,D\) must therefore coincide. For a nonempty proper subset the choice at \(B\) differs. The second pair would then have coefficient matrix proportional to \(H_B\varepsilon H_D^t\), with \(\varepsilon\) the two-dimensional alternating matrix. Maximal entanglement requires \(H_B^\dagger H_B=H_D^\dagger H_D\) by the adjugate identity and the determinant normalization. This is impossible since the label metric has nonreal off-diagonal.
+
+The same argument holds on the closed balls after shrinking them and taking \(m\) in a small closed interval about \(m_0\). The output vector depends on the free parameters only through the unit ratios displayed above. For the three agreeing choices those ratios are fixed to one. The positive square roots of \(G,N\), the unitary factors and the allowed ratios range over compact sets. Hence the squared component orthogonal to the target has a uniform positive lower bound for normalized leaves in the balls. The normalized Choi calculation divides the output probability by the input dimension 72, and the removed squared scales of these leaves sum to \(w/2\). All other terms are nonnegative. This proves (1).
+
+\subsection{Orthogonality of the partially transposed programs}
+
+Let the shared program have real density matrix \(\sigma\), positive under all partial transposes. At first its local dimensions can be arbitrary. Feed the real simulator the product of local maximally entangled inputs defining the Choi state and retain the references. This is a channel \(\mathcal T\) from the program register to the flagged Choi output together with the returned register. For each real local matrix \(R\), \((R X R^t)^t=R X^t R^t\). Consequently \(\mathcal T(\sigma^{\Gamma_S})=\mathcal T(\sigma)^{\Gamma_S}\) where the transpose on the right includes the references, outputs and program systems of those laboratories. Trace-outs and classical outcome sums preserve this identity. Exact simulation with an uncorrelated return on all inputs gives
+\[
+ \mathcal T(\sigma)=J\otimes\sigma,\qquad
+ \mathcal T(\sigma^{\Gamma_S})=J^{\Gamma_S}\otimes\sigma^{\Gamma_S}.
+\]
+One can therefore draw arbitrarily many independent samples from either Choi state by repeating the channel on its returned register. Testing \(D_{\rm bad}\) on each sample gives, after \(k\) samples, probability zero of ever seeing that outcome in the first case and at least \(1-(1-b_J)^k\) in the second. These are mathematical distinguishing tests and need not themselves be locally implementable. Trace distance cannot increase under this procedure. Letting \(k\) tend to infinity proves
+\[
+ t_S:=\operatorname{tr}(\sigma\,\sigma^{\Gamma_S})=0
+ \quad (\varnothing\ne S\ne\{A,B,C,D\}).                         \tag{2}
+\]
+For example, \(D(\rho,\tau)=\|\rho-\tau\|_1/2\le\sqrt{1-\operatorname{tr}(\rho\tau)}\) follows by the two-dimensional pure-state calculation, convexity and Jensen on pure decompositions. Thus trace distance one implies orthogonal supports.
+
+In particular no laboratory can have a one-dimensional program system. For real \(\sigma\), transpose on a set and on its complement agree. The eight distinct relative orientations give mutually orthogonal supports since
+\(\operatorname{tr}(\sigma^{\Gamma_S}\sigma^{\Gamma_T})=t_{S\triangle T}\).
+There is no assertion that a program returned only on the single input \(\Theta_c\), or only in its marginal, has to satisfy (2).
+
+\subsection{Classification in the minimum local dimensions}
+
+Assume now that each laboratory has one rebit. Set
+\[
+ Y=\begin{pmatrix}0&-\mathrm i\\ \mathrm i&0\end{pmatrix},\quad
+ |y_\pm\rangle=(|0\rangle\pm\mathrm i|1\rangle)/\sqrt2,\quad
+ |s\rangle_Y=\bigotimes_j |y_{s_j}\rangle,\quad
+ \omega_{[s]}=\tfrac12\big(|s\rangle_Y\langle s|_Y+|-s\rangle_Y\langle-s|_Y\big).
+\]
+The eight classes identify \(s\) with \(-s\). These are exactly the mixed states described in \href{https://arxiv.org/pdf/1007.1479\#page=8}{Wootters, pp. 8--9, equations (17)--(22)}. The aligned sector also occurs as a shared reference in \href{https://arxiv.org/pdf/2502.20102\#page=5}{Weilenmann, Gisin and Sekatski, pp. 5--6 and 14--16}. The following necessity argument uses their known state family.
+
+Fix a site and write the real state as \(\left(\begin{smallmatrix}A&B\\B^t&D\end{smallmatrix}\right)\) there. Orthogonality with its transpose on this site implies that their product is zero. Its two diagonal equations give \(A^2=-B^2\) and \(D^2=-(B^t)^2\). Thus \(A^2=D^2\), hence \(A=D\) by positivity. The upper cross equation \(A B^t+BA=0\) and the corresponding equation for the reversed product give \(A(B+B^t)+(B+B^t)A=0\). Positivity of the original state makes \(B\) supported on \(\operatorname{ran}A\) on both sides. Diagonalizing \(A\) now gives \(B=-B^t\). The state commutes with \(Y\) at this site. Repeating at all four sites proves that it is diagonal in the product \(Y\) basis.
+
+Reality imposes equal probability at opposite strings. Transposition at the sites in \(S\) flips exactly those signs. If two distinct classes had positive probability, one nonempty proper flip would map one occupied string to the other and give \(t_S>0\). Thus
+\[
+                         \sigma=\omega_{[s]}
+\]
+for one of the eight sectors. This necessity proof for qubit registers applies to any number of parties at least two whenever (2) holds. For the case of interest (1) guarantees all the required distinctions.
+
+\subsection{Sufficiency and the two operational optima}
+
+Every such sector is real, fully separable over the complex numbers and positive under every partial transpose. Its one-site marginals are maximally mixed. It is not fully separable by real products since its two-site \(Y_iY_j\) correlations are \(s_i s_j\), whereas every real local density matrix has zero \(Y\) expectation.
+
+Given any separable instrument which is real as a global channel in each observed outcome, take a complex product Kraus decomposition including its failures. For every product term replace the local matrix \(K_j\) by
+\[
+ \widetilde K_j=K_j\otimes |y_{s_j}\rangle\langle y_{s_j}|+
+                 \bar K_j\otimes |y_{-s_j}\rangle\langle y_{-s_j}| .
+\]
+These matrices have real entries. The lifted instrument is complete on the whole program space. In fact, on every simultaneous \(Y\) sector its summed effect is a partial transpose of the original sum of product effects, hence the identity. Off-diagonal sector blocks of the summed effect vanish. On the two occupied strings it implements the designated instrument and its global conjugate, which coincide outcome by outcome. The state \(\omega_{[s]}\) is returned unchanged and uncorrelated even on inputs with references. No hidden Kraus refinement is required to be a recorded classical output.
+
+For this conversion a globally real instrument with the same success probability always exists by averaging with the conjugate and discarding that additional bit. The construction therefore gives
+\[
+ p_{{\rm SEP},\mathbb R}^{\,\omega_{[s]}}=p_{{\rm SEP},\mathbb C},
+ \qquad p_{{\rm LOCC},\mathbb R}^{\,\omega_{[s]}}=p_{{\rm LOCC},\mathbb C}=\tfrac14
+\]
+in the small right neighborhood at issue. For the reverse bounds, a complex protocol can prepare \(\omega_{[s]}\) with ordinary shared randomness and local state preparation. This also covers protocols allowed to consume that particular resource. For the local lower bound one may ignore the program and use the real sign protocol. The unassisted real separable optimum in this neighborhood is \(1/4\) by Section~\ref{sec:localization}. Thus all four lower or upper comparisons refer to the same conversion, even though the necessity theorem imposes stronger simulation and return requirements.
+
+\subsection{Stability under imperfect return and simulation}
+
+Take a real four-rebit program positive under every partial transpose. Write \(e=\sum_{\varnothing\ne S\subsetneq[4]}t_S\), using all fourteen proper sets. Then
+\[
+                \min_{[s]} D(\sigma,\omega_{[s]})\le\sqrt{38e}. \tag{3}
+\]
+Here is a direct argument including the constants. Expand in the orthogonal Pauli basis and group terms by the exact set of \(Y\) positions. Partial transposition flips the signs of odd intersections. Summing \(t_S\) over all sixteen subsets leaves sixteen times the squared Hilbert--Schmidt norm of the group with no \(Y\) positions, at least one because of the identity coefficient. Summing with signs \((-1)^{|S|}\) leaves exactly \(a^2\), where \(a=\operatorname{tr}(\sigma Y^{\otimes4})\). Since \(t_\varnothing=t_{[4]}=\operatorname{tr}\sigma^2\) and all \(t_S\) are nonnegative,
+\[
+ \tfrac{1-e}{2}\le \operatorname{tr}\sigma^2\le\tfrac{1+e}{2},
+ \qquad a^2\ge1-2e .
+\]
+In the product \(Y\) basis the lower-probability parity has mass \(\ell=(1-|a|)/2\le e\). Its mass is at most \(1/2\). For each single transpose the previously dominant parity now has mass \(\ell\).
+
+Let \(\Delta\) erase the off-diagonal entries in that basis. The sum of squared magnitudes of all entries involving the smaller parity is at most \(2\ell\) by positivity and the diagonal sums. For any two distinct strings of the dominant parity pick a position at which they differ. The corresponding matrix entry is unchanged by transposition of that site, since in the \(Y\) basis that transposition exchanges and negates the two signs there. The dominant-parity block of the transposed state is positive with trace \(\ell\), so its squared norm is at most \(\ell^2\). Summing this bound for the four choices gives
+\(\|\sigma-\Delta\sigma\|_2^2\le2\ell+4\ell^2\le4e\), where this norm is Hilbert--Schmidt.
+
+Now \(\Delta\sigma=\sum p_{[s]}\omega_{[s]}\), so \(\max p_{[s]}\ge\sum p_{[s]}^2=2\operatorname{tr}((\Delta\sigma)^2)\ge1-9e\). For a maximizing sector the squared Hilbert--Schmidt distance is \(\operatorname{tr}\sigma^2+1/2-\max p_{[s]}\le19e/2\). Trace distance is at most twice the Hilbert--Schmidt norm in dimension 16, proving (3).
+
+Suppose \(D(\mathcal T(\sigma),J\otimes\sigma)\le\eta\), with a real separable simulator. If the full output of \(\mathcal T\) has dimension \(d\), the corresponding approximation for the transposed program is within \(\sqrt d\,\eta\), by invariance of the Hilbert--Schmidt norm under partial transpose and the comparison with trace norm. Compose \(k\) times. A telescoping estimate using trace-distance contraction at each step bounds the two errors by \(k\eta\) and \(k\sqrt d\,\eta\), respectively. The same test for a forbidden event as before yields
+\[
+ e\le 28\left((1-b_J)^k+k(1+\sqrt d)\eta\right) \qquad(k\ge1).
+\]
+Indeed the trace distance of the two original programs is at least one minus the parenthesized quantity, so each \(t_S\) is at most twice that quantity. This is a finite bound in terms of the specified instrument and Choi simulation error. In fixed dimensions, if \(p-1/4\) is bounded below by a positive constant times \(\delta^2\), then \(\eta=o(\delta)\) forces distance to the nearest sector to tend to zero. Choose \(k\) with \(k\delta\to\infty,\ k\eta\to0\) and use (1) and (3). This implication concerns simulation of the full channel and restoration of the reference. A small error in the conversion probability alone gives no such conclusion by this proof.

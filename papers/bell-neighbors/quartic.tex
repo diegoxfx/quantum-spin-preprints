@@ -1,0 +1,265 @@
+\section{Arbitrary \texorpdfstring{$AD$}{AD} and contrast at most 39/50}
+\label{sec:nb-quartic}
+By \eqref{eq:nb-reduction} and Section~\ref{sec:nb-radius}, it remains
+in this range to consider $0<v\le39/50$, $\tau(MD)<1$ and $\|U\|>2/3$.
+Use the notation of Section~\ref{sec:nb-angles}, assuming $U$ invertible
+at first. Write
+\[
+ B=b_B(I+Z),\qquad Z=Z^\dagger,\qquad \tau Z=0,\qquad
+ Z^2=\zeta^2 I,\quad 0\le\zeta<1,\quad b_B=(1+\zeta^2)^{-1/2}.
+\]
+The letter $b$ without a subscript keeps its meaning in \eqref{eq:nb-l}.
+
+\subsection{Free second columns}
+Keep $E,J_{\rm test},p_{\rm test}=v/2$ in \eqref{eq:nb-test}.
+In \eqref{eq:nb-proj} change only
+\[
+ T_{\rm test}=b_B T+B/2 ,
+\]
+where $T$ now denotes a free complex matrix. This preserves the
+first trace. The second is at least one exactly when
+\begin{equation}\label{eq:nb-qt}
+ \Re\tau[T(I-Z)]\ge(1-\zeta^2)/2 .
+\end{equation}
+Apply congruence by $\diag(A,I/b_B)$. The resulting columns are
+$\mathcal X=\mathcal A A$ and $\mathcal B=\mathcal C T+\mathcal D(I+Z)/2$,
+where $P_1=I-U^\dagger U$, $L_0=-\ell v R_0 U^\dagger$ and
+$C_0=(a^2 M_0^2+D M_0^2D)/2$ give
+\[
+ \mathcal X=\begin{pmatrix}
+ a C_0^{-1/2} L/l\\ -\sqrt{P_1}L_0 D/\sqrt2\\
+ a\sqrt{P_1}L_0/\sqrt2
+ \end{pmatrix},\qquad
+ \mathcal C=\begin{pmatrix}
+ a C_0^{-1/2} M_0 U\\\sqrt{2P_1}\\0
+ \end{pmatrix},\qquad
+ \mathcal D=\begin{pmatrix}
+ a C_0^{-1/2} D M_0 U\\0\\a\sqrt{2P_1}
+ \end{pmatrix}.
+\]
+Indeed the lower block rows follow from the factorization of
+$G_0^{-1}$. In the first block row of $\mathcal B$ use
+$b_B^{-1}T_*=UT+(I+vHNM)U(I+Z)/2$ in the notation of
+\eqref{eq:nb-proj}.
+
+The strict inequalities of \eqref{eq:nb-three} give
+$\Delta=D-\mathcal X^\dagger\mathcal X>0$. The permitted upper bound
+on the Gram matrix has first block row $[D,DU]$ and free lower
+diagonal block of half trace $1+\zeta^2$. By the Schur complement it
+suffices to find $T$ satisfying \eqref{eq:nb-qt} and
+\begin{equation}\label{eq:nb-qf}
+ f_Z(T)=w(\mathcal B)+w\big(\Delta^{-1/2}
+       (DU-\mathcal X^\dagger\mathcal B)\big)\le1+\zeta^2 .
+\end{equation}
+The quadratic $f_Z$ is strictly convex and coercive in $T$ since
+$\mathcal C$ is injective.
+
+\subsection{Eliminating the orientation of \texorpdfstring{$AD$}{AD}}
+For $r\ge0$ define
+\[
+ \Omega(r,Z)=1+\zeta^2-
+   \min_T\{f_Z(T)+r(1-\zeta^2)-2r\Re\tau[T(I-Z)]\}.
+\]
+Conditions \eqref{eq:nb-qt} and \eqref{eq:nb-qf} are feasible exactly
+when $\Omega(r,Z)\ge0$ for every $r\ge0$. Indeed the unconstrained
+minimizer inside the braces is affine in $r$. Its value of
+$\Re\tau[T(I-Z)]$ has strictly positive slope by positivity of the
+inverse Hessian and $I-Z\ne0$. If $r=0$ does not give the required
+trace, choose the value giving equality in \eqref{eq:nb-qt}.
+Necessity follows by evaluating any feasible $T$.
+
+Write $B_Z=\mathcal D(I+Z)/2$ and put
+\[
+ \begin{aligned}
+ \mathcal H&=\begin{pmatrix}
+ \Delta&-\mathcal X^\dagger\mathcal C\\
+ -\mathcal C^\dagger\mathcal X&-\mathcal C^\dagger\mathcal C
+ \end{pmatrix},\\
+ R(Z)&=\binom{DU-\mathcal X^\dagger B_Z}
+              {-\mathcal C^\dagger B_Z+r(I-Z)}=R_c+R_z Z .
+ \end{aligned}
+\]
+By the Schur complement of $\Delta$, $\mathcal H$ is invertible and
+$\det\mathcal H>0$, since the other diagonal block after elimination
+is strictly negative of order two. We have
+\begin{equation}\label{eq:nb-omega}
+ \Omega(r,Z)=1-r+(1+r)\zeta^2-w(B_Z)
+                -\tau(R(Z)^\dagger\mathcal H^{-1}R(Z)).
+\end{equation}
+To see this, write the second summand of $f_Z$ as the maximum over
+$L'$ of
+\[
+ 2\Re\tau[L'^\dagger(DU-\mathcal X^\dagger\mathcal B)]
+      -\tau(L'^\dagger\Delta L').
+\]
+The stationary equations in $(L',-T)$ give
+$\mathcal H\binom{L'}{-T}=R(Z)$. The maximization in $L'$ and
+subsequent minimization in $T$ are strict quadratics of the indicated
+signs. Substitution gives \eqref{eq:nb-omega}.
+
+Let $R_\pm=(R_c\pm R_z)/2$ and define
+\[
+ \begin{aligned}
+ P_+&=I-\mathcal D^\dagger\mathcal D/2-2R_+^\dagger\mathcal H^{-1}R_+,\\
+ P_-&=I-2R_-^\dagger\mathcal H^{-1}R_-,\qquad
+ K=-r I-2R_+^\dagger\mathcal H^{-1}R_- .
+ \end{aligned}
+\]
+The matrices $P_\pm$ are Hermitian and $K$ may be complex.
+Since $R(Z)=R_+(I+Z)+R_-(I-Z)$, \eqref{eq:nb-omega} gives
+\[
+ \Omega(r,Z)=\tfrac12\tau[P_+(I+Z)^2+P_-(I-Z)^2]
+                         +(1-\zeta^2)\Re\tau K .
+\]
+Write $\alpha=\Omega(r,0)$, $\beta=\tau(P_++P_-)/2-\Re\tau K$ and
+$\Gamma=(P_+-P_-)_0/2$, where the subscript zero removes the half
+trace times the identity. Then $\Omega=\alpha+\beta\zeta^2+2\tau(\Gamma Z)$.
+It suffices to prove
+\begin{equation}\label{eq:nb-pol}
+ \mathcal P(r):=\det P_++\det P_-+2\tau(P_+P_-)-4|\tau K|^2\ge0 .
+\end{equation}
+Indeed the trace-determinant identity of order two gives
+\[
+ \alpha\beta-w(\Gamma)=\mathcal P(r)/4+(\Im\tau K)^2.
+\]
+Section~\ref{sec:nb-angles} gives $\alpha\ge0$ by a feasible $T$
+for flat $AD$ with the same $\mathcal X$. Also $\alpha$ is a quadratic
+with strictly positive leading coefficient by positivity of the
+Hessian of $f_0$. Thus \eqref{eq:nb-pol} gives $\beta\ge0$ wherever
+$\alpha>0$, and by continuity at the isolated zeros as well.
+Cauchy--Schwarz and the arithmetic mean inequality now give
+$\Omega\ge0$ for all $Z$ at once.
+
+\subsection{A sum of six minors}
+With $J=UU^\dagger$, $P=I-J$ and $C_0,L,G,Y$ as in
+Section~\ref{sec:nb-angles}, set
+\[
+ R_1=\ell v YP,\qquad R_2=\ell v P YJ .
+\]
+Since $YJ=JY^\dagger$, $R_2=J R_1^\dagger$. Form the block matrix
+{\small\setlength{\arraycolsep}{4pt}
+\begin{equation}\label{eq:nb-large}
+ \mathcal M=
+ \begin{pmatrix}
+ C_0&L&M_0&DM_0&0\\
+ a^2 L^\dagger&l^2 G&-l D R_1&l(D+a^2 R_1)&lD\\
+ a^2 J M_0&-l R_2 D&-2P&0&2rI\\
+ a^2 J M_0D&l(JD+a^2 R_2)&0&2(I-a^2P)&-2rI\\
+ 0&l JD&2rI&-2rI&2I
+ \end{pmatrix}.
+\end{equation}}
+Let $\mathcal M_0$ be its principal submatrix on the first three
+blocks. It has positive determinant and its Schur complement is
+\[
+ 2\diag(U,U)\begin{pmatrix}P_+&K\\ K^\dagger&P_-\end{pmatrix}
+                 \diag(U^{-1},U^{-1}).
+\]
+Indeed undo the similarity by $\diag(I/a,I,U,U,U)$ and the congruence
+of factor $l$ in the second block of \eqref{eq:nb-large}. The first
+row becomes $[C_0,aL/l,aM_0 U,a D M_0 U,0]$. Eliminating $C_0$
+subtracts precisely the Gram matrices of the upper rows of
+$\mathcal X,\mathcal C,\mathcal D$. For the lower blocks use
+\[
+ \begin{aligned}
+ \mathcal X_i^\dagger\mathcal C_i&=D R_1 U,&
+ \mathcal X_i^\dagger\mathcal D_i&=-a^2 R_1 U,\\
+ \mathcal C_i^\dagger\mathcal D_i&=0,&
+ D-\mathcal X_i^\dagger\mathcal X_i&=G .
+ \end{aligned}
+\]
+This leaves
+\[
+ \begin{pmatrix}
+ \mathcal H&2R_+&2R_-\\
+ 2R_+^\dagger&2I-\mathcal D^\dagger\mathcal D&-2rI\\
+ 2R_-^\dagger&-2rI&2I
+ \end{pmatrix},
+\]
+which proves both claims, including
+$\det\mathcal M_0=l^4\det C_0\det\mathcal H>0$.
+
+Index from zero to nine. Extend the first six rows and columns of
+$\mathcal M$ by each of the following pairs of rows and columns.
+\begin{itemize}
+ \item Rows and columns $6,7$.
+ \item Rows and columns $8,9$.
+ \item For $i,j\in\{0,1\}$, rows $6+i,8+j$ and columns $6+j,8+i$.
+\end{itemize}
+The sum of the six determinants equals $4\det\mathcal M_0\,\mathcal P(r)$.
+The first two contribute the two determinants of \eqref{eq:nb-pol}.
+In the other four, after extracting $\mathcal M_0$, the diagonal
+products sum to $\Tr(P_+P_-)$ and the cross terms to
+$-\Tr K\Tr K^\dagger$, both with common factor four by similarity
+invariance of the traces. The generator places the chosen rows
+and columns first and permutes the other six equally on both sides.
+The sum has degree at most four in $r$, which occurs only in the
+last two rows and columns of \eqref{eq:nb-large}.
+
+\subsection{Angular certificate and the multiplier}
+The generator \texttt{generate\_quartic.py} expands the minors of
+\eqref{eq:nb-large} exactly by successive addition of rows.
+As in Section~\ref{sec:nb-azimuth}, set $p=e^{\mathrm i\phi}$ and
+replace $M_0$ by $pM_0$ throughout, including the adjoint. This scales
+the first block row and column by $p$, giving $p^4$ in each minor.
+Remove that factor and $v^2$ in the sum and check degrees, parity and
+angular symmetry. Use \eqref{eq:nb-cube} with $u=\|U\|^2$ on
+\[
+ 0\le v\le4/5,\quad 4/9\le u\le1,\quad 0\le\lambda_0\le5/6,
+ \qquad 0\le y,t,h\le1.
+\]
+The preceding reduction retains $v\le39/50$. Multiplication by $(1+t)^8$
+gives \eqref{eq:nb-harm}. The variable \texttt{rho} in the generator is
+the multiplier $r$.
+
+For all $r\ge0$ use the three substitutions with $t'\ge0$
+\[
+ r=(1-v)t'/(1+t'),\qquad
+ r=(1-v+(1+v)t')/(1+t'),\qquad
+ r=1+v+t'.
+\]
+In the first two multiply by $(1+t')^4$. Check the five coefficients
+of each quartic in $t'$, omitting the two repeated at common endpoints.
+The monomial $r^j$ gives respectively
+\[
+ (1-v)^j t'^j(1+t')^{4-j},\qquad
+ \sum_{k=0}^j\binom jk v^k(t'-1)^k(1+t')^{4-k},\qquad
+ \sum_{k=0}^j\binom jk t'^k(1+v)^{j-k}.
+\]
+These give the factors of the \texttt{w} arrays in \texttt{quartic.cpp}.
+The bases in $(5v/4,y,t,(9u-4)/5,h,6\lambda_0/5)$ have common degrees
+$34,8,20,8,8,12$, with one less in $y,h$ for $A_1$. The fourth axis
+conversion uses the coefficients of
+$9^{8-l}(4+9t')^l(1+t')^{8-l}$ for $u^l$, with an auxiliary variable
+independent of the quartic subdivision parameter.
+For each of the thirteen coefficients apply both methods of
+Section~\ref{sec:nb-pairs} in $y,h$ as needed, for each choice of the
+other four indices. All sign requirements are weak. There are
+$1\,117\,935$ angular checks and $7385$ applications of the second
+method. This proves \eqref{eq:nb-pol}.
+
+\paragraph{Integer sizes.}
+Each file has fewer than $2^{18}$ terms of magnitude below $2^{46}$,
+and the denominator adjustment factor is below $2^{28}$.
+By the binomial formula and interval changes, the factors of the six
+axes are bounded by $2^{113},2^8,2^{28},2^{34},2^8,2^{44}$. The first
+uses 128 bits and the others 64. The subdivision in $r$ adds a factor
+less than $2^{12}$, counting the fifteen possible index combinations
+and their factors. The intermediate magnitudes are below $2^{339}$.
+The second method adds at most two factors of $2^{16}$ and final
+combinations below eight. Thus 384 signed bits and products of 768 bits
+suffice.
+
+\paragraph{Singular overlaps.}
+Approximate a singular $U$ by invertible contractions of norm above
+two thirds. The first columns remain bounded as in
+Section~\ref{sec:nb-angles}. Also
+\[
+ \mathcal C^\dagger\mathcal C=
+     a^2 U^\dagger M_0 C_0^{-1} M_0 U+2(I-U^\dagger U)
+\]
+has a uniform positive lower bound for fixed $H,v$.
+By \eqref{eq:nb-qf} the matrices $T$ remain bounded. Pass to the
+limit in \eqref{eq:nb-proj} and \eqref{eq:nb-projpay}, with the positive
+free block of half trace one. This proves \eqref{eq:nb-target} in the
+remaining range. Summation as in Section~\ref{sec:nb-normal} completes
+the proof.

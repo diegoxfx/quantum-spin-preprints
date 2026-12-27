@@ -1,0 +1,676 @@
+\section{Product maps on the coincident input}\label{co:maps}
+
+Let $g,u,v$ be the ordered orthonormal basis at each of $A,B,C$, and
+$f,h,l,m$ the ordered orthonormal basis at $D$. Juxtaposition of
+vectors at different sites denotes tensor product, in site order.
+The input is
+\begin{equation}\label{co:input}
+ \Psi=\frac{1}{\sqrt 8}\big[
+ (g_A g_B+u_Au_B)(g_C f+u_C h)
+ +(g_A l+v_A m)(g_C g_B+v_C v_B)\big].
+\end{equation}
+To obtain it from the equally weighted coherent square, each of
+$A,B,C$ uses the two maps $[g,u\mid \eps g,\eps v]/\sqrt 2$,
+$\eps=\pm1$, on the two flag blocks. Their effects sum to the identity.
+Multiplying the second block at $D$ by the product of the three signs
+gives \eqref{co:input} after normalization in every branch.
+
+Write the accumulated local maps in these bases as
+\begin{equation}\label{co:cols}
+ [p,q,v_A],\qquad [s,t,v_B],\qquad
+ [e,u_C,v_C],\qquad [f,h,l,m].
+\end{equation}
+Here the letters for columns denote images of the corresponding input
+vectors. With $\pt$ denoting transpose, define
+\[
+ \begin{aligned}
+ M&=ps^{\pt}+qt^{\pt},& N&=ef^{\pt}+u_C h^{\pt},\\
+ R&=pl^{\pt}+v_A m^{\pt},& S&=es^{\pt}+v_C v_B^{\pt}.
+ \end{aligned}
+\]
+The output entries are $(M_{ij}N_{kl}+R_{il}S_{kj})/\sqrt 8$.
+For a branch $b$ write $h_b$ for the squared norm of this output,
+including all physical scale factors. We compare costs with $4h_b$.
+
+\subsection{Normal form at a nonzero exact success}\label{co:normal}
+
+Include the local output corrections and refine any discarded local
+environments to single Kraus operators. Purity of the successful
+two-pair output ensures that every nonzero refined output is
+proportional to the same target. We may thus use two-row maps and
+the singlet tensor $J_{ik}J_{jl}$, with
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Across $AB\mid CD$ the output has rank four, whereas the two terms
+have ranks at most one and $\rank R\,\rank S$. Across $AD\mid CB$
+the corresponding bounds are $\rank M\,\rank N$ and one.
+Thus all four matrices are invertible.
+
+Setting $i=k$ gives proportional rows
+$S_{i*}=d_iM_{i*}$ and $N_{i*}=-d_iR_{i*}$. For $i\ne k$, the
+matrix in $j,l$ is proportional to
+\[
+ d_k\big(-M_{i*}^{\pt}R_{k*}+M_{k*}^{\pt}R_{i*}\big).
+\]
+In particular $M^{\pt}JR$ is an alternating matrix. Since
+$M^{\pt}JM=(\det M)J$ and $M$ is invertible, $R$ is a scalar
+multiple of $M$. Comparing the two orders of $i,k$ gives $d_0=d_1$.
+Choose nonzero local scalars at $A,B$ to normalize the determinants,
+then at $C,D$ to set $S=M$ and $R=-M$. This gives
+\begin{equation}\label{co:links}
+ M=N=S=-R,\qquad |\det[p,q]|=|\det[s,t]|=1.
+\end{equation}
+The determinant identity
+$M_{ij}M_{kl}-M_{il}M_{kj}=(\det M)J_{ik}J_{jl}$
+now gives mass $1/2$ in this normalization. Local scalars are restored
+by homogeneity. The normalized maps need not be contractions.
+
+Since the two columns in each flag block are independent, write
+$v_A=a(q+\alpha p)$ and $v_B=b(t+\beta s)$. Solving first $S=M$,
+then $R=-M$, then $N=M$ gives
+\begin{equation}\label{co:form}
+\begin{aligned}
+ A&=[p,q,a(q+\alpha p)],& B&=[s,t,bw],\\
+ C&=[e,(q-\gamma e)/(bc),q/b],&
+ D&=[s+\gamma w,bcw,-s+\alpha t,-t/a],\\
+ e&=p-\beta q,& w&=t+\beta s ,
+\end{aligned}
+\end{equation}
+where $a,b,c\ne0$ and $\alpha,\beta,\gamma\in\C$. Indeed,
+$S=M$ fixes $v_C=q/b$ and $e=p-\beta q$, and $R=-M$ fixes
+$l=-s+\alpha t$ and $m=-t/a$. Write $u_C=(q-\gamma e)/(bc)$
+in the basis $e,q$. Comparing coefficients in
+$N=M=es^{\pt}+qw^{\pt}$ fixes the remaining columns. Conversely,
+these formulas imply \eqref{co:links} with the stated determinant
+normalization.
+
+\subsection{Summing bounds over outcomes}\label{co:sum}
+
+At a node let $E_i$ be the effect of the accumulated map at site $i$.
+A nonnegative cost linear in each $E_i$ separately has its initial
+value as its sum over any complete separable instrument, by linearity
+on the product of the effects. If a nonnegative cost is instead concave
+and homogeneous of degree one in each $E_i$ separately, its sum over
+the children of any LOCC node is bounded by its value at that node.
+Indeed, only one effect changes and the new effects sum to the old one.
+Both kinds of costs scale exactly as $h_b$ under local scalars.
+
+For continuous outcomes one can use the law obtained from the product
+of maximally mixed local inputs. With $d_i$ the input dimension at
+site $i$, normalize each nonzero effect to trace $d_i$ and absorb
+$\prod_i(\Tr E_i/d_i)$ into the measure. The changed normalized
+effect has conditional mean equal to its parent, so Jensen's
+inequality gives the same bound. Nonnegativity permits truncation
+for successes announced at finite times without a uniform time bound.
+
+For limits of instruments, take the weak limit of terminal laws
+along a subsequence, retaining the success label and corrected maps
+of fixed Hilbert--Schmidt norm on successful branches. The spaces of
+normalized effects and of these maps are compact. The integrated
+continuous costs satisfy the same bounds. If the conditional error
+tends to zero, the integral over the successes of the squared norm
+of the component perpendicular to the target tends to zero.
+Hence almost every positive-mass success in the limiting law is
+exact. The bounds below then count the specified families of exact
+records in that law.
+
+\section{A finite separable instrument}\label{co:sep}
+
+\subsection{The three success maps and their orbits}
+
+Use the following three rows, dividing every entry by $512$ to obtain
+$(a_0,b_0,P,S_0,Q,T,u_0,v_0,w_0)$.
+\[
+ \begin{array}{rrrrrrrrr}
+ 269&-227&-117&119&517&515&512&511&528\\
+ 269&-227&-117&120&516&516&512&512&544\\
+ 270&-228&-118&120&489&545&445&554&579
+ \end{array}
+\]
+In \eqref{co:form} set
+\[
+ \begin{aligned}
+ p&=(1,P)^{\pt}/Q,& q&=(0,Q)^{\pt},&
+ s&=(1,S_0)^{\pt}/T,& t&=(0,T)^{\pt},\\
+ \alpha&=\gamma=Q^2a_0,& \beta&=T^2b_0,&
+ (a,b,c)&=(u_0,v_0,w_0).
+ \end{aligned}
+\]
+Both determinants are one. Thus each map has unweighted success
+mass $1/2$.
+
+Apply the following averaging operations to every product effect,
+including the discards. In each of the four column pairs
+\begin{equation}\label{co:phase}
+ (u_A,u_B),\qquad (v_C,v_B),\qquad (v_A,m),\qquad (u_C,h)
+\end{equation}
+multiply the columns by a fourth root of unity and its conjugate,
+independently and uniformly across the pairs. Here $u_A=q$ and
+$u_B=t$. Average also with complex conjugation. Finally average
+with the image under exchange of $A,C$ together with $u\leftrightarrow v$
+at all three qutrits and $f\leftrightarrow l,\ h\leftrightarrow m$
+at $D$. The phases preserve \eqref{co:input}, and conjugation
+preserves its real coefficients and the real target. The exchange
+interchanges the two summands of the input and changes at most the
+sign of the singlet at $AC$. It permutes the product maps in the
+list, so each summand of the average is still a product Kraus choice.
+For the bounds below the continuous orbit allows arbitrary unit
+phases in \eqref{co:phase}, as well as conjugation, the combined
+exchange, local scalars and output unitaries. The fourth-root orbit
+restricts the four phases to fourth roots of unity.
+
+\subsection{Completion by product effects}
+
+In \texttt{sepmulti.json}, the entries of \texttt{succ} specify the
+three rows above. Each of the $122$ entries of \texttt{pro} gives
+four vectors in Gaussian integers as pairs of integers. Divide each
+vector by $2^{20}$ and form the unnormalized outer product of their
+tensor product with itself. For both lists the last integer of each
+entry divided by $10^{15}$ is the positive coefficient of the
+averaged effect. The sum of the success masses before the final
+normalization is
+\[
+ p_{\rm raw}=\frac{102490599870983}{400000000000000}.
+\]
+
+Write $I+E$ for the sum of all these weighted averages. Using
+zero-based indices $(i,j,k,d)$, phase averaging retains only
+entries between indices of equal charge
+\[
+ ([i=1]-[j=1],\ [k=2]-[j=2],\
+   [i=2]-[d=3],\ [k=1]-[d=1]).
+\]
+Here brackets indicate truth values. Congruence modulo four is
+equality since the components lie between $-1$ and $1$.
+Conjugation leaves real entries, and the combined exchange preserves
+the set of equal-charge pairs. The rational check
+\texttt{check\_sep.py} verifies the success identities, all $243$
+surviving upper triangular entries including the diagonal, and
+\begin{equation}\label{co:ball}
+ 16\sum_{i,j}|E_{ij}| < 1.120184\,10^{-6}
+             <\delta=\frac{3}{2\cdot10^6}.
+\end{equation}
+The sum includes both orders of every off-diagonal pair.
+
+To see that $\delta I-E$ is separable, express each local matrix
+unit as a linear combination of normalized rank-one projectors
+with sum of absolute coefficients at most two. For $i\ne j$ use
+the projectors onto $(e_i+\epsilon e_j)/\sqrt 2$ with coefficients
+$\epsilon/2$ as $\epsilon$ runs through the fourth roots of unity.
+The resulting factor for four sites is at most $16$. Hermiticity
+allows us to take real parts of the coefficients of the Hermitian
+product projectors. In a decomposition $-E=\sum_j c_jP_j$, replace
+each negative term by $|c_j|(I-P_j)-|c_j|I$. The complement of
+a normalized rank-one product projector is separable by completing
+its local factors to orthonormal bases. Inequality \eqref{co:ball}
+pays for the identity terms.
+
+Add $\delta I-E$ to the discards and divide every effect by
+$1+\delta$. The effects now sum to $I$. Refine discards into
+rank-one product effects with fixed product output, and absorb
+the square root of each success coefficient into one of its local
+maps. This gives the exact probability
+\[
+ \frac{p_{\rm raw}}{1+\delta}=
+ \frac{102490599870983}{400000600000000}>0.256226 .
+\]
+
+\section{Two separately concave costs for complex overlaps}\label{co:costs}
+
+\subsection{Radial extension}
+
+For $0<k<1$ and $k\le a\le1$ define
+\[
+ \lambda_k(a)=\frac{2k^2}{a-k^2+\sqrt{(a^2-k^2)(1-k^2)}},\qquad
+ C_k(a)=a+(1-a)\lambda_k(a),\qquad
+ I_k=\int_k^1\frac{\dd a}{C_k(a)}.
+\]
+Suppose $0<r<1$ and $\log(1/r)<I_k$. We construct continuous
+functions $H(x)\ge0$ and $Y(x)\in\C$ on $|x|\le1$ such that
+\begin{equation}\label{co:radial}
+ \begin{gathered}
+ |Y(x)|\le rH(x),\qquad
+ H(x)=1,\quad Y(x)=x\quad (|x|\le r),\\
+ H(x)-\Rea(vY(x))\text{ is concave in }x\quad (|v|\le k/r).
+ \end{gathered}
+\end{equation}
+Use the indicated formulas inside the circle. For $r\le t\le1$
+define $a(t)$ by
+\[
+ \log(t/r)=\int_k^{a(t)}\frac{\dd b}{C_k(b)}.
+\]
+This gives a unique solution with $a(r)=k$, $a(1)<1$ and
+$t a'(t)=C_k(a(t))$. Put
+\[
+ q(t)=\frac{a(t)}{1-a(t)},\qquad
+ H(t\ee^{i\theta})=\exp\bigg(-\int_r^t q(s)\frac{\dd s}{s}\bigg),
+ \qquad Y(t\ee^{i\theta})=rH(t\ee^{i\theta})\ee^{i\theta}.
+\]
+In the exterior, $F=H-\Rea(vY)=H(1-w)$ with
+$w=r\Rea(v\ee^{i\theta})$, $w''=-w$ and $(w')^2\le k^2-w^2$
+for angular derivatives. In the orthonormal radial and tangential
+frame, $-t^2\nabla^2 F/H$ equals
+\[
+ \begin{pmatrix}
+ (tq'-q^2-q)(1-w)&-(1+q)w'\\
+ -(1+q)w'&q(1-w)-w
+ \end{pmatrix}.
+\]
+Indeed $tH'=-qH$ in the radial coordinate and the mixed entry of the
+Hessian is $F_{t\theta}/t-F_\theta/t^2$. Both diagonal entries of
+the displayed matrix are nonnegative, since $a\ge k\ge w$ and
+\[
+ tq'-q^2-q=\frac{ta'-a}{(1-a)^2}=\frac{\lambda_k(a)}{1-a}.
+\]
+For the determinant it suffices that
+$\lambda_k(a)(1-w)(a-w)\ge k^2-w^2$. Subtract the right side to
+obtain a quadratic in $w$ with leading coefficient $1+\lambda_k(a)$
+and discriminant
+\[
+ (1-a)^2\lambda_k(a)^2-4(a-k^2)\lambda_k(a)+4k^2=0 .
+\]
+Thus the matrix is positive semidefinite. At the circle the values
+and tangential derivatives agree. The interior radial derivative
+is $-w/r$ and the exterior one is $-q(r)(1-w)/r$. The latter is
+at most the former since $q(r)=k/(1-k)$ and $w\le k$. The slope
+on any line therefore cannot increase when crossing the circle in
+either direction. Tangent lines follow by continuity. This proves
+\eqref{co:radial}.
+
+At each participating site choose real $m_i$ and complex $z_i$
+linear in its effect with $|z_i|\le m_i$. For a pair of columns
+$x_i,y_i$ we use
+\begin{equation}\label{co:overlap}
+ m_i=(\|x_i\|^2+\|y_i\|^2)/2,\qquad z_i=x_i^\dagger y_i .
+\end{equation}
+Use radii $r_i$ satisfying the condition above for a common $k$.
+Put $H_i=m_i H(z_i/m_i)$ and $Y_i=m_iY(z_i/m_i)$ with that site's
+radius, setting both to zero at $m_i=0$. Then
+\begin{equation}\label{co:product}
+ \mathcal V=\prod_i H_i-L\Rea\prod_iY_i,\qquad L=k/\prod_i r_i ,
+\end{equation}
+is continuous, nonnegative, separately concave and homogeneous of
+degree one in each participating effect. If one of the other $H_j$
+vanishes the cost vanishes. Otherwise factor out the product of the
+other $H_j$. The coefficient of $Y_i$ has modulus at most $k/r_i$,
+so concavity follows from \eqref{co:radial} by taking a perspective.
+When $|z_i|\le r_i m_i$ at every site, the cost is
+$\prod_i m_i-L\Rea\prod_i z_i$.
+
+\subsection{A second extension for fourth roots of unity}
+
+Identify $z=x_1+i x_2$ with a real pair and let
+$\|z\|_\infty\le m$. For $0<r<1$ take the least $0\le t\le m$
+such that
+\[
+ (|x_1|-t)_++(|x_2|-t)_+\le r(m-t).
+\]
+It is the maximum of zero and the three numbers
+\[
+ \frac{|x_1|-rm}{1-r},\qquad \frac{|x_2|-rm}{1-r},\qquad
+ \frac{|x_1|+|x_2|-rm}{2-r}.
+\]
+Put $H=m-t$ and $Y_j=\operatorname{sgn}(x_j)(|x_j|-t)_+$ for
+$j=1,2$, writing $Y=Y_1+iY_2$. Then
+$\|Y\|_1\le rH$ and $\|z-Y\|_\infty\le m-H$.
+
+For any other feasible $(H',Y')$ with $0\le H'\le m$, the two
+constraints imply $H'\le H$ by minimality of $t$. They also give
+\begin{equation}\label{co:diamond}
+ \|Y-Y'\|_\infty\le H-H'.
+\end{equation}
+For $t=0$ this is the second constraint on $Y'$. Otherwise
+$\|Y\|_1=rH$, and the second constraint on $Y'$ gives
+$|Y'_j|\ge |Y_j|-(H-H')$. Subtract this lower bound for the other
+coordinate from $rH'$ to get
+$|Y'_j|\le |Y_j|+(1-r)(H-H')$. For $Y_j=0$ this suffices.
+For $Y_j\ne0$ the second constraint gives also
+$\operatorname{sgn}(Y_j)Y'_j\ge |Y_j|-(H-H')$. These inequalities
+give \eqref{co:diamond} even if the sign changes.
+
+For $\|v\|_1\le1$, it follows that $H-\Rea(vY)$ is the maximum
+of $H'-\Rea(vY')$ over the feasible pairs. The constraints define a
+convex cone jointly in $(m,z,H',Y')$. Adding feasible solutions
+proves superadditivity of the maximum, hence concavity by homogeneity.
+Nonnegativity follows from $\|Y\|_1\le rH$. Using these $H_i,Y_i$
+in \eqref{co:product} with $L=\min_i r_i/\prod_i r_i$ gives the same
+cost properties by submultiplicativity of $\|\cdot\|_1$ under complex
+multiplication. The unmodified expression $\prod_i m_i-L\Rea\prod_i z_i$
+applies whenever $\|z_i\|_1\le r_i m_i$. This condition is invariant
+under multiplication by fourth roots of unity.
+
+\section{LOCC bounds for the recorded families}\label{co:orbits}
+
+\subsection{The three success orbits}
+
+Use \eqref{co:overlap} on $(q,v_A),(t,v_B),(u_C,v_C),(h,m)$
+in site order, with radii $(0.86,0.90,0.86,0.90)$.
+For the radial extension take $k=0.81$. The initial value of
+\eqref{co:product} is one since all $m_i=1$ and $z_i=0$.
+The following are exact rational checks in \texttt{check\_orbits.py}.
+For each of the three real rows in Section~\ref{co:sep},
+\[
+ |z_i|\le r_i m_i,\qquad
+ \prod_i m_i-\frac{0.81}{\prod_i r_i}\Rea\prod_i z_i>2.01,\qquad
+ \prod_i m_i-\frac{0.86}{\prod_i r_i}\Rea\prod_i z_i>2.069.
+\]
+Under \eqref{co:phase} each charge cancels in the product of the four
+overlaps. The combined exchange permutes the equal radii at $A,C$
+and conjugates the product. Complex conjugation and local output
+unitaries preserve the inequalities. For fourth roots the real
+initial overlaps retain the same $\ell^1$ norms as well.
+The unscaled mass is $1/2$ per map. By Section~\ref{co:sum} the
+total counted probability on the continuous orbits is at most
+$1/(2\cdot 2.01)=50/201$. On the fourth-root orbits the second
+extension gives $1/(2\cdot 2.069)=500/2069$.
+
+For the radial reach check, $\lambda_k$ decreases and
+$\lambda_k(1)=k^2/(1-k^2)>1$ at $k=0.81$. Thus
+$C_k(a)=1+(1-a)(\lambda_k(a)-1)$ decreases. On $128$ equal intervals
+of width $d$ in $[k,1]$, use the left endpoint $a$ and round the square
+root in $\lambda_k(a)$ down to a multiple of $10^{-6}$. This gives
+a rational upper bound $C_j$ on $C_k$ on each interval. The verified
+inequality
+\[
+ 0.86\exp(I_k)\ge0.86\prod_j(1+d/C_j)>1.001
+\]
+suffices. For the smaller values of $k$ below the check uses $256$
+intervals and the upper bound $a+d+(1-a)\lambda_k(a)$ with the same
+rounding, requiring no monotonicity of $C_k$. In each case
+$r\prod_j(1+d/C_j)>1$.
+
+\subsection{Diagonal and tilted successes}
+
+Throughout this subsection the diagonal family has $\alpha=\beta=\gamma=0$ in \eqref{co:form}
+and $p\perp q$, $s\perp t$. The tilted family uses real unit vectors
+$p,q,s,t$ with $p^{\pt}q=-x/2$ and $s^{\pt}t=x/2$. Put
+$w=t-xs,\ e=p+xq$ and use the columns
+\begin{equation}\label{co:tilt}
+ \begin{aligned}
+ A&=[p,q,q+xp],& B&=[s,t,w],\\
+ C&=[e,q-xe,q],& D&=[s+xw,w,-s+xt,-t].
+ \end{aligned}
+\end{equation}
+All columns are unit vectors and $M=N=S=-R=ps^{\pt}+qt^{\pt}$.
+These scales give, for $z=1-x^2/2$,
+\[
+ V=4h_b=2(1-x^2/4)^2=(1+z)^2/2 .
+\]
+Use the same orbit operations as for the three rows, with phases
+restricted as indicated in each bound.
+
+For either extension use \eqref{co:product} on the pairs $(p,q)$ and
+$(s,t)$ only, calling the result $U$. Form
+\begin{equation}\label{co:mixed}
+ P=\tfrac12 U\|e\|^2\|f-l\|^2,\qquad
+ Y=\tfrac12\|q t u_C h-v_Av_Bv_Cm\|^2,\qquad
+ W=P^{2/3}Y^{1/3}.
+\end{equation}
+The costs $P,Y$ start at one and are nonnegative, separately concave
+and homogeneous. The same holds for $W$ by monotonicity and concavity
+of the weighted geometric mean. At a diagonal success in the scales
+of \eqref{co:links}, $e=p$, $w=t$, $f=-l=s$, and the two overlaps
+used in $U$ vanish. Thus
+\[
+ P\ge2\|p\|^2\|s\|^2,\qquad
+ Y=2\|q\|^4\|t\|^4,\qquad P^2Y\ge8.
+\]
+The last inequality uses the two determinants.
+
+For \eqref{co:tilt} the two overlaps are $-x/2,x/2$ and both
+half-sums of squared norms are one. The product of these overlaps
+is invariant under the opposite phases on $u_A,u_B$. Under the
+combined exchange the corresponding two overlaps come from $v_C,v_B$
+and have values $x/2,-x/2$ before the phases. Also $f-l=2zs$ and
+the product of the four overlaps in $Y$ is $-z^4$. Hence, where
+the extension is inactive,
+\begin{equation}\label{co:values}
+ P=2z^2\big(1+L(1-z)/2\big),\qquad Y=1+z^4.
+\end{equation}
+
+For continuous phases and $0\le x\le0.42$ use $r_A=r_B=0.21$,
+$k=0.15$. The overlaps lie in the indicated discs and $L>17/5$.
+To prove $W\ge V$ set $d=1-z$ and subtract $V^3$ from
+$[2z^2(1+17d/10)]^2(1+z^4)$. The difference is $d/200$ times
+\begin{align*}
+ &640-6816d+20736d^2-29292d^3+9900d^4+34207d^5\\
+ &\hspace{18mm}{}-59712d^6+43776d^7-15776d^8+2312d^9 .
+\end{align*}
+For $0\le d\le0.09$ the polynomial remains positive even upon
+dropping all positive terms of degree at least two. This proves
+the quarter bound for the union of all these tilted and diagonal
+successes. The inequality is strict on the tilted family with $x>0$.
+
+\subsection{Joint counting with the three success orbits}
+
+Let $p_0$ count diagonal and tilted successes with $0\le x\le0.46$
+and $p_1$ count the three seed orbits, using disjoint sets of
+records. The two versions of the bound
+\begin{equation}\label{co:joint}
+                          4p_0+4.02p_1\le1
+\end{equation}
+both take $r_A=r_B=r=0.23$.
+
+\begin{itemize}
+\item For continuous phases use $P$ alone with $k=0.16$. Require
+also $\|p\|\|s\|\ge1$ in the diagonal family in the determinant
+normalization. This includes the diagonal unitary graphs. Then
+$P\ge2$ on those records. On the tilted family $z>0.89$ and $L>3$.
+For $z<1$, \eqref{co:values} gives $P\ge V$ exactly when
+$L\ge(1+3z)/(2z^2)$, which holds in this range. At $z=1$ there is
+equality.
+\item For fourth-root phases of the tilts and seeds use $W$ with the
+second extension in $U$, so $L=1/r>17/5$. The diagonal family may
+have arbitrary phases and needs no extra norm condition. For the
+tilts, the polynomial above is positive up to $d=0.11$. Indeed
+$20736-29292d\ge17400$ there, and $640-6816d+17400d^2$ decreases to
+a value greater than $100$. The two negative terms of degrees six
+and eight together subtract less than one.
+\end{itemize}
+
+In both cases $x/2\le r$. For each seed and its combined exchange,
+\texttt{check\_orbits.py} checks both overlap conditions and the
+strict inequalities $P>2.01$ for the radial version and
+$P^2Y>2.01^3$ for the second version. The phase cancellations
+above preserve the tests. Summing the corresponding cost gives
+\eqref{co:joint}, since each normalized seed has mass $1/2$.
+
+
+\section{A weighted separable bound for complex shears}\label{co:sector}
+
+For each nonzero exact success in \eqref{co:form}, put
+\begin{equation}\label{co:weight}
+ \begin{aligned}
+ B_*&=\beta(\alpha+\gamma)/4,& F_*&=\beta(\alpha-\gamma)/4,\\
+ \rho&=21/20,& u_*&=\min(|B_*|,\rho |F_*|),\\
+ W_*&=(|1+B_*|+u_*)^2+\tfrac23(|B_*|^2-u_*^2).
+ \end{aligned}
+\end{equation}
+The shear parameters can be read from the ratios of coefficients
+within the respective local column bases in \eqref{co:form}, so
+they are unaffected by local scalars. We prove
+\begin{equation}\label{co:sectorbound}
+                     4\sum_b h_b W_{*,b}\le1
+\end{equation}
+for any complete separable instrument. Thus successes with $W_*\ge1$
+can be counted together up to total probability $1/4$.
+This includes $\beta=0$, $|1+B_*|\ge1$ and the sector
+\[
+                   |\alpha+\gamma|\le\tfrac{21}{20}|\alpha-\gamma| .
+\]
+Indeed in the sector $u_*=|B_*|$ and the triangle inequality
+applies. It contains $\Rea(\alpha\bar\gamma)\le0$, including
+$\alpha=0$ and $\gamma=0$. An advantage requires positive mass
+with $W_*<1$, hence $|\alpha+\gamma|>\rho|\alpha-\gamma|$ and
+$0<|B_*|<6/5$, since $(1-|B_*|)^2+2|B_*|^2/3\le W_*$.
+
+\subsection{The physical squares}
+
+Use $Y$ from \eqref{co:mixed} and two further squares
+\[
+ P_1=\tfrac14\|p\|^2\|f-l\|^2\|e s-v_Cv_B\|^2,\qquad
+ P_2=\tfrac14\|e\|^2\|f-l\|^2\|p s-qt\|^2 .
+\]
+Each has initial value one and is nonnegative and linear in
+each effect. It suffices to show $(P_1+P_2+Y)/2\ge3W_*$
+in the scales \eqref{co:links}. On restoring the physical scales,
+$(P_1+P_2+Y)/3$ then dominates $4h_bW_{*,b}$, proving
+\eqref{co:sectorbound} by Section~\ref{co:sum}.
+
+We may take $\beta$ real and nonnegative. For a unit phase $\zeta$,
+multiply $q,v_A,u_C,v_C$ by $\zeta$ and $t,v_B,h,m$ by $\bar\zeta$.
+The squares are unchanged and the three shears become
+$(\zeta\alpha,\bar\zeta\beta,\zeta\gamma)$. Set
+\[
+ Q=\|q\|,\qquad s_0=\|s\|,\qquad
+ \lambda=Q^2/s_0^2,\qquad L=\lambda^2,\qquad
+ \theta=\beta s_0^2/2 .
+\]
+In independent orthonormal coordinates on the two output spaces
+of \eqref{co:form} we may write, for $x,y\in\C$,
+\[
+ \begin{aligned}
+ q&=(0,Q)^{\pt},&
+ p&=(1,\lambda(x+\theta))^{\pt}/Q,&
+ e&=(1,\lambda(x-\theta))^{\pt}/Q,\\
+ s&=(0,s_0)^{\pt},&
+ t&=(1,y-\theta)^{\pt}/s_0,& w&=(1,y+\theta)^{\pt}/s_0 .
+ \end{aligned}
+\]
+Use the scalars
+\[
+ J_0=\frac{\alpha+\gamma}{2s_0^2},\qquad
+ D_0=\frac{\alpha-\gamma}{2s_0^2},\qquad
+ Z=1+\theta J_0,\qquad B_*=\theta J_0,\qquad F_*=\theta D_0 .
+\]
+Define
+\[
+ \begin{aligned}
+ H&=\sum_{\epsilon=\pm1}
+ \frac{(1+L|x+\epsilon\theta|^2)(1+L+L|x-y-2\epsilon\theta|^2)}{2L},\\
+ T&=(1+|y+\theta|^2)(1+|y-\theta|^2),\qquad K=T-2\theta^2 .
+ \end{aligned}
+\]
+The column identities give
+\begin{equation}\label{co:identity}
+ \begin{aligned}
+ \frac{P_1+P_2+Y}{2}
+ &=H\big(|D_0|^2+|Z-yD_0|^2\big)+L K|Z+xD_0|^2\\
+ &\quad +2L\theta^2|xJ_0+\theta D_0|^2+
+                 \frac T2(|J_0|^2+|D_0|^2).
+ \end{aligned}
+\end{equation}
+In fact $f-l=2s_0(-D_0,Z-yD_0)^{\pt}$. In $Y$ the factors
+$a,b,c$ cancel, leaving the tensor
+$q t(q-\gamma e)w+(q+\alpha p)w q t$. On the $q$ directions
+at $A,C$, the two coefficients divided by $Q^2$ are
+$1-(J_0-D_0)(x-\theta)$ and $1+(J_0+D_0)(x+\theta)$. The tensors
+$t w,w t$ on $B,D$ have squared norm $T/s_0^4$ and inner product
+$(T-4\theta^2)/s_0^4$. Taking their sum and difference gives the
+terms with $K$ and $2L\theta^2$. The two perpendicular components
+are orthogonal to each other and contribute the term with $T/2$.
+
+Bound $H,K$ below, respectively, by
+\[
+ h_0=1+1/L+(1+L)|x|^2+|x-y|^2+(5+L)\theta^2,\qquad k=1+2|y|^2.
+\]
+The remainders are the sum of the quartic products in $H$ and
+$(|y|^2-\theta^2)^2+4\theta^2(\operatorname{Im} y)^2$ in $K$.
+Thus $T\ge k+2\theta^2$, and the inner product above also gives
+$T\ge4\theta^2$. Let $j_0=\min(|J_0|,\rho|D_0|)$.
+From $T|J_0|^2/2$ reserve $2\theta^2(|J_0|^2-j_0^2)$
+for the second term of $3W_*$. It remains to show
+\begin{equation}\label{co:reduction}
+ \begin{aligned}
+ &h_0(|D_0|^2+|Z-yD_0|^2)+Lk|Z+xD_0|^2\\
+ &\hspace{10mm}+\tfrac12(k+2\theta^2)(j_0^2+|D_0|^2)
+              \ \ge\ 3(|Z|+\theta j_0)^2 .
+ \end{aligned}
+\end{equation}
+
+\subsection{Reduction to real parameters}
+
+Write $z=|Z|$, $\delta=|D_0|$ and $r=|x-y|$. If $h_0\ge Lk$,
+put $a_0=|Z+yD_0|$. The parallelogram law and the reverse
+triangle inequality bound the two coupled terms in
+\eqref{co:reduction} below by
+\[
+ h_0\{2(z^2+|y|^2\delta^2)-a_0^2\}+Lk(a_0-r\delta)^2 .
+\]
+This is nonincreasing for $a_0\ge0$. At $a_0=z+|y|\delta$
+it gives exactly the two squares for
+$Z=z,D_0=\delta,y'=|y|,x'=|y|-r$. Recomputing $h_0$ can only
+reduce it since $|x'|\le |x|$, while $k$ is unchanged.
+
+If $h_0<Lk$, put $a_0=|Z-xD_0|$. The same two inequalities give
+the lower bound
+\[
+ Lk\{2(z^2+|x|^2\delta^2)-a_0^2\}+h_0(a_0-r\delta)^2 .
+\]
+Again this is nonincreasing. At $a_0=z+|x|\delta$ the two squares
+are those for $Z=z,D_0=\delta,x'=-|x|,y'=-|x|+r$. This keeps $h_0$
+fixed and can only reduce $k$. Consequently it suffices to prove
+\eqref{co:reduction} for real $x,y$ and $Z=z,D_0=\delta$ without
+any further restriction on $z$.
+
+\subsection{Two rational Gram identities}
+
+In the real parameters define
+\[
+ \begin{aligned}
+ U&=h_0+Lk-3,& V&=h_0 y-Lk x,\\
+ d&=h_0(1+y^2)+Lk x^2+k/2+\theta^2,& j&=k/2-2\theta^2 .
+ \end{aligned}
+\]
+Write $j_0=\rho v\delta$ with $0\le v\le1$, taking $v=0$ when
+$\delta=0$. The difference between the two sides of
+\eqref{co:reduction} is
+\[
+ U z^2-2(V+3\rho v\theta)z\delta+(d+\rho^2v^2j)\delta^2 .
+\]
+Here $U\ge0$ by $L+1/L\ge2$, and $d+\rho^2v^2j>0$ since
+$h_0\ge(5+L)\theta^2$ and $k\ge1$. For the determinant, the
+inequality $2v\le1+v^2$ gives
+\[
+ \begin{aligned}
+ U(d+\rho^2v^2j)-(V+3\rho v\theta)^2
+ &\ge(1-v^2)q_0+v^2 q_1,\\
+ q_0&=Ud-V^2-3\rho\theta |V|,\\
+ q_1&=U(d+\rho^2j)-(|V|+3\rho\theta)^2 .
+ \end{aligned}
+\]
+For both expressions replace $|V|$ by $V$ and allow either sign
+of $\theta$. This suffices since every other dependence on
+$\theta$ is through $\theta^2$. Substitute
+$(x,y,\theta)\mapsto(x,y,\theta)/\sqrt L$ and multiply by $L^2$.
+For each polynomial the result is a sum of four positive definite
+quadratic forms with weights $1,1,L,L$. The certificate writes $t$ for $\theta$
+and uses the following ordered lists of arguments, with parentheses
+denoting concatenation.
+\[
+ \begin{aligned}
+ E&=(L-1,x^2,y^2,t^2,xy,xt,yt),\qquad O=(x,y,t,Lx,Lt),\\
+ b_1&=(E,Lx^2,Lt^2,Lxy,Lxt,Lyt),\\
+ b_2&=(O,Ly,y(x+y)x,y(x+y)y,y(x+y)t),\\
+ b_3&=E,\qquad b_4=(O,y(x+y)x,y(x+y)t).
+ \end{aligned}
+\]
+The file \texttt{sector.json} stores the numerator and denominator
+of $\rho$, then the certificates for $q_1,q_0$ in that order. Each
+certificate gives a common denominator and the four lower triangles
+of symmetric integer matrices, listed by rows including the diagonal.
+The denominators are $1600$ and $200$. The script
+\texttt{check\_sector.py} reconstructs both polynomial identities,
+checks all $70$ positive leading principal minors by integer
+arithmetic, and verifies \eqref{co:identity} and the remainders
+symbolically with separate variables for the conjugates.
+
+The determinant can vanish only at $L=1$, $x=y=\theta=0$.
+Both real reductions preserve $r$ and one of $|x|,|y|$, so this
+condition must then hold before the reduction as well. If $W_*\ge1$
+the pair $(z,\delta)$ cannot vanish since $Z=D_0=0$ would give
+$W_*=2/3$. Thus the branch inequality is strict on $W_*\ge1$
+except possibly at the stated point. There \eqref{co:identity}
+gives equality exactly when $J_0=D_0=0$. Equivalently, equality
+on that region holds if and only if
+$\alpha=\beta=\gamma=0$, $p\perp q$, $s\perp t$ and $\|q\|=\|s\|$
+in \eqref{co:links}. This is an equality test for a single branch.

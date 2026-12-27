@@ -1,0 +1,241 @@
+\subsection{Alternating indices and the terminal intensities}
+\label{sec:flat-alternating}
+
+For the four flips the common indices alternate, with $P=\{A,C\}$
+and $Q=\{B,D\}$. The projection argument
+\eqref{eq:flat-cauchy} still applies, giving the non-strict bound
+in this case even by product-effect completeness alone. Suppose
+\eqref{eq:flat-saturated} holds. Under the success law of density
+$G$ the variables
+\[
+ \omega_P=\|w_P\|^2/(cG_P),\qquad \omega_Q=\|w_Q\|^2/(cG_Q)
+\]
+have product one and expectations at most one. The expectation
+bounds follow by testing completeness on the input $w_P g_B g_D$
+and its counterpart for $Q$. Cauchy--Schwarz gives
+$\omega_P=\omega_Q=1$ almost surely. Since the full mass of both
+inputs and the common product was spent on successes, we obtain
+the identities below even on failures.
+\begin{equation}\label{eq:flat-terminal}
+             \|w_P\|^2G_Q=\|w_Q\|^2G_P=cG .
+\end{equation}
+
+At success, \eqref{eq:flat-diags} and \eqref{eq:flat-b} yield
+\[
+ \ell_Q a_Aa_C=\ell_P a_Ba_D=-1,\qquad
+ x_i=-2a_i b_i,\qquad b_A b_C=b_B b_D=0 .
+\]
+In \eqref{eq:flat-pairs} we now have
+\[
+ L=\begin{pmatrix}l&-2l b_B-2m b_C\\0&m\end{pmatrix},\qquad
+ l=\lambda_C a_B,\quad m=a_C\lambda_B,\quad\theta=m/l .
+\]
+The proportional Gram matrices of $F_A,F_C L$ and of
+$F_B,F_D L^{-\top}$ determine the parallel projections of the
+noncommon columns onto the common columns. In the first comparison
+the common column is the first one, and in the second it is the
+second one. Dividing each off-diagonal entry in the common row by
+the corresponding diagonal entry gives
+\[
+ b_A=-2b_B-\theta b_C,\qquad b_B=2b_B+\theta(b_D+2b_C).
+\]
+Thus $b_B=-\theta(b_D+2b_C)$ and $b_A=\theta(2b_D+3b_C)$.
+If $b_C\ne0$, then $b_D=-3b_C/2$ and $b_B b_D\ne0$.
+If $b_C=0$, then $b_B b_D=0$ forces $b_D=0$.
+All four $b_i$ vanish. Comparing the diagonal entries now gives
+\begin{equation}\label{eq:flat-r}
+ r_A=|\theta|^2 r_C,\qquad r_B=|\theta|^2 r_D,\qquad
+ r_i=\|u_i\|^2/G_i .
+\end{equation}
+
+At any record put
+\[
+ U_i=\|u_i\|^2,\qquad V_i=\|v_i\|^2,\qquad Z_i=u_i^\dagger v_i,\qquad
+ \Gamma_i=\begin{pmatrix}U_i&Z_i\\\bar Z_i&V_i\end{pmatrix}.
+\]
+These are unprojected quantities. The symbols $U_i,V_i$ now stand
+for intensities. At all terminal records
+\begin{equation}\label{eq:flat-intensities}
+                (U_A U_C-V_A V_C)G_Q=0 .
+\end{equation}
+At successes this follows from $v_i=a_i u_i$ and $|a_Aa_C|=1$.
+At failures with $G_Q>0$, \eqref{eq:flat-terminal} gives $w_P=0$.
+Equation~\eqref{eq:flat-intensities} implies
+\[
+                    (U_A-V_A)(U_C-V_C)G_Q\le0 .
+\]
+Its mean is zero by completeness on the four column products, so
+it vanishes almost surely. The same argument applies with the groups
+exchanged. Positivity at successes now gives $U_i=V_i$ everywhere
+on the successes and thus $|a_i|=1$ and $|\theta|=1$. There
+$w_P=u_Au_C$ and $w_Q=u_Bu_D$. Equations \eqref{eq:flat-terminal}
+and \eqref{eq:flat-r} therefore imply
+\begin{equation}\label{eq:flat-rigid}
+    U_i=V_i=dG_i \quad\text{at every success},\qquad d=\sqrt c<1 .
+\end{equation}
+Until this point we have used only exact outputs and terminal
+product-effect completeness in the alternating case.
+
+\subsection{A compact constraint on intermediate records}
+\label{sec:flat-intermediate}
+
+Use effects of trace three on the three-dimensional local inputs
+under the reference law. All the preceding local intensities lie
+between zero and three. Write
+\[
+                      L_i=U_i-dG_i\qquad(i=A,C).
+\]
+Fix $\varepsilon>0$. Consider a record with a conditional law of
+terminal effects whose mean product equals the product of the
+effects at that record, and for which the preceding terminal
+identities hold almost surely. We will justify these properties for
+the stopped records in a weak limit.
+
+By multilinearity, \eqref{eq:flat-terminal},
+\eqref{eq:flat-intensities}, and the vanishing product of differences
+hold at that record. Suppose $G>0$. Testing the columns $u_i$ or
+$v_i$ with the other three common columns and using
+\eqref{eq:flat-rigid} on successes gives $U_i,V_i\ge dG_i>0$
+for $i=A,C$, since all terminal common-product weight is on
+successes. Thus $U_i=V_i$ by \eqref{eq:flat-intensities} and the
+vanishing product of differences.
+
+Tilt the terminal conditional law by the density $G_{\rm final}/G$,
+which gives a probability measure supported on successes. Let $Y$
+be the conditional mean of the phase $a_A$ in this measure. Set
+\[
+ a=\frac{U_A}{dG_A},\qquad b=\frac{U_C}{dG_C},\qquad
+ x=\frac{Z_A}{dG_A},\qquad y=\frac{\ell_Q Z_C}{dG_C}.
+\]
+Then
+\begin{equation}\label{eq:flat-discs}
+ \begin{gathered}
+ a,b\ge1,\qquad |Y|\le1,\qquad
+ |x-Y|\le a-1,\qquad |y+\bar Y|\le b-1,\\
+                       ab-2=\Real(xy).
+ \end{gathered}
+\end{equation}
+For example $\Gamma_A G_CG_Q$ is the conditional mean of its
+terminal values before tilting. Successes contribute
+$dG\left(\begin{smallmatrix}1&Y\\\bar Y&1\end{smallmatrix}\right)$,
+with a positive semidefinite remainder. At $C$ use
+$\ell_Q a_C=-\bar a_A$. The final identity is
+\eqref{eq:flat-terminal} after expanding $\|w_P\|^2$.
+
+If $L_A,L_C\ge\varepsilon$, then
+$a,b\ge1+\varepsilon/(3d)$. Write $x=Y+e$, $y=-\bar Y+f$.
+The disc bounds in \eqref{eq:flat-discs} give
+\begin{align*}
+ ab-2&\le-|Y|^2+|Y|(a+b-2)+(a-1)(b-1),\\
+ (1-|Y|)(a+b-3-|Y|)&\le0 .
+\end{align*}
+If $|Y|=1$ the first inequality must be an equality. Its linear
+terms require $e=-(a-1)Y$ and $f=(b-1)\bar Y$. But then
+$\Real(ef)=-(a-1)(b-1)<0$, contradicting the required positive
+value. Therefore $|Y|<1$ and $a+b\le4$. In particular $a,b\le3$
+and $G_A,G_C\ge\varepsilon/(2d)$.
+On the compact set \eqref{eq:flat-discs} with
+$1+\varepsilon/(3d)\le a,b\le3$ the maximum of $|Y|$ is strictly
+less than one whenever the set is nonempty. Hence
+$a-|x|,b-|y|\ge1-|Y|$ are uniformly positive. There is
+$\gamma>0$, depending on $d,\varepsilon$, such that
+\begin{equation}\label{eq:flat-safe}
+ \begin{gathered}
+ L_A,L_C\ge\varepsilon,\quad G>0\\
+ \Longrightarrow\quad
+ \min\{G_A,G_C,\lambda_{\min}(\Gamma_A),
+                   \lambda_{\min}(\Gamma_C)\}\ge2\gamma .
+ \end{gathered}
+\end{equation}
+We may choose $\gamma$ smaller also than the four strictly positive
+initial values. This deduction only requires the stated conditional
+moments.
+
+\subsection{Stopping at the first exit}\label{sec:flat-exit}
+
+Consider the sequence of finite trees approaching equality.
+Use a single operator per local outcome by retaining environments,
+and refine to two rows at every terminal, including failures,
+one laboratory at a time. Choose
+\[
+              0<\varepsilon<1-d,\qquad
+                       27\varepsilon<(1-d)^2 ,
+\]
+then $\gamma$ as in \eqref{eq:flat-safe}. In each tree stop after
+the first local turn at which
+\begin{equation}\label{eq:flat-stop}
+ \begin{aligned}
+ &\min\{L_A,L_C\}\le\varepsilon \quad\text{or}\\
+ &\min\{G_A,G_C,\lambda_{\min}(\Gamma_A),
+                       \lambda_{\min}(\Gamma_C)\}\le\gamma .
+ \end{aligned}
+\end{equation}
+If neither occurs, stop at termination. Retain the four normalized
+effects at the stop, the last acting site and the bit recording
+whether \eqref{eq:flat-stop} was reached. Also retain the normalized
+terminal maps and their announcement bit.
+
+All these variables take values in fixed compact spaces. Pass to
+a weakly converging subsequence in the reference law. Its terminal
+marginal still obeys \eqref{eq:flat-saturated} through
+\eqref{eq:flat-rigid}. Given just the stopped record, the conditional
+mean of the tensor product of the terminal effects equals the tensor
+product of the stopped effects. In each finite tree this is the
+martingale property. Multiplying by any continuous function of
+the stopped record and passing to the weak limit proves the
+conditional identity in the limiting law. Thus
+Section~\ref{sec:flat-intermediate} applies at almost every stopped
+record. No convergence of filtrations is required.
+
+Consider $L_A L_C G_Q$ at the stop in the limiting law. If the
+exit was reached, at least one of $A,C$ did not change on the last
+turn. That site's common weight and smallest active Gram eigenvalue
+are both at least $\gamma$. These closed inequalities persist in
+the limit, as does \eqref{eq:flat-stop}.
+\begin{itemize}
+\item If $G_Q=0$, the product vanishes.
+\item If $G_Q>0$ and $G=0$, one site of $A,C$ has zero common
+weight. At the unchanged site the active Gram matrix is positive
+definite. Equation~\eqref{eq:flat-terminal} gives $w_P=0$.
+Independence of the two active columns at the unchanged site forces
+both active columns at the other site to be zero. Thus
+$L_A L_C G_Q=0$, including jumps directly to zero common weight.
+\item If $G>0$, both $L_A,L_C$ are nonnegative.
+By \eqref{eq:flat-safe} and \eqref{eq:flat-stop},
+$\min\{L_A,L_C\}\le\varepsilon$, so
+$L_A L_C G_Q\le27\varepsilon$.
+\end{itemize}
+If termination occurred without the exit, the limit still has
+$L_A,L_C\ge\varepsilon$ and all four lower bounds by $\gamma$.
+With $G_Q>0$ this would be a terminal record of positive $G$,
+hence a success, contrary to \eqref{eq:flat-rigid}. The product
+therefore vanishes also on this event.
+
+On the other hand $L_A L_C G_Q$ is multilinear in the effects. By
+stopping in each finite tree and continuity its mean in the limiting
+law equals its initial value $(1-d)^2$. This contradicts the choice
+of $\varepsilon$. We have excluded equality in the alternating case
+and proved \eqref{eq:robust} for four flat links at exact local
+ranks three.
+
+\subsection{Uniformity in an open neighbourhood}\label{sec:flat-open}
+
+For a compact family of these exact-rank histories at a fixed scale,
+for instance with each original local effect of trace four, there
+is an open neighbourhood in the space of all such scaled effect
+profiles and constants $\varepsilon,\delta>0$ on which
+\[
+ F_{\rm cond}\ge1-\varepsilon\quad\Longrightarrow\quad
+                     4p_{\rm ann}\le H-X-\delta .
+\]
+In particular the neighbourhood may include rank-four histories
+and nonflat links. Otherwise take profiles converging to a point of
+the compact family, with conditional error tending to zero and
+$4p_{\rm ann}\ge H-X-o(1)$. As in the proof of
+Corollary~\ref{cor:compact}, represent the initial maps by positive
+square roots and apply the same corrected operations to the limiting
+input. Both the announced mass and the mass perpendicular to the
+target change by quantities tending to zero by trace-norm
+contractivity. Since $H-X$ has a positive limit, the announced
+mass stays bounded away from zero. This would violate
+\eqref{eq:robust} at the limiting history.

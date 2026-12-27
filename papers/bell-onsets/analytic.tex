@@ -1,0 +1,86 @@
+\section{A single analytic family attaining the quadratic coefficient}\label{sec:analytic}
+
+The same certificate gives one family of finite complete separable instruments with
+\[
+ p(\delta)=\tfrac14+\frac{L^2}{16N_0(F+S)}\delta^2+O(\delta^3),
+ \qquad \delta=m-m_0\downarrow0 .
+\]
+It suffices to use the notation through (3) of Section~\ref{sec:moments} and the signed exchange described there. The same checker also certifies explicit choices of the two reserves below. All analyticity assertions concern the effects or their explicit parametrizations, with positive weights required only for $\delta>0$.
+
+Let $\mathcal S$ denote averaging with the signed exchange. It preserves the moment space, separability and the balanced success family $E_0,E_*,E_\tau(t)$ used in Section~\ref{sec:moments}. Compression intertwines it with the two-sector projection of Section~\ref{sec:contact}. In particular the invariant part of $\ker\mathcal C_m$ has constant dimension near the endpoint, since compression is onto and equivariant.
+
+\subsection{Reserving positive mass for each special direction}
+
+Use $\epsilon=u\delta$, $u=L/(2(F+S))$, and the same $t,K,R_\delta$ as before, leaving $r,\tau$ variable. Keep the 84 special rays fixed apart from the moving last-site frames. Put $d_s^+=D_+^t Y_s$ and
+\[
+ T(m)=\mathcal S\sum_s[d_s^+],\qquad
+ Z_0=M_0-\rho\mathcal C_{m_0}(T(m_0))
+\]
+for a small fixed $\rho>0$. The second term kills the two null vectors, because $UJ^t\Psi(d_s^+)=0$ at the endpoint and the exchange acts on each null vector by a sign. Thus $Z_0$ still has the same kernel and is positive definite on its complement. Moreover
+\[
+ U\mathcal C_m(T(m))U^t=O(\delta^2)
+\]
+by the squared amplitudes and the same symmetry.
+
+Use the six-vector lifting rule of Section~\ref{sec:moments} on $Z_0$, calling the result $Q_0$. This rule is analytic on the nearby rank-six sector-symmetric stratum because the two singular values in the whitening are positive and simple, the two lower pivots are positive and all denominators stay nonzero. On the original 302-column basis solve instead for
+\[
+ (R_0,\ R_1-\rho T-Q_0)
+\]
+at the endpoint. This lies in (1) because $Q_0+\rho T$ is positive and compresses to $M_0$. The new generic weights $\alpha_j$ are still positive by continuity, with $\mathcal C_{m_0}(Q_0)=Z_0$. The checker also verifies the concrete choice $\rho=1/100$ by a second right-hand side in the same minor. It checks the lift pivots, singular values and denominators at $Z_0$. Positivity follows directly here from the positive upper block and residual pivots, since both null vectors persist and the residual has one rank per sector. Denote the generic cross vectors by $q_j=\alpha_jX_j$ and the special multipliers by $\beta_s$ so their directions are $\beta_s Y_s$. Apply $\mathcal S$ to the solved identity. The generic minus weights still reconstruct $R_0(m)$ at all nearby $m$, as proved after (2).
+
+Choose constants $a_s>\beta_s^2/\rho$ and add $a_s[d_s^-]$ to the linear tangent for each special ray. Cancel the sum of these terms by changing the generic minus coefficients $b_j$ in the second identity of (2), using the 100 independent minus vectors. For $\rho=1/100$ the certificate gives $|\beta_s|<40000$, so $a_s=10^{12}$ suffices for every special ray. This conservative choice gives no estimate of the size of the analytic interval. At the endpoint, the adjusted tangent is now $\mathcal S(R_1-\rho T-Q_0)$.
+
+\subsection{Exact failure model}
+
+Use variables $\xi=(b_j,q_j,\beta_s)$ around those initial values, with each generic $q_j$ an arbitrary complex two-vector and each $b_j,\beta_s$ real. Write
+\[
+ \begin{aligned}
+ B_m(\xi)&=\mathcal S\left[
+ \sum_j \big(b_j[d_j^-]+[D_+^t q_j,d_j^-]\big)
+ +\sum_s \big(a_s[d_s^-]+\beta_s[d_s^+,d_s^-]\big)\right],\\
+ P_m(\epsilon,\xi)&=\mathcal S\sum_j
+       \frac{[D_+^t q_j]}{\alpha_j+\epsilon b_j}.
+ \end{aligned}
+\]
+
+The expression
+\[
+ R_0+\epsilon B_m(\xi)+\epsilon\rho T(m)+\epsilon^2P_m(\epsilon,\xi)
+\]
+is separable for $\delta>0$ small and variables close to their initial values. Indeed the last factor of each generic summand is the projector on
+\[
+ \sqrt{\alpha_j+\epsilon b_j}\ d_j^-+
+ \epsilon D_+^t q_j/\sqrt{\alpha_j+\epsilon b_j}.
+\]
+Each special summand uses $\epsilon\left(\begin{smallmatrix}a_s&\beta_s\\ \beta_s&\rho\end{smallmatrix}\right)$ in the two columns $(d_s^-,d_s^+)$. This matrix stays positive definite for $\delta>0$ by the strict choice of $a_s$.
+
+The remaining compressed matrix divided by $\epsilon$ is
+\[
+ Z=\mathcal C_m\left(\frac{R_\delta-R_0}{\epsilon}
+                    -\rho T(m)-\epsilon P_m(\epsilon,\xi)\right).
+\]
+It is analytic at zero by cancellation and equals $Z_0$ there independently of $\xi,r,\tau$. In the two sectors of $Z$ leave out coordinates 7 and 5 respectively, using zero-based Section~\ref{sec:contact} indices. The other three coordinates in each sector give a positive definite principal submatrix at $Z_0$, since the respective null vector has nonzero omitted coordinate. Let $\sigma_7,\sigma_5$ be the scalar Schur complements. Subtracting each from the corresponding diagonal entry gives a rank-six positive matrix $\widehat Z$. These subtractions preserve the label and sector symmetries. Use the analytic six-vector lift $Q(\widehat Z,m)$ and symmetrize it.
+
+We solve two groups of equations. First impose the projection onto $\ker\mathcal C_m$ of
+\[
+ \frac{R_\delta-R_0}{\epsilon}-\rho T(m)-\epsilon P_m(\epsilon,\xi)
+       -\mathcal S Q(\widehat Z,m)-B_m(\xi)
+       \tag{4}
+\]
+equal to zero within the exchange-invariant moment space. Then impose $\sigma_7/\delta=\sigma_5/\delta=0$, with analytic extensions at zero. Together these equations give exact equality because the compression of (4) then vanishes.
+
+\subsection{Regularity of the equations}
+
+Use analytic coordinates on the invariant kernels, for example by selecting a fixed invertible minor of the restricted compression and projecting along its selected columns. At zero (4) vanishes by the adjusted identities. Its projected derivative in $\xi$ is onto by (3). In fact the proof there needs only the one real direction $Y_s$ for each special ray and no special minus coefficients, since the 100 generic ones span all minus moments. Applying $\mathcal S$ to a spanning set gives the required invariant span. Fix all but a square invertible selection of these variables. At zero the derivatives of the first group in $r,\tau$ vanish.
+
+For the second group, the derivative of a Schur complement at $Z_0$ is the quadratic form of the matrix derivative on the corresponding null vector normalized to omitted coordinate one. This follows by differentiating the Schur formula or minimizing over the three retained coordinates. Up to these fixed positive normalizing factors the second group at zero is the diagonal of
+\[
+ U\left(M'(m_0)-\tau D_G^*-uE_2-\frac{r}{2u}C_*\right)U^t-H(R_0)_cH^t\,u .
+\]
+Here the special reserve contributes zero derivative on the null space. At the initial $\xi$ the generic cost is exactly $H(R_0)_cH^t$, by $q_j=\alpha_j X_j$ and the first identity of (2), also for the modified weights. Exchange averaging preserves this diagonal. The derivative in $r,\tau$ is invertible since $UC_*U^t$ has positive trace and $UD_G^*U^t$ has zero trace and nonzero first entry. The trace fixes
+\[
+ r(0)=\frac{L^2}{2N_0(F+S)}
+\]
+and the remaining equality determines $\tau(0)$.
+
+The full Jacobian is block triangular and invertible. The analytic implicit function theorem supplies the variables near zero with $r(\delta)=r(0)+O(\delta)$. Adding $\epsilon\mathcal S Q(\widehat Z,m)$ gives a finite separable failure exactly equal to $R_\delta$. The success probability is $1/(2K)$, proving the claimed expansion.

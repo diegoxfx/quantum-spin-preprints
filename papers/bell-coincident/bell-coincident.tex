@@ -1,0 +1,90 @@
+\input{header}
+\begin{abstract}
+Consider a single copy of a four-party pure state of local
+dimensions $3,3,3,4$, obtained by a deterministic preparation
+from the coherent Bell square. A sign protocol produces two prescribed
+Bell pairs with probability $1/4$. We give a complete separable
+instrument with probability above $0.256226$. Its successes use
+three explicit families of product maps. Under local operations
+and classical communication, even allowing continuous phase orbits,
+those same families contribute at most $50/201$ in total.
+We also bound their contribution jointly with sign and tilted
+measurements. A separate weighted inequality for general separable
+instruments forces any improvement to use three simultaneous
+nonzero shear parameters in a restricted complex region.
+The unrestricted local optimum for this input remains open.
+\end{abstract}
+
+\section{A preparation with a common column}
+At four laboratories in cyclic order put
+$\Ph=(\ket{00}+\ket{11})/\sqrt2$. The coherent square has
+one flag and one data qubit at each site and state
+\[
+  2^{-1/2}(\ket{0000}\Ph_{AB}\Ph_{CD}
+       +\ket{1111}\Ph_{AD}\Ph_{CB}).
+\]
+One can obtain the input \eqref{co:input} by locally identifying
+one basis direction between the two flag sectors at each of $A,B,C$.
+This preserves three dimensions at each of those sites. The
+preparation in \cite{plateau} keeps just two at $B$.
+We ask for one Bell pair at $AC$ and one at $BD$ on the same heralded
+outcome, with local corrections allowed and no auxiliary shared
+entanglement. All probabilities below start with the prepared input.
+The normal form specializes the product-map identity
+for the square \cite{square}. We give the proof to track all
+scale factors.
+
+\begin{theorem}\label{th:orbits}
+The following statements hold for the input \eqref{co:input}.
+\begin{enumerate}
+\item There is a complete separable instrument (SEP) with success probability
+\[
+           \frac{102490599870983}{400000600000000}>0.256226 .
+\]
+Only the three orbits in Section~\ref{co:sep} are used on success.
+\item For local operations and classical communication (LOCC), the
+total probability of successes from these orbits is at most $50/201$,
+or $500/2069$ for their fourth-root version. If the auxiliary successes
+in Section~\ref{co:orbits} are included subject to the respective
+conditions there, their weights obey \eqref{co:joint}.
+\item Under SEP, \eqref{co:sectorbound} holds without any orbit
+restriction. An instrument achieving more than $1/4$ must put positive
+weight on records with $W_*<1$ in \eqref{co:weight}. In particular
+$\alpha\beta\gamma\ne0$ and
+$|\alpha+\gamma|>(21/20)|\alpha-\gamma|$ on those records.
+\end{enumerate}
+\end{theorem}
+
+The first two claims separate the classes for a specified family
+of success records. They leave open the possibility of a different
+local instrument with the same total success probability.
+The third claim uses no information about the order of operations.
+For a baseline, let $A,B,C$ independently apply
+$[\ket0,\ket1,\epsilon_i\ket1]/\sqrt2$, with
+$\epsilon_i=\pm1$, in the bases of \eqref{co:input}.
+Put $z=\epsilon_B\epsilon_C$ and $Z(t)=\diag(1,t)$.
+Let $D$ use $[Z(z),-Z(\epsilon_A)]/\sqrt2$ for success and
+$[Z(z),Z(\epsilon_A)]/\sqrt2$ for failure. These form a complete
+measurement. Before restoring the four factors $1/\sqrt2$, the
+matrices of Section~\ref{co:maps} on success are
+$M=I$, $N=S=Z(z)$ and $R=-I$. Applying $Z(z)$ at $C$ gives
+$M=N=S=-R=I$. Hence the unscaled numerator is
+$\delta_{ij}\delta_{kl}-\delta_{il}\delta_{kj}=J_{ik}J_{jl}$.
+Each of the eight signs has a successful branch of weight $1/32$.
+Thus $1/4$ itself is attainable by LOCC.
+
+\input{proof}
+\section{Verification}
+Use the accompanying Python programs with assertions enabled.
+Run \texttt{check\_sep.py} for the rational decomposition and
+its error allowance, \texttt{check\_orbits.py} for the tests
+on the restricted maps and \texttt{check\_sector.py} for the
+polynomial identities and the two Gram certificates. The last two
+use SymPy. All files are read locally.
+\begin{thebibliography}{9}
+\bibitem{square} D.~Cifuentes and ChatGPT, \emph{Heralded Bell discrimination with a coherent choice of pairings},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-27/papers/bell-crossing}{Preprint v1.5, 27 December 2026}.
+\bibitem{plateau} D.~Cifuentes and ChatGPT, \emph{A local plateau and the role of a fourth filter in Bell conversion},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-27/papers/bell-plateau}{Preprint v2.0, 27 December 2026}, Section~1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,137 @@
+\section{A subset criterion for the final two steps}\label{sec:subsets}
+
+The following extension of the last-two-step criterion of \cite{pair}
+allows arbitrary complex changes of basis and conditional laws.
+
+\begin{theorem}\label{thm:subsets}
+Let $X=\diag(x_i)>0$ and $Y=\diag(y_i)\succeq0$. Suppose $Y$ moves
+first and $X$ second. A vector $w$ is the diagonal of the expected
+final payment matrix if and only if a random subset $S$ of
+$\{1,\ldots,k\}$ with indicator $u_S$ satisfies
+\begin{equation}\label{eq:gamesubsets}
+ Q=\E u_Su_S^\pt,\qquad w_i=x_i Q_{ii},\qquad
+ Q\preceq\diag(y_i/x_i).
+\end{equation}
+Diagonal moves and coordinate payments suffice to realize this
+diagonal. If $x_i=0$ for some indices, omit them and assign them
+zero payment.
+\end{theorem}
+\begin{proof}
+For a zero $x_i$ the mean constraint and positivity force zero payment
+there. Compression to the remaining coordinates preserves the rank
+bound. To lift a strategy, discard the omitted resources when each
+side moves. We need only reproduce the expected diagonal.
+
+\deephead{Necessity}
+Write $H$ for the first child of $Y$ and $T$ for the conditional
+mean payment matrix given that branch. The second step gives
+$0\preceq T\preceq X$. Each payment $0\preceq R\preceq H$ has rank at
+most one, so $\Tr[(H+\eps\id)^{-1}R]\le1$ for $\eps>0$. This holds
+also for $T$. For any nonnegative diagonal $C$ it follows that
+\[
+ \Tr(CH)\ge\left(\Tr\sqrt{C^{1/2}TC^{1/2}}\right)^2 .
+\]
+Indeed, insert $(H+\eps\id)^{1/2}(H+\eps\id)^{-1/2}$ between
+$C^{1/2}$ and $T^{1/2}$, bound the trace norm of the product by the
+product of the Frobenius norms and send $\eps$ to zero.
+
+Put $Z=X^{-1/2}TX^{-1/2}$, so $0\preceq Z\preceq\id$, and let
+$D=C^{1/2}X^{1/2}=\diag(d_i)$. Then
+\begin{align*}
+ \left(\Tr\sqrt{DZD}\right)^2
+ &=\Tr(DZD)+2\norm{(\wedge^2D)(\wedge^2\sqrt Z)}_1\\
+ &\ge\sum_i d_i^2Z_{ii}
+ +2\sum_{i<j} d_i d_j\det Z[\{i,j\}] .
+\end{align*}
+The identity expands the squared sum of the singular values of
+$D\sqrt Z$. The trace norm dominates the real part of the trace,
+and diagonalizing $Z$ gives $\wedge^2\sqrt Z\succeq\wedge^2 Z$.
+The diagonal entries of $\wedge^2 Z$ are the indicated principal minors.
+
+Conditionally draw $S$ using the coefficients of the multiaffine
+generating polynomial
+\[
+ \det(\id-Z+Z\diag(t_i)).
+\]
+It equals one at $t_i=1$ for all $i$. When $Z\prec\id$, factoring
+out $\id-Z$ gives coefficients equal to principal minors of the
+positive semidefinite matrix $(\id-Z)^{-1}Z$ times $\det(\id-Z)$.
+The remaining cases follow by continuity. Hence the coefficients
+define a probability law measurable in $Z$. Substituting $t_i=1+s_i$
+and expanding by principal minors gives
+\[
+ \Pr(i\in S\mid H)=Z_{ii},\qquad
+ \Pr(i,j\in S\mid H)=\det Z[\{i,j\}]\quad(i\ne j),
+\]
+where conditioning includes the first-step history.
+Thus the lower bound above equals the conditional expectation of
+$(d^\pt u_S)^2$. Averaging and using $\E H\preceq Y$ gives
+$w_i=x_i Q_{ii}$ and
+$d^\pt Qd\le\sum_i d_i^2 y_i/x_i$ for all $d\ge0$. Since $Q$ is
+entrywise nonnegative, replacing arbitrary coordinates by their
+moduli proves the matrix bound in \eqref{eq:gamesubsets}.
+
+\deephead{Sufficiency}
+There is a strictly positive vector $r$ such that
+$Qr\le\diag(y_i/x_i)r$ componentwise. Indeed, split the indices into
+connected components using positive off-diagonal entries of $Q$.
+On each component the matrix $\diag(y_i/x_i)-Q$ is positive
+semidefinite with nonpositive off-diagonal entries. A lowest
+eigenvector may be chosen nonnegative by taking absolute values in
+the Rayleigh quotient. A zero would force all neighboring entries to
+vanish, hence the entire eigenvector by connectivity. For a singleton
+take the entry one.
+
+The first side draws $S$, paying zero if empty. Otherwise set
+\begin{equation}\label{eq:gamestrategy}
+ \theta_{i,S}=\frac{r_i}{\sum_{l\in S}r_l},\qquad
+ H_i=\frac{x_i}{\theta_{i,S}}\quad(i\in S)
+\end{equation}
+and $H_i=0$ outside $S$. The mean is $x_i(Qr)_i/r_i\le y_i$.
+The second side draws $i\in S$ with probabilities $\theta_{i,S}$,
+retains only coordinate $i$ at value $H_i$ and takes that payment.
+The conditional mean on each used coordinate is $x_i$ and the
+unconditional payment there is $x_i Q_{ii}$.
+\end{proof}
+
+This gives a finite semidefinite program with one nonnegative variable
+per subset and one matrix constraint of order $k$ besides linear
+conditions. The variable count grows as $2^k$.
+
+\subsection{Short games from the identity}
+At fixed depth we can alternate after the first choice of side.
+Merge consecutive moves by the same side into one outcome including
+their history, using bounded stopping for the conditional mean bound.
+Pad short paths by identities. From $\id_k,\id_k$ either initial
+choice gives the same value.
+
+After one step from the identity the pair commutes. In an eigenbasis
+of the first child apply Theorem~\ref{thm:subsets} to the next two
+steps. Reproduce the first spectrum in a fixed basis with a uniform
+random permutation and permute the continuation accordingly. The
+original expected trace bound ensures the new mean is at most $\id_k$.
+This preserves total payment. Finite branching suffices by the
+fixed-depth compactness and game correspondence, or by the convex
+hull reduction in \cite{pair} using the Hermitian coordinates of
+order $k$. For two steps the criterion applies directly from any
+diagonal $W,W$. With zero or one step the passive matrix bounds
+the payment. Consequently
+\begin{equation}\label{eq:shortgame}
+ V_j^\C(\id_k)=V_j^{\rm diag}(\id_k)\qquad(0\le j\le3).
+\end{equation}
+This covers the first four physical turns for all the uniform inputs,
+including pure tags. For order two the more specialized result of
+\cite{pair} goes one step further.
+
+Writing $l=\lfloor\sqrt{k}\rfloor$, we have in all three games
+\begin{equation}\label{eq:gameidentity}
+ V_0(\id_k)=V_1(\id_k)=1,\qquad
+ V_2(\id_k)=\frac{k+l(l+1)}{2l+1}.
+\end{equation}
+Indeed, at $X=Y=\id_k$ the payoff is $\E|S|$ and evaluation of the
+matrix constraint on the all-ones vector gives $\E|S|^2\le k$.
+Use $(|S|-l)(|S|-l-1)\ge0$. For equality mix sizes $l,l+1$ to
+give second moment $k$, choosing uniformly within each size of
+positive weight. The symmetric entrywise nonnegative matrix $Q$ has
+row sums one, so $Q\preceq\id_k$. For three tails this yields $5/3$,
+or $p_3=5/9$ even with vanishing conditional error.

@@ -1,0 +1,139 @@
+\section{A sharp boundary for real label filters}\label{sec:mixed}
+One prepared copy of \(\Theta_c\), fixed local bases and product refinements of complete separable instruments. Use the normalized positive determinant-one matrices \(G,N\) of Section~\ref{sec:contact}. Failures are arbitrary separable failures. Let each success satisfy at least one of
+
+\par\smallskip\noindent\(\bullet\)\enspace \(N\) has real entries,
+\par\smallskip\noindent\(\bullet\)\enspace \(G\) has real entries.
+
+The choice may differ from record to record. Let \(p_\cup\) denote this optimum and \(p_{\rm diag}\) the optimum with \(N\) diagonal on all successes. The conclusion is
+\[
+ p_\cup=p_{\rm diag}=1/4\quad(0\le c\le c_d\text{ or }c=1),\qquad
+ p_\cup\ge p_{\rm diag}>1/4\quad(c_d<c<1),
+\]
+where \(m=\sqrt{(1+c)/(1-c)}\) and
+\[
+ m_d=2.069452926846356112\ldots,\qquad
+ c_d=(m_d^2-1)/(m_d^2+1)=0.62140109200447504\ldots .
+\]
+The right-hand inequality and the isolating box are proved in Section~\ref{sec:four}. The unrestricted bound through \(m_0>2.06898\) follows from Section~\ref{sec:dual} and Section~\ref{sec:interpolation}. The case \(c=1\) is separate in \cite{base}. We prove the required bound without using monotonicity and verify the endpoint property of Section~\ref{sec:restricted}. In particular \(p_\cup=p_{\rm diag}\) also holds immediately to the right of \(c_d\), with the three compulsory normalized classes and the coefficient computed there. No positive numerical width for this last assertion is claimed.
+
+Run the following from \texttt{certificates/main} with assertions enabled, Python, python-flint, NumPy and SciPy.
+
+\begingroup\footnotesize\begin{verbatim}
+python -B ../label/certify_diagonal.py
+python -B diag_interval.py
+python -B ../label/completion.py
+python -B ../label/branch.py
+\end{verbatim}
+\endgroup
+
+The first, third and fourth verifiers correspond to Sections~\ref{sec:four}, \ref{sec:movement} and~\ref{sec:restricted}, respectively. The second reconstructs the coefficient identities, the isolating minor, the two real-label bands, the polynomial interpolation and the membership tests. It needs no optimizer.
+
+\subsection{Test}
+
+Use Section~\ref{sec:initial} with \(w=0\), so
+\[
+ L=\begin{pmatrix}1+t&x+\mathrm i y\\x-\mathrm i y&1-t\end{pmatrix},\
+ \gamma=1-t^2-x^2-y^2,\quad R=\begin{pmatrix}1&v\\v&u^2+v^2\end{pmatrix},
+ \qquad G=L^2/\gamma,\quad N=R/u.
+\]
+The physical range is \(\gamma>0,u>0,z_0=1\). These are smooth coordinates with smooth inverse. The variable \(v\) here is a Cholesky off-diagonal, distinct from the diagonal contact parameter denoted below by \(v_*\). Set
+\[
+ b=z_1+z_2+\mathrm i(z_3+z_4),\quad e=-z_1+z_2+\mathrm i(-z_3+z_4),\quad
+ X=2(L\otimes L\otimes I)(z_0 V+bB+eE).
+\]
+Give \(H\) four two-by-two real blocks ordered by label 0 then 1 and within each by sector \(+,-\). At the endpoint these are \(w_j r_j r_j^t\) with \(r_j=(a_j,1)^t\) from the four-ray construction. All weights are positive. For smaller \(m\) the blocks are supplied by the interpolation below. We need
+\[
+ P=\operatorname{tr}\!\left[H \left(R\otimes X^\dagger(I\otimes I\otimes R)X\right)\right]
+ -4\gamma^2u^2z_0^2\operatorname{tr}[H(I\otimes C)]\ \ge0 .
+\]
+Dividing by \(4\gamma^2u^2\operatorname{tr}[H(I\otimes C)]\) gives the normalized success inequality, while a positive test on the full label and central space evaluates failures nonnegatively. The dephased label makes the real-\(G\) completion of squares of Section~\ref{sec:restricted} applicable, block by block or after a real rank-one decomposition. That argument reduces the cost for any complex \(N\) with real \(G\) to a lower bound with real \(N\) and real shears. It uses only reality and the absence of off-diagonal label blocks. The test therefore also applies to the stated union. The local sign protocol realizes the lower probability with \(N=I\).
+
+\subsection{Compressed polynomial identities at the endpoint}
+
+Use the two bands \([-1,7/10]\) and \([7/10,1]\) in \(t\). For either band \([l,h]\) use sixteen real polynomial lists from diag\_base.groups, indexed by \(8a+4d+j\) in increasing order. The indices \(a,d\in\{0,1\}\) specify weight \(\gamma^a\) and parity in \(u\), respectively. The two bits of \(j=0,1,2,3\) specify sign parity under the simultaneous reversal of \(x,y,v,z_2,z_4\) and under conjugation (reversal of \(y,z_3,z_4\)). The lists are obtained by setting \(w=0\) in cholesky.cbases and retaining an independent sublist at the auxiliary value \(m=2\). This simply selects polynomials. No spanning assertion at other parameters follows or is needed. Repeat the last eight lists with weight \((t-l)(h-t)\) in place of \(\gamma\).
+
+In each list \(g\) we construct a matrix \(E\) of full column rank and a positive definite matrix \(B\). The desired identity is \(P=\sum (\text{weight})\,g^t E B E^t g\). To specify the possible columns before compression, give the last eight lists three independent Gram matrices with respective weights \(1,t,t^2\). The coefficient matrix \(A(m)\) has 1269 monomial rows and 2049 columns in this order:
+
+\par\smallskip\noindent\textbf{1.}\enspace 1620 ordinary symmetric Gram coordinates.
+\par\smallskip\noindent\textbf{2.}\enspace The 12 coefficients of \(-P\) as \(H\) varies.
+\par\smallskip\noindent\textbf{3.}\enspace Three groups of 139 band coordinates.
+
+Lower triangles are read by rows and off-diagonal columns include a factor of two. A vanishing product with \(A(m)\) gives the full identity when the three band coordinates are in the proportions \(-lh,l+h,-1\). The kernel calculation in \texttt{diag\_base.py} constructs a polynomial matrix \(K\), supported on a set \(F\) of 1499 columns, with
+\[
+ AK=0,\qquad K_{F,:}=d_0 I_{F,:},\qquad d_0=64m^3(m^2-1).
+\]
+All these equalities are checked over the integers. Thus the image has dimension at most 550 throughout the interval. The elimination uses 550 independent pivot rows at the endpoint. Every pivot and every row content divided out in elimination is checked nonzero in the root enclosure. The pivot coordinates of any kernel vector there are uniquely determined by its \(F\) coordinates.
+
+We next justify 30 or 24 additional linear restrictions on the image containing the compressed columns \textbf{and} the given target. Here and below a compression by evaluation vectors means that the columns of \(E\) form a basis of the simultaneous nullspace of those rows. The inverted minors in diag\_contact.compression certify that the indicated rows are independent. The following vanishing statements hold for each weighted product of two compressed polynomials as well as for \(P\).
+
+\subsubsection{Interior points}
+
+At the flat point \(t=x=y=v=z_1=\dots=z_4=0,\ u=z_0=1\), the value and first derivatives vanish. For the Gram products this follows from centering. For \(P\) its value is zero by definition. The three stationary tangent equations in the four-ray construction kill the derivatives in \(t,z_1,u\), and the others follow by the two symmetries and homogeneity.
+
+On the first band also impose vanishing of each compressed polynomial at the nonflat contact. In terms of the coordinates \((m,v_*,a_*,t_*,p_*,q_*)\) of Section~\ref{sec:four} it is
+\[
+ t=(a_*^2-1-t_*^2)/D,\quad y=2a_*t_*/D,\quad D=a_*^2+1+t_*^2+2a_*,
+ \quad u=1/v_*,\quad z_1=p_*,\quad z_4=q_*,\quad z_0=1
+\]
+with the remaining coordinates zero. This is just the trace-two square-root chart. Only parities 0 and 3 can be nonzero since the product of the two reversals fixes the point. The value and first derivatives of every compressed product vanish there. For \(P\), contract the four Schur equations with the positive weights and use the three flat tangent equations. This gives zero value. The remaining five stationary equations give zero derivatives along the displayed contact parameters other than \(m\), using the Schur derivative identity with the rays held fixed. The product symmetry and homogeneity supply the other first derivatives. These assertions include the conjugate contact by symmetry.
+
+\subsubsection{Two boundary evaluations}
+
+One evaluation takes \(u=v=0\). The other takes the leading degree in the pair \(u,v\), degree two for each generator at most and degree four for the target. The first selects label 0 and last coordinate 0, the second selects label 1 and last coordinate 1 times \((u^2+v^2)^2\). For the chosen label let \(A<0<D\) be the first coordinates of the rays in the plus and minus sector, respectively, and put
+\[
+ s=\sqrt{-AD},\quad t=(1-s^2)/(1+s^2),\quad x=0,\quad y=2s/(1+s^2),\quad
+ \xi=m-\mathrm i s .
+\]
+Then \(L\) has rank one with row direction \((1,\mathrm i s)\). Set \(z_0=1\), and start with \(b=e=\mathrm i\lambda\), where \(\lambda=s(1-m/A)/m^2\) for label 0 and \(\lambda=m(m-D)/s\) for label 1. Also allow the changes
+\[
+ b\mapsto b+\rho,\qquad e\mapsto e+\eta\rho,\qquad
+ \eta=-\xi/\bar\xi\ \text{for label 0},\quad
+ \eta=\xi/\bar\xi\ \text{for label 1}.
+\]
+
+For a sector sign \(\sigma\) and corresponding coordinate \(a\), the surviving amplitude, up to a common scalar, is
+\[
+ (a+\mathrm i s)(F+S/2)+\sigma(a-\mathrm i s)(J+S/2).
+\]
+Here \((F,J,S)=(\xi,-\bar\xi,m(\xi b+\bar\xi e))\) at 0 and \((-m\xi,-m\bar\xi,\xi b-\bar\xi e)\) at 1. The two coefficient rows are proportional since \(s^2=-AD\). Substitution kills the plus amplitude at label 0 and the minus amplitude at label 1. The changes leave \(S\) unchanged. Thus both amplitudes vanish in either evaluation.
+
+At the finite evaluation \(P\) and every first derivative vanish. Indeed the trace term is a nonnegative polynomial for all real variables and is zero at this point, and the subtracted term contains \(\gamma^2\). At the leading evaluation the same holds for the coefficient of each quartic monomial, with derivatives in variables other than \(u,v,m\). The cubic terms themselves vanish too. Otherwise the nonnegative trace polynomial restricted to a line in \(u,v\) would have odd leading degree three. The subtracted term has degree only two in \(u,v\).
+
+For each generator we impose at \(\rho=0\) the finite evaluation and the three coefficients of its leading evaluation. In the even \(u\) lists only the finite value and the \(u^2,v^2\) coefficients are relevant, and only in parities 0 and 3. In the odd lists just the \(uv\) coefficient in parities 1 and 2 can survive. This accounts for all rows used in diag\_contact.allowed. The same vanishings hold for every \(\rho\). In fact in the generating list cholesky.cgroups, terms containing \(\gamma\) vanish at either evaluation. The shear dependence that remains is through \(bLz+eLh\) at 0 and \(bLz-eLh\) at 1, with the column directions \(z,h\) of Section~\ref{sec:contact}. Centering adds terms independent of the shears. Taking real or imaginary parts and the sign projections preserves the assertion. Conjugation conjugates the null relation, and the other reversal sends \((b,e)\) to \((-e,-b)\), \(s\) to \(-s\) and \(\eta\) to \(1/\eta\). Thus the compressed products obey exactly the required vanishing and differential restrictions, including the cubic condition since both leading quadratic parts vanish.
+
+\subsubsection{Exact rank and positivity}
+
+The finite list of evaluations in derivative\_points uses \(\rho=0,1,\mathrm i,2+\mathrm i\). The routine verified\_jets computes an interval minor of the resulting linear forms applied to the raw coefficient matrix. Its determinant excludes zero for 30 rows on the first band and 24 rows on the second. Thus the joint span of the compressed columns and target has dimension at most 520 and 526 respectively. The auxiliary data \texttt{diag\_indices.json} specify the rows and columns, the nullspace pivots, an equally large minor made of compressed Gram columns alone, and integer seeds in units of \(10^{-14}\). All are checked by the verifier. The resulting compressed Gram problems have 1425 and 1528 entries.
+
+Interval linear solves certify invertibility of the indicated minors and enclose the exact corrections on their columns. The selected rows detect every vector of the joint span because of the dimension bounds. Solving these rows therefore cancels \textbf{all} coefficients, even those omitted from the solve. Unpivoted interval elimination with strictly positive diagonal pivots verifies every \(B\succ0\). These calculations use Arb balls enclosing the isolating box of Section~\ref{sec:four}. The enclosures contain the exact solution, and no test for numerical residual alone is used as an identity.
+
+\subsection{Equality and quadratic nondegeneracy}
+
+Write \(T,Y,U,P_1,P_4\) for \(t,y,u,z_1,z_4\) at the contact. We have \(0<T<7/10\), \(Y>0\), and \(\gamma_*=1-T^2-Y^2>0\). At \(z_0=1\), \texttt{diag\_rigidity.py} proves membership in the ordinary odd lists (indices 4 to 7) of the following polynomials, in the corresponding parities:
+\[
+ ut,\quad ut^2,\quad ux,\quad uy,\quad uty,\quad uy^2,\quad
+ u\gamma v,\qquad u\gamma z_j\quad(1\le j\le4).
+\]
+This is exact rational row reduction, representing \(m\) times the requested polynomial using the generators and their first two multiples by \(m\). Each listed polynomial has zero leading \(uv\) evaluation at the boundary, including \(u\gamma v\) because \(\gamma=0\) there.
+
+Equality forces each compressed ordinary list to vanish by strict definiteness. On band two \(ut=0\) is impossible. On band one each of the lists of parity 0 and 3 before compression is a multiple of its contact evaluation. In parities 1 and 2 the possible boundary row has zero value on the displayed combinations. Dividing by \(u>0\), we get
+\[
+ x=v=z_2=z_3=0,\qquad t^2=Tt,\quad y^2=Y^2 t/T,\quad ty=Ty,
+ \quad \gamma z_1=\gamma_*P_1 t/T,\quad
+ \gamma z_4=\gamma_*P_4 y/Y .
+\]
+Hence all variables other than \(u\) have their flat or one of the two conjugate contact values. Since \(v=0\), \(P\) is a quadratic in \(u^2\) on each such line, with positive leading coefficient (verified from the original target polynomials). It has a stationary zero at \(u=1\) or \(u=U\), respectively. Thus there are just three zeros.
+
+The same compressed combinations, linearized at a zero, give the differentials of the displayed constraints. For example \(u(t^2-Tt)\) is a linear combination of the compressed polynomials, as is \(u(ty-Ty)\). Their differentials first fix \(dt=0\), then \(dy=0\) using the second equation in \(y\) at the nonflat zeros and \(ty=Ty\) at the flat zero. The remaining equations fix all directions except \(du\). Every null vector of the Hessian must kill these differentials by the positive definite Gram representation near the zeros. The quadratic in \(u^2\) is strictly curved in \(u\) at each positive stationary zero, ruling out the last direction. This proves a positive definite Hessian in all nine physical coordinates. Positive normalization and smooth invertible coordinate changes preserve it at a stationary zero.
+
+\subsection{Complete interval}
+
+For \(0\le s\le1\) put \(m(s)=m_d+s(2.06898-m_d)\). In either band let \(X_0\) denote the exact vector of 2049 entries just constructed at \(m_d\), including the label and three band copies. Let \(V(s)\) be the vector built from \texttt{diag\_bridge0.txt} or \texttt{diag\_bridge1.txt} and the common \texttt{diag\_label.txt}. Rows give lower triangle entries in ascending powers of \(s\), with integer coefficients divided by \(10^{17}\). The label file replaces the label coordinates and the last 139 entries of each bridge file supply a single band matrix list in the indicated three proportions.
+
+Use the exact projection
+\[
+ \frac{K(m(s))}{d_0(m(s))}\big((1-s)X_0+sV(s)\big)
+ =(1-s)X_0+\frac{s}{d_0(m(s))}D(s),\qquad
+ D(s)=(1-s)\frac{(K-d_0 I)X_0}{s}+KV(s).
+\]
+The numerator divided by \(s\) vanishes at the origin by pivot uniqueness, so \(D\) is polynomial. All band entries are free, so their proportions remain exact. The twelve rows of \(K\) for the label involve only the label. Hence both bands have the same test. The denominator is positive. The verifier bounds each Bernstein control of the ordinary Gram blocks, single band list and common label blocks of \(D\) by interval \(LDL^t\), with 1196 strictly positive definite controls in total. Convexity gives positivity for the entire interval. The projection identity supplies every polynomial coefficient exactly. Together with the overlap and the endpoint argument this proves the claimed boundary.

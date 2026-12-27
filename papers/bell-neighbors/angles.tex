@@ -1,0 +1,277 @@
+\section{Flat \texorpdfstring{$AD$}{AD} and contrast at most 39/50}\label{sec:nb-angles}
+In this section $B=I$. By \eqref{eq:nb-reduction} it suffices to
+consider $0<v\le39/50$ and $\tau(MD)<1$. Put $D_0=I-vN$ and write
+\begin{equation}\label{eq:nb-angles}
+ \begin{gathered}
+ H=\frac{I+v x N+v z X_\phi}{\sqrt{1+k}},\qquad
+ X_\phi=\begin{pmatrix}0&e^{\mathrm i\phi}\\e^{-\mathrm i\phi}&0\end{pmatrix},
+ \qquad z\ge0,\\
+ k=f(x^2+z^2)<1,\qquad M_0=I-vxN-vzX_\phi .
+ \end{gathered}
+\end{equation}
+Thus $M_0$ is a positive scalar multiple of $M$.
+Let $r=\sqrt{1+k}-1$. Since $\tau(MD)<1$,
+$fx>r(3+r)/(1+r)$, so $x>0$ and
+\[
+ v>\frac{1-(1-k)/\sqrt{1+k}}{\sqrt k}.
+\]
+The right side increases with $\sqrt k$ for $0<k<1$, as the derivative
+has the sign of $1+3k-(1+k)^{3/2}>0$. At $\sqrt k=2/3$ it exceeds
+$39/50$. Hence
+\[
+ 0<k<4/9,\qquad
+ \lambda_0=\frac{x^2+z^2}{x}=\frac{k}{fx}
+       <\frac{(2+r)(1+r)}{3+r}<\frac56 .
+\]
+The parameter $\lambda_0$ refers only to $H$. Use the local scalars
+\begin{equation}\label{eq:nb-l}
+ l=1-fx,\quad b=x-\tfrac65(x^2+z^2),\quad d=fb,\quad
+ \delta=d/l,\quad \gamma=1-f/2,\quad \ell=7/8 .
+\end{equation}
+Then $l>0$, $\delta\ge0$ and
+\[
+ (1+\delta)\tau(MD)=\frac{(1-6k/5)\sqrt{1+k}}{1-k}\ge1 .
+\]
+The difference of the squared numerator and denominator is
+$k(15-49k+36k^2)/25$, nonnegative up to $4/9$.
+
+\subsection{Choice of the projected columns}
+Initially suppose $U$ invertible. Choose a diagonal phase so that
+\[
+ J=UU^\dagger=j(I+eN+X),\qquad
+ X=\begin{pmatrix}0&\sigma\\ \sigma&0\end{pmatrix},\qquad
+ \sigma\ge0,\quad t=\sqrt{e^2+\sigma^2},\quad
+ j=\tau J=\frac{\|U\|^2}{1+t}.
+\]
+The relative phase of $H$ is retained in $\phi$. Put
+\[
+ S=XN,\qquad Y=N+S,\qquad T=I+vY,\qquad P=I-J,\qquad J_3=J^3.
+\]
+As $YJ=JY^\dagger$, $R_0=U^{-1}Y U$ is traceless Hermitian with
+$R_0^2=(1-\sigma^2)I$. Write $W=U^\dagger U$ and $P_1=I-W$.
+The free matrix in \eqref{eq:nb-proj} is still denoted by $W_{\rm test}$.
+Define
+\[
+ L_0=-\ell v R_0 U^\dagger,\qquad
+ T_1=(I+vR_0)(I/2+\delta W^3).
+\]
+In \eqref{eq:nb-proj} and \eqref{eq:nb-projpay} use $G_0$ from
+\eqref{eq:nb-g0} and take
+\begin{equation}\label{eq:nb-test}
+ \begin{aligned}
+ E&=\big[(1/2+\delta)(D+v\gamma S)+H D M/2\big]A^{-1},\\
+ J_{\rm test}&=-v L_0 N A^{-1}/2,\qquad
+ T_{\rm test}=T_1+I/2,\qquad p_{\rm test}=v/2 .
+ \end{aligned}
+\end{equation}
+Here the subscript denotes the variables $J,T,p$ in the projected
+criterion. The two traces in \eqref{eq:nb-projpay} are
+$\Re\tau(M E A)=(1+\delta)\tau(MD)$ and
+$1+\delta\tau((I+vR_0)W^3)$, both at least one since $S$ is
+anti-Hermitian and $I+vR_0$ is positive.
+
+A factor of $F_*^{-1}$ in \eqref{eq:nb-proj} is
+$a C_0^{-1/2}M_0$, where
+\[
+ C_0=\tfrac12(a^2M_0^2+D M_0^2D).
+\]
+Indeed $M_0 F_* M_0=C_0/a^2$ by \eqref{eq:nb-g0}.
+The two column matrices $\mathcal A,\mathcal B$ representing the left
+side of \eqref{eq:nb-proj} have upper two rows and lower four rows
+\[
+ \begin{aligned}
+ \mathcal A_s&=a C_0^{-1/2} M_0 E,&
+ \mathcal B_s&=a C_0^{-1/2}(M_0 U T_1+D M_0 U/2),\\
+ \mathcal A_i&=\frac1{\sqrt2}
+       \binom{-\sqrt{P_1} L_0 A}{a\sqrt{P_1} L_0 A^{-1}},&
+ \mathcal B_i&=\sqrt2\binom{\sqrt{P_1}T_1}{a\sqrt{P_1}/2}.
+ \end{aligned}
+\]
+Replace the pair by $\mathcal A A,\ \mathcal Z=\mathcal B-\mathcal A A U$.
+This invertible congruence makes the upper bound on the Gram matrix
+block diagonal with first block $D$ and free second block of half
+trace $1-\tau(DJ)$. Put
+\begin{equation}\label{eq:nb-cz}
+ \begin{aligned}
+ C&=l^2 C_0,\qquad
+ L=(l/2+d)M_0(D+v\gamma S)+(l/2)D M_0,\\
+ F&=v(l/2+d)S/2-b T(I-J_3),\qquad Z=l M_0 F .
+ \end{aligned}
+\end{equation}
+By $U R_0=Y U$ and $1-\gamma=f/2$,
+\[
+ \mathcal A_s A=a C^{-1/2} L,\qquad
+ \mathcal Z_s=(af/l)C^{-1/2} Z U .
+\]
+
+\subsection{Three scalar inequalities}
+Define
+\begin{equation}\label{eq:nb-gr}
+ \begin{aligned}
+ V_0&=(1-\sigma^2)J-(YJ)^2,\qquad H_0=(D V_0 D+a^2 V_0)/2,\\
+ G&=D-\ell^2 f H_0,\\
+ R&=\ell D\big[l(Y P Y+N Y P)/2+v b\,Y P T J_3\big]-\ell^2 l H_0,\\
+ b_0&=\tfrac12\sigma^2(1-j)l^2-2b\,\tau(P T J_3(lI+dJ_3)T)
+             +2l\,\tau(R J)+\ell^2l^2\tau(H_0 J).
+ \end{aligned}
+\end{equation}
+Then
+\[
+ \begin{aligned}
+ D-A\mathcal A_i^\dagger\mathcal A_i A&=G,\\
+ A\mathcal A_i^\dagger\mathcal Z_i&=(f/l)R U,\\
+ 1-\tau(DJ)-w(\mathcal Z_i)&=(f/l^2)b_0 .
+ \end{aligned}
+\]
+Indeed $L_0^\dagger P_1 L_0=\ell^2 f V_0$ and
+\[
+ A\mathcal A_i^\dagger\mathcal B_i
+    =\ell v D[Y P T(I/2+\delta J_3)-D_0 Y P/2]U .
+\]
+In $w(\mathcal B_i)$ the terms independent of $\delta$ sum to
+$1-\tau(DJ)-f\sigma^2(1-j)/2$ and the others give
+$2\delta\tau(P T J_3(I+\delta J_3)T)$. Substitution of
+$\mathcal Z_i=\mathcal B_i-\mathcal A_i A U$ proves the identities.
+The matrices $V_0,H_0,G,R$ are real in this basis. The matrix $U$ may
+still be complex. Since $0\preceq V_0=U R_0 P_1 R_0 U^\dagger\preceq I$,
+we have $H_0\preceq D$ and $G>0$.
+
+Introducing $C$ by the Schur complement to account for the upper rows
+gives the sufficient condition
+\[
+ \begin{pmatrix}
+ C&aL&(af/l)Z U\\
+ aL^\dagger&G&-(f/l)R U\\
+ *&*&W_1
+ \end{pmatrix}\succeq0,\qquad \tau W_1=(f/l^2)b_0 .
+\]
+For
+\[
+ \mathcal L=\begin{pmatrix}C&a L\\a L^\dagger&G\end{pmatrix},
+ \qquad \mathcal V=\binom{a Z}{-R},
+\]
+it therefore suffices to verify
+\begin{equation}\label{eq:nb-three}
+ \begin{aligned}
+ P'_1&=\det(G)\tau C-a^2\tau(L\ad(G)L^\dagger)>0,\\
+ P'_2&=\det\mathcal L>0,\\
+ P'_3&=b_0\det\mathcal L-f\tau(\mathcal V^\dagger
+                       \ad(\mathcal L)\mathcal V J)\ge0 .
+ \end{aligned}
+\end{equation}
+The first two inequalities give the signs of the trace and determinant
+of the Schur complement of $G$, hence $\mathcal L>0$. The third is
+the half-trace condition after taking the remaining Schur complement.
+The adjugate here is the cofactor adjugate also in order four.
+
+The generator \texttt{generate\_angles.py} uses
+\[
+ \det\mathcal L=\det C\det G-2a^2\tau(L^\dagger\ad(C)L\ad(G))
+                       +a^4\det L\det L^\dagger .
+\]
+The blocks of $\ad(\mathcal L)$ follow by differentiating this identity,
+treating $aL$ and $aL^\dagger$ as independent blocks. In the final
+scalars only even powers of $a$ occur.
+
+\subsection{Azimuth and cube variables}\label{sec:nb-azimuth}
+The generator works over the rationals. Its variables $o,p$ denote
+$\sigma,e^{\mathrm i\phi}$, respectively. To avoid negative powers it
+encodes $M_0$ and its adjoint as $pM_0$, introducing an overall $p^n$
+with $n=2,4,4$ respectively. It removes this and the positive factor
+$v^n$, checking divisibility. It checks that the powers of $p$ are now
+symmetric with indices in $[-2,2]$, and that all powers of $\sigma$
+and $z$ in each index have the parity of the index.
+
+Use an angular variable $h$ local to the certificate, unrelated to the
+physical success weights. Put
+\begin{equation}\label{eq:nb-cube}
+ \begin{gathered}
+ e=t(2y-1),\qquad \sigma=2t\sqrt{y(1-y)},\qquad
+ x=\lambda_0 h,\qquad z=\lambda_0\sqrt{h(1-h)},\\
+ j=u/(1+t),\qquad u=\|U\|^2.
+ \end{gathered}
+\end{equation}
+The temporary output uses variables $v,2y-1,t,j,h,\lambda_0$ in this
+order. Each polynomial gives two or three files for harmonics $0,1,2$,
+with the factor $2\sqrt{y(1-y)h(1-h)}$ left out for harmonic one.
+Including the conjugate powers and multiplying by $(1+t)^{\deg_j}$
+gives the form
+\begin{equation}\label{eq:nb-harm}
+ A_0+4\sqrt{y(1-y)h(1-h)}\,A_1\cos\phi+2A_2\cos(2\phi).
+\end{equation}
+Its coefficients are polynomials on the unit cube of
+$(5v/4,y,t,u,h,6\lambda_0/5)$. This enlarges the polynomial check to
+$v\le4/5$. The preceding reduction for $H$ still uses $v\le39/50$.
+
+\subsection{Two checks of the angular coefficients}\label{sec:nb-pairs}
+The program \texttt{angles.cpp} uses the unnormalized Bernstein basis
+\[
+ B_i^n(s)=s^i(1-s)^{n-i},\qquad 0\le i\le n,
+\]
+and zero outside the index range. All basis functions are nonnegative
+on $[0,1]$, with at least one strictly positive at each point.
+The coefficient for $s^l$ at index $i$ is $\binom{n-l}{i-l}$.
+For $y$ first expand $(2y-1)^l=(y-(1-y))^l$. For $t$ include the
+factor $(1+t)^{\deg_j-l}$ for powers $j^l$. Clear the positive
+denominators jointly for all harmonics, including the rational scales
+$4/5$ for $v$ and $5/6$ for $\lambda_0$. In $y,h$ the degrees for $A_1$
+are one below those common to $A_0,A_2$.
+
+Fix the four indices outside $y,h$. The two remaining indices admit
+two checks.
+
+\paragraph{First check.}
+Write $a_{ij},b_{ij},c_{ij}$ for the coefficients of $A_0,A_1,A_2$.
+Require $d_{ij}=a_{ij}-2|c_{ij}|\ge0$, strictly for the first two
+polynomials in \eqref{eq:nb-three}. On each square of four consecutive
+indices require
+\[
+ 16 b_{ij}^2\le\min(d_{ij}d_{i+1,j+1},d_{i+1,j}d_{i,j+1}).
+\]
+The radical times the lower-degree basis function is the geometric
+mean of the basis functions on either diagonal. Each pair supplies
+half the contribution of $4|b_{ij}|$ by the arithmetic mean inequality
+using a quarter of each available coefficient. Each index belongs
+to at most four squares. In strict cases a positive part remains at
+the corners, and at every point of the unit square at least one corner
+function is positive.
+
+\paragraph{Second check.}
+If the first check does not suffice, substitute
+$s=w^2/(w^2+(1-w)^2)$ in $y,h$ separately and clear positive
+denominators. With doubled degrees the entries of $A_0,A_2$ occur at
+even indices, and those of the radical times $A_1$ at odd indices.
+Split each axis in half using $w/(1-w)$ from zero to one and its
+reciprocal on the other half. After reversing indices for the second
+half, convert ordinary monomials to the indicated basis.
+For each index in each box let $a,b,c$ be the three coefficients with
+the radical incorporated into $b$. In the variable $|\cos\phi|$ the
+quadratic has the usual three Bernstein coefficients
+$a-2c,\ a-2c\pm2b,\ a+2c\pm4b$ according to the sign. Check
+$a-2c-2|b|$ and $a+2c-4|b|$ with the required sign. This proves
+\eqref{eq:nb-three}. The counts are
+\[
+ \begin{array}{c|c|r|r}
+ &\text{Common degrees}&\text{Four-index choices}&\text{Second checks}\\ \hline
+ P'_1&15,6,8,4,4,6&5040&0\\
+ P'_2&24,6,8,4,8,12&14625&182\\
+ P'_3&28,9,17,11,10,16&106488&661
+ \end{array}
+\]
+For singular $U$ take a sequence of invertible contractions approaching
+it. The Hermitian $R_0$ have norm at most one. All Gram variables remain
+bounded for fixed $v$, including the positive free block of half trace
+one. A subsequence gives the limit in the closed conditions.
+
+\paragraph{Integer sizes.}
+The program checks denominators and sizes on input. Each file contains
+fewer than $2^{18}$ terms, integer coefficients of magnitude below
+$2^{46}$ and denominator adjustment factors below $2^{28}$.
+By the binomial formula and the two rational scalings, the six axis
+factors are bounded by $2^{94},2^9,2^{28},2^{11},2^{10},2^{58}$,
+respectively. The first is calculated in 128 signed bits and the rest
+in 64. Even summing over all terms the intermediate magnitude is below
+$2^{302}$. The second check adds factors of at most $2^{18}$ and
+$2^{20}$ and final combinations of size less than eight. Signed
+384-bit integers suffice, with 768 bits for the products of two entries
+in the first check.

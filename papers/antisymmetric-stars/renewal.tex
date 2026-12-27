@@ -1,0 +1,200 @@
+\section{Equality at bounded depth}\label{sec:reduction}
+
+We distinguish the input weights $w_{ij}$ from the vector $c>0$
+used to bound the probability. In local dimension $m$ take
+\[
+ 0<w_{ij}\le c_i c_j/Z,\qquad D=\diag(c),\qquad
+ T=\Tr D,\qquad L(c)=\frac{\sum_i c_i^2}{2Z}.
+\]
+Call a pair tight if $w_{ij}=c_i c_j/Z$. For product weights one
+can take $c=d$, though a different choice will be useful below.
+
+\subsection{The bound and its equality conditions}
+
+We give the argument for the bound of \cite{weights} to keep track of
+the local effects at equality. For cumulative local maps $A,C$ put
+\[
+ X=\sqrt D\,A^\dagger A\sqrt D,\qquad
+ Y=\sqrt D\,C^\dagger C\sqrt D,\qquad
+ \Pi(X,Y)=\Tr(XY)/(2Z).
+\]
+This nonnegative quantity is the value of the linear functional with
+matrix $F(D\otimes D)/(2Z)$ on the product effect, where $F$ swaps
+the two inputs. It sums to $L(c)$ over a complete separable
+instrument, including its failures.
+
+Refine a successful operation into products of two-row maps, absorbing
+the corrections. Positivity and full support on the antisymmetric
+subspace force each product to map that subspace into the singlet
+line. On a branch of positive yield both maps have rank two. For their
+rows $a_i,b_i$, $i=0,1$, this gives
+\[
+ a_0\wedge b_0=a_1\wedge b_1=0,\qquad
+ a_0\wedge b_1+a_1\wedge b_0=0 .
+\]
+Thus $b_i=\gamma_i a_i$ and row independence gives
+$\gamma_0=\gamma_1=\gamma$. The product effect is $E\otimes E$
+for $E=|\gamma|A^\dagger A$. With $M=\sqrt D\,E\sqrt D$ and
+positive eigenvalues $\mu,\nu$ of $M$, the yield is
+\[
+ \sum_{i<j}w_{ij}\det E[ij]\le
+ \frac1Z\sum_{i<j}\det M[ij]=\frac{\mu\nu}{Z}
+ \le\frac{\mu^2+\nu^2}{2Z}=\Pi(X,Y),
+\]
+where brackets denote principal submatrices. Equality requires $X,Y$
+to be multiples of one rank-two orthogonal projection. On any branch
+of zero yield equality requires $XY=0$, by
+$\Tr(XY)=\norm{\sqrt X\sqrt Y}_F^2$. This proves $p_{\rm SEP}\le L(c)$.
+
+We will also use the following sufficient condition for equality.
+Suppose there are nonnegative symmetric edge weights $\lambda_{ij}$
+on tight pairs with degrees $c_i^2$. Take as success effects
+$\lambda_{ij}E_{ij}\otimes E_{ij}$ with
+$E_{ij}=\proj{i}/c_i+\proj{j}/c_j$. Positive square roots followed by
+a common relabelling give probability $\lambda_{ij}/Z$ on that pair.
+The sum is diagonal with entry one on $\ket{ii}$ and
+$\lambda_{ij}/(c_ic_j)\le1$ on $\ket{ij}$ for $i\ne j$, since
+$\lambda_{ij}\le\min(c_i^2,c_j^2)$. The complement consists of
+nonnegative multiples of product basis projections.
+When every pair is tight, degrees $v_i\ge0$ are realizable whenever
+$2\max_i v_i\le\sum_i v_i$. Indeed, partition a circle into intervals
+of lengths $v_i$ and measure the part of interval $i$ whose antipode
+belongs to interval $j$. The half-turn is an involution and no interval
+overlaps its own translate in positive length. The zero vector needs
+no edges. We call such a degree vector balanced.
+
+\subsection{A tree of nonnegative vectors}
+
+Start with $(x,y)=(c,c)$. In one turn split one vector into a finite
+sum of nonnegative vectors and keep the other fixed in every child.
+Allowed leaves have disjoint supports or are two positive multiples
+of the same pair indicator. Positive factors can be carried separately
+on each side. Equivalently, normalize each vector to sum one and
+split it into a law with the prescribed mean, omitting zero children.
+
+\begin{theorem}\label{thm:reduction}
+Suppose $w_{ij}=d_i d_j/Z$ with $d_i>0$ and $d^2=(d_i^2)_i$
+balanced. Then $p_{\rm SEP}=L(d)$. For each integer $N\ge0$ the
+following are equivalent.
+\begin{enumerate}
+\item $p_{N,\lim}=L(d)$.
+\item An exact protocol attains $L(d)$ in at most $N$ turns.
+\item A tree from $(d,d)$ has only allowed leaves by depth $N$.
+\end{enumerate}
+More generally, for the positive weights bounded by $c_i c_j/Z$
+above, the first two assertions with $L(c)$ still imply the tree
+condition from $(c,c)$. Conversely, such a tree suffices if every
+pair on which it succeeds is tight.
+\end{theorem}
+
+\begin{proof}
+The separable value follows by using degrees $d_i^2$.
+We first justify compactness at fixed depth, allowing arbitrary private
+ancillas and public outcome spaces. Use the reference input
+$(D/T)\otimes(D/T)$ and normalize the cumulative maps so that $X,Y$
+have trace one. Initially $X=Y=D/T$. Conditional on the public history
+the next position of the active party has mean its current position,
+since before normalization its child effects sum to its effect.
+The conditional reference probabilities are the ratios of weighted
+traces. This also holds with integrals.
+
+Retain the private environments purifying each public operation.
+The image of a cumulative map has dimension at most $m$, and its
+input Gram matrix determines the map up to an isometry on the image.
+Every splitting of the effect is possible there. In fact if
+$\sum_j S_j=A^\dagger A$, use effects
+$(A^+)^\dagger S_j A^+$ on the image, where $A^+$ is the pseudoinverse,
+and complete arbitrarily off the image.
+
+At a terminal history incorporate deterministic corrections into
+purified maps to qubits with environments of dimension at most $2m$
+per side. The two qubit components of each of the $m$ columns span
+at most that many environment dimensions. The normalized maps with
+the prescribed Gram matrices and the public accept or reject flag
+form a compact graph as $X,Y$ vary. Record the accepted trace and
+the accepted overlap with the singlet, both multiplied by $T^2$
+to undo the reference normalization. Both are continuous, with the
+environments traced out. Their reference expectations are the
+physical weights.
+
+Induct on depth for the graph of attainable pairs of weights over
+$X,Y$. For fixed passive position take the convex hull of the child
+active positions together with their two continuation weights,
+prescribing the mean active position. By Carath\'eodory's theorem
+$m^2+3$ terms suffice. With this uniform bound the graph is a compact
+image of a closed subset of a compact product, even as the passive
+position varies. Stopping or choosing the actor gives a finite union,
+and public randomness a further compact convexification at fixed
+positions. Integrals add no points. The limiting weights at zero
+conditional error therefore admit a finite tree with the same depth.
+Positivity forces every nonzero accepted output into the singlet line.
+
+At equality every leaf saturates $\Pi$, also after privately refining
+the final environments. A zero-yield leaf has $XY=0$ before refinement.
+At a positive leaf fix two environment components giving positive
+yield. Any other nonzero component on the first side has nonzero
+output with the fixed second component, since a nonzero row has a
+nonzero wedge with one of two independent rows and the input has
+full antisymmetric support. The same holds on exchanging sides.
+The equality conditions force all these scaled effects to be
+proportional to the same projection. Summing over components gives
+$X=Y=P/2$ for a rank-two projection $P$. No extra public turn was used.
+
+The product $XY$ is an entrywise martingale because only one factor
+changes at a time. It is positive semidefinite at the leaves, hence
+at every node. In particular $X$ and $Y$ commute throughout.
+Choose a common eigenbasis at a parent. When $X$ changes, each child
+$X_j$ is block diagonal on the eigenspaces of $Y$. Within each block
+its diagonal in the parent basis is a convex combination of permutations
+of its eigenvalues, by the doubly stochastic matrix of squared unitary
+entries and the Birkhoff theorem. Replace the child by these permutations
+in the same turn. They preserve the passive vector and admit the
+child's continuation by induction from the leaves, with simultaneous
+relabelling. Their weighted mean gives exactly the parent's diagonal.
+The other actor works identically. This proves the tree condition
+without assuming a common basis for different children.
+
+Conversely, implement $v=\sum_j w_j v^{(j)}$ by diagonal Kraus entries
+$\sqrt{w_j v^{(j)}_i/v_i}$ for $v_i>0$, completing on unused coordinates.
+Telescoping gives local effects with entries $v_i/c_i$ times the
+accumulated external factors on that side. Disjoint supports cost
+zero and are rejected. At a pair leaf only the corresponding singlet
+survives, with the same ordering on both sides. For a tight pair its
+yield equals $\Pi$. The public history identifies the leaf, so no
+further announcement is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:rational}
+For fixed depth the feasible vector pairs form a finite union of
+products of rational polyhedral cones. In particular if
+$(1;x)$ on both sides is feasible and $\norm{x}_2=1$, all entries of
+$x$ are rational.
+\end{lemma}
+\begin{proof}
+At depth zero use products of disjoint coordinate faces and products
+of each pair ray with itself. Zero belongs to a disjoint-support leaf
+with any opposite vector. Given a union of $U_i\times V_i$, prepending
+a split of the first vector gives the union over nonempty index sets
+$J$ of
+\[
+ \left(\sum_{i\in J} U_i\right)\times
+ \left(\bigcap_{i\in J} V_i\right).
+\]
+Group children by a compatible index for one direction and use the
+definition of the sum for the other. Finite sums preserve rationality
+by generators and intersections by inequalities. Exchange the two
+sides and take the union to allow either actor.
+
+At every allowed leaf $x_0y_0-\sum_{i>0}x_i y_i\le0$ and this
+quantity is additive over each split. Each cone product restricted to
+equal vectors with center one therefore gives a rational polyhedron
+of tails outside the open unit ball. Every point of the polyhedron on
+the sphere is extreme by strict convexity, hence rational. Equivalently,
+on the uniform ray the feasible parameters at fixed depth form a
+finite union of closed intervals with rational finite endpoints,
+allowing singletons. None lies below $1/\sqrt{k}$ for $k$ tails.
+\end{proof}
+
+\input{renewal_limit}
+\input{renewal_classification}
+\input{renewal_cycles}

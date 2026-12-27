@@ -1,0 +1,212 @@
+\subsection{A determinant term in the area estimate}\label{sec:crossing-area}
+
+Write $L(E)=\bigwedge^2 E$. In exterior dimension six, with
+coordinates $12,13,14,23,24,34$, let $J$ be the symmetric real
+matrix interchanging complementary pairs with signs $+,-,+$.
+Thus $J^2=I$ and
+\[
+ z^\top Jz=2(z_{12}z_{34}-z_{13}z_{24}+z_{14}z_{23}),\qquad
+ L(G)^\top J L(G)=(\det G)J
+\]
+for square $G$ of order four, by the exterior product.
+For a matrix $W$ with singular values in nonincreasing order,
+padded with zeros, put
+\[
+ \chi(W)=\max\{0,\sigma_1+\sigma_2-\textstyle\sum_{j>2}\sigma_j\}.
+\]
+We use the following sufficient condition. For $Z$ with six rows
+and $c\ge\chi(Z^\top J Z)$, the function on effects of order four
+\begin{equation}\label{eq:cross-local}
+        E\longmapsto
+ \sqrt{\Tr(ZZ^\dagger L(E))+c\sqrt{\det E}}
+\end{equation}
+is concave and homogeneous of degree one.
+
+\paragraph{A scalar criterion.}
+For $d_{ij},c\ge0$ consider
+\[
+ g(x)=\sqrt{\sum_{i<j}d_{ij}x_i x_j+c\sqrt{x_1x_2x_3x_4}},\qquad
+ R=(2\sqrt{d_{12}d_{34}},2\sqrt{d_{13}d_{24}},2\sqrt{d_{14}d_{23}}).
+\]
+Concavity on the nonnegative orthant follows if
+$c\ge R_i-R_j-R_k$ for all distinct $i,j,k$ in $\{1,2,3\}$.
+To test the Hessian at an interior point $x^0$, rescale each variable
+by its coordinate of $x^0$. This multiplies all $R_i$ and $c$ by
+$\sqrt{\prod x_i^0}$. In the new coefficients set
+\[
+ \begin{aligned}
+ a&=(d_{12}+d_{34},d_{13}+d_{24},d_{14}+d_{23}),\\
+ e&=(d_{12}-d_{34},d_{13}-d_{24},d_{14}-d_{23}),\qquad
+ n=c+\sum_i a_i .
+ \end{aligned}
+\]
+We have $a_i^2-e_i^2=R_i^2$. If $n=0$ the function vanishes.
+Otherwise the Hessian at $\mathbf 1$ annihilates $\mathbf 1$ by
+homogeneity. For $\sum y_i=0$, put $z=(y_1+y_2,y_1+y_3,y_1+y_4)^\top$.
+Differentiating gives
+\[
+ \left.\frac{\mathrm d^2}{\mathrm d t^2}g(\mathbf1+ty)\right|_{t=0}
+    =-\frac{1}{4\sqrt n}\,z^\top\left(B+\frac{ee^\top}{n}\right)z,
+ \qquad B_{ii}=n-2a_i,\quad B_{ij}=e_k\ (i\ne j),
+\]
+where $k$ is the third index. Regard $e$ as a column.
+The matrix in parentheses is the Schur complement of $-n$ in
+$K=\left(\begin{smallmatrix}-n&e^\top\\e&B\end{smallmatrix}\right)$.
+Expanding $P(c)=\det K$ yields
+\begin{equation}\label{eq:cross-poly}
+ \begin{aligned}
+ P(c)&=P(0)+2c\left(\sum_i a_i(R_i^2-R_j^2-R_k^2)
+                  -2(a_1a_2a_3-e_1e_2e_3)\right)\\
+     &\quad-4c^2\sum_{i<j}a_i a_j-2c^3\sum_i a_i-c^4,\\
+ P(0)&=\sum_i R_i^4-2\sum_{i<j} R_i^2R_j^2 .
+ \end{aligned}
+\end{equation}
+Order $R_1\ge R_2\ge R_3$. Since $a_i\ge|e_i|$ and
+$a_2a_3-|e_2e_3|\ge R_2 R_3$ by squaring,
+\[
+                 a_1a_2a_3-e_1e_2e_3\ge a_1R_2 R_3 .
+\]
+If $R_1\le R_2+R_3$, Heron's factorization gives $P(0)\le0$.
+The linear coefficient in \eqref{eq:cross-poly} is nonpositive.
+The terms with $a_2,a_3$ are nonpositive and the rest is at most
+$2a_1(R_1^2-(R_2+R_3)^2)$. Thus $P(c)<0$ for $c>0$.
+
+If $r=R_1-R_2-R_3>0$, then $P(0)>0$ and there is exactly one
+positive real root by Descartes' rule of signs and the negative
+leading coefficient. At $c=r$ use the same bound on the triple
+product difference and replace $a_2,a_3$ by $R_2,R_3$ in the
+resulting upper bound, which can only increase it. The remaining
+coefficient of $a_1$ equals
+\[
+ 2r\left(R_1^2-(R_2+R_3)^2-2r(R_2+R_3)-r^2\right)=0 .
+\]
+The upper bound therefore equals the value for $a=R,e=0,c=r$,
+which is zero since $B_{11}=0$. Hence $P(c)<0$ for $c>r$.
+In either case the Schur complement is positive definite for large
+$c$, and its determinant does not vanish above the threshold.
+Continuity gives positive semidefiniteness down to the threshold
+and extends concavity to the closed orthant.
+
+\paragraph{Passage to effects.}
+Any two effects with positive definite sum can be diagonalized by
+the same congruence, as $G^\dagger\diag(x)G$ and
+$G^\dagger\diag(y)G$. The general case follows by continuity.
+In the scalar argument $d_{ij}$ are now squared row norms of
+$L(G)Z$ and the determinant coefficient is $|\det G|c$.
+Writing $W=Z^\top JZ$, the matrix $(\det G)W$ is a sum of
+three symmetric matrices of rank at most two, each of the form
+$\pm(uv^\top+vu^\top)$ for a complementary pair of rows
+$u^\top,v^\top$ of $L(G)Z$. Their nuclear norms are exactly
+the three $R_i$. Indeed a unitary congruence puts $u$ on the
+first axis and $v$ in the first two coordinates. In the resulting
+two-dimensional block, the squared nuclear norm is the squared
+Frobenius norm plus twice the modulus of the determinant, giving
+$4\|u\|^2\|v\|^2$.
+
+Write $\|\cdot\|_*$ for the nuclear norm. For the summand $A$ of
+norm $R_i$ we have
+\[
+ R_j+R_k\ \ge\ \|(\det G)W-A\|_*
+ \ \ge\ R_i-|\det G|\left(\sigma_1+\sigma_2-\sum_{l>2}\sigma_l\right)
+\]
+with $\sigma_l$ the singular values of $W$. The second step uses
+$\sum_l|\sigma_l(X)-\sigma_l(Y)|\le\|X-Y\|_*$ and $\rank A\le2$.
+For completeness, in the Hermitian case add the rank-one terms
+in the spectral decomposition of the difference one at a time.
+Ordered eigenvalues move in the same direction at each step by
+the min-max principle, so their total absolute movement at that
+step is the modulus of its trace. Sum the steps and apply the result
+to the Hermitian dilations
+$\left(\begin{smallmatrix}0&X\\X^\dagger&0\end{smallmatrix}\right)$
+and the corresponding matrix for $Y$, then divide by two.
+The scalar criterion now proves \eqref{eq:cross-local}.
+
+\subsection{The alternating correction for dimensions four, three, three and two}
+
+Identify a coefficient tensor $t$ on the four second exterior powers
+with a $6\times9$ matrix $T$. Its row index is at $A$, its column
+indices are at $B,C$, and the scalar index of $D$ is suppressed.
+Set $W=T^\top JT$ and
+\[
+ \mathcal K=\operatorname{span}\{P\otimes Q:
+ P^\top=-P,\ Q^\top=-Q,\ P,Q\in\C^{3\times3}\}.
+\]
+For a local continuation, write $w_i$ as the row of two-row minors
+at the selected terminal maps. We claim
+\begin{equation}\label{eq:cross-area}
+ \sum_{\rm selected}\left|\left(\bigotimes_i w_i\right)t\right|
+     \le \sqrt{\|T\|_F^2+\inf_{K\in\mathcal K}\|W-K\|_*}.
+\end{equation}
+The correction in this expression is zero exactly when $T(b\otimes c)$
+is a decomposable bivector, allowing zero, for all $b,c\in\C^3$.
+Indeed the Pl\"ucker relation says that the quadratic form of $W$
+vanishes on all such products. By polarization and symmetry under
+simultaneously exchanging the two index pairs, this is equivalent
+to alternation in the two $B$ indices and in the two $C$ indices,
+that is, $W\in\mathcal K$.
+
+\paragraph{Singular values on the alternating subspace.}
+The singular value inequality above gives
+$\chi(W)\le\chi(K)+\|W-K\|_*$. In fact $\chi(K)=0$ for
+$K\in\mathcal K$. Take the alternating basis
+\[
+ P_1=E_{23}-E_{32},\quad P_2=E_{31}-E_{13},\quad P_3=E_{12}-E_{21}.
+\]
+Unitary congruences induce all unitary changes in this basis.
+The second exterior representation is $U\mapsto(\det U)\bar U$
+in these coordinates, up to transposition. For any unitary $V$
+take $U=\sqrt{\det V}\bar V$. By the singular value decomposition
+of the coefficient matrix of $K$, we may thus reduce it without
+changing singular values to $\sum_j a_jP_j\otimes P_j$, $a_j\ge0$.
+The six off-diagonal basis vectors $e_i\otimes e_j$, $i\ne j$,
+give each $a_j$ twice. The diagonal subspace gives a real symmetric
+matrix of order three with diagonal zero and these three coefficients
+off the diagonal. Its spectral radius $\nu$ satisfies
+$\max_j a_j\le\nu\le\sum_j a_j$ by the entries and row sums.
+Trace zero in dimension three gives nuclear norm $2\nu$.
+Thus the two largest singular values of $K$ sum to at most
+$2\nu\le\nu+\sum_j a_j=\|K\|_*/2$.
+This conclusion holds also for congruence by any product of two
+matrices of order three, since such a congruence preserves
+$\mathcal K$.
+
+\paragraph{A cost under local operations.}
+Fix $K\in\mathcal K$. For $Z=W-K$, Takagi factorization gives
+\[
+ \|Z\|_*=\min\{\Tr Q:Q\succeq0,\ |x^\top Zx|\le x^\dagger Qx
+                                  \text{ for all }x\}.
+\]
+In the unitary basis diagonalizing $Z$ by congruence with
+nonnegative diagonal, sum the nine diagonal bounds. The diagonal
+matrix itself attains the minimum in those coordinates. Choose
+a minimizing $Q$ at the history and keep it fixed. For every square
+$G$ of order nine this gives
+$\|G^\top ZG\|_*\le\Tr(G^\dagger QG)$ by the same characterization.
+
+For current effects write $L_i=L(E_i)$ and $F=L_B\otimes L_C$.
+Use the cost
+\begin{equation}\label{eq:cross-cost}
+ \sqrt{\det E_D}\,
+ \sqrt{t^\dagger(L_A\otimes F)t+
+                 \sqrt{\det E_A}\Tr(Q F^\top)} .
+\end{equation}
+For concavity in $A$, put $G=(F^\top)^{1/2}$, also a product.
+The first term in the second radical equals
+$\Tr(TGG^\dagger T^\dagger L_A)$, so \eqref{eq:cross-local}
+uses the symmetric matrix $G^\top W G$. We have
+\[
+ \chi(G^\top W G)\le\|G^\top(W-K)G\|_*\le\Tr(Q F^\top).
+\]
+This proves the required concavity in $A$. At $B,C$ the second
+radicand is a positive linear functional of the local second
+exterior power with the other effects fixed. Its square root is
+concave by the argument of Lemma~\ref{lem:area}. At $D$ use
+the square root of the determinant. The cost is separately
+homogeneous of degree one and nonnegative. Summing it backwards
+in a local tree yields \eqref{eq:cross-area} for the chosen $K$,
+since at a two-row terminal $\det E_A=0$ and
+$L_i=w_i^\dagger w_i$. Take the infimum over $K$.
+The argument for integrals follows by Jensen's inequality with
+the fixed $K,Q$ and normalized effects. The terminal expression
+is continuous on normalized maps and so the bound passes to
+weak limits with the selection bit retained.

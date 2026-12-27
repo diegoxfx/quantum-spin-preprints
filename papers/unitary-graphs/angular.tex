@@ -1,0 +1,573 @@
+\section{Spectral contacts for four unitary graphs}\label{sec:angular}
+
+Use the oriented order $A,D,C,B$ with indices modulo four.
+For this section put
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{pmatrix}
+ \succeq0,\quad \Tr E_i=4,\quad
+ \mu_i=\min\{\lambda_{\min}(P_i),\lambda_{\min}(Q_i)\},
+ \quad M=\tfrac14\sum_i\mu_i .
+\]
+All blocks have order two. Write $\tau=\Tr/2$ on such blocks and
+\[
+ Y=X_0X_1X_2X_3,\quad H=2-\Rea\Tr Y,\quad
+ b=\max_{\lambda\in\operatorname{spec}Y}\Rea\lambda .
+\]
+A completion of reference mass $p$ means that
+\[
+ R=\bigotimes_i E_i-\int\bigotimes_i\Gamma(U_i)\,\dd\nu
+ \succeq0,\qquad
+ \Gamma(V)=\begin{pmatrix}I&V\\V^\dagger&I\end{pmatrix},
+\]
+where $\nu$ has mass $p$ and is supported on unitaries with
+$U_0U_1U_2U_3=-I$. We call the additional requirement
+$R^{\pt_{\{1,3\}}}\succeq0$ the odd-site PPT condition.
+
+\begin{theorem}\label{th:turn}
+At the contact $b=1-cH$, one has $4p<H$ under any of the
+following bounds on $M$. The last column assumes odd-site PPT.
+\[
+\begin{array}{ccc}
+\toprule
+ c& R\succeq0 &\text{odd-site PPT}\\
+\midrule
+ {[0,1/2]}&M\le m_*&M\le0.69\\
+ {[0.49,1/2]}&M\le0.748&M\le0.77\\
+\bottomrule
+\end{array}
+\]
+Here $m_*$ solves
+$1-[1-(2-\sqrt2)m_*]^4=4m_*^4$ in
+$(0.68300689014524,0.68300689014525)$.
+\end{theorem}
+
+\deephead{Common estimates}
+Each $X_i$ has nuclear norm at most two by Gram factorization
+and Cauchy--Schwarz, so $|\det Y|\le1$.
+The real parts of the eigenvalues are $1-cH,1-(1-c)H$.
+Thus $H\ge0$. If $H=0$, every $X_i$ is unitary by equality
+of the singular values. Writing $E_i=[G_i,J_i]^\dagger[G_i,J_i]$
+gives $\|J_i-G_iX_i\|_F^2=0$, hence $P_i=Q_i=I$, contrary
+to the stated bounds on $M$.
+
+For each $w_i\in[\mu_i,1]$ choose a positive functional
+$\Lambda_i$ equal to $w_i$ on $E_i$ and one on all graphs.
+Mix a unit vector evaluation attaining the minimum with
+$\Tr/4$. Set $U=\prod_i w_i$. Throughout the proof suppose
+$4p\ge H$. Then $0<H\le4p\le4U$ by applying all four
+functionals. In the first row we take weights of mean at most
+$0.69$, so $4U<1$. In the second row their mean is at most
+$0.77$, so $4U<1.407$. Both eigenvalues have positive real parts.
+
+Transport the eigenline of the first eigenvalue backwards around
+the cycle through the invertible $X_i$. Using these first
+coordinate lines in compatible frames makes all $X_i$ upper
+triangular. For each diagonal $k$, adjust the successive basis
+phases so that $z_{ik}=(X_i)_{kk}$ have common argument
+$\arg(\lambda_k)/4$, using the principal argument. This is possible
+since $\prod_i z_{ik}=\lambda_k$. The changes act on each cross
+block by left and right unitaries from consecutive frames, preserving
+the hit condition. Concavity of $\log\cos$ gives
+\[
+ \prod_i\Rea z_{ik}\ge\Rea\lambda_k,\qquad
+ \sum_i\Rea z_{ik}\ge4(\Rea\lambda_k)^{1/4},\qquad
+ |\lambda_k|^{1/2}\cos(\arg(\lambda_k)/2)\ge(\Rea\lambda_k)^{1/2}.
+\]
+
+Let $\E$ denote expectation under $\nu/p$ and define
+\[
+ \rho_i=pw_i/U,\qquad E_i'=E_i-\rho_i\E\Gamma(U_i)\succeq0,
+ \qquad k_i=\Tr E_i'/2-\Rea\Tr (E_i')_{12},\qquad
+ K=\tfrac14\sum_i k_i ,
+\]
+where the subscript $12$ denotes the upper right block. Positivity
+follows by applying the three complementary functionals. The cost
+$k_i$ is the trace on the normalized difference subspace.
+In the real Hilbert space of random matrices with inner product
+$\E\Rea\tau(V^\dagger W)$, the partial products
+$V_j=U_0\cdots U_{j-1}$ run from $I$ to $-I$ on the unit sphere.
+Their consecutive angles $\theta_i$ sum to at least $\pi$.
+With $d_i=1-\cos\theta_i=1-\E\Rea\tau U_i$ and $C=\sum_i w_i d_i$,
+\begin{equation}\label{eq:turn-cost}
+ \Rea\tau X_i=1-\rho_i d_i-k_i/2,\qquad
+ 0\le K\le 2-\sum_{k=1}^2(\Rea\lambda_k)^{1/4}-\frac p{2U}C .
+\end{equation}
+In the first row the sum of powers with exponent $\alpha=1/4$
+or $1/2$ is at least $1+(1-H)^\alpha$ by concavity.
+
+\subsection{Two additive bounds for the angles}
+Set $a(u)=1-(1-4u)^{1/4}$ for $0\le u\le1/4$.
+For any four positive weights of mean $m$, put $t=U/m^4$ and
+\[
+ f(t)=0.4-0.15t+1.1t^2-0.766t^3 .
+\]
+We use the following two bounds for angles in $[0,\pi]$ of sum
+at least $\pi$:
+\begin{equation}\label{eq:turn-add}
+ C\ge2a(U)\quad(m=m_*),\qquad
+ C\ge2mt f(t)\quad(m>0).
+\end{equation}
+Equality in the first requires equal weights and equal angles.
+
+\begin{proof}
+Reduce the sum of angles to $\pi$ and minimize $C-B(U)$ on the
+two closed simplices, with $B$ either right hand side.
+In each case $B(0)=0$ and $B'>0$. A negative minimum has
+positive weights. We also examine a zero minimum with positive
+weights. If one angle vanishes and another lies in $(0,\pi)$,
+moving an infinitesimal part of the latter to the former improves
+$C$. For one angle $\pi$ put it at a least weight and equalize
+the other weights by the arithmetic-geometric mean inequality.
+
+At an interior minimum, with $J=UB'(U)>0$, stationarity gives
+\[
+ w_i\sin\theta_i=L>0,\qquad J/w_i=A+1-\cos\theta_i .
+\]
+The derivative of $\sin\theta/(A+1-\cos\theta)$ has the sign
+of $(1+A)\cos\theta-1$ on its positive-denominator interval.
+Thus there are at most two angles and the larger, if distinct,
+has negative derivative there. It cannot occur twice. For two
+equal pairs $(w,\theta)$ perturb the angles by $\pm e$ and
+weights by $\pm ue$. The quadratic coefficient is
+$w\cos\theta+2u\sin\theta+Ju^2/w^2$, whose minimum over $u$
+is $w[(1+A)\cos\theta-1]/(1+A-\cos\theta)$. This would be
+negative. The larger angle carries the smaller weight.
+
+It suffices to take angles $x,x,x,\pi-3x$ and weights
+$m(4-z)/3$ three times and $mz$ once, with $0\le z\le1$.
+Writing $y=\cos x\in[1/\sqrt2,1]$ gives
+\[
+ t=d=z((4-z)/3)^3,\qquad C/m=4(1-y)+z(4y^3-2y).
+\]
+For $m=m_*$ one has $C\le2m$ by monotonicity in $z$ and
+convexity in $y$. Hence it suffices to check
+$1-(1-C/2)^4-4m^4d\ge0$.
+For the second bound the minimum over $y$ occurs at $1$ for
+$z\le2/5$ and at $\sqrt{(2+z)/(6z)}$ otherwise.
+Since $tf(t)<1$, the respective checks reduce to
+\[
+ z-df(d)\ge0,\qquad 54z(1-df(d)/2)^2>(2+z)^3 .
+\]
+
+We specify the finite checks here and below. In each coordinate
+of degree $n$ on $[0,1]$, the power of exponent $i$ contributes
+$\binom ji/\binom ni$ to Bernstein coefficient $j$. Multiply
+these factors across coordinates. The Bernstein basis is
+nonnegative and sums to one.
+The script \texttt{turn\_angles.py} brackets $m_*$ by the
+displayed endpoints (the defining difference is decreasing
+there). Set $y=1/\sqrt2+(1-1/\sqrt2)b'$ and take the two charts
+$(z,b')=(1-r,rs),(1-rs,r)$ on the unit square.
+The degrees are $(16,12)$ and $(16,4)$. Rows zero and one
+in $r$ vanish by the root equation and zero first derivative.
+The last corner vanishes. The other 194 and 74 coefficients
+exceed $1/1000$ using rational enclosures for $m_*$ and $\sqrt2$
+term by term. The only zeros have $r=0$ or $r=s=1$.
+The latter has a zero weight, giving the equality assertion.
+The script \texttt{turn\_arcs.py} checks $(tf)' >0$, $1-tf>0$
+and the two univariate tests above, dividing the first of the
+latter by $z$ and using respectively four and sixteen equal
+subintervals.
+\end{proof}
+
+\deephead{The first bound with a positive remainder}
+Take weights of mean $m_*$. Equations
+\eqref{eq:turn-cost} and \eqref{eq:turn-add} give
+\[
+ p a(U)\le U a(H/4)\le (H/4)a(U)
+\]
+by strict convexity and $a(0)=0$. Equality requires $H=4p=4U$,
+$c=0$ by strict concavity of the power sum, all $w_i=m_*$,
+all angles $\pi/4$ and $K=0$. The equalities for the diagonal
+entries give real diagonals $1,(1-4m_*^4)^{1/4}$ at every site.
+
+The partial products now follow a great semicircle in the real
+Hilbert space. The middle point is at angle $\pi/2$ from both
+endpoints, and the two intermediate points are normalized sums
+on their respective halves. Thus the three partial products
+$V_1,V_2,V_3$ are almost surely
+$(I+T)/\sqrt2,T,(-I+T)/\sqrt2$ with $T$ unitary.
+Unitarity of the first gives $T^\dagger=-T$. Hence every
+$U_i=V=(I+T)/\sqrt2$. Write $N=\E V$ and $m=m_*$.
+Since $k_i=0$, $E_i'=E_i-m\Gamma(N)$ annihilates every
+$(x,-x)$, so its four blocks coincide with a positive matrix
+$R_i$ of trace $2(1-m)$. Thus $X_i=mN+R_i$.
+The diagonal of $N$ is real, hence $1/\sqrt2$ in both
+positions. Triangularity gives $m|N_{21}|\le1-m$. Therefore
+\[
+ N^\dagger N=(1/2+|N_{21}|^2)I<I .
+\]
+
+Fix $i\ne j$ and a unit vector $f$ from a positive-weight
+component of $\Lambda_j$, supported in one flag block.
+The positive two-site remainder, after applying the other two
+functionals and rescaling, is
+\[
+ D=E_i\otimes E_j-m^2\E[\Gamma(V)\otimes\Gamma(V)].
+\]
+For $d=(x,-x)$ it annihilates $d\otimes f$ since the average
+quadratic form over the components of $\Lambda_j$ is
+$m\langle d,E_i'd\rangle=0$. Substituting $E_i d=m\Gamma(N)d$
+and projecting the second factor onto the block containing $f$
+shows that its diagonal block of $E_j$ acts by $m$ on $f$,
+as $\Gamma(N)d\ne0$ for $x\ne0$. Hence $E_j'f=0$ by positivity.
+It follows that
+\[
+ \E[(\Gamma(V)-\Gamma(N))d\otimes(\Gamma(V)-\Gamma(N))f]=0.
+\]
+Up to signs the factors contain $(V-N)x$ and $(V-N)u$, with
+$u$ the two components of $f$ in its block. Since $V-N$ is
+skew-Hermitian, conjugates of all its entries occur up to signs
+among its entries. Varying $x$ therefore gives
+$\E\|(V-N)u\|^2=0$, contradicting $1-\|Nu\|^2>0$.
+
+\subsection{Two complementary arcs}
+
+\begin{lemma}\label{lem:turn-arcs}
+Assume odd-site PPT. For neighbors $j=i+1$, $a\in\C$ and
+a two by two matrix $T$, put
+\begin{align*}
+ L_{ij}(a,T)&=\tfrac12\|aJ_iG_j^\dagger-G_iTJ_j^\dagger\|_F^2\\
+ &=\tfrac12\left(|a|^2\Tr Q_iP_j+\Tr T^\dagger P_i TQ_j
+ -2\Rea[\bar a\Tr((X_iX_j)^\dagger T)]\right).
+\end{align*}
+Then, also under cyclic rotation of the indices,
+\[
+ p\le\min_{(a,T)\ne0}
+ \frac{\mu_2\mu_3L_{01}(a,T)+\mu_0\mu_1L_{23}(\bar a,T^\dagger)}
+ {2|a|^2+\|T\|_F^2}.
+\]
+This is the least eigenvalue of an order-five Hermitian form
+in $(a,\vc(T)/\sqrt2)$, with the numerator divided by two.
+\end{lemma}
+\begin{proof}
+Expansion in Gram rows gives a positive evaluation after
+transposing $j$, with coefficients $a\delta_{kl}$ in block
+$(J,G)$ and $-T_{kl}$ in block $(G,J)$. Transposing $i$
+instead works by conjugation. On graphs the value is
+$\|aU_iU_j-T\|_F^2/2$. Since $U_2U_3=-(U_0U_1)^\dagger$,
+the two evaluations sum to the denominator. Apply the minimum
+functionals on the two complementary sites in each term.
+\end{proof}
+
+For the rest of the arc argument take $w_i=\mu_i$.
+Write $D_i=(P_i+Q_i)/2$, $B_i=(P_i-Q_i)/2$.
+We have $\|D_i-I\|_F\le\sqrt2(1-w_i)$ from its trace and minimum.
+In normalized sum and difference coordinates the positive matrix
+$E_i'$ has diagonal block traces $4(1-\rho_i)-k_i$ and $k_i$.
+The Hermitian part of its cross block is $B_i$, so by Gram
+factorization
+\[
+ \|B_i\|_F^2\le k_i[4(1-\rho_i)-k_i].
+\]
+Set $a=1,T=I$ in the lemma and average the two pairings.
+With $j=i+1$ this gives
+\[
+ 4p\le\tfrac12\sum_i w_{i+2}w_{j+2}
+ \bigl[\Tr(D_iD_j-B_iB_j)-\Rea\Tr(X_iX_j)\bigr].
+\]
+Put $a=(w_0+w_2)/2$, $b'=(w_1+w_3)/2$, $u=w_0w_2$,
+$v=w_1w_3$. Every even-odd pair occurs. The contribution
+of $D$ is at most
+\[
+ 4ab'+4(a-u)(b'-v)\le4M^2+4(M-\sqrt U)^2 .
+\]
+For each triangular diagonal the four weighted moduli have
+geometric mean $\sqrt{U|\lambda_k|}$ and the phases are
+$\arg(\lambda_k)/2$. The $X$ contribution is therefore at most
+$-2\sqrt U\sum_k(\Rea\lambda_k)^{1/2}$.
+The $B$ contribution is at most
+\[
+ \tfrac18\Big(\sum_i w_{i+2}\|B_i\|_F\Big)^2
+ \le2K\sum_i w_{i+2}^2(1-\rho_i)
+\]
+by multiplying the two parity sums and applying Cauchy--Schwarz.
+The last sum equals
+$16M^2-8ab'-2(u+v)-2(p/U)(au+b'v)$.
+By arithmetic-geometric means and $4p\ge H$ we obtain
+\begin{align}
+ 4p-H &\le 4M^2+4(M-\sqrt U)^2
+ -2\sqrt U\sum_k(\Rea\lambda_k)^{1/2}-H \notag\\
+ &\hspace{15mm}+2K[16M^2-12\sqrt U-HU^{-1/4}].
+ \label{eq:turn-pair}
+\end{align}
+
+\deephead{The bound at $m=0.69$}
+Take $t=U/M^4$, $x=(1-H)^{1/4}$. By
+\eqref{eq:turn-cost} and \eqref{eq:turn-add},
+\[
+ 0\le K\le1-x-H f(t)/(4M^3).
+\]
+Consequently $f(t)\le a(U)/(Mt)\le a(m^4t)/(mt)$ by
+convexity. But $1-(1-mtf(t))^4>4m^4t$ for $0<t\le0.9$.
+Thus $t>0.9$, where $f(t)\ge f(1)=0.584$. These last two
+tests in \texttt{turn\_arcs.py} divide out $t$ and $1-t$,
+respectively. With $\gamma=f(1)/(4m^3)$ we have
+$0\le K\le1-x-\gamma H$, forcing $0.84<H<0.907$
+by convexity and evaluation at $0.84$. In \eqref{eq:turn-pair}
+increase $M$ to $m$ and decrease $U$ to $H/4$. These changes
+increase the bound, as seen by differentiation for
+$H/4\le U\le M^4$. Hence
+\begin{align*}
+ 0&\le8m^2-(4m+1+x^2)\sqrt H\\
+ &\qquad+2(1-x-\gamma H)
+ [16m^2-6\sqrt H-(4H^3)^{1/4}]<0 .
+\end{align*}
+For the last sign \texttt{turn\_arcs.py} uses 670 intervals
+of width $10^{-4}$, taking lower bounds on roots by integer
+square roots to nine decimal places and replacing the upper
+bound on $K$ by its positive part. The maximum is below
+$-3/1000$.
+
+\subsection{A product bound for the displaced contact}
+
+In the second row of Theorem~\ref{th:turn} write
+\[
+ x=(1-0.49H)^{1/4},\qquad y=(1-0.51H)^{1/4},\qquad
+ S=x^2y^2,\qquad \kappa=2.001 .
+\]
+By the diagonal phase estimates and arithmetic-geometric means
+at each site,
+\begin{equation}\label{eq:turn-lower}
+ \prod_i\Rea\tau X_i\ge\sqrt{\Rea\lambda_1\Rea\lambda_2}
+ \ge S>1-\kappa H/4 .
+\end{equation}
+The strict inequality follows by squaring for $0<H<1.407$.
+The sums of the fourth and square roots of the two real parts
+are at least $x+y$ and $x^2+y^2$, respectively.
+
+\begin{lemma}\label{lem:turn-product}
+Let $w_i>0$ have mean $m$, $U=\prod_i w_i$, $t=U/m^4$.
+Let $d_i=1-\cos\theta_i$ for angles in $[0,\pi]$ of sum
+at least $\pi$. For $0<v\le1$ with $vw_id_i\le1$ put
+$\mathcal P=\prod_i(1-vw_id_i)$. Then
+$1-\mathcal P\ge\psi(U)$ in both cases below:
+\begin{align*}
+ m&=0.748,\quad v=1,\qquad \psi(U)=\kappa U,\\
+ m&=0.77,\qquad\qquad\ \ \psi(U)=vU[h(t)+(1-v)l(t)],\\
+ h(t)&=0.75+6.31t-8.28t^2+3.04t^3,\qquad l(t)=(t-0.42)^2 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+In both cases $\psi(0)=0$, $\psi<1$, $\psi'>0$ and
+$4U\psi'(U)>\psi(U)$ for $U>0$. For the second case use
+$A_0=h+(1-v)l$, $3A_0+4tA_0'>0$, $h>l$ and $m^4tA_0<1$,
+checked by \texttt{turn\_profile.py}.
+Reduce to sum $\pi$ and minimize $1-\mathcal P-\psi(U)$
+on the closed simplices subject to $vw_id_i\le1$, without
+a separate upper bound on $w_i$. A negative minimum has
+positive weights and factors. The zero-angle argument of
+the additive bound applies again, with equalization of the
+other weights when one angle is $\pi$.
+
+At an interior negative minimum set $W_i=vw_i$,
+$J_0=U\psi'(U)$, $q=\mathcal P/J_0$.
+For each pair $(W,\theta)$, $d=1-\cos\theta$, stationarity
+gives the common quantities
+\[
+ L=\frac{W\sin\theta}{1-Wd}>0,\qquad
+ A=\frac1W-\frac{qd}{1-Wd}.
+\]
+Indeed $A\sum_iW_i\ge4-(1-\mathcal P)/J_0>0$ since the
+sum of $W_i d_i\prod_{j\ne i}(1-W_jd_j)$ is at most
+$1-\mathcal P$. Thus
+\[
+ W=\frac L{\sin\theta+Ld},\qquad
+ A=g(\theta)=\frac{\sin\theta}{L}+1-\cos\theta-qL\tan(\theta/2).
+\]
+For $u=\tan(\theta/2)>0$, $(1+u^2)(g-A)$ is a cubic with
+negative constant and leading coefficients. There are at most
+two positive roots. If distinct, the larger is simple with
+$g'<0$.
+
+For two identical pairs perturb $(W,\theta)$ in opposite
+directions. The quadratic coefficient is the Hessian form of
+\[
+ J=-\mathcal P\log(1-Wd)-J_0\log W
+\]
+with $\mathcal P,J_0$ frozen, since the first variations of
+the sums of logarithms cancel. Along $W=L/(\sin\theta+Ld)$
+one has $J_\theta=\mathcal P L$ and $J_W=-J_0g(\theta)$.
+Differentiation yields
+$\det J''=J_0J_{W\theta}g'(\theta)$ with
+$J_{W\theta}=\mathcal P\sin\theta/(1-Wd)^2>0$.
+Thus the larger angle cannot repeat.
+
+It remains to take three weights $m(4-z)/3$ and one $mz$,
+$0\le z\le4$, with angles $s,s,s,\pi-3s$. Write
+$y'=\cos s\in[1/\sqrt2,1]$ and $d=z((4-z)/3)^3$. We test
+\[
+ \frac{1-[1-vm(4-z)(1-y')/3]^3
+ [1-vmz(1+4y'^3-3y')]}{v}
+ -\frac{\psi(m^4d)}{v}\ge0 .
+\]
+For the first case \texttt{turn\_product.py} uses the two
+earlier charts with $y'=1/\sqrt2+(1-1/\sqrt2)b'$ and a third
+chart $(z,b')=(1+3r,s')$ on the unit square. Of 167 Bernstein
+coefficients in degrees $(10,6),(10,4),(4,6)$, two vanish at
+$z=0,y'=1$ and the others exceed $1/1000$ by exact comparison
+in $\mathbb Q(\sqrt2)$. For the second case the quotient is
+polynomial even at zero. The script \texttt{turn\_profile.py}
+checks degree $(16,6,3)$ in $(z,y',v)$ over
+$[0,4]\times[0.707,1]\times[0,1]$ in 84 boxes by midpoint
+subdivision of Bernstein coefficients, clearing positive
+denominators.
+\end{proof}
+
+\deephead{The bound at $m=0.748$}
+Choose $w_i\in[\mu_i,1]$ of mean $m$. Put $v=p/U$.
+By \eqref{eq:turn-cost}, $0<\Rea\tau X_i\le1-vw_id_i$.
+If some $w_id_i\ge1$, the product of the upper bounds is
+at most $1-v\le1-v\kappa U$. Otherwise
+$\prod_i(1-vw_id_i)$ is convex in $v$ on $[0,1]$ by its
+second derivative. Its chord and the first case of
+Lemma~\ref{lem:turn-product} give the same upper bound.
+This contradicts \eqref{eq:turn-lower} since $4p\ge H$.
+
+\deephead{The bound at $m=0.77$}
+Take $M>0.748$, $w_i=\mu_i$, $t=U/M^4$.
+By \eqref{eq:turn-cost},
+\[
+ 1-\frac{H}{4U}w_i d_i\ge\Rea\tau X_i+k_i/2 .
+\]
+Since $0<\Rea\tau X_i\le1$, the product on the left is at
+least $S(1+2K)$ by retaining constant and linear terms in
+the $k_i$. Apply Lemma~\ref{lem:turn-product} to weights
+$mw_i/M$ and $v=HM/(4Um)$. With $r=(m/M)^3$,
+$v_0=H/(4m^4t)$ and $v=rv_0\le1$, this gives
+\begin{align*}
+ S(1+2K)&\le1-\tfrac H4 r[h(t)+(1-rv_0)l(t)]\\
+ &\le1-\tfrac H4[h(t)+(1-v_0)l(t)]
+\end{align*}
+by differentiation in $r$, since $h>l$. Hence $h(t)<2.001$.
+
+If $t\le0.32$, then $U<0.113$. By positive block factorization
+and arithmetic-geometric means on the three remaining eigenvalues
+of $P_i,Q_i$,
+\[
+ (1-0.51H)^4\le|\det Y|^2\le|\det X_i|^2
+ \le\det P_i\det Q_i\le w_i((4-w_i)/3)^3.
+\]
+Thus every $w_i>0.14$. Their product is at least
+$0.14(4\cdot0.748-2-0.14)>0.113$, a contradiction.
+Indeed reduce the sum to $4\cdot0.748$ and move pairs of
+weights apart at fixed sum until at most one is interior to
+$[0.14,1]$. On $[0.32,0.845]$ we have $h\ge2.001$, so
+$t>0.845$. There $f(t)\ge0.584$. The last two polynomial
+tests are in \texttt{turn\_profile.py}.
+
+Combining the product bound with \eqref{eq:turn-add} gives
+\[
+ 0\le K\le K_*=\min\left\{
+ 2-x-y-\frac{0.584H}{4m^3},
+ \ \frac{1-S-H[h(t)+(1-v_0)l(t)]/4}{2S}\right\}.
+\]
+The first term forces $H>0.9$ by convexity and its negative
+value at $0.9$. Substitute $K_*$ in \eqref{eq:turn-pair},
+using the nonnegative coefficient proved there. Divide by
+$M^2$ and put $U=M^4t$. At fixed $t,H$ the bound increases
+with $M$. Indeed the derivative of $4(1-M\sqrt t)^2$
+is compensated by that of $-H/M^2$, as
+$\sqrt t(1-M\sqrt t)\le1/(4M)$ and $H>m^2$.
+Increase $M$ to $m$, multiply by $m^2$ and use $t^{1/4}\le1$.
+This yields
+\begin{align*}
+ 0&\le4m^2+4(m-m^2\sqrt t)^2-2m^2\sqrt t(x^2+y^2)\\
+ &\qquad+2K_*[16m^2-12m^2\sqrt t-H/m]-H<-1/1000 .
+\end{align*}
+For the final sign \texttt{turn\_profile.py} covers
+$0.845\le t\le1$, $0.9\le H\le4m^4t$ in 1783 boxes, discarding
+boxes infeasible for $K_*\ge0$. Roots are bounded below by
+integer square roots to ten decimals. For $a\le t\le b'$
+and $H\le D$ the lower bounds used are
+\[
+ h(t)\ge h(a)+\min(0,h'(a))(b'-a)-9(b'-a)^2,\qquad
+ 1-v_0\ge\max(0,1-D/(4m^4a)).
+\]
+The first follows from $h''\ge-17$. An upper numerator
+below zero excludes a box, and for nonnegative upper numerators
+the lower denominator suffices. This completes the proof of
+Theorem~\ref{th:turn}. All four scripts run without arguments
+under Python 3 with SymPy and assertions enabled.
+
+\subsection{Paths and weak limits}
+For continuous $c$ depending on the product of effects with
+$0\le c<1/2$, $b-1+cH$ is negative at the root and strictly
+positive at $H<0$, since $b\ge1-H/2$. A finite local tree with
+$4p>2$ at the root has a path to a terminal with $H<0$
+preserving a strictly positive excess of four times conditional
+hit probability over $H$. Indeed $H$ is separately affine,
+equals four at hits and has the martingale property, so one
+may select a child keeping at least a fixed smaller excess.
+Between parent and child interpolate the moving effect linearly,
+mixing their continuations. Every point has a completion with
+separable remainder and the same lower bound on excess.
+A crossing of $b=1-cH$ is unavoidable.
+
+The argument extends to weak limits of terminal laws.
+For a strict excess in the limit, use shrinking open
+neighborhoods of the compact hit set and approximating finite
+trees retaining a fixed positive excess for the marked terminals.
+This follows from the open-set inequality for weak convergence.
+On the marked terminals $H$ is uniformly close to four, so
+the selected endpoint is still unmarked with $H<0$.
+Extract a convergent subsequence of products at the crossings
+and of the marked subprobability measures. Their limit gives
+an exact completion with the same positive excess, since
+tensor products are continuous, the marked support limits to
+hits and the separable cone is closed. Thus if the applicable
+bounds on $M$ hold at all such crossings, including their limits,
+the counted reference probability is at most $1/2$, hence the
+physical probability is at most $1/4$. This is conditional on
+the crossings and counts only graph hits.
+
+\subsection{An obstruction for constant displacement}
+Let $r_0\in(0,1)$ be the unique solution of
+$(1-r_0)^3(1+3r_0)=3r_0^4$. For
+$(1-r_0^4)/2<c\le1/2$, there is a contact with $M=1$ and a
+separable completion with $4p>H$. Put $r=(1-2c)^{1/4}$,
+$V_0=\diag(1,-1)$, $V_1=V_2=V_3=I$ and
+\[
+ E_i=(1-r)I_4+r\Gamma(V_i).
+\]
+Then $Y=r^4V_0$, $H=2$, $b=r^4$. Expand the product into
+sixteen terms. Discard the term with all four graphs fixed.
+If at least one identity remains, one can get reference mass
+$1/2$ by resolving all but one identity into two graph signs
+and using the two signs of the required unitary at the last.
+
+With at least three identities one can instead get $2/3$.
+If necessary resolve one identity into signs and transport
+the single fixed graph to $\Gamma(I)$ by compatible frames.
+On the remaining three-cycle take independent $W_i$ uniform
+on the four Pauli matrices including $I$. With weight $2/3$
+use graphs of $W_i\sigma_iW_{i+1}^\dagger$ with scalar signs
+of product $-I$. With weight $1/3$ choose a common fair bit
+$d$ and take rank-one effects of the vectors
+$\sqrt2(W_i e_0,W_{i+1}e_d)$, using basis indices $0,1$.
+In both parts multiply the upper cross blocks by uniform
+cube roots of unity conditioned on product one and the lower
+ones by their conjugates.
+
+Only flag diagonals and the two full crosses survive.
+Each three-bit word has at most one cyclic transition $1$ to
+$0$. On that shared link the bit average replaces
+$e_de_d^\dagger$ by $I/2$, and at unshared links the Pauli
+average gives $I/2$. This yields identity diagonals.
+The upper full cross is the cyclic permutation with entries
+$\prod_i\delta_{b_i,a_{i+1}}$ times $-1/4$ on hits and $1/2$
+on discards after averaging. Indeed each Pauli average gives a
+pair of deltas divided by two. For graphs there are two common
+internal indices and a negative sign. For discards only $d=0$
+survives, with normalization $2^3$. The crosses thus cancel.
+This proves completeness, giving
+\[
+ p=\tfrac12(1-r^4)+\tfrac16(1-r)^3(1+3r)>1/2 .
+\]
+There is even a path from the root changing the four mixing
+parameters from zero to $r$ one at a time. The probability of
+all four fixed graphs never exceeds its endpoint value, and
+the probability of at least three identities is never smaller.
+The strict separable advantage persists throughout. This
+obstructs a pointwise separable bound at that displacement
+without implying a local protocol with an advantage.

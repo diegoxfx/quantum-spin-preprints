@@ -1,0 +1,81 @@
+\section{Separable completion at the four-ray contact}\label{sec:movement}
+For the prepared state use Section~\ref{sec:four}, the phase average and balance of Section~\ref{sec:center} and the balanced moments of Section~\ref{sec:moments}. All local effects may be complex. Below the \emph{averages} are real. The proof splits the label into two independent 12-dimensional central problems, each with two limiting null rows. It generalizes the method of Section~\ref{sec:kernel}.
+
+\subsection{Statement and application}
+
+Fix a label \(l=0,1\). Write \(E_0(m)\) for the flat averaged normalized success on \(A,C,D\), and \(E_A(m)\) for the balanced success in Section~\ref{sec:four} averaged with its conjugate, on those same three sites. In the latter \(N\) is included on the output of \(D\), but the label factor at \(B\) is omitted. Write \(E_F(u)\) for the corresponding balanced success using
+\[
+ G=\operatorname{diag}(1+iu,(1+iu)^{-1}),\quad
+ N=\operatorname{diag}(1+ku,(1+ku)^{-1}),\quad b=ju,\quad e=-ju ,
+\]
+where \(i,j,k\) are the three \textbf{real} tangent coefficients at the contact. The label factor is again omitted. Put
+\[
+ R_0(m)=2I-E_0(m),\qquad
+ R_{1,l}=E_0-E_F'(0)-(-1)^l kE_0-v^{(-1)^l}E_A
+\]
+with all terms on the right of the second definition evaluated at \(m_d\). The derivatives of the free balanced moduli vanish at zero by \(h^tf=z^tg=0\).
+
+\textbf{Local theorem.} In the 92 real balanced coordinates below, suppose independently \(m\to m_d\), \(t\to0^+\), and
+\[
+ R_l=R_0(m)+t(R_{1,l}+o(1)).
+\]
+Near these limits \(R_l\) is separable on \(A,C,D\) if and only if its central matrix \((R_l)_c\succeq0\). Both labels may thus be realized independently and combined with their coordinate projectors on \(B\).
+
+In particular let \(z'>0\) tend to zero and \(\tau=z'/(1-z')\). Consider the success mixture of Section~\ref{sec:complex} using diagonal labels, contact parameters tending to the above values, the balanced moduli, conjugation averages and the nine phases. Use total normalized effect weights \(1-z',z'\) before rescaling, the flat chart displacement \(\tau(i,j,k)\) with coefficients tending to their contact values and \(K=1+o(z')\). The two label slices of \(2KI-(1-z')E_F^{\rm full}-z'E_A^{\rm full}\) have precisely the stated expansion with \(t=z'\). Thus if the central residual of Section~\ref{sec:complex} is positive semidefinite, a full separable completion exists. Indeed its residual on the center is half the one here and the label projection fixes these successes. Divide the effects by \(2K\) to attain \(1/(4K)\). No stationarity beyond the limiting tangent is required.
+
+\subsection{Moments and null rows}
+
+Use unit \(h,f,z,g\), \(n=1+m^2\), \(s=2m/n\), \(D_\pm=[h,f,\pm z,\pm g]\), and unnormalized \(V\) as in Section~\ref{sec:four}. Write \(J=W_0^tV/2\) with the flat central matrix \(W_0\) on the twelve triples. This normalization gives \(J^t(E_0)_cJ=V^tV\). The kernel of \((R_0)_c\) is the range of \(J\). Use
+\[
+ M^{(l)}=J^t(R_{1,l})_cJ,\qquad \chi_0=U J^t,\qquad
+ H=\chi_0(R_{1,l})_c\big((R_0)_c+JJ^t\big)^{-1}.
+\]
+Here \(M^{(l)}\) consists of the two contact blocks for this label by the central success identity of Section~\ref{sec:center}. The rows of \(U\) are the two corresponding \(u_j^t\) supported on their own sectors. Thus \(\ker M^{(l)}=\operatorname{ran}U^t\) and \(H(R_0)_c=\chi_0(R_{1,l})_c\).
+
+Use the 92 symmetric coordinates of Section~\ref{sec:moments} with a single label. Explicitly take triples \((a,b,d)\in\{0,1\}^2\times\{0,1,2,3\}\) in lexicographic order and their upper-triangular pairs with \((c,e,f')\). If \(d=0\ne f'\) require \(a=1\), and if \(d=2\ne f'\) require \(b=1\); impose the reverse conditions on reversed pairs. The two binary indices mean original entries 1 and 2, with entry 0 represented by 2 when a phase forces it, or identified on the diagonal by balance. These are precisely the surviving real moments after phase and conjugation averaging. Every symmetric central entry occurs independently as a coordinate, by using the twelve triples with \(a=1\) when \(d=0\), \(b=1\) when \(d=2\).
+
+For \(p,q\in\mathbb C^2\) write \(\widetilde p=(p_1,p_0,p_1)^t\), and similarly for \(q\). Let \(\Psi(d)\) be the central vector of \(\widetilde p\otimes\widetilde q\otimes d\); write \([d]\) for the averaged product projector and \([d,e]\) for the mixed term from \(de^\dagger+ed^\dagger\). By multiplication
+\[
+ J^t\Psi(D_-^t u)=0,\qquad
+ J^t\Psi(D_+^tY)=V^t([f,h]p\otimes[g,z]q\otimes Y).
+\]
+The minus moments \([D_-^t u]\) span \(\mathscr A_m\) of dimension at most 36, since they are a real linear image of symmetric matrices on the eight entries of \(p\otimes q\otimes u\). This space contains \(R_0(m)\), the image of the identity.
+
+\subsection{Exact numerical certificate at the contact}
+
+Use \textnormal{python -B \texttt{completion.py}} with NumPy and assertions enabled. The checker calls the contact isolation. For each label use \texttt{grid0.txt} or \texttt{grid1.txt}, \texttt{mixed0.txt} or \texttt{mixed1.txt}, and \texttt{index0.txt} or \texttt{index1.txt}. In each grid and mixed row use the first half as real parts and the second half as imaginary parts, all divided by 100.
+
+\par\smallskip\noindent\(\bullet\)\enspace For 48 grid rows \(p,q,u\), put \(d^-=D_-^tu\). Solve the nonsingular two-by-two complex system \(\chi_0\Psi(D_+^tX)=H\Psi(d^-)\). Form \(A_j=[d^-], B_j=[D_+^tX,d^-]\).
+\par\smallskip\noindent\(\bullet\)\enspace For 21 mixed rows \(x,w\) form \(v_\pm=x_{0,1}(1,-r_\pm)^t\) respectively, with \(u_\pm=(r_\pm,1)^t\) the columns underlying the two null rows. Put \(P=[f,h]^t(v_++v_-)/(2ns)\), \(Q=-[g,z]^t Z(v_+-v_-)/(2ns)\), \(p=P/P_1,\ q=Q/Q_1,\ Y=Q_1 h+P_1 z\). All denominators are nonzero. Substitution gives \(J^t\Psi(D_+^tY)=(v_+,v_-)^t\) by stacking the two columns. This stacked vector lies in \(\ker U\). Write \(d^+=D_+^tY,\ d^-=D_-^tw,\ L_j=[d^+,d^-],\ T_j=[d^+]\).
+
+In pairs \((A,B)\) require \(A\in\mathscr A_{m_d}\) and \(\chi_0 B_c=H A_c\). This space has dimension at most \(36+92-23=105\): multiplication of a symmetric twelve-by-twelve matrix by two independent rows imposes 23 independent scalar conditions. Each column below and the right side belong to this space by construction, since the minus vectors are killed by \(\chi_0\), the special plus vectors are killed as well, and \(H(R_0)_c=\chi_0(R_{1,l})_c\). With \(\rho=10^{-6}\) the checker solves
+\[
+ \begin{pmatrix}
+ A&0&0&0\\
+ B&A_{\rm sub}&L_{1:18}&T_{19:21}
+ \end{pmatrix}
+ \begin{pmatrix}\alpha\\b'\\\beta\\\gamma\end{pmatrix}
+ =
+ \binom{R_0}{R_{1,l}-\rho\sum_{j=1}^{18}T_j}.
+\]
+The first 36 zero-based indices select the minus submatrix and the next 105 select the stacked rows. Nonsingularity gives all omitted equations by the dimension bound. In particular \(\dim\mathscr A_{m_d}=36\), and this dimension persists nearby. The certified bounds are
+\[
+ \alpha_j>1/20000,\quad |\beta_j|<30,\quad\gamma_j>10 .
+\]
+The inversion uses the floating inverse only as a proposed matrix \(P'\). Integer intervals of mesh \(10^{-80}\) bound \(\|I-P'A'\|_\infty=d<1/100\) for the matrix \(A'\) being inverted. For right side \(b'\) the checker uses the first three Neumann terms on \(P'b'\) and bounds the tail in each column by \(d^3/(1-d)\) times the largest absolute entry of \(P'b'\). Square roots use integer square roots with outward rounding. Small residuals are consistency checks.
+
+\subsection{Moving the null plane}
+
+Suppose \((R_l)_c\succeq0\). Use the two columns \(W=\Psi(D_+^te_i)\) at the endpoint with \(p,q\) from the first grid row, so \(\chi_0 W\) is invertible. Every \(W L W^t\), \(L\succeq0\) real, would need a complex lift if \(W\) were complex. To use a \textbf{real} plane choose instead real \(p,q\) with the same nonsingularity. Such a pair exists since the determinant is a real polynomial nonzero at the complex grid point and therefore nonzero somewhere on real arguments. Use this fixed real \(W\) henceforth. The lift puts \(D_+^t L D_+\) on the last site at the endpoint with these real factors.
+
+The restriction of \((R_l)_c\) to \(W^\perp\) is positive definite nearby. Otherwise a limiting unit null vector belongs to \(\operatorname{ran}J\), say \(Jv\), and division of its approximants' quadratic forms by \(t\) gives \(v^tM^{(l)}v\le0\) by dropping the positive flat part. This forces \(v\in\operatorname{ran}U^t\), contradicting transversality. Subtract the Schur complement supported on \(W\), written \(W L W^t\), by its full separable lift. With \(Y=J(m)U^t(W^tJ(m)U^t)^{-1}\) we have \(0\preceq L\preceq Y^t(R_l)_cY=o(t)\) before subtraction. The remainder retains the original expansion with central rank ten.
+
+Choose its two real null rows \(\chi\to\chi_0\), possible by the same limiting unit-vector argument. Then \(\chi(R_0(m))_c/t\to-\chi_0(R_{1,l})_c\). Since the flat range has constant rank and each grid minus vector belongs to it, for the moving grid vectors \(\chi\Psi(d^-)/t\to-H\Psi(d^-_0)\). Hence the nonsingular grid solve gives unique \(X(t)\to X\) making \(\chi\Psi(d^-+t D_+^t X(t))=0\). Each resulting moment expands as \(A_j(m)+t(B_j+o(1))\).
+
+\subsection{Positive solution of the moving equations}
+
+For each of the first 18 mixed rows use both last factors \(d^+\pm k' d^-\) with \(k'=10^8\) and limiting weights \((\rho\pm\beta_j/k')/2>0\). Together they give \(\rho T_j+\beta_j L_j\) modulo minus moments. For the last three take \(d^+\) with weights \(\gamma_j\). All 39 rays can be moved to satisfy \(\chi\Psi=0\) by solving in two components of the stacked \(v\) in the lift above. At the endpoint these equations are \(Uv=0\) independently of the minus contribution, and the second entry of each sector gives an identity minor. Thus the implicit function theorem applies in complex coordinates. The special rays will all be multiplied by \(t\).
+
+Project onto \(\mathscr A_m\) along a fixed complement, using the independent 36 minus columns. Keep those 36 coordinates and divide the complementary part by \(t\). The transformed 48 generic columns tend to \((A_j,B_j\bmod\mathscr A_{m_d})\); each transformed special column tends to its endpoint moment modulo the minus space in the second component, with first component zero. The target tends to \((R_0,R_{1,l}\bmod\mathscr A_{m_d})\). The certificate gives a strictly positive solution in these limiting columns. Their rank is at least \(105-36=69\) by the same minor, since differences of the special pairs supply \(L_j\) modulo minus moments. Nearby, the transformed columns and target all belong to the transformed subspace defined by \(\chi Y_c=0\), of dimension \(92-23=69\). Keep all but 69 independent weights fixed, solve a nonsingular minor and use this dimension bound for the remaining equations. Positivity persists. This proves the desired separable completion after restoring the optional Schur lift.
+
+For analytic data with central rank ten, the null plane can be chosen analytically by eliminating the positive flat range and dividing the remaining Schur complement by \(t\), which leaves rank two at the limit. The solves above are then analytic through the endpoint. The proof gives no explicit width of the neighborhood.

@@ -1,0 +1,37 @@
+\section{A rational certificate up to 2.0686}\label{sec:initial}
+Use \(2\le m\le 10343/5000\) and Section~\ref{sec:contact}. In the notation of Section~\ref{sec:dual}, set
+\[
+ L=\begin{pmatrix}1+t&x+\mathrm i y\\x-\mathrm i y&1-t\end{pmatrix},
+ \quad \gamma=1-t^2-x^2-y^2>0,\qquad
+ R=\begin{pmatrix}1&v+\mathrm i w\\v-\mathrm i w&u^2+v^2+w^2\end{pmatrix},\quad u>0 .
+\]
+The filters are \(G=L^2/\gamma\), \(N=R/u\). These coordinates cover all positive definite determinant-one filters by scaling the positive square root of \(G\) to trace two and using \(u=1/N_{00}\). Write
+\(b=z_1+z_2+\mathrm i(z_3+z_4)\), \(e=-z_1+z_2+\mathrm i(-z_3+z_4)\), \(T=z_0 V+bB+eE\), \(X=2(L\otimes L\otimes I)T\), where every \(z_j\) is real. Physical successes use \(z_0=1\).
+
+\subsection{Exact identity}
+
+The file \texttt{ch2000000.txt} specifies sixteen real symmetric matrices \(Q_{adj}\) followed by the two blocks of a matrix \(H\), all depending polynomially on \(m\). The verifier \texttt{cholesky.py} establishes
+\[
+ \operatorname{tr}\big[H(R\otimes X^\dagger(I\otimes I\otimes R)X)\big]
+ -4\gamma^2u^2 z_0^2 \operatorname{tr}[H(I\otimes C)]
+ =\sum_{a,d=0}^1\sum_{j=0}^3 \gamma^a g_{adj}^t Q_{adj}g_{adj} .
+\]
+Here the groups \(g_{adj}\) are the real polynomials specified by cbases. Selection of independent generators at the auxiliary value \(m=2\) only fixes their list. The first index distinguishes the two weights. The second is parity in \(u\), and the last two bits distinguish reversal of \((x,y,v,w,z_2,z_4)\) and conjugation. The group sizes in lexicographic order are
+\(33,29,27,29,25,24,22,24,7,8,6,8,8,7,7,7\).
+The label uses the two ordered index sets \((0,1,6,7)\) and \((4,5,2,3)\).
+
+The first row gives endpoints \(a/d,b/d\) as the three integers \(a,b,d\). The following 3248 rows are polynomial coefficients in ascending order in \(m\), listing lower triangles by rows. Omitted trailing coefficients are zero. The routine ctargets constructs one trace coefficient per free entry of \(H\). It subtracts the flat specialization times \(\gamma^2u^2\) with \(z_0\) retained. Off-diagonal entries count twice. The verifier checks that all 2982 coefficient equations in the variables other than \(m\) hold as integer polynomial identities in \(m\).
+
+\subsection{Positivity and equality}
+
+For a monomial \(m^k\) the degree \(n=24\) Bernstein coefficient at index \(i\) on this interval, multiplied by \(n!d^n\), is
+\[
+ i!(n-i)!d^{n-k}\sum_j \binom{k}{j}\binom{n-k}{i-j}a^{k-j}b^j .
+\]
+For each of the 450 matrix coefficients the characteristic polynomial has strictly alternating coefficients and only real roots, hence no nonpositive root. All matrix polynomials are positive definite throughout the interval by convexity.
+
+Divide the identity at \(z_0=1\) by \(4\gamma^2u^2\operatorname{tr}[H(I\otimes C)]\). The resulting inequality is the normalized positive-map test of Section~\ref{sec:center} with functional
+\(\operatorname{tr}[H(P\otimes V^\dagger A V)]/\operatorname{tr}[H(I\otimes C)]\)
+on \(P\otimes A\). The test and the local sign protocol give the common value \(1/4\).
+
+Equality forces every group to vanish. The groups with \(a=d=1\) contain \(2tu,xu,-yu\) at \(z_0=1\). With \(t=x=y=0\), they contain each \(mu z_j\) up to sign, \(1\le j\le4\). Those with \(a=d=0\) contain \(\gamma(1-u^2),\gamma v,\gamma w\). These membership tests run at the end of \texttt{cholesky.py}. Thus equality forces \(G=N=I\) and zero shears, leaving the free local moduli in the leaf description unrestricted.

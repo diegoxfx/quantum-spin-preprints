@@ -1,0 +1,82 @@
+\section{Classification for a center and equal tails}\label{sec:classification}
+
+Let $k\ge2$, $d=(1,t,\ldots,t)$ with $k$ tails, $t>0$, and put
+\[
+ Z=kt+\binom{k}{2}t^2,\qquad b=t/Z,\qquad a=t^2/Z,\qquad
+ \tau=1/\sqrt{k}.
+\]
+Thus the center--tail weights are $b$ and the tail--tail weights $a$.
+
+\begin{theorem}\label{thm:classification}
+The separable optimum is
+\[
+ p_* = p_{\rm SEP} =
+ \begin{cases}
+ \sqrt{k}\,b,&t\le\tau,\\
+ (b^2/a+ka)/2,&t\ge\tau .
+ \end{cases}
+\]
+The following table classifies equality with $p_*$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Tails & Bounded depth & Unbounded stopping only & $p_{\lim}<p_*$\\
+\midrule
+$k=2$ & $t\ge1$ & --- & $t<1$\\
+$k=3$ & $t\ge2/3$ & --- & $t<2/3$\\
+$k\ge4$ square & all $t>0$ & --- & ---\\
+$k\ge5$ nonsquare & $t>\tau$ & $0<t\le\tau$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both attainment columns $p_{\rm ex}=p_{\lim}=p_*$. In the middle
+column an exact protocol attains $p_*$ and terminates almost surely
+with finite mean duration, while $p_{N,\lim}<p_*$ for every fixed $N$.
+Termination includes both successes and failures.
+\end{theorem}
+
+\begin{proof}
+Set $s=\max(t,\tau)$ and take $c=\sqrt{t/s}\,(1,s,\ldots,s)$.
+All center pairs are tight. If $s=t$, all pairs are tight and $c^2$
+is balanced. If $s=\tau$, the squared center equals the sum of the
+squared tails, so one can realize the required degrees using only
+center pairs. The bound and instrument above give $L(c)=p_*$.
+
+For $s<1$, the largest-coordinate obstruction of \cite{weights}
+applies to \eqref{eq:renewal-terminals}. With equal initial positions
+$D/T$ and a unique largest coordinate, the remaining coordinates must
+sum to at least twice that coordinate. Hence $ks\ge2$ is necessary
+even for limiting equality. This proves both strict-gap entries.
+At $s=\tau$, Lemma~\ref{lem:rational} and Theorem~\ref{thm:reduction}
+exclude bounded-depth equality for nonsquare $k$, including
+approximation at each fixed depth. In applying the tree condition
+we may divide both initial vectors by their common center.
+Moreover, at $s=\tau$ the conserved difference in
+Lemma~\ref{lem:rational} starts at zero. No finite saturated tree can
+then use a tail--tail success, which would make that difference
+strictly negative. The constructions at the boundary below explicitly
+use only center pairs, so they also work for $t<\tau$.
+
+For the bounded constructions, whenever one party announces an
+indicator, the other splits the restriction to that set into weighted
+pair indicators and discards the exterior. This is possible for a
+balanced restriction when all its pairs are tight, by the circle
+construction. The first party then projects onto the announced pair
+and announces success or failure. This costs at most two more turns.
+
+For $s\ge1$ split $(1,s,\ldots,s)$ into the full indicator plus
+$s-1$ times the tails indicator. Both opposite restrictions are
+balanced. For $k=3$ and $2/3\le s<1$ give each set omitting one
+tail weight $1-s$ and the full set weight $3s-2$. These coefficients
+recover the vector, and two retained tails already have total at
+least one. For square $k$ and $\tau\le s\le1$ average the indicators
+of the center and $\sqrt{k}$ tails uniformly, adding $s-\tau$
+times the tails indicator. On a set containing the center the
+opposite tails have sum $\sqrt{k}\,s\ge1$, with equality at the
+boundary where only center pairs are needed. These protocols use at
+most three turns.
+
+For nonsquare $k\ge5$ the constructions in Section~\ref{sec:renewal}
+give finite mean duration at $s=\tau$, convergence by truncation,
+and bounded depth for $\tau<s<1$. This completes the classification.
+\end{proof}

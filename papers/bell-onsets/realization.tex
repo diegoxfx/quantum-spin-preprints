@@ -1,0 +1,125 @@
+\section{A real four-sign completion at the quarter transition}\label{sec:realization}
+This concerns the prepared state \(\Theta_c\) only. All effects and local maps are real in its prescribed bases. The site \(B\) is idle. The result is for SEP. It gives no LOCC implementation.
+
+Use the notation of Sections~\ref{sec:leaves}, \ref{sec:center} and~\ref{sec:strict}, recalled from \cite{base}. Let \(m_*\) be the unique root larger than one of \(m^4-m^3-2m^2-m+1=0\). Use the unit vectors \(h,f,z,g\) at parameter \(m\) in all formulas below, unless a factor \(n=1+m^2\) is shown explicitly. Set \(D_\pm=[h,f,\pm z,\pm g]\).
+
+\textbf{Application.} Suppose \(m\to m_*,\ t\downarrow0\) and consider real successful maps in the leaf formula with
+\[
+ G=U^t U=\mathrm{diag}(a_*,a_*^{-1}),\;
+ a_*=1-t+o(t),\; b=t+o(t),\; e=-t+o(t),\; H=I,
+ \; K=2+o(t).
+\]
+Take the two free leaf moduli equal to \(1+t/10\) and average the normalized effects over the four independent sign choices for these parameters. Call the average \(E\). Then for all sufficiently close parameters the residual \(KI-E\) is real separable \textbf{if and only if}
+\[
+                    KI_{12}-W^tW\succeq0 .
+\]
+Here \(W\) is the eight-by-twelve central success matrix of Section~\ref{sec:center} with \(U=\operatorname{diag}(\sqrt{a_*},1/\sqrt{a_*})\), \(H=I\) and columns in lexicographic order, extended to independent real \(b,e\). Consequently \(1/(2K)\) is achievable whenever the spectral inequality holds. It attains the spectral bound for this family when \(K=\lambda_{\max}(W^tW)\), including at simultaneous contact in both sectors. Give each of the four successful maps the factor \(1/\sqrt{4K}\). At simultaneous simple contact the proof uses at most \(63\cdot4\) rank-one product failure effects on \(A,C,D\), each divided by \(K\), with \(I_B\) appended. The proof also works for moduli \(1+t/10+o(t)\) chosen separately on the two sites. No stationarity assumption is required. The upper bound against other success families is a separate question.
+
+\subsection{A local theorem in the full moment space}
+
+Average product effects on \(A,C,D\) by conjugating with the diagonal signs
+\[
+ (\epsilon,1,1),\quad(\eta,1,1),\quad
+ (\epsilon,1,\eta,1),\qquad \epsilon,\eta\in\{-1,1\}.
+\]
+For real symmetric local matrices \(X,Y,Z'\) the surviving entries are the products \(X_{ab}Y_{cd}Z'_{ej}\) indexed by three unordered pairs. The survival tests are
+\[
+ ((a=0)\mathbin{\rm xor}(b=0))=((e=0)\mathbin{\rm xor}(j=0)),\qquad
+ ((c=0)\mathbin{\rm xor}(d=0))=((e=2)\mathbin{\rm xor}(j=2)).
+\]
+There are \(4^2\cdot5+2\cdot4\cdot2\cdot2+2^2=116\) keys. Every key is independent because each local symmetric matrix unit is a linear combination of real projectors. Write \(Y_c\) for the central matrix of a moment vector \(Y\), restricted to triples \((i,k,l)\) with \((i=0)=(l=0)\) and \((k=0)=(l=2)\), all indexed from zero. This gives twelve triples in lexicographic order. Let \(\psi(x,y,w)\) be the central restriction of \(x\otimes y\otimes w\), and \([x,y,w]\) the moment vector of its full product projector after averaging. Its central matrix is \(\psi\psi^t\). In particular the signs preserve exactly the same central success matrix as the cube roots do. Other blocks may differ.
+
+Use \(A_0=[h,f,h]\), \(C_0=[z,g,z]\), \(E_0\) the average with \(D_+\), and \(R_0(m)=2I-E_0\), the average with \(D_-\). Let \(E_m(t)\) be the success average of the application with \(a_*=1-t,\ b=t,\ e=-t\), and both free moduli \(1+t/10\). Define \(R_1=-E_{m_*}'(0)\).
+
+\textbf{Local theorem.} Throughout this 116-dimensional real space, suppose
+\[
+      R=R_0(m)+t(R_1+o(1)),\qquad m\to m_*,\quad t\downarrow0.
+\]
+Then \(R\) is real separable exactly when \(R_c\succeq0\) for all sufficiently close parameters. Equivalently, a uniform neighborhood works in \((m,t,(R-R_0(m))/t)\) with \(t>0\). Only sufficiency needs proof. This statement does not impose equality of entries 00 and 22 on local failure factors. The first-order change in the two success moduli is part of the specified tangent.
+
+\subsection{Central kernel}
+
+Take the four columns of \(V\) equal to
+\[
+ n(\alpha\otimes z\otimes f+h\otimes\sigma Z\alpha\otimes g),
+ \qquad \sigma=+1,-1,\quad \alpha=e_0,e_1,\quad Z=\mathrm{diag}(1,-1),
+\]
+in the indicated order, and set \(J=W_0^t V/2\). Here \(W_0\) is the central matrix of the flat success at \(m\). By Section~\ref{sec:center} the kernel of \((R_0(m))_c\) is the range of \(J\) and has dimension four. Unless \(m\) is shown, use the endpoint in the rest of the proof. Put
+\[
+ U_0=\begin{pmatrix}2-m_*&1&0&0\\0&0&m_*&2m_*-1\end{pmatrix},
+ \quad \chi_0=U_0 J^t,\quad M=J^t(R_1)_cJ .
+\]
+The central matrix is independent of the free moduli, so \(M=D_G-D_b\) in the sectors of Section~\ref{sec:strict}. Both blocks have positive leading entry and zero determinant. Substituting the root relation shows \(U_0 M=0\), hence \(M\succeq0\) with kernel exactly \(\mathrm{ran}(U_0^t)\). Define
+\[
+ H_0=\chi_0(R_1)_c\big((R_0)_c+JJ^t\big)^{-1}.
+\]
+Thus \(H_0(R_0)_c=\chi_0(R_1)_c\).
+
+First reduce a positive \(R_c\) to rank ten. Select a fixed pair \(x,y\) from any generic product in the next section at the endpoint. Let \(P\) have columns \(\psi(x,y,D_+^t e_i)\), so \(\chi_0P\) is invertible as verified below. Every \(PLP^t,\ L\succeq0\) lifts to real separable moments using the last factor \(D_+^t L D_+\). On the orthogonal complement of \(P\) the restriction of \(R_c\) is positive definite nearby. Otherwise a subsequential limit of unit null vectors would be \(Jv\). Dividing their quadratic forms by \(t\) and dropping the positive flat part gives \(v^t Mv\le0\), forcing \(Jv\in\mathrm{ran}(\chi_0^t)\), a contradiction. Subtract the Schur complement on this complement, written \(PLP^t\), leaving a positive block of rank ten. In detail \(L\succeq0\) is chosen to make the Schur complement of the remaining block zero in orthogonal coordinates adapted to \(P\). With
+\[
+ Y=J(m)U_0^t(P^t J(m)U_0^t)^{-1}
+\]
+we have \(P^tY=I\) and \(0\preceq L\preceq Y^tR_cY=o(t)\). Subtract its full separable lift and retain the notation \(R\). Its expansion is unchanged. At rank ten already this subtraction is zero.
+
+Choose two null rows \(\chi\) of \(R_c\) tending to \(\chi_0\). The same unit-vector argument forces the limiting null plane, so projections of the fixed rows suffice. For every continuously moving vector \(\Psi(m)\) in \(\mathrm{ran}((R_0(m))_c)\),
+\[
+ \frac{\chi\Psi(m)}{t}\longrightarrow-H_0\Psi(m_*).
+\]
+Indeed \(\chi(R_0(m))_c/t\to-\chi_0(R_1)_c\) and the inverse on the range varies continuously because the rank is constant.
+
+\subsection{The finite tangent certificate}
+
+Run \textnormal{python -B \texttt{check.py}} with assertions enabled, NumPy and python-flint. Only \texttt{check.py} and \texttt{rays.txt} are needed. All interval arithmetic uses 224-bit Arb balls. The endpoint is evaluated by \(r=(1+\sqrt{17})/2,\ m_*=(r+\sqrt{r^2-4})/2\).
+
+For the generic product grid use \(p,q,u\) independently in \(\{(1,-1),(1,2),(2,1)\}\) and weights \(4/9,1/9,1/9\), respectively. Their weighted local second moment is the identity. Set
+\[
+ x=(p_1,p_0,p_1),\qquad y=(q_1,q_0,q_1),\qquad w=D_-^t u,
+ \quad X_j=[x,y,w],\quad \Psi_j=\psi(x,y,w).
+\]
+Write \(c_j\) for the product weights. Then \(\sum c_j X_j=R_0(m)\) at every nearby \(m\) and each \(\Psi_j\) is in the flat range.
+
+At the endpoint, for each generic product consider a variation \((dx,dy,dw)\) with \(dw=D_+^t v\) chosen uniquely to solve
+\[
+ \chi_0\big(\psi(dx,y,w)+\psi(x,dy,w)+\psi(x,y,dw)\big)=z'.
+\]
+All 27 two-by-two systems have nonsingular coefficients, certified by interval inversion. Form the derivative of the moments with these variations. Call the columns \(B_j,L_j,N_j\) for data \((dx,dy,z')\) equal to
+\[
+ (0,0,H_0\Psi_j),\qquad (e_0,0,0),\qquad (0,e_0,0)
+\]
+respectively. Select 30 columns \(D\) from \([L,N]\) by the zero-based list in the checker. The changes in the first coordinates of the first two factors are essential to the argument.
+
+For the 36 additional columns \(Q_s\), take the first ten integers of each line of \texttt{rays.txt} divided by 1000 as \(x,y,w\) of lengths 3,3,4. Correct the two coordinates specified by the last two integers, zero-based in the concatenation, to make \(\chi_0\psi(x,y,w)=0\). The two coordinates lie in a single factor so the solve is affine. The checker certifies all two-by-two inverses. Use the resulting \([x,y,w]\). The same correction is continuous and analytic as \(\chi_0\) varies to \(\chi\).
+
+Let \(T\) take the row-major entries of \(\chi_0 Y_c\) with entry 7 skipped, indexing from zero. The checker certifies invertibility of
+\[
+             \mathcal F=[X,\ D,\ Q,\ T^t]\qquad(116\times116)
+\]
+by an interval inverse with each entry of its left defect smaller in modulus than \(10^{-40}\). Thus \(T\) has rank 23. Every column in \([X,D,Q]\) is killed by the full row condition \(\chi_0 Y_c=0\) by construction. The same is true of \(R_1-\sum c_j B_j\) because
+\[
+ \chi_0\sum c_j(B_j)_c
+   =\sum c_j H_0\Psi_j\Psi_j^t=H_0(R_0)_c=\chi_0(R_1)_c .
+\]
+Consequently the last 23 entries in the solution with this right-hand side are \textbf{exactly} zero by orthogonality to \(\mathrm{ran}(T^t)\). The interval solve gives
+\[
+             R_1-\sum c_j B_j=Xa+Dd+Qv,\qquad
+                  0.00052<v_s<25 \quad(1\le s\le36).
+\]
+Small numerical residuals in the checker are supplementary consistency checks. The equalities just used follow algebraically.
+
+\subsection{Exact perturbed solve}
+
+Use variables \(a,d,v\) near the solution just obtained. For each generic product let \(d_{x,j},d_{y,j}\) be the entries of \(d\) for its selected \(L_j,N_j\), or zero when absent. Replace \(x,y\) by \(x+t d_{x,j}e_0/c_j,\ y+t d_{y,j}e_0/c_j\). Take the moving \(w=D_-(m)^t u\) and add \(D_+(m)^t\xi\) chosen by the two-by-two system imposing \(\chi\psi=0\). Denote the resulting moments by \(\widehat X_j\). The central range limit above and nonsingular solve imply
+\[
+ \frac{\widehat X_j-X_j(m)}t\longrightarrow
+      B_j+\big(d_{x,j}L_j+d_{y,j}N_j\big)/c_j .
+\]
+Convergence holds also for first derivatives with respect to \(d\) on a fixed bounded neighborhood. Indeed before inversion the divided right-hand side consists of \(-\chi\Psi_j(m)/t\) plus a polynomial in \(d\) with converging coefficients, and the inverse matrices have nonsingular limits independent of \(d\).
+
+Use \(\widehat Q_s\) corrected with \(\chi\). Solve
+\[
+ \Phi_t=\frac{\sum_j(c_j+t a_j)\widehat X_j+
+                    t\sum_s v_s\widehat Q_s-R}{t}=0.
+\]
+Project first by the top 93 rows of \(\mathcal F^{-1}\). The projected maps converge in \(C^1\) locally to the identity in \((a,d,v)\) minus the solved coefficient vector. On a sufficiently small closed ball about that vector, subtracting the projected map from the identity therefore gives a contraction into the ball. This proves existence with all \(v_s>0\), and \(c_j+t a_j>0\). The full equation follows because \(\chi(\Phi_t)_c=0\), and stacking the 93 projection rows with the moving 23 rows \(T(\chi)\) gives an invertible matrix by continuity. At the endpoint this follows from \(TT^t>0\) and the definition of \(\mathcal F\). Adding back the optional two-dimensional Schur term proves the local theorem. This construction gives an exact solve using 27 generic and 36 additional products before sign averaging.
+
+If the data are analytic in a parameter with \(t\) a simple zero and \(R_c\) has rank ten, one can also take analytic weights and coordinates at the endpoint. Eliminate the positive rank-eight flat block in a moving frame, divide its Schur complement by \(t\), and solve for the null plane using a nonsingular rank-two minor at the limit \(M\). The divided equations above then extend analytically, with invertible projected Jacobian. No explicit size for the one-sided interval is claimed.

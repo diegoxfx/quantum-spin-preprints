@@ -1,0 +1,169 @@
+\subsection{The lower interval}\label{subsec:range-low}
+Use the price \eqref{eq:price} with the following weights for
+$0\le f_0\le1$.
+\begin{align*}
+ \qa&=\tfrac13+\tfrac3{20}f_0,\quad \Ra=1+\qa^2,\quad
+ c=(1-\qa^2)/\Ra,\quad s=2\qa/\Ra,\\
+ \beta&=\big(165+245f_0-75f_0(1-f_0)\big)/1000,\quad
+ p=(19+43f_0)/100,\\
+ w&=c\beta,\qquad \Dt=1+w+\beta,\qquad
+ \zeta=c+(2c^2+c-1)\beta .
+\end{align*}
+These give $0<\beta\le .41$, $\Dt<2$ and $p^2+\zeta^2<1$.
+For the last inequality \texttt{ranges/center.py} verifies all
+eleven degree-ten Bernstein controls of
+$\Ra^4(1-p^2-\zeta^2)$ are positive. Lemma~\ref{lem:price}
+therefore still applies.
+
+\subsubsection{Two determinants with a common factor}
+Use $X,Y_*,Q$ of Appendix~\ref{sec:annulus} and set
+\begin{equation}\label{eq:range-factor}
+ E'=E_0+W_1+s^4|q|^2,\qquad
+ V^2\ge\nu^2\Omega E',\qquad
+ Q\ge\beta^2s^4r^2 F E'/4 .
+\end{equation}
+Here $q=uv$. Apply $\|Ha_1\|^2\|Ha_2\|^2\ge|\det[a_1,a_2]|^2$
+in the last three terms of \eqref{eq:project}, retaining the full
+factor $\nu^2$. For the second bound factor \eqref{eq:K} as a
+matrix times its adjoint with column groups
+$\sqrt{rA_0/2}\,[w_1,su h]$ and $\sqrt{rC_0/2}\,[w_2,sv z]$.
+Keep the four cross minors in Cauchy--Binet and multiply by
+$\beta^2s^2$. We have $E'>0$ since vanishing would force
+$q=u=v=0$, hence $E_0=1$.
+
+If $\prc\le\Dt$, put $\tau=V\in(0,\Dt]$. Then
+\[
+ 0\ge2\tau(\prc-\Dt)=V^2+
+ 2\tau\big(wN_{11}P_N+\beta(\Tr N\Bt)K_N-\Dt\big)+\tau^2 .
+\]
+Use \eqref{eq:p0} and \eqref{eq:kstar}, the latter valid for
+every $a_0\ge0$. With $a_0=\Omega E'/(2\beta\tau)$ the part
+$2\tau\beta a_0(\nu^2-1)$ is available from the first term.
+The resulting lower bound is
+\begin{align*}
+ &\Omega E'+2\tau(wP_0+Y_*-\Dt+\theta)+\tau^2,\\
+ &\theta=\sqrt{B_0^2+2B_0 X+Q}-B_0,\qquad B_0=s^2\Omega E'/(4\tau).
+\end{align*}
+At $\lambda=B_0/\sqrt{B_0^2+2B_0 X+Q}\in(0,1]$ we have
+\[
+ \theta=\tfrac12(1/\lambda-2+\lambda)B_0+
+ \lambda\big(X+Q/(2B_0)\big),\qquad
+ Q/(2B_0)\ge\beta^2s^2\tau r^2/(2L).
+\]
+Cancelling $E'$ removes the need for $2\beta\Dt<1$, which fails
+on part of this interval. Use $(r-L/n)^2\ge0$ to replace $r^2/L$
+by its lower bound $2r/n-L/n^2$.
+
+\subsubsection{The bounded region}
+Put $d_1=1+2\beta$, $l=d_1\lambda$. After multiplication by
+$d_1l/n^4>0$ the lower bound becomes
+\begin{equation}\label{eq:range-low}
+ \begin{aligned}
+ n^{-4}\big\{&
+ [d_1l+\tfrac{s^2}4(d_1-l)^2]\Omega E'
+ +2\tau[d_1l(wP_0+Y_*-\Dt)+l^2 X]\\
+ &+\tau^2[d_1l+l^2\beta^2s^2(2r/n-L/n^2)]\big\}.
+ \end{aligned}
+\end{equation}
+Write $M$ for its Hermitian matrix in $(1,nu,nv,n^2q)$, freeing
+the last argument. For $\mu_0\ge0$ one may subtract $\mu_0 J_*$
+where $J_*$ has ones at $11,22,03,30$ in zero-based indexing and
+zeros elsewhere. This subtracts $\mu_0 n^2|u+\bar v|^2$ on a leaf.
+By convexity the multiplier can vary among Bernstein controls.
+Primes denote division by $n$. For $\rho\le2$ it suffices to use
+\[
+ 0\le\tau,l\le2,\qquad (t')^2+(x')^2+(y')^2\le4/5,\qquad x',y'\ge0
+\]
+by the symmetries of Appendix~\ref{sec:annulus}.
+
+All scripts here are in \texttt{ranges/}. The seven matrices in
+\texttt{mats.py} multiply $1,l,l^2,\tau l,\tau l^2,\tau^2l,\tau^2l^2$.
+The script \texttt{identities.py} reconstructs them from the original
+columns of $\Kt$. The spatial degree is at most eight in total.
+Multiplication by $\Ra^{10}$ gives degree at most 32 in $f_0$.
+Indeed, recording the denominator exponent and numerator degree,
+the normalized $\Omega$ has bounds $(4,10)$, the matrix of $E'$
+has $(4,8)$ and the largest extra factor $s^2d_1^2$ has $(2,8)$.
+For the terms with $P_0,Y_*,X$, $(6,16)$ suffices before the factor
+$d_1$, using $w/c=\beta$. In the last term only $s^2$ and $L$
+contribute denominators. Interpolate at 33 rational nodes and
+divide each control by the corresponding positive control of
+$\Ra^{10}$.
+
+\paragraph{The central box.}
+Use radii $(1/64,1/64,1/64,1/32,1/16)$ in
+$z'=(t',x',y',\tau-1,l-1)$. For each angular control
+\texttt{center.py} uses $\mu_0=M_{03}-h_0t'$ with
+\[
+ h_0=\left.\frac{2(\partial_{t'}\Real M_{01})M_{13}}
+ {M_{11}-M_{03}-\Real M_{12}}\right|_{z'=0}.
+\]
+Entries $03,13$ are real. The constant of $\mu_0$ exceeds the sum
+of the absolute values of the other terms at the radii. After
+subtraction the $00$ entry vanishes through first order and the
+rest of the first row vanishes at zero. Extract the first two
+factors from each monomial in entry $00$ and the first factor
+elsewhere in that row, in coordinate order. This gives a real
+symmetric matrix of order eleven evaluated on $z'$ and the real
+and imaginary parts of the last three vector coordinates.
+The matrix itself depends on the same $z'$.
+
+After an invertible integer congruence, bound terms of degree at
+least two entrywise by summing their absolute values at the radii.
+Subtract each row sum of these bounds from its diagonal, covering
+the remainder by diagonal dominance. The resulting affine matrix
+is positive definite at all 32 vertices by a further invertible
+integer congruence at each vertex and strict diagonal dominance
+with positive diagonals. Numerical factorizations only propose
+congruences. All tests are rational. Equality requires
+$z'=0$ and $u=v=q=0$.
+
+\paragraph{The remaining bounded region.}
+Use the two axial tetrahedra of edge length $8/5$ along each axis
+and the 165 degree-eight controls of Appendix~\ref{sec:annulus}.
+The script \texttt{interval.py} stores these by angular index.
+The verifier \texttt{verify.cpp} bisects a longest edge and prunes
+tetrahedra whose coordinate box has distance greater than
+$\sqrt{4/5}$ from zero. For each spatial control it subdivides in
+$(\tau,l)$, using the endpoints and the middle control
+$((a+b)/2,ab)$ for $(v_0,v_0^2)$ on $[a,b]$ along each axis.
+Only panels contained entirely in the central box, including the
+three spatial coordinates, are skipped. A numerical search proposes
+dyadic multipliers. Acceptance requires an integer test of the full
+matrix. Otherwise the verifier subdivides the panel or returns to
+spatial subdivision.
+
+In units of $1/S_0'$ with $S_0'=2^{46}$ the initial components
+have magnitude below $64S_0'$ and error below one. Each spatial
+subdivision adds less than one unit by rounding the convex average
+downwards, with depth at most 58. The seven scalar coefficients
+sum to at most 43 and are formed exactly in units of $2^{-40}$,
+with endpoints in units of $1/1024$ and midpoint parity checked.
+Combination gives component error below $43\cdot59+1$ units.
+Eight times this bounds the row sum error and is less than the
+$2^{16}$ units removed from the diagonal. The multiplier is an
+integer in the same units $1/S_0'$. Each Schur step removes eight
+further diagonal units for integer quotient truncation, whose
+component error is below one. Subdivision sums are bounded by
+$256\cdot64 S_0'$. Combination uses 128-bit integers and produces
+components below $43\cdot64 S_0'+1$ in magnitude. The multiplier
+integer is at most $2^{58}$ and elimination checks a $2^{61}$
+bound, so sums of two products fit in signed 128 bits.
+This gives strict positivity outside the central box.
+
+\subsubsection{Exterior and equality}
+For $\rho\ge2$ apply Appendix~\ref{sec:exterior} with the new weights,
+retaining $V_0$ with both $Z_0,W_2$ and using
+$\beta(\Tr N\Bt)K_N\ge Y_*$ by \eqref{eq:minimum}.
+In \eqref{eq:tail} take $\tau=V_0$ if $V_0\le\Dt$.
+The degree and divisibility arguments persist since $\qa,p$ remain
+affine and $\beta$ quadratic. On the six compactified boxes
+\texttt{exterior.py} verifies $1\,561\,560$ nonnegative controls,
+including $8\,008$ zeros, none on the face with strictly positive
+weight at finite radius. The matrix and determinant are checked
+independently from $w_1,w_2$ in \texttt{identities.py}.
+
+The only remaining equality candidate has $G=I$ and $b=e=0$.
+Then $V=\nu$, $P_0=1$, $\Kt=\Bs$. By \eqref{eq:minimum} the last
+term in \eqref{eq:price} is at least $\beta$, so $\nu=1$ and
+$N=I$ are necessary. Substitution proves the converse.

@@ -1,0 +1,212 @@
+\section{Flat \texorpdfstring{$AD$}{AD} at high contrast}\label{sec:nb-high}
+Keep $B=I$ and suppose $39/50\le v<1$. By \eqref{eq:nb-reduction}
+we can again assume $\tau(MD)<1$. As $\tau M\ge1$, we have $M_{11}<1$.
+Put
+\[
+ w=1-v,\qquad d_+=1+v,\qquad \beta=2w,\qquad \eta=1/M_{11}.
+\]
+Here $1<\eta\le\|H\|\le\sqrt2$, so $\beta\eta^2<d_+$ since $w\le11/50$.
+
+\subsection{A lower bound on one entry}
+In \eqref{eq:nb-single} take
+\[
+ C_*=\diag(\eta/\sqrt{d_+},\sqrt w/\beta).
+\]
+We have $\tau((I+N) M C_* A)=1$. The matrix $I-\beta C_*^2$ is
+strictly positive with second entry $1/2$, and $(A-\beta C_*)U$ has
+zero second row. The remaining condition is
+\[
+ \beta+\frac{(d_+-\beta\eta)^2}{2(d_+-\beta\eta^2)}J_{11}\le1,\qquad
+ J=UU^\dagger .
+\]
+If this fails then
+\[
+ J_{11}>
+ \frac{2(1-\beta)(d_+-\beta\eta^2)}{(d_+-\beta\eta)^2}
+ \ \ge\ \frac{2(1-2w)(2-5w)}{(2-(1+2\sqrt2)w)^2}
+ \ \ge\ \frac1{1+3w/2}.
+\]
+The first weak inequality uses monotonic decrease in $\eta$ for
+$\eta\ge1$. For the last, the difference after cross multiplication
+is $w[8(\sqrt2-1)-(16+4\sqrt2)w+30w^2]\ge0$. The bracket decreases
+on $[0,11/50]$ and is positive at the right endpoint using
+$\sqrt2>14142/10000$.
+
+Set $u=\|U\|^2$, $q=u/J_{11}-1$. After a diagonal change of phase,
+$uI-J$ is real positive semidefinite of rank at most one and trace
+at most $u$. Hence
+\[
+ J=\frac u{1+q}
+ \begin{pmatrix}1&\sqrt{qy}\\\sqrt{qy}&1+q-y\end{pmatrix},
+ \qquad 0\le y\le1 .
+\]
+Indeed $y=(1+q)(1-J_{22}/u)$. Then $0\le q\le3w/2$ and
+$0\le1-u\le3w/2$. The diagonal phase preserves $D$ and the relative
+azimuth of $H$ remains in the calculation.
+
+\subsection{Modified columns}
+Use \eqref{eq:nb-angles} and $l=1-fx$. Since
+$\tau(MD)=l\sqrt{1+k}/(1-k)<1$, we have $0<k<fx$ and
+$0<\lambda_0=(x^2+z^2)/x<1$. As before
+$x=\lambda_0 h$, $z=\lambda_0\sqrt{h(1-h)}$ with $0<h\le1$.
+In place of the parameters in \eqref{eq:nb-l} use
+\[
+ \rho_0=(1-\lambda_0)(1-\tfrac27\lambda_0(1+\lambda_0)),\qquad
+ b=x\rho_0,\quad d=fb,\quad\delta=d/l,\quad
+ \gamma=1-f/2,\quad\ell=1.
+\]
+The first trace is still at least one. In fact $k=f\lambda_0^2h\le
+\lambda_0^2$ and
+\[
+ l+d=1-k(1+\tfrac27(1-\lambda_0^2))
+       \ge(1-k)(1-2k/7)\ge(1-k)/\sqrt{1+k}.
+\]
+The last step uses $(1-2k/7)^2(1+k)-1=k(21-24k+4k^2)/49\ge0$.
+Also $\delta\ge0$.
+
+Use the columns of Section~\ref{sec:nb-angles} with the matrix change
+\[
+ C_w=\diag(1,2w),\qquad L_0=-v R_0 U^\dagger C_w .
+\]
+Now $L_0^\dagger P_1 L_0=f C_w V_0 C_w$, and
+$\mathcal A_i^\dagger\mathcal B_i$ acquires a left factor $C_w$.
+Since $C_w$ commutes with $D$, this gives \eqref{eq:nb-three} with
+\[
+ \begin{aligned}
+ H_0&=C_w(D V_0 D+a^2 V_0)C_w/2,\qquad G=D-fH_0,\\
+ R&=C_w D\big[l(Y P Y+N Y P)/2+v b\,Y P T J_3\big]-lH_0.
+ \end{aligned}
+\]
+Keep all other formulas with these $H_0,R$ in $b_0$.
+We still have $0\preceq H_0\preceq D$ by $C_w^2\preceq I$.
+The change of $L_0$ preserves both traces. Work first with invertible
+$U$ and pass to the limit as in Section~\ref{sec:nb-angles}.
+Equivalently, within the new domain one can hold $u,q$ fixed and
+approach $y=1$ from below.
+
+\subsection{Polynomial reduction}
+The generator \texttt{generate\_high.py} uses the angular encoding in
+Section~\ref{sec:nb-azimuth}. The labels $A,D,P$ for files correspond
+to $P'_1,P'_2,P'_3$ of \eqref{eq:nb-three}. Remove $v^np^n$, with
+$n=2,4,4$ respectively, and check parity and angular symmetry. Substitute
+\[
+ c=2+q-y,\qquad j=\frac{uc}{2(1+q)},\qquad e=\frac{y-q}{c},\qquad
+ \sigma=\frac{2\sqrt{qy}}c .
+\]
+Multiply all harmonics by the positive factor $c^{N_*}(2+2q)^{m_*}$
+with $(N_*,m_*)=(4,4),(4,4),(6,11)$ for the three polynomials.
+This gives polynomial coefficients in the expression
+\[
+ A_0+4\sqrt{qy\,h(1-h)}A_1\cos\phi+2A_2\cos(2\phi)
+\]
+in variables $w,q,y,1-u,h,\lambda_0$, an auxiliary variable of exponent
+zero, and $\rho_0$. For harmonic one we have extracted
+$2\sqrt{qy\,h(1-h)}$ and retained the factor $\lambda_0/c$ from
+$z\sigma$. The second harmonic of $P'_1$ vanishes.
+
+Introduce four cube variables $s,Q,y,r$ by
+\[
+ w=2s/9,\qquad q=sQ/3,\qquad 1-u=sr/3 .
+\]
+The preceding bounds cover the required domain with $0<s\le99/100$.
+Divide by $s^{n_0}$ where $n_0=1,2,3$ respectively is the minimum
+total degree in $w,q,1-u$. Retain the notation $A_i$ for the transformed
+coefficients. It suffices to prove
+\begin{equation}\label{eq:nb-high}
+ A_0-2|A_2|\ \ge\ \tfrac4{\sqrt3}\sqrt{sQy\,h(1-h)}\,|A_1|
+\end{equation}
+strictly for the first two polynomials.
+
+\subsection{Pairs of coefficients}
+Use $B_i^n$ from Section~\ref{sec:nb-pairs} in $s,Q,y,r,h,\lambda_0$.
+The degrees and counts in \texttt{high.cpp} are
+\[
+ \begin{array}{c|c|c|r|r|r}
+ &\text{Degrees}&n_0&\text{Signs}&\text{Pairs}&\text{Second checks}\\ \hline
+ P'_1&25,8,7,4,4,10&1&514800&411840&0\\
+ P'_2&29,8,7,4,8,20&2&2041200&1814400&0\\
+ P'_3&49,17,16,11,10,28&3&58568400&53244000&745
+ \end{array}
+\]
+Lower the degree in $h$ by one for $A_1$. Let $a,b,c$ denote the
+coefficient arrays of $A_0,A_1,A_2$. Compute $d=a-2|c|$ entrywise
+and check $d\ge0$. Its sum against the basis is a nonnegative lower
+bound on the left side of \eqref{eq:nb-high}.
+
+Fix the indices of $r,\lambda_0$. Let $\nu=(i,j,k)$ index $s,Q,y$
+of degrees $n=(n_s,n_Q,n_y)$. Keep $h$ free and write
+$d_\nu(h),b_\nu(h)$ for the polynomials at these indices, of degrees
+$m,m-1$ respectively. Partition $\{s,Q,y\}$ into $E,F$. Normally
+$E=\varnothing$, $F=\{s,Q,y\}$. For $P'_3$ only, when the indices
+of $s,r$ are both zero, use $E=\{Q\}$, $F=\{s,y\}$.
+For each group $G$ put
+\[
+ d_\nu^G(h)=\sum_{\epsilon\in\{0,1\}^G}d_{\nu+\epsilon}(h),\qquad
+ L_\nu^G=\prod_{t\in\{s,Q,y\}}
+    B_{\nu_t+\bm1_{t\in G}}^{n_t+\bm1_{t\in G}}(t).
+\]
+Out-of-range entries are zero and $\epsilon$ is zero off $G$. Thus
+\[
+ \sqrt{L_\nu^E L_\nu^F}=\sqrt{sQy}\prod_t B_{\nu_t}^{n_t}(t).
+\]
+For each side, first $G=E$ and then $G=F$, one has
+\begin{equation}\label{eq:nb-elevate}
+ \sum_\nu d_\nu^G(h)L_\nu^G
+   \le\sum_\nu d_\nu(h)\prod_t B_{\nu_t}^{n_t}(t).
+\end{equation}
+Indeed, on each elevated axis use $B_l^n=B_l^{n+1}+B_{l+1}^{n+1}$
+and omit index zero of the elevated basis. The allocation of $Q$
+may depend on $i$, since summing first in $Q,y$ with $i$ fixed gives
+a bound by the full sum in these two axes. Only $F$ elevates $s$,
+so apply the identity on that axis last.
+
+Write $x=d_\nu^E$, $z=d_\nu^F$. For each $\nu$ check
+\begin{equation}\label{eq:nb-pair}
+ 3x(h)z(h)\ge16h(1-h)b_\nu(h)^2.
+\end{equation}
+Multiply by $L_\nu^E L_\nu^F$, take square roots and apply the
+arithmetic mean inequality. The contribution of $\nu$ to the right
+side of \eqref{eq:nb-high} is at most
+$(x(h)L_\nu^E+z(h)L_\nu^F)/2$. Sum, apply \eqref{eq:nb-elevate} and
+combine the indices of $r,\lambda_0$ to prove \eqref{eq:nb-high}.
+
+The primary check for \eqref{eq:nb-pair} tests the coefficients in $h$
+by $16b_{\nu,j}^2\le3x_j z_{j+1}$ for $0\le j<m$.
+Sum square roots against
+$\sqrt{B_j^m(h) B_{j+1}^m(h)}=\sqrt{h(1-h)}B_j^{m-1}(h)$
+and use Cauchy--Schwarz. This suffices for $P'_1,P'_2$. For these
+two also check $d>0$ at $i=n_s$ and both endpoint indices of $h$
+for all other indices. For $h>0$ the contribution of $x_m$ remains
+unused on side $E$, with $L_\nu^E>0$ for some choice with $i=n_s$
+since $s>0$. This gives strictness. At $h=0$ use the positive
+constant coefficient in $h$ and the vanishing radical.
+
+For $P'_3$, if the primary check fails for any $j$, check the whole
+difference in \eqref{eq:nb-pair} in degree $2m$ with up to twenty
+degree elevations as needed. Products in this basis use convolutions
+shifted by one when multiplied by $h(1-h)$.
+
+\paragraph{Coefficient conversion and integer sizes.}
+If $D_\rho$ is the maximum power of $\rho_0$ and $L$ the common
+degree of $\lambda_0$, the factor $\lambda_0^i\rho_0^j$ transforms
+to the coefficients of
+\[
+ 7^{D_\rho-j}t^i(7+12t+3t^2)^j(1+t)^{L-i-3j}
+\]
+after clearing the common denominator by $\lambda_0=t/(1+t)$.
+The other axes use $\binom{n-i}{j-i}$ for a monomial of power $i$
+at position $j$, computed directly for $s$ and by partial sums
+elsewhere.
+
+There are fewer than $2^{22}$ terms per file and integer coefficients
+of magnitude below $2^{63}$. For $w^\alpha q^\beta(1-u)^\gamma$ the
+scale after clearing denominators is $2^\alpha3^{b-2\alpha-\beta-\gamma}$
+where $b=\max(2\alpha+\beta+\gamma)\le79$. This factor is below
+$2^{126}$ and the binomial for $s$ below $2^{49}$, so their product
+fits in 192 bits. The $\lambda_0$ conversion contributes at most
+$7^6 2^{28}<2^{45}$ by evaluating the polynomial at $t=1$. Thus the
+entries for that axis fit in 64 bits. The remaining degrees sum to at
+most $17+16+11+10=54$. Summing absolute values gives array bounds
+below $2^{359}$, and the combinations for $x,z$ fit in 384 signed
+bits. Products, convolutions and up to 21 degree elevations fit in
+832 signed bits. This completes \eqref{eq:nb-target} for flat $AD$.

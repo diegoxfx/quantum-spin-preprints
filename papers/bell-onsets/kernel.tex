@@ -1,0 +1,101 @@
+\section{Local equivalence between central positivity and full separable completion}\label{sec:kernel}
+
+Use the first two identities of Section~\ref{sec:moments} and the reserve constructed in Section~\ref{sec:analytic}.
+
+\subsection{Statement}
+
+In the real balanced moment space $\mathscr Y$ of dimension 260, take $m\to m_0$ and independently $t\to0^+$. Suppose
+\[
+ R=R_0(m)+t\left(R_1(m_0)+o(1)\right).
+ \tag{5}
+\]
+Then for all sufficiently small parameters,
+\[
+ \boxed{\quad R\text{ is fully separable}\quad\Longleftrightarrow\quad R_c\succeq0 .\quad}
+\]
+Equivalently, a uniform neighborhood of $(m_0,0,R_1(m_0))$ works in the coordinates $(m,t,(R-R_0(m))/t)$ with $t>0$. Neither a rate for the last error nor exchange symmetry is needed. In particular the statement applies on a central spectral boundary. Only sufficiency needs proof.
+
+\subsection{Reduction to two null vectors}
+
+For this step subscripts or arguments $m$ indicate moving frames. Use a fixed real two-plane of products on all sites except the freely varying last factor. Explicitly let $W$ have columns the central products $\Psi(D_+(m_0)^t e_i)$ with $w=e_0,p=q=e_1$ at the endpoint. The checker verifies $\det(UJ_0^t W)\ne0$ with $J_0=J(m_0)$. Every $W L W^t$ with real $L\succeq0$ is the central block of a separable balanced moment vector linear in $L$, by putting $D_+(m_0)^t L D_+(m_0)$ on the last site.
+
+The restriction of $R_c$ to $W^\perp$ is positive definite nearby. Otherwise take a limiting unit vector of zero quadratic form on this restriction along a sequence. It belongs to the range of $J_0$. Write it $J_0v$. Dividing (5) by $t$ and using $(R_0(m))_c\succeq0$ gives $v^t M_0 v\le0$. Thus $v\in\mathrm{ran}\, U^t$, contradicting transversality.
+
+Subtract the Schur complement over this positive restriction, written $W L W^t$. It leaves a positive central block of rank 22. Here $L\succeq0$ and $L=o(t)$. Indeed for $Y=J(m)U^t(W^tJ(m)U^t)^{-1}$ we have $W^tY=I$ and
+\[
+ 0\preceq L\preceq Y^tR_cY=o(t).
+\]
+Subtract the corresponding separable moments and keep the name $R$ for the remainder, which still satisfies (5).
+
+Choose the two real null rows $\chi$ of the new central block continuously near the limiting plane with $\chi\to UJ_0^t$. Such a choice is possible because the same unit-vector argument forces every limiting null vector into that plane. On the range of the moving flat failure we have
+\[
+ \chi\,(R_0(m))_c/t\to-UJ_0^t(R_1(m_0))_c .
+\]
+The inverse on the range of the moving flat failure is continuous by constant rank. Thus for every fixed generic minus ray with its moving frame,
+\[
+ \chi\Psi(d^-)/t\longrightarrow -H\Psi(d^-_0).
+\]
+
+\subsection{Positive rays satisfying the exact kernel}
+
+For each of the 118 generic rays solve $\chi\Psi(d^-+tD_+^t X(t))=0$. The invertible complex systems in Section~\ref{sec:moments} show existence and $X(t)\to X$ by the preceding limit. Their moments expand as
+\[
+ A_j(m)+t(B_j+o(1)),\qquad
+ A_j(m)=[d_j^-],\quad B_j=[D_+^tX_j,d_j^-]_{m_0}.
+\]
+All additional rays below enter multiplied by $t$. Their endpoint vectors have the form
+\[
+ (w,p(v),q(v),D_+^tY(v)+\lambda D_-^t z')
+ \tag{6}
+\]
+with $\lambda$ real, using the lift in Section~\ref{sec:moments}. They obey $U(w\otimes v)=0$ and have nonzero lift denominators. Each can be moved continuously nearby to obey the two complex equations $\chi\Psi=0$.
+
+Indeed at the endpoint the map in $v$ is exactly $U(w\otimes v)$, since the minus contribution vanishes identically. For $w=(a,\mathrm i b)^t$ and $ab\ne0$ the first two columns have nonzero determinant by $a_0a_6-a_1a_5\ne0$ in the checker's notation for the seven ray coordinates. If $ab=0$, the two nonzero rows have disjoint support. The implicit function theorem on a nonsingular pair of complex coordinates suffices. This applies also to exchanged rays since the exchange preserves the product form with reflected $p,q$ and acts on the two endpoint null equations by signs. One may simply apply the fixed signed exchange after parametrizing (6), before imposing the moving equations.
+
+Use the endpoint solution of (2) with the modified target $(R_0,R_1-\rho T-Q_0)$ of Section~\ref{sec:analytic}, $\rho=1/100$, before symmetrizing the solution. Use three kinds of additional rays.
+
+\par\smallskip\noindent\(\bullet\)\enspace Take the six positive lifts of $Q_0$ with $\lambda=0$. Each separately obeys the endpoint kernel, since $Q_0$ is positive with compression annihilating $U^t$.
+\par\smallskip\noindent\(\bullet\)\enspace For each special ray take the two products (6) with $\lambda=\pm k$, $k=10^7$, and weights $(\rho/2\pm\beta_s/k)/2$. They are strictly positive by $|\beta_s|<40000$. Their sum contributes $\rho/2$ on the positive projector, $\beta_s$ on the mixed term and $\rho k^2/2$ on the minus projector.
+\par\smallskip\noindent\(\bullet\)\enspace For each special ray also take its signed exchange with $\lambda=0$ and weight $\rho/2$.
+
+Thus the additional rays now supply $Q_0+\rho T$ and the required special mixed terms, up to minus moments. All these coefficients are strictly positive. Denote the additional endpoint columns by $D_s$ and their weights by $d_s$. Writing $\mathscr A_0$ for the 100-dimensional minus subspace and using the solved $\alpha_j>0$ gives
+\[
+ R_0(m)=\sum_j\alpha_j A_j(m),\qquad
+ R_1(m_0)-\sum_j\alpha_j B_j-\sum_s d_s D_s
+ \in\mathscr A_0 . \tag{7}
+\]
+
+\subsection{The rank of the kernel conditions}
+
+For a pair of null rows $\chi$ as above, the space
+\[
+ \{D\in\mathscr Y:\chi D_c=0\}
+\]
+has dimension at most 213 nearby. At the limiting rows the 32 conditions against the complement of $J_0$ are independent as in (1) of Section~\ref{sec:moments}. On the compressed space the condition $U\mathcal C_{m_0}(D)=0$ has rank 15. To see this, let $U=[U_0,U_1]$. Each label diagonal contributes rank seven by multiplication of a symmetric four-by-four matrix on the left by a two-by-four matrix of rank two. This follows by a basis change making the latter matrix $[I_2,0]$. These 14 images obey the additional symmetry that each of the two output blocks times its own $U_j^t$ is symmetric. Varying the skew cross block supported on the first two coordinates violates this condition by $a_0a_6-a_1a_5\ne0$. The upper bound 15 follows from symmetry of the product with $U^t$ on the right. This proves rank $32+15=47$ at the limit, hence the dimension bound persists.
+
+\subsection{The exact solve}
+
+Let $\Pi_m$ project onto the minus space $\mathscr A_m$ along a fixed complement, using the 100 independent columns through the endpoint. Apply to all columns and the target the invertible change
+\[
+ D\longmapsto (\Pi_m D,t^{-1}(I-\Pi_m)D)
+\]
+in continuously varying coordinates for the first space. The limiting columns are $(A_j(m_0),B_j\bmod\mathscr A_0)$ and $(0,D_s\bmod\mathscr A_0)$. The transformed target tends to $(R_0(m_0),R_1(m_0)\bmod\mathscr A_0)$, with a strictly positive solution by (7).
+
+The 118 generic columns together with differences of the 84 special pairs already have rank 202. This is precisely the 302-column certificate after quotienting out the 100 independent pure minus columns in the second component. All these columns have second component of compression zero. The sums of the same special pairs give eleven further independent directions under compression. Indeed these compressions, up to the factor two, are the real parts of projectors on $w\otimes v$. The checker verifies a nonzero minor of order eleven of these columns, indexing the flattened matrix by row-major order. Hence the limiting rank is at least $202+11=213$.
+
+Select a nonsingular 213-row and 213-column minor at the limit. Keep the remaining weights fixed at their positive values. Solve that minor nearby. The weights stay strictly positive, and all equations hold since the target and every column lie in the same transformed space of dimension at most 213. This proves separability of the remainder. Restoring the subtracted two-plane term proves the assertion.
+
+\subsection{Consequence for analytic trials}
+
+If the central block is already of rank 22 and the data are analytic at $t=0$ with the indicated first-order term, the kernel can be selected analytically. In fact take the Schur complement against the range of the flat central failure, divide by $t$, and use the rank-six limit on the compressed space. Analyticity then follows by a fixed nonsingular minor and back substitution. All steps above can therefore use analytic weights and analytic ray coordinates. This gives a second route to the single-family result of Section~\ref{sec:analytic} by choosing $r(\delta),\tau(\delta)$ directly on the two-sector central spectral boundary.
+
+Here are details for the normalized trial of Section~\ref{sec:moments}. Set $t=u\delta$ in (5), using the near-flat filter parameter $u\delta/(1-u\delta)$ as in that note. For the central residual $(R_\delta)_c$ choose a real analytic orthonormal frame $L_m$ of the complement of $J(m)$, respecting the signed exchange. In the basis $[J(m),L_m]$ eliminate the second block by its positive inverse. Divide the resulting Schur complement by $u\delta$. It is analytic in $(\delta,r,\tau)$, equals $M_0$ at zero and has first derivative
+\[
+ M'(m_0)-\tau D_G^*-uE_2-\frac{r}{2u}C_*
+ -uJ_0^t (R_1)_c(R_0)_c^+(R_1)_cJ_0 .
+\]
+This follows since $J^t(R_0(m))_c=0$ identically and the leading cross block is $u\delta J_0^t(R_1)_c L_{m_0}$. All quantities on the right without arguments are taken at the endpoint. Exchange symmetry makes the matrix block diagonal in the two sectors. In each sector eliminate the positive three-by-three principal submatrix leaving out coordinate 7 or 5 respectively. Divide the remaining scalar by $\delta$. As in Section~\ref{sec:analytic} the two resulting equations at zero set the two diagonal entries of the displayed derivative compressed by $U$ to zero. Their Jacobian in $r,\tau$ is invertible and the trace gives $r(0)=L^2/(2N_0(F+S))$. Thus there are analytic solutions $r(\delta),\tau(\delta)$ giving a positive central block of rank 22 for every sufficiently small positive $\delta$. The theorem supplies exact complete separable instruments at the central spectral boundary, with
+\[
+ p(\delta)=\frac{1}{2(2-r(\delta)\delta^2)}
+ =\frac14+\frac{L^2}{16N_0(F+S)}\delta^2+O(\delta^3).
+\]

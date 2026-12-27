@@ -1,0 +1,65 @@
+\section{Uniform growth of the central tests at large filters}\label{sec:properness}
+This direct argument applies also when the two testing vectors move out of the eight-dimensional compressed space. Use the central effects \(Q_m(\xi)\) from Section~\ref{sec:localization} and the endpoint solution in Section~\ref{sec:contact}. Let \(L\) be a \(24\times2\) matrix close to
+\[
+ L_*=[J_*x,J_* y_r],\qquad J_m=I\otimes W_0^t V/\sqrt2 .
+\]
+The vectors can be complex. Consider
+\[
+ f_{m,L}(\xi)=\operatorname{tr}(L^\dagger Q_m(\xi)L)/
+                  \operatorname{tr}(L^\dagger L).
+\]
+
+\textbf{Lemma.} For each finite \(K\) there are neighborhoods of \(m_0,L_*\) and a compact subset of the physical filter and shear space containing every sublevel \(f_{m,L}\le K\) in these neighborhoods.
+
+Suppose otherwise. By compact exhaustion we obtain \(m\to m_0,L\to L_*\) with bounded costs and variables escaping every compact set. Pass to subsequences so all frame choices and unit rows used below converge.
+
+\subsection{Two label rows}
+
+Use the four real vectors
+\[
+ X=(a,b')^t,\quad Y=(c',d)^t,\quad P=(e',f')^t,\quad R=(g',h')^t,
+\]
+from \(x=(a,b',0,0,0,0,c',d)^t,\ y_r=(0,0,e',f',g',h',0,0)^t\). Write \([V_1,V_2]\) here for a two-column determinant. The box in Section~\ref{sec:contact} implies
+\[
+ [X,R]\ne0,\quad [Y,P]\ne0,\quad
+ [X,P]\ne0,\quad [Y,R]\ne0,\quad [X,R]+[Y,P]\ne0.
+\]
+These five checks are repeated in \texttt{branch.py}.
+
+For a unit label row \(w=(u,v)\) the limiting two vectors in sector coordinates contract to \((uX,vY)\) and \((vR,uP)\). In the outer coordinates \((\alpha,\beta')\) of Section~\ref{sec:contact} their values are
+\[
+ (uX+vY,Z(uX-vY)),\qquad (uP+vR,Z(vR-uP)).
+\]
+These two pairs are independent for any \(w\), by the first two determinants. Considering \textbf{both} \(w\) and \(\bar w Z\), the \(\alpha\)'s span \(\mathbb C^2\), and the \(\beta'\)'s do too. If the rows are independent, this follows from \([X,R]\ne0\). Otherwise \(u=0\) or \(v/u=\mathrm i r_0\) for real \(r_0\). For \(u\ne0\) the determinant of the first components divided by \(u^2\) is
+\[
+ [X,P]-r_0^2[Y,R]+\mathrm i r_0([X,R]+[Y,P]).
+\]
+It cannot vanish. The second components give the same conclusion upon reversing \(r_0\) and applying the fixed signs. At \(u=0\) use \([Y,R]\ne0\).
+
+For all label rows and any fixed nonzero outer row \(l\), the two lists \(l\alpha,l\beta'\), stacked over rays and a basis of labels, are independent. If both coordinates of \(l\) are nonzero, restrict to the first sector alone using the first ray with label \(0\) and the second ray with label \(1\). This uses independence of \(l,lZ\) and of \(X,R\). When one coordinate is zero use both sectors. The lists are then proportional with opposite signs on the two sectors and nonzero somewhere on each by the two basis determinants.
+
+\subsection{Which amplitudes have to vanish}
+
+Let \(g,g^{-1}\) and \(n,n^{-1}\) be the eigenvalues of the filters \(G,N\), respectively, with \(g,n\ge1\). In this section \(n\) denotes the larger filter eigenvalue. Take unitary eigenrows \(l_0,l_1\) for both outer coordinates and \(d_0,d_1\) for the last output. Row zero always denotes the larger eigenvalue. For each label row \(w=d_j\), include both \(w\) and \(\bar w Z\) with half weight, as required by \(\pi\). The cost is a positive sum of squared absolute amplitudes divided by a factor bounded above and below. The term of indices \(i,k\) on the two outer coordinates, \(h_0\) on the last output, \(j\) on the label, has squared-amplitude weight proportional to
+\[
+ g^{2-2(i+k)} n^{2-2(h_0+j)} .
+\]
+
+Before applying the eigenvalues, the map on the central columns is affine in \(1,b,e\) by the leaf formula. If the shears escape, divide the amplitudes by \(\sqrt{1+|b|^2+|e|^2}\) and take a convergent subsequence of the three normalized coefficients. Otherwise do not divide and just take limits. Denote the limiting three coefficients by \(z_0,b_0,e_0\). In the first case \(z_0=0\) and at least one shear coefficient is nonzero. In the second \(z_0=1\). At the limiting \(L_*\) the central identity in Section~\ref{sec:center} gives the following amplitude formula, up to a common nonzero constant. With unit physical directions at \(m_0\) set
+\[
+ R_1=z_0 z f^t+\tfrac{b_0}{2}z h^t+\tfrac{e_0}{2}h z^t,\qquad
+ R_2=z_0 h g_f^t+\tfrac{b_0}{2}z h^t+\tfrac{e_0}{2}h z^t ,
+\]
+where \(g_f=(-\ell,-k)^t\). In particular \(R_1-R_2=2k\ell z_0 I\).
+
+For each last row \(d_{h_0}\) put \(r_i=l_i R_1 d_{h_0}^t,\ s_i=l_i R_2 d_{h_0}^t\). For label index zero stack the two limiting rays and both projected rows into columns \(a_i=(l_i\alpha)\), \(b_i'=(l_i\beta')\). In particular \(a_0,a_1\) are independent and \(b_0',b_1'\) are independent. The three limiting amplitudes for outer indices \(00,01,10\) are the columns
+\[
+ a_0 r_0+b_0' s_0,\quad a_0 r_1+b_1' s_0,\quad a_1 r_0+b_0' s_1 .
+\]
+If all three vanish then \(r_0=s_0=r_1=s_1=0\). Indeed, if \(r_0\ne0\), the first and third would make \(a_0,a_1\) both multiples of \(b_0'\). Thus \(r_0=0\), and the remaining conclusions follow immediately.
+
+\par\smallskip\noindent\(\bullet\)\enspace For unbounded shears, all three amplitudes just displayed vanish for each last row. Each weight is at least one before the diverging shear normalization. Thus \(R_1=R_2=0\), impossible by independence of \(zh^t,hz^t\).
+\par\smallskip\noindent\(\bullet\)\enspace With bounded shears and \(n\to\infty\), the same three amplitudes vanish for the larger last row. All weights there are at least \(n^2\). This contradicts \(R_1-R_2=2k\ell I\).
+\par\smallskip\noindent\(\bullet\)\enspace With bounded shears and bounded \(n\), escape requires \(g\to\infty\). The \(00\) amplitudes vanish for all label rows and both last rows. By the final observation of the previous section, \(l_0 R_1=l_0 R_2=0\), again impossible.
+
+This proves uniform growth. The argument uses the two terms of the positive projection of the label. It also uses the full twelve-column central success matrix before taking the limit.

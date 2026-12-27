@@ -1,0 +1,219 @@
+\section{Overlap of operator norm at most two thirds}\label{sec:nb-radius}
+Suppose $u=\|U\|\le u_*=2/3$. Use the local parametrization
+\[
+ B=b_B(I+Z),\qquad \tau Z=0,\qquad Z=Z^\dagger,\qquad
+ Z^2=z^2 I,\quad 0\le z<1,\qquad b_B=(1+z^2)^{-1/2}.
+\]
+
+\subsection{Preliminary bounds}
+For $v\ge39/50$ use \eqref{eq:nb-single} with
+$C_*=c_0A$, $c_0=H_0/(1+v)$, $H_0=\|H\|\in[1,\sqrt2]$.
+Then $c_0\tau[(I+N)MD]\ge1$. Put $x=\beta/(1+v)\le22/89$.
+We have $\beta c_0^2(1+v)=x H_0^2<1$, and by Cauchy--Schwarz
+\[
+ \|b_B I-\beta c_0 B\|^2\le(1-xH_0)^2+(xH_0)^2 .
+\]
+The ratio of the right side to $1-xH_0^2$ increases with $H_0$.
+For $x>0$ its derivative has the sign of $H_0-1+xH_0(2-H_0)$.
+At $H_0=\sqrt2$ it is convex in $x$, with both endpoint values below
+$6/5$. The second left side in \eqref{eq:nb-single} is at most
+$11/25+(4/9)(6/5)<1$.
+
+The case $v=0$ follows from \eqref{eq:nb-reduction}. Let
+$0<v\le39/50$ and use the local constants
+\[
+ c_1=1-f/4,\qquad q=a/c_1,\qquad \ell=3/(4c_1).
+\]
+For Hermitian $W$ with $\tau W=1$ we use
+\begin{equation}\label{eq:nb-holder}
+ \begin{gathered}
+ \|W-I\|^2\le f+f^2/4\quad\Longrightarrow\quad \tau(MW)\ge c_1,\\
+ \tau(MD)\ge1-\frac32\frac{(9/25)^2 f}{1-(9/25)^2 f}.
+ \end{gathered}
+\end{equation}
+Indeed $W>0$. In its eigenbasis $M_{ii}\ge1/H_{ii}$. H\"older's
+inequality on the two entries and $\tau(H^2)=1$ give
+$\tau(MW)\ge(\tau W^{2/3})^{3/2}$. This lower bound decreases with
+$\|W-I\|$. At eigenvalues $1\pm\sqrt{k}$, $L=\tau W^{2/3}$ solves
+$4L^3=1+k+3(1-k)^{2/3}L$ with a unique positive root. Thus to
+obtain a lower bound $y$ on $L^{3/2}$ it suffices to check
+\[
+ 27(1-k)^2 y^2-(4y^2-1-k)^3\ge0.
+\]
+Use $(y,k)=(c_1,f+f^2/4)$ and then the second bound in
+\eqref{eq:nb-holder} with $k=f$. Substitution of
+$f=(39/50)^2 r/(1+r)$ gives nonnegative coefficients in both the
+numerator and denominator of each reduced fraction. The endpoint
+follows by continuity. By Section~\ref{sec:nb-weights} any failure
+would have $\theta<2/3$. By \eqref{eq:nb-reduction} it would satisfy
+\[
+ \frac{2z^2}{1-z^2}=\frac1{\det B}-1
+    <\frac43(1-\tau(MD)).
+\]
+By \eqref{eq:nb-holder} it suffices to give the certificate for
+$z\le(9/25)v$.
+
+\subsection{Construction}
+Assume initially that $U$ is invertible. In this section use local
+matrices and scalars
+\[
+ \begin{gathered}
+ J=UU^\dagger=j(I+eN+X),\quad j=\tau J>0,\qquad
+ \tau X=\tau(NX)=0,\qquad X=X^\dagger,\\
+ XN=-NX,\qquad X^2=\sigma^2 I,\qquad
+ t=\sqrt{e^2+\sigma^2}<1,\quad \sigma\ge0,\quad j=u^2/(1+t),\\
+ S=XN,\qquad R=U^{-1}(N+S)U,\qquad h_0=\sqrt{1-\sigma^2}.
+ \end{gathered}
+\]
+Then $S^\dagger=-S$, $S^2=-\sigma^2 I$, $NS=-SN$.
+Since $(N+S)J=J(N-S)$, $R$ is Hermitian. Also $\tau R=0$ and
+$R^2=h_0^2 I$. Define
+\[
+ \begin{aligned}
+ g&=\tau(RZ),& \mu&=\frac{1-z^2}{1-vg/2},& s&=\mu/2,\\
+ T&=\frac{b_B\mu}{2}(I+vR-Z),&
+ Q&=q(I+v S/2),& L&=-\ell v R U^\dagger .
+ \end{aligned}
+\]
+Here $|g|\le h_0 z$ and $UR=(N+S)U$.
+
+In \eqref{eq:nb-gram} use $G=G_0$ and apply congruence by
+$\diag(I_8,A,I)$. Write $Z_i=X_i\diag(A,I)$ as
+\[
+ Z_0=\begin{pmatrix}HC&HL_0\\J_0&T+sB\end{pmatrix},\qquad
+ Z_1=\begin{pmatrix}HR_0&-HNL_0\\-J_0N&pB\end{pmatrix}.
+\]
+Take
+\[
+ R_0=\frac{v}{2a}MQD,\qquad C=\frac a2 M Q+R_0/v,\qquad
+ L_0=0,\quad J_0=-v L N/2,\quad p=vs .
+\]
+The two terms in \eqref{eq:nb-pay} have coefficients
+\[
+ \Re\tau(C+NR_0)=\Re\tau(M Q D)/a
+   =\tau[M(D+v^2 SN/2)]/c_1\ge1,\qquad
+ \tau(TB^{-1})+s=1 .
+\]
+The first inequality uses \eqref{eq:nb-holder} for $W=D+v^2X/2$,
+whose squared contrast is $v^2+v^4\sigma^2/4$.
+After the Schur complement of $G_0$ multiply the first two columns
+back by $A^{-1}$. By the factorization following \eqref{eq:nb-g0},
+the Gram matrix to be dominated by $\mathcal D(W_{\rm test})$
+is that of $[\mathcal A,\mathcal B]$ with
+\[
+ \mathcal A=\frac1{\sqrt2}
+  \binom{a F_1 Q A^{-1}- F_2 L A}{F_1 Q A+a F_2 L A^{-1}},
+ \qquad
+ \mathcal B=\sqrt2\binom{F_2 T}{a s F_2 B}.
+\]
+
+\subsection{The Schur complement}
+Define
+\begin{equation}\label{eq:nb-radg}
+ \begin{aligned}
+ \mathcal G&=\frac{c_1^2}{f}(I-\mathcal A^\dagger\mathcal A)\\
+ &=\frac{1+5f/4+a^2h_0^2}{4}I
+  -\frac{9j}{16}\left[h_0^2(I+eN+a X)-\tfrac43 a v e X\right].
+ \end{aligned}
+\end{equation}
+Indeed $L^\dagger L=\ell^2 f h_0^2 J$ and
+$URU^\dagger=j[h_0^2N+e(I+X)]$. For $Y=Q^\dagger U L$ the mixed
+terms in $\mathcal A^\dagger\mathcal A$ sum to
+$a(A Y A^{-1}-A^{-1}Y A+\mathrm{h.c.})/2$.
+Since $Y-Y^\dagger=q\ell f j e S$, this gives $-q\ell v f j e X$.
+For $r=1/\mu-1=(z^2-vg/2)/(1-z^2)$, expansion gives
+\[
+ \frac{1-|\mathcal B|^2}{(b_B\mu)^2}
+   =2z^2+\tfrac f2\sigma^2+(4r+f/2)z^2+(1+z^2)r^2
+   \ge2z^2+\tfrac f2\sigma^2 .
+\]
+Indeed $z^2-vg/2\ge z^2-vz/2\ge-f/16$ and $z\le v/2$ gives
+$r\ge-f/(16c_1)$.
+
+For the cross term,
+\[
+ A\mathcal A^\dagger\mathcal B
+    =a Q^\dagger U T+a s D Q^\dagger U B-D L^\dagger T+a^2sL^\dagger B .
+\]
+Substitute $T,Q,L$, using $1-aq=f\ell$ and
+$D(N+S)(I+v(N+S))-a^2(N+S)=vD[I+NS+h_0^2 I]$. Then
+\begin{equation}\label{eq:nb-radcross}
+ \begin{aligned}
+ \frac{b_B A U-\mathcal A^\dagger\mathcal B}{b_B\mu}
+   ={}& r A U+\frac f{8c_1}A[\sigma^2(I+2vN)+3X]U\\
+      &+\frac v{8c_1}A[2N+vI+(6-2f)S+vX]U Z .
+ \end{aligned}
+\end{equation}
+Choose phases so that $X=\sigma X_0$ with
+$X_0=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Put
+\[
+ M_0=\frac{\sigma(I+2vN)+3X_0}{8},\qquad
+ B_0=\frac{vI+(4-2f)S+vX}{8}.
+\]
+The last bracket in \eqref{eq:nb-radcross} divided by eight is
+$B_0+(N+S)/4$. Write $Z=zZ_0$ for a traceless Hermitian unitary
+$Z_0$, also at $z=0$. Put $k_0=c_1/(1-z^2)\in[1/2,1]$.
+Multiplying \eqref{eq:nb-radcross} by $c_1/f$ gives
+\[
+ \begin{aligned}
+ \mathcal R&=\sigma A M_0 U+\frac z v(A B_0 U Z_0+A U Y_0),\\
+ Y_0&=k_0\left(\frac z v-\frac12\tau(RZ_0)\right)I+\frac14 RZ_0 .
+ \end{aligned}
+\]
+The normal matrix $RZ_0$ has conjugate eigenvalues of modulus $h_0$
+and real part $\tau(RZ_0)$. Hence
+\[
+ \|RZ_0/4-(k_0/2)\tau(RZ_0)I\|\le h_0/4,\qquad
+ \|Y_0\|\le 9/25+h_0/4\le61/100-\sigma^2/8=:d.
+\]
+
+For the Schur complement of $I-\mathcal A^\dagger\mathcal A$ it now
+suffices to have $\mathcal G>0$ and
+\[
+ |\mathcal G^{-1/2}\mathcal R|^2\le \sigma^2/2+2(z/v)^2 .
+\]
+Put $w_*(K)=|\mathcal G^{-1/2}A K U|^2$. By the triangle inequality
+and Cauchy--Schwarz, it suffices to show
+\begin{equation}\label{eq:nb-radsuff}
+ 2w_*(M_0)+\tfrac32 w_*(B_0)+\tfrac34 d^2 w_*(I)\le1.
+\end{equation}
+Here we used $(x+y)^2/2\le3x^2/2+3y^2/4$ on the coefficient of $z/v$.
+
+\subsection{Integer certificate}
+It is enough to check $u=u_*$. Holding $J/j$ fixed, \eqref{eq:nb-radg}
+is $(u/u_*)^2\mathcal G_*$ plus a positive semidefinite scalar matrix,
+where $\mathcal G_*$ denotes the endpoint value. Once $\mathcal G_*>0$,
+$u^2\mathcal G^{-1}$ is bounded above by the endpoint form. The matrices
+$K$ in \eqref{eq:nb-radsuff} are fixed and
+$w_*(K)=j\tau(\mathcal G^{-1}A K(J/j)K^\dagger A)$.
+Set
+\[
+ \begin{aligned}
+ G_*&=(1+t)\mathcal G_*=g_*I-p_n N-a p_x X_0,
+   & C_*&=9u_*^2/16,\\
+ g_*&=(1+t)(2+f/4-(1-f)\sigma^2)/4-C_*h_0^2,
+   &p_n&=C_*h_0^2 e,\\
+ p_x&=C_*(h_0^2-4ve/3)\sigma,
+   &D_*&=\det G_*=g_*^2-p_n^2-a^2p_x^2 .
+ \end{aligned}
+\]
+Then $F_*=A\ad G_* A=D(g_*I+p_nN)+a^2p_xX_0$.
+At the endpoint $w_*(K)=u_*^2 W(K)/D_*$, where
+$W(K)=\tau(F_* K(I+eN+\sigma X_0)K^\dagger)$. We check strict positivity of
+\[
+ g_*,\qquad D_*,\qquad D_*-u_*^2
+   [2W(M_0)+3W(B_0)/2+3d^2W(I)/4] .
+\]
+Only even powers of $\sigma$ occur. Set $e=t(2j_0-1)$,
+$\sigma^2=t^2-e^2$, $v=(39/50)y$ on the unit cube of $t,y,j_0$.
+The first two polynomials have strictly positive Bernstein coefficients
+on the full cube. For the third, bisecting the coordinates in order
+when needed, once per axis, gives four boxes with strictly positive
+coefficients. These checks and the univariate checks in
+\eqref{eq:nb-holder} are implemented in \texttt{radius.py}.
+
+For singular $U$ take a sequence of invertible contractions of norm
+at most $2/3$ tending to it. All matrices constructed are bounded
+since $\|R\|\le1$, and $W_{\rm test}$ is positive semidefinite of trace
+two. Passing to a subsequence gives the certificate by closedness of
+the Gram conditions. This proves \eqref{eq:nb-target} in this range.

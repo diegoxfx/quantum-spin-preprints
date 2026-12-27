@@ -1,0 +1,230 @@
+\section{A matrix game for the conversion probability}\label{sec:game}
+
+We extend the two-matrix game of \cite{pair} to arbitrary order $k$.
+For a positive definite matrix $W$ over $\mathbb F=\mathbb R$ or $\C$,
+write $V_j^{\mathbb F}(W)$ for the supremum of the expected payoff under
+the following rules.
+\begin{enumerate}
+\item The two positive semidefinite matrices $U,V$ start at $W,W$.
+They are real symmetric or complex Hermitian according to the field.
+\item At each step one side replaces its matrix by a random positive
+semidefinite matrix whose conditional mean is bounded above by the
+previous matrix in the positive semidefinite order. The side and law
+may depend on the history. Public randomness and continuous outcomes
+are allowed.
+\item After at most $j$ steps, choose $0\preceq T\preceq U,V$ with
+$\rank T\le1$ and receive $\Tr T$.
+\end{enumerate}
+For diagonal $W$, the diagonal game requires every matrix, including
+$T$, to be diagonal. We denote its value by $V_j^{\rm diag}(W)$.
+In each case set $V_\infty=\sup_{j<\infty} V_j$. The values are
+homogeneous of degree one in $W$. In all three games,
+\begin{equation}\label{eq:gameprice}
+ V_\infty(W)\le\sqrt{\Tr(W^2)} .
+\end{equation}
+Indeed, $\Tr(UV)$ is a nonnegative supermartingale. At the end it
+dominates $\Tr(T^2)=(\Tr T)^2$, so the claim follows by Cauchy--Schwarz.
+
+\begin{theorem}\label{thm:game}
+Let $k\ge2$ and $W=\diag(w_1,\ldots,w_k)$ with $w_i>0$ and
+$\sum_i w_i=1$. For one copy of the bipartite mixture $\rho_w$, with
+no auxiliary shared entanglement, the heralded probabilities satisfy
+\begin{equation}\label{eq:gamebound}
+\begin{aligned}
+ p_0=p_1&=0, &
+ p_n=p_{n,\lim}&=V_{n-1}^{\C}(W)\quad(n\ge2),\\
+ && p_{\rm ex}=p_{\lim}&=V_\infty^{\C}(W).
+\end{aligned}
+\end{equation}
+Each finite-turn optimum is attained. For the pure tagged input $\Xi$
+and the tagged mixture, requiring also a maximally entangled pair of
+full rank $m$ on $BD$, the corresponding probabilities for $n\ge2$
+lie between the diagonal and complex values with the same budget.
+The bounds also hold at infinite budget and for vanishing conditional
+error. For $\Xi$ one may use the real value as a lower bound whenever,
+after rephasing the tags, every real linear combination of the $U_i$
+is zero or proportional to a unitary.
+\end{theorem}
+
+\begin{proof}
+\deephead{From a game to instruments}
+Factor out the probabilities of the game histories. The cumulative
+effects on $A$ and $C$ are then
+\[
+ \diag(1,W^{-1/2}UW^{-1/2}),\qquad
+ \diag(1,W^{-1/2}VW^{-1/2}).
+\]
+Each step gives a decomposition of the acting side's effect, with the
+positive remainder assigned to failure. The pseudoinverse of the
+cumulative map implements this decomposition on its support.
+For $T=zz^\dagger$, map the center to the first qubit basis vector
+and the tails to the second by the row $z^\dagger W^{-1/2}$ on both
+sides. The singlet weight for $\rho_w$, before the external probability
+factor, is $\sum_i |z_i|^2$. A coordinate direction singles out a known
+tag, removable by a unitary on $B$. For real $z$ in the pure case the
+tag combination under the stated hypothesis is proportional to a
+unitary with scale $\norm z$ by orthogonality. Matching diagonal phases
+on the tails of $A$ and $C$ implement the rephasing.
+
+Pad the game to $n-1$ steps with identities. At the last step incorporate
+the projection to the payment effect in the same instrument as the
+draw of the child, since that effect is dominated by the child's.
+Only the opposite side needs one more instrument to match it or
+announce failure. Thus at most $n$ announcements suffice.
+
+\deephead{A reference law}
+Use the law of the maximally mixed product input and normalize each
+cumulative local effect to the trace of the local identity. Write
+\[
+ A^\dagger A=\begin{pmatrix}a&u^\dagger\\u&G\end{pmatrix},
+ \qquad X=G-uu^\dagger/a,
+\]
+with $X=G$ when $a=0$. Use $b,Y$ on $C$ in the same way.
+Put $\ell_B=\Tr(B^\dagger B)/m$ and likewise for $\ell_D$, setting
+both to one when the sites are absent. Change measure by the
+mean-one martingale $M=ab\ell_B\ell_D$. Only one local effect changes
+at a time, with its conditional mean preserved. Under this law,
+\begin{equation}\label{eq:gamepositions}
+ U=W^{1/2}(X/a)W^{1/2},\qquad V=W^{1/2}(Y/b)W^{1/2}
+\end{equation}
+are legal positions. Indeed the quadratic form of the Schur complement
+at a tail vector is the infimum over its center coordinate of linear
+functions of the effect. Thus $X$ is concave. Reweighting the children
+cancels the denominator $a$, and omitting children with zero center
+only reduces the mean. The same holds on $C$. The actions on $B,D$
+supply public randomness in this game.
+
+\deephead{Exact accepted outcomes}
+Refine the local maps to two rows on $A,C$ and $m$ rows on $B,D$
+when present. By exact-branch rigidity, at positive weight
+$C=\gamma A$, both centers have positive weight, $U=V$ has rank one,
+and $X_{ii}=|\det[A_0,A_i]|^2/a$. The physical density $h$ of
+accepted weight relative to the reference law satisfies
+\begin{equation}\label{eq:gameweight}
+ h\le M\Tr U
+   =\ell_B\ell_D |\gamma|^2\sum_i w_i|\det[A_0,A_i]|^2 .
+\end{equation}
+For $\rho_w$ this is equality. For the other inputs this is the
+determinant estimate on $BD$, applied term by term and summed for
+the tagged mixture. Outcomes with $M=0$ carry no success.
+
+\deephead{Private environments}
+Keep private environments through the final corrections. At any public
+exact success of positive weight fix a tuple of environment components
+giving positive weight. Keeping the others fixed, every nonzero
+component of $A$ gives nonzero output. Indeed $C_0,C_i$ are independent
+for some $i$, and $B,D$ when present are invertible. A vanishing
+output would force each alternating term to vanish by independence of
+the transformed tags for $\Xi$, or by positivity in either mixture.
+This would first annihilate columns $0,i$ of the component of $A$,
+then every other column since $C_0\ne0$. Exactness therefore makes all
+nonzero components of $A$ proportional to the same matrix, and likewise
+on $C$. Reading either environment leaves \eqref{eq:gamepositions}
+unchanged. Averaging \eqref{eq:gameweight} over the refinements under
+the reference law preserves the inequality for public effects since
+zero-weight refinements require no payment and $M$ preserves its mean.
+
+\deephead{Removing one announcement}
+Both $A$ and $C$ must act on every successful branch, since an untouched
+position has rank $k$. At the final instrument suppose $V$ stays fixed,
+interchanging names if necessary. If positive-weight successes have
+conditional probability $\pi>0$ in the changed law, $V$ has rank one
+and every such child has $U=V$. The preceding active position dominates
+$\pi V$ by the mean constraint. Hence one can take $T=\pi V$ before
+this instrument, covering the conditional success by
+\eqref{eq:gameweight}. Take zero if $\pi=0$. This gives the upper bound
+with $n-1$ steps. Fixed-depth compactness with the private environments
+retained gives attainment and the same bound for vanishing conditional
+error. For $\rho_w$ the two constructions also give a maximizing game
+at each fixed depth.
+
+\deephead{Vanishing error without a common depth bound}
+Refine the environments and take a weak subsequential limit of
+terminal laws under the reference input, along a sequence approaching
+the limiting success probability. The acceptance bit and the normalized
+final maps belong to a compact space. The accepted weight $h$, zero
+on rejection, is continuous there. Since the mean accepted weight
+orthogonal to the target tends to zero, almost every limiting accepted
+outcome of positive weight is exact.
+
+For $\eps>0$ replace $U,V$ throughout each game by
+$(U+\eps W)/(1+\eps),(V+\eps W)/(1+\eps)$. The initial pair and
+the mean constraints are preserved. For a unit vector $e$ and positive
+definite $Z$, the largest $t$ with $tee^\dagger\preceq Z$ is
+$1/(e^\dagger Z^{-1}e)$. The maximum over $e$ of the smaller of the
+two bounds is continuous and can be approximated by nested finite
+sets with dense union. On acceptance with $M>0$ multiply this maximum
+by $M$, and elsewhere use zero. The resulting nonnegative function
+is lower semicontinuous, being continuous where $M>0$. By weak
+convergence its limiting-law mean is at most $V_\infty^\C(W)$, since
+each finite game obeys that bound. On almost every positive-weight
+success it dominates $h/(1+\eps)$ by \eqref{eq:gameweight}. Let
+$\eps\downarrow0$. For almost surely stopping strategies, truncating
+and declaring unfinished branches failures recovers the success
+probability in the limit.
+\end{proof}
+
+\subsection{Two tails and the role of phases}
+\begin{prop}\label{prop:realgame}
+For diagonal $W$ of order two and every $0\le j\le\infty$,
+$V_j^\C(W)=V_j^{\mathbb R}(W)$.
+\end{prop}
+\begin{proof}
+Write a position as $a\id+x\cdot\sigma$ in Pauli coordinates.
+Positivity means $a\ge |x|$. Real matrices correspond to a fixed
+plane. Suppose both vectors lie in this plane. Choose an in-plane
+unit vector $e$ along the passive vector, arbitrarily if it vanishes,
+and an in-plane unit perpendicular $f$. For each child keep the scalar
+part, the component along $e$, and the length $r$ of the component
+perpendicular to $e$. Replace the latter component by $\pm rf$,
+choosing the positive sign with probability $(1+x_{\rm child}\cdot f/r)/2$
+if $r>0$. No draw is needed at zero. The mean is projected onto the
+plane, preserving the order bound since the parent lies there.
+The two lengths and inner product in the child are preserved. A rotation
+about $e$ therefore carries the original pair to the new one. Rotate
+the complex continuation accordingly. The rotation can be chosen
+measurably from its sine and cosine, using the identity when unchanged.
+The sign draw belongs to the same step.
+
+For a payment $T=t(\id+z\cdot\sigma)/2$ with $t>0$ and $|z|=1$,
+the domination conditions impose only scalar bounds and lower bounds
+on the inner products of $z$ with the two current vectors. Project $z$
+to the planar disk. From an interior point move to the boundary along
+a direction with nonnegative inner product with both vectors, using
+a perpendicular for opposite vectors. This gives a real projector at
+the same payment. Taking suprema completes the proof.
+\end{proof}
+
+For two orthogonal qubit tags, $U_1^\dagger U_2$ is a traceless
+unitary. A phase on $U_2$ makes it anti-Hermitian. Thus every real
+combination is proportional to a unitary or zero. The pure input and
+$\rho_w$ have the same probabilities for every budget and weight pair,
+with $B,D$ waiting until the correction. For equal weights the
+trace-one value is half the value in \cite{pair}, by unitary rotation
+of the plane and homogeneity. In particular for the equiprobable
+$01,02$ mixture on two qutrits, the bounds of \cite{pair} give
+\[
+ 0.6775022187385\le p_{\rm ex}=p_{\lim}
+ \le\frac{1034480380415}{1500000750002}<0.6896535,
+ \qquad p_{\rm SEP}=1/\sqrt2 .
+\]
+Here $p_2=1/2$ and $p_3=2/3$. No access to a purification is required.
+
+\subsection{Dependence on the number of tails}
+For the unnormalized identity, the uniform-star classification and
+its diagonal constructions, together with \eqref{eq:gameprice} and
+\eqref{eq:gamebound}, yield
+\[
+ V_\infty^\C(\id_k)=V_\infty^{\mathbb R}(\id_k)
+ =V_\infty^{\rm diag}(\id_k)=\sqrt{k}\qquad(k\ge4).
+\]
+For perfect squares two game steps suffice. For nonsquares above four
+no finite depth suffices even in the complex game. For $k=2,3$ all
+three suprema are strictly below $\sqrt k$. Equality of the real and
+complex values for three tails at general depth is left open. The
+three tags $\mathrm i X,\mathrm i Y,\mathrm i Z$ satisfy the real
+realization hypothesis because the Pauli matrices anticommute pairwise
+and square to the identity.
+
+\input{game_subsets}
+\input{game_four}

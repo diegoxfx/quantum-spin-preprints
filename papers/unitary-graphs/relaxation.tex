@@ -1,0 +1,55 @@
+\subsection{What is lost by grouping each pair}
+Lemma~\ref{lem:turn-arcs} uses the internal product structure of
+each arc. For instance, at all four sites put
+\[
+  P_i=Q_i=\diag(5/4,3/4),\qquad X_i=\diag(1,1/2).
+\]
+Here $b=1$ and $H=15/16$. Testing $a=1$ and
+$T=\diag(7/8,7/4)$ gives $4p\le22293/23872<15/16$.
+The product of the four minima alone gives only $p\le81/256$.
+
+Consider a relaxation of the two-arc description. In the coordinates
+$(a,\vc(T)/\sqrt2)$ the matrix of $L_{ij}$ is positive of order five.
+It is the identity at the root and on two graphs takes the form
+\[
+ F(v)=\begin{pmatrix}1&v^\dagger\\v&I_4\end{pmatrix},
+ \qquad v=-\vc(U_iU_j)/\sqrt2 .
+\]
+Use matrix-unit coordinates. Taking $(\bar a,T^\dagger)$ on
+the other arc gives $F(-v)$ at a hit. Each form is separately
+linear. Normalize each to trace five, reweighting by the product
+of the two original traces divided by $25$. This product of
+normalization factors is a martingale with value one at the root
+and on hits. A zero matrix has no hits of positive weight below it.
+The normalized forms preserve the probability of those marked
+physical hits. They may admit additional hits if used alone.
+For instance, let $P_i=tI$, $Q_i=(2-t)I$ and
+$X_i=\sqrt{t(2-t)}\,U_i$ with $0<t<2$, $t\ne1$ and
+$\prod U_i=-I$. Both forms are scaled by $t(2-t)$ relative to the
+graph case, so the normalized forms are unchanged although none of
+the four input effects is a graph.
+
+Suppose now that \emph{any} mean-preserving split of one positive
+matrix of trace five is allowed. In this relaxation count any pair
+$F(v),F(-v)$ with $v$ a normalized vectorized unitary.
+The first party chooses $v$ uniformly among the four vectorized Pauli
+matrices (including $I$), divided by $\sqrt2$, with independent
+equiprobable sign. It uses the effect
+\[
+ M(v)=\begin{pmatrix}1&.7v^\dagger\\.7v&.9 I_4+.4vv^\dagger\end{pmatrix}.
+\]
+This is positive with mean $I$. The second party splits into
+$F(\pm v)$ equally. When $F(v)$ is required at the first party,
+it can be supplied with probability $9/10$. The remaining block
+on the center and $v$ has diagonal $(.1,.4)$ and off-diagonal
+$-.2$. When $F(-v)$ is required, the determinant after removing
+$qF(-v)$ on this plane is $.81-3.7q$. Thus $q=81/370$ works,
+including on the orthogonal complement. Normalize each remainder
+as a failure. The resulting probability is $207/370>1/2$.
+
+For a physical arc the lower block of order four is proportional to
+a tensor product of $P_i$ and $Q_j^{\pt}$ up to the order of the
+factors. Its simple top eigenvector, if any, has to be a product.
+In $M(v)$ this eigenvector is the vectorization of a matrix of rank
+two. Hence that intermediate effect cannot be obtained at a refined
+physical history.

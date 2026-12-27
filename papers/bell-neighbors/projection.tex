@@ -1,0 +1,119 @@
+\section{Projection of two test matrices}\label{sec:nb-projection}
+
+Set
+\[
+ P_U=I-U^\dagger U,\qquad
+ F=[F_1,F_2]=\begin{pmatrix}I&U\\0&\sqrt{P_U}\end{pmatrix},\qquad
+ S_D=\begin{pmatrix}Y_cY_c^\dagger&-Y_cV^\dagger\\-VY_c^\dagger&I\end{pmatrix}.
+\]
+Thus $S_D\succeq0$ and $F_1,F_2$ are isometries with $F_1^\dagger F_2=U$.
+For $\mathcal Z=\left(\begin{smallmatrix}C'&L'\\J'&T'\end{smallmatrix}\right)$
+use $C'Y_c,L',J'Y_c,T'$ in the four positions in \eqref{eq:nb-four}.
+Let $Q_\pm=\E Q^{\pm1}$ and $\Phi(T)=\E(QTQ^{-1})$. Put
+\[
+ \Psi\mathcal Z=\theta M C'A+M L'B^{-1}Q_-+
+              \theta Q_+J'A+\Phi(T'B^{-1}).
+\]
+The initial cost is $\tau(\mathcal Z^\dagger F^\dagger F\mathcal Z S_D)$.
+Use the template $P=A^{-1}K^\dagger$ in \eqref{eq:nb-adj}. Since
+$a^2=\det D$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:nb-template}
+ \sqrt{\tau(\mathcal Z^\dagger F^\dagger F\mathcal Z S_D)}
+ \sqrt{\tau(K\ad D\,K^\dagger)}
+ \ \ge\ \sqrt\lambda\,|\tau(K\Psi\mathcal Z)|.
+\end{equation}
+The case $K=0$ is immediate.
+
+\subsection{The two-template criterion}
+Use $N_0=I$, $N_1=N$ with $N^2=I$, $\tau N=0$. Take $G>0$ of order
+two satisfying
+\begin{equation}\label{eq:nb-g}
+ \sum_{ij}G_{ij}\tau(N_i\ad D\, N_j^\dagger)\le1 .
+\end{equation}
+Here $C,L,J,T,R$ denote free test blocks and $p$ is a scalar. Set
+\[
+ X_0=\begin{pmatrix}C&L\\ J&T\end{pmatrix},\qquad
+ X_1=\begin{pmatrix}R&-HNM L\\ -JANA^{-1}&pB\end{pmatrix},\qquad
+ \mathcal X=\binom{FX_0}{FX_1}.
+\]
+For a free Hermitian $W_{\rm test}$ with $\tau W_{\rm test}=1$ put
+\[
+ \mathcal D(W_{\rm test})=
+    \begin{pmatrix}I&b_B A U\\ b_B U^\dagger A&W_{\rm test}\end{pmatrix}.
+\]
+Sufficient conditions for \eqref{eq:nb-target} are
+\begin{align}
+ \begin{pmatrix}G\otimes I_4&\mathcal X\\
+      \mathcal X^\dagger&\mathcal D(W_{\rm test})\end{pmatrix}
+          &\succeq0,\label{eq:nb-gram}\\
+ \Re\tau\big[\theta(M C+N M R)A+T B^{-1}\big]&\ge1+\theta .
+ \label{eq:nb-pay}
+\end{align}
+Indeed write $G=yy^\dagger$ and take
+$\mathcal Z_l=\sum_i(y^{-1})_{li}X_i$, $K_l=\sum_j y_{jl}N_j$.
+By the Schur complement in \eqref{eq:nb-gram},
+$\sum_l\mathcal Z_l^\dagger F^\dagger F\mathcal Z_l\preceq\mathcal D(W_{\rm test})$.
+After multiplication by $S_D$ and taking the half trace the upper bound
+is $\mathfrak C$. The total cost of the templates is the left side of
+\eqref{eq:nb-g}. Also
+\[
+ \sum_l\tau(K_l\Psi\mathcal Z_l)=\sum_i\tau(N_i\Psi X_i)
+   =\tau[\theta(M C+N M R)A+T B^{-1}].
+\]
+Here $\Phi$ is unital and trace preserving. The coefficients of $Q_-$
+and $Q_+$ vanish by $ML-N^2 ML=0$ and $JA-JANA^{-1}AN=0$.
+Sum \eqref{eq:nb-template} and use Cauchy--Schwarz.
+
+\subsection{Eliminating blocks}
+Let $K=HNM$, $R_*=ANA^{-1}=N$ and put
+\[
+ \begin{aligned}
+ F_*&=[I,K](G\otimes I)[I,K]^\dagger,\qquad T_*=U T+p K U B,\\
+ Y_*&=\begin{pmatrix}\sqrt{P_U}J&\sqrt{P_U}T\\
+        -\sqrt{P_U}J R_*&p\sqrt{P_U}B\end{pmatrix}.
+ \end{aligned}
+\]
+In feasibility questions \eqref{eq:nb-gram} and \eqref{eq:nb-pay}
+are equivalent to the following conditions with a free matrix $E$.
+\begin{align}
+ [E,T_*]^\dagger F_*^{-1}[E,T_*]+Y_*^\dagger(G^{-1}\otimes I)Y_*
+       &\preceq \mathcal D(W_{\rm test}), \label{eq:nb-proj}\\
+ \Re\tau(\theta M E A+T B^{-1})&\ge1+\theta .\label{eq:nb-projpay}
+\end{align}
+Indeed, in the Schur complement the lower two rows of each $FX_i$
+give the term in $Y_*$. Stack the upper rows as
+\[
+ V_*=\begin{pmatrix}C+UJ&L+UT\\ R-UJR_*&-KL+pUB\end{pmatrix}.
+\]
+For $E=C+UJ+K(R-UJR_*)$ the only constraint on $V_*$ is
+$[I,K]V_*=[E,T_*]$. The last two columns satisfy this identity by
+$K^2=I$ and any such pair determines $L$. Cyclicity and $N^2=I$ give
+$\tau(MUJA)=\tau(MKUJR_*A)$, yielding \eqref{eq:nb-projpay}.
+Completing the square, the minimum of $V_*^\dagger(G^{-1}\otimes I)V_*$
+in positive order is the first term in \eqref{eq:nb-proj}, attained at
+\[
+ V_*=(G\otimes I)[I,K]^\dagger F_*^{-1}[E,T_*].
+\]
+
+For $v>0$ we shall use the Gram matrix
+\begin{equation}\label{eq:nb-g0}
+ G_0=\frac1{2a^2}\begin{pmatrix}2-v^2&v\\v&v^2\end{pmatrix}.
+\end{equation}
+It satisfies \eqref{eq:nb-g} with equality. The quadratic form of
+$G_0^{-1}$ on a pair of matrices $Z_0,Z_1$ gives the sum of the Gram
+matrices of $\sqrt2(Z_0-Z_1/v)$ and $\sqrt2\,a Z_1/v$.
+
+\subsection{A single template}
+In \eqref{eq:nb-template} take $K=I+N$ and
+$\mathcal Z=\diag(C_*,B)$. Then $\tau(K\ad D\,K^\dagger)=\beta=2(1-v)$.
+The trace on the right is $1+\theta\tau(K M C_* A)$.
+It suffices that $\Re\tau(K M C_* A)\ge1$ and
+$\beta\mathcal Z^\dagger F^\dagger F\mathcal Z\preceq\mathcal D(W_{\rm test})$.
+By the Schur complement such a $W_{\rm test}$ exists if
+\begin{equation}\label{eq:nb-single}
+ \begin{gathered}
+ I-\beta C_*^\dagger C_*>0,\\
+ \beta+\big|(I-\beta C_*^\dagger C_*)^{-1/2}
+          (b_B A U-\beta C_*^\dagger U B)\big|^2\le1 .
+ \end{gathered}
+\end{equation}

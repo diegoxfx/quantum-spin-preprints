@@ -1,0 +1,356 @@
+\section{Four-site bounds from compatible frames}\label{sec:frames}
+Use the oriented effects and reference law of Section~\ref{sec:square}.
+As in Section~\ref{sec:angular}, set
+\[
+ H=2-\Rea\Tr(X_0X_1X_2X_3),\qquad
+ \delta_i=1-\mu_i,\qquad
+ \mu_i=\min(\lambda_{\min}P_i,\lambda_{\min}Q_i).
+\]
+\begin{theorem}\label{th:frames}
+The sharp reference probability of four graph hits with ordered
+product $-I$ is $1/2$, also for weak limits of terminal laws,
+under any one of the following conditions throughout the tree:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item all four $Q_i$ are scalar at every node,
+\item all four $P_i$ are scalar at every node,
+\item $\sum_i\delta_i\le1/400$ at every node.
+\end{enumerate}
+The scalar values may vary. The sharp physical probability of
+these hits is $1/4$.
+\end{theorem}
+The conditions allow interleaved steps without a prescribed
+first sign. Exchanging the two flags and reversing the cycle
+interchanges (i) and (ii).
+
+\subsection{A pointwise estimate}
+Use compatible frames, so that at site $i$ the two blocks refer
+to frames $i$ and $i+1$ respectively, with indices modulo four.
+Write
+\begin{align*}
+ z_i&=(X_i)_{11}=x_i+\mathrm i t_i,\qquad
+ s_i=((P_i)_{11}+(Q_i)_{11})/2-x_i,\\
+ h_i&=x_i-1+3s_i/20,\qquad
+ D_i=((P_i)_{22}+(Q_i)_{22})/2=2-x_i-s_i .
+\end{align*}
+\begin{prop}\label{prop:frame-contact}
+Consider a completion as in Section~\ref{sec:angular} of mass
+$p$ with remainder positive under every partial transpose.
+Suppose the four $t_i$ coincide and $\Phi=\sum_i h_i=0$.
+Then $4p\le H$ in either of these input frames:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $Q_i$ is diagonal and $(X_i)_{12}=0$ for every $i$,
+or $P_i$ is diagonal and $(X_i)_{21}=0$ for every $i$.
+\item $(X_i)_{12}=-(Q_i)_{12}/5$ for every $i$ and
+$\sum_i\delta_i\le1/400$.
+\end{enumerate}
+There are no frame restrictions on the hits.
+\end{prop}
+
+\deephead{Positive tests}
+Use the coordinates $\mathrm t,\mathrm r,\mathrm u,\mathrm v$
+and the local congruence matrix $M_i$ of Section~\ref{sec:positive}.
+The four-letter version of its construction is specified here
+with the files in \texttt{frames/triangular} for (a) and
+\texttt{frames/near} for (b). In (a) use \texttt{high.json}
+if $\sum D_i\ge5/2$ and \texttt{low.json} if $\sum D_i\le5/2$.
+Either works at equality. In (b) use \texttt{high.json} and
+choose a positive unit vector evaluation $\Lambda_i$ attaining
+$\mu_i$ in one diagonal block. Fix all choices throughout
+the completion. Multiply \texttt{base} by \texttt{den}, add the
+indexed corrections in \texttt{fix} and remove the last integer
+as the positive denominator for the remaining list.
+Read symmetric matrices by upper triangles by columns.
+
+Take sign patterns $(+,\pm,\pm,\pm)$ in lexicographic order
+with minus first. As in Section~\ref{sec:positive}, group all
+words containing $\mathrm r$, followed by the same difference
+of complementary words, by their character. For a sign pattern
+$\sigma$ the character has coordinate
+\[
+ \sigma_i{\bf1}_{w_i=\mathrm u}
+ +\sigma_{i-1}{\bf1}_{w_{i-1}=\mathrm v}.
+\]
+Keep the first group in each orbit of sign pattern and character
+under cyclic rotation and simultaneous sign reversal.
+Pair its matrix with the restriction of
+$\bigotimes_i M_i^{(\sigma_i)}$ to the listed words or
+differences, transposing where the sign is negative. To the sum
+add five scalar blocks multiplying products that use $s_i$ on
+the indicated subset and $D_i$ in (a) or $\Lambda_i$ in (b)
+elsewhere. The subsets are
+$\{0\},\{0,1\},\{0,2\},\{0,1,2\},\{0,1,2,3\}$.
+Let $\Pi$ be the cyclic average. Positive definiteness of every
+coefficient block implies nonnegativity on the PPT remainder.
+
+The character rule allows independent phase changes of the
+second frame columns on hits. As $\prod_i\det U_i=1$,
+we may take special unitaries. The checker uses three independent
+unit quaternions, with the last matrix the negative adjoint of
+the product. For two sites at forward distance one or two write
+the first rows as $(v+\mathrm i t,p')$ and $(u+\mathrm i r,q)$.
+With $b=p'\bar q$ use four vectors
+\begin{align*}
+ &((1-v)(1-u),2tr,2\Rea b),\\
+ &(2t,2r,2tu,2vr,2\operatorname{Im} b),\\
+ &(2p',2q,2p'u,2qv,2\mathrm i tq,2\mathrm i rp'),\qquad (2p'q).
+\end{align*}
+The eight coefficient blocks following the scalars correspond to
+these vectors for each distance. Summing over starting sites,
+distances and the four vectors $Y$ with corresponding blocks $B$,
+the identity is
+\[
+ 64\Pi-256=4\sum Y^\dagger B Y .
+\]
+The routine \texttt{hit()} checks this by taking real parts
+and polynomial remainders modulo the three unit norms.
+The factor 64 uses $2M_i$ and a cyclic sum instead of the average.
+Thus $4p\le\Pi$ in both cases.
+
+\deephead{Triangular inputs}
+In a matrix element between words let $U_i,V_i$ denote the
+differences of occupancies of $\mathrm u,\mathrm v$, with
+the sign of the local transpose. Then $U_i+V_{i-1}=0$.
+Under the first hypothesis of (a), a nonzero transition changing
+$\mathrm v$ must connect it to $\mathrm u$. Thus $V_i\ne0$
+implies $U_i\ne0$. Their equal counts force the converse,
+eliminating all transitions between $\mathrm u$ and
+$\mathrm t,\mathrm r$. The second hypothesis reverses the
+argument. Both $\Pi$ and the trace of the product therefore
+evaluate as for diagonal blocks.
+
+With common $t_i=t$, write $g_i=((Q_i)_{11}-(P_i)_{11})/2$,
+$y_i=2x_i+s_i$ and $\Delta_i=s_i y_i-t^2-g_i^2$.
+The first two coordinates of $M_i$ give
+$s_i,y_i,\Delta_i\ge0$. Use a homogenizing variable $N=1$,
+and $L=\pm(\sum D_i-5N/2)$ with the nonnegative sign choice.
+After substituting $h_3=-h_0-h_1-h_2$, the routine
+\texttt{inp()} verifies an identity for
+$64\cdot20^4(H-\Pi)$ as a sum of cyclically averaged nonnegative
+terms. Specifically, \texttt{sos()} pairs positive matrices with
+outer products of polynomial vectors times nonnegative factors,
+and \texttt{scalar()} adds scalar terms. The factors are products
+of $N,D_i,y_i,s_i,L$, squares and $\Delta_i$, together with
+$s_0y_0s_i y_i-g_0^2g_i^2\ge0$. Scaling linear variables by 20
+clears the denominators in $h_i$. Thus $\Pi\le H$.
+
+\deephead{Inputs in case (b)}
+Suppress indices at a single site. Let $a,b,c,d$ be
+$P_{22},Q_{22},P_{11},Q_{11}$ respectively minus $\mu$.
+They are nonnegative with sum $4\delta$ and
+$\mu=D-(a+b)/2$. Write $u=-Q_{12}$, $p'=P_{12}$,
+$f=\overline{X_{21}}-p'$, $w=X_{22}$. In these variables
+\[
+ 2M_i=\begin{pmatrix}
+ 4x+2s&2(g+\mathrm i t)&2p'+f&-4u/5\\
+ *&2s&f&-6u/5\\
+ *&*&\mu+a&w\\
+ *&*&*&\mu+b
+ \end{pmatrix}.
+\]
+The last sixteen rational coefficients are $v_0,\ldots,v_{15}$.
+With $v^{(k)}=(v_{5(k-1)},\ldots,v_{5k-1})$, put
+\begin{align*}
+ F&=2-\prod_i(1+h_i)-\prod_i(1-h_i)
+   =\sum_i h_i^2-2\prod_i h_i,\\
+ V&=v_{15}t^2+\tfrac14\sum_i\sum_{k=1}^3
+ s_i\langle v^{(k)},(s,a,b,c,d)_{i+k}\rangle .
+\end{align*}
+The routine \texttt{verify()} returns the polynomial
+$R=\Pi+F+V-H$ multiplied by the common denominator and
+$128\cdot20^4$. Here \texttt{inp()} uses formal conjugates and
+twice the real part. It keeps all four $h_i$ independent in the
+product expression for $F$. The displayed sum of squares formula
+uses $\sum h_i=0$.
+
+Set $m=20$, $H_i=|h_i|$, $S_i=\sqrt{s_i}$, $B_i=\sqrt{\delta_i}$
+and $T=|t|$. We have $|D_i-1|\le\delta_i$ and
+$\sum s_i\le20/(17m^2)$ since $D_i=1-h_i-17s_i/20$.
+Consequently
+\[
+ H_i\le2/m^2,\quad S_i\le11/(10m),\quad B_i\le1/m,\quad
+ F\ge0.99\sum h_i^2 .
+\]
+Minors of $P-\mu I,Q-\mu I$ give $a,b\le4B_i^2$ and
+$|g|,|p'|,|u|\le2B_i^2$. Also $|w|\le D\le1.01$.
+Since $2x+s\le2+2\delta$ and $P_{22},Q_{22}\le1+3\delta$,
+minors of $2M_i$ give
+\[
+ |g|,|f|,T\le(10/7)S_i,\qquad |u|\le(6/5)S_i .
+\]
+Thus $T\le(10/7)\min_i S_i\le4/(5m)$.
+
+Form the vector $Y$ of 23 nonnegative entries
+$H_i,T,S_i B_j$ for $i\ne j$ and $S_i S_j$ for $i<j$,
+listing the four $H_i$ and the single $T$ first.
+Then $F+V\ge Y^t GY$ with $G$ diagonal. Use $0.99$ on
+the first four entries and $v_{15}$ on the fifth. For $S_i B_j$
+take the minimum of the last four coefficients of $v^{(k)}$,
+$k=j-i\bmod4$, using $a+b+c+d=4\delta$. For $S_i S_j$
+use $(v_{5(k-1)}+v_{5(3-k)})/4$.
+
+Start $A=G$. For each monomial of $R$, the routine
+\texttt{verify\_bound()} uses the modulus bounds above to
+extract two entries $Y_i,Y_j$, bounding remaining factors by
+their maxima. It requires a valid bound $C Y_iY_j$ including
+the absolute rational coefficient. Subtract $C/2$ from both
+$A_{ij},A_{ji}$, twice in one position if $i=j$.
+The certificate verifies $A$ positive definite. Hence
+$H-\Pi=F+V-R\ge Y^t A Y\ge0$, proving
+Proposition~\ref{prop:frame-contact}.
+
+The two checkers require \texttt{python-flint} (tested with version
+0.9.0). Run \texttt{python -B check.py} with assertions enabled in
+each directory. After clearing positive denominators, each real
+symmetric matrix $A$ is tested by checking that all coefficients
+of $\det(tI+A)$ are positive. This excludes nonpositive eigenvalues.
+
+\subsection{Separation in the two domains}
+We prove Theorem~\ref{th:frames}. Let $\mathcal K$ be the domain
+in (i) or (iii). It is compact and convex, using concavity of
+$\mu_i$ in (iii). Write $f=\Rea\Tr(X_0X_1X_2X_3)$ and
+$A_i=X_{i+1}X_{i+2}X_{i+3}$. Each path component of $f>2$
+contains a maximum of $f$ on its closure. Indeed a sufficiently
+small ball about a maximizer intersects $\mathcal K$ in a
+convex subset of $f>2$ meeting the component. At a maximum,
+each site maximizes $\Rea\Tr(X_iA_i)$ separately over admissible
+replacements, by taking the segment to any improvement.
+
+\deephead{Endpoints for scalar $Q_i$}
+If $Q=bI$, positivity gives $XX^\dagger\le bP$, so
+$\|X\|_F^2\le b(4-2b)\le2$. The entire ball is feasible with
+$b=1$, $P=XX^\dagger+(2-\|X\|_F^2)I/2$, and its sphere requires
+$b=1$, $P=XX^\dagger$. Maximizing the linear functional gives
+$\|X_i\|_F^2=2$ and $A_i=cX_i^\dagger$, $c=f/2>1$.
+Since $A_i X_i=X_{i+1}A_{i+1}$,
+\[
+ X_i^\dagger X_i=X_{i+1}X_{i+1}^\dagger,\qquad
+ (X_i^\dagger X_i)^3=A_iA_i^\dagger=c^2X_i^\dagger X_i .
+\]
+Each positive eigenvalue of $X_i^\dagger X_i$ equals $c$.
+Trace two forces rank one and $c=2$. Hence
+$X_i=\sqrt2\,a_i a_{i+1}^\dagger$ for unit vectors $a_i$,
+absorbing phases whose product is one since $f=4$.
+Continuous compatible frame changes reach the common endpoint
+$P_i=2e_1e_1^\dagger$, $Q_i=I$, $X_i=\sqrt2\,e_1e_1^\dagger$.
+
+\deephead{Endpoints for small total deviation}
+In (iii), vary site $i$ with new deviation at most $\delta_i$.
+The nuclear norm of each $X_i$ is at most two and its operator
+norm at most $1+\delta_i$, since for unit vectors $u,v$,
+\[
+ 2|u^\dagger X_i v|\le u^\dagger P_i u+v^\dagger Q_i v
+ \le4-2(1-\delta_i).
+\]
+The singular values $\alpha\ge\beta$ of $A_i$ satisfy
+$\alpha>\beta>0$. Equality would give $\alpha\le1$ by
+$|\det A_i|\le1$, forcing $f\le2$. If $\beta=0$ then
+$f\le\prod_j(1+\delta_j)\le\exp(1/400)<2$.
+
+Write $A_i=V\diag(\alpha,\beta)U^\dagger$ and
+$Z=U^\dagger X_i V$. Then
+\[
+ f=\beta\Rea\Tr Z+(\alpha-\beta)\Rea Z_{11}
+ \le2\beta+(\alpha-\beta)(1+\delta_i).
+\]
+Equality is attainable by taking all three blocks in these
+bases equal to $D_i'=\diag(1+\delta_i,1-\delta_i)$, so it
+must hold. Since $\Rea\Tr Z=2$, the two pairs of Gram columns
+agree by total trace four. Thus $U^\dagger P_i U=V^\dagger Q_i V
+=Z\succeq0$, and saturation at $Z_{11}=1+\delta_i$ gives
+$Z=D_i'$.
+
+The positive definite matrices $X_i A_i,A_i X_i$ have strictly
+ordered spectra in bases $U,V$, respectively. The identity
+$A_i X_i=X_{i+1}A_{i+1}$ matches the ordered lines across links.
+The remaining phases along each diagonal multiply to one by
+positivity of $X_i A_i$. Absorb these phases and change frames
+continuously to reach $P_i=Q_i=X_i=D_i'$. At least one
+$\delta_i$ is positive since $f>2$.
+
+\deephead{The frame map}
+As in Section~\ref{sec:topology}, use the compact manifold
+of $nn^\dagger\in\operatorname{Herm}(8)$ for a stack of four
+unit first columns $n_i$ modulo common phase. Its real dimension
+is eleven. The same local retraction uses the top eigenvector of
+block $00$ followed by the three blocks $i0$ and normalization.
+Use $z_i=n_i^\dagger X_i n_{i+1}$, evaluating $s_i$ in those
+frames, and set $\bar t=\sum_i t_i/4$. For $j=i+1$ put
+\[
+ m_j=(I-n_jn_j^\dagger)(X_i^\dagger n_i+\eta Q_i n_j)
+      +\mathrm i(t_j-\bar t)n_j,\qquad
+ b_j=(n_j+m_j)/\|n_j+m_j\|,
+\]
+where $\eta=0$ in (i) and $\eta=1/5$ in (iii).
+At a fixed point of $nn^\dagger\mapsto bb^\dagger$ the transverse
+projections vanish and all $1+\mathrm i(t_j-\bar t)$ have the
+same argument. Equivalently $(X_i)_{12}=-\eta(Q_i)_{12}$
+in the frames and all $t_i$ coincide. Fixed points with $\Phi=0$
+are precisely the required contacts for these domains.
+At the root $\Phi=-17/5$ everywhere. At $f>2$ a contact
+is impossible by Proposition~\ref{prop:frame-contact} with $p=0$.
+
+At the scalar endpoint, if any $n_i$ has nonzero first component,
+the next lies on the first coordinate line and hence all do.
+Otherwise $x_i=0$, $s_i=1/2$ and $\Phi<0$. On the first line
+the phase differences $\theta_i$ have equal sines and sum zero
+modulo $2\pi$, with
+\[
+ \Phi=(17\sqrt2/20)\sum_i\cos\theta_i-31/10 .
+\]
+Two occurrences each of an angle and its supplement give zero
+cosine sum. A three-one split forces the cosine to vanish.
+Equal angles are multiples of $\pi/2$. Thus only zero differences
+give $\Phi>0$. At this unique point modulo common phase the
+derivative of identity minus the frame map is $\sqrt2$ on each
+complex transverse coordinate and $\sqrt2(I-S)$ on phases
+modulo constants, with $S$ cyclic shift. The parts do not mix
+to first order and the derivative is invertible.
+
+At an endpoint of (iii), $\Phi>0$ implies
+$(17/20)(1-x_i)<\sum_j\delta_j$ since each $x_j$ and each
+mean diagonal evaluation is at most $1+\delta_j$.
+Thus $x_i>0.99$. The transverse equations give
+\[
+ D_i'(n_i+n_j/5)=\zeta_j n_j,\qquad
+ \zeta_j=\bar z_i+n_j^\dagger D_i'n_j/5 .
+\]
+Each coordinate of $n_i$ equals that of $n_j$ times
+$\zeta_j/d-1/5$ for the corresponding entry $d$ of $D_i'$.
+The modulus is positive and strictly decreasing in $d$ on
+$[1-1/400,1+1/400]$, since its square has derivative
+$-2(|\zeta_j|^2-d\Rea\zeta_j/5)/d^3$.
+The two products of moduli around the cycle cannot both equal
+one, the first being strictly smaller. Thus all vectors lie on
+one coordinate line. Phase differences have cosine above $0.98$
+and their sines have a common sign. Taken in $(-\pi/4,\pi/4)$
+they sum to zero, hence all vanish. Only the first line gives
+$\Phi>0$, since the two values are $\pm\sum_i\delta_i$.
+The derivative of identity minus the map has transverse rows
+\[
+ (1+\delta_i+2\delta_i/5)\xi_j-(1-\delta_i)\xi_i .
+\]
+It is invertible by strict inequality of the two products of
+coefficients. The phase part gives, up to sign and projection,
+the differences $(1+\delta_i)(\theta_{i+1}-\theta_i)$.
+If constant, their unweighted differences sum to zero, forcing
+the constant to vanish. Again there is no first-order mixing.
+
+\deephead{Conclusion for paths and trees}
+Compose the frame map with the local retraction. The ambient
+derivative of identity minus this extension is the identity on
+the kernel of the retraction derivative. The integral argument
+of Section~\ref{sec:topology} therefore applies with the same
+cutoff on $\Phi$. Along a path avoiding contact, compactness
+keeps the zeros uniformly away from $\Phi=0$ and convexity
+allows polygonal approximation. The integral would be zero
+at the root and of absolute value one at the endpoint of each
+component. This proves separation from $H<0$.
+
+The path selection of Section~\ref{sec:angular} stays in
+$\mathcal K$ by convexity. A strict excess would force contact
+while retaining a completion with separable remainder and
+$4p>H$. For weak limits the same compactness argument applies,
+also taking a convergent subsequence of the four frames.
+Proposition~\ref{prop:frame-contact} excludes both cases.
+Independent signs attain equality in all three domains.
+Section~\ref{sec:square} gives the physical normalization.

@@ -31,25 +31,30 @@
 \newcommand{\Zp}{Z}
 \begin{abstract}
 Four laboratories try to extract two prescribed Bell pairs from
-one copy of a pure state of local ranks $(3,2,3,4)$. For input overlaps $4/5\le c\le15/17$, local operations and classical
-communication achieve exactly $1/4$ success, even allowing
-arbitrary rounds and vanishing conditional error. The separable
-optimum is a strictly increasing analytic function of the overlap.
+one copy of a pure state of local ranks $(3,2,3,4)$. For every
+input overlap $0\le c\le1$, local operations and classical
+communication have optimal probability $1/4$, even allowing
+arbitrary rounds and vanishing conditional error. On the interval
+$4/5\le c\le15/17$ the separable optimum is a strictly increasing
+analytic function of the overlap.
 It rises from $0.25124312$ to $0.25189899$, rounded to eight
-decimal places. We prove both optima by matching constructions
+decimal places. We prove the two optima on this interval by matching constructions
 and bounds, using integer and rational certificates. The local
 bound uses a projected Gram determinant. The separable bound
 uses a two-dimensional maximal eigenspace and an alternating
 form, with a separable decomposition of the residual on the
 boundary of the positive cone. The exact optimizers require
-different local filters. Two disk-valued martingales describe all
-optimal local successes. The inputs arise by deterministic local
+different local filters. On this interval two disk-valued martingales
+describe all optimal local successes. The inputs arise by deterministic local
 preparation from a coherent square of Bell pairs. Our exact values
 concern the prepared states. We also derive a criterion for
 beating one quarter outside this interval. If the qubit laboratory
 uses only scaled unitaries on successes, separable instruments
 beat $1/4$ exactly when $2c^2>\sqrt{1-c^2}$ and $c<1$.
 With a fourth filter they beat $1/4$ on a larger interval.
+The full local result combines two additional projected
+determinant bounds with the initial separable interval proved
+in a companion paper.
 \end{abstract}
 
 \section{The conversion and the result}
@@ -108,6 +113,26 @@ For $c<1$ it is convenient to write
  \mq=k/\ell,\qquad c=(\mq^2-1)/(\mq^2+1).
 \]
 The range $c\in\sco$ corresponds to $3\le\mq\le4$.
+
+\begin{theorem}\label{th:global}
+For a single prepared input with any $0\le c\le1$,
+\[
+                \sLO(\Theta_c)=\zlim(\Theta_c)=\tfrac14.
+\]
+A finite real local protocol attains this value.
+\end{theorem}
+\begin{proof}
+Use Proposition~\ref{prop:quarter} for the lower bound.
+For $c\le2759/4441$, we have $m=\mq\le60/29<2.06898$.
+The initial separable interval in \cite{onsets}, through the
+algebraic threshold, therefore gives $1/4$. The same upper
+bound holds in the limit by the compactness argument at the end
+of Section~\ref{sec:center}. That separable certificate is independent
+of the local extensions in this paper.
+Use Section~\ref{sec:ranges} for $[2759/4441,4/5]$ and
+$[15/17,1)$, the following theorem for the intervening interval
+and the tests in Section~\ref{sec:end} for $c=1$.
+\end{proof}
 
 \begin{theorem}\label{thm:main}
 For every $c\in\sco$,
@@ -169,9 +194,13 @@ complete separable instruments. In (i) the improvement can be
 made with $B$ idle.
 \end{theorem}
 
-This does not locate a transition for unrestricted SEP inside
-$(3/5,c_0)$, or establish that there is only one such transition.
-Nor do the strict gains in (iii) assert a local gain.
+Here $c_0$ is a convenient sufficient value from the explicit
+test in this paper. The companion article \cite{onsets}
+uses the symbol $c_0$ there for the exact threshold
+$c_{\rm crit}=0.6212610895037541\ldots$.
+For unrestricted SEP the strict gain holds precisely on
+$(c_{\rm crit},1)$. It is therefore necessary to use the fourth
+filter on positive mass throughout $(c_{\rm crit},c_*]$.
 The proofs of Theorems~\ref{thm:main} and~\ref{th:summary}
 share the success form in Lemma~\ref{lem:leaf} and the local
 construction in Proposition~\ref{prop:quarter}. The criterion
@@ -196,7 +225,7 @@ At $D$ order the flag-one block first, then flag zero, and remove
 the product of the three outcome signs by a flag phase. Each of
 the eight records has probability $1/8$ and gives \eqref{eq:state}.
 Thus a protocol constrained to start with these instruments has
-local optimum $1/4$ for every $c\in\sco$. Even the choice of $c$ can
+local optimum $1/4$ for every $0\le c\le1$. Even the choice of $c$ can
 depend on a prior classical random seed, provided it is recorded.
 
 The unrestricted initial square \eqref{eq:square} is a different
@@ -267,6 +296,7 @@ in Appendices~\ref{sec:reproduction} and~\ref{sec:verify}.
 \input{ball}
 \input{annulus}
 \input{exterior}
+\input{ranges.tex}
 \clearpage
 \input{reproduction}
 \input{verify}
@@ -293,5 +323,8 @@ transformations which are not possible via LOCC},
 J. I. de Vicente and B. Kraus, \emph{Measurement outcomes that
 do not occur and their role in entanglement transformations},
 \arc{1911.00004}{1}, abstract and introduction.
+\bibitem{onsets} D.~Cifuentes and ChatGPT, \emph{Three thresholds for separable Bell conversion and the cost of a shared phase reference},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-27/papers/bell-onsets}{Preprint v1.0, 27 December 2026},
+Theorem~1.1 and the sections on the two-ray test and its interpolation.
 \end{thebibliography}
 \end{document}

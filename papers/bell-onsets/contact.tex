@@ -1,0 +1,75 @@
+\section{The algebraic contact and strict improvement on its right}\label{sec:contact}
+Use the normalized success description and the supporting functional criterion of \cite{base}. In this section all indices start at zero. The parameter is \(m=k/\ell\) and \(c=(m^2-1)/(m^2+1)\). The case \(c=1\) is separate. The conclusion here concerns the prepared input \(\Theta_c\).
+
+\subsection{Matrices and equations}
+
+Define \(Z=\mathrm{diag}(1,-1)\) and unnormalized columns
+\(h=(m,1)^t,z=(m,-1)^t,f=(1,-m)^t,g=(-1,-m)^t\).
+Use four columns, first \(\sigma=+1\) then \(-1\), and within each sign let \(\alpha\) run over the two coordinate vectors. Put \(\beta=\sigma Z\alpha\). The columns of \(V,B,E\), respectively, are
+\[
+ \alpha\otimes z\otimes f+h\otimes\beta\otimes g,\quad
+ (\alpha\otimes z+z\otimes\beta)\otimes h/2,\quad
+ (\alpha\otimes h+h\otimes\beta)\otimes z/2 .
+\]
+All three matrices carry a common factor \(1+m^2\) relative to unit directions. Set
+\[
+ C=V^t V,\quad D_G=V^t(Z\otimes I\otimes I+I\otimes Z\otimes I)V,
+ \quad D_b=V^t(B-E)+(B-E)^t V,\quad D_N=V^t(I\otimes I\otimes Z)V.
+\]
+At real coordinates \(m,v,y,a,t,p,q,i_0,j_0,k_0,b_0,\ldots,b_6\), with \(m,v,a>0\), form
+\[
+ N=\begin{pmatrix}v&\mathrm i y\\-\mathrm i y&(1+y^2)/v\end{pmatrix},
+ \quad G=\begin{pmatrix}a&\mathrm i t\\-\mathrm i t&(1+t^2)/a\end{pmatrix},\quad
+ T=V+(p+\mathrm i q)B+(-p+\mathrm i q)E,
+\]
+\[
+ M= I\otimes C-\Re\!\left[N\otimes T^\dagger(G\otimes G\otimes N)T\right]
+   -i_0 I\otimes D_G-j_0 I\otimes D_b-k_0(I\otimes D_N+Z\otimes C).
+\]
+Here \(\Re\) is entrywise. It averages a success and its complex conjugate. Complex conjugation of the filters equals conjugation by \(Z\), and the shears are exchanged with a minus sign. On the three output spaces, the transformation \(-\mathrm{Swap}_{AC} Z^{\otimes3}\) acts with sign \(\sigma\) on \(V\) and takes \(B,E\) into \(-\sigma E,-\sigma B\). This gives the two blocks of \(M\) on indices \((0,1,6,7)\) and \((2,3,4,5)\), also obtained directly by multiplication.
+
+Put \(x=(b_0,b_1,0,0,0,0,b_2,1)^t\), \(y_r=(0,0,b_3,b_4,b_5,b_6,0,0)^t\). The polynomial
+\[
+ P=4a^2v^2(x^tMx+y_r^t M y_r)
+\]
+is computed over the integers by \texttt{rootpoly.py}. The system consists of \(P=0\) and its sixteen first partial derivatives other than the one in \(m\), set to zero. No denominator vanishes in the box below.
+
+\subsection{A rational isolating box}
+
+Define the point by the unique real zero of this system in the closed cube with sup radius \(10^{-12}\) around the following rational center in the order above.
+
+\begingroup\footnotesize\begin{verbatim}
+2.06898106976922 0.681327854268614 0.0586683408990991
+1.59717770559241 0.560533853424022 0.678005967679010 0.624052414665700
+-4.44990901220988 4.02333636375222 0.355259570922554
+-0.0478279752119201 0.632574434499629 0.843026175964738 0.751724946159790
+1.02949950902691 0.0437615293217988 -0.642200860718609
+\end{verbatim}
+\endgroup
+
+Write \(F\) for the seventeen polynomials and \(R\) for the point matrix of binary midpoints of the numerical inverse of the Jacobian at the center. The verifier algebra.isolate checks that \(R\) is nonsingular, \(\|RF(\mathrm{center})\|_\infty<10^{-14}\), and every absolute row sum of \(I-RDF\) is below \(10^{-6}\) throughout the box. Thus the map \(z\mapsto z-RF(z)\) contracts the box into itself. The Jacobian is nonsingular there. This specifies an isolated algebraic solution. The finer enclosure from algebra.certify is contained in the cube and uses the same argument at radius \(10^{-50}\). See certified.refine for the enclosure used in the Gram proof. In particular
+\[
+ m_0=2.06898106976922202911\ldots,\qquad
+ c_0=0.62126108950375410309\ldots .
+\]
+The verification checks the entire componentwise or rowwise family of inequalities.
+
+\subsection{Matrix positivity on the right}
+
+Freeze every coordinate except \(m\) at this solution. At \(m_0\), the ray derivatives give \(My_r=0\) and all entries of \(Mx\) except possibly its last entry vanish. The equation \(P=0\) supplies that last entry since \(x_7=1\). Both vectors are nonzero. In each block the first three leading principal minors are strictly positive by higher.checkroot. Thus both blocks are positive semidefinite of rank three by the Schur complement. Numerical intervals containing zero serve only as consistency checks.
+
+Each entry of \(M(m)\) has degree at most four. The program \texttt{higher.py} uses direct matrix products and the five nodes \(m_0+(3-m_0)j/4\), \(0\le j\le4\), to enclose all five Bernstein coefficients. The initial matrix has just been proved positive semidefinite. Each of the other four is positive definite by its eight strictly positive leading principal minors. Bernstein convexity therefore gives \(M(m)\succ0\) on \(m_0<m\le3\).
+
+\subsection{Exclusion of every supporting functional}
+
+A positive map \(\mathcal M\) as in Section~\ref{sec:center} defines a real linear functional on Hermitian matrices by extending
+\[
+ \Lambda(L\otimes Q)=\operatorname{tr}\left[\mathcal M(L)\,V C^{-1}Q C^{-1}V^\dagger\right].
+\]
+It is nonnegative on products of positive semidefinite matrices, has value one on \(I\otimes C\), and gives at least one on the averaged success above. Its values on the three derivative terms in \(M\) vanish by differentiating the inequality at the flat success along \(G=\exp(uZ)\), \((b,e)=(u,-u)\), \(N=\exp(uZ)\), separately, using both signs of \(u\). Thus it would give \(\Lambda(M)\le0\).
+
+In the first factor of every term of \(M\) only \(I,Z\) and the imaginary Pauli matrix occur. A fixed diagonal phase change makes these matrices real symmetric. In this basis \(M\) has the form
+\(\left(\begin{smallmatrix}A&B'\\B'&D\end{smallmatrix}\right)\)
+with \(B'\) Hermitian. For any positive semidefinite matrix in this subspace with \(A>0\), whiten \(A\) by congruence on the second factor and diagonalize the new cross block \(B''\). The remainder on the lower diagonal is \(D'-(B'')^2\succeq0\). Each eigenvector with eigenvalue \(\lambda\) contributes its projector tensored in the appropriate order with the projector on \((1,\lambda)^t\). The remainder is a product with the second label. The decomposition extends by closure to singular \(A\). Consequently every positive semidefinite matrix in this subspace is separable across the label cut, using real first vectors in the rotated basis.
+
+If \(M\succ0\), first subtract a small \(\epsilon I\otimes C\) and apply the same argument. This gives \(\Lambda(M)\ge\epsilon>0\), a contradiction. This step uses ordinary positivity of the map. For \(m>3\) the polynomial \(m^4-m^3-2m^2-m+1\) is positive and the two sector matrices \(D_b-D_G\) are negative definite by the explicit determinants in Section~\ref{sec:strict}. The flat derivatives alone then contradict normalization. The supporting functional criterion provides a finite complete separable instrument with probability strictly above \(1/4\) for every \(m>m_0\) finite. This argument makes no assertion about its implementation by local operations and classical communication.

@@ -1,0 +1,180 @@
+\section{Exact leaves and normalization}\label{sec:nb-normal}
+We use physical scales for instruments following the specified node.
+Write $K_i=[i_0,i_1]$, $H_{is}=i_s^\dagger i_s$, $X_i=i_0^\dagger i_1$.
+For a matrix $Z$ use $|Z|^2=w(Z)=\tau(Z^\dagger Z)$, with $\tau=\Tr/2$
+even for rectangular matrices. Double bars on a matrix denote its operator norm.
+All sums over outcomes allow integrals. Product-effect completeness preserves
+any test that is linear in each local effect separately. We recall the
+exact-leaf calculation and the normalization of \cite{restrictions}.
+
+\subsection{The exact-leaf identity}
+At a counted success put
+\[
+ M_e=A_0B_0^\top,\quad N_e=C_0D_0^\top,\quad
+ R_e=A_1D_1^\top,\quad S_e=C_1B_1^\top,\qquad
+ J_e=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The local maps have rank two and compress to two rows with both blocks
+invertible. In corrected bases, for some $\eta,z$ with $|\eta|^2=2h$ and
+$z\ne0$,
+\begin{equation}\label{eq:nb-leaf}
+ \begin{gathered}
+ N_e=\eta M_e^{-\top},\qquad R_e=z M_e J_e,\qquad S_e=z^{-1}N_eJ_e,\\
+ T_A T_D^\top T_C T_B^\top=-I,\qquad T_i=i_0^{-1}i_1,\qquad
+ 2h=\prod_i\sqrt{|\det i_0\det i_1|}.
+ \end{gathered}
+\end{equation}
+Indeed, for two output rows the identity to solve is
+$\eta\delta_{ac}\delta_{bd}=(M_e)_{ab}(N_e)_{cd}+(R_e)_{ad}(S_e)_{cb}$.
+On $AB:CD$ the left side has rank four and the first summand has rank
+at most one. Thus $\rank R_e\cdot\rank S_e\ge3$. Exchange $B,D$ to
+get invertibility of all four matrices and their factors. Contracting
+$a,b$ with $x,J_eM_e^\top x$ kills the first summand. It follows that
+$R_e^\top x$ is proportional to $J_eM_e^\top x$ for each nonzero $x$,
+so $R_e=zM_eJ_e$. Contracting $a,d$ with $x,M_e^\top x$ now gives
+$N_e M_e^\top x=\eta x$. Substitution determines $S_e$.
+The product $R_eN_e^{-1}S_eM_e^{-1}=-I$ gives the ring identity.
+Taking determinants gives the formula for $2h$.
+
+If local environments are retained, the output at an exact success
+factors as the pure target times an environment vector. For each chosen
+site project the other three environments onto product bras leaving a
+nonzero vector at that site. Some final projection has nonzero amplitude,
+so the three projected maps have invertible blocks. For example, just
+before the map at $D$ the four columns at $ABC$ span
+\[
+ (\ket{M_e}_{AB}\otimes\C^2_C)\ \oplus\
+ (\C^2_A\otimes\ket{S_e}_{CB}),
+\]
+where matrices denote vectorized pairs. The intersection is zero by the
+rank across $A:BC$. Thus the unprojected map at $D$ has the Schmidt rank
+after the three projections, namely two. Its range is the qubit tensored
+with the remaining local vector. Repeating at every site proves the claim.
+Rank below two or singularity of a diagonal block at an earlier node
+therefore excludes positive exact continuation.
+
+\subsection{Two neighboring supports}
+Compress the map of $B$ to two rows. At the node just before $C$ acts,
+put
+\[
+ r_0=|A_1D_1^\top|^2,\quad
+ \Gamma=(A_0B_0^\top)^\dagger(A_0B_0^\top)/r_0,\quad
+ \gamma=\tau\Gamma,\qquad H=\sqrt{\Gamma/\gamma}.
+\]
+We need only consider nodes that admit positive exact continuation.
+Put $\Delta_0=(H_{D0}^\top)^{1/2}$ and choose $S_0$ with
+$S_0^\dagger H_{A1}S_0=I$. Define auxiliary maps
+\[
+ M_a=A_0B_0^\top\Gamma^{-1/2}/\sqrt{r_0},\qquad
+ L_a=A_1 S_0,\qquad J_a=\Delta_0^{-1}D_0^\top,\qquad
+ K_a=S_0^{-1}D_1^\top/\sqrt{r_0}.
+\]
+Initially $M_a^\dagger M_a=L_a^\dagger L_a=J_aJ_a^\dagger=I$.
+In the calculations below, unsubscripted $A,B$ denote positive
+two-by-two matrices when used as matrices. Let
+\[
+ B=(K_aK_a^\dagger)^{1/2},\qquad K'_a=B^{-1}K_a,\qquad
+ U=M_a^\dagger L_a,\qquad V=K'_a J_a^\dagger,\qquad b_B=\tau B.
+\]
+These matrices are fixed before the instrument of $C$. In particular
+$|B|=|H|=1$, $U,V$ are contractions, and $B=I$ means that the two
+nonzero singular values of $A_1D_1^\top$ are equal.
+
+On a contributing outcome compress the map of $C$ to two rows. Write
+\[
+ S_c=C_1B_1^\top,\quad T_c=C_0\Delta_0,\quad
+ p_s=|S_c|,\quad n_c=|T_c|,\quad
+ A=S_c/p_s,\quad N_c=T_c/n_c,\quad c=p_s/(n_c\sqrt\gamma).
+\]
+Both $S_c,T_c$ are invertible. Use a common left unitary to make $A>0$.
+In simultaneous coordinates let
+\[
+ \begin{gathered} N=\diag(1,-1),\qquad D=A^2=I+vN,\quad
+ 0\le v<1,\\ f=v^2,\qquad a=\det A=\sqrt{1-f},\qquad M=H^{-1}.\end{gathered}
+\]
+Use Pauli matrices with $(x\cdot\sigma)(y\cdot\sigma)
+=(x\cdot y)I+\mathrm i(x\times y)\cdot\sigma$.
+
+Write $G_c,F_b$ for subsequent left filters at $C,B$. In the auxiliary
+maps update only $A,D$ as laboratories, keeping their initial
+normalizations. On a positive exact leaf, suitable output unitaries at
+$A,D$ give
+\begin{equation}\label{eq:nb-maps}
+\begin{aligned}
+ M_a&=\sqrt{\xi}\,G_c S_c\Gamma^{-1/2},
+ & J_a&=\sqrt{\nu}\,T_c^{-1}S_cF_b^\top,\\
+ L_a&=\sqrt{\xi}\,G_c S_c R,
+ & K_a&=-\sqrt{\nu}\,R^{-1}F_b^\top
+\end{aligned}
+\end{equation}
+for $\xi,\nu>0$ and invertible $R$. In fact, by \eqref{eq:nb-leaf},
+the right Gram matrix of $A_0B_0^\top F_b^\top$ is proportional to
+that of $G_c S_c F_b^\top$, and the left Gram matrix of $G_c T_c J_a$
+is proportional to that of the same product. Cancel common factors,
+define $R$ by $L_a$, and use the ring identity for $K_a$. It follows that
+\begin{equation}\label{eq:nb-lambda}
+\begin{aligned}
+ 2h&=r_0\xi\nu p_s^4 a^2|\det G_c\det F_b|^2,\\
+ \lambda&=p_s^2a^2\sum_{\rm counted}\xi\nu|\det G_c\det F_b|^2,
+ &2\sum h&=r_0 p_s^2\lambda .
+\end{aligned}
+\end{equation}
+
+\subsection{Four test blocks}
+For fixed two-by-two matrices $Z,L,J,W$ use the squared norm
+\[
+ \mathcal F=|M_a Z J_a-M_a L K'_a+L_a J J_a-L_a W K'_a|^2.
+\]
+It is separately linear in the effects of $A,D$. With $Q=\sqrt\gamma R$,
+its value on a counted success is $\xi\nu p_s^2|G_c X F_b^\top|^2$, where
+\begin{equation}\label{eq:nb-four}
+ X=A\big(c M Z N_c^{-1}A+M L B^{-1}Q^{-1}
+                +c Q J N_c^{-1}A+Q W B^{-1}Q^{-1}\big).
+\end{equation}
+For a fixed nonzero template $P$ multiply the test by
+\[
+ \mathcal W_P=\tau(P^\dagger\ad(G_c^\dagger G_c)P
+                             \ad(F_b^\top\bar F_b))/|P|^2 .
+\]
+Here $\ad$ denotes the classical adjugate. It is linear in dimension two,
+so the product is separately linear in all four effects. The weight is
+initially one and nonnegative even on singular failures. The two compressed
+supports admit fixed right inverses for evaluating such effect functionals.
+Thus the sum over the full separable continuation equals the initial
+$\mathcal F$.
+
+For $\mathsf G=G_c^\dagger G_c$ and $\mathsf F=F_b^\top\bar F_b$, the
+ratio $|G_c X F_b^\top|^2\mathcal W_P/|\det G_c\det F_b|^2$ is the
+product of the squared norms of $\mathsf G^{1/2}X\mathsf F^{1/2}$
+and $\mathsf G^{-1/2}P\mathsf F^{-1/2}$ divided by $|P|^2$.
+By Cauchy--Schwarz and $|Z|^2\ge|\det Z|$ for square matrices of order two,
+\begin{equation}\label{eq:nb-adj}
+ \mathcal F\ \ge\ \frac{\lambda}{a^2|P|^2}
+  \E\max\{|\tau(P^\dagger X)|^2,\ |\det P|\,|\det X|\}.
+\end{equation}
+For $\lambda>0$, $\E$ here and below averages successes with weights
+proportional to $h$. Using the four elementary templates ensures the
+integrability of the entries of $X$ and their squares in absolute value.
+
+\subsection{The branch inequality and the sum}
+Fix $\theta>0$ and set $\rho=\theta/c$, $Y_c=\rho N_c$. The branch
+estimate to be proved in the stated ranges is
+\begin{equation}\label{eq:nb-target}
+  \lambda(1+\theta)^2\le
+       \mathfrak C:=1+\rho^2-2b_B\Re\tau(Y_c^\dagger AUV).
+\end{equation}
+Multiplying by $r_0p_s^2$ gives
+\[
+ 4\sum_{\rm branch}h\le
+ \frac{2r_0}{(1+\theta)^2}
+  \big[p_s^2+\theta^2\gamma n_c^2
+    -2\theta\sqrt\gamma\,b_B\Re\tau(S_c^\dagger T_c(UV)^\dagger)\big].
+\]
+Return to the original common bases here. The bracket is nonnegative
+also on discarded outcomes with rectangular maps by contraction and
+Cauchy--Schwarz. The cross term sums to zero since $X_C=0$ just before
+the instrument, and $b_B,U,V$ are fixed there. Completeness gives
+$r_0\sum p_s^2=n$ and $r_0\gamma\sum n_c^2=m$.
+This proves the claimed weighted bound once \eqref{eq:nb-target} holds.
+Taking $\theta=n/m$ gives $2mn/(m+n)$ for positive $m,n$.
+If either vanishes, no counted success is possible.

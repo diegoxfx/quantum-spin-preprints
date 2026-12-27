@@ -1,0 +1,172 @@
+\section{One optimal real filter immediately above the real threshold}\label{sec:real}
+Use Section~\ref{sec:outer} and Section~\ref{sec:realization}. Consider \textbf{one copy} of the prepared input \(\Theta_c\) and exact production of the two prescribed Bell pairs. Permit any separable failure and any successful record satisfying \textbf{at least one} of \(G\) real and \(N=I\). Write \(p_\vee\) for the optimum in this class, \(p_{\mathbb R}\) for the optimum with real product Kraus maps throughout, and \(p_{\rm flat}\) for the optimum with \(N=I\) and unrestricted complex operations.
+
+\textbf{Theorem.} There exists an open interval on the right of \(c_*=\sqrt{(\sqrt{17}-1)/8}\) on which
+\[
+ p_\vee=p_{\rm flat}=p_{\mathbb R}=\frac{1}{4(1-t\kappa(t))},\qquad
+ p_\vee=\tfrac14+K_c(c-c_*)^2+O((c-c_*)^3),
+\]
+where
+\[
+ \boxed{\quad K_c=\frac{697\sqrt{17}-2159}{12448}=0.05742325040613025411516\ldots .\quad}
+\]
+The exact optimum is the analytic algebraic branch below. All optimizing instruments in this union of record types must use the same normalized tuple \((G,N,b,e)\) on their nonzero successes, up to null sets. Four real sign choices and real product failures suffice. The claim is local with no specified radius. The local operations bound \cite{plateau} is \(1/4\) here, while unrestricted complex SEP has already exceeded \(1/4\) at \(c_*\).
+
+\subsection{Desingularized branch equations}
+
+Use Section~\ref{sec:localization} without the label, in lexicographic order. Let
+\[
+ G_t=\operatorname{diag}(1-t,(1-t)^{-1}),\quad N=I,\quad b=t r,\quad e=-t r .
+\]
+Put \(Q(t,r)=W^t W/2\) on the twelve central columns, where \(U\) in the leaf is the positive square root of \(G_t\). Let \(Q_0=Q(0,r)\), \(R_0=I-Q_0\), \(J=W_0^t V/\sqrt2\), with \(V\) unnormalized as in Section~\ref{sec:contact}. Then \(J^tJ=C\) and \(\ker R_0=\mathrm{ran}\,J\). Put \(P=JC^{-1}J^t\), \(P^\perp=I-P\),
+\[
+ \begin{aligned}
+ K&=1-t\kappa,\qquad R=KI-Q(t,r)=R_0+tD,\\
+ D&=(Q_0-Q(t,r))/t-\kappa I,\qquad
+ T=P^\perp(P^\perp R P^\perp+P)^{-1}P^\perp,\\
+ J_e&=J-tTDJ,\qquad S=J^t D J-tJ^t D T D J .
+ \end{aligned}
+\]
+All quantities are analytic at zero. We have \(P^\perp R J_e=0\), \(J_e^t R J_e=tS\). The complementary restriction is positive definite near the endpoint. The signed exchange of Section~\ref{sec:localization} preserves the two sectors, with \(S\) block diagonal in the two-by-two sector coordinates.
+
+For \(X=(x,1,0,0)^t,\ Y=(0,0,y_1,y_2)^t\), set \(\mathcal P=X^t S X+Y^t S Y\). The six scalar equations are
+\[
+ \boxed{\quad \mathcal P=0,\quad
+ \partial_j\mathcal P=0\quad(j=r,x,y_1,y_2),\qquad
+ t\mathcal P_t-\kappa\mathcal P_\kappa=0 .\quad}
+\]
+The unknowns are \(m,r,x,y_1,y_2,\kappa\). Derivatives hold all other coordinates fixed.
+
+At zero we take \(m=m_*,\ r=1,\ \kappa=0,\ X=r_1,\ Y=\sqrt\lambda\,r_2\), with the rays of Section~\ref{sec:outer} and \(\lambda=-G_1/G_2=W_2/W_1>0\). In fact
+\[
+ G_1=8m^2(m-1)^2(m^2-2m-1)<0,\qquad
+ G_2=8(m-1)^2(m^2+2m-1)>0
+\]
+at this endpoint. At \(t=0\), \(S=D_G-rD_b-\kappa C\). In the two sectors \(M=D_G-D_b\) has the blocks
+\[
+ 4\begin{pmatrix}m(2m^3+2m^2-1)&m^2\\m^2&m^2(m-2)\end{pmatrix},\qquad
+ 4\begin{pmatrix}m(2m-1)&-m^2\\-m^2&m^3-2m-2\end{pmatrix}.
+\]
+Their determinants are \(32m^3P_*(m),32mP_*(m)\) with \(P_*(m)=m^4-m^3-2m^2-m+1\). They kill \(r_1,r_2\) respectively at the endpoint and are positive there on the complements. This proves the ray and value equations. It also implies \(H_j=G_j\) for \(j=1,2\), giving the \(r\)-equation.
+
+\subsection{Simple orientation and the quadratic coefficient}
+
+Write \(\langle A\rangle=(X^t A X+Y^t A Y)/d_0\) with \(d_0=X^t C X+Y^t C Y\) at this solution. The symbol \(d_0\) in this paragraph denotes only the normalization. Direct multiplication gives
+\[
+ M r_1=-8mP_*(m)e_0,\qquad M r_2=8P_*(m)e_3.
+\]
+Thus
+\[
+ \alpha=\mathcal P_m/d_0=
+ 8\big(m(m-2)+\lambda(2m-1)\big)P_*'(m)/d_0>0,\qquad
+ \mathcal P_\kappa=-d_0 .
+\]
+The last equation has only one nonzero partial derivative in the unknowns at the endpoint, that in \(\kappa\). It therefore remains to check the Hessian in the middle four variables. The block on \(x,y_1,y_2\) is positive semidefinite with null space exactly the change scaling \(Y\). Its pairing with the \(r\)-direction is \(-2\lambda G_2\ne0\). This bordered matrix is invertible. The analytic implicit function theorem gives the indicated solution. All the equations clear to polynomial ones locally, including the removable quotient at zero.
+
+Let \(Q_j\) denote the coefficients of orders \(j=1,2\) in the expansion of \(Q(t,1)\). Define
+\[
+ B_0=\langle J^tQ_2J\rangle,\qquad S_0=\langle J^tQ_1R_0^+Q_1J\rangle.
+\]
+The first coefficient is strictly positive in the sense \(B_0>0\), by the positive Hessian of the normalized real test and its vanishing gradient. Here the two label blocks add to the two-ray test because the label is idle. The Schur cost \(S_0\) is nonnegative. Directly \(\mathcal P_t=-d_0(B_0+S_0)\). Differentiating the first and last equations along the branch gives
+\[
+ \kappa'(0)=B_0+S_0,\qquad m'(0)=2(B_0+S_0)/\alpha>0 .
+\]
+Consequently \(t>0\) for \(m>m_*\) close enough, \(K<1\), and the coefficient in the theorem is
+\[
+ K_c=\frac{\alpha^2}{16(B_0+S_0)}\left(\frac{(1+m_*^2)^2}{4m_*}\right)^2.
+\]
+All quantities in this ratio are computable by exact operations in \(\mathbb Q[m]/(P_*)\) with the indicated real embedding. Indeed use the unnormalized columns \((1+m^2)^{3/2}W\), and multiply \(J\) in both numerator and denominator by \(\sqrt{2(1+m^2)^3}\) to remove the square roots. With \(s=2(m_*+1/m_*)-1=\sqrt{17}\), reduction of the products above gives
+\[
+ \lambda=1/m_*,\qquad B_0=(15s-35)/16,\qquad S_0=(61s-185)/16,
+ \qquad \alpha\,dm/dc=(17-3s)/2 .
+\]
+Substitution gives the exact expression stated in the theorem. Run \texttt{real\_exact.py} for a rational polynomial verification including all 116 moments of the real tangent completion. The verifier uses the diagonal quadratic coefficient \(\operatorname{diag}(1,1,0,0,0,0,3,3)\) from \(G_t\otimes G_t\otimes I\). All polynomial divisions modulo \(P_*\) require and check invertibility. Run \texttt{real\_branch.py} using python-flint to verify the interval independently. The verifier uses exponential diagonal coordinates for \(Q_2\). This changes \(Q_2\) by half a first derivative of the diagonal outer metric. That derivative has zero average since \(G_1+\lambda G_2=0\).
+
+\subsection{Attainment and the moving test}
+
+As \(t>0\) tends to zero, each sector of \(S\) retains a positive eigenvalue. The ray equations and the value equation imply \(SX=SY=0\), since the omitted entry of \(X\) is one. Thus \(R\succeq0\) has rank ten. Write \(L_1=J_e X,\ L_2=J_e Y\), so \(R L_j=0\). Apply Section~\ref{sec:realization} with its spectral parameter equal to \(2K\), \(a_*=1-t,\ b=tr,\ e=-tr\) and the two free moduli both \(1+t/10\). Its tangent hypotheses hold because \(r(0)=1,\ \kappa(0)=0\). The central residual is \(2R\). This gives a finite complete real instrument attaining \(1/(4K)\), using the identity at the label.
+
+For an arbitrary successful tuple \(\xi\), let \(Q_{\rm raw}(\xi)=W(\xi)^\dagger W(\xi)/2\) include its last output filter \(N\), without the separate label. Use the test
+\[
+ F(\xi)=\frac{\sum_j\operatorname{tr}(\rho_j N)L_j^t Q_{\rm raw}(\xi)L_j}
+                   {\sum_j\|L_j\|^2},\qquad
+ \rho_1=(I+0.9Z)/2,\quad \rho_2=(I+\eta Z)/2 .
+\]
+This is a positive central test with trace one. It has value \(K\) at \(\xi_t=(G_t,I,tr,-tr)\). Choose \(\eta\) to annul the derivative there in \(\log N\) along \(Z\). The numerator of the derivative has coefficient \(K\|L_2\|^2>0\) in \(\eta\). At the endpoint \(W_1N_1+W_2N_2=0\) by the test construction, so the required initial value is
+\[
+ \eta(0)=-0.9 C_1/(\lambda C_2)=-0.26287119\ldots .
+\]
+Thus both label densities remain strictly positive. At the endpoint \(F\) is exactly the normalized test of Section~\ref{sec:outer}.
+
+The test is invariant under conjugation and signed exchange, because each \(L_j\) is real and belongs to a single sector and the label densities are diagonal. The only possibly nonzero first derivatives at \(\xi_t\) are the two real diagonal metric directions and the real shear variation \(b=-e\). The \(N\) derivative has been treated. Use the identity
+\(t\mathcal P=\sum L_j^t R L_j\).
+At a solution the derivatives through \(L_j\) vanish because \(R L_j=0\). Apply \(\partial_r\) and \(t\partial_t-\kappa\partial_\kappa\), both preserving \(K\). The equations therefore give the shear and outer diagonal stationary conditions for the fixed test at the current solution. These two parameter directions are independent for each \(t>0\).
+
+\subsection{Global minimality for real \(G\)}
+
+Since the label densities stay positive definite, the costs are bounded above and below by fixed positive multiples of
+\[
+ \operatorname{tr}(N)\sum_j L_j^t Q_{\rm raw}(\xi)L_j.
+\]
+We claim uniform boundedness of the sublevels in the real outer metric class as the tests approach the endpoint. Use the three-amplitude argument in Section~\ref{sec:properness}. We give the details here because the label vectors in this proof have a different form.
+
+Suppose costs stay bounded along an escaping sequence, \(m\to m_*\). Pass to subsequences with convergent orthonormal eigenrows \(l_0,l_1\) of \(G\), chosen real, and \(d_0,d_1\) of \(N\), possibly complex. Order both systems with larger eigenvalues \(g,n\ge1\) first. Row indices \(i,k\) for the two outer factors and \(j\) for the last output give squared-amplitude weights at least a fixed positive multiple of \(g^{2-2(i+k)}n^{2-2j}\). If the shears escape, divide all amplitudes by \((1+|b|^2+|e|^2)^{1/2}\) and let \((z_0,b_0,e_0)\) be the limit of the normalized coefficients of \(1,b,e\). Otherwise pass to a bounded subsequence and take the ordinary limits.
+
+Use the two coefficient pairs
+\[
+ \alpha_1=(2-m_*,1)^t,\quad\alpha_2=(m_*,2m_*-1)^t,\qquad
+ \beta_1=Z\alpha_1,\quad\beta_2=-Z\alpha_2.
+\]
+The common weight on the second ray is positive and can be removed from zero equations. Stack \(a_i=(l_i\alpha_s)_{s=1,2}\) and \(b_i'=(l_i\beta_s)_{s=1,2}\). The \(a\)-pair is independent and so is the \(b'\)-pair. For \(l_0=(u,v)\) one also has
+\[
+ \det[a_0,b_0']=2((2m_*-1)v^2-(2-m_*)m_* u^2)>0 .
+\]
+Here reality of the eigenrow is essential.
+
+Use unit physical vectors at the endpoint. Set
+\[
+ R_1=z_0 zf^t+(b_0 zh^t+e_0 hz^t)/2,\qquad
+ R_2=z_0 hg^t+(b_0 zh^t+e_0 hz^t)/2.
+\]
+Then \(R_1-R_2=2m_* z_0 I/(1+m_*^2)\). For a last row \(d_j\) put \(r_i=l_i R_1 d_j^t,\ s_i=l_i R_2 d_j^t\). The limiting amplitudes on outer rows \(00,01,10\) are proportional to
+\[
+ a_0r_0+b_0's_0,\qquad a_0r_1+b_1's_0,\qquad a_1r_0+b_0's_1 .
+\]
+These formulas use the central identity of Section~\ref{sec:center} and the limits \(L_j\to JX,JY\). Vanishing of all three forces all four scalars to vanish.
+
+\par\smallskip\noindent\(\bullet\)\enspace If the shears escape, all three vanish for both last rows, by the weights and the diverging divisor. Then \(R_1=R_2=0\), contradicting independence of \(zh^t,hz^t\).
+\par\smallskip\noindent\(\bullet\)\enspace Otherwise \(z_0=1\). If \(n\to\infty\) all three vanish at \(j=0\), impossible by the invertible difference.
+\par\smallskip\noindent\(\bullet\)\enspace If \(n\) stays bounded and \(g\to\infty\), the first vanishes for both last rows. The displayed determinant then forces \(l_0 R_1=l_0R_2=0\), again impossible.
+
+This proves the claim. At the endpoint the test has only the flat minimum and its Hessian in these coordinates is positive definite by Section~\ref{sec:outer}. Strict convexity persists on a small coordinate ball. The stationary point \(\xi_t\) is the unique minimum there. Any other point of no larger cost along a sequence \(t\to0^+\) has a convergent subsequence by the claim, contradicting uniqueness at the endpoint.
+
+\subsection{Global minimality for a flat label and arbitrary complex \(G\)}
+
+The preceding compactness argument used real eigenrows. Here use the strict polynomial inequalities of Section~\ref{sec:fixed} instead.
+
+With \(N=I\), center the variables at \(\xi_t\). Write
+\[
+ G=G_t^{1/2}\frac{I+\begin{pmatrix}v&x+\mathrm i y\\ x-\mathrm i y&-v\end{pmatrix}}{\sqrt\gamma}G_t^{1/2},
+ \quad\gamma=1-v^2-x^2-y^2>0,\quad
+ h'=(1,(b-tr)/2,(e+tr)/2)^t.
+\]
+Before the outer filters, central amplitudes applied to \(L_j\) are linear in \(h'\) by the leaf formula. Write their matrices as \(D_j\), so \(D_j h'\) is the unfiltered central output on \(L_j\). Let \(A\) be the numerator matrix in this formula for \(G\), including the two diagonal square roots.
+
+Then \(\gamma(F-K)=h'^\dagger \mathcal Q h'\), with
+\[
+ \mathcal Q=\frac{\sum D_j^\dagger (A\otimes A\otimes I)D_j}{2\sum\|L_j\|^2}
+                  -\gamma K\operatorname{diag}(1,0,0) .
+\]
+Its lower principal block is positive definite throughout the open ball. The stacked two shear columns are independent at the endpoint by Section~\ref{sec:fixed}, and that property persists independently of \(A\), which is positive definite. On the unit sphere \(\mathcal Q\) is positive semidefinite by the Gram formula. At the origin the first row and column vanish by the value and shear equations, and the \(v\) derivative of the first diagonal entry vanishes by stationarity.
+
+The determinant has degree at most six in \(v,x,y\), even in \(x,y\) separately by conjugation and signed exchange. Indeed the latter negates both and exchanges the two shear deviations with minus signs. Its restriction to \(x=y=0\) is divisible by \(v^2\), by the vanishing just proved. Perform the radial-angular Bernstein decomposition of Section~\ref{sec:fixed} with \(v\) in place of its \(t\). The strict controls required there are the zero-radius coefficient divided by \(v^2\), both controls at radial index one, and the elevated angular controls at radial indices two and three. All are polynomials in \(v\), with coefficients continuous in the moving data. At \(t=0\), \(\mathcal Q\) is the matrix of Section~\ref{sec:fixed} at \(m_*\) up to a positive constant, because \(L_1=Jr_1,\ L_2=\sqrt\lambda Jr_2\) and \(W_3=0\). All the listed polynomials are strictly positive on the compact interval \([-1,1]\) by the integer certificate \texttt{threshold/fixed.py} of \cite{base}. Thus they stay positive for small positive \(t\). The last radial value stays nonnegative by the Gram formula on the sphere. This proves strict positivity of the determinant in the open ball away from its origin. At the origin the lower block is positive definite, leaving only zero shear deviations for equality.
+
+Both global bounds use the same positive test \(F\), including its label assignment. The normalized central inequality of Section~\ref{sec:localization} gives \(4pK\le1\), and equality forces the stated tuple on almost all successes. The test does not constrain the two free moduli. This proves the theorem.
+
+Combining Section~\ref{sec:outer}, Section~\ref{sec:gain}, and the endpoint \(c=1\) in \cite{base} gives the global statement
+\[
+ p_\vee>1/4\quad\Longleftrightarrow\quad
+ p_{\mathbb R}>1/4\quad\Longleftrightarrow\quad
+ p_{\rm flat}>1/4\quad\Longleftrightarrow\quad c_*<c<1 .
+\]
+This last assertion concerns only crossing \(1/4\). Equality of the three values throughout the entire right interval is not inferred. In particular, for \(c_{\rm crit}<c\le c_*\) a strict gain requires nonflat \(N\) and nonreal \(G\) \textbf{on the same records}. The test places no separate lower bound on the frequency of these records without a specified gain.

@@ -1,0 +1,58 @@
+\section{How the supporting functional fails}\label{sec:strict}
+Set $m=k/\ell\ge1$, $n=1+m^2$, $Z=\diag(1,-1)$ and
+\[
+ P(m)=m^4-m^3-2m^2-m+1=n^2(c^2-s/2).
+\]
+Write $m_*$ for its unique root above one, so $c=c_*$ there.
+Uniqueness follows from monotonicity of $c^2-s/2$.
+In \eqref{eq:rays} we henceforth use the \emph{unnormalized}
+directions
+\[
+ h=(m,1)^t,\quad z=(m,-1)^t,\quad f=(1,-m)^t,\quad g=(-1,-m)^t
+\]
+only when forming $V,\CB,\CE$. All three acquire a common factor
+$n$. The actual success matrices and $W_0$ always use unit
+directions.
+
+For diagonal $N$ first average a putative test with its conjugate
+and then average the result with its transform under $\mathcal S=-\mathrm{Swap}_{AC}Z^{\otimes3}$.
+This operation sends $(\alpha,\beta)$ to $(Z\beta,Z\alpha)$
+in $V$ and interchanges $\CB,\CE$ with a minus sign. Thus the
+test inequalities are preserved by $G\mapsto ZGZ$,
+$(b,e)\mapsto(-e,-b)$, and by conjugation.
+It suffices here to use the inequalities for diagonal $N$.
+The two matrices $M_j=M(\proj j)$, $j=0,1$, are then real
+positive semidefinite and block diagonal on the two sectors
+$\beta=\sigma Z\alpha$, $\sigma=\pm1$. For the flat problem use
+$M(I)$ alone. No orthonormality is needed to check signs of
+quadratic forms within a sector.
+
+For each sector use $V,B,E$ as matrices with the two columns
+$V,\CB/2,\CE/2$, respectively, as $\alpha$ runs over the two
+coordinate vectors. Put
+\begin{align*}
+ C&=V^t V,\quad L=Z\otimes I\otimes I+I\otimes Z\otimes I,\qquad
+ T=V+bB+eE,\\
+ D_G&=V^t L V,\qquad D_b=V^t(B-E)+(B-E)^t V,\\
+ D_{N,j}&=V^t(I\otimes I\otimes Z)V+(-1)^j C .
+\end{align*}
+In these coordinates the form for the test inequality minus
+its flat value on block $j$ is
+\[
+        N_{jj}\Rea\big(T^\dagger(G\otimes G\otimes N)T\big)-C .
+\]
+Precisely, expand each averaged $M_j$ in rays $V\alpha'$ in the
+two sectors and sum this form at their real coordinates $\alpha'$.
+The sum is nonnegative and the sum of the corresponding $C$ values
+is one. The three $D$ forms are the derivatives at the flat
+point along $G=\exp(tZ)$, $(b,e)=(t,-t)$ and $N=\exp(tZ)$
+separately. Each derivative sums to zero, since both signs of
+$t$ are allowed and equality holds there.
+
+\paragraph{An obstruction without filtering at $B$.}
+For $m>m_*$ the form $D_b-D_G$ is negative definite in both
+sectors. Its leading entries in the positive and negative
+sectors are respectively $-4m(2m^3+2m^2-1)$ and $-4(2m^2-m)$,
+and its determinants are $32m^3P(m)$ and $32mP(m)$ by multiplication.
+This contradicts the derivative conditions even with $N=I$.
+Proposition~\ref{prop:criterion} gives the strict gain with $B$ idle.

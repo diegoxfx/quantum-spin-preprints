@@ -1,0 +1,90 @@
+\section{The exact threshold with a flat qubit}\label{sec:fixed}
+Here $N=I$. For each $m\in[1,m_*]$ take the following three rays
+from \eqref{eq:rays}, with $\beta=\sigma Z\alpha$. The entries
+are $(\sigma,\alpha)$ and an ordered pair denotes a column vector.
+\[
+\begin{array}{c|ccc}
+ [1,6/5] &(+,(0,1))&(-,(1,1))&(+,(1,0))\\
+ {[6/5,m_*]} &(+,(2-m,1))&(-,(m,2m-1))&(+,(1,0))
+\end{array}
+\]
+Set $F_j=[V_j,\CB_j,\CE_j]$, indexed by these rays. Define
+\[
+ r_j=V_j^t L V_j,\qquad s_j=V_j^t(\CB_j-\CE_j),\qquad
+ w=-r\times s,\qquad A_*=\sum_j w_j\|V_j\|^2 .
+\]
+The weights are positive except $w_3=0$ at $m=m_*$, as
+verified below. Taking $M(I)=\sum_j w_j\proj{V_j}/A_*$ in
+Proposition~\ref{prop:criterion} requires
+\[
+ \sum_j w_j\|(U\otimes U\otimes I)F_j(1,b/2,e/2)^t\|^2\ge A_*.
+\]
+Parametrize $G=L_0/\sqrt\gamma$ with
+\[
+ L_0=\begin{pmatrix}1+t&x+\ima y\\x-\ima y&1-t\end{pmatrix},
+ \qquad \gamma=1-t^2-x^2-y^2>0 .
+\]
+This covers every positive $G$ of determinant one by normalizing
+its trace. It suffices to prove positivity of
+\[
+ Q=\sum_j w_j F_j^t(L_0\otimes L_0\otimes I)F_j
+                           -\gamma A_*\diag(1,0,0).
+\]
+The lower principal block of order two is positive definite.
+For the first ray, $\alpha=(u,1)^t$, $\beta=(u,-1)^t$, both
+$\CB,\CE$ have nonzero first two factors, as seen from their
+$10$ components $m-u,m+u$. Their last factors $h,z$ are
+independent. It thus suffices to control $\det Q$.
+At the origin $Q_{00}=0$, and the first row vanishes by
+$w\cdot s=0$ and the sector symmetry. The lower block shows
+that equality there requires $b=e=0$.
+
+\subsection{A determinant with three real variables}
+For $B_{nj}(u)=\binom nj u^j(1-u)^{n-j}$ the Bernstein basis
+on the unit interval, the following reduction is checked by
+\texttt{fixed.py}. Expand exactly and reduce $\ima^2=-1$.
+Only even powers of $x,y$ remain, giving
+\[
+    \det Q=\sum_{a+b\le3}R_{ab}(m,t)x^{2a}y^{2b}.
+\]
+Use $x^2=(1-t^2)\rho\lambda$, $y^2=(1-t^2)\rho(1-\lambda)$
+with $0\le\rho<1$, $0\le\lambda\le1$. Then
+\begin{align*}
+ 6\det Q&=\sum_{n'=0}^3 B_{3n'}(\rho) H_{n'},\qquad
+ H_{n'}=\sum_{j=0}^{n'}B_{n'j}(\lambda)P_{n'j},\\
+ P_{n'j}&=\sum_{a\le j,\ b\le n'-j}
+ \frac{6\binom ja\binom{n'-j}b}{\binom3{a+b}\binom{a+b}a}
+                   (1-t^2)^{a+b}R_{ab}.
+\end{align*}
+This follows by expanding the two Bernstein bases. At $\rho=1$,
+$Q$ is a Gram matrix since $\gamma=0$, so $H_3\ge0$.
+Raise the radial degree to four. The new coefficients are
+\[
+ H_0,\quad (H_0+3H_1)/4,\quad (H_1+H_2)/2,\quad
+                       (3H_2+H_3)/4,\quad H_3 .
+\]
+The verifier proves strict positivity of the following
+polynomials in $m,t$, with nonexistent terms of coefficient zero
+omitted,
+\begin{align*}
+ &P_{00}/t^2,\quad P_{10},\quad P_{11},\\
+ &2P_{2j}+(2-j)P_{10}+jP_{11} &&(0\le j\le2),\\
+ &(3-j)P_{2j}+jP_{2,j-1}+P_{3j} &&(0\le j\le3).
+\end{align*}
+Division by $t^2$ is exact. The last two lines are the angular
+controls needed after degree elevation. Therefore $\det Q>0$
+when $t\ne0$ or $0<\rho<1$.
+
+Use the two $m$ intervals of the table with the second extended
+to $1041/500$, and divide $[-1,1]$ for $t$ into 32 equal parts.
+The tensor product Bernstein checks at the actual degrees give
+$68\,726$ and $82\,389$ strict controls including the weights.
+For the last weight in row two the script uses the factorization
+\[
+ w_3=128m(m+1)(m-1)^3(m^2-3m+1)P(m)
+\]
+and $3m-m^2-1>0$. Here $P(m)\le0$ is invoked only up to $m_*$.
+Together with the strict-gain argument and the endpoint below
+this settles the flat-qubit threshold. Almost every nonzero success of a flat optimum
+for $c\le c_*$ must have $G=I$ and $b=e=0$, by equality in the
+integrated test.

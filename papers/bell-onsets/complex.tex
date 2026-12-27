@@ -1,0 +1,111 @@
+\section{Exact optimal separable conversion immediately beyond the threshold}\label{sec:complex}
+\textbf{Result.} For one copy of the prepared state \(\Theta_c\), there is an open interval on the right of \(c_{\rm crit}=0.62126108950375410309\ldots\) on which the exact optimum is a single analytic algebraic branch of eighteen scalar equations below. A complete separable instrument realizes it. Every optimal product refinement has exactly three classes of normalized successful effects in the coordinates \((G,N,b,e)\), with prescribed total weights. The claim is local. No numerical width of this interval is assumed.
+
+In the overlap coordinate the result includes the expansion
+\[
+ p_{\rm SEP}(\Theta_c)=\tfrac14+
+ K_c(c-c_{\rm crit})^2+O((c-c_{\rm crit})^3),\]
+\[
+ 0.04699510907708719<K_c<0.04699510907708721.
+\]
+The LOCC probability \cite{plateau} in the same neighborhood is \(1/4\). The input here is prepared and is distinct from the unprepared coherent square. The argument uses Section~\ref{sec:contact}, Section~\ref{sec:interpolation}, Section~\ref{sec:properness} and Section~\ref{sec:kernel}. The quadratic estimate and the restrictions on every strictly improving instrument in Section~\ref{sec:localization} have a separate proof.
+
+\subsection{A reduced stationary equation}
+
+Use the \(24\)-dimensional matrices \(Q_m\), the central column map \(J_m\) and the three real directions \(\iota\) of Section~\ref{sec:localization}. The success averages below include conjugation and the exchange symmetry. Let \(Q_F(u)\) use the three flat directions in the chart below, with \(Q_0=Q_F(0)\). In defining the algebraic equations we use the rational diagonal coordinates
+\[
+ G=\operatorname{diag}(1+u_1,(1+u_1)^{-1}),\quad
+ b=u_2,\quad e=-u_2,\quad
+ N=\operatorname{diag}(1+u_3,(1+u_3)^{-1}).
+\]
+This replaces each of the first and third log coordinates by \(\log(1+u_j)\), with the same directions at the origin. Let \(Q_A(\theta)\) be the average of the contact-form success of Section~\ref{sec:contact} and its conjugate, where \(\theta=(v,y,a,t,p,q)\) may vary. Each individual label has purely imaginary off-diagonal, so the projection \(\pi\) is the identity on it.
+
+The small parameter \(z\) is the success fraction in the two nonflat classes. Write \(\tau=z/(1-z)\), \(K=1-z\kappa\), and let \(\beta=(i_0,j_0,k_0)\) now vary. Put
+\[
+ \begin{aligned}
+ R_0&=I-Q_0,\\
+ R&=K I-(1-z)Q_F(\tau\beta)-zQ_A(\theta)=R_0+zD,\\
+ D&=Q_0-Q_A(\theta)-\frac{Q_F(\tau\beta)-Q_0}{\tau}-\kappa I.
+ \end{aligned}
+\]
+The quotient is analytic at zero. With \(J=J_m\) let \(P=J(J^tJ)^{-1}J^t\) and \(P^\perp=I-P\). The kernel of \(R_0\) is the range of \(J\). Define
+\[
+ T=P^\perp(P^\perp R P^\perp+P)^{-1}P^\perp,\qquad
+ J_e=J-zT D J,\qquad S=J^t D J-zJ^t D T D J .
+\]
+The inverse exists nearby by positivity on the complement at the base point. Direct elimination gives \(P^\perp R J_e=0\), \(J_e^t R J_e=z S\), and \(zS\) is the Schur complement in the \(J\) coordinates. The exchange symmetry splits \(S\) into the two sectors of Section~\ref{sec:contact}.
+
+\subsection{The eighteen equations}
+
+Let \(Y=[x,y_r]\) have the seven free entries of Section~\ref{sec:contact} and \(x_7=1\). Define the scalar
+\[
+ \mathcal P=4a^2v^2\operatorname{tr}(Y^t S Y).
+\]
+For \(z\) given, solve for \((m,\theta,\beta,b_0,\ldots,b_6,\kappa)\) from
+\[
+ \boxed{\quad
+ \mathcal P=0,\qquad
+ \partial_j\mathcal P=0\quad(j\in\{\theta,\beta,b_0,\ldots,b_6\}),\qquad
+ z\mathcal P_z-\kappa\mathcal P_\kappa=0 .
+ \quad} \tag{6}
+\]
+The middle list has sixteen entries. Partial derivatives fix every variable except the indicated one. All functions are real analytic algebraic near the base point. The equations may equivalently be cleared of their nonzero denominators there. All square roots coming from the physical directions are taken positive.
+
+At \(z=0\), \(S=M(m,\theta,\beta)-\kappa I\otimes C\), with notation as in Section~\ref{sec:contact} and now with all coordinates variable. At \(\kappa=0\) the first seventeen equations are exactly the isolated polynomial system there. At the base point the last equation has nonzero derivative in \(\kappa\) since \(\mathcal P_\kappa=-4a^2v^2\operatorname{tr}(Y^t(I\otimes C)Y)<0\). Its other seventeen derivatives vanish. Thus the verified Jacobian and the implicit function theorem give a unique local analytic solution through this point. Its graph is algebraic in the sense of a local nonsingular branch of polynomial equations, after introducing any auxiliary square roots.
+
+\subsection{Orientation and coefficient}
+
+At the base point write \(N_*=4a^2v^2 D_*\), where \(D_*\) is the scalar normalization in Section~\ref{sec:localization}. With all unindicated arguments frozen, differentiation gives
+\[
+ \mathcal P_m=N_*\alpha,\qquad
+ \mathcal P_\kappa=-N_*,\qquad
+ \mathcal P_z=-N_*(B_0+S_0).
+\]
+Here \(B_0\) is the normalized flat quadratic cost and \(S_0\) is the normalized Schur cost called \(S\) in Section~\ref{sec:localization}. Indeed \(D_z\) at zero is minus the second coefficient of \(Q_F(t\beta)\). Replacing the rational diagonal parameter by the exponential changes that coefficient only by flat first derivatives, whose contractions vanish. The derivative of the second term of the reduced matrix contributes the negative Schur cost because \(T=R_0^+\) at \(z=0\) and \(D=R_1\) there.
+
+Differentiate the first and last equations of (6) along the branch. The sixteen other derivatives of \(\mathcal P\) vanish, so
+\[
+ \kappa'(0)=B_0+S_0,\qquad m'(0)=2(B_0+S_0)/\alpha>0.
+\]
+The branch can be parametrized by \(m\) immediately to the right of the threshold. In particular \(0<z<1\) there and \(K<1\). The analytic inverse gives
+\[
+ z=\frac{\alpha}{2(B_0+S_0)}(m-m_0)+O((m-m_0)^2).
+\]
+The strict positive and numerical bounds used here are in \texttt{onset.py}.
+
+\subsection{Matching a complete separable instrument to a global test}
+
+The seven ray derivatives, the sector structure and \(\mathcal P=0\) give \(SY=0\), since the one omitted coordinate has value one. At zero each sector has three positive eigenvalues and a simple zero. Thus for positive \(z\) small enough \(S\) is positive semidefinite of rank six. By the positive complementary block and the Schur formula, \(R\succeq0\) has rank 22, with \(R L=0,\ L=J_e Y\).
+
+\textbf{Primal instrument.} Take the balanced phase averages of the normalized successful product maps in Section~\ref{sec:moments}. Take proportions \(1-z,z/2,z/2\) for the flat continuation and the conjugate pair. Call the resulting effect \(E\). The individual label factors are fixed by \(\pi\). The balanced moduli are smooth, the effect has the required real moment symmetry and the central block of \(2K I-E\) is \(2R\). Moreover
+\[
+ 2K I-E=(2I-E_0(m))+z\big(E_0-E_*-E'(0)+o(1)\big),
+\]
+where the tangent is evaluated at \(m_0\) in the notation of Section~\ref{sec:moments}. This follows from \(\kappa(0)=0\), \(\tau'(0)=1\) and the limiting flat velocities. The local completion theorem in Section~\ref{sec:kernel} gives a finite separable failure exactly equal to this difference. Scaling all effects by \(1/(2K)\) realizes probability \(1/(4K)\). In Section~\ref{sec:moments} the spectral parameter is \(2K\) and its map \(J\) is the present \(J/\sqrt2\).
+
+\textbf{Dual test.} Consider the cost \(f_{m,L}\) of Section~\ref{sec:properness} on arbitrary successes. Along (6) each column of \(L\) belongs to its own exchange sector and is real. Thus the cost has the two symmetries of Section~\ref{sec:localization}. To see its stationary values, use
+\[
+ z\mathcal P=4a^2v^2\operatorname{tr}(L^t R L).
+\]
+When differentiating at a solution with \(z>0\), all terms from differentiating \(L\) or the prefactor vanish since \(R L=0\). Derivatives in \(\beta,\theta\) therefore give stationarity at \(Q_F(\tau\beta)\) and at the contact, respectively. At the flat continuation the invariant tangent space is precisely the three flat directions. At each nonflat point the product of conjugation and exchange fixes a six-dimensional space parametrized by \(\theta\). Invariance kills the other first derivatives. Hence these are stationary points in the full physical space.
+
+Apply the differential operator \(z\partial_z-\kappa\partial_\kappa\), holding the other variables fixed. It leaves \(K\) unchanged. By (6) its derivative of \(z\mathcal P\) is zero. The derivative through \(\tau\beta\) vanishes by the stationarity just proved. Thus \(Q_A\) and \(Q_F(\tau\beta)\) have equal test values. The kernel equation makes this common value \(K\). Both conjugates individually attain it.
+
+At \(z=0\) the limiting test has only these three minima, by the endpoint certificate. All three Hessians are positive definite by the local argument in Section~\ref{sec:localization}. In small fixed convex coordinate balls this property persists and each ball has its indicated unique minimum. If there were arbitrarily small positive \(z\) with any other point of cost at most \(K\), the uniform growth lemma would give a convergent subsequence outside those balls. Its limit would be another endpoint minimizer, a contradiction. Thus \(f_{m,L}\ge K\) everywhere. The integral bound of Section~\ref{sec:localization} proves the matching upper bound on probability. We obtain the exact formula
+\[
+        \boxed{\quad p_{\rm SEP}(\Theta_{c(m(z))})=\frac{1}{4(1-z\kappa(z))} .\quad} \tag{7}
+\]
+The Taylor coefficients above give \(K_m=\alpha^2/(16(B_0+S_0))\) in the variable \(m\). Conversion by \(dc/dm=4m/(1+m^2)^2\) gives the stated overlap coefficient.
+
+\subsection{The successful weights are forced}
+
+Equality in the test requires support on the three stated classes up to null sets. Multiply the success measure of Section~\ref{sec:localization} by \(K\) to normalize it to total mass one. Let \(s\) be its mass on the conjugate pair and \(d\) the difference of the two masses. The positive residual annihilates \(L\) by equality of the scalar test. Subtracting the constructed equation yields
+\[
+ (s-z)(Q_A-Q_F(\tau\beta))L+
+        d\,(Q(A_+)-Q(A_-))L/2=0,
+\]
+where \(A_\pm\) now refer to the moving contacts. The first matrix is real and the second purely imaginary.
+
+Both are nonzero already at \(z=0\). After applying \(J_*^t\), the first is the negative of the flat derivative combination with coefficients \(\beta(0)\) on the two rays by \(M_*Y=0\), hence nonzero by independence. The second is nonzero by the imaginary Gram test in \texttt{onset.py}. Thus \(s=z\) and \(d=0\) nearby. The fractions of success are exactly \(1-z,z/2,z/2\), with no symmetrization required of the actual protocol. This determines the normalized filters, shears and class weights. It leaves open choices of free scalar parameters, output frames and separable decompositions of the failures.
+
+For a fixed \(m\) in this neighborhood the bound also holds in the limit of vanishing conditional error for complete separable instruments. Normalize product maps individually to unit Frobenius norm at each laboratory and pass to a weak subsequence of the finite-mass measures with their flags. The limiting successful outputs lie in the pure target line almost everywhere. Zero amplitudes may be reclassified as failures. Completeness and positivity pass to the limit. This gives a complete separable instrument of the limiting probability, as in Section~\ref{sec:center}.

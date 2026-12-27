@@ -50,15 +50,37 @@ def main():
     env = dict(os.environ, PYTHONUTF8="1", OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
     py = [sys.executable, "-s", "-B"]
     counts = {".py": 0, ".cpp": 0}
-    # The two long proofs have Python drivers and C++ kernels. The other
-    # submodules under loc/ and sep/ are imported by the listed entry points.
+    # These certificates have shared imports, data files or compiled kernels.
+    # Invoke each driver once, in its own source directory.
     plateau = PAPERS / "bell-plateau"
     graphs = PAPERS / "unitary-graphs"
     ordered = [plateau / file for file in (
         "loc/robust.py", "sep/upper.py", "sep/continuous.py", "sep/table.py",
         "threshold/strict.py", "threshold/fixed.py", "threshold/unrestricted.py",
         "loc/verify.cpp")]
-    paths = [p for p in PAPERS.rglob("*") if plateau not in p.parents]
+    bundles = {
+        plateau / "ranges": "check.py",
+        PAPERS / "bell-neighbors": "check.py",
+        PAPERS / "bell-onsets" / "certificates": "verify.py",
+        PAPERS / "bell-ranks" / "crossing": "check.py",
+    }
+    paths = [p for p in PAPERS.rglob("*")
+             if plateau not in p.parents and not any(d in p.parents for d in bundles)]
+    for directory, name in bundles.items():
+        if a.paper and directory.relative_to(PAPERS).parts[0] not in a.paper:
+            continue
+        kernels = len(list(directory.rglob("*.cpp")))
+        if not (a.all or (a.cpp if kernels else a.python)):
+            continue
+        cc = []
+        if kernels:
+            cc = (["--zig", "--cxx", env["ZIG"]] if env.get("ZIG")
+                  else ["--cxx", env.get("CXX", "clang++")])
+        print("Checking", (directory / name).relative_to(ROOT), flush=True)
+        run(py + [name] + cc, directory, env)
+        counts[".py"] += 1
+        counts[".cpp"] += kernels
+
     for path in sorted(paths) + ordered:
         if a.paper and path.relative_to(PAPERS).parts[0] not in a.paper:
             continue

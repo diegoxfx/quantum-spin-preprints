@@ -1,0 +1,43 @@
+\section{Certificates for the fourth filter}\label{sec:verification}
+Run \texttt{python fixed.py} and
+\texttt{python unrestricted.py} in the \texttt{threshold} directory of \cite{base} with assertions
+enabled, using Python 3.10 or later with SymPy, NumPy and
+\texttt{python-flint}. No solver or floating point feasibility
+judgment enters the certificates. The integer Bernstein
+checks use the following formula. For $[l/d,r/d]$ the control
+of index $i$ of a monomial $u^k$ at degree $n$, scaled by $n!d^n$,
+is
+\[
+    i!(n-i)!\,d^{n-k}\sum_j
+            \binom kj\binom{n-k}{i-j}l^{k-j}r^j ,
+\]
+by substituting $u=(l(1-x)+rx)/d$ and elevating the degree.
+Strict signs of all controls imply strict signs throughout.
+
+In \texttt{all.txt} the header $l,r,d,q,\eta_0$ gives the closed
+interval $[l/d,r/d]$, degree $q$ and margin $\eta_0/10^{13}$.
+The next $q+1$ rows are coefficients in ascending powers of
+$(2dm-l-r)/(r-l)$, scaled by $10^{13}$. The first 52 columns
+are the parameters of Section~\ref{sec:free} and the remaining
+314 give the lower triangles in row order for the eight matrices,
+in order $d'=2,1$ and within each $r'=0,1,2,3$. For the column
+order in $B_{d',r'}$ enumerate nondecreasing tuples of length
+$d'$ from $0,1,2,3$ in lexicographic order. The counts of
+$1,2,3$ are $a,j,k$ respectively. Within each tuple take $l$
+in increasing order and keep the specified terms. The eight
+sizes are $13,11,11,10,4,4,4,3$.
+
+The unrestricted verifier clears denominators with
+$10^{13}(r-l)^q$ using $sF(x)=F(sx)+(s-1)F(0)$ for affine maps.
+The controls of the eight Gram matrices after subtracting
+$\eta I$ are checked at degree $q$ in the scaled variable.
+For the order-15 minor of $\mathcal H$ use degree 24 in $m$,
+and for the residual polynomial its actual degree in $m$.
+Every positive-definiteness check uses integer elimination
+with positive pivots and exact divisions. For the residual,
+the largest absolute coefficient sum among the controls bounds
+$\epsilon$ by convexity. Evaluate the lower bound for
+$32D_*\eta n^4$ at the left endpoint. The nine contiguous intervals
+cover $[1,2]$, using 225 matrix controls of order 15 and 448
+for the eight Gram matrices. The largest certified ratio
+$16\epsilon/(32D_*\eta n^4)$ is below $74125/10^6$.

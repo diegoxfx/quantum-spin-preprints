@@ -1,0 +1,207 @@
+\subsection{Reduction to three consecutive sites}\label{sec:flat-chain}
+
+Use row and column indices $0,1$ and the matrix units $E_{ij}$.
+Put
+\[
+ B_0(t)=\diag(1,t),\qquad B_1(t)=\sqrt{1-t^2}\,E_{11}.
+\]
+For this calculation use $a,b,c$ as three parameters in $[0,1]$.
+For two unitary matrices $U,V$ set
+\[
+ \begin{aligned}
+ Y_{\alpha\beta'\gamma}
+     &= B_\alpha(a)U B_{\beta'}(b)V B_\gamma(c),\qquad r=abc,\\
+ \beta&=(1-a^2)(1-b^2)(1-c^2)|U_{11}V_{11}|^2 .
+ \end{aligned}
+\]
+Let $\mathcal I$ consist of the six binary words other than $000$
+and $111$. The estimate we need for any complex matrix $Z$ of order
+two is
+\begin{equation}\label{eq:flat-chain}
+ \sum_{\nu\in\mathcal I}|\Tr(ZY_\nu)|^2
+       +2r|\det Z|+\beta\|Z\|_{\rm op}^2\le\|Z\|_F^2 .
+\end{equation}
+
+To see the reduction, the three coefficient matrices of $T_i$ are
+$B_0(t_i),B_1(t_i)$ and $B_2(t_i)$, where the last one equals
+$\eta_iE_{01}$ at $A,C$ and $\eta_iE_{10}$ at $D,B$. Each coefficient
+of $f_0$ is the trace of the corresponding product with intervening
+$R_i$. Let $P_0$ sum squared coefficient moduli over words without
+a $2$, excluding $0000$. Let $P_{1,i}$ sum over words with a single
+$2$ at $i$, and $P_{3,i}$ over words with a $2$ everywhere except
+$i$. Let $P_4$ be the squared modulus for $2222$. Terms with two
+occurrences of $2$ drop out of $f$. Thus
+\begin{equation}\label{eq:flat-average}
+ \|f\|^2-|u|^2=\tfrac14\sum_i(P_0+P_{1,i}+P_{3,i}+P_4).
+\end{equation}
+
+Fix $i$ with three cyclic successors $j,k,l$. Use
+\[
+ a=t_j,\quad b=t_k,\quad c=t_l,\quad U=R_j,\quad V=R_k,\qquad
+ Z=R_l B_0(t_i) R_i .
+\]
+Then
+\begin{equation}\label{eq:flat-slice}
+ P_0+P_{1,i}+P_{3,i}+P_4=
+  1-t_i^2+\beta+\sum_{\nu\in\mathcal I}|\Tr(ZY_\nu)|^2 .
+\end{equation}
+Indeed the contribution to $P_0$ with letter $1$ at $i$, plus
+$P_{1,i}$, is $1-t_i^2$. With $W_\nu=R_iY_\nu R_l$, we sum
+$(1-t_i^2)(|(W_\nu)_{11}|^2+|(W_\nu)_{10}|^2)$ or its column
+version over all eight words. Both
+$\sum W_\nu W_\nu^\dagger$ and $\sum W_\nu^\dagger W_\nu$ equal
+$I$ since each binary pair $B_0,B_1$ is unital and trace preserving.
+The rest of $P_0$ consists of the intermediate sum on the right
+of \eqref{eq:flat-slice} and $\beta|Z_{11}|^2$.
+
+For $P_{3,i}+P_4$ all three other sites have letter $2$, with
+alternating orientations. Their product with $U,V$ is, up to phase,
+$\sqrt\beta E_{10}$ or $\sqrt\beta E_{01}$, since
+$|U_{00}|=|U_{11}|$ and similarly for $V$. For $i=A,C$ the three
+choices at $i$ therefore contribute
+\[
+ \beta\left(|Z_{01}|^2+(1-t_i^2)
+    (|(R_l)_{01}|^2+|(R_l)_{00}|^2)|(R_i)_{11}|^2\right)
+       =\beta(1-|Z_{11}|^2).
+\]
+The other orientation interchanges rows and columns. This proves
+\eqref{eq:flat-slice}. The two singular values of $Z$ are $1,t_i$,
+so \eqref{eq:flat-chain} bounds the slice by
+$1-t_i^2+\beta+1+t_i^2-2rt_i-\beta=2-2p$.
+Averaging proves \eqref{eq:flat-variance}.
+
+\subsection{An order-eight Hermitian matrix}
+
+When $r=1$ the intermediate words vanish and \eqref{eq:flat-chain}
+follows from $\|Z\|_F^2\ge2|\det Z|$. For $r<1$ we prove
+\begin{equation}\label{eq:flat-strong}
+ \sum_{\nu\in\mathcal I}|\Tr(ZY_\nu)|^2
+ \le\left(1-\frac{\beta}{1-r^2}\right)
+             \left(\|Z\|_F^2-2r|\det Z|\right).
+\end{equation}
+For singular values $\sigma_1\ge\sigma_2$ of $Z$,
+\[
+ \|Z\|_F^2-2r|\det Z|-(1-r^2)\|Z\|_{\rm op}^2
+                       =(\sigma_2-r\sigma_1)^2 ,
+\]
+so \eqref{eq:flat-strong} implies \eqref{eq:flat-chain}.
+
+A unitary of order two is a real rotation between two diagonal phase
+matrices. Absorb the outer phases into $Z$ and commute the inner
+ones through the diagonal letters. Up to a common phase the remaining
+diagonal matrix is $\diag(1,z)$, $|z|=1$. We may therefore take
+\[
+ U=\frac1{\sqrt{1+u^2}}\begin{pmatrix}1&uz\\-u&z\end{pmatrix},
+ \qquad V=\frac1{\sqrt{1+v^2}}\begin{pmatrix}1&v\\-v&1\end{pmatrix},
+ \qquad u,v\ge0,
+\]
+using $u,v$ locally for the tangents and taking infinite tangents
+by continuity. Write
+\[
+ A=1-a^2,\qquad B=1-b^2,\qquad C=1-c^2,\qquad
+ E=(1+u^2)(1+v^2).
+\]
+Stack rows of $\sqrt E\,Y_\nu$ into the column $y_\nu$.
+A factor $z$ may be dropped when the middle letter is $1$.
+The resulting columns, written as transposes for display, are
+\[
+ \begin{array}{ccl}
+ \nu&&y_\nu^\top\ \text{up to phase}\\ \hline
+ 010&&\sqrt B\,(-uv,cu,-av,ac)\\
+ 100&&\sqrt A\,(0,0,-u-bzv,c(-uv+bz))\\
+ 110&&\sqrt{AB}\,(0,0,-v,c)\\
+ 001&&\sqrt C\,(0,v+bzu,0,a(-uv+bz))\\
+ 011&&\sqrt{BC}\,(0,u,0,a)\\
+ 101&&\sqrt{AC}\,(0,0,0,-uv+bz).
+ \end{array}
+\]
+Put
+\[
+ F=\sum_{\nu\in\mathcal I}y_\nu y_\nu^\dagger,\qquad
+ S_*=E(1-r^2)-ABC,\qquad
+ J=\begin{pmatrix}
+ 0&0&0&1\\0&0&-1&0\\0&-1&0&0\\1&0&0&0
+ \end{pmatrix}.
+\]
+The matrix inequality to be verified is
+\begin{equation}\label{eq:flat-matrix}
+ \mathcal K=
+ \begin{pmatrix}
+ S_* I-(1-r^2)F&-r S_*J\\
+ -r S_*J&S_* I-(1-r^2)\bar F
+ \end{pmatrix}\succeq0 .
+\end{equation}
+Let $w$ be the row stacking of $\bar Z^\top$. Then
+$w^\top Jw=2\overline{\det Z}$ and
+$|w^\dagger y_\nu|^2=E|\Tr(ZY_\nu)|^2$. Apply
+\eqref{eq:flat-matrix} to $(w,\bar w)$ and divide by
+$2E(1-r^2)$. As $\beta=ABC/E$ this gives
+\eqref{eq:flat-strong} with $\Real\det Z$ in place of $|\det Z|$.
+A phase of $Z$ gives the modulus.
+
+\subsection{Integer certificate for the chain}\label{sec:flat-integer}
+
+The two scripts \texttt{flat\_determinant.py} and
+\texttt{flat\_identities.py} use Python~3.10 or later, the first
+with \texttt{python-flint} and the second with SymPy. They take no
+arguments and require enabled assertions. The second checks the
+six displayed columns against the matrix products, the scalar
+identity for unequal matching amplitudes, and the path and
+filter identities used below.
+
+First suppose $0<a,b,c<1$ and $u,v>0$. Set $z=\exp(i\theta)$,
+using $\bar z=1/z$. The matrix $z\mathcal K$ is polynomial in
+$a,b,c,u,v,z$. The determinant script computes
+\[
+              D=\det(z\mathcal K)/(1-r^2)^4
+\]
+by a Laplace expansion over all column subsets for the initial
+rows, checking exact divisibility. There are $170879$ terms, with
+degrees $(16,20,16,16,16,14)$ in the stated order. The coefficients
+of $z^{8+j}$ and $z^{8-j}$ agree. Thus $z^{-8}D$ is recovered
+from the central and higher coefficients, multiplying the latter
+by $2\cos(j\theta)$ for $1\le j\le6$.
+
+Split by $\delta=\operatorname{sign}(\cos\theta)$, leaving zero
+cosine to continuity. Introduce $w\ge0$ and $x>0$ by
+\[
+ \cos\theta=\frac{\delta}{1+w},\qquad
+ x=\begin{cases}uv/b&\delta=1,\\u/(bv)&\delta=-1.\end{cases}
+\]
+In the positive sector multiply by $v^{16}$. In the negative sector
+no such factor is needed. Substituting $u=bxv^{-\delta}$ leaves only
+nonnegative even exponents of $a,b,c,v$. Put
+\[
+ a^2=(1+L)^{-1},\qquad b^2=(1+M)^{-1},\qquad
+ c^2=(1+N)^{-1},\qquad v^2=V_0 .
+\]
+Clear denominators by multiplying by
+$(1+L)^8(1+M)^{16}(1+N)^8(1+w)^6$.
+The angular recurrence is
+\[
+ T_0=1,\quad T_1=\delta,\quad
+ T_{j+1}=2\delta T_j-(1+w)^2T_{j-1},\qquad
+ T_j=(1+w)^j\cos(j\theta).
+\]
+Finally cover $x>0$ by $x=1/(1+y)$, clearing by $(1+y)^{16}$,
+and $x=1+y$, with $y\ge0$. All four resulting polynomials in
+$L,M,N,V_0,w,y$ have nonnegative coefficients. The numbers of
+nonzero terms are
+\[
+ \begin{array}{crr}
+ \toprule
+ \delta &x=1/(1+y)&x=1+y\\ \midrule
+ +1&1\,194\,270&961\,725\\
+ -1&1\,221\,694&979\,768\\ \bottomrule
+ \end{array}
+\]
+None vanishes identically upon setting $y=w=0$. Since $L,M,N,V_0$
+are positive, this proves strict positivity of $\det\mathcal K$
+throughout both sectors, including $x=1$ and $z=\delta$.
+Each sector connects by a continuous path to
+$a=b=c=u=1/2$, $v=1$, $z=\delta$. At both points the script checks
+positivity of all eight leading principal minors of $2^{14}\mathcal K$
+and agreement of the determinant with the Laplace computation.
+The inertia is constant on each sector, giving positive definiteness.
+Continuity yields \eqref{eq:flat-matrix} at all remaining parameter
+values and completes the non-strict bound.

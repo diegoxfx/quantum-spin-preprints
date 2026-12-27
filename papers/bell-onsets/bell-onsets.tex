@@ -1,0 +1,106 @@
+\input{header}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\sLO}{p_{\mathrm{LOCC}}}
+\newcommand{\sSE}{p_{\mathrm{SEP}}}
+\newcommand{\zlim}{p_{\mathrm{lim}}}
+\newcommand{\ii}{\iota}
+\newcommand{\jj}{\jmath}
+\newcommand{\ima}{\mathrm i}
+\newcommand{\AAc}{A_0}
+\newcommand{\CCc}{C_0}
+\newcommand{\Kt}{\mathcal K}
+\newcommand{\prc}{\mathcal V}
+\newcommand{\Dt}{D_*}
+\newcommand{\Bt}{B_*}
+\newcommand{\Bs}{B_*'}
+\newcommand{\St}{\mathcal S}
+\newcommand{\Th}{\ket{\Theta_c}}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\Fro}{\mathrm F}
+\newcommand{\mq}{\mu}
+\newcommand{\qa}{q_{\scriptscriptstyle\circ}}
+\newcommand{\Ra}{R_{\scriptscriptstyle\circ}}
+\newcommand{\sco}{\mathcal J}
+\newcommand{\sflat}{p_{\mathrm{flat}}}
+\newcommand{\cen}{\mathrm{cen}}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\CB}{\mathcal B}
+\newcommand{\CE}{\mathcal E}
+\newcommand{\Zp}{Z}
+\input{front}
+\section{Input, conventions and results}
+Each of four laboratories $A,B,C,D$ holds one part of a known pure
+state. They want a Bell pair between $A$ and $C$ and a second one
+between $B$ and $D$, simultaneously and on a publicly announced
+success. A failure can leave an arbitrary state. We use one copy,
+allow private ancillas, and supply no additional shared entanglement.
+Local unitaries can change Bell frames. We use
+$\Ph=(\ket{00}+\ket{11})/\sqrt2$ and the singlet, whose coefficient
+matrix is $\epsilon/\sqrt2$ with
+$\epsilon=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+
+For $0\le c\le1$, define $s=\sqrt{1-c^2}$, $k=\sqrt{(1+c)/2}$ and
+$\ell=\sqrt{(1-c)/2}$, so $2k\ell=s$. Use real orthonormal frames
+\[
+ h=(k,\ell)^t,\quad f=(\ell,-k)^t,\qquad
+ z=(k,-\ell)^t,\quad g=(-\ell,-k)^t.
+\]
+Then $z=ch+sf$ and $g=-sh+cf$. With $E:\C^2\hookrightarrow\C^3$
+the inclusion in the first two coordinates, set
+\[
+ M=\begin{pmatrix}0\\ f^t\\ h^t\end{pmatrix},
+ \quad Y=\begin{pmatrix}0\\ g^t\\ z^t\end{pmatrix},
+ \quad R_0=E[I,0],\qquad S_0=E[0,I].
+\]
+Equivalently the three rows of $M$ are $0,f^t,h^t$, and those of
+$Y$ are $0,g^t,z^t$. Our state, specified by its amplitudes, is
+\begin{equation}\label{eq:state}
+ \la a b d' e'\mid\Theta_c\ra
+ =\frac{M_{ab}(S_0)_{d'e'}-(R_0)_{ae'}Y_{d'b}}{\sqrt8},
+ \qquad (A,B,C,D)\simeq(3,2,3,4).
+\end{equation}
+The two terms occupy disjoint halves of $D$ and have equal norm.
+The one-site densities on $A,C$ are $\diag(1,2,1)/4$, that on $B$
+is $I/2$, and on $D$ the diagonal is $1/4$ with off-diagonal
+entries $-c/8$ only at $(2,4),(4,2)$, in one-based indexing.
+In particular all local ranks are full.
+
+\input{results}
+\input{leaves}
+\input{center}
+\input{strict}
+\input{fixed}
+\input{free}
+\input{end}
+\input{verification}
+\input{contact}
+\input{dual}
+\input{loci}
+\input{initial}
+\input{interpolation}
+\input{localization}
+\input{properness}
+\input{moments}
+\input{analytic}
+\input{kernel}
+\input{complex}
+\input{four}
+\input{mixed}
+\input{movement}
+\input{restricted}
+\input{outer}
+\input{realization}
+\input{gain}
+\input{real}
+\input{resources}
+\input{channels}
+\begin{thebibliography}{9}
+\bibitem{base} D.~Cifuentes and ChatGPT, \emph{A local plateau and the role of a fourth filter in Bell conversion},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-26-r2/papers/bell-plateau}{Preprint v1.0, 26 December 2026}, especially the sections on the normalized success maps,
+the supporting-functional criterion and the fourth filter.
+\bibitem{plateau} D.~Cifuentes and ChatGPT, \emph{A local plateau and the role of a fourth filter in Bell conversion},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-27/papers/bell-plateau}{Preprint v2.0, 27 December 2026}, sections on the local upper bounds for the prepared input.
+\end{thebibliography}
+\end{document}

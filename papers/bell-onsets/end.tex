@@ -1,0 +1,29 @@
+\section{The coincident endpoint}\label{sec:end}
+Here and throughout this section all directions are unit vectors.
+Call half the expectation of a normalized success effect in a
+trace-one test state its cost. A cost at least one on all
+successes bounds the probability by $1/4$.
+At $c=1$, $h=z=(1,0)^t$, $f=g=(0,-1)^t$. The proof of
+Lemma~\ref{lem:leaf} still applies. Write $\nu=\Tr G/2$.
+
+Take independent uniform mixtures over indices 1 and 2 of $A,C$,
+the vector $(\ket1+\ket3)/\sqrt2$ at $D$, and $h$ at $B$.
+The cost is
+\[
+       \nu^2\|Hh\|^2\|H(f+(b+e)h/2)\|^2\ge\nu^2\ge1
+\]
+by the determinant of the two columns inside the norms.
+This proves the endpoint value and forces $G=I$ almost surely
+on nonzero successes at the optimum.
+Next use $(\ket{0,2,0}+\ket{2,0,2})/\sqrt2$ at $A,C,D$ and $f$
+at $B$. With $G=I$ the cost equals
+\[
+       (1+(|b|^2+|e|^2)/4)\|Hf\|^2\|Hh\|^2\ge1 .
+\]
+The free moduli have cancelled. Thus $b=e=0$ and $N$ is diagonal.
+Finally mix the first test with $B$ changed to $f$ and the second
+with $B$ changed to $h$, giving equal weight to each. The cost
+is $(\|Hh\|^4+\|Hf\|^4)/2\ge1$, with equality only for $N=I$.
+These implications can be applied successively because in an
+optimal instrument the integral of cost against the removed
+success weights is at most $1/2$, and these weights sum to $1/2$.

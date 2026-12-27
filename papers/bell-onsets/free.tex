@@ -1,0 +1,161 @@
+\section{An unrestricted test on a full interval}\label{sec:free}
+Now $1\le m\le2$, and $N$ is free. We construct a test
+$M(N)=(\Tr N/2)M(I)$. In contrast with Section~\ref{sec:fixed}
+write $U=L_0/\sqrt\gamma$ after removing a left unitary.
+This time it is the positive square root of $G$ that is
+parametrized, so all $G$ are still covered. Set
+$D_*=512m^6$ and order the rays in \eqref{eq:rays} by
+$(\sigma,\alpha)=(+,e_0),(+,e_1),(-,e_0),(-,e_1)$.
+Use $\mathsf V$ for their matrix of four columns $V$.
+Our test uses a real matrix $Y_*\succ0$ of order four with
+\[
+ Y_*=Y_+\oplus Y_-,\qquad
+ M(I)=\frac{\mathsf VY_*\mathsf V^t}{D_* n^2},
+ \qquad \Tr_{AC} M(I)=I/2 .
+\]
+
+\subsection{Transforming the two rows}
+Put $b=z_1+z_2+\ima(z_3+z_4)$ and $e=-z_1+z_2+\ima(-z_3+z_4)$
+in real variables. In each ray form the column
+\[
+         (L_0\otimes L_0\otimes I)(2z_0V+b\CB+e\CE).
+\]
+The physical case is $z_0=1$. Rearrange the four columns into
+two rows indexed by $D$, with columns indexed by $(AC,\text{ray})$.
+Inside each $AC$ vector replace $(a,b',c',d)$ with
+$(2a,b'+c',b'-c',2d)$ and give the four new coordinates the
+weights $\lambda=(1,2,2,1)$. Thus the squared norm with weights
+is four times the original squared norm. Place the pairs $(j,v)$
+of coordinate and ray in lexicographic order within each of two
+parities, zero before one, using
+$\pi(j,v)={\bf1}_{j\ne1}\mathbin{\mathrm{xor}}\lfloor v/2\rfloor$.
+Call the resulting matrix $X$. Applying the same rearrangement
+to $\mathsf V$ instead gives
+\begin{align*}
+ R&=\begin{pmatrix}r^t&0\\0&s_0^t\end{pmatrix},\\
+ r&=(4m,0,-2,2m,-2,-2m,0,-4)^t,\\
+ s_0&=(-4m^2,0,2m,-2m^2,2m,2m^2,0,4m)^t.
+\end{align*}
+Let $\Lambda=A_0\oplus A_1$ be the weights $\lambda_jY_*$
+in the same order. Then $R\Lambda R^t=2D_*n^2 I$ is the
+normalization above. Set $K=X\Lambda X^\dagger$.
+At $z_0=1$ our objective in Proposition~\ref{prop:criterion} is
+\[
+ \frac{\Tr N}{2}\,\frac{\Tr(NK)}{16D_* n^2\gamma^2}
+       \ \ge\ \frac{\Tr K/2+\sqrt{\det K}}{16D_* n^2\gamma^2}.
+\]
+In a basis diagonalizing $K$, the product of the diagonal
+entries of $N$ is at least one. Expanding the two traces and
+using the arithmetic-geometric mean inequality proves the bound.
+
+\paragraph{Replacing the square root.}
+We specify a real matrix $T$ of order eight such that
+\[
+ \mathcal H=\begin{pmatrix}A_0&T\\T^t&A_1\end{pmatrix}\succeq0,
+ \qquad Ts_0=A_0 r,\qquad T^t r=A_1s_0 .
+\]
+Then $J_*=\left(\begin{smallmatrix}0&T\\-T^t&0\end{smallmatrix}\right)$
+satisfies $\|\Lambda^{-1/2}J_*\Lambda^{-1/2}\|_{\rm op}\le1$
+by the Schur complement. For the two complex rows of $X$,
+\[
+         \Rea(X_0 J_* X_1^t)\le\sqrt{\det K}.
+\]
+Indeed incorporate $\Lambda^{1/2}$ in the rows and subtract
+the Hermitian projection of the second onto the first, leaving
+the alternating pairing unchanged. Cauchy--Schwarz gives the
+result, including a zero row by continuity. It suffices to show
+\begin{equation}\label{eq:pol}
+ \mathcal P=n^2\left(\Tr K+2\Rea(X_0 J_*X_1^t)
+                      -32D_*n^2\gamma^2 z_0^2\right)\ge0.
+\end{equation}
+
+\subsection{The 52 parameters of the test}
+The first three parameters $a',b',d'$ define
+\[
+ Y_+=D_*\begin{pmatrix}a'&u\\u&v\end{pmatrix},\qquad
+ Y_-=D_*\begin{pmatrix}w&b'\\b'&d'\end{pmatrix}
+\]
+by
+\begin{align*}
+ -32m^3u={}&8a'm^6+32a'm^4-8a'm^2-32b'm^3+8d'm^4-32d'm^2-8d'\\
+            &\quad +m^6+m^4-m^2-1,\\
+ 16m^2v={}&8a'm^4-8a'm^2-8d'm^2-8d'+m^4+2m^2+1,\\
+ -16m^2w={}&8a'm^4+8a'm^2+8d'm^2-8d'-m^4-2m^2-1.
+\end{align*}
+The remaining 49 parameters times $D_*$ are the entries of $T$
+with both indices from 1 to 7, in row order. The equations for
+$Ts_0,T^tr$ recover row and column zero. Their pivots are nonzero,
+and normalization makes the two prescriptions for $T_{00}$
+consistent. The verifier checks these identities exactly.
+The vector $(r,-s_0)^t$ in block notation is a null vector of
+$\mathcal H$ with nonzero coordinate 8. Deleting that coordinate
+gives a positive definite matrix as certified below. This proves
+positivity with the specified one-dimensional kernel and also
+positive definiteness of both diagonal blocks and of $Y_*$.
+
+\subsection{Zeros on the boundary and a sum of squares}
+Write $q=(t,x,y)$ and $p_\pm=(-c,\pm s,0)$. The coefficients of
+$b$ and $e$ in $X$ vanish at $p_+$ and $p_-$, respectively, since
+$L_0 z=0$ at the first point and $L_0 h=0$ at the second.
+Here $z$ without a subscript is the two-component direction.
+The error estimate will use
+\[
+ Q_0=z_0^2\|q\|^2+\tfrac12|b|^2\|q-p_+\|^2
+                         +\tfrac12|e|^2\|q-p_-\|^2.
+\]
+For $d'=2,1$ and $r'=0,1,2,3$, form a column $B_{d',r'}$
+from the monomials
+\[
+ n^2 t^a x^j y^k z_l,\quad 1\le a+j+k\le d',\quad
+ ((j\bmod2)+2(k\bmod2))\mathbin{\mathrm{xor}}\pi_l=r',
+ \qquad \pi=(0,0,1,3,2).
+\]
+When $l>0$ and $k=0$, subtract
+$n^2(-c)^a s^j z_{\tau_{r'}}$, where $\tau=(1,2,4,3)$.
+These expressions are polynomial in $m$. By substitution the
+sum of the squares for $d'=1$ across the four classes is $n^4 Q_0$.
+In the variables $\xi=(z_0,\Rea b,\operatorname{Im} b,
+\Rea e,\operatorname{Im} e)$ each coefficient vanishes at its
+respective center $p_i=0,p_+,p_+,p_-,p_-$. The change of sign of
+$x$ at $p_-$ is accounted for by the pivot index $\tau_{r'}$.
+
+The certificate supplies eight matrices $G_{d',r'}\succ\eta I$
+with $\eta>0$ on each interval. Thus
+\[
+ \mathcal G=\sum_{r'} B_{2,r'}^tG_{2,r'}B_{2,r'}
+       +\gamma\sum_{r'}B_{1,r'}^tG_{1,r'}B_{1,r'}
+                \ge\eta n^4 Q_0.
+\]
+Let $\epsilon$ be the sum of absolute coefficients of
+$\mathcal P-32D_*\mathcal G$ in $q,z_0,\ldots,z_4$ at fixed $m$.
+Passing to $\xi$ cannot increase this sum, as each row of the
+inverse change has absolute row sum one. Express the difference
+as $\sum_{i\le j}\xi_i\xi_j f_{ij}(q)$ and denote the absolute
+coefficient sums of the $f_{ij}$ by $\epsilon_{ij}$.
+
+Each $f_{ij}$ vanishes at both indicated centers. If they coincide,
+its gradient there also vanishes. For the Gram terms these
+properties follow from their factors. For \eqref{eq:pol} use
+the zeros in $X$ and the exact vanishing of the value and first
+derivatives of $\mathcal P$ in $q,z_1,\ldots,z_4$ at the origin,
+with $z_0$ free, checked by the script.
+Derivatives and Hessians on the unit ball have norm at most
+$4\epsilon_{ij}$ and $12\epsilon_{ij}$ since the degree in $q$
+is at most four. Write $d_i=\|q-p_i\|$. For equal centers Taylor's
+bound is $6\epsilon_{ij}d_i^2$. For distinct centers the separation
+is at least one, so $4\epsilon_{ij}\min(d_i,d_j)\le
+8\epsilon_{ij}d_i d_j$ bounds $|f_{ij}|$. As
+$|\xi_i\xi_j|d_i d_j\le2Q_0$, this gives
+\[
+   |\mathcal P-32D_*\mathcal G|\le16\epsilon Q_0.
+\]
+The exact checks give $16\epsilon<.074125\cdot32D_*\eta n^4$.
+This proves \eqref{eq:pol} with strict inequality unless $Q_0=0$.
+For $z_0=1$ and $\gamma>0$ equality requires $q=0$ and $b=e=0$.
+There $K=8D_*n^2 I$, so the objective is $(\Tr N/2)^2$,
+equal to one only at $N=I$. Hence $G=N=I$ and both shears
+vanish on almost every nonzero success of an exact optimum.
+The test proves a sharp upper bound of $1/4$ for $0\le c\le3/5$. In fact the strict
+margins persist slightly beyond $m=2$ by extending the final
+polynomial data. The vanishing conditions are polynomial
+identities and $2s>1$ still holds nearby.

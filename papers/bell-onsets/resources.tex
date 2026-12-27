@@ -1,0 +1,134 @@
+\section{Which laboratories must share a phase reference?}\label{sec:resources}
+One copy of the real state \(\Theta_c\), exact conversion into the prescribed two Bell pairs, and fixed local bases as in \cite{base}. This result concerns the conversion of this input alone. Simulating a specified channel on other inputs is unnecessary.
+
+\subsection{Operational statement}
+
+Allow real product Kraus matrices in a complete separable (SEP) instrument. The laboratories may start with a finite-dimensional shared program \(\sigma\), independent of the input, whose density matrix is real and \textbf{fully separable over the complex numbers}. One may discard the program, on both success and failure. Count a laboratory as participating if it receives a nontrivial quantum program register. Purity of the specified output permits product refinement and tracing out unused outputs. An ordinary real local apparatus, real local ancillary states and classical shared randomness are free. Any claim of an advantage below is about SEP. Even with an arbitrary such program, local operations with classical communication (LOCC) have optimum exactly \(1/4\) throughout \(0\le c\le1\), also for vanishing conditional error, by complex local preparation of the program, the real sign protocol and the following upper bounds. Section~\ref{sec:interpolation} includes \(0\le c\le2759/4441\). It bounds limiting success as well by compactness of the flagged separable Choi states and continuity of the joint bad-event probability. Then use the lower local interval \cite{plateau} up to \(4/5\), \cite{base} for \([4/5,15/17]\), the upper local interval \cite{plateau} from \(15/17\) to 1, and Section~\ref{sec:end} and compactness at 1.
+
+Use the three boundaries of Section~\ref{sec:interpolation}, Section~\ref{sec:mixed} and Section~\ref{sec:outer}, with the strict constructions there and in Section~\ref{sec:gain}. Write them as \(c_0<c_d<c_*\).
+
+\begin{center}\small\begin{tabular}{lp{.36\linewidth}}\toprule
+Range & Least participating set for a strict SEP gain over \(1/4\)\\
+\midrule
+\(0\le c\le c_0=0.6212610895037541\ldots\) & impossible\\
+\(c_0<c\le c_d=0.6214010920044750\ldots\) & \(A,B,C,D\)\\
+\(c_d<c\le c_*=\sqrt{(\sqrt{17}-1)/8}=0.6248105338438265\ldots\) & \(A,C,D\)\\
+\(c_*<c<1\) & none\\
+\(c=1\) & impossible\\
+\bottomrule\end{tabular}\end{center}
+
+In the middle two rows let \(L\) be the displayed set. \textbf{Every} participating set permitting a strict gain contains \(L\). A single rebit, a two-dimensional system with a fixed real structure, per laboratory in \(L\) suffices, even if the program must be restored unchanged and uncorrelated on both outcomes. In the three-site row the remaining laboratory \(B\) must still perform a nonunitary filter on some successes. The absence of a phase register does not imply absence of filtering.
+
+An entire class of networks can also be decided. Each edge independently supplies two rebits in a mixture of the two relative orientations defined below. The gain is possible, allowing consumption, exactly when all laboratories of \(L\) belong to a single connected component of the edges having \textbf{definite} relative orientation. Any finite number of independently noisy edges with both signs in their support cannot replace a missing connection for exact success. A quantitative qualification for approximate success is given below.
+
+\subsection{The common test and partial conjugation}
+
+The normalized success formula (Section~\ref{sec:leaves}) uses determinant-one positive matrices \(G,N\) and complex shears \(b,e\). In the first middle row, \textbf{all} instruments above the baseline must give positive weight to records on which
+\[
+ G\ne\bar G,\quad N\ne\bar N,\quad (b,e)\ne(\bar b,\bar e).
+ \tag{1}
+\]
+In the second middle row replace \(N\ne\bar N\) by \(N\ne I\). The statements hold on the same records. These are necessary conditions, not a sufficient test on one record.
+
+To prove the shear assertion, for any positive Hermitian two-by-two \(M\) of determinant one write
+\[
+ M=S^{1/2}(\lambda I+\mathrm i yJ)S^{1/2},\qquad
+ S=\Re M/\lambda,\quad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \quad\lambda=\sqrt{1+y^2}.
+\]
+Here \(\mathrm i yJ\) is its purely imaginary part, \(S\) is real positive of determinant one and the middle factor has conjugate equal to its inverse. Thus, by the scalar inequality \((v+v^{-1})/2\ge1\) on the spectrum of the tensor product of the middle factors,
+\[
+ \Re\left(\bigotimes_j M_j\right)\succeq \bigotimes_j S_j.
+ \tag{2}
+\]
+The tensor order is arbitrary. On a success with both shears real, the testing columns before the metrics are real. Apply (2) to \(N\otimes G\otimes G\otimes N\) and sum over a real rank-one decomposition of the positive label test. The cost is bounded below by the cost with both metrics replaced by their real \(S\). The same test as in Section~\ref{sec:mixed}, respectively Section~\ref{sec:outer}, therefore controls each record violating at least one of the conditions. Integration proves (1) and its second variant.
+
+Let a cut \(S\) split \(L\), i.e. \(S\cap L\) is nonempty and proper in \(L\). On a record satisfying (1) or its applicable variant conjugating the local Kraus matrices just in \(S\) gives a nonzero output that cannot equal the two Bell pairs even after new local output unitaries. The invertible \(L_A,L_C\) in Section~\ref{sec:channels}, the flattening and the alternating identity prove nonvanishing and force \(L_A=L_C=I\) for the required output, since \(c<1\). The Bell matrices would then be proportional to
+\[
+ U_A J U_C^t,\qquad H_B J H_D^t ,
+\]
+where subscripts apply conjugation selectively. The adjugate identity requires \(G_A=G_C\) and \(N_B=N_D\) using determinant normalization. Thus \(A,C\) must be on the same side. If \(D\) is on the other side, \(L_A=L_C=I\) requires both shears real, impossible. This finishes the three-site case. In the four-site case \(B\) must also agree with \(D\), since \(N\ne\bar N\). Thus the bad-event probability in Section~\ref{sec:channels} for the partially transposed flagged Choi state is strictly positive for every cut splitting \(L\).
+
+The two outer principal blocks are nonreal by real orthogonal changes of basis from \(G\). The effect at \(B\) is proportional to \(N\). If the effect at \(D\) were real, an output unitary could make all four columns real by factoring the real Gram matrix. The first and third columns \(H a h,H d_0 z\) are independent. Express the second and fourth columns from Section~\ref{sec:leaves} in this basis. In \(f=\alpha h+\beta z,\ g=-\beta h-\alpha z\) one has \(\beta=(m+1/m)/2\ne0\). The coefficients \(\beta/d_0,-\beta/a\) are real, forcing \(a,d_0\) and then \(b,e\) real, a contradiction.
+
+\subsection{Necessity with a consumable program}
+
+For an arbitrary real separable simulator use normalized maximally entangled inputs within each laboratory to define a map \(\mathcal T\) from the program to the flagged Choi state of the effective instrument. Trace out the used program. The Choi input is a product across laboratories and the simulator uses real products. Thus
+\[
+ J_\sigma=\mathcal T(\sigma),\qquad J_\sigma^{\Gamma_S}=\mathcal T(\sigma^{\Gamma_S}).
+ \tag{3}
+\]
+The transpose includes the output and input-reference factors grouped by laboratory. The resulting instrument on physical inputs is complex SEP by full complex separability of the program. Exact output on \(\Theta_c\) says precisely that the positive bad-event effect \(D_{\rm bad}\) from Section~\ref{sec:channels} has expectation zero on \(J_\sigma\). The Choi state is used only to evaluate this one-input event, without imposing a channel specification elsewhere.
+
+For any cut splitting \(L\), a strict gain requires
+\[
+ \boxed{\operatorname{supp}(\sigma^{\Gamma_S})
+                  \not\subseteq \operatorname{supp}(\sigma)} .
+ \tag{4}
+\]
+Indeed otherwise \(\sigma^{\Gamma_S}\preceq K\sigma\) for some finite \(K\), so (3) gives zero bad-event weight on the partial transpose, a contradiction. A missing participating laboratory in \(L\) violates (4) on its singleton cut. Even a full-rank program arbitrarily close to a useful reference cannot work for strictly exact success in these rows. Condition (4) alone is not asserted sufficient for general programs.
+
+With free classical randomness condition on any publicly known real choice of program or protocol. Every positive-weight component must still yield zero bad-event probability, and some component must pay above the baseline. A publicly announced orientation label is therefore different from the unlabelled noise mixture in the network statement.
+
+\subsection{Achievability, even with unchanged return}
+
+Put \(Y=-\mathrm i J\), \(y_\pm=(1,\pm\mathrm i)^t/\sqrt2\). For a fixed sign string \(s\) indexed by the participants use
+\[
+ \omega_{[s]}=(|s\rangle_Y\langle s|_Y+|-s\rangle_Y\langle-s|_Y)/2,
+ \qquad |s\rangle_Y=\bigotimes_{i\in L} y_{s_i}.
+\]
+These are the mixed relative orientations of \href{https://arxiv.org/pdf/1007.1479\#page=8}{Wootters, equations (17)--(22), pp. 8--9}. The shared reference for real simulations also appears in \href{https://arxiv.org/pdf/2502.20102\#page=5}{Weilenmann, Gisin and Sekatski, pp. 5--6 and 14--16}. Here the physical question is which subset of a specified conversion requires it.
+
+In the four-site row take any improving complex SEP instrument. In the three-site row use the diagonal success construction of Section~\ref{sec:four}. Choose \(H=\sqrt N\) real diagonal in Section~\ref{sec:leaves} at \(B,D\) by local output alignment. All failure effects may be dephased on \(B\), since the successful effects are already diagonal there and the full sum is the identity. Decompose failures into product effects with real factors at \(B\), with unused outputs replaced by fixed real states.
+
+Average with the globally conjugate instrument without exposing the choice. Use the controlled conjugate lift of Section~\ref{sec:channels} only at sites in \(L\). The other sites have real factors. Completeness follows on every sign sector by partially transposing the original identity. All lifted matrices are real. On \(\omega_{[s]}\) both occupied sectors give the same flagged channel, restoring the program without correlations, including on failures. This proves both sufficiency claims. In the other rows use the unrestricted upper bounds or the real construction.
+
+\subsection{Exact orientation networks}
+
+First consider one register per site, diagonal in the product \(Y\) basis and real. Opposite strings have equal probability. A strict gain is possible if and only if the restriction of the occupied strings to \(L\) lies in one class up to a common sign. For sufficiency ignore the other registers. For necessity condition mathematically on one occupied string. It gives a complex SEP instrument on the physical input and must have exact output or zero success. A strict average gain requires such a gain for some string. Any other occupied string is obtained by partially conjugating the program. The corresponding Choi state is the corresponding partial transpose by (3). If the restrictions differ up to global sign, the cut splits \(L\), so the second instrument would have positive bad-event weight. This is impossible.
+
+Now let the independent edge state on edge \(e\) be
+\[
+ p_e\omega_{[++]}+(1-p_e)\omega_{[+-]},\qquad 0\le p_e\le1.
+\]
+Each end is a separate local register. Consider the graph of edges with \(p_e=0\) or 1. If a cut separating its components splits \(L\), only noisy edges cross the cut. Those edge states have full support. Partial transposition preserves the states of edges entirely on either side. Hence (4) fails, even with any fixed finite number of independent copies.
+
+Conversely choose a tree of definite edges spanning \(L\), allowing paths through other sites. Real \(Z\) flips at the ends can first make the two signs of each edge equal. Each site measures the commuting products \(Y_iY_j\) of one chosen incident register with all its other incident registers. Their projectors are real and leave every product eigenstring unchanged. Broadcasting these parities determines all tree edge signs up to a common sign. Further real flips conditioned on the parities align the tree. One register per participating site now suffices for the preceding lift. Undo all flips and erase the internal parity records. Every original product eigenstring is restored and gives the same observed flagged channel. The whole edge program is therefore returned uncorrelated as well. This uses local communication only for reference alignment. The conversion instrument itself is SEP and cannot be implemented by LOCC with this advantage.
+
+\subsection{Exactness and noise}
+
+There is a uniform approximation statement for a fixed cut obstruction. Fix \(c\) in one of the middle rows, \(0<\Delta\le3/4\), and a cut \(S\) splitting \(L\). For flagged complex SEP instruments on the physical input define \(p\) as the total success probability and
+\[
+ b(J)=\operatorname{tr}(D_{\rm bad}J),\qquad
+ B_\Delta=\min_{p\ge1/4+\Delta}\{b(J)+b(J^{\Gamma_S})\}.
+\]
+This minimum uses all such instruments, allowing inexact successes and replacing unused failure outputs by fixed real flags. The normalized Choi set is compact, since separable states form the convex hull of a compact set of product states, and the trace and flag constraints are closed. The feasible set is nonempty since one can always flag success. Thus \(B_\Delta>0\), since a zero would contradict the partial conjugation result for an exact instrument.
+
+If \(\sigma^{\Gamma_S}\preceq K\sigma\), then \(b(J_\sigma^{\Gamma_S})\le K b(J_\sigma)\). The conditional infidelity \(\epsilon\) satisfies \(p\epsilon=72 b(J_\sigma)\) using the input dimension. Consequently
+\[
+ p\ge1/4+\Delta\quad\Longrightarrow\quad
+ \epsilon\ \ge\ \frac{72 B_\Delta}{(1+K)p}.
+\]
+For the obstructed network one can take \(K\) to be the product over crossing edges of \(\max(p_e/(1-p_e),(1-p_e)/p_e)\). The constant \(B_\Delta\) is defined variationally without an explicit numerical estimate. This is a fixed-gain statement. It does not exclude arbitrarily small gains with arbitrarily small error or purification with an increasing number of noisy copies.
+
+\subsection{Nonorthogonal local directions if consumption is allowed}
+
+The support obstruction distinguishes noise from a weak but definite orientation. Let \(x_i\) be complex unit vectors and let the resource be the real equal mixture of the product \(x=\bigotimes_{i\in L}x_i\) and its conjugate (in density-matrix notation). A strict gain is possible exactly when no \(x_i\) is real up to phase. If one is real up to phase, its singleton cut leaves the program unchanged. Otherwise adjust the phases in the description to write
+\[
+ x_i=\cos\theta_i\,a_i+\mathrm i\sin\theta_i\,b_i,\quad
+ 0<\theta_i\le\pi/4
+\]
+with \(a_i,b_i\) real orthonormal. The local real contraction sending \(a_i\) to \(\tan\theta_i|0\rangle\), \(b_i\) to \(|1\rangle\) and the complement to zero produces \(y_+\) or \(y_-\) with equal heralding probability
+\(2\sin^2\theta_i=1-|x_i^t x_i|\). This is the pure-to-imaginary conversion of \href{https://arxiv.org/pdf/2103.01805\#page=7}{Wu et al., Theorem 1, equation (72), p. 7}. Its single-site optimality is not needed here.
+
+Do this before touching the physical input. On joint success run an instrument with probability \(p_+>1/4\) using the aligned orientation. On any failure fall back to the real sign protocol. This attains
+\[
+ 1/4+(p_+-1/4)\prod_{i\in L}(1-|x_i^t x_i|)>1/4.
+\]
+There is no uniform positive required strength for this family if only a strict gain is requested. This construction consumes the resource.
+
+The edge criterion with consumption extends to independent mixtures of two relative orientations made with nonorthogonal directions \(x_i,\bar x_i\) at each end, allowing different directions on different incidences. Retain exactly the edges with a definite relative sign and both endpoint directions nonreal up to phase. A cut with none of these has only crossing edges with either a real end, giving transpose invariance, or support equal to the product of the two local conjugation-stable spans. In either case (4) fails. For sufficiency apply the local filters on a retained tree, with the same fallback. The success factor in the formula is then the product over the incidences of that tree.
+
+\subsection{Distinction from exact reusable channel simulation}
+
+The argument here imposes no requirement on the effective channel away from the given physical input. With the stronger simulation and uncorrelated return in Section~\ref{sec:channels}, every split of \(L\) must instead give orthogonal program supports by repeated Choi tests. With precisely one rebit on each site of \(L\) and trivial programs elsewhere, the same block argument there implies a single mixed sign sector on \(L\). This holds throughout both middle rows, for a simulated improving complex SEP instrument with the stated cut obstruction, and permits the PPT programs of that argument. The more permissive conversion-only theorem above assumes complex separability of the supplied program. No identifications between these hypotheses are needed.

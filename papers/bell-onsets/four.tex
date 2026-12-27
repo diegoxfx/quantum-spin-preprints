@@ -1,0 +1,52 @@
+\section{The stationary four-ray contact with diagonal label}\label{sec:four}
+This is the gain direction for one prepared copy of \(\Theta_c\) with arbitrary complex \(G,b,e\). Every successful effect can be required to have diagonal \(N\) in the given basis. Put \(m=\sqrt{(1+c)/(1-c)}\), \(0\le c<1\).
+
+\textbf{Claim.} A finite complete separable instrument with success strictly above \(1/4\) exists whenever
+\[
+  m>m_d=2.0694529268463561120967997625135996892221\ldots,
+  \]
+equivalently
+\[
+  c>c_d=0.621401092004475044302226847530\ldots .
+\]
+The failure can also be taken diagonal at \(B\). The converse up to the contact needs a separate global supporting test. The separate fourth-filter obstruction in \cite{base} gave the gain already from \(m=207/100\). The present improvement of that bound uses a stationary algebraic contact, needed also for Section~\ref{sec:movement}.
+
+\subsection{Coordinates}
+
+Use the four columns and the matrix \(M\) of Section~\ref{sec:contact} with \(y=0\), so
+\[
+ N=\operatorname{diag}(v,1/v),\quad
+ G=\begin{pmatrix}a&\mathrm i t\\-\mathrm i t&(1+t^2)/a\end{pmatrix},
+ \qquad b=p+\mathrm i q,\quad e=-p+\mathrm i q.
+\]
+The three tangent coefficients are \(i,j,k\), in order \(G,b,N\). In the order label 0 then label 1, sector \(+\) then sector \(-\) within each, \(M\) is block diagonal with four consecutive two-by-two blocks. Indeed the label is diagonal and the signed exchange of Section~\ref{sec:contact} acts by the sector sign and sends the filters and shears to their conjugates. Write each block as
+\[
+ M_l=\begin{pmatrix}A_l&B_l\\B_l&D_l\end{pmatrix},
+ \qquad s_l=D_l-B_l^2/A_l,\qquad u_l=(-B_l/A_l,1)^t.
+\]
+For variables \(z=(m,v,a,t,p,q,i,j,k,w_1,\ldots,w_4)\) define thirteen equations
+\[
+ s_l=0,\qquad \sum_l w_l-1=0,\qquad
+ \partial_{v,a,t,p,q,i,j,k}\sum_l w_l s_l=0 .
+\]
+The notation on the right denotes the eight partial derivatives. Since \(M_lu_l=(0,s_l)^t\), the derivatives are precisely the contractions of the corresponding block derivatives against \(w_lu_lu_l^t\), with rays held fixed.
+
+Define the contact by the unique zero in the closed sup ball of radius \(10^{-48}\) about \texttt{contact.txt}. Run with assertions enabled using the Python standard library.
+
+\begingroup\footnotesize\begin{verbatim}
+python -B certify_diagonal.py
+\end{verbatim}
+\endgroup
+
+\texttt{diagonal.py} multiplies entries directly. In its inner sum the two off-diagonal factors of \(G\) give \(-t^2Z_{xx}Z_{yy}\), and one such factor gives the real part of the imaginary cross term of the sheared columns. The checks in \texttt{certify\_diagonal.py} use outward integer intervals of mesh \(10^{-80}\) and ordinary Taylor coefficients through order two for the Jacobian. All divisors involving positive coordinates and all \(A_l\) remain positive. For \(F\) the system and \(R\) the exact inverse of the rounded midpoint Jacobian at the center, the checker bounds
+\[
+ \|RF(z_{\rm center})\|_\infty<10^{-50},\qquad
+ \sup_{\rm ball}\|I-RDF(z)\|_\infty<10^{-25}.
+\]
+The contraction \(z\mapsto z-RF(z)\) proves the isolation and nonsingularity. All four weights are positive, and the solution is algebraic since denominators clear with nonsingular Jacobian. Each \(M_l\) has rank one and is positive semidefinite there by \(A_l>60\) and \(s_l=0\).
+
+\subsection{Gain on the entire right interval}
+
+Freeze every coordinate except \(m\). The entries of \(M\) have degree at most four in \(m\). On \([m_d,3]\) the checker interpolates at the five equidistant nodes and converts to degree-four Bernstein matrices by substituting \(x=t'/(1+t')\) in the Lagrange basis and clearing \((1+t')^4\), where \(x=(m-m_d)/(3-m_d)\). The initial control is the contact, and the other four controls have every leading entry above 60 and every block determinant above 3000. Thus \(M\succ0\) for \(m_d<m\le3\). In particular \(M'(m_d)\) is strictly positive on the contact kernel.
+
+Apply the supporting-functional proof in Section~\ref{sec:center} with just diagonal labels among balanced successes. The compact dual set still tests all averaged separable failures, and the flat effect, its complementary failure and the reconstruction are unchanged. The positive map is still defined on the full Hermitian label space, since the argument replacing the label of the flat failure uses domination by that failure. Restrict only the success inequalities. The tangent variations in \(G,b,N\) use diagonal labels and both signs, hence their contributions vanish. The positive map would evaluate \(M\) nonpositively by normalization and the averaged success inequality, yet \(M\) is strictly positive and label diagonal. Subtract a small positive multiple of \(I\otimes C\) and use positivity separately on the two diagonal label projectors to obtain the contradiction. For \(m>3\) the derivative obstruction of Section~\ref{sec:strict} works with \(N=I\). Dephasing the separable failure at \(B\) leaves completeness unchanged since every success effect is already diagonal there. This argument requires no projection of the successful label onto a smaller subspace.

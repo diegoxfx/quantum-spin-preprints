@@ -153,3 +153,17 @@ The expected counts are 159949 nodes visited, 2692 empty boxes,
 leaves account for all nodes of the full binary tree. This completes
 the finite verification of Lemma~\ref{lem:scalar}.
 \par\endgroup
+
+\section{Checks for the additional stopping conditions}
+From this paper's directory run the following commands with
+assertions enabled, SymPy and python-flint installed, and Zig on
+the executable path.
+\begin{verbatim}
+python -B flat_determinant.py
+python -B flat_identities.py
+python -B crossing/check.py --zig --cxx zig
+\end{verbatim}
+The first two checks concern the flat-link identities. The final
+driver includes the interval proof for Section~\ref{sec:crossing}
+and also accepts a C++17 compiler with signed 128-bit integers
+via \texttt{--cxx} without the \texttt{--zig} option.

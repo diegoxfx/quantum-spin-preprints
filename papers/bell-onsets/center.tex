@@ -1,0 +1,197 @@
+\section{An exact criterion at probability one quarter}\label{sec:center}
+We recall the central compression criterion of \cite{base}, including
+the proof because we use its normalization throughout.
+Work for now with $0\le c<1$. Order the input factors as $A,C,D,B$
+and number the columns starting from zero. Average product effects
+over the two independent cube roots of unity $\omega_1,\omega_2$
+by conjugation with the diagonal matrices
+\[
+ (\omega_1^{-1},1,1),\quad(\omega_2^{-1},1,1),\quad
+ (\omega_1,1,\omega_2,1),\quad I.
+\]
+Here a tuple stands for a diagonal. This average $\TT$ preserves
+the success form by changing the phases of $a,d_0$. Its central
+block comprises the twelve triples $(i,j,l)$ with
+\[
+        ({\bf1}_{l=0}-{\bf1}_{i=0},{\bf1}_{l=2}-{\bf1}_{j=0})=(0,0).
+\]
+Let $W$ be $A\otimes C\otimes D$ restricted to those columns
+in \eqref{eq:leaf}, and $W_0$ its value for $U=H=I$, $b=e=0$.
+The free $a,d_0$ cancel on these columns. Write
+$G=U^\dagger U$, $N=H^\dagger H$. The Gram of $W$ depends only on
+$G,N,b,e$. Direct multiplication yields
+\[
+ 2I-W_0W_0^\dagger
+        =ff^t\otimes I\otimes hh^t+I\otimes gg^t\otimes zz^t.
+\]
+Its kernel $\VV$ has dimension four. The two ranges on the right
+have dimension two each and are disjoint since $h,z$ are independent.
+Every vector in $\VV$ is uniquely of the form
+\begin{align}
+ V&=\alpha\otimes z\otimes f+h\otimes\beta\otimes g,\nonumber\\
+ \CB&=(\alpha\otimes z+z\otimes\beta)\otimes h,\qquad
+ \CE=(\alpha\otimes h+h\otimes\beta)\otimes z,\label{eq:rays}\\
+ WW_0^\dagger V&=(U\otimes U\otimes H)(2V+b\CB+e\CE).\nonumber
+\end{align}
+Here $\alpha,\beta\in\C^2$ are arbitrary. The last identity follows
+by grouping the columns by $l$ and using $h=cz-sg$, $z=ch+sf$.
+Write $J=W_0^\dagger|_{\VV}/\sqrt2$, extended by zero in the
+noncentral coordinates of its range. It is an isometry. Put
+$S=J^\dagger W^\dagger W J/2$ using the central coordinates,
+so $S=I_{\VV}$ at the flat point.
+
+\begin{prop}\label{prop:criterion}
+One has $\sSE=1/4$ if and only if there exists a positive real
+linear map $M$ from Hermitian two by two matrices to Hermitian
+operators on $\VV$ such that
+\[
+  \Tr M(I)=1,\qquad
+  \Tr(M(N)S)\ge1\quad
+  (G,N>0,\ \det G=\det N=1,\ b,e\in\C).
+\]
+Ordinary positivity suffices. For $\sflat$ one uses $N=I$ and
+just a density matrix $M(I)$. Absence of a test gives a finite
+complete separable instrument with strictly larger success.
+\end{prop}
+
+\begin{proof}
+A map as stated defines a functional by
+$F(Q\otimes N)=\Tr(JM(N)J^\dagger Q)$, extended linearly.
+It is nonnegative on product effects, normalized to one on the
+identity and at least two on normalized successes by the definition
+of $S$. The removed weights of successes sum to twice their
+probability, proving the upper bound. In the flat case take
+$M(N)=\Tr(N)M(I)/2$.
+
+\paragraph{A supporting functional.}
+In the real span of the averaged product projectors consider
+their convex cone $\mathcal K$. It is closed since the trace-one
+generators form a compact set. Every element is a finite sum of
+such rays by finite-dimensional convexity. The identity is interior
+relative to this span. Indeed it is a scaled average with full
+support over the product of unit spheres. Any nonnegative
+functional vanishing there vanishes on every generator. Thus the
+dual functionals nonnegative on $\mathcal K$ with $F(I)=1$ form
+a compact convex set.
+
+Restrict for the moment to successes balanced by
+\begin{equation}\label{eq:balance}
+ |a|=\|U(h-bf)\|/\|Uh\|,\qquad
+ |d_0|=\|U(z-eg)\|/\|Uz\|.
+\end{equation}
+These ratios are positive. If no normalized functional has
+$F(E)\ge2$ on every such averaged product effect $E$, compactness
+gives a finite list of witnesses excluding all functionals.
+Minimax with the simplex of this list gives a convex combination
+$\bar E$ with $\max_F F(\bar E)<2$. Choose $K$ strictly between
+that maximum and two. By closed cone duality $KI-\bar E$ belongs
+to $\mathcal K$. Scale the successes and this separable failure
+by $1/K$ in effects. This gives probability $1/(2K)>1/4$.
+For $\sflat$ do this argument on $A,C,D$ alone, appending the
+identity at $B$.
+
+\paragraph{Annihilating the flat failure.}
+Suppose therefore a supporting $F$ exists. Set $D_\pm=[h,f,\pm z,\pm g]$,
+$A_0=[h,f,h]$, $C_0=[z,g,z]$. Write $E_0$ for their averaged
+product effect using $D_+$ and the identity at $B$.
+The averaged effect with $D_-$ is $2I-E_0$ because
+$D_+^\dagger D_++D_-^\dagger D_-=2I$ and the separate phase
+averages of the first two effects are identities.
+Consequently $F(E_0)=2$ and $F(2I-E_0)=0$.
+For $N\succeq0$ replacing $I_B$ by $N$ in this failure preserves
+its vanishing value by domination. Define $K(x,y)$ through
+\[
+ F\big(\TT(\proj{x\otimes y\otimes w}\otimes N)\big)
+                  =w^\dagger K(x,y)w .
+\]
+It is positive semidefinite and of bidegree $(1,1)$ in each of
+$x,y$ and their conjugates. Write $x=(u,X,T)^t$, $y=(v,Y,R)^t$
+and $p=(X,T)^t$, $q=(Y,R)^t$.
+On $u=T,\ v=R$ we have
+\[
+    K=D_+^\dagger L(p,q)D_+,\qquad L(p,q)\succeq0 .
+\]
+Indeed these restrictions describe the first two supports of
+the flat failure. Any ray in each support may be included with
+positive weight in a rank-one decomposition of that factor.
+The third support is $\ker D_+$, so $K$ annihilates that kernel.
+The factor $L$ is unique and linear in $N$.
+
+\paragraph{Reconstructing a positive matrix.}
+The phase weights force a factor $\bar u$ in $K_{01},K_{03}$
+and $\bar v$ in $K_{21},K_{23}$. For instance in the term
+$\bar w_0 w_1 K_{01}$ the weight of $\bar w_0$ must be cancelled.
+Differences of exponents in each vector range only from $-1$ to
+$1$, distinct modulo three. Since $f,g$ are independent,
+$h^t L$ is divisible by $\bar T$ and $z^t L$ by $\bar R$.
+Hermiticity and the bidegrees give unique matrices $P,Q,D'$ with
+\[
+ [h,z]^t L[h,z]=
+ \begin{pmatrix}
+ |T|^2 q^\dagger Pq&\bar T R\,q^\dagger D'p\\
+ T\bar R\, p^\dagger D'^\dagger q&|R|^2p^\dagger Qp
+ \end{pmatrix}.
+\]
+Remove the congruence by $\diag(T,R)$ and evaluate at $(1,1)^t$.
+Continuity and the free $p,q$ show
+$\Lambda_N=\left(\begin{smallmatrix}P&D'\\D'^\dagger&Q\end{smallmatrix}\right)
+\succeq0$.
+
+Let $\mathcal A$ send a pair $(\xi,\zeta)$ of two-vectors to
+the vector in $\VV$ whose contractions at $D$ with $h,z$ are
+$h\otimes[g,z]\xi$ and $[f,h]\zeta\otimes z$, respectively.
+This is an isomorphism by the kernel description.
+The central operator
+\[
+ R_N=W_0^\dagger\mathcal A\Lambda_N\mathcal A^\dagger W_0
+\]
+reproduces $K$ on the restriction. To verify this, decompose
+$\Lambda_N$ into rays $(\xi,\zeta)$. For the corresponding
+vector $V'=\mathcal A(\xi,\zeta)$ the contraction with the
+central image of $x\otimes y\otimes w$ is exactly its contraction
+with
+\[
+      (Xf+Th)\otimes(Yg+Rz)\otimes D_+ w .
+\]
+Indeed the $l=0,2$ terms give $w_0 T\xi^\dagger q$ and
+$w_2 R\zeta^\dagger p$. For $l=1,3$ both full two-component
+factors occur. Summing the squared moduli gives the displayed
+matrix for $L$.
+
+\paragraph{Removing the restriction.}
+The difference between $K$ and the matrix from $R_N$ vanishes
+on $u=T,v=R$. Entrywise it is a sum of
+$(|u|^2-|T|^2)$ times a form independent of $x$ and
+$(|v|^2-|R|^2)$ times a form independent of $y$.
+Indeed reduce the two squared moduli by these relations.
+For each entry the phase rule now permits just one monomial
+in $u,\bar u,v,\bar v$ times a coefficient independent of them.
+Setting $u=T,v=R$ forces that coefficient to vanish identically.
+To evaluate the difference on a success, sum over the conjugates
+of the rows of $A,C,D$. The first difference sums to zero over
+$A$ and the second over $C$ by \eqref{eq:balance}. Thus
+\[
+      F(E)=\Tr(R_N W^\dagger W)=2\Tr(M(N)S),\qquad
+            M(N)=J^\dagger R_N J .
+\]
+All reconstruction steps are linear in $N$, and $M$ is positive.
+The flat value gives $\Tr M(I)=1$. Since $S$ is independent of
+the free moduli the criterion follows for all parameters.
+\end{proof}
+
+\paragraph{Limits.}
+For unbounded protocols truncate at finite depth and declare
+border outcomes failures. Counted masses and target overlaps
+converge by monotone convergence for successes at finite times.
+Whenever such a fixed test applies to the counted class, its
+bound persists under vanishing conditional error, provided the
+same restriction at $B$ is retained if used. Refine to product
+maps with two rows at each output and normalize each local map
+to unit Frobenius norm. These maps range over a compact set.
+The total mass of the removed squared scales is the input
+dimension by completeness. On any weak subsequential limit,
+the integrated squared norm orthogonal to the target on counted
+records vanishes. Thus almost every counted map either has zero
+output or is an exact success. Continuity of the effects, test
+and success weights then gives the bound. This reasoning also
+applies to the endpoint tests below.

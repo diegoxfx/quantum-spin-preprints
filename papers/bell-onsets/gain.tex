@@ -1,0 +1,90 @@
+\section{One real success type above the entire threshold}\label{sec:gain}
+Consider the prepared \(\Theta_c\), finite \(m>m_*\), i.e. \(c_*<c<1\), in the bases and conventions of \cite{base}. This is for complete SEP over real matrices, with \(B\) idle. For the sharper spectral contact near \(m_*\) see Section~\ref{sec:realization}.
+
+\subsection{Trial}
+
+Use the leaf in Section~\ref{sec:leaves} with \(H=I,\ U=\mathrm{diag}(\sqrt{1-t},1/\sqrt{1-t}),\ b=t,\ e=-t\), and both positive free moduli prescribed by the balance equations in Section~\ref{sec:center}. Average over the four independent signs of these moduli to give \(E(t)\).
+
+Use \(J=W_0^t V/2\) and the four unnormalized \(V\) columns as in Section~\ref{sec:realization} at the present \(m\). Set \(C=V^t V,\ M=D_G-D_b\) from Section~\ref{sec:strict}. Both blocks of \(M\) are positive definite. The leading entries are \(4m(2m^3+2m^2-1),4(2m^2-m)\) and the determinants \(32m^3P(m),32mP(m)\), where \(P(m)=m^4-m^3-2m^2-m+1>0\). Take
+\[
+ \kappa=\frac1{\mathrm{tr}(M^{-1}C)},\qquad
+ K=2-\kappa t,\qquad R(t)=KI-E(t)=R_0+tR_1+O(t^2).
+\]
+Since \(J^tJ=C/2\) and the central block is independent of the free moduli,
+\[
+             J^t(R_1)_cJ=M-\kappa C/2\succeq M/2>0 .
+\]
+We give a construction completing every such trial with sufficiently small \(t>0\). It applies to any balanced real moment curve at \(R_0\) with this strict compression condition and \(o(t)\) remainder.
+
+\subsection{The balanced moment space and 16 residual coordinates}
+
+Use the sign average, moment keys, central products \(\psi\) and brackets of Section~\ref{sec:realization}. At the first two sites identify diagonal entries 00 and 22 in each local factor. The resulting 73-dimensional moment space is spanned by real projectors
+\[
+ [\widetilde p,\widetilde q,w],\qquad
+ p=(X,T),\quad q=(Y,R),\qquad
+ \widetilde p=(T,X,T),\quad\widetilde q=(R,Y,R).
+\]
+Here \(R\) as a scalar denotes the second entry of \(q\) only. For an unordered pair of last indices \(e,j\), all three quadratic monomials in \(p\) occur unless exactly one of \(e,j\) is zero, in which case only \(TX,T^2\) occur. For \(q\) the exception is exactly one index equal to two, leaving \(RY,R^2\). These are distinct monomials after multiplying by \(w_e w_j\). This gives \(5\cdot9+4\cdot6+4=73\). The identity and the balanced trial belong to this space.
+
+Use the 27 products with \(p,q,u\) independently in \(\{(1,-1),(1,2),(2,1)\}\), \(w=D_-^tu\) and product weights \(c_j\) from \(4/9,1/9,1/9\). Their weighted sum gives \(R_0\). Let \(\mathscr A\) be the span of these moment vectors and their first variations in the last factor along the two columns of \(D_+^t\). Write an arbitrary linear functional as \(w^t F(p,q) w\) on product projectors. By interpolation on each three-point grid, it annihilates \(\mathscr A\) precisely when \(F(p,q)D_-^t=0\) identically. Indeed the pure minus values give all symmetric two-by-two forms on \(u\), and the variations give the entire mixed block since the grid spans the two-vector space. The two last-site supports are orthogonal complements. Thus
+\[
+ F=D_+^t L D_+,\qquad
+ [h,z]^t L[h,z]=
+ \begin{pmatrix}
+  T^2 q^t Bq + TX q^t A q & TR q^t E p\\
+  TR q^t E p & R^2 p^t D p + RY p^t C' p
+ \end{pmatrix}.
+\]
+Here \(A,B,C',D\) are arbitrary real symmetric two-by-two matrices and \(E\) arbitrary real two-by-two. To see necessity, \(F_{01},F_{03}\) are divisible by \(T\), and \(f,g\) span the plane, so \(h^tL\) is divisible by \(T\). Similarly \(z^tL\) is divisible by \(R\). Conversely these conditions give precisely the allowed monomials in every entry. No positivity is used. This proves \(\dim\mathscr A^\perp=16,\ \dim\mathscr A=57\).
+
+For \(D_+w=\alpha h+\beta z\), write
+\[
+ \xi=\alpha Tq,\quad \zeta=\beta Rp,\quad v=(\xi,\zeta).
+\]
+Coordinates modulo \(\mathscr A\) of a product are therefore
+\[
+       \big(vv^t,\ \alpha^2 TX\,qq^t,\ \beta^2 RY\,pp^t\big)
+       \in\mathrm{Sym}_4\oplus\mathrm{Sym}_2\oplus\mathrm{Sym}_2 .
+\]
+The first ten coordinates are exactly a central compression in another basis of the flat kernel. For each pair \((a,d)\) take the unique output vector \(V'\) whose contractions against the last-site \(h,z\) are \(h\otimes[g,z]a\) and \([f,h]d\otimes z\), respectively. The flat kernel identity in Section~\ref{sec:center} puts \(V'\) in \(\mathcal V\) and these vectors form that four-dimensional space. The inner product of \(W_0^t V'\) with \(\psi(\widetilde p,\widetilde q,w)\) is \(a^t\xi+d^t\zeta\). The last indices 0 and 2 use their forced first or second local index, and the last indices 1 and 3 use both full two-vectors. Hence the quotient coordinates of \(R_1\) have the form \((S,A_*,C_*')\) with \(S>0\).
+
+\subsection{Twenty positive rays spanning the quotient}
+
+The following choices realize any such triple, with all weights positive.
+
+\par\smallskip\noindent\textbf{1.}\enspace Use three pure first-block directions \((u,0)\) and three pure second-block directions \((0,u)\) for \(u=(1,0),(0,1),(1,1)\). Also use four mixed directions \((u,v)\) for \(u,v\) independently in \(\{(0,1),(1,1)\}\). These ten projectors span \(\mathrm{Sym}_4\). Give each a common sufficiently small weight \(\lambda>0\) so the remainder of \(S\) is positive definite.
+\par\smallskip\noindent\textbf{2.}\enspace Factor the remainder as four column projectors. Right-multiply a square root by an orthogonal matrix so each column has nonzero second and fourth entries. The excluded sets have empty interior, so a dense enumeration of plane rotations works. Each mixed column \((\xi,\zeta)\) here and in step 1 lifts by \(q=\xi,\ p=\zeta,\ \alpha=1/T,\ \beta=1/R,\ w=(\alpha,0,\beta,0)^t\). Subtract their two extra coordinates from the prescribed \(A_*,C_*'\).
+\par\smallskip\noindent\textbf{3.}\enspace For each pure first-block direction split its weight into two equal parts. Use \(q=u,\ p=(s\pm1,1),\ w=(1,0,0,0)\). Their first extra coordinate summed with weights is \(\lambda s\,uu^t\), the second is zero. Choose the three \(s\)'s by the basis \(uu^t\) to realize the remaining first extra coordinate. Use \(p=u,\ q=(s\pm1,1),\ w=(0,0,1,0)\) for the other three directions, realizing the remaining second extra coordinate. The differences of each pair span the six extra coordinates, while the projections onto the first ten retain full rank.
+
+Call these 20 lifted projectors \(Q_s\) and their weights \(v_s>0\).
+
+\subsection{Exact finite solve}
+
+At each generic grid point denote by \(X_j\) its minus projector moments, by \(L_j(y_j)\) the linear variation obtained from \(w\mapsto w+D_+^t y_j\), and by \(P_j\) the product moments with the same first two factors and last factor \(D_+^tD_+\). Solve
+\[
+ R_1=\sum_j(a_j X_j + L_j(y_j))+\sum_s v_s Q_s .
+\]
+This is consistent by the quotient construction. The coefficient map has full rank 73. Choose
+\(\gamma>1+\max_j(\|y_j\|^2/c_j)\).
+Replace the left side by
+\[
+                  (R(t)-R_0)/t-t\gamma\sum_j P_j.
+\]
+Correct the coefficients using any fixed right inverse of the same map. Their changes are \(o(1)\), so the corrected \(v_s\) stay positive. For each generic point use the last-site matrix
+\[
+ [w,D_+^t]\begin{pmatrix}
+          c_j+t a_j & t y_j^t\\
+          t y_j & t^2\gamma I_2
+       \end{pmatrix}[w,D_+^t]^t .
+\]
+The Schur complement is positive for all sufficiently small \(t>0\) by the choice of \(\gamma\). Add the remaining rays with weights \(t v_s\). The sum equals \(R(t)\) exactly by the corrected linear solve. One may try \(t=2^{-k}\) until the displayed strict tests and \(0<K<2\) hold. All choices require only fixed-size linear algebra and searches known to terminate. In particular this gives an effective procedure for every algebraic input \(m>m_*\).
+
+Expanding the four signs, decomposing the last factors into at most three ranks each, and dividing failure effects by \(K\) uses at most \(4(27\cdot3+20)=404\) real product failures with \(B\) idle. Giving each successful map its factor \(1/\sqrt{4K}\) completes the instrument. Its success probability is \(1/(2K)>1/4\). The coincident endpoint \(c=1\) is outside the finite-\(m\) statement.
+
+\subsection{Exact rational implementation}
+
+Run \textnormal{python -B \texttt{rational.py} 208102/100000 21/10 3 4 100} with assertions enabled, NumPy and python-flint. \texttt{rational.py} uses exact fractions and verifies equality of all 116 moments, including duplicate balanced entries. It takes \(m\) as a rational number and prints the successful step and exact probability. The five steps found respectively are \(2^{-142},2^{-71},2^{-56},2^{-54},2^{-81}\). For example at \(m=3\) the value is \(18734974449861263360/74939897799445053389>1/4\). These small gains are witnesses of strictness only.
+
+In the implementation \(h,f,z,g\) omit their common \(1/\sqrt n\), with the corresponding factor \(1/n\) restored in Gram matrices and last-site projectors. The squared moduli agree, and the powers of the common modulus on all surviving keys are even. Thus the successful effects are rational. For the quotient chart the script uses 57 independent grid columns, the ten directions in step 1 with zero pure slopes, and six differences between pure slopes 1 and 0. In these coordinates the first ten projection coordinates yield \(S\), while the last six store the extra coordinates after subtracting the mixed lifts. The projection of the identity is congruent to \(C/2\) by the same change of basis, giving the stated \(\kappa\) by a trace.
+
+For rational data the four-column decomposition starts from \(LDL^t\) and changes pairs of columns \(x,y\) of weights \(a,b\) to \(x+ky,y-k(a/b)x\), dividing both weights by \(1+k^2a/b\). This preserves the sum and permits nonzero second and fourth entries by avoiding finitely many \(k\). For each assigned pure slope \(s\), choose its nearest integer \(j\) and split the mass over \(j\pm1\) with weights \(\lambda(1\pm(s-j))/2\). Both weights are positive and their mean slope is \(s\). This keeps the exact correction matrix small. Its 73 independent columns are the 57 grid pivots, twelve pure rays and four fixed mixed rays. The four remaining mixed weights stay fixed.

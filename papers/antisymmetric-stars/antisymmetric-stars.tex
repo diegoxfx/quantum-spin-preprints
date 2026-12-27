@@ -1,0 +1,121 @@
+\input{header}
+\begin{abstract}
+Two laboratories each hold a six-level system. From one fixed mixed
+state they can produce a singlet with optimal probability $\sqrt5-2$
+and stop almost surely after a mean of fewer than seven turns.
+Every fixed turn budget gives a strictly smaller probability, even
+in the limit of vanishing conditional error. The gap depends on
+the budget and tends to zero. A second example uses a pure state of
+four laboratories and two prescribed entangled outputs. Its optimal
+probability is $1/\sqrt5$ and has the same dependence on the type of
+stopping rule. We classify the equal-tail families giving these
+examples, including every nonsquare number of tails at least five.
+A reduction to splits of nonnegative vectors proves the obstruction
+at bounded depth. Away from equality, a game on positive matrices
+gives the exact optimum for a bipartite family at each depth.
+With three equal tails the four-turn value is $0.5715103926\ldots$.
+\end{abstract}
+
+\section{One fixed input and a random stopping time}
+Two parties, Alice and Charlie, hold the systems $A,C$.
+In a common basis put
+\[
+ \ket{ij^-}=(\ket i_A\ket j_C-\ket j_A\ket i_C)/\sqrt2,\qquad
+ \rho(d)=\sum_{i<j}\frac{d_id_j}{Z}\proj{ij^-},\qquad
+ Z=\sum_{i<j}d_id_j .
+\]
+Take positive $d_i$ with indices $0,\ldots,k$.
+Our first task is to extract the qubit singlet
+$\ket{01^-}$ on a publicly announced success from one copy.
+The two recipients are fixed. We impose no condition on the
+post-measurement quantum state on failure.
+
+A turn is a local instrument whose outcome is made public.
+A public declaration made by such an instrument is included in
+that turn. Independent local measurements count separately.
+Public randomness, private memory, private ancillas and deterministic
+local corrections are allowed, without extra shared entanglement.
+We permit arbitrary finite-dimensional local registers at any finite
+stage and standard Borel outcomes. A depth budget holds on every path.
+Let $p_N$ be the supremum of the probabilities of exact conversion by
+local operations and classical communication (LOCC) in at most $N$
+turns. Write $p_{N,\lim}$ for the supremum of limiting probabilities
+under the same budget when the fidelity conditioned on success tends
+to one. We use the overlap with the pure target projector as fidelity.
+Without a common depth bound the respective quantities are
+$p_{\rm ex}$ and $p_{\lim}$. Exact successes that are announced at
+finite random times can be included in $p_{\rm ex}$. Truncating and
+aborting the remaining branches preserves the supremum. Write
+$p_{\rm SEP}$ for the optimum among complete separable instruments,
+whose product Kraus effects, successes and failures together, sum to
+the identity. Their success probabilities bound those of LOCC.
+
+\begin{theorem}\label{thm:fixed}
+For $k=5$, $d_0=1$, $d_i=1/\sqrt5$ for $1\le i\le5$,
+\[
+ p_{N,\lim}<\sqrt5-2
+    =p_{\rm SEP}=p_{\rm ex}=p_{\lim}=\sup_{n<\infty} p_n
+       \qquad\text{for every } N<\infty .
+\]
+An exact LOCC protocol attains this value with almost sure termination
+and expected duration $(323\sqrt5-655)/10$ turns on this input.
+\end{theorem}
+
+The rank of $\rho(d)$ here is fifteen. Section~\ref{sec:classification}
+gives the general classification, and Section~\ref{sec:renewal}
+gives the protocol, its truncation probabilities and the calculation
+of the mean. The strict upper bounds apply to all instruments under
+the budget, including those with a different set of success maps.
+We make no optimality claim about the mean duration.
+
+\subsection{Relation to round complexity}
+Chitambar and Hsieh \cite{CH} give bipartite mixed-state conversions
+to pure pairs with arbitrarily large prescribed finite round complexity.
+Cohen \cite{Cohen} gives a bipartite measurement requiring unbounded
+rounds, with a protocol that returns to the initial position.
+Chitambar \cite{W} exhibits a tripartite random-recipient conversion
+requiring unbounded rounds. Here we optimize over instruments on one
+fixed input for one fixed heralded output. The distinction between
+a finite bound and a finite mean already occurs with two parties.
+In the four-party example of Section~\ref{sec:tags} the input is pure.
+We use the separable bounds and the paired spectra argument
+of \cite{weights}, and extend the game of \cite{pair} to higher
+dimensions. Throughout, a star of $k$ tails means the $k$ pairs
+$0i$, $1\le i\le k$, with index zero called the center.
+
+\input{renewal}
+\input{tags}
+\input{game}
+
+\section{Reproduction}
+The accompanying Python checks require assertions, NumPy and SymPy.
+Run each in this paper's directory. The two \texttt{renewal}
+programs check the five-tail identities and the two-block construction.
+The integer and polynomial checks in \texttt{game\_four.py} certify
+the algebraic upper and lower bounds. The explicit tree in
+\texttt{game\_tree.py} is a lower bound. The test
+\texttt{check\_tags.py} applies the actual local filters to the
+four-party amplitudes, solves the finite transient Markov system
+and compares 21 truncations in each of two examples. This last test
+uses floating point arithmetic and supplements the exact proof.
+
+\begin{thebibliography}{9}
+\bibitem{CH} E.~Chitambar and M.-H.~Hsieh, \emph{Round Complexity
+in Key Distillation}, \arc{1610.01998}{5}, Theorem~1, equation (10).
+\bibitem{Cohen} S.~M.~Cohen, \emph{On the structure of LOCC: finite
+vs.\ infinite rounds}, \arc{1409.4807}{6}, example in equations
+(10)--(13), pp.~5--7.
+\bibitem{W} E.~Chitambar, \emph{Local Transformations Requiring
+Infinite Rounds of Classical Communication}, \arc{1105.3451}{4},
+Theorem~2.
+\bibitem{weights} D.~Cifuentes and ChatGPT, \emph{Weighted
+antisymmetric states and adaptive singlet extraction},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-27/papers/antisymmetric-weights}
+{Preprint v1.0, 27 December 2026}, Sections~2--3 and the
+largest-coordinate obstruction in Section~5.
+\bibitem{pair} D.~Cifuentes and ChatGPT,
+\emph{Two Bell pairs from a state with an antisymmetric qutrit pair},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20/papers/antisymmetric-pair}
+{Preprint v1.0, 20 December 2026}.
+\end{thebibliography}
+\end{document}

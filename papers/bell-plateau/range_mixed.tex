@@ -1,0 +1,196 @@
+\subsection{The upper interval and a mixed projection}\label{subsec:range-high}
+For $15/17\le c<1$ use the weight $\epsilon_0$ independently
+of the shear $e$ of \eqref{eq:leaf}. Put
+\begin{align*}
+ \epsilon_0&=s^4/4,\qquad R_e=1+\epsilon_0,\qquad
+ \gamma_0=1-R_e^{-2},\qquad \delta=s^2+c^2\gamma_0,\\
+ w&=c\gamma_0/\delta,\qquad
+ \zeta=c+2cw-\frac{2c^3\epsilon_0}{R_e^3\delta}.
+\end{align*}
+In $L$ of Section~\ref{sec:price} take this $\zeta$ and horizontal
+coefficient $s^2$. We have $0<w\le s^2/2\le32/289<1/9$ since
+$\gamma_0=\epsilon_0(2+\epsilon_0)/R_e^2\le2\epsilon_0$.
+The script \texttt{weights.py} verifies $1-w^2>0$ and
+$1-\zeta^2-s^4>0$ as rational functions of $\qa\in(0,1/4]$.
+After removing initial powers of $\qa$ the numerator and
+denominator have the same strict sign by Bernstein controls.
+
+For $X_A=[A_3,\sqrt{\epsilon_0}A_2]$ and
+$X_C=[C_3,\sqrt{\epsilon_0}C_2]$, set
+$Q_i=X_i X_i^\dagger/\|X_i\|^2$ for $i=A,C$, assigning zero
+at zero denominator. With $T_N=(N_{00}-N_{11})/2$ define
+\begin{equation}\label{eq:mixed-price}
+ \begin{aligned}
+ V_m&=\frac{(\nu+wT_N)\sqrt L}{4\sqrt\delta}
+ \sqrt{\|R\|^2\|S\|^2-\|\sqrt{Q_A}RS^\dagger\sqrt{Q_C}\|^2},\\
+ \mathcal C&=V_m+w N_{11}P_N .
+ \end{aligned}
+\end{equation}
+Both $Q_i$ are contractions. With positive denominators the cross
+term equals
+\[ \frac{\|X_A^\dagger RS^\dagger X_C\|^2}{\|X_A\|^2\|X_C\|^2}, \]
+convex separately in the effects at $A,C$ by the same
+quadratic-over-linear argument as in Lemma~\ref{lem:price}.
+That proof applies also at zero denominators, with the Lorentz
+cone at $D$, the geometric mean at $A,C$ and the nonnegative
+linear functional $\nu+wT_N$ at $B$. Initially the cross norm is
+$2c/R_e$, hence $\mathcal C=(1+w)/2$. On $A_3,C_3\ne0$ this price
+is continuous, as needed for the limiting argument.
+
+\subsubsection{Eliminating the qubit filter}
+On a leaf put
+\begin{align*}
+ D_A&=A_0+\epsilon_0(2n-A_0),\qquad
+ D_C=C_0+\epsilon_0(2n-C_0),\\
+ D_m&=(D_A+D_C)/2=R_e n+(1-\epsilon_0)ct,\\
+ \Gamma&=1+\frac{2(D_m^2-R_e^2)}
+ {(2+\epsilon_0)(1-\epsilon_0)R_e^2},\qquad \gamma=\gamma_0/\Gamma .
+\end{align*}
+The largest eigenvalue of $Q_A$ is $\lambda(D_A)$, where
+$\lambda(X)=(1+\sqrt{1-4\epsilon_0/X^2})/2$, and similarly for
+$C$. Concavity and the arithmetic mean give
+$\lambda(D_A)\lambda(D_C)\le\lambda(D_m)^2$.
+As a function of $D_m^2$,
+\[
+ \frac1{1-\lambda(D_m)^2}=
+ \frac{D_m^2}{\epsilon_0}\frac{\lambda(D_m)}{1+\lambda(D_m)}
+\]
+is concave, being the perspective of a concave function of
+$1/D_m^2$. Its tangent at $D_m=R_e$ is $\Gamma/\gamma_0$.
+Thus $\Gamma>0$ and $1-\|Q_A\|_{\rm op}\|Q_C\|_{\rm op}\ge\gamma$.
+
+Subtract and add $\|RS^\dagger\|^2$ inside the radical.
+The difference $\|R\|^2\|S\|^2-\|RS^\dagger\|^2$ is the sum of
+the four squared cross minors of the rows of $R,S$ in their
+parallel and perpendicular frames from Section~\ref{sec:scalar}.
+As in \eqref{eq:range-factor} this gives $16Fs^2E'$.
+The remaining part is at least
+$\gamma\|RS^\dagger\|^2\ge16\gamma F|w_1^\dagger Nw_2|^2$
+by projection along $Uh,Uz$. Therefore
+\[
+ V_m^2\ge\frac{LF}{\delta}(\nu+wT_N)^2
+ \big(s^2 E'+\gamma|w_1^\dagger Nw_2|^2\big).
+\]
+
+Let $B_w=\diag(1+w,1-w)$. The eigenvalues of
+$B_w^{1/2}NB_w^{1/2}$ are $\sqrt{1-w^2}\,p^{\pm1/2}$ with
+$0<p\le1$. Here $p$ denotes a spectral parameter.
+Put
+\[
+ W_\pm=\big\|(\ad B_w)^{1/2}(w_1\pm w_2)/2\big\|^2,\qquad
+ A_p=\tfrac12[(1+p)W_+-(1+1/p)W_-].
+\]
+The lower eigenvalue for the sum and upper for the
+difference give $(\nu+wT_N)\Real(w_1^\dagger Nw_2)\ge A_p$,
+while $(\nu+wT_N)^2=(1-w^2)(1+p)^2/(4p)$.
+By \eqref{eq:p0} it suffices to prove
+\begin{equation}\label{eq:mixed-root}
+ \Phi=\sqrt{\frac{LF}{\delta}\big[h_p E'+
+ \gamma\max(A_p,0)^2\big]}+wP_0-(1+w)\ge0,\qquad
+ h_p=\frac{s^2(1-w^2)(1+p)^2}{4p}.
+\end{equation}
+
+Write $\xi,\eta$ for $u,v$ in Section~\ref{sec:scalar} and free
+$q'$ in place of $\xi\eta$ in $E'$. For each $0<\tau\le1+w$ and
+$0<p\le1$ we exhibit $\mu_0,g_0\ge0$ making the following form
+positive semidefinite after homogenization in $(1,\xi,\eta,q')$.
+\begin{equation}\label{eq:mixed-matrix}
+ \begin{aligned}
+ \mathcal M={}&\frac{LF}{\delta}\Big[
+ h_p\{E'-\mu_0(|\xi|^2+|\eta|^2+2\Real q')\}
+ +\gamma_0 cg_0(2A_p-\Gamma cg_0)\Big]\\
+ &+2\tau(wP_0-1-w)+\tau^2 .
+ \end{aligned}
+\end{equation}
+Indeed, set $\tau$ equal to the radical in \eqref{eq:mixed-root}
+if it does not already exceed $1+w$. It is positive by $E'>0$.
+Restoring $q'=\xi\eta$ subtracts a nonnegative multiple of
+$|\xi+\bar\eta|^2$, and the $g_0$ term is a lower tangent to
+$\gamma\max(A_p,0)^2$. Thus $0\le\mathcal M\le2\tau\Phi$.
+
+\subsubsection{Schur complement and coordinates}
+The diagonal of $E'$ at $q'$ is $2s^2 F$ and its three couplings
+are $s^2,sc A_0,-sc C_0$ by $sB_1+J=cA_0$ and
+$sB_2-\bar J=-c C_0$. Taking the Schur complement replaces the
+braces in \eqref{eq:mixed-matrix} by
+\[
+ |1+B_1\xi+B_2\eta|^2+(1-\mu_0)(|\xi|^2+|\eta|^2)
+ -\frac{|s^2-\mu_0+c s(A_0\xi-C_0\eta)|^2}{2s^2 F}.
+\]
+Write $x_0,y_0$ for $x,y$ in \eqref{eq:coords}. In the rest of the
+certificate use local scalar coordinates
+\begin{align*}
+ b&=\ell^2/k^2\in(0,1/16],\quad K=k^2=(1+b)^{-1},\quad
+ a=n+t,\quad v=(n-t)/a>0,\\
+ R&=(1+x_0^2+y_0^2)^{-1},\quad Z=X+\ima Y=\sqrt R(x_0+\ima y_0),\\
+ \rho&=1-R,\qquad X^2=\rho z,\quad Y^2=\rho(1-z),\qquad 0\le z\le1,\\
+ T&=\frac{4p\tau}{(1-w^2)(1+p)^2}\in(0,9/8],\qquad
+ x=\frac{(1+w)p}{1-w}\in(0,5/4].
+\end{align*}
+Thus $a^2=1/(vR)$ and $0\le\rho<1$. Here $b,a$ are independent
+of the leaf parameters with the same names. We cover the entire
+rectangle in $T,x$. Abbreviate
+\begin{align*}
+ A&=K(1+bv),\qquad J=A^2-s^2vX^2,\qquad
+ H=(1+\zeta)v^2/2+(1-\zeta)/2+s^2v\rho,\\
+ G&=vR\,\Gamma,\qquad D_0=v+s^2(1-v).
+\end{align*}
+Thus $F=J/(vR)$, $L=H/(vR)$ and $J,D_0>0$.
+The multipliers are
+\begin{equation}\label{eq:mixed-multipliers}
+ \mu_0=\frac{s^2 T(2-T)R}{D_0},\qquad
+ g_0=\frac{vR^{1+j}}{A^2}\frac{(1+w)T(1+p)}2,\qquad
+ j=\begin{cases}1&v\le3\ \text{or}\ x\le1/2,\\0&\text{otherwise}.\end{cases}
+\end{equation}
+They are used only at leaves, so continuity or concavity is
+unnecessary. With $m=(\xi+\eta)/\sqrt R$, $d=sa(\xi-\eta)$,
+the Schur replacement becomes
+\begin{align*}
+ &\left|1+(cX+\ima Y)m-\tfrac{1-v}2d\right|^2+
+ \frac{R(1-\mu_0)}2\left(|m|^2+\frac v{s^2}|d|^2\right)\\
+ &\hspace{22mm}{}-\frac{vR}{2s^2J}
+ \left|s^2-\mu_0+c(s^2 Xm+A d)\right|^2 .
+\end{align*}
+The remaining terms use
+\begin{align*}
+ P_0/F&=\left|1+K Zm+vd/2\right|^2+
+ \tfrac{K^2 R}2\left(|m|^2+\tfrac v{s^2}|d|^2\right),\\
+ vW_+&=(1-w)K|K m+v\bar Z d/2|^2+
+ v(1+w)K|-1+bK\bar Z m+d/2|^2,\\
+ vW_-&=bv(1-w)K|1+K Zm+vd/2|^2+
+ bv^2(1+w)K|bK m+Z d/2|^2.
+\end{align*}
+In \texttt{forms.py}, \texttt{X,Y} denote $X^2,Y^2$,
+\texttt{k} denotes $K$ and \texttt{r} denotes $R_e$.
+For $G$ use $D_m=aB_m$ with
+$B_m=R_e(1+v)/2+c(1-\epsilon_0)(1-v)/2$.
+
+Multiply the Schur complement by $4pR^2v^2A^4D_0/((1-w^2)(1+p)^2)$.
+The matrix in $(1,m,d)$ is
+\[
+ \mathcal A=\begin{pmatrix}
+ E/(xD_0)& XM+\ima YN&D\\
+ *&M_m&X M_d+\ima Y N_d\\
+ *&*&D_d
+ \end{pmatrix}.
+\]
+The eight real scalars are the entries
+\texttt{E,M,N,D,MM,MD,ND,DD} of \texttt{forms.py}, polynomial in
+$v,\rho,z,T,x$ with rational functions of $b$ as coefficients.
+For example the $g_0$ term contributes
+\[
+ JHwRT R^jD_0\left[
+ 2A^2\left(\frac{x\,vW_+}{1+w}-\frac{vW_-}{1-w}\right)
+ -v G c T x R^j\right].
+\]
+The three leading minors in order $m,d,1$ depend on $X,Y$ only
+through their squares. At one interior point of each box below,
+\texttt{forms.py} checks strict positivity of $M_m$,
+$M_mD_d-X^2M_d^2-Y^2N_d^2$ and
+$\texttt{det3}=xD_0\det\mathcal A$ by rational arithmetic.
+Once strict determinant positivity holds in each connected box
+interior, inertia is constant there and Sylvester's criterion
+gives positive definiteness. Continuity at fixed $j$ gives
+semidefiniteness on all physical faces, with either adjacent
+certificate sufficient at a switch. This proves
+\eqref{eq:mixed-matrix} subject to the determinant test.

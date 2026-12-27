@@ -37,7 +37,11 @@ set. We characterize all equality cases there and realize them
 by local measurements. We also study a distinct pointwise
 bound for separable completions at a spectral boundary. It holds
 throughout the region $H\le3/10$ there, and for a complex
-triangular family. The unrestricted four-site problem remains open.
+triangular family. For four graphs we give spectral obstructions
+with computable thresholds and prove the sharp quarter bound
+when all blocks on one side are scalar throughout, or when a sum
+of four spectral deficits stays below a fixed tolerance.
+The unrestricted four-site problem remains open.
 \end{abstract}
 
 \section{The local game}
@@ -71,6 +75,13 @@ and two positive linear tests. Section~\ref{sec:square} gives the
 scope of the physical conclusion, including a reduction for
 interleaved operations and an example showing why a condition
 on supports alone does not suffice.
+
+Sections~\ref{sec:angular}--\ref{sec:frames} treat four sites without
+a prescribed first speaker. Theorem~\ref{th:turn} is a local
+criterion at a spectral contact. Theorem~\ref{th:frames} instead
+bounds a whole tree under restrictions on intermediate effects.
+The numbers in the contact table are bounds on an average of
+minimal eigenvalues. They are not success probabilities.
 
 Starting in Section~\ref{sec:game} we return to the spectral
 boundary. The question there is stronger at an individual input.
@@ -165,6 +176,9 @@ covers terminal limits of bounded effect martingales.
 \input{certificate}
 \input{equal}
 \input{square}
+\input{angular}
+\input{relaxation}
+\input{frames.tex}
 
 \input{problem}
 \input{prices}

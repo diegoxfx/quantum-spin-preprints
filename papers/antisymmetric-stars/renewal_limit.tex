@@ -1,0 +1,65 @@
+\subsection{When the depth may grow}\label{sec:renewal-limit}
+
+For clarity, consider again positive $w_{ij}\le c_i c_j/Z$.
+Under the reference law refine the final maps privately to two rows,
+one side at a time, preparing fixed qubits on failures. Write $s$ for
+the flag, $\sigma=(A\otimes C)\rho(A\otimes C)^\dagger$ for the
+normalized maps' output, and $P_-$ for the target projection. The
+expectations of
+\[
+ T^2 s\Tr\sigma,\qquad T^2 s\Tr[(\id-P_-)\sigma],\qquad T^2\Pi(X,Y)
+\]
+are the success probability, its unnormalized error and $L(c)$,
+respectively. These are continuous functions of the maps and flag
+on a compact space since $D$ is invertible. Along a sequence with
+vanishing conditional error and converging probabilities, pass to a
+weak limit of terminal laws. The error is nonnegative and has zero
+limiting mean, so the bound on exact outputs applies almost surely.
+Thus $p_{\lim}\le L(c)$. At equality the difference of the third
+and first functions is nonnegative almost surely with zero mean,
+giving the terminal alternatives
+\begin{equation}\label{eq:renewal-terminals}
+ XY=0\qquad\text{or}\qquad X=Y=P/2,\quad \rank P=2,\quad P=P^2=P^\dagger .
+\end{equation}
+These limiting pairs commute even when intermediate positions in
+the approximating protocols do not.
+
+\begin{prop}\label{prop:renewal-limit}
+Under the product and balance hypotheses of Theorem~\ref{thm:reduction},
+$p_{\lim}=L(d)$ if and only if finite diagonal protocols with exact
+accepted outputs approach $L(d)$.
+\end{prop}
+\begin{proof}
+On the product of two probability simplices let $S$ be the closed
+set of disjoint-support pairs and common normalized pair indicators.
+Put $g(x,y)=\operatorname{dist}((x,y),S)$ and let $f(x,y)$ be the
+infimum of the expected terminal $g$ over finite normalized vector
+trees rooted at $(x,y)$, now permitting arbitrary leaves. Stopping
+immediately gives $0\le f\le g$. Prepending a split and choosing
+near-minimizing continuations proves separate convexity. The function
+is invariant under simultaneous permutations and continuous in the
+joint interior, by uniform bounds on slopes on compact interior sets
+in each argument separately.
+
+We use the paired spectra lemma of \cite{weights}. For trace-one
+positive matrix martingales updating one party per step, starting
+at a fixed commuting pair and converging in terminal law to commuting
+pairs, a continuous separately convex function of the paired spectra
+invariant under simultaneous permutations has initial value at most
+its limiting mean. Paired spectra are the two diagonals in a common
+eigenbasis. Apply the lemma to $f$ after contracting each argument
+toward the uniform vector by a factor $1-\delta$. This composition
+is continuous up to the boundary. On $S$ it is uniformly $O(\delta)$
+since $f\le g$. By \eqref{eq:renewal-terminals} the limiting paired
+spectra lie in $S$. Sending $\delta$ to zero gives $f(d/T,d/T)=0$.
+
+Implement trees with expected terminal distance tending to zero.
+At each leaf choose a pair maximizing
+$\min(x_i,x_j)\min(y_i,y_j)$. Each party filters to the corresponding
+minimum on the two indices and zero elsewhere. Accept if both pass.
+The yield in reference units is this maximum times $T^2/Z$.
+It is continuous and agrees on $S$ with $T^2 x\cdot y/(2Z)$.
+By compactness their mean difference tends to zero, and the mean of
+the latter is conserved. This gives the required diagonal protocols.
+The reverse implication follows from the bound.
+\end{proof}

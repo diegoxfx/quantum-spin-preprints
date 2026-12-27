@@ -1,0 +1,59 @@
+\section{A real outer metric fixes the real threshold}\label{sec:outer}
+In the prepared problem on one copy of \(\Theta_c\), call a successful product record outer-real when the common determinant-one metric \(G\) in the leaf formula of \cite{base} is real in the prescribed coordinates. This is equivalent to reality of either of the two principal input blocks on columns 1 and 2 at the two outer sites \(A,C\), since the changes of basis are the real orthogonal matrices \([f,h]\), \([g,z]\), up to a positive scalar in the effects. It is weaker than requiring the full local effects to be real. The input phase convention is fixed.
+
+\textbf{Theorem.} If each nonzero successful record in a complete separable refinement is outer-real \textbf{or} has \(N=I\), the optimal probability is \(1/4\) for
+\[
+ 0\le c\le c_*=\sqrt{(\sqrt{17}-1)/8}=0.6248105338\ldots .
+\]
+In the first alternative the label metric and both shears may still be complex. In the second alternative the outer metric may also be complex. The choice may vary by record. The failures can be arbitrary separable failures. For \(2.0686\le m\le m_*\), equality requires \(G=N=I\), \(b=e=0\) almost everywhere among the nonzero successes. Here \(m=\sqrt{(1+c)/(1-c)}\), and \(m_*\) is the unique zero above one of \(P(m)=m^4-m^3-2m^2-m+1\). Indeed \(P/m^2=(m+1/m)^2-(m+1/m)-4\), which also gives \(c_*\).
+
+For \(m\le2.0686\) the complex bound suffices, by the published result through \(2\) and Section~\ref{sec:initial}. Use the real sign protocol for achievability. By Section~\ref{sec:contact}, throughout
+\[
+ 0.62126108950375410309\ldots=c_{\rm crit}<c\le c_*
+\]
+any strict separable improvement requires a positive measure of successes with \textbf{both} outer principal blocks nonreal and \(N\ne I\) on those very same records. This statement holds even when the choice of which site to restrict is made separately on each record. All-real product maps are in particular covered. The local protocol bound \cite{plateau} already applies to arbitrary complex LOCC here.
+
+\subsection{A test with two label blocks}
+
+Use \(V,B,E,C,D_G,D_N,D_b\) from Section~\ref{sec:contact}. In sector coordinates set
+\[
+ r_1=(2-m,1,0,0)^t,\quad r_2=(0,0,m,2m-1)^t,\quad r_3=(1,0,0,0)^t.
+\]
+Let \(C_j=r_j^tCr_j\), \(G_j=r_j^tD_G r_j\), \(N_j=r_j^t D_Nr_j\),
+\(H_j=r_j^tD_b r_j\). Write \(W=H\times G_{\rm vec}\) with the three-vectors of these entries. These are the weights used for a flat label in Section~\ref{sec:fixed}. In particular \(W\cdot H=W\cdot G_{\rm vec}=W\cdot N_{\rm vec}=0\), the last identity by expansion. Define
+\[
+ d=(90W_1 C_2,-90W_1 C_1,0)^t,\qquad
+ \mathcal H_\pm=\sum_{j=1}^3(100 C_2 W_j\pm d_j)r_jr_j^t,\qquad
+ \mathcal H=\mathrm{diag}(\mathcal H_+,\mathcal H_-).
+\]
+Here \(d\cdot C_{\rm vec}=0\). The two blocks deliberately use different weights. On \(I=[2068600,2081020]/10^6\) the first two weights of both blocks and \(C_2\) are positive, checked by integer Bernstein coefficients. We have
+\[
+ W_3=128m(m+1)(m-1)^3(m^2-3m+1)P(m).
+\]
+Thus \(\mathcal H\succeq0\) on \(I\) through \(m_*\), the latter strictly inside \(I\). Its normalization \(D=\operatorname{tr}[\mathcal H(I_2\otimes C)]\) is positive there.
+
+\subsection{The polynomial check}
+
+Use exactly the coordinates of Section~\ref{sec:initial} with \(y=0\). In particular \(G=L^2/\gamma\), \(N=R/u\) and \(X=2(L\otimes L\otimes I_2)(z_0 V+bB+eE)\). The polynomial identity is
+\[
+ 95793224400000\,m^3\left\{
+ \operatorname{tr}[\mathcal H(R\otimes X^\dagger(I_2\otimes I_2\otimes R)X)]
+ -4\gamma^2u^2z_0^2D\right\}
+   =\sum_{a,d',j}\gamma^a g_{ad'j}^t Q_{ad'j}g_{ad'j}.
+\]
+In \texttt{real\_outer.py} the groups are the ordered sublists of the earlier groups obtained by setting \(y=0\) and keeping successive entries independent at \(m=2\). This only specifies a list. The sizes are
+\(25,23,19,20,16,16,13,14,7,8,6,7,6,6,5,5\).
+The first 1654 rows of \texttt{real-outer.txt} store the lower triangles of the sixteen symmetric matrices by rows, each entry as ascending coefficients in \(m\). The last row is the common factor on the left. The verifier checks the full polynomial identity and all 544 positive definite matrix controls at Bernstein degree 33 on \(I\), using the characteristic-polynomial test of Section~\ref{sec:initial}. Execute with python-flint and assertions enabled.
+
+\begingroup\footnotesize\begin{verbatim}
+python -B real_outer.py
+\end{verbatim}
+\endgroup
+
+At \(z_0=1\) divide by the common factor times \(4\gamma^2u^2 D\). The result is
+\[
+ \operatorname{tr}[\mathcal H(N\otimes T^\dagger(G\otimes G\otimes N)T)]/D\ \ge 1 .
+\]
+This is precisely the normalized central test of Section~\ref{sec:localization}. Both label blocks are diagonal in the label index, so projecting that index by \(\pi\) does not change the test. On a record with \(N=I\), the two blocks add to \(200 C_2 \sum W_j r_jr_j^t\). After normalization this is exactly the test from Section~\ref{sec:fixed} on the second interval, allowing arbitrary complex \(G,b,e\). Crucially a single functional therefore bounds every allowed record. Integration gives \(4p\le1\). The upper bound uses only positivity of the omitted central effects before projection.
+
+On records with \(N=I\), the equality statement is the one proved in Section~\ref{sec:fixed}. On outer-real records equality forces all groups to vanish. At \(z_0=1\) the groups with \(a=d'=1\) contain \(2tu,xu\), and after \(t=x=0\) they include \(\pm mu z_j\) for \(1\le j\le4\), with a choice of sign for each. The groups with \(a=d'=0\) contain \(\gamma(1-u^2),\gamma v,2m(t-1)w\). Their vanishing forces the flat point. The differentials of these entries span the cotangent space at that point, by the same triangular elimination. Since the Gram blocks and scalar weights are strictly positive there, the Hessian of the normalized test in the nine real coordinates is positive definite, also at \(m_*\).

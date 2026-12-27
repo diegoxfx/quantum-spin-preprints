@@ -1,7 +1,7 @@
 \section{A rational certificate}\label{sec:cert}
 Write
 \[
- K=.919563759,\quad H_*=K+S_*+4C_Q/\gamma,\qquad
+ K=.919885,\quad H_*=K+S_*+4C_Q/\gamma,\qquad
  F_4=4[t^2]\widehat C(t)/\gamma .
 \]
 We prove the following inequality on $r_0\le r\le1$, $0\le z\le1$:
@@ -15,16 +15,20 @@ Thus for $0\le z\le.32$ the last term is bounded below by $-F_4z^4$.
 \subsection{Lower estimates for the recovery terms}
 For $0\le z\le.2$ the auxiliary version of \eqref{eq:rec} obeys
 \[
- \mathcal P_{\rm v}(r,z)\ge P_{\rm v}(r)(1-2.4z+z^2),\quad
+ \mathcal P_{\rm v}(r,z)\ge P_{\rm v}(r)(1-2.2z+z^2),\quad
  P_{\rm v}(r)=1-r^2+\frac{2r^3(1-r)}{Q_{\rm v}},\quad
  Q_{\rm v}=r(3-2r)+.2(1-r).
 \]
 Indeed the increment over $1-r^2$ before multiplying by $(1-z)^2$
 is $2r(1-r)(r^2-z^2)/[(1-z)(r+z)+2r(1-r)]$. Its denominator
 is at most $Q_{\rm v}$. The loss from replacing $r^2$ by $r^2-z^2$
-in the numerator with this denominator is at most $2P_{\rm v}z^2$,
-since $P_{\rm v}Q_{\rm v}\ge r(1-r)$ by the certificate. Use
-$2z^2\le.4z$ and $(1-z)^2\le1$.
+in the numerator with this denominator is at most $P_{\rm v}z^2$,
+since
+\[
+ P_{\rm v}Q_{\rm v}=r(1-r)(3+r)+.2(1-r^2)(1-r)\ge2r(1-r).
+\]
+Multiplication by $(1-z)^2\le1$ does not increase that loss.
+Use $z^2\le.2z$.
 For $0\le z\le.32$ use $(z-.32v_r)_+\le z(1-v_r)$, so
 \[
  \mathcal B(r,z)\ge
@@ -35,7 +39,7 @@ integrand, with all functions inside evaluated at $v$. Define
 \begin{align*}
  D_{\rm v}&=J_0 P_{\rm v}/16,\qquad a_*=2(1+2b')w k v_r,\\
  U&=\int [v(T+E)+w(k+k^2(2v-1))]+I/8+D_{\rm v},\\
- V_0&=\int [T+2E+2wk-a_*]+2.4D_{\rm v},\\
+ V_0&=\int [T+2E+2wk-a_*]+2.2D_{\rm v},\\
  W&=\int [E+w(k-k^2)-a_*]+c_*I+D_{\rm v}.
 \end{align*}
 To account for $B_g$ now increase these three quantities,
@@ -89,7 +93,7 @@ The second uses $C'\le C$ as before. Use $C/A\le1.25$ for the last
 inequality in \eqref{eq:k2}.
 
 \subsection{Reduction to one-dimensional signs}
-Put $z_0=.075$ and define
+Put $z_0=.0685$ and define
 \[
  M=A_*+U-K,\quad N=D_0+V_0,\quad D=H_*+K_2+W-z_0^2F_4 .
 \]
@@ -135,7 +139,7 @@ Nonnegative coefficients suffice since the basis is nonnegative
 and sums to one. If needed the program bisects by repeated adjacent
 averaging, checking both children. For the two bivariate tests
 \eqref{eq:radialD}--\eqref{eq:radialG} use the tensor product basis
-and alternate axes when bisecting. These tests close with four
+and alternate axes when bisecting. These tests close with two
 rectangles and one rectangle respectively. The strict check for $\mu/r$ also
 requires positive endpoint coefficients in each accepted interval.
 For the main projection test use $\kappa$ in the first branch and
@@ -153,8 +157,7 @@ $\widehat C(z^2)$. The choice of $H_*$ cancels $Q$. Taking limits gives
 \[
  U_0\ge\frac\gamma4\big[K-H_*L-J_1 B_0(b')\big].
 \]
-The right side exceeds the left by more than $0.000000419$,
-with difference approximately $4.19553968\cdot10^{-7}$. This excludes the
+The right side exceeds the left by more than $0.00000067$. This excludes the
 candidate limiting probability. If a larger limiting probability
 were possible, independent random discarding of answers would yield
 the excluded one, preserving conditional fidelity. This proves

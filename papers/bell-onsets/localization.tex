@@ -1,0 +1,231 @@
+\section{The onset of the separable gain and two conjugate classes of successes}\label{sec:localization}
+Consider one copy of the real four-party state \(\Theta_c\) and exact extraction of the two prescribed Bell pairs. Use the normalized success form and the central columns of \cite{base}. The baseline \(1/4\) is attained by the real sign protocol. Use the matrices and the rational box in Section~\ref{sec:contact}. Put \(\delta=m-m_0>0\) and \(\beta=(i_0,j_0,k_0)\), with all three entries evaluated at the isolated solution.
+
+For all sufficiently small \(\delta>0\), every strict improvement over \(1/4\) by a complete separable instrument requires both of two complex conjugate families of successful product maps. Each accounts for half the mass in the two specified nonflat neighborhoods, up to a relative error of order \(\sqrt{\delta}\). This applies to every strict improvement, with no assumption of near-optimality. In particular the restriction to real local effects is consequential even when required only at one site per success, with the site allowed to vary.
+
+\subsection{Central effects and normalization}
+
+Write \(\xi=(G,N,b,e)\) for a normalized success. In local coordinates at the flat point \(F=(I,I,0,0)\) use \(r=(\log G,\log N,b,e)\), with ten real entries. Write \(\iota\) for the inclusion of three real directions in the following order:
+\[
+ \iota(r_1,r_2,r_3)=(r_1 Z,r_3 Z,r_2,-r_2).
+\]
+Write \(A_+,A_-\) for the contact filters and shears in Section~\ref{sec:contact} and their complex conjugates, held fixed when \(m\) varies. Use small disjoint fixed balls about these points and the flat point in the log coordinates, invariant as a collection under the symmetries below.
+
+On the twelve central columns take \(W\) from the normalized success form. The two free local moduli cancel there. The filters on the three outputs are \(U,U,H_B\), with \(U^\dagger U=G\) and \(H_B^\dagger H_B=N\). Write \(W_0\) for the flat matrix at the current \(m\). Define
+\[
+ Q(\xi)=\tfrac12\pi(N)\otimes W^\dagger W,\qquad
+ J=I_2\otimes W_0^\dagger V/\sqrt2,\qquad
+ \widehat Q=J^\dagger Q J,\qquad
+ \pi(N)=(N+Z\bar N Z)/2 .
+\]
+Thus \(J\) includes the unnormalized sector columns of \(V\), \(J^\dagger J=I\otimes C\), \(Q(F)J=J\), and
+\[
+ \widehat Q(\xi)=\pi(N)\otimes T^\dagger(G\otimes G\otimes N)T,\qquad T=V+bB+eE .
+\]
+The projection is only on the separate label. It preserves positivity of positive products across this cut, which is enough because the failures are separable as well.
+
+Give each successful record mass four times its actual probability. The measure \(\mu\) so obtained has \(q=\int d\mu=4p\), and
+\[
+ \int Q\,d\mu\ \preceq\ I_{24}.
+\]
+Indeed a normalized product map has probability \(1/2\), so its removed squared scale is half the record mass. Central compression and the label projection preserve the identity and positivity of the sum of omitted product effects. The same inequality holds for every restriction of \(\mu\).
+
+Complex conjugation and the involution
+\[
+  (G,N,b,e)\mapsto (ZGZ,ZNZ,-e,-b)
+\]
+act by conjugation and signed permutations on these matrices. For the latter action interchange the two outer sites, exchange columns \(0,2\) and \(1,3\) of the fourth site and include the signs given by \(Zh=z,\ Zf=-g\). Equivalently the output action is \(-\mathrm{Swap}_{AC}Z^{\otimes3}\), accompanied by \(Z\) on the label. On the compressed matrices the involution acts by the diagonal sign of the two blocks in Section~\ref{sec:contact}. Projection commutes with the actions. Averaging preserves all displayed inequalities. In particular the symmetric part of a mean of the log coordinates belongs to the three-dimensional subspace \(\iota\).
+
+\subsection{A test stationary at the flat point}
+
+At the solution write \(H_*=xx^t+y_r y_r^t\) and \(D_*=\operatorname{tr}(H_* (I\otimes C_*))\). A star indicates evaluation at \(m_0\). We vary the two real vectors slightly, keeping their two supports, to form \(H_m=x_m x_m^t+y_m y_m^t\). With \(D_m=\operatorname{tr}(H_m(I\otimes C_m))\) put
+\[
+ f_m(\xi)=\operatorname{tr}(H_m\widehat Q(\xi))/D_m .
+\]
+This is nonnegative, \(f_m(F)=1\), and \(\int f_m\,d\mu\le1\). Its symmetries ensure that only the three indicated first derivatives at \(F\) can be nonzero.
+
+Let \(D_j\) denote the three compressed tangent matrices, in the order \(I\otimes D_G,I\otimes D_b,I\otimes D_N+Z\otimes C\). At the solution their contractions with \(H_*\) vanish. The three pairs \((D_j x,D_j y_r)\) are independent by the strict principal-minor test of their real Gram matrix in \texttt{onset.py}. Each member respects the corresponding block. These pairs, times \(2/D_*\), are the gradients of the three normalized first derivatives with respect to the eight allowed ray entries. Consequently the implicit function theorem gives real analytic \(x_m,y_m\) through the prescribed rays for which the gradient at \(F\) vanishes identically. One may vary the two rays only along the three pairs at \(m_0\).
+
+Let \(Q_A=(Q(A_+)+Q(A_-))/2\) and \(M(m)\) have the frozen coordinates of Section~\ref{sec:contact}. The projection fixes the two contact label matrices. The two values of \(f_m\) coincide, so
+\[
+ 1-f_m(A_\pm)=\operatorname{tr}(H_m M(m))/D_m
+             =\alpha\delta+O(\delta^2),\qquad
+ \alpha=\operatorname{tr}(H_* M'(m_0))/D_*>0 .
+\]
+The derivative in the rays contributes zero since \(M(m_0)x=M(m_0)y_r=0\). The upper proof gives \(M(m_0)\succeq0\) with precisely this kernel. The derivative is \(4(M_1-M_0)/(3-m_0)\) for the first two Bernstein controls and exceeds \(64 I\), as certified in \texttt{onset.py}.
+
+\subsection{Uniform control including unbounded filters}
+
+Here we supply the compactness estimate used in the asymptotic argument. On the three balls and their complement, for some constants \(a,K>0\) independent of small positive \(\delta\),
+\[
+\begin{array}{ll}
+ f_m\ge1+a\|r\|^2 &\text{near }F,\\
+ f_m\ge1-\alpha\delta-K\delta^2+a\|\xi-A_\pm\|^2 &\text{near }A_\pm,\\
+ f_m\ge1+a &\text{elsewhere}.
+\end{array} \tag{1}
+\]
+Distances use the real coordinates above. Moreover each bounded sublevel set of \(f_m\), united over \(m\) sufficiently near \(m_0\), has compact closure in the physical domain.
+
+\textbf{Local Hessians.} At the parameter \(m_0\), the Gram proof of Section~\ref{sec:dual} has positive definite compressed matrices. The equality argument of Section~\ref{sec:interpolation} also gives positive definite Hessians in all ten real variables. Here are the differential details. At each interior contact the weight-one odd groups of the certificate vanish after compression. Their linear combinations include, with \(z_0=1\), the quantities
+\[
+ \theta(t-t_*),\quad\theta x',\quad
+ \theta((y')^2-(y'_*)^2),\quad \theta(\gamma-\gamma_*) .
+\]
+Here \(t,x',y',\theta,v,w,z_j\) are the Cholesky and shear variables of Section~\ref{sec:dual}, and the subscript now denotes the relevant contact. At the flat point the groups also include \(\theta y'\). At the nonflat point \(y'_*\ne0\). Hence a tangent in the Hessian kernel has zero variation in all three coordinates of the first filter. Next, subtract multiples of \(\theta\) or \(\theta y'\) with the same parity and contact value from \(\theta\gamma\) times each of \(v,w,z_1,\ldots,z_4\), whenever the contact value is nonzero. At the conjugate contact the parity gives the conjugate values automatically. This forces the six variations to vanish. Finally \(\gamma(\theta^2-\theta_*^2)\) in the even group fixes the remaining variation. All inclusions are those of \texttt{rigidity.py}. The coordinates are nonsingular on this open domain. The normalized square identity thus proves the assertion about Hessians.
+
+\textbf{Moving the interior zeros.} At the flat point stationarity holds by construction. At the nonflat contact there is a unique nearby stationary point by the nonsingular Hessian. It varies analytically, with its conjugate in the opposite ball. The composition of the two symmetries fixes this point by uniqueness. In particular the two off-diagonals are imaginary and the shears obey \(e=-\bar b\). These are precisely the symmetry conditions used in the contact compression. The minimum value on the nonflat ball is \(1-\alpha\delta+O(\delta^2)\), since the point moves by \(O(\delta)\). Taylor's theorem, absorbing the square of this displacement in the constant, gives the first two bounds in (1).
+
+We explain why there is no loss of uniformity at the boundary of filter space. On each of the thirteen bands continue the polynomial identity for the normalized cost using the moving rays and the current \(m\). On a contact band subtract the value at its own new stationary point in place of one. On the other bands retain subtraction of one. The identity exists with positive definite compressed matrices throughout a neighborhood of \(m_0\). The argument uses three finite-rank facts.
+
+\par\smallskip\noindent\textbf{1.}\enspace The general span has dimension at most 1051 for all positive chart parameters by \texttt{ranktop.py}. Changing the subtracted constant adds a multiple of a square already in this span. All additional samples, crossings and the last contact of Section~\ref{sec:loci} vary continuously. The finitely many nonzero divisors, strict discriminants, transverse intersections and pivot minors persist. The universal and additional boundary vanishing arguments there use only the two-ray form, the specified symmetry and these open conditions. The subtracted term contains \(\gamma^2\theta^2\), which vanishes through order three at these boundary samples.
+\par\smallskip\noindent\textbf{2.}\enspace In the interior the value and first derivatives vanish by the new subtraction, stationarity and homogenization. The same parity groups are compressed at the continued interior contact. For each of the five modes the nonzero derivative minor persists. Thus the upper dimensions \(1010,1006,1003,1000,993\), respectively for plain, flat, atom, cross and last, continue to hold for the joint span of the compressed columns and target.
+\par\smallskip\noindent\textbf{3.}\enspace The matching square minor of each coefficient system in Section~\ref{sec:dual} remains invertible. Start at an exact positive definite Gram solution at \(m_0\). Keep the other coordinates fixed and solve the selected rows in the selected coordinates. The dimension bound gives the full identity. The coordinates vary continuously and positive definiteness persists. There are finitely many bands, so there is a common neighborhood and a common positive lower bound on the least eigenvalues.
+
+\textbf{Unbounded first filter.} On any noncontact band the uncompressed odd group with weight \(\gamma\) contains \(\theta z_0\) in its span. This bounds the excess over the subtracted value below by a positive constant times \(1/\gamma\). In a contact band use the weight-one odd group containing \(\theta(\gamma-\gamma_{\rm contact})z_0\) after compression. The lower bound there is a positive constant times \((\gamma-\gamma_{\rm contact})^2/\gamma^2\). The coefficients representing these polynomials are uniformly bounded by the polynomial span tests of \texttt{rigidity.py} and the persistent pivot choices. The reciprocal chart preserves \(\gamma\) and the cost, since its positive factors cancel in the normalization. Thus \(\gamma\to0\) forces \(f_m\to\infty\) uniformly. Equivalently the first filter stays in a compact set on bounded sublevels.
+
+\textbf{Other escape directions.} Return to unit directions \(h,z,f,g\) and absorb the common column scale. For the two terms of \(T\) carrying the variables \(\alpha',\beta'\) of Section~\ref{sec:contact} the respective matrices are
+\[
+ R=z f^t+\tfrac b2 z h^t+\tfrac e2 h z^t,\quad
+ S=h g^t+\tfrac b2 z h^t+\tfrac e2 h z^t,\qquad R-S=2k\ell I .
+\]
+For any unit label row \((u,v)\) the two rays contract to two independent pairs \((\alpha',\beta')\). Indeed, in sector coordinates these are
+\[
+ (u(a,b'),v(c',d)),\qquad (v(g',h'),u(e',f')),
+\]
+using the ray notation of Section~\ref{sec:loci} with primes to avoid ambiguity. The determinants \(ah'-b'g'\), \(c'f'-de'\) are nonzero by \texttt{onset.py}. Both components of the first pair in outer coordinates are nonzero, since they are the sum and the \(Z\)-transformed difference of the sector components, and \(ad-b'c'\ne0\).
+
+For any column \(w\) on the last factor the two corresponding outputs before the first filters are
+\(\alpha'\otimes Rw+Sw\otimes\beta'\).
+For fixed nonzero \(Rw,Sw\), the kernel in pairs has dimension one. If exactly one of the columns vanishes, the first pair cannot lie in the kernel. By compactness over unit label rows, normalized pairs of columns and nearby parameters, the summed squared norms dominate a uniform positive multiple of \(\|Rw\|^2+\|Sw\|^2\). The first filters are bounded with bounded inverses. Resolve the label and the last factor spectrally and sum. Since \(\pi\) preserves trace, this gives
+\[
+ f_m\ \ge\ c_1\operatorname{tr}N\left(\|R H_B^t\|_{\rm F}^2+\|S H_B^t\|_{\rm F}^2\right)
+ \ \ge\ c_2(\operatorname{tr}N)^2 .
+\]
+The constants are positive. Thus \(N\) also stays in a compact set. Independence of \(z h^t,h z^t\) bounds the two shears as well. The compactness assertion follows. The last estimate in (1) now follows from continuity and the three equality points at \(m_0\).
+
+\subsection{Where any strict gain must come from}
+
+Assume \(q\ge1\). Let \(w_\pm\) be the masses of the two nonflat balls and \(w=w_++w_-\). Use \(F_0\) for the flat ball and \(L\) for the complement of the three balls. Integrating (1) yields, with constants uniform over all such instruments,
+\[
+ (q-1)+\int_{F_0}\|r\|^2 d\mu+
+ \sum_{\pm}\int_{A_\pm\ {\rm ball}}\|\xi-A_\pm\|^2 d\mu+
+ \int_L(1+f_m)d\mu\ \le\ C\delta w . \tag{2}
+\]
+For the last term use \(f_m\ge1+a\) on \(L\). In particular \(w>0\) for any strict improvement. Test the compressed completeness inequality also on coordinate zero, normalizing its flat value to one. At the two contacts the value exceeds one by a uniform positive margin, as verified in \texttt{rigidity.py}. Take the balls small enough that the same is true there. At the flat ball the deviation is bounded in absolute value by \(C\|r\|\). Elsewhere the test is nonnegative. This gives
+\(w\le C(\sqrt{\delta w}+\delta w)\), whence
+\[
+ w=O(\delta),\qquad q-1=O(\delta^2).
+\]
+For improvements of order at least a fixed positive multiple of \(\delta^2\), the contact mass is of order \(\delta\). The estimates below do not require that lower bound.
+
+\textbf{The mean flat displacement.} Drop \(L\), let \(R=I-\int_{L^c} Q\,d\mu\) and \(P=J^\dagger R J\succeq0\). Write bars for the finite symmetry average. Let \(\iota s\) be the symmetric part of \(\int_{F_0} r\,d\mu\), without division by the ball mass. Equation (2), Cauchy--Schwarz in the two contact balls and Taylor expansion at \(F\) give
+\[
+ \bar P=w(I\otimes C-\widehat Q_A)-\sum_j s_j D_j+O(\sqrt\delta\, w),
+ \qquad \operatorname{tr}(H_m\bar P)=O(\delta w).
+\]
+The second estimate follows directly by integrating (1) on \(L^c\). In particular \(\|\bar P\|\le C(w+|s|)\). For \(Z_m=[x_m,y_m]\), positivity implies
+\[
+ \|\bar P Z_m\|_{\rm F}\le C\sqrt{\delta w(w+|s|)} .
+\]
+Use \(M(m)Z_m=O(\delta)\), the definition of \(M\) and independence of the three derivative pairs. They give
+\[
+ |s-w\beta|\le C\big(\sqrt\delta\,w+\sqrt{\delta w(w+|s|)}\big).
+\]
+This first bounds \(|s|=O(w)\), then proves
+\[
+ s=w\beta+O(\sqrt{\delta}\,w). \tag{3}
+\]
+These conclusions are uniform even when \(w/\delta\) tends to zero.
+
+\textbf{The two signs must occur.} Return to the original measure before averaging. The trace of \(P\) equals that of \(\bar P\), and \(\operatorname{tr}(H_m P)=\operatorname{tr}(H_m\bar P)\). Thus \(\|P Z_m\|_{\rm F}=O(\sqrt{\delta}\,w)\) as well. Take imaginary parts. Only the imaginary off-diagonals of the two logarithms, the two imaginary shears and the imbalance \(w_+-w_-\) can contribute to first order. The two imaginary shear derivative matrices coincide in the compression. Indeed \(V^t(B-E)\) is real symmetric. In the coordinates \((\alpha',\beta')\) of Section~\ref{sec:contact} with unit directions, the bilinear form giving this matrix is \(-k\ell\) times the symmetric matrix
+\[
+ \begin{pmatrix}
+ c I& h z^t\\ z h^t& c I
+ \end{pmatrix}.
+\]
+This identity follows by expanding the two tensor products. The common scaling for the unnormalized directions leaves the symmetry unchanged.
+
+The remaining four matrix pairs obtained by acting on \(Z_m\) are real-linearly independent at \(m_0\), hence uniformly so nearby. In \texttt{onset.py} the four matrices come from the two directions with off-diagonal entry \(\mathrm i\), the shear \(b=\mathrm i u\) differentiated at zero, and \((\widehat Q(A_+)-\widehat Q(A_-))/2\). Their real Gram matrix passes a strict principal-minor test. The integrated Taylor remainders are \(O(\sqrt\delta\,w)\) by (2). Consequently
+\[
+ w_\pm=w/2+O(\sqrt{\delta}\,w). \tag{4}
+\]
+This uses no symmetry assumption on the actual instrument.
+
+\subsection{Necessary local effects}
+
+In (2) and (4) choose the balls small enough to use continuity of the following compressions. Use unit directions and the normalized local effects of Section~\ref{sec:leaves}. Rescalings multiply these effects by positive numbers. For the outer sites take input columns \(1,2\), for the label take both inputs, and for the fourth site take columns \(1,3\), all indexed from zero. The four matrices are
+\[
+ [f,h]^tG[f,h],\qquad N,\qquad [g,z]^tG[g,z],\qquad
+ [f+b h,g+e z]^\dagger N[f+b h,g+e z].
+\]
+All are independent of the free moduli and output unitaries. At the two contacts the absolute imaginary entries in the first and third matrices exceed \(0.56\), and that in the second exceeds \(0.058\). In the fourth the off-diagonal at the positive contact is
+\[
+ -0.1053906492076\ldots+1.1925722424757\ldots\,\mathrm i .
+\]
+See \texttt{onset.py} for the interval tests. All four compressions are therefore nonreal on both balls. At each site, the two contact compressions also fail to commute. For \(G,N\) the two diagonal entries differ, and for the fourth compression both real and imaginary parts of the off-diagonal are nonzero. These properties persist in sufficiently small balls. The noncommutation statement concerns these fixed two-dimensional restrictions.
+
+By (2) and (4) any gain puts positive mass in each ball. For a sufficiently large uniform \(K\), each ball even has positive mass within distance \(K\sqrt\delta\) of its contact, by the second-moment estimate. Thus no improvement is possible if, on almost every nonzero success, at least one local effect is real in the specified input basis. The restricted laboratory may depend on the record. This statement is for product refinements into maps to the target qubits. It applies in particular to instruments with a product Kraus representation by real matrices. Their optimum is \(1/4\) by the sign protocol. The bound survives conditional errors tending to zero by normalizing the four local maps to unit Frobenius norm and taking a weak subsequential limit as in Section~\ref{sec:center}. The union of the four real-effect conditions is closed, and the total mass of removed squared scales is bounded by the input dimension.
+
+A channel admitting real matrices on the joint system can behave differently. On a real input with a real pure target one may average a successful instrument with its conjugate and forget that extra bit. Its global Choi matrices are real, and its product realization can still require complex local matrices. In fact, the Choi matrix of the successful subchannel of any improving instrument after correcting all records to the same pure target cannot be invariant under transposition of the combined input-output factor of any one laboratory. Otherwise average its product Choi decomposition with the transposed one. This replaces each local rank-one term \(|v\rangle\langle v|\) there by the sum of projectors on the real and imaginary parts of \(v\). The same success subchannel would then have a product implementation real at that laboratory, retaining the original failure. This contradicts the previous paragraph. The statement uses the real structure of the specified bases.
+
+\subsection{An upper bound with the cost of the failure}
+
+All constants in this section are at the algebraic parameter unless a variable is indicated. Set
+\[
+ R_0=I-Q(F),\quad R_1=Q(F)-Q_A-\partial_{\iota\beta}Q(F),\quad
+ {\cal L}(D)=\operatorname{tr}(H_* J^\dagger D J)/D_* .
+\]
+Here \(J^\dagger R_1J=M(m_0)\). The kernel of \(R_0\) is exactly the range of \(J\), by the formula for \(2I-W_0W_0^\dagger\) in Section~\ref{sec:center}. Define
+\[
+ B_0=\tfrac12{\cal L}(\partial_{\iota\beta}^2 Q(F)),\qquad
+ S={\cal L}(R_1R_0^+R_1),
+\]
+with the second derivative along the linear path in log and shear coordinates and \(+\) denoting the Moore--Penrose inverse. These quantities are positive. Their interval evaluation uses
+\(R_0^+=(R_0+P_J)^{-1}-P_J,\quad P_J=J(I\otimes C)^{-1}J^\dagger.\)
+
+Choose any sequence of improving instruments with \(\delta\downarrow0\) and pass to a subsequence with \(w/\delta\to\lambda\). We may average under both symmetries, since \(w,q\) and the flat symmetric displacement are unchanged. We claim
+\[
+ \limsup\frac{q-1}{\delta^2}
+ \le \alpha\lambda-(B_0+S)\lambda^2 . \tag{5}
+\]
+
+Fix a large number \(L_0\) and drop from the measure just \(f_m>L_0\). Both contact balls and the flat ball are retained. The dropped mass is at most \(C\delta^2/L_0\) by (2), with \(C\) independent of \(L_0\). By properness the retained part outside the balls has bounded \(Q\) at fixed \(L_0\) and mass \(O(\delta^2)\). Define \(R'=I-\int_{\rm retained}Q\,d\mu\succeq0\). Taylor expansion using (2) and (3) gives
+\[
+ R'=R_0(m)+w R_1+o(\delta)
+\]
+in operator norm, where \(R_0(m)=I-Q_m(F)\). Here the mean integral of the flat log coordinates is \(\iota s\) by symmetry. The integrated error from the nonflat balls is \(O(\sqrt{\delta}\,w)\).
+
+Split the space into \(\operatorname{ran}J_m\) and its orthogonal complement. The complementary block of \(R'\) is bounded away from zero and its inverse, extended by zero, tends to \(R_0^+\). The Schur complement on \(\operatorname{ran}J_m\) is nonnegative. Since \(R_0(m)J_m=0\) exactly, this gives
+\[
+ 1-\int_{\rm retained} f_m\,d\mu
+ =\operatorname{tr}(H_m J_m^\dagger R'J_m)/D_m
+ \ \ge\ w^2 S+o(\delta^2).
+\]
+
+The flat ball may be chosen convex in \(r\) with \(f_m\) strictly convex there by the Hessian result. Its mass \(a_F\) is \(1+O(\delta)\). By Jensen and (3),
+\[
+ \int_{F_0}(f_m-1)d\mu
+ \ \ge\ a_F\big(f_m(\iota s/a_F)-1\big)
+ = w^2 B_0+o(\delta^2).
+\]
+The function on the right is evaluated in log coordinates. The two nonflat balls together contribute at least \(-\alpha\delta w-O(\delta^2w)\) to the same excess, by (1). The rest of the retained measure has nonnegative excess. Combining the two bounds for the integral gives (5) with an additional \(C/L_0\) on the right. Let \(L_0\) tend to infinity.
+
+Optimizing the parabola gives
+\[
+ \limsup_{\delta\downarrow0}
+ \frac{p_{\rm SEP}(\Theta_c)-1/4}{\delta^2}
+ \le K_m=\frac{\alpha^2}{16(B_0+S)}
+ =0.00413928565318957\ldots .
+\]
+Use approximating instruments within \(o(\delta^2)\) of the supremum, or finite attainment as below. In the physical overlap coordinate the bound is
+\[
+ K_c=K_m\left(\frac{(1+m_0^2)^2}{4m_0}\right)^2
+ =0.04699510907708719\ldots .
+\]
+If the coefficient is attained, every sequence attaining it has \(w/\delta\to\alpha/(2(B_0+S))=0.01185684576029227\ldots\) by the strict maximum in (5). The subtracted Schur cost is significant. Omitting it would give only \(0.0162100\ldots\) in the \(m\) coordinate. All numerical enclosures in this argument use \texttt{onset.py} with assertions enabled.
+
+\subsection{Finite attainment and existence of a coefficient}
+
+For completeness, consider each normalized local map of unit Frobenius norm to a target qubit. Allow a success flag only if the output lies in the line of the pure target, including a zero-amplitude output. For failures use the same dimensions, by refinement of product effects. The set of pairs consisting of the global product effect and the counted probability is compact and semialgebraic at fixed \(m\). All constraints together with the parameter are polynomial in real coordinates after adjoining the positive normalization roots. Each effect has trace one, so the total weight is fixed at 72. The pair consisting of identity and the probability lies in 72 times the convex hull. Conversely any such representation is an instrument. In the real vector space of Hermitian effects and one scalar, Carathéodory's bound gives at most \(72^2+2\) records. Thus the exact optimum is attained.
+
+Quantifier elimination for real closed fields makes the optimal graph semialgebraic over real algebraic numbers. It suffices to quantify the bounded number of records for attainability and forbid a strictly larger attainable probability. See \href{https://arxiv.org/pdf/1201.3731\#page=30}{Cohen and Mahboubi, §6.2, pp. 30--31} for a formal construction of quantifier elimination. The ratio in the preceding limit is bounded and semialgebraic. If it had distinct lower and upper limits, comparison with a rational number strictly between them would give two disjoint semialgebraic subsets of the positive line both accumulating at zero and partitioning a neighborhood there. This is impossible since each set is a finite union of intervals and points. Hence the limit exists. Its singleton is definable by the limit condition over the real algebraic numbers and is therefore algebraic. A lower construction is required to prove that this coefficient is positive or to identify it with \(K_m\).

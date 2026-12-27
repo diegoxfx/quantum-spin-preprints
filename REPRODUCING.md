@@ -19,11 +19,11 @@ python -B verify.py --python --paper werner-threshold
 python -B verify.py --all
 ```
 
-The last command checks the manifest and runs 116 standalone Python checks and eight C++17 kernels in `papers/`. Three of the kernels have Python drivers, giving 119 Python checks in the final count. Some drivers also call subsidiary scripts. The run is offline once the dependencies and compiler are installed. The separate two-qutrit check below requires the original data file.
+The last command checks the manifest and runs 134 standalone Python checks and 14 C++17 kernels in `papers/`. Six additional Python drivers handle compiled checks, giving 140 Python checks in the final count. Some drivers also call subsidiary scripts. The run is offline once the dependencies and compiler are installed. The separate two-qutrit check below requires the original data file.
 
 Use `--python` for standalone Python checks or `--cpp` for compiled checks and their drivers. Repeat `--paper` to combine directories. The driver selects the working directory for each script and builds the binaries and intermediate tables in temporary directories. For the complex triangular certificate `--jobs N` sets the number of simultaneous processes, with a default of four.
 
-The two triangular graph checks require signed 128-bit integers and arithmetic right shifts, checked at compile time. For C++ use a GCC- or Clang-compatible executable on `PATH` as `c++`, set `CXX` to its executable path, or set `ZIG` to the path of the Zig executable. If `ZIG` is set it takes precedence. The tested Windows build used Zig 0.14.1, C++17, optimization level 3, floating-point contraction disabled and no fast-math options. For example, in PowerShell with Zig on the search path, run
+For the full run, use Zig or a recent Clang with signed 128-bit integers, arithmetic signed right shifts and support for the C++ extension `_BitInt` up to 2,048 bits. The neighboring support and extended plateau certificates use this extension. Set `ZIG` to the Zig executable path or set `CXX` to the Clang C++ executable path. `ZIG` takes precedence. The Windows checks used Zig 0.14.1 and C++17 without fast-math options. The main driver uses `-O3 -ffp-contract=off` for the kernels it compiles directly. The individual drivers specify their own flags. The rank-crossing driver uses `-O2 -ffp-contract=off -ftrapv`, and the neighboring support kernels use integer arithmetic at `-O3`. For example, in PowerShell with Zig on the search path, run
 
 ```powershell
 $env:ZIG = (Get-Command zig).Source
@@ -38,13 +38,28 @@ Run the main checks for the prepared family and the unitary graph results separa
 
 ```sh
 python -B verify.py --python --cpp --paper bell-plateau
+python -B verify.py --python --paper bell-onsets
+python -B verify.py --python --cpp --paper bell-ranks --paper bell-neighbors
+python -B verify.py --python --paper bell-coincident
 python -B verify.py --python --cpp --paper unitary-graphs --jobs 4
 python -B verify.py --python --paper bell-interconversion --paper bell-statistics --paper bell-posteriors
 ```
 
 For [the plateau](papers/bell-plateau/), `loc/check.py` needs a little-endian machine and a compiler supporting signed 128-bit integers and arithmetic signed right shifts. It verifies the polynomial data, constructs temporary tables and runs `loc/verify.cpp` over both supplied trees. The final cumulative counts are **214,886 nodes and 886,048,020 checks**, at depth 43. This is a long calculation. The main driver runs `sep/upper.py` before `sep/continuous.py` and `sep/table.py`. The three scripts in `threshold/` run with that directory as their working directory so that the unrestricted check can read `all.txt`. The paper gives the interpretations of the input tables.
 
-For [the three unitary graphs](papers/unitary-graphs/), the runner compiles the complex triangular check and passes the executable to `check_boxes.py`. All **496 boxes** must pass. The separate real triangular check covers 31 closed slabs in each of two orientations. Floating-point calculations only suggest candidate multipliers. The final exclusions use integer tests. The number of subdivisions can vary by compiler.
+The full-interval extension in `bell-plateau/ranges/check.py` builds two kernels. The angular calculation ends at **206,720 nodes and 598,149,777 checks**. These totals are separate from the original calculation above.
+
+For [the three thresholds](papers/bell-onsets/), `certificates/verify.py` runs 19 subsidiary checks, including the complex, real and restricted-metric branches. It counts as one standalone Python check. Use the driver to preserve the subdirectories and parameters. For [neighboring supports](papers/bell-neighbors/), `check.py` first checks weights and radii and then builds and verifies the angle, high-contrast and quartic tables in a temporary directory.
+
+For [the unitary graphs](papers/unitary-graphs/), the runner compiles the complex triangular check and passes the executable to `check_boxes.py`. All **496 boxes** must pass. The separate real triangular check covers 31 closed slabs in each of two orientations. Floating-point calculations only suggest candidate multipliers. The final exclusions use integer tests. The number of subdivisions can vary by compiler.
+
+## Adaptive singlet extraction
+
+```sh
+python -B verify.py --python --paper antisymmetric-weights --paper antisymmetric-stars
+```
+
+[Weighted extraction](papers/antisymmetric-weights/) includes exact examples and numerical tests of the matrix formulas. For [the unbounded-turn protocol](papers/antisymmetric-stars/), the two `renewal` scripts check cycle identities, `game_four.py` checks the algebraic four-turn value and `game_tree.py` checks an explicit feasible strategy. The numerical `check_tags.py` reconstructs the four-party branches and verifies truncation probabilities and mean durations for two pure inputs. These numerical tests supplement the analytic arguments.
 
 ## Four-party antisymmetric-pair certificate
 
@@ -80,12 +95,13 @@ The all-copy argument, operational assumptions, public transcript and security p
 | Folder | Main check and its limits |
 | --- | --- |
 | [bell-crossing](papers/bell-crossing/) | The scripts check finite identities, record thresholds, filters, phases and stopping bounds. `check_joint_phase.py` verifies the discriminant identity and 78 positive coefficients for the adjacent phase product. `check_horizon.cpp` concerns a specified class of count tests. |
-| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational posterior and excursion estimates for 0.2977423. The final lower bound exceeds the competing upper bound by more than 0.000000419. |
+| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational posterior and excursion estimates for 0.2977377. The final lower bound exceeds the competing upper bound by more than 0.000000675. |
 | [bell-restrictions](papers/bell-restrictions/) | `check_polynomials.py` checks two scalar polynomials. `check_scalar.py` verifies the identities used for the joint instrument. `check_sep.py` tests the 32 successful product maps and 256 diagonal cells. |
 | [bell-patterns](papers/bell-patterns/) | `check_patterns.py` verifies identities for separate concavity, success values and angular evaluation in SymPy. `check_angles.py` brackets the root and 1/(2H) by rational Taylor bounds. The exclusion of an extremizing sequence is analytic. |
 | [bell-seven](papers/bell-seven/) | `check_determinant.py` uses the standard library to check `squares.json`. Expect 104 Gram certificates, 1,160 positive definite blocks, 15,917 pivots and 2,508 nonzero power coefficients. `check_scalar.py` checks the scalar expansions with SymPy. |
-| [bell-ranks](papers/bell-ranks/) | `certificate.cpp` uses outward integer rounding in six variables. The reference run visited 159,949 boxes, with 2,692 empty, 77,283 verified, zero open and maximum depth 66. |
-| [unitary-graphs](papers/unitary-graphs/) | `check_root.py` verifies the two polynomial certificates for the graph game. `edge.py` checks the spectral comparisons for H ≤ 3/10. `check_graphs.py` retains the five earlier JSON certificates and 1,779 Bernstein boxes. See the two triangular calculations above. |
+| [bell-ranks](papers/bell-ranks/) | `certificate.cpp` uses outward integer rounding in six variables. The reference run visited 159,949 boxes, with 2,692 empty, 77,283 verified, zero open and maximum depth 66. `flat_determinant.py` and `flat_identities.py` check the flat-link identities. The additional driver `crossing/check.py` runs symbolic checks and an interval calculation with 78,545 nodes. |
+| [unitary-graphs](papers/unitary-graphs/) | `check_root.py` verifies the two polynomial certificates for the graph game. `edge.py` checks the spectral comparisons for H ≤ 3/10. `check_graphs.py` retains the five earlier JSON certificates and 1,779 Bernstein boxes. See the two triangular calculations above. The four `turn_*.py` scripts treat four graphs, including a separate 1,783-box profile check. |
+| [bell-coincident](papers/bell-coincident/) | The three scripts check the separable construction, the restricted phase orbits and the weighted sector bound. |
 | [bell-plateau](papers/bell-plateau/) | The local, separable and threshold calculations are described above. `loc/robust.py` checks the imperfect-output constants. The statistical tests use the endpoint intervals from `sep/table.py`. |
 | [bell-interconversion](papers/bell-interconversion/) | `exact.py` encloses the separable probability for the forward conversion from ratio 3 to ratio 4 by rational arithmetic. The general conversion laws and the martingale theorem are analytic. |
 | [bell-statistics](papers/bell-statistics/) | `finite.py` encloses binomial tails for the order restriction, verifies the simple-null lower bounds and checks two sufficient tests for unrestricted local trials on prepared states. `quantiles.py` checks constants in the limiting comparison. |

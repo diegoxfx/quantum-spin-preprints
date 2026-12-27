@@ -1,0 +1,271 @@
+\section{Four turns for three equal tails}\label{sec:gamefour}
+
+\begin{theorem}\label{thm:gamefour}
+For the uniform mixture of the three singlets $01,02,03$ on two
+four-level systems, and for either tagged version with the additional
+full-rank maximally entangled target, the four-turn optimum is
+\[
+ p_4=p_{4,\lim}=\frac12+\frac{\lambda}{4}
+ =0.57151039266569650857\ldots,
+\]
+where $\lambda$ is specified below.
+\end{theorem}
+
+Here $p_2=1/3$, $p_3=5/9$ and $p_{\rm SEP}=1/\sqrt3$.
+We use three game steps from $\id_3$ and divide the payoff by three.
+Equation~\eqref{eq:shortgame} permits diagonal strategies even for
+the upper bound. The proof uses the exact polynomial checks in
+\texttt{game\_four.py}, which requires SymPy and enabled assertions.
+
+\subsection{Specifying the algebraic constant}
+For $0\le c\le b\le1$ write
+\[
+ s=b+c,\quad d=\frac{\lambda}{1-2\lambda},\quad
+ t=d(1+s^2),\quad u=s^2+t,\quad K=\frac32-\frac94\lambda .
+\]
+After cancellation the following expression is a polynomial,
+\begin{equation}\label{eq:gamepoly}
+\begin{split}
+ P={}&4(1-2\lambda)^2(1+t)\big(u-c(2+c)\big)(2+c)\\
+ &{}\times\left(K-\frac1{1+t}-\frac{b^2}{u-c(2+c)}-\frac c{2+c}\right).
+\end{split}
+\end{equation}
+Use the root $(b_*,c_*,\lambda)$ of $P=P_b=P_c=0$ in the closed
+cube of radius $10^{-25}$ in the infinity norm centered at
+\begin{equation}\label{eq:gamecube}
+ v=\begin{pmatrix}
+ 0.889948009933304734227348285\\
+ 0.121579905412478685612155966\\
+ 0.286041570662786034302907945
+ \end{pmatrix}.
+\end{equation}
+These decimals are exact rationals. In particular $0.286<\lambda<0.287$.
+
+In \texttt{proof\_root} let $H=(P,P_b,P_c)^\pt$, $J=H'$ and
+$M=J(v)^{-1}$. The map $x\mapsto x-MH(x)$ has Lipschitz constant
+less than $1/100$ on the cube and moves $v$ by less than $10^{-25}/100$.
+Indeed, bound each absolute row sum of $J(x)-J(v)$ by the radius
+times the sum of the coefficient one-norms of all first partial
+derivatives of entries in that row, since the cube lies in $[0,1]^3$.
+Multiplication by $\norm M_\infty$ gives the derivative bound.
+The contraction theorem gives existence and uniqueness in the cube.
+The same check gives
+\[
+ 1.71453117799708952572718<K+3\lambda<1.71453117799708952572719 .
+\]
+No hypothesis on other roots is needed.
+
+\subsection{An upper bound after the first draw}
+Let $x$ be the first spectrum. By \eqref{eq:gamesubsets}, the remaining
+two steps pay $\sum_i x_i q_i$ in expectation, with $q_i=Q_{ii}$
+and $Q=\E u_Su_S^\pt\preceq\diag(1/x_i)$ on the positive coordinates.
+Omit zero coordinates, or extend the subsets by excluding them. We claim
+\begin{equation}\label{eq:gameaffine}
+ \sum_i x_i(q_i-\lambda)\le K .
+\end{equation}
+It suffices for each $r\ge0$ to find $h\ge0$ of the same support with
+\begin{equation}\label{eq:gameprices}
+ \sum_{i\in S}h_i-\lambda\sum_i h_i\le
+ \left(\sum_{i\in S}r_i\right)^2\quad\text{for every }S,\qquad
+ \sum_i r_i^2/h_i\le K ,
+\end{equation}
+where $0/0=0$. Indeed, take $r_i=x_i\sqrt{(q_i-\lambda)_+}$ and
+$L=\sum_i x_i(q_i-\lambda)_+$. Cauchy--Schwarz and the two bounds give
+\[
+ L^2\le K\sum_i h_i(q_i-\lambda)
+ \le K r^\pt Qr\le K\sum_i r_i^2/x_i=K L .
+\]
+This implies \eqref{eq:gameaffine}. Averaging over the first draw
+gives the upper bound $K+3\lambda$.
+
+\subsection{Constructing the prices}
+Take $h=0$ for $r=0$. Otherwise permutation and scaling reduce the
+claim to $r=(1,b,c)$, since scaling $r$ by a factor scales $h$ by
+its square. With $z_i=h_i-r_i^2$ and $T=\lambda\sum_i h_i$, the
+subset conditions become
+\begin{equation}\label{eq:gamez}
+ z_i\le T,\qquad z_i+z_j\le T+2r_i r_j\quad(i\ne j),\qquad
+ \sum_i z_i\le T+2(s+bc).
+\end{equation}
+The root interval gives $d>2/3$, $t\ge s$ and $K>2-4\lambda$.
+
+\deephead{Region I, $t\le2(s-bc)$}
+Here $s>0$. Set $h_1=1+t$ and split $u$ between $h_2,h_3$.
+Then $T=t$, $z_1=t$ and $z_2+z_3=t+2bc$. We need
+$z_2\le\min(t,2b)$ and $z_3\le\min(t,2c)$, since $t\le2s$ handles
+the triple.
+
+If $u\le(2+c)s$, split $u$ in proportion to $b,c$.
+This gives $z_i\le2r_i$ for both indices and
+$z_2=bt/s+bc\le t$ since $bs\le t$, and likewise for $z_3$.
+The other test is
+\[
+ \frac1{1+t}+\frac{s^2}{s^2+t}\le\frac{2}{1+2d}=2-4\lambda .
+\]
+The numerator of the difference after clearing the positive
+denominators is $d(s^2-1)^2$.
+
+If $u>(2+c)s$, take $h_3=c(2+c)$ and $h_2=u-c(2+c)>0$.
+Now $z_3=2c\le t$ and $z_2=t-2c(1-b)\le t$. The region condition
+gives $z_2\le2b$. The remaining test in \eqref{eq:gameprices} is
+precisely $P\ge0$ in \eqref{eq:gamepoly}, also at $c=0$ by continuity.
+
+\deephead{Polynomial sign in Region I}
+The function \texttt{proof\_high} checks the required sign on the
+ordered unit square where $u>(2+c)s$. The computations use the
+$\lambda$ interval of \eqref{eq:gamecube}.
+\begin{enumerate}
+\item The rectangle $[113/128,115/128]\times[14/128,17/128]$
+contains $(b_*,c_*)$ in its interior. On the product of this
+rectangle and the parameter interval, both $P_{bb}$ and
+$P_{bb}P_{cc}-P_{bc}^2$ have nonnegative tensor Bernstein coefficients
+and positive values at the center. Every basis function is positive
+in the interior. At the specified $\lambda$ the Hessian in $b,c$
+is therefore positive definite in the interior. Convexity, the root
+equations and continuity give $P\ge0$ on the closed rectangle.
+\item Bisect both spatial coordinates recursively. Of the final cells,
+50 certify $P\ge0$ directly by Bernstein coefficients, four are
+excluded by order, three satisfy $u\le(2+c)s$, and four lie in the
+convexity rectangle. Boundaries follow by continuity or the proportional
+split above.
+\end{enumerate}
+After rescaling a coordinate to the unit interval, the degree-$n$
+Bernstein coefficient of the monomial of exponent $i$ at index $j$
+is $\binom ji/\binom ni$ for $j\ge i$, and zero otherwise. Apply this
+coordinate by coordinate. De Casteljau subdivision at the midpoint
+uses a common positive integer multiplier to keep all signs exact.
+
+\deephead{Region II, $t\ge2(s-bc)$ and $s\le5/3$}
+Set
+\[
+ T=\frac{\lambda}{1-\lambda}(1+s)^2,\qquad z=(T,2b,2c).
+\]
+Then $T=\lambda\sum_i h_i$. It is the weighted mean of $t$ and $2s$
+with weights $(1-2\lambda)/(1-\lambda)$ and $\lambda/(1-\lambda)$.
+Thus $T\ge2(s-bc)\ge2b$, giving \eqref{eq:gamez}.
+By concavity of $a/(2+a)$ for $a\ge0$ and $\lambda/(1-\lambda)>2/5$,
+\[
+ \sum_i r_i^2/h_i
+ \le\frac1{1+(2/5)(1+s)^2}+\frac{2s}{s+4}
+ \le\frac{2495}{2941}<K .
+\]
+The middle expression increases up to $5/3$, since clearing
+denominators in the derivative reduces the sign test to
+$8s^4+27s^3+43s^2-8s+18>0$.
+
+\deephead{Region III, $t\ge2(s-bc)$ and $s\ge5/3$}
+Now $2/3\le c\le b\le1$. Set
+\[
+ T=\frac{2\lambda(1+b^2+c^2+s+bc)}{2-3\lambda},\qquad
+ z_i=\frac T2+r_i(r_j+r_k)-r_jr_k,\quad\{i,j,k\}=\{1,2,3\}.
+\]
+All $h_i$ are positive since $r_i(1+b+c)>r_jr_k$.
+Then $T=\lambda\sum_i h_i$ and all pairs in \eqref{eq:gamez} are
+tight. The strongest singleton condition is $T\ge2(s-bc)$,
+equivalent to $t\ge2(s-bc)$. The triple requires $T\le2(s+bc)$,
+which follows from $T\le12\lambda/(2-3\lambda)<10/3$.
+
+Let $G_i=(2-3\lambda)h_i$. Since $K=3(2-3\lambda)/4$, the last test is
+\[
+ 3G_1G_2G_3-4\sum_i r_i^2G_jG_k\ge0,\qquad
+ \{i,j,k\}=\{1,2,3\}.
+\]
+Use the homogeneous expression
+\[
+ G_i=(2-3\lambda)\left(r_i\sum_n r_n-r_jr_k\right)
+ +\lambda\left(\sum_n r_n^2+\sum_{m<n}r_mr_n\right).
+\]
+Write $r=(3x+3y+3z,3x+2y+3z,3x+2y+2z)$ with $x,y,z\ge0$ by taking
+$y=1-b$, $z=b-c$, $x=c-2/3$. The function \texttt{proof\_low}
+expands the 25 nonzero coefficients of this degree-six polynomial.
+All are strictly positive for $0.286\le\lambda\le0.287$ even when
+each power of $\lambda$ is bounded separately by the endpoint chosen
+according to the sign of its coefficient. This proves
+\eqref{eq:gameprices}.
+
+\subsection{Attainment}
+For the low-trace branch choose $x=(3/4,3/4,3/4)$. The next step
+takes a uniform pair with entries $3/2$, zero elsewhere. The third
+step chooses one of them uniformly at the same value. The payoff
+$3/2$ saturates \eqref{eq:gameaffine} at trace $9/4$.
+
+For the other branch use $r=(1,b_*,c_*)^\pt$ and evaluate $t,u$
+at the root. Put
+\[
+ A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&1\end{pmatrix},\qquad
+ U=A-\lambda\mathbf1\mathbf1^\pt,\qquad
+ h=\begin{pmatrix}1+t\\u-c_*(2+c_*)\\c_*(2+c_*)\end{pmatrix}.
+\]
+Each row of $A$ indicates a subset. We have $Uh=(Ar)^{\circ2}$,
+with powers and quotients of vectors taken entrywise. Since
+$\lambda\ne1/2$, $U$ is invertible. This equation extends $h$ to
+nearby $r$ homogeneously of degree two. The function $\sum_i r_i^2/h_i$
+equals $K$ at the root, with all three derivatives zero by the root
+equations and homogeneity of degree zero.
+
+Define
+\[
+ w=U^{-\pt}(r/h)^{\circ2},\qquad
+ \alpha=\sum_S w_S,\qquad \pi=w/\alpha,\qquad x=\alpha h .
+\]
+The function \texttt{proof\_primal} checks $w>0$, $h>0$ and
+$\sum_i x_i>3$ by bounding every numerator and denominator by its
+value at the cube center plus or minus the radius times the sum of
+the coefficient one-norms of its partial derivatives. For orientation,
+\begin{align*}
+ \pi&\simeq(0.44789607,0.05455621,0.49754772)^\pt,\\
+ x&\simeq(1.96430767,1.76828402,0.21538674)^\pt .
+\end{align*}
+Differentiating at the stationary point gives
+$r/h=A^\pt\diag(w)Ar$. Thus the second moment matrix $Q$ for the
+law $\pi$ on the rows of $A$ satisfies $Qr=r/x$.
+Use \eqref{eq:gamestrategy} with this $r$. The second step uses its
+entire budget since $(Qr)_i x_i/r_i=1$. The diagonal $q=A^\pt\pi$
+gives
+\[
+ \sum_i x_i(q_i-\lambda)=h^\pt U^\pt w=\sum_i r_i^2/h_i=K .
+\]
+In the first draw use a uniform permutation of the high-trace branch
+with total probability $(3-9/4)/(\sum_i x_i-9/4)$, and otherwise use
+the low-trace branch. The mean is the identity and both branches
+saturate \eqref{eq:gameaffine}. Dividing $K+3\lambda$ by three
+proves Theorem~\ref{thm:gamefour}. Only diagonal operations on $AC$,
+classical announcements and the tag corrections are needed.
+
+\subsection{A twelve-turn protocol}
+An exact rational tree in \texttt{game\_tree.py} gives
+\begin{equation}\label{eq:gametwelve}
+ V_{11}^{\rm diag}(\id_3)>1.71842409,\qquad p_{12}>0.57280803 .
+\end{equation}
+The following recursion specifies the operations from the tree data.
+Coordinates in the file are numbered from zero. A node
+$\mathrm N(p,A,q,B,C)$ selects children $A,B,C$ with probabilities
+$p/10^6,q/10^6$ and the remainder, and similarly at any arity.
+The operation \texttt{swap} exchanges coordinates zero and two.
+
+A profile $(a,b)$ means that for passive vector $z$ and active
+resources at least $a_i z_i$ in each coordinate, the tree pays
+$\sum_i b_i z_i$ in expectation. A leaf $i$ has $a=b=e_i$ and takes
+only the prescribed amount in that coordinate. For children with
+profiles $(c^j,d^j)$ and probabilities $p_j$, use
+\[
+ a_i=\sum_{j:c_i^j>0}\frac{p_j}{c_i^j},\qquad
+ b_i=\sum_{j:c_i^j>0}\frac{p_j d_i^j}{c_i^j}.
+\]
+On outcome $j$ set the active vector to $z'_i=z_i/c_i^j$, or zero
+for a zero denominator. Its mean is $a_i z_i$. Exchange roles.
+The new active vector $z$ dominates $c_i^j z'_i$ coordinatewise,
+and averaging the child payment gives the stated $b$.
+
+At the root of the nine-step tree take $x_i=1/a_i$, $S=\sum_i x_i$
+and $B=\sum_i b_i x_i$. With active vector $\mathbf1$ and passive
+vector $x$ the payment is $B$. Prepend at most two steps. Set
+$r=3/S$ and $v=3/(S+3)$. With probability $v$ the first side draws
+a uniform permutation of $x$ and the other starts the tree, permuting
+all coordinates accordingly. Otherwise the first side takes
+$r\mathbf1$ and the second draws a uniform permutation of $rx$.
+Run the tree with roles exchanged and all amounts scaled by $r$.
+The mean constraints hold since $vS+(1-v)3r=3$ and $rS=3$.
+The payment is $(v+(1-v)r)B=6B/(S+3)$. The file checks the depth
+and strict bounds in \eqref{eq:gametwelve} by rational arithmetic.
+The unrestricted optimum for three equal tails remains open here.

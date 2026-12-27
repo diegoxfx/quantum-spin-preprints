@@ -1,0 +1,117 @@
+\input{header}
+\begin{abstract}
+We bound the probability of extracting the two diagonal Bell pairs
+of a coherent square after two neighboring laboratories have
+compressed their local supports. At the measurement fixing the
+second support, assume that the two flag blocks at that laboratory
+have orthogonal images before the measurement. A weighted family of
+bounds yields the harmonic mean of the matching weights when their
+ratio is at least two thirds. The ratio restriction disappears
+when the opposite link is flat, the two input subspaces at the
+first outer laboratory have small overlap, or the new link has
+bounded singular-value contrast. Each counted measurement outcome
+may have its own subsequent complete separable instrument. The proof
+uses adjugate identities for the two fixed supports, a projection
+onto the remaining subspaces and rational polynomial certificates.
+\end{abstract}
+
+\section{The neighboring measurements}
+Let $\Ph=(\ket{00}+\ket{11})/\sqrt2$. Four laboratories in cyclic
+order have one copy of
+\[
+ \psi=(\ket{0000}\Ph_{AB}\Ph_{CD}+
+        \ket{1111}\Ph_{AD}\Ph_{CB})/\sqrt2 .
+\]
+Each has a flag qubit and a data qubit. The target is
+$\Ph_{AC}\Ph_{BD}$ on a heralded success, up to local corrections.
+There is no additional shared entanglement. Refine the measurement
+record to one accumulated local operator $[i_0,i_1]$ per site $i$.
+Each block has two columns. At a fixed record put
+\[
+ \begin{aligned}
+ w(P)&=\Tr(P^\dagger P)/2,\\
+ m&=w(A_0 B_0^\top)w(C_0D_0^\top),&
+ n&=w(A_1D_1^\top)w(C_1B_1^\top).
+ \end{aligned}
+\]
+These are the weights of the two matchings considered individually.
+They are both one at the root and are separately linear in the local
+effects. We retain the physical scales already accumulated. Thus
+the squared norm $h$ of a successful final vector is its probability
+from the root, or its density in the chosen record measure.
+
+Suppose $[B_0,B_1]$ has rank two and $C_0^\dagger C_1=0$.
+Let $C$ make a local measurement next. Count only successes
+through outcomes for which the accumulated map at $C$ now has
+rank two. From each such outcome allow any complete separable
+instrument, including further filters on all sites. This means that
+successes and failures refine to product maps whose effects together
+sum to the identity on the remaining systems. In particular the
+bound covers continuations by local operations and classical
+communication (LOCC) with exact successes announced at finite
+times. The rank-two conditions fix the support on every subsequent
+history leading to success.
+
+\begin{theorem}\label{th:neighbor}
+Under these assumptions,
+\begin{equation}\label{eq:weighted}
+ 4\sum h\ \le\ \frac{2(n+\theta^2m)}{(1+\theta)^2}
+ \qquad(\theta\ge2/3).
+\end{equation}
+It holds for all $\theta>0$ if at least one of the following
+conditions holds on each contributing outcome.
+\begin{enumerate}
+\item $A_1D_1^\top$ has two equal nonzero singular values.
+\item The operator norm of the product of orthogonal projections
+onto the column spaces of $A_0,A_1$ is at most $2/3$.
+\item After the measurement the singular values $s_1\ge s_2$ of
+$C_1B_1^\top$ satisfy $(s_1^2-s_2^2)/(s_1^2+s_2^2)\le39/50$.
+\end{enumerate}
+Consequently
+\[
+             4\sum h\le\frac{2mn}{m+n}
+\]
+whenever the extra conditions apply or $n\ge2m/3$. We take the
+right side to be zero if $m=n=0$.
+\end{theorem}
+
+The harmonic mean is the minimum over positive $\theta$, at
+$\theta=n/m$ for positive weights. It improves the geometric mean
+in \cite{restrictions} strictly at unequal positive weights.
+For an LOCC prefix stopped at such records, take $\theta=1$.
+The sum of $(m+n)/2$ on the stopped histories is at most one by
+separate linearity and nonnegativity, giving the quarter bound.
+The loss relative to $(m+n)/2$ where the harmonic mean applies
+is $(m-n)^2/[2(m+n)]$. This gives a quantitative penalty for
+imbalance, even with outcome-dependent continuations.
+At the root, independent sign measurements on the flags attain
+$1/4$ with the prescribed order by letting $B,C$ go first.
+The odd sign products give two singlets by the determinant
+identity, each of the eight records having weight $1/32$.
+
+In the proof, $U$ records the overlap in the second condition
+and $v$ is the contrast in the third. Section~\ref{sec:nb-normal}
+reduces the theorem to a bound on each contributing outcome.
+Section~\ref{sec:nb-weights} gives the unrestricted range of
+weights. The subsequent sections establish the extensions.
+The hypothesis on the prefix is essential to the summation.
+This result leaves open the optimum if no such measurement
+occurs.
+
+\input{proof}
+\section{Reproduction}
+Run \texttt{python -B check.py --cxx clang++} in the source
+directory with the packages in the collection's requirements file,
+assertions enabled and a compiler with signed extended-width integer
+support. For Zig use \texttt{python -B check.py --zig --cxx zig}.
+The driver reconstructs the coefficient arrays and runs the tests
+in a temporary directory. The branch arguments determine which
+signs are needed at the boundaries.
+\begin{thebibliography}{9}
+\bibitem{restrictions} D.~Cifuentes and ChatGPT,
+\emph{Sharp one-quarter bounds for restricted Bell crossing},
+\href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-20/papers/bell-restrictions}{Preprint v1.0, 20 December 2026},
+the theorem on neighbouring sites and its proof in the sections
+on unrestricted subsequent filters and the scalar certificate.
+\end{thebibliography}
+\end{document}

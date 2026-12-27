@@ -1,0 +1,97 @@
+
+This input can be prepared deterministically from a coherent Bell
+square \cite{base}. All the optimizations here begin \emph{after}
+that preparation. The preparation may remove useful alternatives.
+A complete separable instrument (SEP) has product Kraus operators
+after refinement, with the sum of the product effects equal to the
+identity. We require this also of the failure part in the sense that
+the identity minus the sum of success effects is separable. No bound
+on the number of product records is imposed. Local operations and
+classical communication (LOCC) form a smaller class. The real protocol
+in Proposition~\ref{prop:quarter} succeeds with probability $1/4$.
+The local upper bounds in \cite{plateau}, together with the initial
+SEP interval proved here, show that this is the local optimum for
+every $c$.
+
+\subsection{Three transitions}
+Write $\sSE$ for the unrestricted complex SEP optimum and
+$\sflat$ for the SEP optimum when the effect at $B$ is proportional
+to the identity on every nonzero success. We use $\sLO$ for
+the LOCC supremum and $\zlim$ for its version with conditional
+error tending to zero.
+We use the determinant-one metrics $N$ at $B$ and $G$ common to
+$A,C$ in Lemma~\ref{lem:leaf}. Reality always refers to the prescribed
+bases. Call a successful record mixed in the following table if
+$N$ or $G$ has real entries. This condition can be satisfied by different
+metrics on different records. In the third row all local Kraus
+operators are real, including those on failures.
+
+\begin{theorem}\label{th:main}
+Let $p_j(c)$ be the optimal probability for one copy in a row of the
+table. In the first two rows the failure part may be complex.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Instrument class & Threshold $c_j$ & Leading coefficient $K_j$\\
+\midrule
+Complex SEP & $c_0=0.62126108950375\ldots$ & $0.04699510907708\ldots$\\
+SEP with mixed records & $c_d=0.62140109200447\ldots$ & $0.04725761362407\ldots$\\
+Real products & $c_*=\sqrt{(\sqrt{17}-1)/8}$ & $0.05742325040613\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then $p_j(c)>1/4$ if and only if $c_j<c<1$. Otherwise $p_j(c)=1/4$.
+Immediately to the right of $c_j$ the optimum is an analytic
+algebraic function with
+\[
+ p_j(c)=\tfrac14+K_j(c-c_j)^2+O((c-c_j)^3).
+\]
+The first two thresholds use the isolated roots of
+Sections~\ref{sec:contact} and~\ref{sec:four}. The entries for
+$K_j$ abbreviate the exact specifications in
+Sections~\ref{sec:complex}, \ref{sec:restricted} and~\ref{sec:real}.
+\end{theorem}
+
+The theorem is proved in stages. We recall the necessary single-record
+and support arguments of \cite{base} with their normalizations in
+Sections~\ref{sec:leaves}--\ref{sec:verification}. In particular the
+earlier flat-label threshold $c_*$ is an input to the comparison.
+Sections~\ref{sec:contact}--\ref{sec:interpolation} prove the first
+transition by excluding a supporting functional on one side and
+certifying it on the other. Sections~\ref{sec:localization}--\ref{sec:complex}
+give the matching probability near that transition. The two other
+classes are treated in Sections~\ref{sec:four}--\ref{sec:real}.
+The branch results are local in $c$. We give no numerical width for
+their intervals of validity. The values of $p_j$ away from those
+intervals need not be determined by the thresholds.
+
+For example $c=0.6213$ admits a complex SEP improvement. Every
+improving instrument has successful records of positive total
+weight on which \emph{both} metrics are nonreal. At $c=0.623$
+a diagonal $N$ suffices, while real products still cannot improve
+on the sign protocol. Sections~\ref{sec:resources} and~\ref{sec:channels}
+turn this distinction into results about sharing a reference.
+The real program in the conversion theorem is fully separable over
+complex Hilbert spaces. It supplies no extra entanglement in that
+theory.
+
+\subsection{Conventions and verification}
+We use $m=k/\ell$ for $c<1$. Section-local letters denote explicitly
+specified coordinates. In particular $c_0$ throughout this article
+denotes the first transition. Parenthesized numerical tags on
+displays in the branch and reference arguments are local to those
+arguments. References to equations in another section specify the
+section or the preceding construction.
+
+The computations are finite arithmetic certificates. Use
+\texttt{python -B certificates/verify.py} from this paper's source
+directory with the packages and assertions specified in the
+collection's reproduction guide. It runs all nineteen new checks.
+Within \texttt{certificates}, the subdirectories \texttt{main},
+\texttt{curvature}, \texttt{label} and \texttt{real} hold respectively
+the general tests, the balanced completion, the diagonal-label
+construction and the real product construction. A file named
+\texttt{check.py} or \texttt{branch.py} is local to the corresponding
+construction. The two earlier checks in Section~\ref{sec:verification}
+are shared with \cite{base}. All quoted phase-reference and
+semialgebraic results have source links at their point of use.

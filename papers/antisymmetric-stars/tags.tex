@@ -1,0 +1,256 @@
+\section{Stars and four-party pure states}\label{sec:tags}
+Take $w_i>0$ with $\sum_{i=1}^k w_i=1$. The bipartite input
+$\rho_w$ has support on just the center pairs,
+\[
+ \rho_w=\sum_{i=1}^k w_i\proj{0i^-}.
+\]
+There is also a pure-state realization with two additional
+laboratories $B,D$ of local dimension $m$. For a unitary
+$U$ of order $m$ put
+$\ket{\Phi(U)}=\sum_{s,t}U_{st}\ket{s,t}/\sqrt m$.
+Choose $k\le m^2$ unitaries $U_i$ orthogonal in the
+Hilbert--Schmidt inner product. The input and target are
+\[
+ \ket\Xi=\sum_{i=1}^k\sqrt{w_i}\ket{0i^-}_{AC}\ket{\Phi(U_i)}_{BD},
+ \qquad
+ \ket{\mathcal Y}=\ket{01^-}_{AC}\ket{\Phi(I_m)}_{BD}.
+\]
+One can take distinct products of the shift
+$X\ket j=\ket{j+1\bmod m}$ and the phase
+$Z\ket j=\exp(2\pi\mathrm i j/m)\ket j$. Tracing out $B,D$
+gives $\rho_w$. In a third model, the tagged mixture, replace the
+pure superposition by the mixture of its displayed terms with
+probabilities $w_i$. Here arbitrary unitary tags are allowed,
+including repetitions. The target remains $\mathcal Y$.
+
+\begin{theorem}\label{thm:star}
+For all three models,
+\[
+ p_{\rm SEP}=L=\sqrt{\sum_i w_i^2},\qquad z_i=w_i/L .
+\]
+For equal weights and $k\ge2$ the following statements hold.
+\begin{enumerate}
+\item If $k=2,3$, then $p_{\lim}<1/\sqrt k$.
+\item If $k$ is a square, three turns suffice to attain $1/\sqrt k$.
+\item If $k\ge5$ is nonsquare, a protocol attains $1/\sqrt k$,
+terminating almost surely with finite mean duration, but
+$p_{N,\lim}<1/\sqrt k$ for every fixed $N$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Success maps and separable operations}
+
+Use $A,B,C,D$ also for the corrected maps on a refined product
+branch, with output sizes $2,m,2,m$. Subscripts on $A,C$ denote
+columns. On a positive success $B,D$ are invertible by the target
+ranks. In the pure case undo these maps. The $AC$ part still lies
+on the singlet line, so linear independence of the tags implies
+that each $A_0 C_i^\top-A_i C_0^\top$ is alternating. In the
+mixtures positivity gives the same conclusion term by term.
+Some such difference is nonzero. Its two column pairs are then
+bases, and the alternating identity in dimension two gives
+$[C_0,C_i]=\gamma[A_0,A_i]$ for a common nonzero scalar on that
+pair. For any other $j$, subtract
+$\gamma(A_0 A_j^\top-A_j A_0^\top)$ from the corresponding
+alternating difference. The remainder $A_0(C_j-\gamma A_j)^\top$
+has rank at most one and is alternating. It vanishes, so $C=\gamma A$.
+
+Write $\delta_i=\det[A_0,A_i]$, $M=\sum_i\sqrt{w_i}\,\delta_i U_i$,
+$\ell_B=\Tr(B^\dagger B)/m$ and likewise for $D$. In the pure case
+the yield on this branch is
+\begin{equation}\label{eq:tags-det}
+ p=|\gamma|^2\frac{\norm{BMD^\top}_F^2}{m}
+  =|\gamma|^2|\det(BMD^\top)|^{2/m}
+  \le\ell_B\ell_D|\gamma|^2\sum_i w_i|\delta_i|^2 .
+\end{equation}
+The output on $BD$ is maximally entangled. Apply the
+arithmetic-geometric mean inequality to the squared singular values
+of each factor separately and use orthogonality for $\norm M_F^2$.
+For the tagged mixture apply the determinant argument to each
+nonzero term with $U_i$ in place of $M$, then sum with weights
+$w_i|\delta_i|^2$. For $\rho_w$ alone omit $B,D$ and put
+$\ell_B=\ell_D=1$. The upper bound is then the exact yield.
+
+Set
+\[
+ D_*=\sqrt L\,\diag(1,z_1,\ldots,z_k),\qquad
+ X=\sqrt{D_*}\,A^\dagger A\sqrt{D_*},\qquad
+ Y=\sqrt{D_*}\,C^\dagger C\sqrt{D_*}.
+\]
+The nonnegative quantity
+\begin{equation}\label{eq:tag-price}
+                   \ell_B\ell_D\,\Tr(XY)/2
+\end{equation}
+is multilinear in the four effects. At positive success,
+$Y=|\gamma|^2 X$. The minors of $X$ on the center pairs sum to
+$\sum_i w_i|\delta_i|^2$. The sum over all pairs is at most
+$\Tr(X^2)/2$ by rank two. Thus \eqref{eq:tag-price} pays for
+\eqref{eq:tags-det}. Equality requires $X,Y$ proportional to the
+same rank-two projection containing the center. Indeed all
+tail--tail minors vanish, so the projection of this plane onto
+the tails has rank at most one. At zero yield, equality requires
+$XY=0$ whenever the trace factors are nonzero.
+
+The initial value is $\Tr(D_*^2)/2=L$. For attainment under SEP,
+use success effects $E_i\otimes E_i$ on $AC$, with
+$E_i=z_i\proj{0}+\proj{i}$. Their sum has entries one on $00,ii$,
+and $z_i\le1$ on $0i,i0$, with a diagonal separable complement.
+Take positive square roots and relabel the surviving pair. Correct
+the tag by $U_i^\dagger$ at $B$. The probabilities $w_i z_i$
+sum to $L$. Compactness of the fixed-output separable instruments
+also rules out a larger limiting probability with conditional
+error tending to zero.
+
+\subsection{The same equality test in all three models}
+
+At each fixed depth $N$ equality $p_{N,\lim}=L$ is equivalent to
+the tree condition of Theorem~\ref{thm:reduction} from
+\begin{equation}\label{eq:stars-root}
+                  x=y=(1,z_1,\ldots,z_k).
+\end{equation}
+We justify the extension to missing tail--tail weights and extra
+laboratories. Use the reference state $D_*/\Tr D_*$ at $A,C$ and
+$\id/m$ at $B,D$. Normalize $X,Y$ to trace one and the other two
+Gram matrices to trace $m$. In the compactness argument of
+Theorem~\ref{thm:reduction} retain all four matrices. The final
+environment dimensions need be at most $2(k+1)$ at $A,C$ and
+$m^2$ at $B,D$, by counting the output components of the columns.
+The same convexification of the active effect with the accepted
+mass and overlap applies. Thus a saturating limit at fixed depth
+can be realized by a finite tree with exact outputs.
+
+Every refined terminal branch must saturate \eqref{eq:tag-price}.
+At a leaf of positive yield fix an environment component at each
+site giving a positive yield together. With the other components
+held fixed, every nonzero replacement component at $A$ gives a
+nonzero output. Indeed, if all differences
+$A'_0 C_i^\top-A'_i C_0^\top$ vanish, a pair of independent
+columns $C_0,C_i$ first forces $A'_0=A'_i=0$ and then every
+other column vanishes. In the pure case use invertibility at $B,D$
+and independence of the tags to infer the vanishing of these
+differences. In the mixtures use positivity. The argument at $C$
+is symmetric. Hence the summed $X,Y$ at this leaf equal the same
+normalized projection. At zero yield saturation before refinement
+forces $XY=0$.
+
+As before, $XY$ is a martingale and commutation propagates back
+to the root. A turn by $B$ or $D$ leaves both positions unchanged,
+so in the vector tree one may keep any positive-reference child
+and its continuation. The common eigenbasis argument gives the
+necessary tree. On normalized vectors the separately linear quantity
+\begin{equation}\label{eq:star-center}
+               x_0 y_0-\sum_{i>0}x_i y_i
+\end{equation}
+starts at zero since $\sum_i z_i^2=1$. At disjoint supports
+and common center pairs it is zero. At a common normalized
+tail--tail pair it is $-1/2$. Conservation of its expectation
+therefore leaves only center pairs at positive yield. Every such
+tree works by diagonal operations at $A,C$ and the final correction
+at $B$ if present. In particular all accepted pairs are tight.
+
+For varying depths, refine privately and take a weak limit as in
+Section~\ref{sec:renewal-limit}. The two normalized Gram matrices
+of the tags range over compact sets, and the expectations of yield,
+error and \eqref{eq:tag-price} use the same normalization factor
+$(\Tr D_*)^2$ as for the untagged mixture. At saturation we again get
+\eqref{eq:renewal-terminals}. The distance argument of
+Proposition~\ref{prop:renewal-limit} gives normalized vector trees
+whose terminal laws approach the set of disjoint supports or common
+normalized pairs. Indeed that argument needs only the commuting
+terminal alternatives, the two martingales and their positive root.
+Equation~\eqref{eq:star-center} excludes tail--tail pairs from
+every weak limit. Conversely, in the final filter of that proposition
+maximize only over center pairs. The yield in reference units is
+\[
+ (\Tr D_*)^2 \max_{i>0}\min(x_0,x_i)\min(y_0,y_i).
+\]
+It agrees with the conserved bound on all surviving terminal
+classes. The pair is announced and its tag can be corrected. Hence
+approaching $L$ with vanishing error in any model is equivalent to
+approaching it by exact diagonal protocols in all three models.
+
+\subsection{An obstruction using two tails}
+
+If $p_{\lim}=L$, then
+\begin{equation}\label{eq:pairbarrier}
+                          z_i+z_j\le1\qquad (i\ne j).
+\end{equation}
+To see this, take the normalized vector trees just obtained.
+Fix $S=\{i,j\}$ among the tails, write $x(S)=x_i+x_j$, and for
+$0<\eta<1$ set $r_+=\max(r,0)$ and
+\begin{align*}
+ F&=(x(S)-(1+\eta)x_0)_+(y(S)-(1+\eta)y_0)_+,\\
+ C&=\sum_{l\in S}\big[(x_l-x_0)_+ y_l+(y_l-y_0)_+x_l\big],\\
+ U&=\{x:\eta x_i<x_j<x_i/\eta\},\qquad M=(1+\eta)(1+1/\eta).
+\end{align*}
+Use $G=\max(MC,F)$ on $U\times U$ and $G=MC$ outside.
+Both $F$ and $C$ are continuous and separately convex.
+On the face $x_i=\eta x_j$, $y\in\overline U$, we have
+$F\le M(x_j-x_0)_+y_j\le MC$ and likewise on the other faces.
+Thus $G$ is continuous and separately convex. On each one-variable
+segment entering the open region the convex maximum agrees with the
+convex lower function $MC$ at the join and lies above it on the
+interior side, so the one-sided slopes are ordered there.
+At disjoint supports $C=0$ and the two vectors cannot both lie in
+$U$. At a common center pair both $F$ and $C$ vanish.
+Jensen's inequality forces $G=0$ at the root. Take $\eta$ small
+enough to include the root in $U\times U$ and send $\eta$ to zero.
+This proves \eqref{eq:pairbarrier}.
+
+For example, take
+\[
+ w=(2/5,3/20,3/20,3/20,3/20),\qquad
+ L=1/2,\quad z=(4/5,3/10,3/10,3/10,3/10).
+\]
+The tails sum to two but a pair exceeds one, forcing a strict gap.
+
+\subsection{Equal weights and duration}
+
+For $k=2,3$ use \eqref{eq:pairbarrier} with $z_i=1/\sqrt k$.
+For square $k$ average indicators of all subsets of $\sqrt k$
+tails, with the center included. The opposite party splits into
+center pairs on that subset, discarding the exterior, and the
+first party projects onto the reported pair. This gives three
+turns. For $k=1$ the target is present up to a correction.
+For nonsquare $k$ Lemma~\ref{lem:rational} excludes saturation at
+any fixed depth. For $k\ge5$ nonsquare the cycles of
+Section~\ref{sec:renewal} have precisely the root
+\eqref{eq:stars-root} and all exits use center pairs.
+The remaining effects still have norm bounded by $k$ times their
+external coefficients. Thus the same geometric estimate proves
+finite mean duration and almost sure termination. This proves
+Theorem~\ref{thm:star}.
+
+For $k=5$ and $m=3$ take $I,X,X^2,Z,Z^2$. The output is a singlet
+and a maximally entangled qutrit pair. For $m=4$ use the identity
+and the qubit $X$ and $Z$ on either one of two factors. The output
+then consists of three Bell pairs. The tagged mixture can also
+use five qubit tags with repetitions for a target of two Bell
+pairs. Five orthogonal qubit tags are impossible for the pure input.
+These tasks use different inputs from the coherent superposition
+of two matchings on a square.
+
+In all three models the five-tail truncations in
+\eqref{eq:renewal-truncation} give
+\[
+ p^{(j)}=\frac{1-(2/\sqrt5)((3-\sqrt5)/2)^j}{\sqrt5}
+ \qquad\text{in at most }4+3j\text{ turns}.
+\]
+To compute the physical mean duration put $s=\sqrt5$ and again
+write $x,y$ for the tails only, with centers one. For external
+coefficient $w$ the branch probability is
+$w(\sum_i x_i+\sum_i y_i)/(2s)$, by summing the contributions
+of the two orientations of each center pair. The tags are untouched
+until the final correction. For the three recurrent positions
+$(A_{ij},B_i),(B_i,C_l),(C_l,A_{il})$ the respective multipliers are
+\[
+ P=(11s-5)/20,\qquad Q=(29s-25)/40,\qquad R=(25+7s)/40 .
+\]
+An exit with $r$ tails and coefficient $w$ reaches the final turn
+with probability $w(1+r)/(2s)$. The total coefficient of three-tail
+exits is $v=s-2$ as before. Stopping immediately upon a discard gives
+\[
+ \E N=3+\frac{3+v}{2s}+
+         \frac{q(P+2hQ+2hgR)}{1-h}
+       =\frac{9+27\sqrt5}{10}=6.9373835\ldots .
+\]

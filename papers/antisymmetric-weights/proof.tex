@@ -1,0 +1,707 @@
+\section{A separable bound and instruments attaining it}\label{sec:price}
+
+For a matrix $E$, write $E[ij]$ for its principal submatrix on indices
+$i,j$. Write $P_S$ for the coordinate projection on a set $S$, dropping
+braces in subscripts such as $P_{ij}$. In this section all weights are
+strictly positive. We prove
+\begin{equation}\label{eq:sep-price}
+ p_{\rm SEP}=\min_{\substack{d_i>0\\ d_i d_j\ge w_{ij}\ (i<j)}}
+                    \frac12\sum_i d_i^2 .
+\end{equation}
+
+\subsection{The form of a successful operation}
+
+Refine the success outcomes into product Kraus maps $A\otimes C$ with
+two output rows at each site, incorporating local corrections and
+refining any discarded systems. Purity and positivity of all weights
+force each such map to send the entire antisymmetric subspace into the
+singlet line. On any branch of positive success probability both maps
+have rank two. Their rows satisfy
+\[
+ a_k\wedge c_k=0\quad(k=0,1),\qquad
+ a_0\wedge c_1+a_1\wedge c_0=0 .
+\]
+The first two relations give $c_k=\gamma_k a_k$. Independence of the
+rows of $A$ then gives $\gamma_0=\gamma_1=\gamma$. In particular the
+two input supports coincide and the product effect is $E\otimes E$
+with $E=|\gamma| A^\dagger A$ of rank two. This argument uses only
+full support on the antisymmetric subspace and thus also applies to
+a density operator of full rank on that subspace with coherences.
+
+Take feasible $d$ and put $D=\diag(d_i)$. With $F$ the swap, the
+operator $W=F(D\otimes D)/2$ satisfies
+\[
+ \Tr[W(S\otimes T)]=\tfrac12\Tr(DSDT)\ge0\qquad(S,T\succeq0).
+\]
+For local effects $S=A^\dagger A$, $T=C^\dagger C$ write
+\begin{equation}\label{eq:price-xy}
+ X=\sqrt D\,S\sqrt D,\qquad Y=\sqrt D\,T\sqrt D,\qquad
+ \Pi(X,Y)=\tfrac12\Tr(XY).
+\end{equation}
+Thus $\Pi$ is the value of $W$ on the product effect. On an exact
+success let $\mu,\nu$ be the two positive eigenvalues of
+$M=\sqrt D\,E\sqrt D$. The success probability on this branch satisfies
+\begin{equation}\label{eq:price-success}
+ \sum_{i<j}w_{ij}\det E[ij]\le
+ \sum_{i<j}\det M[ij]=\mu\nu
+ \le\tfrac12(\mu^2+\nu^2)=\Pi(X,Y).
+\end{equation}
+Here the first expression follows by evaluating $E\otimes E$ on each
+antisymmetric basis vector. Equality on a positive success requires
+$X,Y$ to be positive multiples of the same rank-two orthogonal
+projection. On a branch contributing zero success probability, equality
+requires $XY=0$, since $\Tr(XY)=\norm{\sqrt X\sqrt Y}_F^2$.
+Summing over the complete separable instrument, including failures,
+gives the upper bound $\Tr W=\sum_i d_i^2/2$.
+
+\subsection{Multipliers and the failure effects}
+
+In variables $u_i=\log d_i$ the objective is strictly convex, the
+constraints $u_i+u_j\ge\log w_{ij}$ are linear, and strict feasibility
+holds. Feasible sublevel sets are compact because a common upper bound
+on the $u_i$ gives a lower bound through the constraints. At the
+unique minimum, stationarity and complementary slackness give symmetric
+multipliers $\lambda_{ij}\ge0$ satisfying
+\begin{equation}\label{eq:degrees}
+ \sum_{j\ne i}\lambda_{ij}=d_i^2,\qquad
+ \lambda_{ij}>0\ \Longrightarrow\ d_i d_j=w_{ij}.
+\end{equation}
+Conversely these conditions certify optimality for feasible $d$.
+
+For each pair with positive multiplier take the success effect
+\[
+ \lambda_{ij} E_{ij}\otimes E_{ij},\qquad
+ E_{ij}=P_i/d_i+P_j/d_j .
+\]
+The parties apply positive square roots, share the scalar factor and
+relabel the pair in the same order. Only $\ket{ij^-}$ survives, giving
+branch probability $\lambda_{ij}$. The sum of effects is diagonal with
+entry one on $\ket{ii}$ and entry $\lambda_{ij}/(d_i d_j)$ on
+$\ket{ij}$ for $i\ne j$. This last entry is at most one because
+$\lambda_{ij}\le\min(d_i^2,d_j^2)$. The complement is a sum of product
+basis projections $\proj{ij}$ weighted by $1-\lambda_{ij}/(d_i d_j)$
+for $i\ne j$. These are separable failures. The total success
+probability is $\sum_{i<j}\lambda_{ij}=\sum_i d_i^2/2$, proving
+\eqref{eq:sep-price}.
+
+\subsection{Two messages followed by a final announcement}\label{sec:subsets}
+
+For any feasible $d$, suppose that
+\begin{equation}\label{eq:cover}
+ d=\sum_S c_S {\bf1}_S,\qquad c_S>0,
+\end{equation}
+and that on each $S$ there are symmetric nonnegative edge weights
+$h^S_{ij}$ supported on distinct pairs with $d_i d_j=w_{ij}$, of
+degrees $\sum_{j\in S\setminus\{i\}}h^S_{ij}=d_i$ for $i\in S$.
+The following protocol attains the bound.
+\begin{enumerate}
+ \item Alice measures the effects $c_S\sum_{i\in S}P_i/d_i$ and
+ communicates $S$. Equation~\eqref{eq:cover} gives completeness.
+ \item Charlie measures $h^S_{ij} E_{ij}$ for pairs in $S$, with
+ failure effect $\id-P_S$, and communicates the pair or failure.
+ The degree conditions give completeness.
+ \item On receipt of a pair Alice projects onto that pair and
+ announces success or failure. Both parties use positive square
+ roots and the same ordering of the pair.
+\end{enumerate}
+The last announcement takes an additional bit if both parties must
+know the outcome. Each success has effect
+$c_S h^S_{ij} E_{ij}\otimes E_{ij}$ and probability $c_S h^S_{ij}$.
+The total is $\sum_S c_S\sum_{i\in S}d_i/2=\sum_i d_i^2/2$.
+All failures have orthogonal local supports.
+
+If every pair in $S$ is allowed, degrees $d_i$ can be realized whenever
+the largest is at most half their sum $L$. Partition a circle of
+circumference $L$ into intervals of lengths $d_i$. Take $h^S_{ij}$ to
+be the length of the part of interval $i$ whose antipode lies in
+interval $j$. A half-turn is a length-preserving involution, and no
+interval overlaps its translate except at endpoints. In particular,
+when $w_{ij}=d_i d_j$ and $d_1=d_2\ge d_3\ge\cdots\ge d_n>0$, use
+prefixes $S_k=\{1,\ldots,k\}$ with coefficients $d_k-d_{k+1}$,
+where $d_{n+1}=0$ and zero coefficients are omitted. Each retained
+prefix satisfies the degree condition.
+
+
+\section{Terminal laws of local protocols}\label{sec:limits}
+
+\subsection{Reference probabilities and vanishing error}
+
+Use the minimizing $D$ from \eqref{eq:sep-price}, put $T_D=\Tr D$,
+and run a finite-depth protocol under the reference input
+$(D/T_D)\otimes(D/T_D)$. Normalize each accumulated local map by its
+own scale so that $X,Y$ from \eqref{eq:price-xy} have trace one.
+The initial positions are $X_0=Y_0=D/T_D$. The positions form a
+martingale with just one party updating at each step. Indeed the
+child effects sum to the parent effect before renormalization, and
+the ratio of their weighted traces gives the conditional reference
+probability. The same identities hold with integrals. Local randomness
+can be revealed and environments retained until the final refinement
+into two-row maps. Incorporate all corrections and prepare fixed qubits
+on discarded branches. These refinements still update one party at a
+time.
+
+Let $A,C$ be the normalized final maps and $s\in\{0,1\}$ the success
+flag. Write $\sigma=(A\otimes C)\rho(A\otimes C)^\dagger$ and let
+$P_-$ here denote the target singlet projection. The three quantities
+\[
+ T_D^2 s\Tr\sigma,\qquad
+ T_D^2 s\Tr[(\id-P_-)\sigma],\qquad
+ T_D^2\Pi(X,Y)
+\]
+have reference expectations equal respectively to physical success
+probability, unnormalized error and $p_{\rm SEP}$. The factor $T_D^2$
+undoes the reference normalization, and the last identity follows
+from separate linearity. All three functions are continuous on the
+compact set of normalized maps and discrete flags, since $D$ is
+invertible.
+
+Along a sequence with vanishing conditional error and convergent
+success probabilities, take a weakly convergent subsequence of the
+terminal laws on this compact set. Nonnegativity of the error implies
+that almost every nonzero accepted output in the limit is exact.
+Hence \eqref{eq:price-success} bounds the limiting probability by
+$p_{\rm SEP}$. If the limit is $p_{\rm SEP}$, the nonnegative gap
+between the third and first quantities has mean zero. The equality
+conditions and trace normalization imply almost surely
+\begin{equation}\label{eq:terminals}
+ XY=0\qquad\text{or}\qquad X=Y=P/2
+ \quad\text{for a rank-two orthogonal projection }P.
+\end{equation}
+In particular the limiting pairs commute. This conclusion allows
+unbounded depths along the sequence. Exact protocols with a finite
+but unbounded announcement time are covered by truncating and declaring
+failure on unfinished paths.
+
+\subsection{An extension lemma}
+
+Let $\mathcal K$ be the compact set of positive semidefinite Hermitian
+matrices of order $n$ and trace one. Consider finite-depth martingales
+on $\mathcal K^2$ starting at a fixed commuting pair, with the party
+to update specified before each step. Allow the depth to vary and
+suppose the terminal laws converge weakly to a law $\nu$ supported on
+commuting pairs.
+
+\begin{lemma}\label{lem:extension}
+Let $F$ be real and $C^2$ on a neighborhood of $\mathcal K^2$.
+For each fixed $Y$ assume convexity in the $X$ commuting with $Y$,
+and conversely for fixed $X$. Then
+\begin{equation}\label{eq:extension}
+ F(X_0,Y_0)\le\int F(X,Y)\,\dd\nu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the Frobenius norm and write $J=[X,Y]$. For $\eps>0$ we claim
+that some finite $M$ makes
+\[
+ F_\eps=F+\eps(\norm X^2+\norm Y^2)
+       +M(10+\norm X^2+\norm Y^2)\norm J^2
+\]
+separately convex on all of $\mathcal K^2$. In the direction $X+tH$
+with $H$ traceless Hermitian of norm one, put $B=[H,Y]$. The second
+derivative of the coefficient of $M$ is
+\begin{align*}
+ &2\norm J^2+8\Rea\langle X,H\rangle\Rea\langle J,B\rangle
+       +2(10+\norm X^2+\norm Y^2)\norm B^2\\
+ &\hspace{3em}\ge\norm J^2+4\norm B^2 ,
+\end{align*}
+using $\norm X\le1$ and $8uv\le u^2+16v^2$. Wherever $J=B=0$, the
+second derivative of $F$ is nonnegative. At the boundary this follows
+by first mixing $X$ with the normalized identity, which preserves
+commutation and permits small variations in both directions. The
+$\eps$ term adds $2\eps$. By continuity this gives positivity near
+the common zero set, and compactness of the remaining domain in
+$X,Y,H$ gives a sufficiently large $M$. The argument for $Y$ is
+identical. Apply Jensen's inequality at each step to $F_\eps$ and
+take the weak limit for fixed $M$. Both the initial commutator and the
+terminal commutator under $\nu$ vanish. Letting $\eps\downarrow0$
+proves the claim.
+\end{proof}
+
+\subsection{Functions of the paired spectra}
+
+For commuting $X,Y$, write $x,y$ for their diagonals in a common
+eigenbasis. They are defined up to simultaneous permutation.
+
+\begin{lemma}\label{lem:spectral}
+Let $G$ be continuous and separately convex on the product of two
+probability simplices and invariant under simultaneous permutations.
+Under the hypotheses on the martingales above,
+\begin{equation}\label{eq:spectral}
+ G(x_0,y_0)\le\int G(x,y)\,\dd\nu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First approximate $G$ uniformly by polynomials with the same symmetry
+and separate convexity. In the two affine hyperplanes of coordinate
+sum one, contract each argument towards its barycenter by a factor
+$1-\delta$, $0<\delta<1$. The composition is separately convex on
+a slightly larger product neighborhood. Convolve there with a smooth
+nonnegative kernel of mass one and sufficiently small radius. This
+preserves separate convexity on the simplices and gives uniform
+approximation by continuity as the radius and $\delta$ tend to zero.
+
+Use a smooth cutoff equal to one near the compact product to extend
+the smoothed function to a box in affine coordinates. Its Bernstein
+polynomials on the box converge in $C^2$. Indeed, first and second
+derivatives are averages of the corresponding finite differences
+scaled by falling factorials and side lengths. The difference
+quotients average the corresponding derivatives over shrinking
+rectangles, and the ratios of falling factorials to powers tend to
+one. Uniform continuity and concentration of the Bernstein weights
+thus give uniform convergence of these derivatives. An arbitrarily
+small correction $\eps(\norm x^2+\norm y^2)$ offsets the small
+negative parts of both separate Hessians. Finally average over
+simultaneous permutations.
+
+To each monomial $x^\alpha y^\beta$ associate the matrix polynomial
+\[
+ \Rea\Tr\left[P_{\rm alt}
+  \left(\bigotimes_{j=1}^n X^{\alpha_j}\right)
+  \left(\bigotimes_{j=1}^n Y^{\beta_j}\right)\right],
+\]
+where $P_{\rm alt}$ projects onto the normalized alternating vector
+in $(\C^n)^{\otimes n}$. On commuting matrices this gives the average
+of the monomial over simultaneous permutations, hence recovers the
+whole invariant polynomial after summation.
+
+For fixed $Y$, choose an eigenbasis of $Y$ diagonalizing a convex
+combination of two matrices commuting with $Y$. In each eigenspace
+of $Y$, the diagonal of each summand is a doubly stochastic transform
+of its eigenvalues, with coefficients given by squared moduli of
+unitary entries. Such a transform is a convex combination of
+permutations. Vector convexity and symmetry within these eigenspaces
+therefore give the required convexity on the commutant. The same
+argument works for fixed $X$. Apply Lemma~\ref{lem:extension} and
+pass to the uniform limit on commuting pairs.
+\end{proof}
+
+
+\section{Two qutrits}\label{sec:qutrit}
+
+Let $a\ge b\ge c>0$ be the eigenvalues of $\rho$ on
+$\bigwedge^2\C^3$. In the cyclic basis $23,31,12$, the action of a
+common unitary $U$ is $(\det U)\ol U$ by the cofactor formula. Any
+unitary $V$ on the antisymmetric subspace is realized by taking
+$U=s\ol V$ with $s^2=\det V$. Thus we may arrange
+$(w_{12},w_{13},w_{23})=(a,b,c)$.
+
+Put $L=\sqrt{a^2+b^2}$. The minimizing vector and separable probability
+are
+\begin{align}
+ d&=\begin{cases}
+ (\sqrt L,a/\sqrt L,b/\sqrt L), & c\le ab/L,\\
+ (\sqrt{ab/c},\sqrt{ac/b},\sqrt{bc/a}), & c\ge ab/L ,
+ \end{cases}\label{eq:qutrit-d}\\
+ p_{\rm SEP}&=\begin{cases}
+ L, & c\le ab/L,\\
+ (ab/c+ac/b+bc/a)/2, & c\ge ab/L .
+ \end{cases}\label{eq:qutrit-value}
+\end{align}
+Indeed $d_1\ge d_2\ge d_3>0$ and all products dominate the corresponding
+weights. Take $\lambda_{ij}=(d_i^2+d_j^2-d_k^2)/2$ for distinct
+$i,j,k$. These are nonnegative since $d_1^2\le d_2^2+d_3^2$,
+with equality in the first case. The only possibly slack pair is
+$23$ in that case, where $\lambda_{23}=0$. Thus \eqref{eq:degrees}
+holds. When $b=c$, all products are tight and $d_1=d_2$. In
+Section~\ref{sec:subsets} take $123$ with coefficient $d_3$ and $12$
+with coefficient $d_1-d_3$ if positive. The edge weights are
+$h^{123}_{ij}=(d_i+d_j-d_k)/2$ and $h^{12}_{12}=d_1$. Here the
+degrees are $d_i$, whereas \eqref{eq:degrees} uses $d_i^2$. This
+attains $p_{\rm SEP}$ with three local measurements.
+
+For $b>c$ consider the function
+\[
+ G(x,y)=\sum_{i,j,k\ {\rm distinct}}(x_i-x_j)_+(y_i-y_k)_+,
+ \qquad t_+=\max(t,0).
+\]
+It satisfies Lemma~\ref{lem:spectral}. A direct polynomial realization
+is also available. Approximate $t_+$ uniformly on $[-1,1]$ by its
+Bernstein polynomials $f_m$, nonnegative and convex by the second
+difference formula. On three tensor factors let $X_i,Y_i$ act on
+factor $i$ and let $P_{\rm alt}$ be the antisymmetric projection.
+Use
+\[
+ 6\Rea\Tr[P_{\rm alt} f_m(X_1-X_2)f_m(Y_1-Y_3)] .
+\]
+In a common eigenbasis the diagonal entries of $P_{\rm alt}$ are
+$1/6$ on distinct triples and zero otherwise. This gives the
+polynomial version of $G$, convex on each commutant by the same
+diagonal argument as above.
+
+In dimension three $G$ vanishes in both cases of \eqref{eq:terminals}.
+For disjoint supports at least one of $x_i,y_i$ vanishes. For the
+common normalized projection, whenever $i$ is active the other active
+index is either $j$ or $k$. At the initial pair, however,
+\[
+ G(d/T_D,d/T_D)=
+ \frac{2(d_1-d_2)(d_1-d_3)}{T_D^2}>0.
+\]
+Indeed $d_1>d_2$ follows from $b>0$ in the first case of
+\eqref{eq:qutrit-d} and from $b>c$ in the second. Thus a limiting law
+attaining $p_{\rm SEP}$ would contradict \eqref{eq:spectral}. This
+proves $p_{\rm LOCC}\le p_{\lim}<p_{\rm SEP}$ for $b>c$, without
+an explicit estimate of the gap.
+
+\section{An obstruction from the largest coordinate}\label{sec:dominant}
+
+Suppose the limiting law satisfies \eqref{eq:terminals} and the initial
+matrices are both $D/T_D$, where $d_1\ge\cdots\ge d_n>0$. We show
+that necessarily
+\begin{equation}\label{eq:dominant}
+ d_1=d_2\qquad\text{or}\qquad \sum_{j>1}d_j\ge2d_1 .
+\end{equation}
+For $i\ne j$ define
+\[
+ H_{ij}(x,y)=\left(x_i-\sum_{k\notin\{i,j\}}x_k\right)_+(y_i-y_j)_+,
+ \qquad
+ C_i(x,y)=\sum_{j\ne i}[H_{ij}(x,y)+H_{ij}(y,x)] .
+\]
+Each $C_i$ is separately convex. For $0<\eta<1/2$ put
+\[
+ F_i(x)=\left((2-2\eta)x_i-\sum_{j\ne i}x_j\right)_+,\qquad
+ U_i=\{x:x_j<(1-\eta)x_i\text{ for all }j\ne i\}
+\]
+and set
+\begin{equation}\label{eq:barrier}
+ G_i(x,y)=
+ \begin{cases}
+ \max\{C_i(x,y),\,\eta^2 F_i(x)F_i(y)/4\},& x,y\in U_i,\\
+ C_i(x,y),&\text{otherwise}.
+ \end{cases}
+\end{equation}
+On the relative boundary of $U_i$ in the simplex, some
+$x_j=(1-\eta)x_i$. If $F_i(x)>0$, the sum over indices other than
+$i,j$ is less than $(1-\eta)x_i$. Thus for $y\in\ol{U_i}$,
+$H_{ij}(x,y)\ge\eta^2 x_i y_i$, which dominates the extra term
+in \eqref{eq:barrier}. If $F_i(x)=0$ domination is immediate.
+The boundary in $y$ works identically. This proves continuity.
+
+With $y\in U_i$ fixed, the intersection of a line in the first
+simplex with $U_i$ is an interval. Inside, we take the maximum of
+two convex functions. At the transition points it agrees with the
+first function, which is retained outside. At entry the right slope
+cannot be smaller than the right slope of the first function, and at
+exit the left slope cannot be larger than its left slope. Thus the
+result is convex. For $y\notin U_i$ this is immediate, and the
+argument in the other variable is identical.
+
+The sum $G=\sum_i G_i$ now satisfies Lemma~\ref{lem:spectral}. On
+disjoint supports one of $x_i,y_i$ vanishes. For a common normalized
+rank-two projection the other active index kills one factor of each
+$H_{ij}$ when $i$ is active, and no coordinate strictly dominates.
+Thus $G$ vanishes on \eqref{eq:terminals}. If \eqref{eq:dominant}
+fails, sufficiently small $\eta>0$ makes $G_1(d/T_D,d/T_D)>0$ by
+\eqref{eq:barrier}, a contradiction.
+
+\subsection{Factorized weights in dimension four}\label{sec:factorized}
+
+Suppose $w_{ij}=\ell_i\ell_j$ with
+$\ell_1\ge\ell_2\ge\ell_3\ge\ell_4>0$ and
+$\sum_{i<j}\ell_i\ell_j=1$. We obtain
+\begin{equation}\label{eq:factorized}
+ p_{\lim}=p_{\rm SEP}
+ \quad\Longleftrightarrow\quad
+ \ell_1=\ell_2\quad\text{or}\quad \ell_2+\ell_3+\ell_4\ge2\ell_1 .
+\end{equation}
+Put $r=(\sum_{i>1}\ell_i^2)^{1/2}$. If $r\ge\ell_1$, the optimizer
+is $d=\ell$, since the circle construction in
+Section~\ref{sec:subsets} realizes degrees $\ell_i^2$ for
+\eqref{eq:degrees}. Necessity follows from \eqref{eq:dominant}.
+If $r<\ell_1$, take $d_1=\sqrt{\ell_1 r}$ and
+$d_i=\ell_i\sqrt{\ell_1/r}$ for $i>1$. These are feasible and
+\eqref{eq:degrees} holds with only $\lambda_{1i}=d_i^2$ nonzero.
+Now $d_1^2=\sum_{i>1}d_i^2$, $d_1>d_2$, and
+$\sum_{i>1}d_i\le\sqrt3\,d_1<2d_1$. Equation~\eqref{eq:dominant}
+rules out equality. Neither condition on $\ell$ holds in this case.
+
+For sufficiency use the prefix construction when $\ell_1=\ell_2$.
+Otherwise let $s_i=\ell_i/\ell_1$ for $i>1$ and suppose
+$\sum_{i>1}s_i\ge2$. Give the set omitting only $i$ coefficient
+$\ell_1(1-s_i)$ for $i=2,3,4$, and the full set coefficient
+$\ell_1(\sum_{i>1}s_i-2)$. These coefficients are nonnegative and
+recover all four coordinates of $\ell$. In each retained set the
+other degrees sum to at least the largest, since $s_i\le1$.
+Section~\ref{sec:subsets} thus gives a three-turn protocol including
+the final announcement.
+
+
+\section{What can be retained after the first measurement?}\label{sec:messages}
+
+We first allow an arbitrary density matrix of full rank on
+$\bigwedge^2\C^n$. Write $L(E)=\bigwedge^2 E$, the restriction of
+$E\otimes E$ to this subspace. For a two-dimensional plane, identified
+with its orthogonal projection $P$, set $q(P)=\Tr(\rho L(P))$.
+The operator $L(P)$ is a rank-one projection. Projecting both sites
+onto $P$ gives the plane singlet with probability $q(P)$.
+
+In simultaneous compression each party keeps only a qubit and a
+classical register before receiving any information from the other.
+Allow a complete separable continuation on the qubits after comparison
+of the registers. In one-sided compression Alice keeps only a qubit and
+a classical register and communicates her result while Charlie still
+has his full input. Again allow a complete separable continuation.
+Shared randomness is allowed in both models. We prove
+\begin{align}
+ p_{\parallel}
+ &=\max_{\substack{\sum_s E_s=\id,\ E_s\succeq0\\ \rank E_s\le2}}
+    \sum_s \Tr(\rho L(E_s)),\label{eq:parallel}\\
+ p_{\to}
+ &=\max_{\substack{t_s\ge0,\ \sum_s t_s P_s\preceq\id\\
+                   P_s\ \text{rank-two projections}}}
+    \sum_s t_s q(P_s).\label{eq:one}
+\end{align}
+
+\subsection{Simultaneous compression}
+
+Condition on shared randomness and refine both instruments into
+individual maps. Fix a pair of outcomes. On a positive success,
+subsequent filters must be invertible on both qubit outputs. Thus
+the first maps have rank two, and their input supports coincide by
+Section~\ref{sec:price}. For compression effects $E,F$ on this common
+plane $P$ the total probability of subsequent successes is bounded by
+\[
+ q(P)\sqrt{\det_P E\,\det_P F},
+\]
+where determinants are taken on $P$. Indeed only the plane singlet
+component survives. For a successful pair of maps on this component
+the output mass is the product of their absolute determinants, by
+taking the determinant of the two-by-two coefficient matrix of the
+transformed singlet. The sum of these products for the subsequent
+filters $U_s,V_s$ is at most one, since
+\[
+ \sum_s|\det U_s|\,|\det V_s|
+ \le\tfrac14\sum_s\Tr(U_s^\dagger U_s)\Tr(V_s^\dagger V_s)\le1
+\]
+by the arithmetic-geometric mean inequality and completeness.
+
+Group outcomes at each site by plane and add the effects within each
+group. This only increases the bound since the square root of the
+two-dimensional determinant is superadditive. For continuous outcomes
+only common atoms of the two plane distributions matter. Under the
+product of maximally mixed local states, conditional on shared
+randomness, the distributions are independent, so equality off these
+atoms has probability zero. This reference input has full rank.
+For grouped effects $E_P,F_P$, Cauchy--Schwarz bounds the sum by
+\[
+ \left(\sum_P q(P)\det_P E_P\right)^{1/2}
+ \left(\sum_P q(P)\det_P F_P\right)^{1/2}.
+\]
+Each sum is bounded by the maximum in \eqref{eq:parallel}, since
+remaining effects can be completed by rank-one terms. Conversely,
+use the same instrument at both sites and retain coincident indices.
+At each such index the plane singlet is multiplied by the determinant
+of the local map in the common basis. Comparison and local basis
+corrections suffice.
+
+\subsection{One-sided compression and two public turns}
+
+Fix an outcome of Alice with rank-two effect $E$ supported on $P$.
+The full success effects are $R_s\otimes R_s$ with support $P$ on
+both sides. Restricted to that plane their sum is dominated by
+$E\otimes\id_P$. Evaluate on $u\otimes v$, with $u$ a unit eigenvector
+of the smallest eigenvalue of $E|_P$ and $v$ a perpendicular unit vector
+in $P$. Since $(R_s)_{uu}(R_s)_{vv}\ge\det_P R_s$, the total contribution
+is at most $\lambda_{\min}(E|_P)q(P)$. The inequality
+$\lambda_{\min}(E|_P)P\preceq E$ proves the upper bound in
+\eqref{eq:one}. Alice can measure effects $t_s P_s$ and a discard
+effect, then Charlie projects onto the indicated plane. His decision
+requires a return bit if Alice must know it and cannot infer it from
+her record.
+
+The same bound covers two public turns with environments retained.
+Alice reports first, Charlie decides acceptance in the second turn,
+and the final local corrections are deterministic channels conditioned
+on the transcript. Fix a positive success outcome of Charlie and
+refine his final channel to a two-row map $C$ still giving positive
+mass. Write $P$ for its input support. Each effective Kraus map of
+Alice's refined final correction giving positive mass with $C$ has
+support $P$. If another effective map $A'$ annihilates the input with
+$C$, add it to a positive-success map $A$. The output with $C$ is
+unchanged. Rescale the sum to a contraction if necessary. Rigidity
+places its rows in the same plane, hence also those of $A'$ by
+subtraction. Thus Alice's summed input Gram matrix has rank two.
+Her deterministic correction leaves this sum unchanged. Purifying
+the first operation with its environment kept locally therefore gives
+an image isometrically compressible to a qubit. Outcomes with no
+success can be discarded. Symmetry covers the reverse order.
+
+\subsection{Finite maxima and closure}
+
+For \eqref{eq:one} finite lists suffice by Carath\'eodory's theorem
+applied to the projections and their scores, with bounded total
+weight. For \eqref{eq:parallel} keep the common planes grouped.
+Write $E_s=t_s F_s$ with $\Tr F_s=1$. If there are more than $n^2$
+nonzero terms in a finite list, the $F_s$ are real-linearly dependent.
+Vary the coefficients along a dependence in both directions until a
+coefficient vanishes at each endpoint. The objective is convex in
+the coefficients, so one endpoint preserves or increases it. For
+countable lists first truncate and complete the remainder by rank-one
+terms, then reduce. Compactness for fixed list length gives attainment.
+
+For vanishing conditional error, retain two scalar quantities, the
+accepted mass and its unnormalized target overlap. Complete separable
+continuations with two flags and qubit outputs form a compact set
+in Choi matrices by closedness of the separable cones, bounded trace
+and completeness. Refine each first instrument into maps of unit
+Frobenius norm with external masses. The sum of their Gram matrices
+weighted by these masses is $\id$. Holding the other side fixed, one
+need only preserve this sum and the two scalars. Each outcome can
+carry all its continuation choices conditional on the other record.
+Carath\'eodory's theorem for the barycenter of a finite measure gives
+at most $n^2+3$ outcomes on this side. Repeat on the other side, then
+reduce public mixtures to at most three cases.
+
+The same reduction works for a single compression and for two public
+turns with outcome-dependent corrections. In the latter model keep
+the environments until the corrections. The purified first map has
+image of dimension at most $n$, identified with a fixed space of
+dimension $n$. For each first outcome reduce the second outcomes
+first. The final deterministic channels form compact sets. Hence the
+enlarged sets of pairs of scalar quantities are compact. At zero
+error positivity forces every nonzero accepted output in any
+refinement to lie on the target line. Passing to the limit cannot
+increase either bound.
+
+\subsection{Diagonal mixtures and matchings}\label{sec:matching}
+
+Let $\nu(w)$ be the maximum matching weight and $\nu_f(w)$ its
+fractional relaxation, maximizing $\sum_{i<j} w_{ij} z_{ij}$ for
+symmetric $z_{ij}\ge0$ with $\sum_{j\ne i}z_{ij}\le1$. Then
+\begin{equation}\label{eq:matching}
+ p_{\parallel}=\nu(w),\qquad p_{\to}=\nu_f(w).
+\end{equation}
+For \eqref{eq:one} take $z_{ij}=\sum_s t_s\det P_s[ij]$.
+The sum of the second principal minors of a rank-two projection $P$
+containing $i$ is $P_{ii}\Tr P-(P^2)_{ii}=P_{ii}$, proving
+feasibility. Coordinate planes realize every fractional solution.
+
+For \eqref{eq:parallel} take $z_{ij}=\sum_s\det E_s[ij]$. For
+rank-two $E_s$ with positive eigenvalues $\lambda,\mu$ and support
+$P_s$, one has $\lambda\mu P_s\preceq E_s$ since $E_s\preceq\id$.
+This gives the degree bounds. For a subset of $k$ indices compress
+the effects to these coordinates. Their sum is $\id_k$. Factor each
+compression as the Gram matrix of a two-row map and stack the maps
+into a matrix $R$ with $k$ orthonormal columns. Choose a set $B$ of
+$k$ rows with probability $|\det R_B|^2$, normalized by Cauchy--Binet.
+
+For $k\ge2$ the probability of choosing both rows of a given block is
+the determinant of their two-by-two row Gram matrix. Indeed rotate
+columns so these rows live on the first two coordinates, then apply
+Cauchy--Binet to the remaining $k-2$ columns. Dependent rows give
+probability zero. Another application of Cauchy--Binet to the two
+rows identifies this probability with the sum of the second principal
+minors of the corresponding compression. Thus for every subset $S$
+of size $k$,
+\begin{equation}\label{eq:blocks}
+ \sum_{\substack{i<j\\ i,j\in S}}z_{ij}
+ =\E\,\#\{\text{complete blocks in }B\}\le\lfloor k/2\rfloor ,
+\end{equation}
+trivially also for $k=1$. The odd-set inequalities and degree bounds
+give the integral matching upper bound by Edmonds' theorem
+\cite[Theorem (P), pp.~125--126, constraints (1)--(3)]{Edmonds1965}.
+Measuring the same disjoint coordinate planes at both sites attains
+it, completing unused indices by rank-one effects.
+
+
+\section{Coherent mixtures in dimension four}\label{sec:coherent}
+
+Use the ordered basis $12,13,14,23,24,34$ of normalized antisymmetric
+vectors. Define the real symmetric matrix $J$ by its antidiagonal
+$(1,-1,1,1,-1,1)$, with all other entries zero. Put
+\[
+ \Theta z=J\ol z,\qquad H=\tfrac12(\rho+J\ol\rho J).
+\]
+We prove, with eigenvalues in decreasing order,
+\begin{equation}\label{eq:coherent}
+ p_{\parallel}=\lambda_1(H)+\lambda_2(H).
+\end{equation}
+
+For the instrument in \eqref{eq:parallel}, let $P_i$ be the support
+of each rank-two effect $E_i$ and $s_i$ the product of its positive
+eigenvalues. Lower ranks contribute zero. Then $L(E_i)=s_i L(P_i)$
+and $R=\id-\sum_i s_iP_i\succeq0$. Moreover
+$R\preceq(\Tr R/2)\id$. Indeed, for a unit vector $u$ compress the
+instrument to its three-dimensional orthogonal complement. The
+argument of \eqref{eq:blocks} in a basis adapted to $u$ gives
+\[
+ \sum_i s_i\norm{(\id-P_i)u}^2\le1 .
+\]
+The squared area of a plane projected into that complement is
+$1-\norm{P_i u}^2$ by the rank-one determinant formula. Rearranging
+gives the asserted inequality on $R$.
+
+Diagonalize $R$. If nonzero, the eigenvalues of $2R/\Tr R$ lie in
+$[0,1]$ and sum to two. Such vectors are convex combinations of
+indicators of pairs, since at a nonintegral point two interior
+coordinates can be varied in opposite directions. Thus the sum
+$\sum_i s_i P_i$ can be completed to $\sum_j t_j Q_j=\id$ with
+weighted rank-two projections. The matrix $B=\sum_j t_j L(Q_j)$ has
+trace two and dominates $\sum_i L(E_i)$. Also $B\preceq\id$ by
+$Q_j\otimes Q_j\preceq Q_j\otimes\id$. Complementarity of the
+bivectors gives $\Theta L(Q_j)\Theta=L(\id-Q_j)$, since the
+conjugation sends the unit bivector of a plane to that of its
+orthogonal complement up to phase. As $\sum_j t_j=2$,
+\[
+ \sum_j t_j(\id-Q_j)\otimes(\id-Q_j)=\sum_j t_j Q_j\otimes Q_j .
+\]
+Hence $\Theta B\Theta=B$ and
+$\Tr(\rho B)=\Tr(HB)\le\lambda_1(H)+\lambda_2(H)$.
+
+For equality, choose orthonormal eigenvectors $u,v$ of $H$ for its
+two largest eigenvalues fixed by $\Theta$. They exist by writing $H$
+in a real basis for this conjugation. Then $z=(u+\mathrm i v)/\sqrt2$
+is a unit bivector with $z^{\mathsf T}Jz=0$. This is the vanishing
+of twice the Pfaffian of the skew matrix of its coordinates, hence
+$z$ is decomposable and $zz^\dagger=L(P)$ for a plane $P$.
+The complementary plane contributes $\Theta z$, and the two
+projections sum to the projection onto the span of $u,v$. The
+projective measurement of these complementary planes attains
+\eqref{eq:coherent}.
+
+\section{Three probabilities for the same input}\label{sec:example}
+
+Give the three pairs on $1,2,3$ weight $a>0$ and each pair involving
+$4$ weight $b>0$, with $3(a+b)=1$. The integral matching has value
+$a+b=1/3$. By symmetry the fractional problem assigns $x$ to each
+edge among the first three indices and $y$ to each other edge.
+Maximizing $3ax+3by$ under $2x+y\le1$, $3y\le1$, $x,y\ge0$ gives
+\[
+ p_{\parallel}=1/3,\qquad p_{\to}=\max(3a/2,a+b).
+\]
+Set $u=b/a$. The factors are $\sqrt a(1,1,1,u)$ before sorting.
+Section~\ref{sec:factorized} gives
+\[
+ p_{\rm SEP}=
+ \begin{cases}
+ a(3+u^2)/2,&u\le\sqrt3,\\
+ \sqrt3\,b,&u\ge\sqrt3,
+ \end{cases}
+ \qquad
+ p_{\lim}=p_{\rm SEP}\ \Longleftrightarrow\ u\le3/2 .
+\]
+Thus the strict local loss begins before the transition in the
+separable optimum. For $u\le3/2$, three local turns attain the
+separable value. For $u>3/2$ the argument bounds $p_{\lim}$ strictly
+below that value without determining the local optimum.
+
+For $0<u\le1$ Alice can use effects $(1-u)P_{123}$ and
+$uP_{123}+P_4$, omitting the former if zero. On the first outcome
+Charlie uses $P_{ij}/2$ for pairs among the first three indices and
+failure $P_4$. On the second he uses $(1/2-u/6)P_{ij}$ among the
+first three and $(uP_i+P_4)/3$ for each pair $i4$. Alice then
+performs the final projection of Section~\ref{sec:subsets}.
+The gains over $3a/2$ and $a+b$ are respectively $b^2/(2a)$ and
+$(a-b)^2/(2a)$.
+
+All three levels are distinct for $0<b<a/2$. In particular, for
+$a=4/15$ and $b=1/15$,
+\[
+ p_{\parallel}=\frac13
+ <p_{\to}=\frac25
+ <p_{\rm LOCC}=p_{\lim}=p_{\rm SEP}=\frac{49}{120}.
+\]
+Attaining this last value requires retaining more than two dimensions
+on some branch of Alice's first measurement in the stated order.
+At $a=b=1/6$ all three values coincide at $1/3$.

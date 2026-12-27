@@ -1,0 +1,96 @@
+\input{header}
+\begin{abstract}
+We study the probability of extracting a singlet from a single
+antisymmetric pair. For mixtures of all coordinate singlets with
+positive weights we give the separable optimum as a convex program in
+one variable per level. We characterize when local operations can
+reach it for every full-rank qutrit mixture and for factorized weights
+on four levels. The obstructions persist with unbounded turn budgets
+and vanishing conditional error. With simultaneous or one-sided
+compression to qubits, the two exact probabilities are the integral
+and fractional matching values. For a single four-level input these
+values are $1/3$ and $2/5$, while three adaptive turns attain $49/120$.
+For simultaneous compression we also give a spectral formula allowing
+coherences in dimension four.
+\end{abstract}
+
+\section{Extracting one pair}
+Alice and Charlie each hold an $n$-level system, $n\ge2$. Write
+\[
+ \ket{ij^-}=\frac{\ket i_A\ket j_C-\ket j_A\ket i_C}{\sqrt2},
+ \qquad
+ \rho=\sum_{i<j} w_{ij}\proj{ij^-},\quad
+ w_{ij}>0,\quad\sum_{i<j}w_{ij}=1 .
+\]
+We require a qubit singlet on a publicly announced success, up to
+known local corrections, from a single copy with no other shared
+entanglement. Failure is unrestricted. In some results $\rho$ may
+have coherences, with support equal to $\bigwedge^2\C^n$.
+
+A separable instrument (SEP) has a refinement into product Kraus maps
+whose effects, including the failures, sum to the identity. Denote its
+optimal exact probability by $p_{\rm SEP}$. For local operations and
+classical communication (LOCC), a turn is a local instrument with
+a public outcome. Allow private environments, public randomness and
+deterministic corrections. Write $p_{\rm LOCC}$ for the supremum of
+exact probabilities over finite trees of arbitrary depth, allowing
+standard Borel outcomes at each step. Truncation with abort includes
+the probabilities attainable by announcements at finite random times
+in this supremum. Write $p_{\lim}$ for the supremum of limiting
+probabilities along sequences of finite-depth protocols with
+conditional overlap with the target projector tending to one.
+
+The difference between early measurement and adaptation is operational.
+In the measure-and-exchange model of Rozp\k{e}dek et al.\
+\cite[pp.~2--3, Eqs.~(3)--(7)]{MX}, decisions are based on local
+measurement records. We ask how the answer changes when only one of
+the parties has to compress its quantum memory to a qubit before
+receiving a message. Our upper bounds even allow separable processing
+of the remaining systems after the records become available.
+
+\begin{theorem}\label{th:guide}
+For positive diagonal weights the separable probability is
+\[
+ \min\left\{\tfrac12\sum_i d_i^2 \,:\,
+             d_i>0,\ d_i d_j\ge w_{ij}\ (i<j)\right\}.
+\]
+Equality $p_{\lim}=p_{\rm SEP}$ holds in the following cases
+exactly under the indicated conditions.
+\begin{enumerate}
+\item For a state of full rank on $\bigwedge^2\C^3$, with eigenvalues
+$a\ge b\ge c>0$ there, the condition is $b=c$.
+\item For $n=4$ with $w_{ij}=\ell_i\ell_j$ and
+$\ell_1\ge\ell_2\ge\ell_3\ge\ell_4>0$, it is $\ell_1=\ell_2$
+or $\ell_2+\ell_3+\ell_4\ge2\ell_1$.
+\end{enumerate}
+In both cases equality is realized exactly with at most three
+turns. For diagonal weights in any dimension, simultaneous qubit
+compression gives the maximum matching weight, and one-sided
+compression gives the fractional matching weight.
+\end{theorem}
+
+Section~\ref{sec:price} constructs the entire separable instrument.
+Section~\ref{sec:limits} proves a necessary inequality on joint
+spectra even when intermediate local effects do not commute.
+Sections~\ref{sec:qutrit} and~\ref{sec:factorized} use it to test
+local saturation. The compression models and their optima are
+derived in Section~\ref{sec:messages}. Section~\ref{sec:coherent}
+treats coherent inputs and Section~\ref{sec:example} gives an
+explicit strict separation.
+
+\input{proof}
+
+\section{Reproduction}
+Run \texttt{python -B verify\_weights.py} in the paper directory
+with Python 3.10 or later, NumPy and assertions enabled.
+The exact examples and numerical matrix tests complement the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{MX} F.~Rozp\k{e}dek et al., \emph{Optimizing practical
+entanglement distillation}, \arc{1803.10111}{2}.
+\bibitem{Edmonds1965} J.~Edmonds,
+\href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p125_A1b.pdf}
+{\emph{Maximum Matching and a Polyhedron With 0,1-Vertices}},
+J. Res. Natl. Bur. Stand. B \textbf{69B} (1965), 125--130.
+\end{thebibliography}
+\end{document}

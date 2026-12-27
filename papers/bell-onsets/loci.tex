@@ -1,0 +1,87 @@
+\section{Contacts and linear rank bounds for the two-ray test}\label{sec:loci}
+This section supplies the exact rank argument for the certificates at the algebraic endpoint. It should be used with the definitions of the root, groups and projected label. Indices begin at zero.
+
+\subsection{The label projection}
+
+For $Z=\operatorname{diag}(1,-1)$ the real-linear projection on Hermitian label matrices is $\mathcal P(R)=(R+ZR^tZ)/2$. It is self-adjoint for the trace pairing. Move it to the test matrix $H$ by replacing the off-diagonal label block $H_{01}$ by $(H_{01}-H_{10})/2$ and replacing $H_{10}$ by its transpose. This preserves the two-sector pattern since swapping the two label indices interchanges the off-diagonal sectors. Hence the projected target belongs to the twenty-column span used in \texttt{transport.py}. Positivity is asserted for the functional on products, using $H$ positive and $\mathcal P$ positive. The transformed matrix itself need not be positive semidefinite.
+
+\subsection{Coordinates on the boundary}
+
+Write the two real rays as $(a,b,c,d)$ on indices $(0,1,6,7)$ and $(g,h,e,f)$ on $(4,5,2,3)$. The same formulas apply in the reciprocal chart after reversing each ray. Denote the two complex shears by $p,q$ to avoid any ambiguity with the ray coefficients. Write $\theta$ for the real Cholesky variable in
+\[
+ R(v,\theta)=(1,v)^\dagger(1,v)+\theta^2 |1\rangle\langle 1|.
+\]
+The label is the average of $R(v,\theta)$ and $R(-\bar v,\theta)$. For the boundary use
+\[
+ L=\frac2{1+|u|^2}(1,u)^\dagger(1,u),\qquad
+ F=(m-u)(1-mv),\qquad G=-(m+u)(1+mv),
+\]
+\[
+ K=(m-u)(m+v),\quad J=(m+u)(m-v),\qquad S=pK+qJ.
+\]
+Here $G$ is a scalar contraction, distinct from the positive filter. We work where $J\ne0$. At $\theta=0$, the amplitude obtained by contracting the first ray against the label row $(1,w)$, $w=v$ or $-\bar v$, is proportional to
+\[
+ A(Fz_0+S/2)+B(Gz_0+S/2),\qquad
+ (A,B)=(a+bu+cw+duw,a-bu-cw+duw).
+\]
+The second uses $(A',B')=(e+fu+gw+huw,-e+fu+gw-huw)$. All omitted factors are common scalars or unit output directions. The target polynomial is a sum of squared real and imaginary amplitudes minus a constant times $\gamma^2\theta^2 z_0^2$ with $\gamma=\det L$. This follows by factoring the two occurrences of $R$ as sums of two rank-one matrices and using $L^2$ for each of the two congruences. Thus at any boundary zero with $\theta=\gamma=0$ the constant term is of order at least four.
+
+An elementary property of the uncentered Gram vectors is useful. Terms divisible by $\gamma$ or by $\theta$ vanish on this boundary. Before splitting into symmetry sectors the surviving polynomials are real or imaginary parts of multiples of
+\[
+ (2Fz_0+S),\qquad z_0(1+uv).
+\]
+Indeed the two columns of the rank-one $L$ are proportional and its row is $(1,u)$. The additional factors, apart from constants, are a component of $(1,\bar u)/(1+|u|^2)$, one of $1,\Re v,\Im v$, and for degree two possibly one of the three coordinates of $L-I$. The statement about vanishing also holds after splitting whenever the zero conditions are preserved by both symmetries. In particular, at $uv=-1$ with $S=-2Fz_0$, or at $z_0=S=0$, every vector vanishes. These two sets will be called the universal zeros.
+
+\subsection{The additional family in the imaginary plane}
+
+Take $u=is,v=ir$ with $s,r$ real. Put
+\[
+ C=a-dsr,\quad D=bs+cr,\quad C'=e-hsr,\quad D'=fs+gr,\qquad E=CC'+DD'.
+\]
+The two rows become $(C+iD,C-iD)$ and $(C'+iD',-C'+iD')$. On $E=0$ with $C\ne0$, choose
+\[
+ S=-z_0(AF+BG)/C.
+\]
+Both amplitudes vanish. Here $F-G=2m(1-sr)$ and $F+G$ is purely imaginary. In particular $S$ is purely imaginary and
+\[
+ Fz_0+S/2=m z_0(1-sr)(C-iD)/C.
+\]
+There is a free complex shear since only $S$ was specified.
+
+Only even Cholesky groups of parity 0 or 3 can have nonzero restriction. In fact the part with real $S$ is zero, while parity 0 is even in $(s,r)$ and parity 3 is odd. For degree $\ell=2$ or $1$ strip off the common factor $z_0(1-sr)/(C(1+s^2)^\ell)$. The numerators have bidegree at most $(2\ell,2)$ and are in the ideal $(C,D)$. This follows from the two displayed generators and the extra factors listed above. For $\ell=2$ the counts of even and odd monomials are 8 and 7. Remove respectively two and one independent multiples of $E$ of the same parity, namely $E,s^2 E$ or $sE$. For $\ell=1$ the counts are 5 and 4, with one and zero multiples. In both parities there is one more independent condition from $C=D=0$, taking $s^2=-ac/(bd)$, $r=-bs/c$ over the complex numbers. Evaluation there kills the multiples of $E$ but not the constant in the even case or $s$ in the odd case. Thus the restricted dimensions are at most 5 and 3. Since the displayed pivot minors impose this many independent evaluations, every compressed vector vanishes on the entire additional family. This argument requires neither irreducibility of the curve nor an assertion about its real components.
+
+The 26 samples and ordinary first derivatives give rank at least 41 by \texttt{jets.py}. Every compressed product vanishes there to order two. The target does as well by the amplitude factorization. At the flat and nonflat interior contacts the extra first-order conditions follow from stationarity of the normalized test and the equations of the root. In the nonflat case the variables not tested by the real parameter slice are killed by symmetry. The $z_0$ derivative follows by homogeneity. The corresponding ranks are at least 45 and 48.
+
+\subsection{Two crossings}
+
+Intersect $E=0$ with $sr=1$. Then $s^2$ is one of the two positive simple roots of
+\[
+ bf\, z^2+((a-d)(e-h)+bg+cf)z+cg=0 .
+\]
+Here $C=a-d\ne0$ and the two curves in $(s,r)$ are transverse by simplicity. For $z_0=1$ and arbitrary $p$, set $q=(-2F-pK)/J$. Given $du,dv$ in $\mathbb C$ hold $p$ fixed and use the adjusted direction
+\[
+ dq=\frac{-2(A\,dF+B\,dG)/(A+B)-p\,dK-q\,dJ}{J}.
+\]
+Let $\mathcal T$ denote the real span of the four directions with $du$ or $dv$ equal to $1$ or $i$ and the other zero. The derivatives of $L$ are taken in the rank-one chart, so $d\gamma=0$. Include also the two free shear directions with $dS=0$. These are directions in the ambient real polynomial variables, frozen at the evaluation point.
+
+\par\smallskip\noindent\textbf{1.}\enspace Every amplitude has zero first derivative in these directions. In the two summands $F+S/2$ and $G+S/2$ both base values are zero. Hence the differentials of $A,B$ or of the output directions do not contribute. The two label choices coincide at the base point and the second ray is dependent there. The displayed adjustment therefore kills both first derivatives for both label choices.
+\par\smallskip\noindent\textbf{2.}\enspace For the unweighted and band-weighted groups the compressed vectors themselves have zero first derivative in $\mathcal T$. The two imaginary directions are generated by the tangents of the universal and the additional families. One real direction comes from the universal family. The other is imposed by the compression using $du=1,dv=0,p=0$ in sectors 1 and 2. For any sector the derivative is independent of the free shear $p$. Indeed, subtracting two choices gives a variation entirely in $z_0=S=0$, so its derivative vanishes already before compression. In sectors 0 and 3 use $p=-F/K,q=-F/J$. Here $F$ is purely imaginary and $J=\bar K$, hence $p=-\bar q$. At this symmetric point the real transverse direction changes sign under $(u,v,p,q)\mapsto(-\bar u,-\bar v,-\bar q,-\bar p)$, up to a free shear direction with $dS=0$. The even sectors thus have zero derivative. Vectors odd in $\theta$ vanish identically on $\theta=0$.
+\par\smallskip\noindent\textbf{3.}\enspace Consequently $D\,\partial_j$ annihilates the products and the target for $D\in\mathcal T$ and every coordinate $j$. The same holds for any three directional derivatives from $\mathcal T$. In a $\gamma$-weighted product the two vectors both vanish at the universal zero and $\gamma$ has order at least two along the frozen tangential directions, so that no derivative condition on those two vectors is needed.
+
+One further choice of shear is critical. Put
+\[
+ V=\frac{2m[A(m-u)+B(m+u)]}{A+B},\qquad
+ p_*=\frac{-2F+(m-v)V}{2m(m-u)},\quad
+ q_*=\frac{-2F-(m+v)V}{2m(m+u)}.
+\]
+Thus $S=-2F$ and the partial derivative $S_v=V$ with shears fixed. The derivative in $\theta$ through the output occurrence of $R$ replaces the row $(1,v)$ by $(0,1)$ and is zero by the second identity. The derivative through the label already vanishes since $F+S/2=G+S/2=0$. In the unweighted and band-weighted vectors only odd groups can have such a derivative. Since $q_*=-\bar p_*$, sectors 0 and 3 suffice and are compressed by this derivative. The $\theta$ direction may therefore be added to the third-order argument, giving $\partial_\theta^2$ and $D\partial_\theta^2$ for the adjusted angular and shear directions. In particular this condition is needed in addition to the visible tangents of the real zero curves.
+
+The program \texttt{crossjets.py} uses these differential functionals together with the 26 first-order samples. It verifies nonzero minors of order 51 for both crossings in both charts. Hence the space remaining has dimension at most $1051-51=1000$.
+
+\subsection{The last contact}
+
+In the reciprocal chart take $s=\sqrt{-ag/(df)}$, $r=-sf/g$. Here $C=D'=0$, $D\ne0$, $sr\ne1$, and $(C,D')$ are local coordinates since their Jacobian is nonzero. Use $z_0=S=0$ and arbitrary $p$, so $q=-pK/J$. All amplitudes vanish. Their $\theta$ derivatives vanish for the label as before and for the output because $A+B=A'+B'=0$. The corresponding compressed derivative conditions on the odd vectors can be imposed using $p=1$ and $p=i$. For each parity only one independent derivative is required. Indeed, on the shear line $S=0$ the involution $(p,q)\mapsto(-\bar q,-\bar p)$ acts by reflection, with real eigenspaces of dimension one since $J=\bar K$ there.
+
+Two types of directions are used in $D\partial_\theta^2$. The first vary $u,v,p$ freely while keeping $S=z_0=0$. For the second, fix $u,v,z_0,p$ and take $dq=i/J$ or $dq=1/J$. To justify the latter, use the additional family with $z_0=C$ and $S=-(AF+BG)$, with arbitrary free shear. In the local coordinates $(C,D')$, the equation $CC'+DD'=0$ is solvable for $D'$ near zero since $D\ne0$. On approaching the exceptional point, $S$ tends to $-iD(F-G)\ne0$, a purely imaginary number. By scaling and varying $p$, all points with $S$ purely imaginary and $z_0=0$ are zeros of the compressed vectors. This proves the required derivative in the second direction, including at $S=0$. It also shows why one need not assume a regular parametrization of the shears through this exceptional point.
+
+The real direction requires a further compression. Impose evaluation at $z_0=0,p=0,S=1$ on parities 1 and 2 of every even group, including those with weight $\gamma$. In this case the shear involution changes the sign of $S$, so the other two parities vanish by symmetry. Together with vanishing for arbitrary free shear at $S=0$, and the imaginary direction just established, linearity gives zero at every complex $S$. The target vanishes with its first derivatives at all these points since $A+B=A'+B'=0$ for the two label rows and $z_0=0$. Use ordinary first derivatives at $S=1,1+i$ for three choices of free shear. The real direction also permits $D\partial_\theta^2$ for $dq=1/J$ at $S=0$. These conditions give rank at least 58 in \texttt{crossjets.py}, leaving dimension at most 993. The rank conclusions are upper bounds on the polynomial spaces. Actual representations of the target still require the full-rank minor and Gram positivity tests in each band.

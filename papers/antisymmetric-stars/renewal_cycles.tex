@@ -1,0 +1,231 @@
+\section{Renewal at the boundary}\label{sec:renewal}
+
+Take $s=\tau$ and write $U=\tau{\bf1}$ for the uniform tail vector.
+In this section letters naming configurations denote tails only,
+with center one understood. Write $I_S$ for the indicator of a subset
+of tails, again with center one. Averages in vector identities split
+the local effect into outcomes with the stated coefficients, and the
+chosen indices are announced in the same turn. These coefficients
+need not equal physical probabilities.
+
+Each exit is an indicator $I_S$ opposite a configuration $z$ with
+$\sum_{i\in S}z_i=1$. The passive party splits off the pairs $0i$
+with coefficients $z_i$ for $i\in S$ and discards the exterior.
+The party holding the indicator projects onto the announced pair and
+reports the result. All successes use tight pairs, and all failures
+have disjoint supports.
+
+\subsection{Five tails}\label{sec:five-renewal}
+
+Let $T_5=\{1,\ldots,5\}$ and set
+\[
+ g=(\sqrt5-1)/2,\qquad h=g^2=1-g,\qquad q=2\tau .
+\]
+Use the following configurations, with distinct distinguished indices
+where appropriate.
+\[
+\begin{array}{c|ll}
+ &\text{distinguished coordinates}&\text{remaining coordinates}\\ \hline
+ A_{ij}&g\text{ at }i,j&1/3\\
+ B_i&g\text{ at }i&h\\
+ C_l&g/2\text{ at }l&1/2
+\end{array}
+\]
+
+First split $U$ uniformly over the ten $A_{ij}$, using $2g+1=\sqrt5$.
+The opposite party uses
+\[
+ U=q(B_i+B_j)/2+(1-q)I_{T_5\setminus\{i,j\}}.
+\]
+The last term exits since the opposite sum is $3/3$. On continuation
+call the chosen index $i$ and the other $j$. With $A_{ij}$ active and
+$B_i$ passive, perform the following three splits in order, changing
+the actor after each continuation.
+\begin{align}
+ A_{ij}&=2h\,\E_{l\notin\{i,j\}} C_l+(1-2h)I_{\{i,j\}},
+ \label{eq:renewal-a}\\
+ B_i&=gA_{il}+h\,\E I_S,\label{eq:renewal-b}\\
+ C_l&=\frac{1+g}{2}B_i+\frac{1-g}{2}I_{T_5\setminus\{i,l\}}.
+ \label{eq:renewal-c}
+\end{align}
+In \eqref{eq:renewal-a} the average is uniform. The two distinguished
+entries are $1-h=g$ and the others are $2h(1+g/2)/3=1/3$.
+The exit sees $g+h=1$. In \eqref{eq:renewal-b} put
+$J=T_5\setminus\{i,l\}$. With weight $g$ choose $i$ and one uniform
+member of $J$, and with weight $h$ choose two uniform members of $J$.
+At $l,i$ and each remaining coordinate the right side gives,
+respectively, $g^2=h$, $g^2+hg=g$ and
+$g/3+h(2-g)/3=h$. Each exit sees two entries of $1/2$ in $C_l$.
+In \eqref{eq:renewal-c} the entries at $i,l$ are $1/2,g/2$ and
+the others are $1/2$. The exit sees three entries of $1/3$.
+Continuation restores the starting configuration with $j$ replaced
+by $l$ and the parties exchanged. The total continuation coefficient
+per cycle is
+\[
+ \rho=2h\,g(1+g)/2=h<1.
+\]
+
+\subsection{Two fixed blocks for six or more tails}
+
+Suppose $k\ge6$ is nonsquare. Put $\sigma=\sqrt{k}$ and choose integers $u,h,n$ with
+\[
+ k=u^2+n,\quad u\ge2,\quad 1\le h\le u,\quad 2h\le n,\quad
+ 0<z=\sigma-u<h.
+\]
+For $b_0=\lfloor\sigma\rfloor$ and $k-b_0^2\ge2$ use $u=b_0,h=1$.
+If $k=b_0^2+1$ then $b_0\ge3$ and $u=b_0-1,h=2,n=2b_0$ work.
+Define
+\[
+ L=2u+z,\qquad M=L-uz/h .
+\]
+Then $n=zL$, $u+z<M<L$, and $(u+h)z>h$ since
+$zL\ge2h$ and $L<2(u+h)$.
+
+Keep blocks of sizes $u^2,n$ fixed. A pair of numbers now denotes
+the respective constant entries on the two blocks. Use
+\[
+ A=(1/u,1/L),\qquad
+ B=\left(\frac{1}{u+h},\frac{h}{(u+h)z}\right),\qquad
+ C=\left(\frac{M-z}{uM},\frac1M\right).
+\]
+All entries lie in $(0,1)$. For exits $G,H,I$ average indicators
+uniformly within the blocks using the following subset sizes.
+\[
+\begin{array}{c|cc|c}
+ &\text{first block}&\text{second block}&\text{mean entries}\\ \hline
+ G&u&0&(1/u,0)\\
+ H&u+h&0&((u+h)/u^2,0)\\
+ I&u-h&2h&((u-h)/u^2,2h/n)
+\end{array}
+\]
+The subsets exist since $u+h\le2u\le u^2$ and $2h\le n$.
+Their passive sums are one for $G$ against $A$, $H$ against $B$,
+and $I$ against $C$, the last by $(u-h)(M-z)+2uh=uM$.
+
+First split $U$ uniformly over permutations of $A$,
+using $u+n/L=\sigma$. This fixes the blocks. In each row below
+the active vector equals $p$ times the continuation plus $1-p$ times
+the exit average. Repeat the last three rows on continuation.
+\[
+\begin{array}{ccccc}
+ \text{active}&\text{passive}&\text{continuation}&\text{exit}&p\\ \hline
+ U&A&B&G&(u+h)z/(h\sigma)\\
+ A&B&C&H&M/L\\
+ B&C&A&I&h/(u+h)\\
+ C&A&B&G&(u+h)z/(hM)
+\end{array}
+\]
+For the first and last rows the second entries are $1/\sigma$ and
+$1/M$. The first entries follow from
+$h\sigma-(u+h)z=u(h-z)$ and $hM-(u+h)z=2u(h-z)$,
+which also show $p<1$. In the second row the first entry is
+\[
+ \frac{u(M-z)+(L-M)(u+h)}{u^2L}=\frac1u
+\]
+and the second is $1/L$. In the third row the first entry follows
+from $h/u+(u-h)/u=1$ and the second from $1/L+2u/n=1/z$.
+All continuation coefficients lie strictly between zero and one.
+The parties exchange roles after a cycle. The initial continuation
+coefficient and the product over the three recurrent rows are
+\[
+ q=\frac{(u+h)z}{h\sigma},\qquad
+ \rho=\frac zL=\frac{\sqrt{k}-u}{\sqrt{k}+u}<1 .
+\]
+
+\subsection{Truncation and physical duration}\label{sec:renewal-duration}
+
+In either construction the two tail vectors have inner product one
+at the root and on continuation. Indeed, the first permutation has
+tail sum $\sqrt{k}$, exits have passive sum one, and all continuing
+children of each split give the same inner product by symmetry.
+Separate linearity proves the assertion inductively.
+
+For a branch with product $w$ of external coefficients the remaining
+bound is $w c_0^2(1+x\cdot y)/(2Z)=w p_*$, where $x,y$ denote the
+tails. Each exit realizes its entire bound. The total coefficient
+after initialization and $j$ complete cycles is $q\rho^j$.
+Aborting unresolved branches there and completing all prior exits
+therefore gives
+\begin{equation}\label{eq:renewal-truncation}
+ p^{(j)}=p_*(1-q\rho^j)\qquad\text{in at most }4+3j\text{ turns}.
+\end{equation}
+This is a performance guarantee for these truncations. Each remaining
+product effect has norm at most $kw$, because local entries before
+division by the initial vector are at most one and the smallest
+initial entry is $\tau$. Thus the physical probability of continuing
+is at most $kq\rho^j$, even on other inputs. This proves almost sure
+termination, finite mean duration and exact attainment of $p_*$.
+
+\subsection{The mean duration at the five-tail boundary}
+
+Here $k=5$, $t=1/\sqrt5$, $Z=2+\sqrt5$ and $p_*=1/Z=\sqrt5-2$.
+For centered configurations with tail inner product one the physical
+branch probability is $w\,M(x,y)$ with
+\[
+ M(x,y)=\frac{(1+\sum_i x_i)(1+\sum_i y_i)-2}{2Z}.
+\]
+Indeed, on each input singlet the local effects contribute the mean
+of the two cross products. The factors $d_i d_j$ cancel their
+denominators and excluding equal indices subtracts two.
+With the indices in the order of the cycle, substitution gives
+\begin{align*}
+ P&=M(A_{ij},B_i)=(31-13\sqrt5)/2,\\
+ Q&=M(B_i,C_l)=(38\sqrt5-81)/4,\\
+ R&=M(C_l,A_{il})=(11-4\sqrt5)/2 .
+\end{align*}
+These are multipliers, so $R$ may exceed one. In cycle $j\ge0$ the
+probabilities of executing its three steps are $qh^j$ times
+$P,2hQ,2hgR$, respectively. Counting two initial and at most two
+closing turns gives
+\[
+ \E N\le4+\frac{q(P+2hQ+2hgR)}{1-h}
+ =\frac{343\sqrt5-695}{10}<7.2 .
+\]
+
+Stop immediately if the first closing turn reveals failure.
+For an exit of size $m$ and coefficient $w$, the unconditional
+probability of reaching the second closing turn through that exit
+is $wm/Z$. Indeed $M(I_S,I_{\{i\}})=m/Z$ for $i\in S$, and the
+passive pair coefficients sum to one. Exits of size three occur at
+initialization or in the third step of a cycle. Their total
+coefficient is
+\[
+ v=1-q+\frac{q\,2hg(1-g)}{2(1-h)}=\sqrt5-2 .
+\]
+All other exits have size two and total coefficient $1-v$.
+Consequently this implementation has exact mean
+\begin{equation}\label{eq:renewal-mean}
+ \E N=3+\frac{2+v}{Z}+\frac{q(P+2hQ+2hgR)}{1-h}
+ =\frac{323\sqrt5-655}{10}=6.72499567324\ldots .
+\end{equation}
+No optimality in mean duration is asserted.
+
+\subsection{Bounded depth above the boundary}\label{sec:renewal-interior}
+
+For $\tau<s\le1$ give both parties a uniform excess $s-\tau$ on
+the tails over the boundary configurations. Carry it unchanged
+through the first permutations. At each subsequent split of total
+continuation coefficient $p$, leave the exit indicators unchanged
+and add the active excess divided by $p$ to every continuing tail
+on the active side. This preserves the split. At an exit the passive
+party separates its original vector and its uniform excess without
+center. The original vector closes as before. The excess restricted
+to the announced subset splits into pairs since each exit has at
+least two tails, and the exterior is discarded. These outcomes may
+be combined in the same passive turn.
+
+Every two complete cycles multiply each excess by $1/\rho$, since
+the roles exchange after each cycle. Once both excesses are at least
+$k$, split off the full indicator with coefficient one on the side
+holding $A$ (or $A_{ij}$). With excess $e$ the remaining vector has
+no center and entries $v_i=e-1+A_i$ on the tails, writing $A_i$
+for the corresponding original entry. Since $0\le A_i\le1$,
+\[
+ \sum_i v_i\ge k(e-1)\ge(k-1)e\ge(k-1)\max_i v_i.
+\]
+Use the indicators of all tails except $i$ with coefficients
+$\sum_j v_j/(k-1)-v_i$. On every announced set the other side is
+balanced, since it has at least $k-1$ tails between its excess and
+that excess plus one, and center weight one if included. Close by
+pairs and a final projection. For fixed $k$ this gives a sufficient
+depth $O(1+\log(1/(s-\tau)))$ as $s\downarrow\tau$.

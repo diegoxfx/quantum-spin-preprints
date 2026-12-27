@@ -1,0 +1,155 @@
+\section{Constructive saturation of the central Schur cost}\label{sec:moments}
+
+For the prepared state only, take the endpoint, ordering and frozen coordinates of Section~\ref{sec:contact}. For positive $\delta=m-m_0$ tending to zero, this construction proves
+\[
+ \liminf\frac{p_{\rm SEP}(\Theta_c)-1/4}{\delta^2}
+ \ \ge\ \frac{L^2}{16 N_0(F+S)}
+ =0.00413928565318957128\ldots .
+\]
+All operations use finitely many products. Section~\ref{sec:analytic} attains the coefficient in a single family up to an error of order $\delta^3$. Section~\ref{sec:kernel} gives separable completion for every centrally positive balanced moment vector in this real symmetry with the prescribed limiting tangent. The argument below gives a separable failure for every coefficient strictly below the displayed value and all sufficiently small positive $\delta$. It uses no assumption on the attainability of any upper bound. Run \textnormal{python -B \texttt{check.py}} with assertions enabled, NumPy and python-flint. The checker imports the endpoint files from \texttt{../main}. The three text files beside the checker contain integers only. The code uses Arb balls. Tests for small residuals are consistency checks. Exact identities follow from the arguments below.
+
+\subsection{Normalization}
+
+Use unit $h,f,z,g$ as in \cite{base}, $n=1+m^2$, $s=2m/n$ and $D_\pm=[h,f,\pm z,\pm g]$. Use the four columns $V$ of Section~\ref{sec:contact}, including the common factor $n$. Order the sites as $B,A,C,D$. For a twirled effect $Y$, let $Y_c$ be its central block of order 24, and set
+\[
+ J=I_2\otimes(W_0^t V/2),\quad
+ \mathcal C_m(Y)=J^tY_cJ,\qquad C_*=I_2\otimes V^tV .
+\]
+Here $W_0$ comes from Section~\ref{sec:center}, with the same column ordering as the central triples. In particular $\mathcal C_m(I)=C_*/2$. Every success below is a normalized product effect in Section~\ref{sec:leaves}, averaged over the nine phases in Section~\ref{sec:center}, and averaged with its complex conjugate. Use the balanced positive free moduli of Section~\ref{sec:center}. We have $\mathcal C_m(E_0)=C_*$ for the flat effect and $R_0=2I-E_0$ is the twirled failure from $D_-$. The kernel of $(R_0)_c$ is precisely the range of $J$, by the rank calculation in Section~\ref{sec:center}.
+
+Let $E_*$ denote the frozen nonflat atom of Section~\ref{sec:contact}, including the conjugation average. Write $E(t)$ for the near-flat success with
+\[
+ G=\mathrm{diag}(1+t i_0,(1+t i_0)^{-1}),\quad
+ N=\mathrm{diag}(1+t k_0,(1+t k_0)^{-1}),\quad
+ b=t j_0,\quad e=-t j_0 .
+\]
+Define $R_1=E_0-E_*-E'(0)$, $E_2=[t^2]\mathcal C_m(E(t))$. These objects vary with $m$. The derivatives of the balanced moduli on this path vanish at zero by orthogonality of the unit frames. The central identities give $\mathcal C_m(R_1)=M(m)$, the matrix of Section~\ref{sec:contact}.
+
+At $m_0$, put $U=(x,y_r)^t$ with the two null vectors of Section~\ref{sec:contact} as rows. Write $Y^+$ for the Moore--Penrose inverse and set
+\[
+ H=U J^t(R_1)_c (R_0)_c^+,\qquad
+ L=\mathrm{tr}(UM'(m_0)U^t),\]
+\[
+ N_0=\mathrm{tr}(UC_*U^t),\quad
+ F=\mathrm{tr}(UE_2U^t),\quad
+ S=\mathrm{tr}(H(R_0)_cH^t).
+\]
+Since $U M(m_0)=0$, the inverse of $(R_0)_c+JJ^t$ gives the same $H$. The routine contact\_cost encloses $L,N_0,F,S$ near $397.1470281,142.2018027,4276.5559055,12471.0275617$. It obtains $M'$ from the first two degree-four Bernstein coefficients on $[m_0,m_0+1]$. For $E_2$ it takes the coefficient of degree two in the compressed Gram, using the four factors $N,G,G,N$ on the label and outputs and the sheared columns of Section~\ref{sec:contact}.
+
+\subsection{The real space of balanced moments}
+
+For a two-vector $p$ write $\widetilde p=(p_1,p_0,p_1)^t$. Use local projectors on $\widetilde p,\widetilde q$ at $A,C$. More generally all balanced products satisfy equality of entries 00 and 22 at each of these two sites. Index triples by $(i,j,l)\in\{0,1\}^2\times\{0,1,2,3\}$. The two binary indices denote the entries 1 and 2 of the original sites, with the original entry 0 identified with 2 when the phase forces it. For a pair $(i,j,l),(k,o,t)$, the first phase forces the original row index at $A$ to be 0 if $l=0,t\ne0$, so this requires $i=1$. The reverse forces $k=1$. With $l,t$ interchanged, the reverse refers to $t=0,l\ne0$. Apply the same rule at $C$ for the index 2 of $D$. When the phases do not distinguish a diagonal entry 00 from 22, balance identifies them. This accounts for all surviving entries, since each exponent difference at $A$ or $C$ is in $\{-1,0,1\}$. The 168 allowed ordered pairs give 92 symmetric and 76 skew coordinates.
+
+In the first label factor use only projectors on $w=(a,\mathrm i b)^t$ with real $a,b$, or their real linear span. After entrywise real part, the two diagonal blocks are symmetric and the upper off-diagonal block is skew. This gives a real ambient space $\mathscr Y$ of dimension $260=2\cdot92+76$. The successes above and the identity lie in it. The central entries range freely within the same symmetry, since the twelve central triples form a complete submatrix of the allowed pairs. The compression $\mathcal C_m$ therefore maps onto a 26-dimensional space of real matrices of order eight. Indeed it uses the same rank-four matrix in both labels.
+
+Let $\Psi(d)$ be the central restriction of $w\otimes\widetilde p\otimes\widetilde q\otimes d$, with $w,p,q$ implicit. Write $[d]$ for the moments of its full product projector after twirling and entrywise real part. Use $[d,e]$ for the corresponding moments with the last factor $de^\dagger+ed^\dagger$. Extend the bracket linearly on last-site Hermitians when using matrices. Directly from the central triples,
+\[
+ J^t\Psi(D_-^t z')=0,\qquad J^t\Psi(D_+^t Y)= w\otimes
+ V^t\big([f,h]p\otimes[g,z]q\otimes Y\big).
+\]
+The minus moments $[D_-^t z']$ span a space $\mathscr A$ of dimension at most 100. They are obtained by a fixed real linear map from the two symmetric and one skew blocks on $p\otimes q\otimes z'$ of length eight, with $2\cdot36+28=100$ parameters. $R_0$ is the image of the identity in these coordinates. The minor below proves injectivity at the endpoint.
+
+\subsection{Continuous lifting of the positive compression}
+
+For $v=(v_+,v_-)$ of length four put
+\[
+ P=[f,h]^t(v_++v_-)/(2ns),\qquad
+ Q=-[g,z]^t Z(v_+-v_-)/(2ns).
+\]
+If $P_1 Q_1\ne0$, take $p=P/P_1,q=Q/Q_1,Y=Q_1 h+P_1 z$. The previous identity gives $J^t\Psi(D_+^tY)=w\otimes v$. These formulas are continuous and homogeneous at the level of projectors.
+
+Put $M_0=M(m_0)$. For a positive compression $M=\left(\begin{smallmatrix}A&B\\-B&D\end{smallmatrix}\right)$ in our symmetry, with $A>0$, use $A=LL^t$ by Cholesky. Diagonalize $\mathrm i L^{-1} B L^{-t}$. Each normalized eigenvector $u$ with eigenvalue $\lambda$ contributes the projector on $(1,\mathrm i\lambda)^t\otimes Lu$. Their sum leaves the lower diagonal residual $D+B A^{-1} B\succeq0$. At $M_0$ the eigenvalues are simple. Indeed $L$ is block diagonal of type $(2,2)$ and the real whitened skew matrix has cross block $F_0$ and vanishing diagonal blocks. The two eigenvalues of $F_0 F_0^t$ are positive and distinct, giving opposite pairs of square roots for the Hermitian matrix. The checker uses exactly these formulas. The residual has rank two, one in each block by the two rank-three sectors of Section~\ref{sec:contact}. Its two vectors are columns 0 and 2 divided by the square roots of their respective diagonal entries. All six vectors have nonzero lift denominators, checked by intervals. Let $Q_*$ be the resulting sum of lifted moments. Thus $\mathcal C_{m_0}(Q_*)=M_0$.
+
+As $m\to m_0$ and $M\to M_0$ through positive definite matrices in the same symmetry, there are lifts $Q(M,m)$ with $\mathcal C_m(Q(M,m))=M$ and $Q(M,m)\to Q_*$. For the first four eigenvectors use simplicity. For the residual use Cholesky in pivot order $0,2,1,3$ and undo the row permutation. The first two columns tend to the two stated residual vectors, and the last two tend to zero since the remaining trace tends to zero. Replace columns one and three by their sum and difference over $\sqrt2$, and do the same for columns two and four, indexing here from one. Every limiting column then has nonzero denominators, and homogeneity gives the claimed limit. Averaging with the conjugate in the physical effects leaves the target compression unchanged since $M$ is real.
+
+\subsection{A finite certificate of saturating tangents}
+
+Work at $m_0$. Consider pairs $(A,B)$ with $A\in\mathscr A$, $B\in\mathscr Y$ satisfying
+\[
+ \mathcal C_{m_0}(B)=0,\qquad UJ^t B_c=H A_c . \tag{1}
+\]
+This space has dimension at most $100+260-26-32=302$. Indeed $A_c J=0$, and the first condition leaves the cross blocks between the four-dimensional range per label and its eight-dimensional complement arbitrary within the label symmetry. In the second condition there are 32 independent entries on those complements. Even the two diagonal label blocks alone give all these entries, since each restriction of $U$ to four columns in a label has rank two. These ranks follow from the isolating box. The target $(R_0,R_1-Q_*)$ satisfies (1). For the second equality use $UJ^t(R_1)_c J=0$ and $UJ^t(Q_*)_c=0$. The latter follows from $(Q_*)_c\succeq0$ and its compression annihilating $U^t$.
+
+Here are the 302 columns. Each product uses its own $w,p,q,z'$ and $d^-=D_-^t z'$.
+
+\par\smallskip\noindent\textbf{1.}\enspace Use 118 generic rays. Each line of \texttt{rays.txt} in units $10^{-8}$ gives $a,b$ in $w$, then the six real parts and six imaginary parts of $p,q,z'$. Solve the nonsingular two-by-two complex system
+\[
+ UJ^t\Psi(D_+^t X)=H\Psi(d^-).
+\]
+Use the column $([d^-],[D_+^t X,d^-])$.
+\par\smallskip\noindent\textbf{2.}\enspace Use 100 of those minus projectors, specified by the first 100 integers of \texttt{selection.txt} with zero-based indices, as $(0,[d^-])$.
+\par\smallskip\noindent\textbf{3.}\enspace Use 84 special rays. Each line of \texttt{special.txt} divided by ten gives $a,b$, then the real and imaginary pairs of $v_1,v_3$ and finally the real and imaginary pairs of $z'$. Solve $U(w\otimes v)=0$ for $v_0,v_2$ and apply the lift formula to get $p,q,Y$. Use $(0,[D_+^tY,d^-])$.
+
+All columns satisfy (1), by the defining systems and the vanishing minus compression. The real part commutes with the real maps in (1).
+
+The checker selects the last 302 indices in \texttt{selection.txt} as rows of the stacked two moment vectors. In each vector it takes the upper triangles of both diagonal blocks, then the strict upper triangle of the upper crossed block, all in lexicographic order on pairs of triples. For the square minor $A$, the checker takes a floating-point seed $P$ and verifies $\|I-PA\|_\infty<1/100$ by Arb, using the maximum absolute row sum. Thus the minor is nonsingular. Arb's verified preconditioned solve gives each of the first 118 solution entries for the target strictly greater than $0.00003$. Hence the 302 columns form a basis of (1). The omitted rows hold identically. In particular the 100 directions in the second group are independent and $\dim\mathscr A=100$.
+
+Write the resulting identities as
+\[
+ R_0=\sum_{\rm gen}\alpha_j[d_j^-],\qquad
+ R_1-Q_*=\sum_{j=1}^{202}\left(b_j[d_j^-]+[D_+^t q'_j,d_j^-]\right).
+ \tag{2}
+\]
+Here $q'_j=\alpha_j X_j$ on the generic rays and $q'_j$ is the solved real multiple of $Y_j$ on the special ones. Missing coefficients $b_j$ are zero. Add a fixed small mass $\eta>0$ to each special minus ray, subtracting its representation on the 100 generic minus basis vectors from the first identity. This gives positive weights $c_j$ for all 202 rays with $c_j\to\alpha_j$ on the generic rays. Keep the second identity and $q'_j$ unchanged. The first identity with these new weights holds at all nearby $m$ when $D_-(m)$ varies, because the map from the 100 latent coordinates was injective at $m_0$ and $R_0$ always represents the same latent identity.
+
+The span of
+\[
+ b_j[d_j^-]+[D_+^t q'_j,d_j^-]
+ \quad\text{with arbitrary real }b_j\text{ and arbitrary complex }q'_j\in\mathbb C^2
+ \tag{3}
+\]
+over the 202 rays equals $\ker\mathcal C_{m_0}$. Indeed the basis of (1) with first component set to zero gives all 202 dimensions additionally satisfying $UJ^t B_c=0$. For the remaining 32, varying each generic $q'_j$ gives arbitrary complex values for $UJ^t\Psi(D_+^t q'_j)$ by its invertible solve. The real and imaginary parts of the generic $\Psi(d_j^-)$ span the real complement of the range of $J$, since their positive projector sum after taking real parts is $(R_0)_c$. Hence the real parts of the corresponding outer products give all 32 constraints. Every term of (3) has vanishing compression at all nearby $m$, and the compression still has rank 26. One fixed independent minor thus gives a bounded right inverse on its kernel nearby.
+
+\subsection{Paying for the tangent}
+
+For a matrix $Z$ on the last site write $[Z]_j$ with the fixed first three local factors of ray $j$. Reserve the positive moments
+\[
+ P_\eta(m)=\sum_j
+ \left[D_+^t\left(q'_j(q'_j)^\dagger/c_j+\eta I_2\right)D_+\right]_j .
+\]
+
+At $m_0$ we have
+\[
+ U\mathcal C_{m_0}(P_\eta)U^t\longrightarrow H(R_0)_cH^t\qquad(\eta\downarrow0).
+\]
+Indeed every special vector $D_+^t q'_j$ is killed after applying $UJ^t$ to its central product, even though its full cost may diverge. Each generic term tends to $\alpha_j$ times the real part of the projector on $H\Psi(d_j^-)$. Sum and use (2).
+
+Take $u=L/(2(F+S))$ and choose
+\[
+ 0<r< L^2/(2N_0(F+S)),\quad
+ K=2-r\delta^2,\quad t=\frac{u\delta}{1-u\delta}.
+\]
+Use $E(t)$ with $i_0$ replaced by $i_0+\tau\delta$ and call the result $E_\tau(t)$. The desired unscaled failure is
+\[
+ R_\delta=KI-(1-u\delta)E_\tau(t)-u\delta E_*.
+\]
+Let $D_G^*=I_2\otimes D_G$ from Section~\ref{sec:contact}. Then
+\[
+ Z_\delta=\frac{\mathcal C_m(R_\delta-(u\delta)^2P_\eta(m))}{u\delta}
+ =M_0+\delta\left(
+ M'(m_0)-\tau D_G^*-u E_2-\tfrac{r}{2u}C_*
+ -u\mathcal C_{m_0}(P_\eta)
+ \right)+O_\eta(\delta^2).
+\]
+The derivative on the null space, obtained by congruence with $U$, has limiting trace as $\eta\downarrow0$ equal to
+\[
+ L-u(F+S)-rN_0/(2u)>0 .
+\]
+The $\tau$ term has zero trace there by stationarity in $i_0$. Its first diagonal entry is nonzero by \texttt{check.py}.
+
+All terms in the limiting two-by-two derivative are diagonal. For clarity about the Schur term, apply $Z$ at the label, exchange $A,C$ with a minus sign on their middle coordinates, and interchange the two column pairs at $D$ with minus signs on columns 1 and 3 (zero-based). These signed permutations preserve the central triples. On the output qubits $Z$ exchanges $h,z$ and takes $f,g$ to $-g,-f$. Thus the permutation replaces the shears by $(-e,-b)$, exchanges the two balanced moduli, and conjugates both metrics by $Z$. This preserves the real-averaged atom and the entire flat path. At the flat point the permutation on triples intertwines $W_0$ with $\mathrm{Swap}_{AC}Z^{\otimes3}$. On the columns of $V$ this output operation acts by $-\sigma$. Hence the induced transformation on the eight columns of $J$ acts with opposite signs on the two rows of $U$. This proves the assertion also for the Schur term since the central inverse on the support commutes with the permutation.
+
+Choose $\tau$ to equalize the two limiting diagonal entries. Fix $\eta>0$ small enough that the derivative restricted to the kernel is positive definite. The Schur complement against the rank-six positive part of $M_0$ gives $Z_\delta>0$ for sufficiently small $\delta>0$. This matrix is in the real label symmetry by construction, so it admits the continuous lift described above.
+
+\subsection{Exact completion}
+
+Subtract from $R_\delta$ the two positive terms $(u\delta)^2 P_\eta(m)$ and $u\delta Q(Z_\delta,m)$. The result has compression zero. Subtract also $R_0(m)$ and $u\delta$ times the second right-hand side of (2), with the moving frames at $m$. The remaining moments still have compression zero and are $o(\delta)$ by (2) and continuity of the lift. The bounded right inverse of (3) therefore gives exact equality after adjusting $b_j,q'_j$ by $o(1)$ in the linear terms only. Denote them by $\widehat b_j,\widehat q_j$.
+
+For each of the 202 rays the complete last-site matrix, including its share of the reserved term, is the congruence by the columns $[d_j^-,D_+^t]$ of
+\[
+ \begin{pmatrix}
+ c_j+u\delta\widehat b_j & u\delta \widehat q_j^\dagger\\
+ u\delta\widehat q_j & (u\delta)^2(q'_j(q'_j)^\dagger/c_j+\eta I_2)
+ \end{pmatrix}.
+\]
+The upper entry tends to $c_j>0$. The Schur complement divided by $(u\delta)^2$ tends to $\eta I_2$, proving positivity. Adding back the positive lifted terms now gives an exact finite separable decomposition of $R_\delta$. Dividing effects by $K$ completes the instrument. Its probability is $1/(2K)=1/4+(r/8)\delta^2+O(\delta^4)$. Taking $r$ arbitrarily close to its upper endpoint proves the claimed constructive lower bound.

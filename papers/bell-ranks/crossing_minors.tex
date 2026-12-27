@@ -1,0 +1,284 @@
+\subsection{Frames at the history}\label{sec:cross-frame}
+
+A link of rank below two precludes a success of positive weight
+by Section~\ref{sec:basics}. Otherwise, in $B,C$ choose the first
+two basis directions in $\ran M^\top$ and $\ran N$, respectively.
+The top left $2\times2$ block of $S$ in these link bases vanishes
+by \eqref{eq:cross-zero}. Indeed $S^\dagger$ maps $\ran N$ into
+$\ker M$, the orthogonal complement of the conjugate of $\ran M^\top$.
+Each complementary space has dimension at most one. As $S$ has rank
+two, both $B,C$ must have dimension three and the matrix of $S$
+has the form
+$\left(\begin{smallmatrix}0_{2\times2}&b\\ d^\top&e\end{smallmatrix}\right)$
+with $b,d\ne0$.
+
+By basis choices and a positive scaling of $S$ compensated in $R$,
+take orthonormal bases $(t_0,s_0,z)$ at $B$ and $(c,k,g_0)$ at $C$
+such that
+\begin{equation}\label{eq:cross-form}
+ \begin{aligned}
+ M&=q\,t_0^\top+p\,s_0^\top,& N&=c f^\top+k h^\top,\\
+ S&=-\gamma c z^\top+g_0(s_0+\alpha z)^\top,&
+ R&=U f^\top+V h^\top,\qquad \gamma>0,\quad\alpha\ge0 .
+ \end{aligned}
+\end{equation}
+The three coefficient phases in $S$ can be set independently
+since the pairs of indices form a path. In $R$ we use that $f,h$
+form a basis of $D$. The four vectors $q,p,U,V$ at $A$ can have
+arbitrary Gram matrix with $q,p$ and $U,V$ each independent.
+Pad smaller spaces by zeros if needed. Set
+\[
+ \begin{gathered}
+ M_0=\|q\|^2+\|p\|^2,\qquad S_0=1+\gamma^2+\alpha^2,\qquad
+ \delta=|\det[f,h]|,\\
+ (\widehat q,\widehat p)=(q,p)/\sqrt{M_0},\qquad
+ (\widehat U,\widehat V)=\sqrt{S_0/M_0}\,(U,V),\\
+ u_0=\|\widehat U\|^2,\qquad v_0=\|\widehat V\|^2,\qquad
+ d=\|\widehat U\wedge\widehat V\|^2 .
+ \end{gathered}
+\]
+With $F=[f,h]^\top$ we have
+\[
+ 8H/M_0=\Tr\big((I+[\widehat U,\widehat V]^\dagger
+                  [\widehat U,\widehat V])FF^\dagger\big).
+\]
+The trace and determinant inequality in dimension two gives
+\begin{equation}\label{eq:cross-H}
+                   H\ge \frac{\delta M_0}{4}\sqrt{1+u_0+v_0+d}.
+\end{equation}
+
+\subsection{A decomposable form retaining the determinant phase}
+
+Index the six minors at $A$ in column order $q,p,U,V$.
+At $B,C$ use
+\[
+ \begin{array}{lll}
+ b_0=t_0\wedge s_0,& b_1=z\wedge s_0,& b_2=t_0\wedge z,\\
+ c_0=c\wedge k,& c_1=c\wedge g_0,& c_2=g_0\wedge k .
+ \end{array}
+\]
+These are orthonormal exterior bases at the history. At two-row
+terminals they denote the corresponding scalar minors of the
+updated vectors.
+
+At a nonzero exact success use output corrections to singlets
+and nonzero local scalars to arrange
+\begin{equation}\label{eq:cross-scaled}
+       M=N=S=-R,\qquad q\wedge p=t_0\wedge s_0=1,\qquad 4h_l=2.
+\end{equation}
+Here and in the next calculation letters stand for the updated
+links and columns. To see the normalization, the corrected tensor
+is proportional to $\epsilon_{ik}\epsilon_{jl}$ with
+$\epsilon=\Jm$. Setting $i=k$ gives
+$S_{i*}=d_i M_{i*}$ and $N_{i*}=-d_i R_{i*}$ by invertibility.
+For $i\ne k$ the matrix in $j,l$ is then, up to sign,
+$d_k M^\top\epsilon R$. Alternation and
+$M^\top\epsilon M=(\det M)\epsilon$ force $R$ proportional to $M$,
+and the two orders give $d_0=d_1$. Normalize the two determinants
+at $A,B$, then scale $C,D$ to set $S=M$ and $R=-M$. The mass follows
+from \eqref{eq:ring}. All comparisons return to the physical scales
+by homogeneity.
+
+Equation~\eqref{eq:cross-form} at such a success gives
+\[
+ U=-c,\quad V=-k,\quad z=b_1t_0+b_2s_0,\quad
+ q=b_1(-\gamma c+\alpha g_0),\quad
+ p=g_0+b_2(-\gamma c+\alpha g_0).
+\]
+Thus $b_0=1$, $\gamma b_1 c_1=-1$ and $(f\wedge h)c_0=1$.
+In particular $c_0$ retains its phase. The five minors used at
+$A$, in order $12,13,14,23,34$, are
+\begin{equation}\label{eq:cross-A}
+ \big(1,-\alpha/\gamma,\ b_1(\gamma c_0-\alpha c_2),\
+                       c_1(1+\alpha b_2),\ c_0\big).
+\end{equation}
+
+For $t,s>0$, real $m,n$ and initially $\alpha>0$, define the
+bilinear coefficients in the $B,C$ minors below.
+\begin{equation}\label{eq:cross-table}
+ \begin{aligned}
+ T_{12}&=(b_0-m b_2)(c_0+n c_2),&
+ T_{13}&=\lambda_1 b_2c_0+\lambda_2 b_0c_2+\lambda_3 b_2c_2,\\
+ T_{14}&=-s(b_0-m b_2)c_1,&
+ T_{23}&=-\gamma t b_1(c_0+n c_2),\\
+ T_{24}&=0,&T_{34}&=-\gamma st b_1c_1 .
+ \end{aligned}
+\end{equation}
+Here
+\[
+ \lambda_1=\gamma(t-(1+s)m/\alpha),\qquad
+ \lambda_2=\gamma(1+t)n/\alpha-s,\qquad
+ \lambda_3=-\gamma mn/\alpha+sm+\gamma tn .
+\]
+Multiply each $T_{ij}$ by the corresponding $A$ minor and sum.
+Substitution of \eqref{eq:cross-A} gives $(1+t)(1+s)c_0$.
+Including the $D$ minor $f\wedge h$ makes the value
+$P=(1+t)(1+s)$. For \emph{every} choice of the $B,C$ coordinates
+we have
+\[
+                     T_{12}T_{34}+T_{14}T_{23}=0 .
+\]
+Since $T_{24}=0$, the output bivector is decomposable. This property
+survives the exterior map from the four column labels to the four
+physical vectors at $A$, even if those vectors are dependent.
+Let $\mathcal F$ be the squared Frobenius norm of the physical
+coefficient tensor on $A,B,C$, with unnormalized columns.
+Using \eqref{eq:cross-area} without a correction, and restoring
+the determinant at $D$, gives
+\begin{equation}\label{eq:cross-price}
+                        4\sum_l h_l\le 2\delta\sqrt{\mathcal F}/P .
+\end{equation}
+
+\subsection{Four scalar coefficients}
+
+In this calculation $X$ is a scalar coordinate distinct from the
+interference term of \eqref{eq:account}. Put
+\[
+ \begin{gathered}
+ X=\sqrt 2\|\widehat q\|,\qquad Y=\sqrt2\|\widehat p\|,\qquad
+ G=\sqrt{2/S_0}\,\gamma,\qquad B=\sqrt{2/S_0},\qquad A=\alpha/\sqrt{S_0},\\
+ X^2+Y^2=2,\qquad G^2+B^2=2(1-A^2).
+ \end{gathered}
+\]
+For real $u,v$ take
+\[
+ m=\sqrt2 A u,\qquad n=\sqrt2 A v,\qquad L=1+m^2,\qquad K=1+n^2 .
+\]
+After substitution the $\lambda_i$ extend continuously to $\alpha=0$.
+The preceding identities still hold there by direct substitution
+in the polynomial identities after cancellation. Define
+\[
+ \begin{aligned}
+ z_1&=G(t-B(1+s)u),& z_2&=B(G(1+t)v-s),\\
+ z_3&=A(-GBuv+Bsu+Gtv),& Z&=A(vz_2-uz_1)-2A^2uvz_3 .
+ \end{aligned}
+\]
+Then $(\lambda_1,\lambda_2,\lambda_3)/\sqrt{S_0}
+=(z_1/\sqrt2,z_2/\sqrt2,z_3)$, and $Z$ is the inner product of
+rows $T_{12}$ and $T_{13}/\sqrt{S_0}$ in the $B,C$ basis. Put
+\[
+ \begin{aligned}
+ R_0&=X^2Y^2 LK+\frac{2X^4Z^2}{(Gt)^2 K},\\
+ R_1&=Y^2(Gt)^2 K+X^2(z_1^2+z_2^2+2z_3^2),\\
+ R_2&=X^2(Bs)^2 L,\qquad R_3=(GtBs)^2 .
+ \end{aligned}
+\]
+We obtain
+\begin{equation}\label{eq:cross-norm}
+            4\mathcal F/M_0^2\le R_0+R_1u_0+R_2v_0+R_3d .
+\end{equation}
+Indeed only rows $12$ and $13$ have intersecting supports.
+The Gram matrix of $\widehat q\wedge\widehat p,\widehat q\wedge\widehat U$
+is bounded above by $\|\widehat q\|^2$ times that of
+$\widehat p,\widehat U$, by orthogonal projection. These two rows
+contribute to $\mathcal F/M_0^2$ at most
+\[
+ \frac{X^2}{2}\left(\frac{Y^2}2 LK+
+  \frac{z_1^2+z_2^2+2z_3^2}2 u_0+
+                  2 Z\Real(\widehat p^\dagger\widehat U)\right).
+\]
+Row $23$ contributes
+$\tfrac12(Gt)^2 K(Y^2 u_0/2-|\widehat p^\dagger\widehat U|^2)$.
+Completing the square with the cross term costs at most
+$X^4Z^2/(2(Gt)^2 K)$. For row $14$ use
+$\|\widehat q\wedge\widehat V\|^2\le X^2 v_0/2$, and for row
+$34$ use $d$ exactly. This proves \eqref{eq:cross-norm}.
+
+By \eqref{eq:cross-H}, \eqref{eq:cross-price} and
+\eqref{eq:cross-norm} it suffices to choose two quadruples
+$(t,s,u,v)_\pm$ such that
+\begin{equation}\label{eq:cross-four}
+       \frac{8R_i^+}{P_+^2}+\frac{8R_i^-}{P_-^2}\le1,
+                  \qquad i=0,1,2,3 .
+\end{equation}
+We average the squares of two upper bounds for the same success
+weight. When $GB\le1/4$ use just the entry $-\gamma b_1c_1$
+in row $34$. It gives value one including the determinant at $D$,
+has decomposable output and costs $\delta\gamma\|U\wedge V\|$.
+In this case the strict comparison follows from
+\[
+     64\gamma^2d/S_0^2=16G^2B^2d\le d<1+u_0+v_0+d .
+\]
+
+\subsection{An exact cover of the three parameters}\label{sec:cross-check}
+
+Use rational coordinates
+\[
+ \begin{aligned}
+ X&=(1+2h-h^2)/(1+h^2),& Y&=(1-2h-h^2)/(1+h^2),\\
+ A&=2w/(1+w^2),& C&=(1-w^2)/(1+w^2),\\
+ G&=C(1+2j-j^2)/(1+j^2),& B&=C(1-2j-j^2)/(1+j^2).
+ \end{aligned}
+\]
+The parameter $h$ here is unrelated to the column at $D$ or to
+success weights. The half-angle formulas show that
+$|h|,|j|\le\sqrt2-1$ and $0\le w<1$ cover the required region.
+When $GB>1/4$ it suffices to consider
+$|h|\le0.415,\ |j|\le0.350,\ 0\le w\le0.580$ since
+$GB=C^2(1-8j^2/(1+j^2)^2)$.
+
+Near the center use both signs $e=\pm1$ with $T=A^2$ and
+\begin{equation}\label{eq:cross-central}
+ \begin{aligned}
+ t&=\frac XG\left(1+\frac{(106-620T-280h-46j)T+555eA}{1000}\right),\\
+ s&=\frac YB\left(1+\frac{(702+510T+133h+39j)T+555eA}{1000}\right),\\
+ u&=\frac{t}{B(1+s)}\left(1-\frac{T(780-14h-9j-28T)}{1000}\right),\\
+ v&=\frac{s}{G(1+t)}\left(1-\frac{Tt(757+28h+14j+250T)}{1000}\right).
+ \end{aligned}
+\end{equation}
+The remaining choices are thirty constant pairs of quadruples with
+denominator $1000$, listed in \texttt{crossing/boxes.cpp}.
+The complete check is run from the \texttt{crossing} directory with
+\texttt{python -s -B check.py}, using SymPy, \texttt{python-flint}
+and a C++17 compiler supporting signed 128-bit integers. For Zig
+append \texttt{--zig --cxx /path/to/zig}. Assertions must be enabled.
+
+\paragraph{The central cube.}
+The script \texttt{algebra.py} checks the scalar Hessian and
+determinant identities for the area estimate, the exterior
+signs, and the minor identities underlying \eqref{eq:cross-table}.
+At $h=j=w=0$ the four left sides of \eqref{eq:cross-four} with
+\eqref{eq:cross-central} equal one and their gradients vanish
+in exact rational arithmetic. For $|h|,|j|,|w|\le2^{-15}$ the script
+evaluates the four Hessians by product and reciprocal rules with
+96-bit Arb real balls. In every row the diagonal entry plus the
+absolute values of the other two entries is less than $-1/20$.
+The Hessians are therefore negative definite on the cube, where
+$t,s,G,B>0$. This gives strict inequalities away from the origin.
+
+\paragraph{The remaining boxes.}
+Start with $[-1/2,1/2]^2\times[0,1]$ and split each unresolved
+cube into eight. Skip only cubes outside the required bounds,
+those contained in the central cube and those certified to have
+$GB\le1/4$. For the rest, accept only if $G,B,t,s>0$ and all
+four left sides of \eqref{eq:cross-four} have strict upper bounds
+below one throughout the cube. Use the center of a cube to choose
+between \eqref{eq:cross-central} and the fixed table. Floating
+point is used only to rank table rows. All acceptance tests use
+integer enclosures.
+
+An enclosure has the form
+\[
+          (c+x\epsilon_1+y\epsilon_2+z\epsilon_3+[-r,r])/2^{48},
+       \qquad \epsilon_i\in[-1,1],
+\]
+with shared symbols and integer coefficients. Multiplication keeps
+the constant and linear terms, rounding the four quotients toward
+zero and adding four units to the radius. It also covers the two
+products of constant magnitudes with remainders and the product
+of total nonconstant radii, rounding their sum up. To invert $a$,
+choose a dyadic approximation $b$ to the reciprocal of its positive
+center, form $e=1-ab$ and bound $|e|\le R$. Use it only for $R<1$.
+The inverse lies in $b(1+e+[-r,r])$ with $r=R^2/(1-R)$ rounded up.
+A failed bound invalidates the cube evaluation. The sum of absolute
+coefficients, including the radius, must be below $2^{61}$. Pairwise
+products before rescaling are bounded by $2^{122}$, and their
+intermediate sums fit in signed 128-bit integers. Sums of coefficients
+of two enclosures fit in 64 bits. Centers and radii of subdivisions
+are exact since the allowed depth is at most $25$.
+
+The run visits $78545$ nodes with maximum depth $20$ and $68727$
+terminal cubes. The counts are $440$ exterior, $4$ central, $341$
+with $GB\le1/4$, $63644$ using \eqref{eq:cross-central} and $4298$
+using the table. This proves \eqref{eq:crossing}, strictly for
+positive success weight away from the origin.

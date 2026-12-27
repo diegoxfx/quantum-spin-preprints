@@ -1,0 +1,84 @@
+\section{Exact interpolation up to the algebraic contact}\label{sec:interpolation}
+Set $a=10343/5000$. The interpolation below covers $a\le m\le m_0$, where $m_0$ is the algebraic endpoint defined by \texttt{rootpoly.py} and \texttt{algebra.py}. Together with the other certificates it proves
+\[
+ p_{\rm SEP}(\Theta_c)>1/4\quad\Longleftrightarrow\quad
+ c_{\rm crit}<c<1,\qquad c_{\rm crit}=(m_0^2-1)/(m_0^2+1).
+\]
+This concerns the prepared four-laboratory state. The original coherent square is a different input. A strict SEP improvement by itself says nothing about a local gain.
+
+Use the notation of the endpoint proof and the thirteen bands of enclose.BANDS, numbered from 0. First verify the lower rational certificate in \texttt{cholesky.py} with \texttt{ch2000000.txt}, the rank bounds, the endpoint and the independent upper obstruction in \texttt{higher.py}. For the interpolation and equality cases run \texttt{continuity.py} and \texttt{rigidity.py} using Python with python-flint, NumPy, SciPy and assertions enabled. The earlier result \cite{base} supplies the supporting-functional criterion, the finite local lower bound, the SEP upper bound through $m=2$, and the case $c=1$. The interpolation variable $s$ runs from zero at $m_0$ to one at $a$, so $m=m_0+(a-m_0)s$.
+
+\subsection{Exact projection onto polynomial identities}
+
+The vector $q$ lists the lower triangles by rows of the sixteen ordinary Gram matrices followed by the eight band matrices. Write $h$ for the twenty entries of the two symmetric label blocks. The required polynomial identity says that the target for $h$ equals the weighted sum of the Gram forms. Use the uncentered groups on every band except the one containing the flat point, where the groups are those of \texttt{cholesky.py}. In the reciprocal chart use parameter $1/m$, negate both shears and reverse the four coordinates within each label block. The positive scaling in the endpoint proof does not affect the inequality.
+
+To form the extended coefficient matrix $A(m)$, give each band Gram three independent copies of weights $1,t,t^2$. For an actual band $l\le t\le r$ insert multiples $-lr,l+r,-1$ respectively. The ordinary entries come first, then $h$, then the three copies. Each row collects one monomial in all variables except the chart parameter. There are 2982 rows in both systems.
+
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+System & Columns & Pivots & Free columns\\
+\midrule
+Centered & 3971 & 1050 & 2921\\
+Uncentered & 4099 & 1051 & 3048\\
+\bottomrule\end{tabular}\end{center}
+
+Sparse polynomial elimination and back substitution in \texttt{transport.py} yield a square matrix $K$ supported on the free columns $F$, and a scalar $d$, with
+\[
+ AK=0,\qquad K_{F,:}=d I_{F,:}.
+\]
+The program checks both statements by integer polynomial identities. The denominators are $128m^7(m^2-1)$ in the centered chart and $32m^3$ in the uncentered chart. Hence $K/d$ is a projection onto its image. At the endpoint it fixes every solution. Indeed each pivot equation is obtained by linear combinations of the original equations and cancellation of common polynomial factors. All pivot and cancellation divisors are checked nonzero by interval arithmetic at the two endpoint parameters. Hence the pivot values there are uniquely determined by the free entries. Away from the endpoint the polynomial identities alone suffice. For a reciprocal chart the program evaluates numerator and denominator at $1/m$ and multiplies both by $m^D$ for the largest degree $D$ of the entries of $K$. Strict positivity of the transformed denominators follows from their Bernstein controls.
+
+All band entries are free. The projected label depends only on the label. Three label entries are eliminated in the centered chart and none in the other chart. Inserting the band multiples and discarding the copies after projection therefore gives a map of the form
+\[
+ (q,h)\longmapsto \left((P(s)q+T(s)h)/d(s),L(s)h/d(s)\right)
+\]
+on any band. These structural claims are checked on the projected rows. A label fixed by the centered projection is admissible in every chart since the uncentered label projection is the identity.
+
+\subsection{Starting solution}
+
+Move the projection of the label to the coefficient matrix of the two-ray functional as in Section~\ref{sec:loci}. Write $v$ for this matrix and $x_j$ for the Gram vector on each band $j$, all scaled by $24/25$. Thus $v$ is nonnegative as a functional on products and each matrix in $x_j$ is positive semidefinite. The enclosures from enclose.enclosures contain exact solutions, by the inverse bounds of the endpoint argument. The proof does not assume the rounded matrices themselves satisfy exact identities.
+
+On band 0 let $g$ be an uncentered group, $f$ its evaluation at the flat point, and $w$ the pivot polynomial of \texttt{cholesky.py} with flat value one. The procedure center\_maps proves by rational coefficient matching that
+\[
+ g-wf=U^t g_{\rm c},
+\]
+allowing $U$ affine in $m$ if necessary. Since every weight on this band is positive at the flat point and the target vanishes there, every positive semidefinite matrix $Q$ of the representation obeys $Qf=0$. The congruence $UQU^t$ preserves positivity and gives exactly the same contribution with the centered group. This justifies the starting solution on band 0.
+
+\subsection{Correction away from the contact}
+
+Let $d_H,L_H$ denote the centered label projection data. The twenty lines of \texttt{bridgeH.txt} give the seed $w(s)$ for the label. Put
+\[
+ h(s)=(1-s)v+sH(s)/d_H(s),\qquad
+ H(s)=(1-s)\frac{(L_H(s)-d_H(s)I)v}{s}+L_H(s)w(s).
+\]
+The apparent quotient is a polynomial by the starting identity. In fact $h(s)$ is the label projection of $(1-s)v+s w(s)$. The two matrices of $H(s)$ are positive definite throughout the interval, as checked below. Hence $h(s)$ is a positive functional on products. Its value on $I\otimes C$ is strictly positive and gives its normalization. The projected rank-two matrix used at the endpoint need not itself be positive semidefinite.
+
+Fix a band, suppress its index, and reverse label coordinates when the chart requires it. Let $y(s)$ be its Gram seed, with zeros at pivot entries. Put
+\[
+ Z(s)=(1-s)d_H(s)\frac{(P(s)-d(s)I)x+T(s)v}{s}
+       +T(s)H(s)+d_H(s)P(s)y(s).
+\]
+The starting identity again proves exact divisibility. The test that the enclosure of the constant coefficient contains zero is only a consistency check. The vector
+\[
+ q(s)=(1-s)x+s Z(s)/(d(s)d_H(s))
+\]
+is the Gram component of the projection applied to $((1-s)x+s y(s),h(s))$. The projected label is exactly $h(s)$. Thus every band uses the same functional in physical coordinates and the entire polynomial identity is exact.
+
+In \texttt{bridge00.txt} through \texttt{bridge12.txt} one line per free ordinary entry in increasing coordinate order is followed by one line per band entry. Each line of these files and the label seed contains power coefficients of $s$ in ascending order and integer units of $10^{-18}$. No feasibility is required of the seeds. For a polynomial of degree at most $D$ with matrix coefficients $A_k$ the Bernstein control at $j$ is
+\[
+ \sum_{k\le j}\binom{j}{k} A_k/\binom{D}{k}.
+\]
+The program uses outward-rounded intervals and unpivoted symmetric elimination. Strict positivity of every pivot holds on the enclosures of all 10212 matrix controls, including the label. Bernstein convexity proves positive definiteness of the corrections on the entire interval. Thus the criterion in \cite{base} gives the claimed upper bound. The local construction and the compactness argument there give the identical value when conditional error tends to zero.
+
+\subsection{Equality cases}
+
+Use $z_0=1$ and $\theta>0$ as in Section~\ref{sec:loci}. If $s>0$ all Gram blocks are positive definite. Outside band 0 the odd Cholesky group of degree one and parity 0 contains $\theta z_0$, with strictly positive weight $\gamma$. Thus equality is impossible. On band 0 the same centered-group argument as in the rational certificate forces $G=N=I$ and zero shears.
+
+At $s=0$ use the compressed groups. In every band other than the flat and nonflat contact bands the same odd group with weight $\gamma$ is uncompressed and rules out equality. On the two contact bands, the weight-one odd groups have no special-family restrictions. Each is either unconstrained or compressed by a single evaluation. If its compressed vector vanishes, its uncompressed evaluation is therefore either zero or proportional to the corresponding contact evaluation.
+
+The exact membership checks in \texttt{rigidity.py} proceed by rational polynomial linear algebra after multiplying by $m>0$. In odd sector 0 the functions $\theta(1,t,(y')^2,\gamma)z_0$ fix $t$ and $(y')^2$ to their contact values. Sector 1 forces $x'=0$, so $\gamma$ is determined. At the nonflat contact one can conjugate simultaneously to take $y'$ of the prescribed sign. Then $\theta y'z_0$ in sector 3 fixes the same proportionality $\theta/\theta_*$ there as in sector 0. On the flat band $y'=0$ and sector 3 vanishes at equality. The functions $\theta\gamma v z_0,\theta\gamma w z_0,\theta\gamma z_j$ for $1\le j\le4$ force the original off-diagonal coordinates of $R$ and both shears to be their contact values. In even sector 0 the combination $\gamma z_0(\theta^2-\theta_*^2)$ vanishes at the prescribed contact and at every special-family sample since $\gamma=0$ there. It is thus in the compressed group and forces $\theta=\theta_*$.
+
+The only nonflat equality candidates are therefore the contact and its conjugate. Neither carries positive mass in an optimal instrument. On the first coordinate of the central label and sector basis the diagonal entry of
+\[
+ I\otimes C-\Re(N\otimes T^\dagger (G\otimes G\otimes N)T)
+\]
+is strictly below $-14$ at both candidates in unnormalized coordinates. It vanishes at a flat success. At total probability $1/4$ the success weights, normalized to a probability measure, must average this difference to a positive semidefinite matrix by the central compression of completeness. Thus every optimal success has flat $G,N$ and zero shears up to sets of measure zero. The argument leaves the nonzero free moduli in the leaf form unrestricted.

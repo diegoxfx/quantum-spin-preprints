@@ -1,0 +1,278 @@
+\section{Strictness with four local ranks equal to three}\label{sec:flat-strict}
+
+The limiting argument of Section~\ref{sec:strict} applies to
+Section~\ref{sec:flat} with four local maps of size $2\times3$ and
+squared Frobenius norm three in the reference law. For smaller
+ranks add zero rows at the history. On the compact space of terminal
+maps with their announcement bit, completeness and the bound of
+Lemma~\ref{lem:area} for each fixed four-site tensor pass to a weak
+limit. The limiting announcements of positive mass are exact if
+$F_{\rm cond}\to1$. Treat zero-mass announcements as failures.
+Consequently the non-strict bound just proved holds also for the
+limiting weight. We again use sums for integrals in this law.
+Truncating each tree suffices for successes announced at finite
+times. For instruments approximated by finite trees one takes a
+diagonal sequence of the approximations, preserving the limits of
+the announced mass and the mass outside the target.
+
+Assume now $t_i<1$ for all four sites. Then $H-X>0$ by
+\eqref{eq:flat-HX}, since $Q$ is a contraction with $|\det Q|<1$
+and thus $\Real\Tr Q<2$. To obtain \eqref{eq:robust} in this setting
+it suffices to exclude equality in the limiting law. In one case we
+will retain an additional stopped record when extracting that law.
+
+\subsection{Equality forces permutations of the axes}
+
+Call a diagonal $R_i$ a preservation and an antidiagonal $R_i$ a flip.
+Phases are allowed in either case.
+
+\paragraph{No flips.}
+If some $t_i>0$, choose $i$ maximizing $t_i$. In the three-site
+calculation for this $i$, $\beta>0$ and $r=\prod_{j\ne i}t_j<t_i$.
+The passage from \eqref{eq:flat-strong} to \eqref{eq:flat-chain}
+is strict by the remainder $(t_i-r)^2$. This makes
+\eqref{eq:flat-variance} strict as well.
+
+Suppose all $t_i=0$. Each of the three letters at $i$ then specifies
+a single transition $(a_i,b_i)$ of bits, with $a_i\le b_i$ at
+$A,C$ and $a_i\ge b_i$ at $D,B$. The squared norm of $f$ is
+the sum over allowed transitions of
+\[
+ (1-n/2)^2\prod_i |(R_i)_{b_i,a_{i+1}}|^2,\qquad
+             n=\#\{i:a_i\ne b_i\}.
+\]
+Subtract $|u|^2=\prod_i|(R_i)_{00}|^2$. Since each matrix of
+squared moduli is doubly stochastic of order two, the difference is
+multiaffine in $|(R_i)_{00}|^2$. It is the average of the values
+for independent flips with probabilities $1-|(R_i)_{00}|^2$.
+The path counts and the differences at the vertices are
+\[
+ \begin{array}{lcr}
+ \toprule
+ \text{Flips}&\text{counts for }n=0,1,2,3,4&\|f\|^2-|u|^2\\ \midrule
+ 0&(2,0,4,0,1)&2\\
+ 1&(0,4,0,2,0)&3/2\\
+ 2\text{ adjacent}&(2,0,3,0,0)&2\\
+ 2\text{ opposite}&(2,0,4,0,0)&2\\
+ 3&(0,4,0,0,0)&1\\
+ 4&(2,0,0,0,0)&2\\ \bottomrule
+ \end{array}
+\]
+These counts follow by choosing the four initial bits and setting
+$b_i$ equal to the next initial bit or its complement according
+to the flip. With no forced flip, if some $R_i$ mixes the axes,
+the row with one flip has positive probability. Otherwise all
+$R_i$ are diagonal. In that case replace the factor $1-n/2$ by
+$1-3n/8$ in the coefficients of $f$. We still subtract multiples
+of the same four vanishing terms, so the value on successes and
+\eqref{eq:flat-products} are unchanged. The contribution of $n>0$
+to the squared norm drops from one to $4(1/4)^2+(-1/2)^2=1/2$.
+In either case the comparison with $H-X$ is strict.
+
+\paragraph{At least one flip.}
+Choose $i$ with $U=R_{i+1}$ a flip, and put $V=R_{i+2}$.
+Now $\beta=0$. There is another proof of \eqref{eq:flat-chain}
+for this slice. Every intermediate $Y_\nu$ has rank at most one,
+so
+\[
+ |\Tr(ZY_\nu)|^2\le\|ZY_\nu\|_F^2,\qquad
+ |\Tr(ZY_\nu)|^2\le\|Y_\nu Z\|_F^2 .
+\]
+Each family of squared norms sums to $\|Z\|_F^2$ over all eight
+words. The $111$ term is zero. The $000$ term has squared norm
+at least $2r|\det Z|$ in either order. Thus equality requires
+both inequalities for each intermediate word to be equalities.
+For $Y_\nu=\alpha\gamma^\dagger\ne0$ this gives
+\[
+             Z\alpha\parallel\gamma,\qquad
+             Z^\dagger\gamma\parallel\alpha ,
+\]
+allowing zero images. Since $Z$ has distinct singular values $1,t_i$,
+the line of $\alpha$ determines the line of $\gamma$. Even when
+$t_i=0$ and $Z\alpha=0$, the second relation requires
+$Z^\dagger\gamma=0$, since its range is orthogonal to $\ker Z$.
+
+If $V$ mixes the axes, $Y_{100}$ and $Y_{101}$ have the same
+column line but nonparallel rows, proportional to
+$(V_{00},cV_{01})$ and $(0,1)$, respectively. This is impossible.
+If $V$ is diagonal, $Y_{100}$ is a nonzero multiple of $E_{10}$,
+so $Z$ is antidiagonal. If $V$ is a flip, $Y_{101}$ is a nonzero
+multiple of $E_{11}$, so $Z$ is diagonal. Simplicity of the singular
+values in $Z=R_{i-1}B_0(t_i)R_i$ now forces the remaining two
+unitaries to permute the axes up to phases. The total number of
+flips is even. In the four-flip case $ZY_{000}$ has singular values
+$t_A t_C$ and $t_B t_D$. Even when they coincide we must exclude
+equality, which will require a separate stopping argument.
+
+\subsection{Common column labels and saturation}\label{sec:flat-labels}
+
+Since the number of flips is even, propagate two labels $0,1$ around
+the links using conjugate bases at their ends. The common column of
+the two local flag blocks now has the same index in both blocks.
+This index changes along the cycle exactly at the flips. Up to
+interchanging labels and relabelling the square, the possibilities
+in order $A,D,C,B$ are
+\[
+ \begin{array}{ccll}
+ \toprule
+ \text{Flips}&\text{indices}& P\ \text{(index zero)}&Q\ \text{(index one)}
+ \\ \midrule
+ 2&0,1,1,0&\{A,B\}&\{C,D\}\\
+ 2&0,1,0,0&\{A,C,B\}&\{D\}\\
+ 4&0,1,0,1&\{A,C\}&\{B,D\}\\ \bottomrule
+ \end{array}
+\]
+Relabelling may interchange both flags globally, in which case
+the amplitudes are ordered accordingly. From now on $Q$ denotes
+the second group of sites. Write the flag frames as
+\[
+ [g_i,u_i\mid\lambda_i g_i,v_i]\quad(i\in P),\qquad
+ [u_i,g_i\mid v_i,\lambda_i g_i]\quad(i\in Q).
+\]
+Initially $|\lambda_i|=1$, all columns are unit vectors,
+$g_i\perp u_i,v_i$, and $z_i=u_i^\dagger v_i$ has modulus $t_i<1$.
+Define
+\[
+ \ell_P=\prod_{i\in P}\lambda_i,\quad
+ q_P=\ell_Q\prod_{i\in P}z_i,\quad c_P=(1-\Real q_P)/2,\quad
+ w_P=\tfrac12\left(\bigotimes_{i\in P}u_i-
+                  \ell_Q\bigotimes_{i\in P}v_i\right)
+\]
+and interchange $P,Q$ for the other group. These $w_P,w_Q$ are
+physical vectors. Initially $\|w_P\|^2=c_P$, $\|w_Q\|^2=c_Q$,
+both numbers lie strictly between zero and one, and
+\begin{equation}\label{eq:flat-cost}
+             H-X=(\lambda-\mu)^2/2+\lambda\mu(c_P+c_Q).
+\end{equation}
+Indeed the two diagonal channels in the overlap trace give $q_P,q_Q$.
+
+Use the same column and vector symbols for their images after local
+maps, keeping $\ell_P,\ell_Q,c_P,c_Q$ fixed. Write
+$G_i=\|g_i\|^2$, $G_P=\prod_{i\in P}G_i$,
+$G_Q=\prod_{i\in Q}G_i$ and $G=G_PG_Q$ for these intensities.
+At success write $v_i=x_i g_i+a_i u_i$. Denote by $F_i$ the updated
+first flag block and by $T_i$ the physical quotient of the second
+block by the first, so the second is $F_iT_i$. In $P$ this quotient
+is upper triangular with diagonal $(\lambda_i,a_i)$ and in $Q$
+lower triangular with diagonal $(a_i,\lambda_i)$. In
+$T_A T_D^\top T_C T_B^\top=-\rho I$, the orientations in the
+three rows of the table are, respectively, upper-upper-lower-lower,
+upper-upper-upper-lower, and all upper. In the first two cases
+the upper and lower products are both diagonal because one is a
+scalar multiple of the other's inverse. In all three cases
+\begin{equation}\label{eq:flat-diags}
+          \ell_Q\prod_{i\in P}a_i=-\rho,\qquad
+          \ell_P\prod_{i\in Q}a_i=-\rho .
+\end{equation}
+
+At success let $u_i^\perp$ denote the projection of $u_i$ off $g_i$.
+Projecting $w_P$ off the common column at every site in $P$ gives
+$(1+\rho)\bigotimes_{i\in P}u_i^\perp/2$, and similarly for $Q$.
+With $W=w_P\otimes w_Q$, the determinant formula, Cauchy--Schwarz
+and completeness give
+\begin{align}
+ 4\sum h
+ &=2\lambda^2\sum_{\rm succ}\sqrt G\prod_i\|u_i^\perp\|
+ \le\frac{8\lambda^2}{(1+\rho)^2}
+                \sum_{\rm succ}\sqrt G\|W\| \notag\\
+ &\le \frac{8\lambda^2}{(1+\rho)^2}\sqrt{c_Pc_Q}
+ \le \lambda\mu(c_P+c_Q).
+ \label{eq:flat-cauchy}
+\end{align}
+The last step uses $4\lambda\mu\le(\lambda+\mu)^2$.
+To attain $H-X$ in \eqref{eq:flat-cauchy}, we must have
+\begin{equation}\label{eq:flat-saturated}
+ \lambda=\mu,\qquad c_P=c_Q=c\in(0,1),\qquad
+ \sum_{\rm succ}G=1,\qquad \|W\|=c\sqrt G\quad\text{at success}.
+\end{equation}
+Both perpendicular projections of $w_P,w_Q$ then have no residual.
+Here $G>0$ at every positive-mass success. All outcome
+statements are understood almost surely.
+
+\subsection{The two adjacent pairs}
+
+For indices $0,1,1,0$ the product of the four common columns has
+overlap of modulus $\lambda/\sqrt8$ with the physical input at the
+history. Only the matching $AB,CD$ contributes. At success the
+updated common product has overlap at most $\sqrt{Gh}/2$ with the
+output, by the largest Schmidt coefficient of each Bell pair.
+Since all $G$ is spent at successes, completeness of this crossed
+matrix element and Cauchy--Schwarz imply
+\[
+     \lambda/\sqrt8\le\tfrac12\sqrt{\sum h}
+                     =\lambda\sqrt c/\sqrt8,
+\]
+which is impossible.
+
+\subsection{Three equal indices and one different index}
+
+At success write $u_i=u_i^\perp+b_i g_i$. By the zero residual
+condition, projecting $w_P$ or $w_Q$ onto $g_i$ at just one
+site and off the common columns at the other sites gives
+$b_i+(b_i+x_i/a_i)=0$. Projecting onto the common columns at
+two sites in the same group and off the rest then gives
+\begin{equation}\label{eq:flat-b}
+ x_i=-2a_i b_i,\qquad b_i b_j=0
+    \quad(i\ne j\text{ in the same group}).
+\end{equation}
+These relations hold also in the four-flip case.
+
+For indices $0,1,0,0$ the sole lower triangular factor in the
+oriented product is at $B$. It must be diagonal, so $b_B=0$.
+Put $L=T_C T_B^\top$. At $\lambda=\mu$ the output factors into
+two matrices proportional to
+\begin{equation}\label{eq:flat-pairs}
+        F_A L^{-1}\epsilon F_C^\top,\qquad F_B L^\top\epsilon F_D^\top .
+\end{equation}
+In fact the tensor before the four $F_i$ has entries
+$\delta_{ij}\delta_{kl}-(L^{-1})_{il}L_{kj}
+=(L^{-1}\epsilon)_{ik}(L^\top\epsilon)_{jl}$.
+Both matrices in \eqref{eq:flat-pairs} must be proportional to
+unitaries. By the order-two adjugate identity the Gram matrices of
+$F_A$ and $F_C L$ are proportional, as are those of $F_B$ and
+$F_D L^{-\top}$. For example
+$F_A L^{-1}\epsilon F_C^\top$ is proportional to
+$F_A(F_CL)^{-1}\epsilon$.
+
+The columns of $F_C L$ are $\lambda_C\lambda_B g_C$ and
+$a_Ca_B(u_C^\perp-b_C g_C)$. Thus
+$b_A=-a_Ca_B b_C/(\lambda_C\lambda_B)$. Since $b_A b_C=0$,
+both vanish. The ring then forces the remaining off-diagonal
+entry at $D$ to vanish as well. Now $g_i\perp u_i$ and $v_i=a_i u_i$
+everywhere at success. Define
+\[
+ r_i=\|u_i\|^2/G_i,\qquad s_i=|a_i|^2r_i,\qquad
+ \theta=|a_Ca_B|^2 .
+\]
+The two Gram comparisons and \eqref{eq:flat-saturated} give
+\[
+           r_A=\theta r_C,\qquad
+           1=r_Br_D\theta,\qquad
+           r_A r_B r_C r_D=c^2 .
+\]
+In particular $r_C=c$, $r_A r_B r_D=c$ and, since $|a_D|=1$,
+$s_D=r_D=c/(r_A r_B)$.
+
+Use the probability law on successes with density $G$.
+The input $g_A g_B g_C w_Q$, where $Q=\{D\}$, has squared norm
+$c$. Its success weight is $\E_G r_D\le c$. Replacing one or
+two common columns by $u$ in the common product also gives
+\[
+       \E_G r_A,\quad \E_G r_B,\quad \E_G(r_A r_B)\le1 .
+\]
+Hence $\E_G[1/(r_A r_B)]\le1$. Cauchy--Schwarz forces
+$r_A r_B=1$ almost surely and then $r_A=r_B=1$, so $r_D=c$.
+By \eqref{eq:flat-diags}, $s_A s_B s_C s_D=c^2$ and
+$s_A=r_A/\theta=r_C=c$. Thus $s_B s_C=1$ and applying the
+same single-column bounds to $v$ gives $s_B=s_C=1$.
+
+The product $u_A u_B v_C g_D$ now spends its full unit mass at
+successes. On a failure at least one of its local factors vanishes,
+so at least one of $u_Au_Bu_C g_D$ and $v_Av_Bv_C g_D$ vanishes.
+Consequently completeness also recovers their crossed matrix
+element exclusively from successes, giving
+\[
+ z_A z_B z_C=\E_G(r_A r_B r_C a_A a_B a_C)=-c/\ell_Q .
+\]
+This gives $q_P=-c$. But $c=(1-\Real q_P)/2$ would imply $c=1$,
+a contradiction.

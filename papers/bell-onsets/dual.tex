@@ -1,0 +1,102 @@
+\section{The two-ray test at the algebraic contact}\label{sec:dual}
+Use Sections~\ref{sec:center} and~\ref{sec:strict}. Section~\ref{sec:contact} defines a number
+\[
+ m_0=2.06898106976922202911125374911767734862286743121818\ldots
+\]
+as the first coordinate of an isolated root. This section certifies \(p_{\rm SEP}=p_{\rm LOCC}=1/4\) at that precise parameter. It does not assume monotonicity. The interpolation to smaller parameters and the strict obstruction above the contact have separate proofs.
+
+The rank inputs are Section~\ref{sec:interpolation} and Section~\ref{sec:loci}. Run \texttt{ranktop.py}, \texttt{jets.py} and \texttt{crossjets.py} in the corresponding certificate directory. For the present section run, using Python with python-flint, NumPy and SciPy, with assertions enabled,
+
+\begingroup\footnotesize\begin{verbatim}
+python -B algebra.py
+python -B enclose.py
+\end{verbatim}
+\endgroup
+
+The second checker uses \texttt{pivots.json} and thirteen text files. It requires no optimization. The optional Python function enclose.enclosures(name) returns 24 interval matrices in the original uncentered groups, given the third field of one of the entries in enclose.BANDS. The rank bounds proved below and the certified sign checks together give the exact representation.
+
+\subsection{The functional}
+
+Let \(V,B,E\) have four columns in the order of Section~\ref{sec:strict} with sectors concatenated, common scale \(1+m^2\) from using unnormalized directions, and factors \(1/2\) included in \(B,E\). Let \(C=V^tV\). For the root coordinates named in \texttt{rootpoly.py} take the two real vectors \(x,y\) of order eight with nonzero coordinates
+\[
+ x_{(0,1,6,7)}=(b_0,b_1,b_2,1),\qquad
+ y_{(4,5,2,3)}=(b_5,b_6,b_3,b_4).
+\]
+Write \(H=xx^t+yy^t\) and let \(\pi\) remove the real part of the off-diagonal entry of a Hermitian two-by-two matrix. This projection preserves positivity by the determinant test. On label and central effects the functional is
+\[
+ \Phi(P\otimes A)=
+ \frac{\operatorname{tr}\left[H(\pi(P)\otimes V^\dagger A V)\right]}
+ {\operatorname{tr}[H(I\otimes C)]}.
+\]
+The denominator is positive since \(V\) has full column rank. Products of positive effects have nonnegative image. Evaluating on identities gives one. This defines a positive map as required by the criterion in Section~\ref{sec:center}.
+
+Use two Hermitian matrices
+\[
+ L=\begin{pmatrix}1+t&x'+iy'\\x'-iy'&1-t\end{pmatrix},\quad
+ R=\begin{pmatrix}1&v+iw\\v-iw&u^2+v^2+w^2\end{pmatrix},
+ \qquad \gamma=\det L>0,\quad u>0 .
+\]
+Here \(u\) is the Cholesky variable called \(\theta\) in the contact conditions, independent of the direction called \(u\) there. Write \(G=L^2/\gamma, N=R/u\). These cover both filters by the positive square root and by \(u=1/N_{00}\), respectively. Introduce real \(z_0,\ldots,z_4\), shears \(p=z_1+z_2+i(z_3+z_4), q=-z_1+z_2+i(-z_3+z_4)\) and
+\[
+ X=2(L\otimes L\otimes I)(z_0 V+pB+qE).
+\]
+We will prove
+\[
+ P=\operatorname{tr}\left[H(\pi(R)\otimes X^\dagger(I\otimes I\otimes R)X)\right]
+       -4\gamma^2 u^2 z_0^2\operatorname{tr}[H(I\otimes C)]\ge0 .
+\]
+For \(z_0=1\), dividing by \(4\gamma^2u^2\operatorname{tr}[H(I\otimes C)]\) gives exactly \(\Phi(N\otimes S)-1\). Thus this inequality proves the claim using the flat lower bound. certified.target computes the first trace entry by entry. In the label only, a crossed entry of \(R\) has \(v\) set to zero. Evaluation at flat filters and zero shears leaves \(z_0\) free and yields the coefficient of the subtracted \(\gamma^2u^2\).
+
+\subsection{Reciprocal chart}
+
+Some intervals use \(m'=1/m\), reverse both four-vectors on the specified index lists, and replace \(t\) by \(-t\). For the exchange matrix \(J\), the four directions \(h,z,f,g\) transform into \(m h',-m z',-m f',m g'\). Thus conjugating the three output sites and the label by \(J\) reverses sector and column, sends \(V\) to \(m^2 V'\) and both shear columns to \(-m^2\) times their primed versions. It reverses the eight indices, acting on each of the two displayed lists by reversal. The projection \(\pi\) commutes with this conjugation. Use \(L'=JLJ\), \(R'=JRJ/R_{11}\), and negate both shears. The original polynomial is \(m^4 R_{11}^2\) times the transformed one. This positive factor suffices throughout the open physical domain.
+
+\subsection{Gram identity}
+
+On a band \(a\le t\le b\), in its own chart, use the 16 real groups of uncenter.cbases in lexicographic order of the three indices and repeat the last eight as groups 16 to 23. The weights are respectively
+\[
+ 1\quad(0\text{ to }7),\qquad
+ \gamma\quad(8\text{ to }15),\qquad
+ (t-a)(b-t)\quad(16\text{ to }23).
+\]
+Write \(g_j\) for each of those columns and \(h_j=D_j^t g_j\) for its compressed version. We certify real symmetric positive definite \(Q_j\) with
+\[
+       P=\sum_{j=0}^{23} w_j h_j^t Q_j h_j .
+\]
+This suffices since all weights are nonnegative on the band. Coverage is checked with rational endpoints in enclose.verify.
+
+The groups are specified directly by finite arithmetic. The polynomial ring in \texttt{exact.py} has one formal imaginary unit reduced modulo \(i^2+1\). The two parity bits in exact.parity record the sign reversals of \((x',y',v,w,z_2,z_4)\) and of \((y',w,z_3,z_4)\). Each vector used to generate a group is real. In particular, real and imaginary parts of complex generators are taken separately. Selecting independent columns at the auxiliary value two fixes a definite ordering only.
+
+The following are the dimensions of the polynomial span after imposing the contacts. The last column gives both a rigorous upper bound from the rank inputs and the order of the invertible minor below.
+
+\begin{center}\small\begin{tabular}{lp{.56\linewidth}r}\toprule
+Mode & Additional restrictions beyond the 26 samples & Dimension\\
+\midrule
+plain & none & 1010\\
+flat & flat point & 1006\\
+atom & nonflat contact & 1003\\
+cross & crossing directions and odd Cholesky derivatives & 1000\\
+last & last contact, including the real shear direction & 993\\
+\bottomrule\end{tabular}\end{center}
+
+The labels refer to enclose.BANDS. For the uncentered system \texttt{ranktop.py} verifies 3048 independent polynomial null vectors among 4099 columns, including all three band weights and the twenty target entries. Their restriction to the free columns is 32 times the cube of the chart parameter times the identity. The general coefficient span therefore has dimension at most 1051 at every positive parameter. The normalization monomial is also in this span, since \texttt{ranktop.py} exhibits a linear combination of odd generators equal to the product of the determinant, the Cholesky variable and the homogenizing coordinate. Its square is an ordinary Gram term. The target lies in that span since projecting the label is equivalent to projecting the coefficient matrix by the self-adjoint \(\pi\) on its first factor. That operation preserves the two-block pattern, and the normalization term is already in the span. The second rank input supplies respectively 41, 45, 48, 51 and 58 independent linear functionals annihilating the compressed products and the target. Their difference from 1051 gives the upper bounds. Subtracting ranks is justified because the derivative minors are taken on columns of the general span.
+
+\subsection{Contact implementation}
+
+restricted.pts takes the same samples as the rank proof. In the two even Cholesky groups of parities 0 and 3 per degree, restricted.kernel annihilates respectively five evaluations at degree two and three at degree one. For the flat or nonflat contact it includes one additional evaluation where the parity allows a nonzero value. The pivot file chooses the rows and a permutation of the entries. The pivot minor is checked with Arb. With the selected evaluation matrix split into \([A,B]\) in this order the columns of the compression are \((-A^{-1}B,I)^t\) in block-column notation, meaning the vertical concatenation of \(-A^{-1}B\) and \(I\), unpermuted. The restriction dimensions proved in Section~\ref{sec:loci} give vanishing on the full special family.
+
+At a crossing both certificates use the larger root in their own charts, with the other chart used for the second crossing. In the groups weighted by 1 and the band weight, restricted.compress imposes the adjusted real direction with \(du=1\), free shear zero, in the two transverse even groups. The coordinate \(x'\) varies by \(2/(1+s^2)\). The formula using values at \(x'=1,-1\) is exact because that coordinate has degree at most two. The odd groups of parities 0 and 3 use the special shear with \(S_v=V\) from Section~\ref{sec:loci}. For the last contact all even groups of parity 1 or 2 impose the real direction \(S=1\) at \(z_0=0\) and free shear zero. The odd groups with weight 1 or the band weight impose the Cholesky derivative at \(S=z_0=0\), choosing a nonzero row among the two real generators of the free complex shear. The odd polynomials are linear in the Cholesky variable, so evaluating that variable at one extracts the derivative at zero. Each extra row is imposed by removing one coordinate after checking its divisor is nonzero. These operations preserve the original group and give the matrices \(D_j\) above.
+
+\subsection{Exact correction of the Gram coefficients}
+
+Each text file gives the lower triangles by rows of the 24 compressed matrices, concatenated, as integers divided by \(10^{45}\). Call this vector \(x_0\). The independent unknowns are these lower-triangular entries, so off-diagonal columns in the coefficient map carry a factor two. Write the full desired identity as \(A x=y\) in the monomial coordinates of \(t,x',y',u,v,w,z_0,\ldots,z_4\). The use of base five for the exponents is injective because no variable has degree exceeding four. The checker uses seven types of minors, counting orientations separately. It selects a square minor \(B\) of the indicated dimension from the first sixteen groups only. Thus the same minor works for multiple bands in that mode and chart. No spectral conclusion depends on floating-point rank decisions. The row and column selections and approximate inverse are checked afterwards.
+
+The root is first certified in the original box. A second contraction gives an enclosure within that box of radius \(10^{-100}\) around a refined center. Interval arithmetic then rounds each scalar coefficient of \(h_j\) and \(P\) to a multiple of \(10^{-68}\), checking error below \(2\cdot10^{-68}\) and magnitude below \(10^9\). From there the verifier uses exact integers. Every scalar polynomial in a compressed group has at most 100 monomials. A product of two rounded coefficients therefore has error below \(5\cdot10^{-59}\) per pair. Even allowing \(100^2\) pairs, the factor two off the diagonal and weight coefficient sum at most four, the error in every coefficient of \(A\) is less than \(10^{-53}\).
+
+Let \(\widehat B\) be the rounded-data minor, further rounded down entrywise to multiples of \(10^{-13}\), and \(J\) the proposed inverse with denominator \(10^{13}\). The integer tests give
+\[
+ \|J\|_\infty<10^5,\qquad \|I-J\widehat B\|_\infty<1/4
+\]
+in maximum absolute row sum. The true minor has order at most 1010, so \(\|J(B-\widehat B)\|_\infty<0.000011\). It follows that \(B\) is invertible and \(\|B^{-1}\|_\infty<2\cdot10^5\). This proves that the compressed columns span the full space left by the applicable rank bound. In particular the selected rows detect equality throughout that space, including all omitted coefficients of the target.
+
+On the selected rows the residual with rounded data is below \(10^{-38}\) in maximum absolute entry. There are fewer than 4000 unknowns of magnitude below \(10^{10}\). The true residual is therefore smaller than \(2\cdot10^{-38}\). Correcting just the selected entries with \(B^{-1}\) makes the full identity exact, changing each entry by less than \(10^{-30}\). Finally the rational matrices before correction exceed \(10^{-16}I\). This is checked by alternating signs of the characteristic polynomial after subtracting that margin and clearing denominators. A real symmetric matrix has only real roots in its characteristic polynomial, and these signs exclude every nonpositive root. The correction preserves positive definiteness because each order is below 40. This proves the Gram identity and also justifies the entrywise enclosures returned after undoing the compressions.

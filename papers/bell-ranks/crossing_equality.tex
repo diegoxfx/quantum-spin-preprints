@@ -1,0 +1,244 @@
+\subsection{The central case and the two diagonal labels}
+\label{sec:cross-central-proof}
+
+At the parameter origin $\gamma=1$ and $\alpha=0$. Write
+$t,s,g$ for $t_0,s_0,g_0$ in \eqref{eq:cross-form}.
+For a rank-two link $L$ let $d_L$ be the product of its two
+positive singular values and $\nu_L=\|L\|_F^2/(2d_L)\ge1$.
+We prove, even for a complete separable continuation,
+\begin{equation}\label{eq:cross-rays}
+ 4\sum_l h_l\le\sqrt{\omega d_M d_N d_R d_S}
+      \le \frac{H}{\sqrt{\nu_M\nu_N\nu_R\nu_S}}\le H ,
+ \quad
+ \omega=\frac{\|\widetilde p\|\|\widetilde V\|}
+               {\|p_{\perp q}\|\|V_{\perp U}\|}\le1 ,
+\end{equation}
+where a tilde at $A$ projects off $\operatorname{span}\{q,U\}$
+and $p_{\perp q},V_{\perp U}$ are the individual orthogonal
+projections off $q,U$, respectively.
+
+The two blocks at the four sites can now be written as
+\[
+ \begin{array}{c|cc}
+      &0&1\\ \hline
+ A &[q,p]&[U,V]\\
+ B &[t,s]&[z,s]\\
+ C &[c,k]&[-c,g]\\
+ D &[f,h]&[f,h].
+ \end{array}
+\]
+At a nonzero exact success let $T_i$ be the inverse of the
+updated first block times the updated second block.
+The physical quotients at $B,D$ are lower triangular and the one
+at $C$ is upper triangular. By \eqref{eq:ring},
+$T_A T_D^\top T_C T_B^\top=-I$, so $T_A$ is also upper triangular.
+In particular the images of $q,U$ are parallel, and the images
+of $p,V$ lie off their line. If $\widetilde p$ or $\widetilde V$
+is zero at the history there can be no positive success.
+
+At $B,C,D$ let a tilde project off $s,c,h$ respectively.
+For each label $j$ use the pairs of columns in this table.
+\[
+ \begin{array}{c|cc}
+          &j=1&j=2\\ \hline
+   A&(q,U)&(\widetilde p,\widetilde V)\\
+   B&(\widetilde t,\widetilde z)&(s,s)\\
+   C&(c,-c)&(\widetilde k,\widetilde g)\\
+   D&(\widetilde f,\widetilde f)&(h,h).
+ \end{array}
+\]
+Write $m_j$ for the product of the eight norms and $z_j$ for
+the product of the four inner products, conjugating the first
+argument. Put $H_j=m_j-\Real z_j$. At success recompute the
+projections on the updated columns. Each pair is then proportional
+with ratio equal to its corresponding quotient diagonal entry.
+The product of these ratios is $-1$ for each label, so $H_j=2m_j$.
+The two local norm products together equal the product of the
+absolute block determinants by Gram--Schmidt. Since the ring
+determinant is one, \eqref{eq:ring} yields
+$\sqrt{H_1H_2}=4h_l$.
+
+To sum, freeze the projecting linear combinations at the history.
+At any outcome the Gram matrix of such a pair dominates the
+recomputed projected Gram matrix. Indeed, for a linear combination
+of the two columns, the latter quadratic form is the minimum over
+all additions from the projecting span. Each $H_j$ is nonnegative
+and superadditive in each individual Gram matrix by Cauchy--Schwarz
+for the geometric mean of its diagonal entries, with the cross term
+linear. Thus $H_j$ is increasing in the positive semidefinite order.
+With frozen combinations the two products of squared norms, one
+for each column of the pairs, sum to their initial values by
+completeness. So does the crossed matrix element $z_j$.
+Cauchy--Schwarz gives the bound by the initial $H_j$ for the
+sum of each $H_j$, and another application bounds the sum of
+$\sqrt{H_1H_2}$ by its initial value.
+
+At the history $z_1=z_2=0$ by $t\perp z$ and $k\perp g$.
+For a link $[a,b][u,v]^\top$ the product of its two singular
+values is $\|a\wedge b\|\|u\wedge v\|$ by the second exterior power.
+The projections realize exactly these area factors at $B,C,D$.
+At $A$ replacing the individual projections by the joint ones gives
+the additional factor $\omega$. Hence $m_1m_2=\omega d_Md_Nd_Rd_S$.
+The arithmetic-geometric mean inequality in \eqref{eq:account}
+gives the remaining comparisons in \eqref{eq:cross-rays}.
+
+In particular, equality with positive weight requires flatness
+of all four links and balance of the two matching amplitudes.
+It also requires $\omega=1$. Normalize each flat link by its common
+singular value, dividing the input by the common matching amplitude.
+The coefficient of $S$ in \eqref{eq:cross-form} already gives a
+unit singular value at this center. After normalization the lists
+\[
+       (q,p),\quad (U,V),\quad (t,s,z),\quad (c,k,g),\quad (f,h)
+\]
+are separately orthonormal and $H=1$. Now $\omega=1$ implies
+$p^\dagger U=q^\dagger V=0$. It remains to prove
+$x=q^\dagger U=0$ and $y=p^\dagger V=0$ at the history.
+
+\subsection{Column balance and the remaining phases}
+\label{sec:cross-phases}
+
+Use juxtaposition for tensor products on distinct sites. The two
+nonnegative costs
+\[
+ P_1=\tfrac12\|q t+U z\|^2\|c\|^2\|f\|^2,\qquad
+ P_2=\tfrac12\|p k-V g\|^2\|s\|^2\|h\|^2
+\]
+are multilinear in the local effects and each starts at one.
+At a success in the scales \eqref{eq:cross-scaled} there are
+$\xi\ne0,\zeta\in\C$ with
+\[
+ U=-c,\qquad V=-k,\qquad z=\xi t+\zeta s,\qquad
+                  q=\xi U,\qquad p=g+\zeta U.
+\]
+Project off $s$ at $B$ and $h$ at $D$ in the first cost, and
+off the line of $c$ at both $A,C$ in the second. The latter
+uses the common output coordinates of \eqref{eq:cross-scaled}.
+The projected terms at each label coincide, giving
+\begin{equation}\label{eq:cross-projections}
+ \begin{aligned}
+ P_1&\ge 2\|q\|^2\|t_{\perp s}\|^2\|c\|^2\|f_{\perp h}\|^2,\\
+ P_2&\ge 2\|p_{\perp c}\|^2\|k_{\perp c}\|^2\|s\|^2\|h\|^2 .
+ \end{aligned}
+\end{equation}
+The product of the right sides equals four by the determinants of
+$[q,p],[t,s],[c,k],[f,h]$. Thus $(P_1+P_2)/2\ge2=4h_l$.
+
+If the sum saturates the bound, both costs vanish on failures and
+zero-mass outcomes. At each positive success both projections are
+exact and $P_1=P_2=4h_l$. Write $g=g_\perp+a c$ and $k=k_\perp+b c$,
+with both perpendicular parts nonzero. The three vanishing
+components of $p k-V g=(g-\zeta c)k+k g$ give
+\[
+ b g_\perp+a k_\perp=0,\qquad
+ b g_\perp+(a-\zeta)k_\perp=0,\qquad (2a-\zeta)b=0 .
+\]
+It follows that $\zeta=a=b=0$, so $p=g$, $k\perp c$ and $g\perp c$.
+The first equality in \eqref{eq:cross-projections} now gives
+$t\perp s$ and $f\perp h$.
+
+On every outcome with $\|c\|\|f\|>0$, the tensor $q t$ is equal
+to $U z$ or its negative, by the success equations and vanishing
+of $P_1$ on failures. Therefore
+\[
+          (\|q\|^2-\|U\|^2)(\|t\|^2-\|z\|^2)\|c\|^2\|f\|^2\le0.
+\]
+This multilinear expression is initially zero. Hence it vanishes
+almost surely. On positive successes the two norm products are
+equal and all norms are positive, forcing $\|q\|=\|U\|$ and
+$\|t\|=\|z\|$. Likewise with $p k,V g,s,h$ one obtains
+$\|p\|=\|V\|$ and $\|k\|=\|g\|$, since $p k=-V g$ on successes.
+
+In the successful scales we thus have
+$\|q\|=\|U\|=\|c\|$ and $\|p\|=\|V\|=\|k\|=\|g\|$.
+Also $M=N$ gives $f=-\xi t$ and $h=\eta s$, where $g=\eta k$
+and $|\xi|=|\eta|=1$. The first cost equals $2\|q\|^4\|t\|^4=2$.
+Putting $a=\|q\|^2$, the orthogonalities and normalized determinants
+give
+\[
+    \|c\|^2=\|s\|^2=a,\qquad
+    \|p\|^2=\|k\|^2=\|t\|^2=1/a .
+\]
+To compare these two groups use
+\[
+ P_1[k]=\tfrac12\|q t+U z\|^2\|k\|^2\|f\|^2,\qquad
+ P_1[h]=\tfrac12\|q t+U z\|^2\|c\|^2\|h\|^2 .
+\]
+Both start at one and their average at success is
+$(a^2+a^{-2})P_1/2\ge P_1$. Completeness and saturation force
+equality, hence $a=1$. The resulting equality of local column norms
+within each site persists upon restoring physical scales.
+
+In $P_2$ replace $\|s\|^2$ by $\|t\|^2$ or $\|z\|^2$.
+In $P_1$ replace $\|c\|^2$ by $\|g\|^2$ or $\|k\|^2$.
+All four costs start at one and each equals $4h_l$ on successes.
+Hence all vanish on the other outcomes, as do the corresponding
+cross terms by Cauchy--Schwarz. On successes the identities
+in physical scales are
+\begin{align*}
+ \langle qt+Uz,Ut\rangle\,\|c\|^2\|f\|^2
+       &=\bar\xi\,4h_l
+        =\tfrac12\|pk-Vg\|^2\langle z,t\rangle\|h\|^2,\\
+ \langle pk-Vg,Vk\rangle\,\|s\|^2\|h\|^2
+       &=-\bar\eta\,4h_l
+        =-\tfrac12\|qt+Uz\|^2\langle g,k\rangle\|f\|^2 .
+\end{align*}
+The inner product conjugates its first argument. The expressions at
+both ends vanish on all other outcomes. Their initial values are
+$x,y$ on the left and zero on the right. Summing by completeness
+proves $x=y=0$ and thus $M^\dagger R=0$.
+
+\subsection{Attainment and limits}\label{sec:cross-limits}
+
+Under \eqref{eq:cross-equality}, use the same normalized frames.
+Indeed flat $S$ in \eqref{eq:cross-form} requires its two nonzero
+columns $(0,1)^\top,(-\gamma,\alpha)^\top$ in the active plane to
+be orthogonal and of equal norm, so $\gamma=1,\alpha=0$.
+The four columns of $A$ are orthonormal. Identify $f,h$ at $D$
+with the two output axes. At $B,C$ independently measure signs
+$a,b\in\{\pm1\}$ by the maps
+\[
+ (t,s,z)\longmapsto(e_0,e_1,a e_0)/\sqrt2,\qquad
+ (c,k,g)\longmapsto(e_0,e_1,b e_1)/\sqrt2 .
+\]
+Given the two signs, $A$ measures $\lambda=\pm1$ by
+\[
+ (q,p,U,V)\longmapsto(e_0,e_1,\lambda a e_0,-\lambda b e_1)/\sqrt2 .
+\]
+Each pair of maps is complete. At $\lambda=1$ the output in
+site order $A,B,C,D$ is
+\[
+ \big(\ket{0011}+\ket{1100}+ab(\ket{0110}+\ket{1001})\big)/8 .
+\]
+This is a product of two Bell pairs on $AC,BD$ up to local
+corrections. The four successes each weigh $1/16$ and sum to
+$1/4$ in the normalized scales. Restoring the common matching
+amplitude gives equality in \eqref{eq:crossing}.
+The script \texttt{crossing/algebra.py} checks the two phase
+identities, completeness of the sign maps and these four outputs.
+
+For unbounded trees with finite announcement times, truncate as in
+Section~\ref{sec:strict}. At a fixed history, pass to a weak limit
+of terminal laws on normalized two-row maps with their announcement
+bit. The two area tests may be chosen before taking the limit.
+The terminal laws retain completeness and the area bounds, and all
+positive-mass successes in the limit are exact. In particular the
+central argument used only completeness of product effects and
+exactness of the limiting successful outputs. This proves necessity
+of \eqref{eq:cross-equality} also for limiting equality from a fixed
+history.
+
+At variable stopped histories retain the local bases, normalized
+effects and terminal maps. The rank conditions and
+\eqref{eq:cross-zero} are closed. Condition the terminal law on
+the limiting stopped record, testing the inequalities first against
+nonnegative continuous functions of that record. As in
+Section~\ref{sec:flat-exit}, the resulting conditional statements
+hold almost surely. The tensors satisfying the Pl\"ucker relation
+on all products form an algebraic subset of a finite-dimensional
+space. A countable dense family gives the conditional area bounds
+simultaneously, and continuity then permits choosing the tensor
+for each limiting history with full link ranks. Singular links
+cannot contribute positive success weight. The bound integrates
+using the same $H$ throughout, which is nonnegative also on
+discards and has value one at the root.

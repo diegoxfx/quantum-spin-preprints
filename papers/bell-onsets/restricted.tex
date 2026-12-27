@@ -1,0 +1,138 @@
+\section{A four-ray branch for a real label or real outer metric}\label{sec:restricted}
+Use the notation of Section~\ref{sec:four}, Section~\ref{sec:movement} and Section~\ref{sec:complex}. On each successful product record require that \(N\) be real \textbf{or} that \(G\) be real in the prescribed coordinates. This choice may vary by record. The failures are arbitrary separable failures. A single copy of the prepared state \(\Theta_c\) is assumed throughout.
+
+\textbf{Endpoint property proved in Section~\ref{sec:mixed}.} The normalized test of Section~\ref{sec:four}, with weights \(w_j\) and rays \(u_j\) in their own blocks, is at least one for every real \(N\) with arbitrary complex \(G,b,e\) at \(m=m_d\). Equality holds only at the flat point and the two stated conjugate contacts, and the Hessians there are positive definite on this nine-dimensional domain. This is the only separate global input needed in the proof of local optimality. The branch construction and its attainable probability are obtained independently of the global bound.
+
+\textbf{Result.} On some open interval immediately to the right of \(c_d\) the following branch attains
+\[
+ p=\frac{1}{4(1-z\kappa(z))}=\frac14+
+ K_c(c-c_d)^2+O((c-c_d)^3),\]
+\[
+ 0.047257613624075106204921799<K_c<0.047257613624075106204921800 .
+\]
+By this endpoint property this is optimal for the record-wise union just described. Even if every successful \(N\) must be diagonal the same optimum holds. Every optimal product refinement uses exactly the three normalized classes specified below, in fixed success proportions. The statement is local, with no numerical width assumed.
+
+\subsection{Reduced equations}
+
+For the central effect \(Q\) of Section~\ref{sec:localization} use dephasing in the separate label, so
+\[
+ Q=\tfrac12\operatorname{diag}(N_{00},N_{11})\otimes W^\dagger W .
+\]
+This unital positive projection preserves the integrated upper bound \(\int Q\,d\mu\preceq I\) at mass \(d\mu=4\,dp\), including for arbitrary failures. Equivalently the tests below see only these two diagonal blocks of the original central effect. Denote by \(Q_A\) the conjugation average with contact parameters \(\theta=(v,a,t,p,q)\), and by \(Q_F(u)\) the diagonal flat chart in the complex branch. Write \(\beta=(i,j,k)\) and
+\[
+ \tau=z/(1-z),\quad K=1-z\kappa,\quad R_0=I-Q_F(0),\quad
+ R=KI-(1-z)Q_F(\tau\beta)-zQ_A=R_0+zD,
+\]
+\[
+ D=Q_F(0)-Q_A-\frac{Q_F(\tau\beta)-Q_F(0)}{\tau}-\kappa I .
+\]
+The last quotient extends analytically. Use \(J=I_2\otimes W_0^t V/\sqrt2\), which has the factor \(\sqrt2\) relative to the separate label maps in Section~\ref{sec:movement}. Let \(P\) be the orthogonal projector onto \(\operatorname{ran}J=\ker R_0\). Define
+\[
+ T=P^\perp(P^\perp R P^\perp+P)^{-1}P^\perp,\qquad
+ J_e=J-zT D J,\qquad S=J^t D J-zJ^t D T D J .
+\]
+Then \(P^\perp R J_e=0\) and \(J_e^t R J_e=zS\). The matrix \(S\) has four real two-by-two blocks by the separate labels and the signed exchange. For each block take the Schur scalar \(s_j\) and vector \(u_j\) as in Section~\ref{sec:four}, now using \(S\). Put \(\Phi=\sum_jw_js_j\) and let \(Y\) have four columns \(\sqrt{w_j}u_j\), each in its own block. Thus \(\Phi=\operatorname{tr}(Y^t S Y)\).
+
+For each small \(z\), solve the fourteen equations in \((m,\theta,\beta,w_1,\ldots,w_4,\kappa)\)
+\[
+ s_j=0,\quad \sum_jw_j=1,\quad
+ \partial_{\theta,\beta}\Phi=0,\quad z\Phi_z-\kappa\Phi_\kappa=0 .
+\]
+At \(z=0\), \(S=M-\kappa I_2\otimes C\), \(C=V^tV\). At \(\kappa=0\) the first thirteen equations give precisely the certified system in Section~\ref{sec:four}. The last equation has only one nonzero derivative in the unknowns, \(-\Phi_\kappa=\operatorname{tr}(Y^t(I_2\otimes C)Y)>0\) in the last column. Hence the verified invertible Jacobian implies a unique analytic solution through the contact. All equations are algebraic with denominators nonzero locally, adjoining the positive square roots in the frame when needed.
+
+\subsection{Orientation and verification}
+
+At the endpoint set \(D_*=\operatorname{tr}(Y^t(I_2\otimes C)Y)\), \(L_*=\Phi_m\). Let \(F_*\) be the trace against \(Y Y^t\) of the coefficient of \(u^2\) in \(J^t Q_F(u\beta)J\). Let \(S_*\) be the trace against the same matrix of \(J^tD R_0^+ D J\), with the Moore--Penrose inverse. Then
+\[
+ \Phi_\kappa=-D_*,\quad\Phi_z=-(F_*+S_*),\qquad
+ \alpha=L_*/D_*,\quad b_*=(F_*+S_*)/D_* .
+\]
+Indeed differentiation of the Schur quotient in each sector is contraction against its ray. In \(D\), \(\tau'(0)=1\), and \(T=R_0^+\) at the origin. Along the branch differentiate \(\Phi=0\) and the last equation. The derivatives of \(\Phi\) in the eight filter and tangent parameters and in all weights vanish, so
+\[
+ \kappa'(0)=b_*,\quad m'(0)=2b_*/\alpha>0,\quad
+ K_m=\frac{\alpha^2}{16 b_*},\qquad
+ K_c=K_m\frac{(1+m_d^2)^4}{16m_d^2}.
+\]
+The first derivative of \(m\) gives the analytic inverse on the right. Here \(K_m\) is the corresponding probability coefficient in \(m-m_d\).
+
+Run \textnormal{python -B \texttt{branch.py}} with assertions enabled and NumPy. It uses the contact isolator and interval operations of \texttt{completion.py}. It certifies the common first 27 digits after the decimal point by integer interval endpoints, including
+\[
+ D_*=49.41533777\ldots,\; L_*=141.93825850\ldots,\;
+ F_*=1568.17056928\ldots,\; S_*=4559.80287436\ldots,
+\]
+\[
+ b_*=124.00954278\ldots,\quad m'(0)=86.34702874\ldots,\quad
+ K_m=0.0041581516029849\ldots .
+\]
+For \(L_*\) use the first two Bernstein controls in Section~\ref{sec:four}. For \(F_*\), with label index \(l\), outer indices \(x,y\) and last index \(d\), expand the diagonal weight \((1+iu)^{2-2(x+y)}(1+ku)^{2-2(l+d)}\) through order two on \(V+uj(B-E)\), with \(i,j,k\) real. For \(S_*\), use the two matrices \(H(R_0^{\rm full})_c H^t\) of Section~\ref{sec:movement} weighted on their diagonals by the corresponding \(w_j\). The factors of two cancel since both full residuals there have twice the central scale used here and their \(J\) is divided by \(\sqrt2\).
+
+\subsection{Attainment}
+
+For \(z>0\) sufficiently small each block of \(S\) has positive leading entry and zero Schur scalar. Thus \(S\succeq0\) has rank four with \(SY=0\). The complementary block of \(R\) stays positive definite, giving \(R\succeq0\) of rank 20, rank ten on each label. With \(L=J_eY\) one has \(RL=0\). The application in Section~\ref{sec:movement} supplies the full separable failure, since \(K=1+o(z)\). The balanced success mixture has proportions \(1-z,z/2,z/2\) on the continued flat and conjugate families. Rescaling all effects by \(1/(2K)\) gives the claimed success probability.
+
+\subsection{A uniform bound away from infinity}
+
+For \(L\) near \(L_d=J_d Y_d\) with one real column in each of the four respective label and exchange sectors, use the cost
+\[
+ f_{m,L}=\operatorname{tr}(L^t Q L)/\operatorname{tr}(L^tL).
+\]
+For every finite cost bound, all sublevels for \(m,L\) near their endpoint values lie in a common compact subset of the filter and shear domain. This holds even for general complex \(N\).
+
+Here are details adapting Section~\ref{sec:properness}. Write \(u_{l,\pm}=(r_{l,\pm},1)^t\). For either label the two limiting \(\alpha\)'s are \(u_{l,+},u_{l,-}\) and the corresponding \(\beta'\)'s are \(Zu_{l,+},-Zu_{l,-}\), up to the positive ray factors. Both pairs span two dimensions since \(r_{l,+}\ne r_{l,-}\). Across both labels the two vectors in either one sector are also independent since \(r_{0,\pm}\ne r_{1,\pm}\). All four differences exceed \(10^{-4}\) in absolute value by \texttt{branch.py}.
+
+Suppose a bounded-cost sequence escapes every compact set as \(m,L\) tend to the endpoint. Pass to subsequences with converging unit eigenrows \(l_0,l_1\) of \(G\) and \(d_0,d_1\) of \(N\), always in decreasing eigenvalue order, and write the larger eigenvalues as \(g,n'\ge1\). For fixed label \(l\), outer indices \(a,b'\) and last index \(h'\), the squared-amplitude weight is proportional to
+\[
+ N_{ll}\,g^{2-2(a+b')}(n')^{1-2h'} .
+\]
+Use the larger diagonal label, fixed on a subsequence and of weight at least \(n'/2\). If the shears escape, divide amplitudes by \(\sqrt{1+|b|^2+|e|^2}\), passing to limits \((z_0,b_0,e_0)\) of the normalized coefficients. Otherwise use \(z_0=1\) and the limiting shears. On the central columns the dependence is affine, so the limiting amplitudes follow by substitution at \(L_d\). With unit physical directions put
+\[
+ R_1=z_0 z_f f^t+\tfrac{b_0}2 z_f h^t+\tfrac{e_0}2 h z_f^t,
+ \qquad R_2=z_0 h g_f^t+\tfrac{b_0}2 z_f h^t+\tfrac{e_0}2 h z_f^t ,
+\]
+where \(z_f,g_f\) denote the directions \(z,g\). Thus \(R_1-R_2=(2m_d/(1+m_d^2))z_0 I\).
+For a fixed last row \(d\) put \(r_i=l_i R_1 d^t,\ s_i=l_i R_2d^t\). Stack the two rays in this label into columns \(a_i=(l_i\alpha)\), \(b_i'=(l_i\beta')\). Both \(a_0,a_1\) and \(b_0',b_1'\) are independent pairs. For outer indices \(00,01,10\) the three amplitude columns, up to common scaling, are
+\[
+ a_0r_0+b_0's_0,\quad a_0r_1+b_1's_0,\quad a_1r_0+b_0's_1 .
+\]
+If all vanish then \(r_0=0\), since otherwise \(a_0,a_1\) would both be multiples of \(b_0'\). The other three scalars then vanish too.
+
+With escaping shears the three columns vanish for both last rows because their pre-normalization weights are at least \(1/2\). Thus \(R_1=R_2=0\), contradicting the nonzero normalized shear pair and independence of \(z_f h^t,h z_f^t\). With bounded shears and \(n'\to\infty\) they vanish for the larger last row, contradicting the invertible difference. In the remaining case \(g\to\infty\) with bounded \(n'\) and shears. The \(00\) amplitude vanishes on both labels for both last rows. Across all four rays the two lists \(l_0\alpha,l_0\beta'\) are independent: on the plus sector a dependence forces the same dependence between \(l_0,l_0Z\), and on the minus sector between \(l_0,-l_0Z\). Thus \(l_0R_1=l_0R_2=0\), again impossible. This proves the compactness claim.
+
+\subsection{Matching test on real labels}
+
+At each branch point the cost is invariant under conjugation and the signed exchange in Section~\ref{sec:contact}, since each real column of \(L\) belongs to one exchange sector and one label. For \(z>0\),
+\[
+ z\Phi=\operatorname{tr}(L^t R L).
+\]
+At a solution the terms from differentiating \(L\) vanish by \(RL=0\). The eight stationary equations therefore give stationarity at the continued flat point and at the two contacts within their respective symmetry-fixed spaces. For real \(N\) the fixed tangent at the continued flat point under both symmetries is exactly the three flat directions. At the nonflat point the joint operation of conjugation followed by exchange fixes the five contact directions: the off-diagonal of \(G\) is imaginary, \(N\) diagonal, and \(e=-\bar b\). The other first derivatives vanish by invariance.
+
+The operator \(z\partial_z-\kappa\partial_\kappa\) keeps \(K\) constant. Applying it to \(z\Phi\) gives zero by the equations, and the variation through \(\tau\beta\) vanishes by stationarity. Thus the two contact costs equal the flat cost, and \(RL=0\) makes that common value \(K\). By this endpoint property, strict Hessian positivity persists in three small convex coordinate balls. Each contains only the stated minimum. Any sequence of other points of cost at most \(K\) outside those balls has a convergent subsequence by the compactness just proved. Its limit contradicts the endpoint equality set. Hence the global lower bound is \(K\) throughout real \(N\), with exactly those three minimizers.
+
+\subsection{Extension to real outer metrics on any subset of records}
+
+This step works for any real test columns supported individually on labels. Suppose \(G\) is real while \(N=R'+\mathrm i y J_a\) with \(J_a=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\). Write \(\lambda=\sqrt{\det R'}=\sqrt{1+y^2}\). Use a real square root of \(G\) on both outer outputs. For any ray and outer row pair, write the remaining two-component amplitude as \(X+\mathrm i Y\) with \(X,Y\) real before applying the last filter. Then
+\[
+ (X+\mathrm iY)^\dagger N(X+\mathrm iY)
+ =X^tR'X/\lambda^2+
+ (Y+y(R')^{-1}J_aX)^t R'(Y+y(R')^{-1}J_aX).
+\]
+Indeed \(J_a^t(R')^{-1}J_a=R'/\det R'\). The label scalar is \(R'_{ll}\). Since the central map is affine with real coefficients in the shears, the real amplitude \(X\) uses just their real parts. Consequently
+\[
+ f_{m,L}(G,N,b,e)\ \ge\
+ f_{m,L}(G,R'/\lambda,\Re b,\Re e).
+\]
+This also applies to the endpoint and any other real label-diagonal test written in these rays. In particular the matching bound extends to the record-wise union.
+
+Equality at the minimum with \(G\) real requires the reduced success to equal the continued flat one, since both other minima have nonreal \(G\). The vanishing squares are homogeneous linear equations in \((\Im b,\Im e,y/\lambda)\) after substitution of that reduced success. They have full column rank already at the endpoint: there \(R'/\lambda=I\) and the compressed columns span the four-dimensional sector space by the across-label determinants. Thus these equations assert a matrix identity
+\[
+ (\Im b) B+(\Im e) E+(y/\lambda)(I\otimes I\otimes J_a)V=0 .
+\]
+For arbitrary \(\alpha,\beta'\) this is an identity of two coefficient matrices of the form used for \(R_1,R_2\) above. The two shear contributions have identical coefficient matrices for the two outer terms; those of the last term differ by the nonzero multiple \(2m_d J_a^t\) in unnormalized coordinates. Taking first \(\beta'=0\) and then \(\alpha=0\) forces both coefficient matrices to vanish, hence \(y/\lambda=0\), and independence of the two shear matrices gives \(\Im b=\Im e=0\). Full column rank persists for the continued flat family. Thus the extension adds no new minima.
+
+\subsection{Forced successful classes and masses}
+
+The integral bound gives \(4pK\le1\) and equality forces all nonzero successes into the three classes, up to null sets. Under equality multiply the success measure by \(K\) to normalize it to total mass one. Let \(a\) be the combined weight of the contacts and \(d\) their difference. The positive central residual annihilates \(L\) since its trace against \(LL^t\) is zero. Subtract the constructed equation to obtain
+\[
+ (a-z)(Q_A-Q_F)L + d\,(Q(A_+)-Q(A_-))L/2=0 .
+\]
+The two matrices are respectively real and purely imaginary. At the endpoint, after applying \(J^t\), their nonvanishing is precisely the real and imaginary gap check in \texttt{branch.py} on \(\big(N_{ll}T^\dagger(G\otimes G\otimes N)T-C\big)U^t\) for each label. The positive ray weights are immaterial for this check. Thus \(a=z,\ d=0\) throughout the local branch. No symmetry averaging of the compared instrument is necessary. The conclusion fixes the normalized \(G,N,b,e\) and the total success fractions \(1-z,z/2,z/2\), leaving the free leaf moduli, phases, output frames and failures unspecified.

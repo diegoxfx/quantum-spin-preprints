@@ -1,0 +1,79 @@
+\section{A projection inequality on two cuts}\label{sec:project}
+
+\begin{theorem}\label{thm:proj}
+Let $V$ be as in~\eqref{eq:sum} without any dimension or normalization
+restriction. Normalize $M,R$ in Frobenius norm, moving the scales into
+$N,S$. For any tensor $T$ let $\alpha,\beta$ be the operator norms of
+its matricizations across $AB|CD$ and $AD|CB$. Then
+\begin{equation}\label{eq:proj}
+ \abs{\ip{T}{V}}^2
+ \le(1+\norm{M^\dagger R}_1)(\alpha^2+\beta^2)\norm V^2
+ \le2(\alpha^2+\beta^2)\norm V^2 .
+\end{equation}
+With only one nonzero summand its corresponding single cut suffices.
+\end{theorem}
+\begin{proof}
+Write $\mathcal H_i$ for the site spaces. On $ABD$ define isometries
+$U v=M_{AB}v_D$ and $L u=R_{AD}u_B$, leaving $C$ free.
+Then $U^\dagger L=(M^\dagger R)^\pt$ has trace norm at most one by
+the Frobenius Cauchy--Schwarz inequality and trace norm duality.
+Put $\mathcal W=\operatorname{im}U+\operatorname{im}L$.
+The tensor $V$ lies in $\mathcal W\otimes\mathcal H_C$, with the
+natural reordering. We will bound the squared norm of the orthogonal
+projection of $T$ to this subspace. The two cuts give
+\begin{equation}\label{eq:base}
+ \norm{(U^\dagger\otimes I_C)T}^2\le\alpha^2,\qquad
+ \norm{(L^\dagger\otimes I_C)T}^2\le\beta^2.
+\end{equation}
+
+Use singular vectors $v_j,u_j$ with
+$\ip{Uv_j}{Lu_k}=\sigma_j\delta_{jk}\ge0$. The corresponding planes
+or lines are mutually orthogonal. Unpaired orthogonal vectors contribute
+exactly their weights in~\eqref{eq:base}. On a plane with $\sigma<1$
+write $c=(\bra{Uv}\otimes I_C)T$ and $d=(\bra{Lu}\otimes I_C)T$.
+The squared projection there is
+\[
+ \frac{\norm{c+d}^2}{2(1+\sigma)}+
+ \frac{\norm{c-d}^2}{2(1-\sigma)} .
+\]
+Its increase over $\norm c^2+\norm d^2$ is at most
+$\sigma\norm{c-d}^2/[2(1-\sigma)]$. For $\sigma=1$ a common line
+is counted twice in the base, so the increase is nonpositive.
+
+Set $Z'=Uv-Lu$. Let $P$ project on $u$ in $B$, and $Q$ on $v$ in $D$.
+These commute, and $P+Q-PQ$ fixes $Z'$. Contract $T$ against any unit
+vector in $C$ to get $T_y$. Then $\norm{PT_y}\le\beta$ and
+$\norm{QT_y}\le\alpha$ since two indices have been fixed on the same
+side of the respective cut. Thus
+\[
+ \abs{\ip{Z'}{T_y}}^2\le
+ \norm{Z'}^2\norm{(P+Q-PQ)T_y}^2\le 2(1-\sigma)(\alpha^2+\beta^2).
+\]
+Maximizing over $y$ bounds $\norm{c-d}^2$. The total increase is at most
+$(\alpha^2+\beta^2)\sum_j\sigma_j$. This proves the projection bound
+and hence~\eqref{eq:proj}.
+\end{proof}
+
+\begin{cor}\label{cor:labels}
+Let the desired output be maximally entangled pairs of dimensions
+$d_1,d_2\ge2$ on $AC,BD$ respectively, together with a coherent label
+$\sum_i g_i\ket{i}^{\otimes m}$, $\sum_i\abs{g_i}^2=1$, on all four
+sites, any three, or two opposite sites. For source~\eqref{eq:source}
+the best conditional squared fidelity at nonzero success probability
+under either LOCC or separable instruments is
+\[
+ \frac{4\max_i\abs{g_i}^2}{d_1d_2}.
+\]
+\end{cor}
+\begin{proof}
+Both cuts split the label and both pairs, giving
+$\alpha=\beta=\max_i\abs{g_i}/\sqrt{d_1d_2}$. Apply~\eqref{eq:proj}
+and average pure branches. For equality embed each pair from the sign
+protocol into the first two symbols and prepare a fixed label of
+largest weight.
+\end{proof}
+
+For $d_1=d_2=2$ and eight uniform common labels this gives $1/8$.
+The Schmidt-rank bound on either single cut gives only $5/32$, since
+the two orthogonal flag sectors have ranks one and four there.
+The proof does not cover a label shared by an adjacent pair.

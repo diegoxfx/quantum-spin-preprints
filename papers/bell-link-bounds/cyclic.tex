@@ -1,0 +1,281 @@
+\section{A local cost of assembling successful records}\label{sec:cyclic}
+
+Bounds based on one record cannot by themselves decide whether many
+favorable records can be assembled into a local stopping rule. We give
+an example where even allowing arbitrary separable continuations after
+the stopping rule does not remove this obstruction. The input, target
+and meaning of exact success remain those of Section~1.
+
+\subsection{A separately convex function of four local effects}
+
+Use the maximally mixed input $I^{\otimes4}/256$ as a reference law.
+For a fine record with cumulative local effects $E_i$ write
+\[
+ q=\prod_i(\Tr E_i/4),\qquad G_i=4E_i/\Tr E_i .
+\]
+Here $q$ is the reference probability, not necessarily $D_*$. We
+ignore null records. A local operation changes only its own $G_i$
+and preserves its conditional mean under the reference law, by
+additivity of effects. One may retain all local environments and
+serialize simultaneous actions. With continuous outcomes use effect
+densities, normalizing by the reference law. Use $2\times 2$ input
+flag blocks to set
+\[
+ X_i=G_i^{01},\qquad
+ D_i=G_i^{00}-\tfrac12(\Tr G_i^{00})I,\qquad
+ \begin{array}{ll}
+ U_A=X_A X_D^\pt X_C X_B^\pt,&U_B=U_A^\pt,\\
+ U_C=X_C X_B^\pt X_A X_D^\pt,&U_D=U_C^\pt .
+ \end{array}
+\]
+In particular $S_0=\real\Tr(U_i^2)$ is independent of $i$.
+Write $U_i=H_i+\mathrm i J_i$ with $H_i,J_i$ Hermitian and use
+Frobenius norms. Define
+\begin{equation}\label{eq:potential}
+ W=S_0+\sum_{i=A,B,C,D}
+ \left(\norm{J_i}^2-\Tr(H_iD_i)+\tfrac14\norm{D_i}^2\right).
+\end{equation}
+
+\begin{lemma}\label{lem:potential}
+The function $W$ is separately convex, is zero at the root and is
+bounded above by $1000$. Any LOCC stopping line has total reference
+weight at most $10000/10001$ on records with $W\le-1/10$.
+\end{lemma}
+\begin{proof}
+For the active laboratory $i$, write $S_0=\norm{H_i}^2-\norm{J_i}^2$.
+Together with the $i$th term of the sum this gives
+$\norm{H_i-D_i/2}^2$. In every other term $D_j$ is fixed and $H_j,J_j$
+depend real-linearly on the active effect. All remaining terms are
+therefore convex in that effect too. The same scalar $S_0$ can be
+used at any step, regardless of the previous order of moves.
+
+Summing the two-row principal minor inequalities across opposite
+blocks gives
+$\norm{X_i}^2\le(\Tr G_i^{00})(\Tr G_i^{11})\le4$. Hence
+$\norm{H_i}\le\norm{U_i}\le16$, $\abs{S_0}\le256$ and
+$\norm{D_i}\le2\sqrt2$, the last by positivity and the trace bound.
+Consequently
+\[
+ S_0+\sum_i\norm{J_i}^2
+ =\tfrac12\sum_i\norm{U_i}^2-S_0\le768,\qquad
+ W\le768+128\sqrt2+8<1000.
+\]
+The root has all $X_i=D_i=0$. At every finite truncation the
+expectation of $W$ is nonnegative by conditional Jensen. Stop at
+the indicated records and truncate the remaining branches. If
+the reference mass already stopped there is $Q$, then
+$0\le-Q/10+1000(1-Q)$. Take increasing truncation depths.
+\end{proof}
+
+\subsection{A family crossing the quarter in opposite directions}
+
+The following statement concerns the \emph{same set of fine records}
+in the two models. We specify the family in the proof. We say a
+success is covered if it passes through a record of the indicated
+type on the chosen stopping line.
+
+\begin{theorem}\label{thm:cyclic}
+There is a compact family of normalized effect quadruples, each with
+largest squared link ratio $459/100$, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item At each record its physical and reference weights coincide.
+The maximum remaining success per unit reference weight, even for
+separable continuations, is
+\[
+ h_*=\frac{294400}{1177549}>\frac14 .
+\]
+A finite separable instrument supported on this family followed by
+local projections realizes overall success $h_*$.
+\item For any LOCC prefix, all exact successes covered by this family,
+even with separable continuations, have total probability at most
+\[
+ \frac{10000}{10001}h_*=\frac{2944000000}{11776667549}<\frac14 .
+\]
+An open neighborhood of the family, also containing full-rank
+records, gives the bound $20001/80008<1/4$ for the successes it covers.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put
+\[
+ b=8/5,\quad t=459/100,\quad g=t-b,\quad
+ z=\frac{b^2+1}{b\sqrt g},\quad
+ L=\diag(\sqrt b,1),\quad N_0=\diag(1,\sqrt b).
+\]
+Use $B=D=[I,I]$, $C=[N_0,N_0J]$. Append $(\sqrt g,0,0,-z)$
+as a third row to $[L,LJ]$ at $A$, with $J$ as in Section~1.
+These are unscaled maps. Their four mean traces of effects are
+$a,1,c,1$ with
+\[
+ a=(2+t+b+z^2)/4,\qquad c=(1+b)/2,\qquad d=ac,\qquad w=1/d .
+\]
+Divide each map by the square root of its mean trace to obtain the
+normalized effects. Each such record can be prepared with positive
+probability by further rescaling the maps to contractions. Link
+ratios for $M,N,R,S$ are $t,b,b+z^2,b$ and $z^2=7921/4784$.
+
+\paragraph{Symmetries and the potential.}
+Use the orbit under independent edge unitaries, flag phases and
+permutations of the square. On each of $AB,AD,CD,CB$ multiply the
+corresponding input block at $A$ or $C$ on the right by a unitary,
+and the opposite block by its complex conjugate. Allow four phases
+on the second flag blocks with product one. A permutation preserving
+the pair of target edges is accompanied by swapping the flags
+everywhere if it exchanges the two source matchings. These operations
+preserve the task. They generate a compact orbit since permutations
+normalize the block actions.
+
+Before trace normalization the four $01$ blocks are
+\[
+ \begin{pmatrix}0&-1/b\\-1&0\end{pmatrix},\quad
+ I,\quad \begin{pmatrix}0&1\\-b&0\end{pmatrix},\quad I .
+\]
+Thus after normalization the cycles are $wZ,wZ,-wZ,-wZ$ with
+$Z=\diag(1,-1)$. In particular the interference vanishes since the
+contraction is proportional to the trace of a cycle. The unscaled
+$D_*$ is $d$, so the physical and reference weights agree. Also
+$D_B=D_D=0$, $D_A=(t-1)Z/(2a)$ and $D_C=-(b-1)Z/(2c)$.
+
+The edge unitaries conjugate each $U_i$ in the same way as $D_i$.
+The phases cancel in the cycles. Double transpositions preserve
+each matching and just relabel these data. The remaining generator
+is the exchange of $B,D$ together with the flag swap. On the real
+representative this transposes both nontrivial off-diagonal blocks,
+reverses the signs of the cycles and replaces each $00$ block by the
+old $11$ block. Therefore, for $x=t$ or $x=b+z^2$ respectively,
+\[
+ W=2\left[
+ \left(w-\frac{x-1}{4a}\right)^2
+ +\left(w-\frac{b-1}{4c}\right)^2-w^2\right]<-\frac1{10}.
+\]
+Indeed the two numerators over the common denominator
+$468678116821538$ are $-52575632790095$ and $-48600316277291$.
+
+\paragraph{Optimal continuation at a single record.}
+Use the unscaled maps again. For each output index of $A,C$ write
+the amplitudes as a matrix on $B,D$, omitting the factor $1/\sqrt8$.
+The first two rows of blocks have $\sqrt b\,I$ on the diagonal
+and zero off the diagonal. The third row is
+\[
+ \left(\diag(\sqrt g,-z),\quad
+          \sqrt b(\sqrt g+z)\ket0\!\bra1\right).
+\]
+Projection at $A$ onto its first two rows gives $\sqrt{b/2}\,Y$.
+In any successful product leaf, refine local discards so the maps
+output qubits. The three maps at $B,C,D$ must be invertible because
+the target has rank two at each site. They cannot change the rank
+across $AC|BD$. If the map at $A$ does not annihilate the third basis
+vector, take an output coordinate where that column is nonzero. Its
+two blocks are independent even modulo the multiples of $I$, making
+rank one across $AC|BD$ impossible. All successful maps must therefore
+kill the last row. By completeness their total weight is at most
+$b/2$. After normalization this yields $b/(2d)=h_*$. The argument
+extends to the whole orbit by symmetry and to other maps with the same
+effects by polar decomposition on their supports.
+
+\paragraph{Assembling the records.}
+Average the tensor products of normalized effects over three finite
+choices. Choose the flag swap with $B,D$ exchange or the identity
+equiprobably, apply independent uniform signed permutations of the
+two data coordinates on each edge and average uniformly over cube-root
+flag phases subject to product one. The phases leave only the flag
+diagonal and the two opposite blocks between $0000$ and $1111$.
+In the latter, averaging the same signed permutation at the ends
+of an edge projects the two indices onto the span of the identity
+matrix. Contracting all four such pairs gives zero by the vanishing
+cycle trace. In each diagonal block the factors at $B,D$ are identity.
+Every edge thus averages only one nonconstant factor to a scalar
+identity with scalar half its trace. At $C$ this scalar is one, and
+at $A$ its average over the flag swap is one. The result is the
+identity tensor. This gives a complete separable instrument by
+weighting the corresponding product maps by the square roots of the
+averaging probabilities. Each outcome admits the projection above.
+
+For LOCC, Lemma~\ref{lem:potential} bounds the reference weight of the
+covered records by $10000/10001$. Multiplying by $h_*$ proves the
+second assertion for the orbit.
+
+\paragraph{An explicit open neighborhood.}
+For any normalized quadruple apply the maps $\sqrt{G_i}$ to $\Psi$
+without renormalizing their output. Write $\psi$ for this vector and
+$\psi_0$ for the corresponding vector at any member of the orbit.
+Let $\eta=\norm{\psi-\psi_0}$. We show that the maximum exact success
+weight per unit reference weight from $\psi$, even under separable
+continuations, satisfies
+\begin{equation}\label{eq:robust}
+ \sqrt{p}\le\sqrt{h_*}+8\eta .
+\end{equation}
+The neighborhood may thus be taken to be
+\[
+ W<-1/10,\qquad
+ \min_{\text{orbit}}\norm{\psi-\psi_0}<2\cdot10^{-7}.
+\]
+Indeed $(\sqrt{h_*}+16\cdot10^{-7})^2<20001/80000$, and multiplying
+by $10000/10001$ gives the claimed bound. This set is open by continuity
+of the matrix square root and contains full-rank effects by perturbation
+toward the identity. The distance is between unrenormalized vectors
+in the indicated coordinates and the test on $W$ is also required.
+
+To prove~\eqref{eq:robust} we may relabel sites and change local
+output bases simultaneously on both vectors by symmetry and polar
+decomposition. Thus $\psi_0$ has the displayed three-row form, with
+zero padding, now including the factor $1/\sqrt{8d}$. Write it as $u+v$
+from its first two rows and its last nonzero row, so $\norm u^2=h_*$.
+Take a successful product map $K$ to qubits with $K\psi=sY$, $s\ge0$,
+and set $e=\norm{K(\psi-\psi_0)}$. It suffices to show
+\[
+ s\le \norm{Ku}+8e .
+\]
+Indeed, take the Euclidean norm over accepted Kraus branches and
+use the triangle inequality and completeness. We need only consider
+$s>8e$.
+
+Identify the two-qubit space at $B,D$ with matrices of Frobenius
+norm, so the target factor is $I/\sqrt2$. Let $P,Q$ be the local
+parts of $K$ at $B,D$ restricted to the two original output coordinates.
+Every $BD$ block of $Ku$ is a multiple of $M=PQ^\pt$. The vector $Kv$
+is supported at $A$ on at most one dimension, the image of the
+third basis vector. Contracting at $A$ with a unit row annihilating
+that image leaves a target of norm $s/\sqrt2$ and error at most $e$.
+Thus
+\[
+ \operatorname{dist}(I/\sqrt2,\C M)\le\sqrt2 e/s.
+\]
+In particular $M$ is invertible and has condition number at most
+$(1+2e/s)/(1-2e/s)\le5/3$, by comparison of a scalar multiple with
+$I/\sqrt2$ in operator norm. Orthogonal projection off $\C M$ in
+$BD$ now shows that the component of $Kv$ there has norm at most
+$(1+\sqrt2)e$.
+
+Every $BD$ block of $Kv$ has the form $P T Q^\pt=(PTP^{-1})M$,
+where $T$ is a linear combination of the two third-row matrices.
+Its eigenvalues are $\xi\sqrt g,-\xi z$ for some complex $\xi$.
+Consequently $R=PTP^{-1}$ satisfies
+\[
+ \norm R\le\sqrt2\,\operatorname{dist}(R,\C I).
+\]
+Indeed its traceless part has squared norm at least
+$\abs{\xi}^2(\sqrt g+z)^2/2$ by triangularization, whereas the scalar
+part has squared norm $\abs{\xi}^2(\sqrt g-z)^2/2$. Right multiplication
+by $M$ therefore gives
+$\norm{RM}\le(5\sqrt2/3)\operatorname{dist}(RM,\C M)$.
+Squaring and summing over the $AC$ blocks gives
+$\norm{Kv}\le (5\sqrt2/3)(1+\sqrt2)e$. Adding $e$ costs less than
+$8e$ for positive $e$, proving the branch bound also when $e=0$.
+\end{proof}
+
+\paragraph{What information is retained.}
+The finite separable instrument in the proof is outside the closure
+of LOCC as an instrument with one product Kraus operator per label,
+including its quantum outputs. Indeed, suppose unnormalized Choi
+matrices converged label by label to these rank-one limits. Refine
+each label into product Kraus branches. A branch has reference weight
+equal to its Choi trace divided by $256$. Taking the trace against
+the complement of the limiting ray shows that the weight of normalized
+Choi projectors away from that ray tends to zero. Their normalized
+local effects are continuous functions of these product projectors,
+by partial trace and transposition. Thus reference weight tending to
+one would have $W<-1/10$, contradicting Lemma~\ref{lem:potential}.
+This argument does not exclude a coarse measurement retaining only
+classical labels. Theorem~\ref{thm:cyclic} does not charge successes
+outside its stopping criterion.

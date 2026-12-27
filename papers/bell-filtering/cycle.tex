@@ -1,0 +1,71 @@
+\section{A cycle with two coherent pairings}\label{sec:cycle}
+
+A motivating question is whether statistics associated with individual
+links can detect all of the interference around a cycle. A useful
+analogy is the forest formula and its simple-cycle qualification in
+\cite[Theorem 2.8 and Section 13.9]{sac}. That work leaves a constant
+undetermined by the unary differences in its arithmetic setting.
+We evaluate a finite matrix model associated with quantum links.
+Our results require no arithmetic conjecture or comparison theorem.
+
+\subsection{A principal-minor calculation}
+For a graph with spaces of dimensions $d_i$ at its vertices, take a
+Hermitian block matrix $H$ with $H_{ii}=w_i I/d_i$, $H_{ij}=X_{ij}$
+on oriented edges and $H_{ji}=X_{ij}^\dagger$, with zero nonedges.
+Consider
+\[
+ D=\left[\prod_i t_i\right]\det\left(I+\diag(t_i I_{d_i})H\right),
+\]
+where brackets extract the indicated coefficient. This sums principal
+minors with one index per vertex. In the permutation expansion a
+fixed vertex contributes $w_i$, an edge transposition contributes
+$-\norm{X_{ij}}_F^2$, and the two orientations of a simple cycle
+of length $\ell\ge3$ together contribute
+\[
+ 2(-1)^{\ell-1}\real\Tr(X_{12}X_{23}\cdots X_{\ell1})
+\]
+after cyclic relabeling. These factors multiply on disjoint components
+and one sums over covers. Indeed summing the contracted indices gives
+the indicated trace and reversing the orientation conjugates it.
+Differentiation in $w_i$ deletes vertex $i$. On a single cycle no such
+derivative detects the last term.
+
+For tensors $M_{ab}N_{cd}$ and $R_{ad}S_{cb}$ on a square set
+$w_i=0$ and take
+\[
+ X_{AB}=\ol M,\qquad X_{BC}=S^\pt,\qquad
+ X_{CD}=\ol N,\qquad X_{DA}=R^\pt .
+\]
+Then $D=\norm{M_{AB}N_{CD}-R_{AD}S_{CB}}^2$. Rephasing one edge
+gives both quadratures of the overlap. For a ring of $2k\ge4$
+sites with zero widths, conjugating one alternating matching and
+orienting indices in cycle order similarly gives
+$(-1)^k D=\norm{P-(-1)^k Q'}^2$, where $P,Q'$ denote the two
+matching tensors. These identities are direct determinant expansions.
+
+\subsection{The flag instrument}
+Give each laboratory a flag and a data qubit in the state
+\begin{equation}\label{eq:psi}
+ \Psi_\square=2^{-1/2}\left(
+ \ket{0000}_{\rm flags}\Phi_{AB}\Phi_{CD}
+ +\ket{1111}_{\rm flags}\Phi_{AD}\Phi_{CB}\right).
+\end{equation}
+At each site apply the two Kraus maps $[I,\pm T_i]/\sqrt2$ from the two
+flag blocks to one data qubit, with unitary $T_i$. Their effects sum to
+the identity. Define $G,H',W$ from the fixed matrices before phasing.
+Let $s$ be the product of signs, $G=T_A T_D^\pt$, $H'=T_C T_B^\pt$,
+$W=GH'$. In the instrument only, replace $T_A$ by $zT_A$ with $\abs z=1$. Applying $H'^\dagger$ at $C$ and
+$H'^\pt$ at $D$, each sign pattern yields $P_s(z)/\sqrt{128}$, where
+\[
+ P_s(z)_{abcd}=\delta_{ab}\delta_{cd}+szW_{ad}\delta_{cb}.
+\]
+Set $T=\Tr W$, $d=\det W$. There are eight patterns per parity and
+\begin{equation}\label{eq:sign}
+ n_s(z)=\norm{P_s(z)}^2=8+2s\real(zT),\quad
+ \Pr(s\mid z)=\frac{n_s(z)}{16},\quad \E(s\mid z)=\frac{\real(zT)}4.
+\end{equation}
+All proper sign marginals are uniform. The full sign record for every
+phase accesses only $T$. If $T\ne0$, unitarity implies $d=T/\ol T$.
+For $T=0$ the determinant is invisible. For example $Z$ and $iZ$ give
+identical sign statistics at every phase, including in any adaptive
+strategy based only on past signs.

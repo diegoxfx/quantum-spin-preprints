@@ -1,0 +1,51 @@
+\section{A worked example in the computational basis}\label{sec:example}
+
+Take $c=1/2$. List the strings below in site order $A,B,C,D$.
+\[
+ 0000,\quad0101,\quad1010,\quad1111,\quad0011,\quad0110,\quad1001,\quad1100 .
+\]
+Expanding $X_{1/2}$ via $Q$ gives amplitudes $(1,3,3,1,-1,-1,-1,-1)/\sqrt{24}$. The rest vanish. The target has the first four entries $1/2$ and zeros elsewhere.
+The following are the diagonal entries of the \emph{effects}. Use
+their positive square roots as Kraus operators.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Local step & Plus & Minus\\
+\midrule
+First sign measurement & $(3/4,1/4)$ & $(1/4,3/4)$\\
+Direct test at a fresh site & $(1,1/3)$ & $(1/3,1)$\\
+Reversal test at a minority site & $(1,1/9)$ & $(1/9,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row gives both outcomes of one instrument. In the other
+rows choose the column of the desired sign, completing that effect
+by its complement for failure. To realize the three local rows of
+Theorem~\ref{thm:short}, respectively, use four direct plus tests,
+one sign then three directed tests, or three signs then the majority
+protocol. Accept if all chosen tests succeed, keeping every first-stage
+sign record eligible. All accepted outputs are proportional to
+$(9,9,9,1,-3,-3,-3,-3)$ or its bit complement, with squared norm
+$280$ before normalization in these integer units. Thus their
+squared fidelity is $28^2/(4\cdot280)=7/10$. In the last protocol
+the two unanimous patterns contribute $35/576$ each and the other
+six contribute $35/1728$ each, giving $35/144$ in total.
+
+One can check fidelity on separate accepted trials by sampling one
+of $II,XX,-Y_{\rm P}Y_{\rm P},ZZ$ uniformly for each pair, independently.
+Here $X=\sigma_x$. The product of the signed outcomes has expectation
+equal to the squared fidelity, since the average on each pair is
+$\proj\Phi$. Measurement settings can be chosen after acceptance.
+For independent identical accepted states, the average of $N$ such
+products has absolute error at most $\epsilon$ except with probability
+at most $2\exp(-N\epsilon^2/2)$ by Hoeffding's inequality. This is
+an ideal statistical test of the output. It does not certify the
+optimality theorem experimentally.
+
+\paragraph{Checks.}
+The file \texttt{verify\_example.py} enumerates all histories, checks
+completeness on every input basis state and verifies the probabilities
+and signed Pauli averages using rational arithmetic.
+The files \texttt{verify\_filter.py} and \texttt{verify\_frequency.py}
+give additional numerical checks. Only \texttt{verify\_interval.py}
+is used as part of a proof.

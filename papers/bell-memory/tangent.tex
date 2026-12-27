@@ -1,0 +1,126 @@
+\section{Uniform first variations}\label{sec:tangent}
+
+Set $t=\sqrt\eps$. The argument below must allow arbitrarily small
+success probabilities. In particular, individual matching matrices
+might diverge while their sum stays bounded. All $O(\cdot)$ estimates
+are uniform as $t\to0$. At each site the four images of an input basis
+have only two data coordinates each. Their memory coefficients span
+at most eight dimensions. Compress to these spaces exactly, choosing
+a closest product of $\chi$ as the memory origin.
+
+For a specified choice of excited labels at sites $I$, write $X_I$
+for the corresponding data vector in magic coordinates. When $I$ is
+a singleton we also use $i$ for the site and its specified label.
+By Proposition~\ref{prop:finite}, $Z_0=X_\varnothing=Y+O(t)$,
+$X_I=O(t)$ for $I\ne\varnothing$, and $\ip Y{X_i}=0$ by stationarity.
+With $Y=E_{00}$ write $Z_0=H+L$ at the memory origin. By
+Lemma~\ref{lem:det}, $a,b=1/4+O(t)$.
+
+\subsection{A common block basis}
+The symmetric matrices $Z_0Z_0^\pt,Z_0^\pt Z_0$ are within $O(t)$ of
+$E_{00}$. They share a simple eigenvalue near one. Their corresponding
+eigenvectors, normalized for the bilinear form, are $e_0+O(t)$ by the
+isolated simple root, or by the spectral projection on a fixed small
+circle about one. Complete them by bilinear Gram--Schmidt to special
+complex orthogonals $I+O(t)$. These basis changes are implemented
+algebraically by local data matrices near identity. Indeed conjugation
+by $Q$ maps the tensor product action of $\mathrm{SL}_2(\C)^2$ into
+$\mathrm{SO}_4(\C)$. Its differential is injective by partial traces,
+so is locally onto by dimension six and the inverse function theorem.
+
+Since $Z_0Z_0^\pt H=HZ_0^\pt Z_0$ and likewise for $L$ by the two
+scaled orthogonalities, both matchings respect these one-dimensional
+blocks. In adapted coordinates write
+\begin{align*}
+ H&=\diag(h,hC),& L&=\diag(k,-kD),&
+ Z_0&=\diag(z,R),& W=H-L&=\diag(w,M),\\
+ z&=h+k=1+O(t),& w&=h-k=O(t),&
+ R&=hC-kD=O(t),& M&=2hC-R .
+\end{align*}
+Here $h^2=a$, $k^2=b$, so $h,k=1/2+O(t)$, and the determinants give
+$C,D\in\mathrm{SO}_3(\C)$. No boundedness of $C,D$ is assumed.
+
+\subsection{Local variations}
+At each site both local zero-memory blocks are invertible since
+$ab\ne0$. The maps to an excited label can therefore be written
+relative to the zero blocks as output operators $E_i+D_i$ and $E_i-D_i$
+on the two alternatives. In magic coordinates $E_i$ acts on its pair by
+\[
+ \begin{pmatrix}u_i&-e_i^\pt\\e_i&u_i I+\sigma_i[e_i]\end{pmatrix},
+ \qquad [v]y=v\times y .
+\]
+The same form holds for $D_i$ with $\tau_i,d_i$ in place of $u_i,e_i$.
+This follows by expanding the single-site matrix in $I$ and $i$ times
+the cyclic Pauli triple $(Z,\sigma_x,\sigma_y)$, transposing the
+single-site matrix for the second site. The sign $\sigma_i$ is $-1$
+at the first site and $+1$ at the second site of each ordered pair
+$(A,C),(B,D)$. Operators on $AC$ act on the left, those on $BD$ on
+the right by transpose. For $i$ on $AC$ we obtain $X_i=E_iZ_0+D_iW$,
+in blocks
+\begin{equation}\label{eq:blocks}
+ \begin{pmatrix}
+ u_i z+\tau_i w&-e_i^\pt R-d_i^\pt M\\
+ ze_i+wd_i&(u_i I+\sigma_i[e_i])R+(\tau_i I+\sigma_i[d_i])M
+ \end{pmatrix}.
+\end{equation}
+For $BD$ transpose the data matrices and apply the same rule. The
+upper left corner is $O(t^2)$ since the basis change differs from
+identity by $O(t)$ and the original corner vanishes.
+
+Every $C\in\mathrm{SO}_3(\C)$ sends some real unit vector $v$ to a
+real unit vector. Indeed $C^\dagger C$ is positive, its conjugate is
+its inverse and its spectrum is reciprocal. In odd dimension there is
+an eigenvalue one, whose eigenspace is conjugation invariant. Take a
+real unit vector there, so $Cv=\ol C v$. Evaluating at this column gives
+\[
+ \norm{d^\pt C}^2+\norm{(\tau I+\sigma[d])C}_F^2
+ \ge \abs\tau^2+\norm d^2 .
+\]
+The right blocks of~\eqref{eq:blocks} give the left-hand stack times
+$2h$, up to a norm error $O(t)(\abs{u_i}+\abs{\tau_i}+\norm{e_i}+
+\norm{d_i})$. The left blocks bound $u_i,e_i$ with the same type of
+error. Absorb it for small $t$. Thus $u_i,e_i,\tau_i,d_i$ are all
+$O(t)$, the corner gives $u_i=O(t^2)$, and $D_iW=O(t)$ even for
+unbounded $W$ (with right action understood on $BD$).
+A multisite coefficient expands with one $E_i$ or $D_i$ per site,
+acting on $Z_0$ for an even number of $D_i$ and on $W$ for an odd
+number. In the latter case apply a $D_i$ first. Consequently
+\begin{equation}\label{eq:sectors}
+ X_I=O(t^{|I|}).
+\end{equation}
+
+\subsection{The quadratic data}
+For each excited label define complex seven-vectors as follows,
+using $\mathrm i$ for the imaginary unit.
+\[
+ \begin{array}{c|ccc}
+      & C_i & g_i & x_i\\ \hline
+  AC & C & C^\pt d_i & (\mathrm i e_i,\mathrm i g_i,\tau_i)\\
+  BD & C^\pt & C d_i & (-\mathrm i g_i,-\mathrm i e_i,\tau_i)
+ \end{array}
+\]
+With norms and overlaps back in the original physical coordinates,
+\begin{align}
+ \norm{X_i}^2 &= q_i+O(t^3),\qquad
+ q_i=\norm{e_i}^2+\norm{g_i}^2+
+             \norm{C_i(\tau_i I+\sigma_i[g_i])}_F^2 ,\label{eq:cost}\\
+ \ip Y{X_{ij}} &=x_i^\pt x_j+O(t^3) \quad(i,j\text{ at distinct sites}).
+ \label{eq:bil}
+\end{align}
+Indeed $g_i=O(t)$ by the right upper block and $M=2hC-R$.
+Equivariance of the cross product under special complex orthogonals
+gives $[d_i]C_i=C_i[g_i]$, yielding~\eqref{eq:cost}. All the leading
+blocks are $O(t)$ by the preceding estimates, so replacing $2h$ by
+one costs $O(t^2)$ in them. For two sites of the same pair the corner
+of the second variation is
+$-e_i^\pt e_j-d_i^\pt d_j+\tau_i\tau_j+O(t^3)$.
+For different pairs, in order $AC,BD$, it is
+$e_i^\pt C d_j+d_i^\pt C e_j+\tau_i\tau_j+O(t^3)$.
+These formulas follow by applying the two output operators to the
+blocks of $Z_0,W$ with the even and odd rule. The bounds on $g_i,g_j$
+control the potentially large factors $C$. Since $C^\pt C=I$, both
+expressions give~\eqref{eq:bil}. Returning to the original basis
+costs $O(t^3)$ on the two-site vector by~\eqref{eq:sectors}.
+Finally $\norm{x_i}^2\le q_i$, since a real column transported to a
+real column by $C_i$ gives a matrix element $\tau_i$ of the last block
+in~\eqref{eq:cost}.

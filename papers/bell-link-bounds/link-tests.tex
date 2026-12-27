@@ -1,0 +1,172 @@
+\section{The sharp bound from four lower thresholds}
+
+Given four finite numbers $t_T\ge1$, require
+$t(T)\ge t_T$ for $T\in\{M,N,R,S\}$. Put, for $b\ge1$,
+\[
+ A(b)=\prod_{T\in\{M,N\}}(1+\max\{t_T,b\}),\qquad
+ B(b)=\prod_{T\in\{R,S\}}(1+\max\{t_T,b\}).
+\]
+
+\begin{theorem}\label{thm:bounds}
+Among all realizable records with these lower thresholds and all
+separable continuations, the maximum of $4H/D_*$ is
+\begin{equation}\label{eq:sum}
+  \max_{b\ge1}\frac{16b}{A(b)+B(b)}.
+\end{equation}
+If also the posterior $\mu\in(0,1)$ is prescribed, the maximum is
+\begin{equation}\label{eq:ratio}
+  \max_{b\ge1}16b\min\left\{\frac{\mu}{A(b)},
+                             \frac{1-\mu}{B(b)}\right\}.
+\end{equation}
+Both maxima can be attained with local ranks at most three at the
+record and with LOCC continuations consisting of local projections.
+They remain the suprema if all four ranks at the record must be four.
+\end{theorem}
+
+In particular these formulas use lower thresholds. The construction may exceed one or more of them. Substituting the four observations gives a
+valid bound at any individual record. A value greater than one in
+\eqref{eq:sum} does not imply an initial protocol beating $1/4$.
+
+\subsection{The common singular-value ratio on success}
+
+For an exact success $e$ of physical weight $h>0$, put a subscript
+$e$ on each link after the continuation and output corrections.
+The equations in \cite[Eq.~(2)]{neighbor} give
+\begin{equation}\label{eq:leaf}
+ N_e=\eta M_e^{-\pt},\quad R_e=z M_e J,\quad
+ S_e=z^{-1} N_e J,\quad \abs\eta^2=2h,\quad z\ne0.
+\end{equation}
+For completeness, the amplitude identity to solve is
+\[
+ (M_e)_{ab}(N_e)_{cd}+(R_e)_{ad}(S_e)_{cb}
+     =\eta\delta_{ac}\delta_{bd}.
+\]
+Across $AB|CD$ the right side has rank four and the first term has
+rank at most one, so $\rank R_e\,\rank S_e\ge3$. Exchanging $B,D$
+gives invertibility of all four matrices. Ranks cannot increase
+along the continuation. Contract in $a,b$ against $x,JM_e^\pt x$
+using the bilinear pairing. The first term vanishes, and the right
+side is a nonzero rank-one tensor for $x\ne0$. Hence $R_e^\pt x$
+is proportional to $JM_e^\pt x$ for all $x$, giving $R_e=zM_eJ$
+with a nonzero scalar after absorbing the sign. Contracting in $a,d$
+against $x,M_e^\pt x$ now gives $N_e M_e^\pt=\eta I$.
+Substitution yields $S_e=z^{-1}N_e J$, using the two-dimensional
+identity for $J$ in Section~1.
+
+Thus the four ratios $v=\sigma_2^2/\sigma_1^2\in(0,1]$ coincide
+within the leaf. Let $e(T)=\sigma_1\sigma_2$. We have
+$e(M_e)e(N_e)=e(R_e)e(S_e)=2h$,
+and
+\begin{equation}\label{eq:success}
+ \norm{\alpha_e}^2=\norm{\beta_e}^2=2h\,c(v),\qquad
+ c(v)=\frac{(1+v)^2}{4v},\qquad
+ \norm{\alpha_e+\beta_e}^2=2h.
+\end{equation}
+The first identity follows from $w(T_e)=e(T_e)(1+v)/(2\sqrt v)$.
+
+\subsection{A tail test on each of two disjoint links}
+
+For a rank-two link $T$ define $d_0(T)=w(T)$ and
+$d_1(T)=\sigma_2(T)^2/2=w(T)/(1+t(T))$.
+For any choices $i,j\in\{0,1\}$, completeness gives
+\begin{equation}\label{eq:tail}
+ \sum_{\rm succ}d_i(M_e)d_j(N_e)\le d_i(M)d_j(N).
+\end{equation}
+The same holds for $R,S$. To prove it, at each link chosen with
+index one, replace the input matrix by its residual after a best
+rank-one approximation in Frobenius norm. Leave index-zero matrices
+intact. Apply the continuation to the product of the two resulting
+vectors, in the appropriate order of the sites. The squared norm
+divided by four is the right side. On success, the removed rank-one
+term has evolved to a matrix of rank at most one, so the norm of
+the evolved residual is at least the second singular value of the
+full evolved link. Indeed the error dominates the norm of the latter
+matrix on a unit vector in the kernel of the approximation.
+The two links are disjoint, so these estimates multiply within
+the same completeness test. This proves~\eqref{eq:tail}.
+
+Assume $H>0$. Let $u$ be the mean of $v$ with the success weights
+$h/H$ and set $b=1/u$. Using~\eqref{eq:success} in the four tests
+gives
+\[
+ \frac m{2H}\ge\max\left\{
+ c(u),\frac{(1+t_M)(1+u)}4,\frac{(1+t_N)(1+u)}4,
+ \frac{(1+t_M)(1+t_N)u}4
+ \right\}=\frac{A(b)}{4b}.
+\]
+Here $c$ is convex, and the other tests involve only affine functions
+of $v$, since a tail contributes $v/(1+v)$ at a success. The maximum
+factorizes because it makes the two binary choices independently.
+The same argument gives $n/(2H)\ge B(b)/(4b)$ with the \emph{same}
+$b$. This proves the upper bounds in Theorem~\ref{thm:bounds}.
+
+\subsection{Attaining the bounds}
+
+Fix $b\ge1$ and start with the desired two-row success maps
+\[
+ B_0=B_1=D_0=D_1=I,\quad
+ A_0=\diag(\sqrt b,1),\quad C_0=\diag(1,\sqrt b),\quad
+ A_1=A_0J,\quad C_1=C_0J.
+\]
+In these unscaled coordinates~\eqref{eq:leaf} holds with
+$\eta=\sqrt b$ and $z=1$. Hence $h=b/2$.
+All four links have singular values $\sqrt b,1$.
+
+Choose $a_T\ge\max(t_T,b)$ independently for the four links.
+For a parameter $\epsilon\ge0$ let $\rho=1+\epsilon^2$,
+$s=\sqrt b$, $x_T=\sqrt{\rho a_T-b}$. Append two rows at each
+site. Their indicated blocks are as follows, and the opposite flag
+blocks in these rows are zero.
+\[
+ A_0:\begin{pmatrix}x_M&0\\0&\epsilon\end{pmatrix},\qquad
+ C_0:\begin{pmatrix}0&x_N\\ \epsilon&0\end{pmatrix},\qquad
+ B_1:\begin{pmatrix}x_S/s&0\\0&\epsilon\end{pmatrix},\qquad
+ D_1:\begin{pmatrix}0&x_R/s\\ \epsilon&0\end{pmatrix}.
+\]
+For example, $M$ gains $x_M^2$ and $\epsilon^2$ in the two diagonal
+entries of its column Gram matrix on the original columns.
+For $R$, multiplication of the new transposed rows of $D_1$ by
+$A_1$ adds $x_R^2$ and $\epsilon^2$ to its two nonzero diagonal row
+Gram entries. The two entries are reversed for $N,S$. Thus the squared
+nonzero singular values of link $T$ are $\rho a_T,\rho$.
+Projection onto the first two rows at every site gives the desired
+joint success. For $\epsilon=0$ this uses local ranks at most three.
+For $\epsilon>0$ each local map has rank four because both the new
+two-row block and the opposite original block are invertible.
+
+At $\epsilon=0$ the record weights before projection are
+\[
+ 4m=(1+a_M)(1+a_N),\qquad 4n=(1+a_R)(1+a_S).
+\]
+Consequently choosing the least allowed values attains
+$16b/(A(b)+B(b))$ for $4h/D_*$. For a prescribed posterior we can
+independently increase either $m$ or $n$ by increasing one $a_T$
+in the corresponding matching. Take
+\[
+ 4(m+n)=\max\{A(b)/\mu,B(b)/(1-\mu)\},\quad
+ m=\mu(m+n),\quad n=(1-\mu)(m+n).
+\]
+This gives the expression inside~\eqref{eq:ratio}.
+Both objective functions are continuous and tend to zero at infinity,
+so a maximizing $b$ exists. Finally multiply each local map by a
+small positive scalar to make it contractive and complete it by a
+failure operator. The resulting record is obtainable by LOCC.
+All the weights scale by the same factor, preserving the posterior
+and the claimed ratio. We have not counted any of the preparation
+failures as successes.
+
+For $\epsilon>0$ both record weights multiply by $\rho^2$ whereas
+the unscaled success weight is unchanged. Thus all four link ratios
+and the posterior are preserved exactly, and letting $\epsilon$
+decrease to zero proves the full-rank assertion of
+Theorem~\ref{thm:bounds}.
+
+\paragraph{Finite evaluation.}
+Partition $b\ge1$ at the four thresholds. On each closed piece
+$A,B$ are polynomials of degree at most two with nonnegative
+coefficients. For~\eqref{eq:ratio} also partition at the isolated
+roots of $(1-\mu)A-\mu B$. On each remaining piece maximize a
+constant times $b/(d_0+d_1b+d_2b^2)$ by checking endpoints and
+$\sqrt{d_0/d_2}$ if $d_2>0$ and that point belongs to the piece.
+The derivative has the sign of $d_0-d_2b^2$. Infinite endpoints
+contribute zero to the objectives.

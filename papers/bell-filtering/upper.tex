@@ -1,0 +1,82 @@
+\section{A bound using the largest Jordan blocks}
+
+Choose the phase of $V=\ee^{i\phi}OXP^\pt$ so that $z=V_{00}\ge0$.
+We need only $\phi$ modulo $\pi$ as the global sign is free. Put
+\[
+ H=\begin{pmatrix}0&V\\ V^\pt&0\end{pmatrix},\qquad
+ A=(H+H^\dagger)/2,\qquad x=(e_0,e_0)^\pt/\sqrt2 ,
+\]
+where $x$ denotes the column with two equal blocks. Then
+$x^\dagger A x=z$. The nonzero eigenvalues of $H$ are
+$\pm\ee^{i\phi}d_j$ with multiplicities $m_j$ and maximal block lengths
+$k_j$ for each sign. Indeed, $H^2$ has blocks $VV^\pt$ and $V^\pt V$,
+intertwined by $V$ invertibly away from zero. Squaring preserves
+nonzero block lengths, and conjugation by $\diag(I,-I)$ exchanges the
+two signs. Denote the positive spectral part of a Hermitian matrix by
+a subscript $+$. The eigenvalues of $A$ are the signed singular values
+of the entrywise real part of $V$. Hence
+\begin{equation}\label{eq:norm}
+ \norm V_F^2=2\norm{\real V}_F^2-\real\Tr(VV^\pt)
+ =B+2\left(\Tr A_+^2-\sum_jm_j\mu_j^2\right).
+\end{equation}
+For any complex matrix the sum of squares of the positive eigenvalues
+of its Hermitian part dominates the sum of squared positive real parts
+of its eigenvalues. Use a unitary Schur basis and apply scalar Jensen on
+each diagonal entry to $t\mapsto t_+^2$. This gives $\norm V_F^2\ge B$.
+Also $\Tr A_+^2\ge z^2$ by Jensen on $x$, proving the bound for $B=0$.
+For $B>0$ and $z\le\max\mu_j$ take $h=\max\mu_j$ in~\eqref{eq:F}.
+
+\begin{lemma}\label{lem:reserve}
+Let $u$ list the $\mu_j$ in decreasing order with $k_j$ repetitions.
+There is a decreasing nonnegative list $\nu$ with $\nu_1\ge z$ such that,
+upon padding both lists with zeros,
+\[
+ \sum_{i=1}^\ell \nu_i\ge\sum_{i=1}^\ell u_i\quad(\ell\ge1),
+ \qquad
+ \Tr A_+^2\ge\sum_j(m_j-k_j)\mu_j^2+\sum_i\nu_i^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $K$ be the span of $(H^\dagger)^a x$ for $a\ge0$.
+Its orthogonal complement is $H$-invariant. The adjoint of the
+compression of $H$ to $K$ is cyclic, with minimal polynomial dividing
+that of $H^\dagger$. Thus at most $k_j$ copies of either signed
+eigenvalue occur in this compression. The two diagonal compressions
+have the joint spectrum of $H$ by block triangularity.
+
+The sum of the two positive-square traces of the compressions of $A$
+is at most $\Tr A_+^2$, by Jensen in their combined eigenbases.
+For each $\mu_j>0$, the complementary compression accounts for at
+least $m_j-k_j$ copies at cost $\mu_j^2$ each, by the Schur argument.
+Append to $A|_K$ (here denoting compression) as scalar direct summands
+the remaining positive real parts in the complement after this
+reservation. Let $\nu$ list the positive eigenvalues of the enlarged
+Hermitian matrix. This gives the asserted cost and $\nu_1\ge z$.
+In a Schur basis for the complex compression to $K$ augmented by these
+scalars, the positive diagonal entries of its Hermitian part are
+precisely the positive entries of $u$. The variational principle for
+sums of the largest Hermitian eigenvalues gives the partial-sum bounds,
+including after padding.
+\end{proof}
+
+Suppose $\max u_i<z\le\sum_i u_i$. Choose $h$ with $a=z$ by continuity,
+and let $n$ count the $u_i>h$. Then $n\ge2$. The partial sums of $\nu$
+also dominate those of
+\[
+ (z,\underbrace{h,\ldots,h}_{n-1},u_{n+1},u_{n+2},\ldots).
+\]
+Up to index $n$ use concavity of the partial sums of $\nu$ between
+indices $1$ and $n$, and thereafter the original inequalities. This
+order implies the same inequality for sums of squares, since
+$\sum_i(\nu_i-t)_+$ is the maximum of partial sums minus their length
+times $t$, and one can integrate over $t\ge0$. Substitution in
+\eqref{eq:norm} gives the bound in~\eqref{eq:F} for this $h$.
+
+If $z>\sum_i u_i$, use $\sum_i\nu_i^2\ge z^2$ to obtain
+\[
+ \frac{z^2}{\norm V_F^2}\le
+ \frac{z^2}{2z^2+B-2\sum_i u_i^2}.
+\]
+For a nonnegative constant term this is at most $1/2$. For a negative
+one it decreases with $z$ on this interval, so the endpoint $z=\sum_i u_i$
+suffices, corresponding to $h=0$.

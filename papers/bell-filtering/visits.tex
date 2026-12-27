@@ -1,0 +1,154 @@
+\subsection{The exact price of feedback and of a second visit}\label{sec:turns}
+
+A visit is a local instrument by one laboratory. A laboratory can keep
+an arbitrary local environment. Count visits in sequence along a branch,
+including any private filtering that affects acceptance. Shared
+randomness, the classical decision and deterministic local output
+channels are free. The first row below allows all four laboratories to
+measure independently given shared randomness, then compare the records
+and make output corrections. In the other rows the order, local
+instruments and decision may be adaptive.
+
+\begin{theorem}\label{thm:short}
+Let $h=1/(1+r)$ and keep $c_0<c<1$. The maximal probabilities of
+attaining $F_*(X_c)$ under the indicated restrictions are
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Model & Probability & At $c=1/2$\\
+\midrule
+One visit each, no feedback & $K\max\{1/8,h^4\}$ & $35/243$\\
+At most four visits & $K h^3$ & $35/162$\\
+At most five visits & $K h^2(1-r/2)$ & $35/144$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fewer than four visits cannot succeed. Two parallel measurement stages
+suffice in the last row. All bounds persist for limiting probabilities
+as the conditional fidelity tends to its optimum at fixed input.
+\end{theorem}
+
+\begin{proof}
+We justify using the cumulative effects even with local memory. On a
+fixed classical transcript, factor each local map into the square root
+of its effect followed by a channel on its support. This follows by
+multiplying the Kraus operators on the right by the inverse square
+root on the support and completing on the kernel. Thus any deterministic
+local processing after the decision can be included in four channels
+from qubits to qubits, depending on the whole transcript. On a physical
+success of positive weight at optimal fidelity, refine the channels to
+Kraus operators. There is at least one nonzero product output and all
+its four maps are invertible since optimal fidelity exceeds $1/2$.
+Hold three of these maps fixed and vary the remaining Kraus index.
+Every nonzero local map then gives a nonzero output since
+the input has full one-site ranks. By Lemma~\ref{lem:effect} its
+normalized effect is fixed by the other three. Summing over that
+index preserves the normalized effect. This works at each site and
+proves the same common-effect condition for the transcript.
+
+In the reference law, contract the $Y_{\rm P}$ component of each
+Bloch vector by $r$, keeping the planar components fixed. The new
+vectors lie in the unit ball and retain the single-site martingale
+property. All successes agree on the sphere of radius $r$, and the
+physical probability is at most $K$ times their reference probability.
+Thus we need only upper bounds in the ball. All lower bounds use the
+plane, where the factor is exactly $K$.
+
+\paragraph{Independent measurements.}
+Condition on shared randomness. In the reference law the four outputs
+are independent with mean zero. Agreement is supported on their common
+atoms. By H\"older the probability of agreement on the sphere is at
+most the geometric mean of the four sums of fourth powers of the
+respective masses there. In one marginal let $p$ be the largest such
+mass, or zero if there are no atoms, and $s$ the total mass of the
+sphere atoms. If $p\le1/2$ the sum of fourth powers is at most $1/8$.
+Otherwise projecting on the direction of this atom gives
+$r p\le r(s-p)+1-s$. Consequently
+\[
+ p\le h,\qquad s-p\le\frac{1-(1+r)p}{1-r}.
+\]
+The sum is at most $p^4+[(1-(1+r)p)/(1-r)]^4$, a convex function
+on $[1/2,h]$ with endpoint values $1/8,h^4$. The two values are realized
+by independent fair signs on $\pm rn$ accepting unanimity, or by
+each going to $rn$ with probability $h$ and to $-n$ otherwise,
+accepting only four copies of $rn$.
+
+\paragraph{Four visits.}
+All sites must move. The first site fixes the direction. Each other
+site reaches this prescribed target from zero with probability at most
+$h$, by projecting on the target direction. Attain equality by a fair
+sign at the first site, then three directed tests as above.
+
+\paragraph{Five visits.}
+If the first two visits are at the same site, the preceding upper
+bound still holds. Otherwise let $x,y$ denote the respective positions
+after these two visits. The two untouched sites must be visited,
+leaving at most one extra visit. At least one of $x,y$ is therefore a
+possible final position and must lie on the target sphere.
+
+First suppose $\norm x\ne r$. Success requires $y=rv$ for unit $v$,
+and the point $x$ must move to $y$. There is a vector $a$ of norm at
+most one depending only on $x$ for which the latter probability is
+at most $h(1+a\cdot y)$. For $\norm x<r$ take $a=x/r$ and project
+on $v$. For $\norm x>r$ take $a=x/\norm x$ and use
+\[
+ \frac{1-\norm x}{1-a\cdot y}\le\frac{1-r}{1-a\cdot y}
+ \le h(1+a\cdot y).
+\]
+The bound is nonnegative even for other $y$, where success is
+impossible. Averaging over $y$ of conditional mean zero and including
+the last two fresh sites yields at most $h^3$.
+
+Now let $x=ru$ for unit $u$. We claim a continuation bound of
+\[
+ h^2(1-r/2+u\cdot y/2).
+\]
+If $\norm y\ne r$ or $y=x$, the target is fixed at $x$. The bound
+follows from $\min(1,h(1+t))\le1-r/2+t/2$ at $t=u\cdot y$, with
+a factor $h$ per fresh site. A fresh site with an extra visit still
+costs this factor for a fixed target, by the nonnegative affine
+test $h(1+u\cdot z)$ at position $z$. Products of such tests remain
+martingales.
+
+If $y=rv\ne x$ put $b=\sqrt{(1+u\cdot v)/2}$. Exactly one of the two
+old sites has to switch to the other. Projecting on its original
+direction shows that either switch costs a probability factor at most
+\[
+ p=\frac{1-r}{1+r-2rb^2}.
+\]
+If this switch comes first the continuation is at most $ph^2$.
+Otherwise the first fresh site has to land at $x$ or $y$, which has
+probability at most $1/(1+rb)$ by projection on their bisector
+(use one when $b=0$). This chooses the target. Thus the bound in
+either order is $ph/(1+rb)$. It is at most $h^2(1-r+rb^2)$ since
+\begin{align*}
+ &(1-r+rb^2)(1+rb)(1+r-2rb^2)-(1-r)(1+r)\\
+ &\qquad=rb(1-b)\big[1-r^2+(3r-r^2)b+2r(1+r)b^2+2r^2b^3\big]\ge0.
+\end{align*}
+This proves the claim. Averaging over $y$ gives $h^2(1-r/2)$,
+which exceeds $h^3$ for $0<r<1$. The majority construction above
+attains the bound.
+
+\paragraph{Limits.}
+Pad short transcripts with idle visits. Under the reference law keep
+the sequence of normalized effects, the actor at each visit, the
+acceptance bit and the four terminal qubit channels. These variables
+take values in a compact space. Along a subsequence realizing the
+limsup take a weak limit of their joint laws. The single-site
+martingale rule survives, since one can test the increments against
+all continuous functions of the past and the next actor. The unchanged
+coordinates remain unchanged. In the independent case also keep the
+four marginal laws given the shared random seed. These are themselves
+points of a compact space of probability measures on the ball. The
+conditional product law given those marginals survives by testing
+against products of continuous functions, and all conditional means
+are still zero.
+
+The physical weight $w$ and the unnormalized target overlap $b'$
+obtained from the effect square roots and terminal channels are
+continuous. The integral on accepted records of the nonnegative
+$F_*w-b'$ tends to zero. Thus in the limit each accepted record with
+positive weight is optimal, up to null sets. Apply the preceding
+proof in the limiting law, ignoring accepted records with zero
+physical weight. This proves the asserted bounds.
+\end{proof}

@@ -1,0 +1,113 @@
+\section{Memories after discarding the data}\label{sec:physical}
+
+\subsection{Simulating the second moments by a separable state}
+
+Return to the original magic coordinates of Section~\ref{sec:tangent},
+without the adapted basis change. Write $V_0,V_i,V_{ij}$ for the data
+vectors with zero, one or two excited labels, respectively. We have
+$V_0=Y+O(t)$, $V_i\perp Y$ exactly and $V_{ij}=O(t^2)$ with
+$t=\sqrt\eps$. Let $z_i$ be the six entries in the first column and
+row of $V_i$, excluding the corner, in that order. There is a common
+real unit direction $B_0$ in the remaining three by three block such
+that $b_i=\ip{B_0}{V_i}$ satisfies
+\begin{equation}\label{eq:real}
+ \ip{V_0}{V_{ij}}=-z_i^\pt z_j+b_i b_j+O(t^3)
+\end{equation}
+for labels at distinct sites.
+
+Indeed $z_i=(e_i,-g_i)+O(t^2)$ on $AC$ and $z_i=(-g_i,e_i)+O(t^2)$
+on $BD$ by~\eqref{eq:blocks}. The change back to the original basis
+costs $O(t^2)$ on singles. Choose a real unit column $v$ with $u=Cv$
+real and put $B_0=uv^\pt$ on the remaining block. The leading block
+is $C(\tau_i I+\sigma_i[g_i])$ on $AC$ and
+$(\tau_i I+\sigma_i[g_i])^\pt C$ on $BD$. Pairing with $B_0$ recovers
+$\tau_i$ in either case since $v^\pt[g_i]v=u^\pt[g_i]u=0$.
+Thus $b_i=\tau_i+O(t^2)$, and~\eqref{eq:bil} proves~\eqref{eq:real}.
+
+Complete $B_0$ to a real orthonormal basis of that block, and let $c_i$
+collect the eight other coefficients. Sample six uniform signs $\xi$,
+one sign $\eta$ and eight uniform fourth roots of unity $\omega$, all
+independent. Use the same draw for all sites and labels. Define
+\[
+ f_i=\mathrm i\,\xi^\pt z_i+\eta b_i+\omega^\pt c_i,\qquad
+ m_i=\ip{V_0}{V_i}.
+\]
+Then $f_i=O(t)$ uniformly, $m_i=O(t^2)$, $\E f_i=0$, and
+\[
+ \E f_i\ol{f_j}=\ip{V_j}{V_i},\qquad
+ \E f_i f_j=-z_i^\pt z_j+b_i b_j.
+\]
+The first identity holds also for labels at the same site.
+
+For each draw take the product of local vectors with coefficient one
+at the origin and $f_i+m_i$ at each excited label. Average the
+unnormalized projectors and divide by the trace. This gives a fully
+separable state. Before division its trace is
+$1+\sum_i\norm{V_i}^2+O(t^4)$. After division its origin entry is
+$1-\sum_i\norm{V_i}^2+O(t^4)=\norm{V_0}^2+O(t^4)$. Its entries at
+row and column $(i,0),(i,j),(ij,0)$ are, respectively,
+\[
+ m_i+O(t^4),\qquad\ip{V_j}{V_i}+O(t^4),\qquad
+ \ip{V_0}{V_{ij}}+O(t^3).
+\]
+Thus the entries agree with the memory reduction to the specified
+orders. All remaining entries other than adjoints are $O(t^3)$ in
+both states by~\eqref{eq:sectors}. Since eight dimensions per site
+suffice, this is $O(t^3)$ in trace norm with a universal constant.
+Local discards preserve the bound by contractivity.
+
+\subsection{A family attaining the exponent}
+
+After success of the sign protocol use the filter
+$\diag(1,(1-r)/(1+r))$ at $A$, $0<r<1/2$. This leaves the $AC$ pair
+$a\ket{00}+b\ket{11}$, where
+\[
+ a=\frac{1+r}{\sqrt{2(1+r^2)}},\qquad b=\frac{1-r}{\sqrt{2(1+r^2)}} .
+\]
+The total probability is $(1+r^2)/[4(1+r)^2]$. Leave $BD$ untouched.
+At $A,C$ couple local memories by the isometry
+\[
+ \ket0\mapsto\ket{00},\qquad
+ \ket1\mapsto\sqrt{1-p}\ket{10}+\sqrt p\ket{01},\qquad p=2r^2 ,
+\]
+with data first. Direct contraction gives
+\begin{align*}
+ \eps &=1-\big[(a+b(1-p))^2+b^2p^2\big]/2=3r^2+O(r^3),\\
+ \rho &=\diag(R,S,S,Q)+n(\ket{00}\bra{11}+\ket{11}\bra{00}),\\
+ R&=a^2+b^2(1-p)^2,\quad S=b^2p(1-p),\quad Q=b^2p^2,\quad n=abp.
+\end{align*}
+The distance to separable states is exactly $n-S>0$.
+The partially transposed singlet projector has operator norm $1/2$,
+nonnegative expectation on every product, and expectation $S-n$ on
+$\rho$. For the reverse bound reduce the coherence $n$ to $S$.
+The resulting state is separable. Average the projectors on the
+products of $(R^{1/4},\zeta\sqrt S/R^{1/4})$ with its conjugate for a
+uniform fourth root $\zeta$. Only the weight $Q-S^2/R\ge0$ at $11$
+remains to be added since $RQ\ge n^2$. The change in trace distance is
+$n-S$. Therefore
+\[
+ \DD(\rho)=2r^3+O(r^4),\qquad
+ \frac{\DD(\rho)}{\eps^{3/2}}\longrightarrow\frac{2}{3\sqrt3}.
+\]
+This gives a lower bound on the best coefficient. We claim optimality
+of the exponent only.
+
+\subsection{Averaging over branch errors}
+
+The preceding bound averages as $O(\sum_j p_j\eps_j^{3/2})$ for
+conditional branch weights $p_j$. When only the mean error is known
+one can still bound the distance by $11\eps$. Indeed tracing out the
+data in $Y\theta+E$ removes both cross terms. For $F>0$ the result is
+within $\eps$ of $\proj\chi$, which is within $\sqrt s\le10\eps$
+of a product by Proposition~\ref{prop:finite}. For $F=0$ the bound
+is trivial. Apply convexity and contractivity, including any local
+discarding of environments.
+
+For the converse, after a successful sign protocol, with probability
+$\kappa$ swap both $AC$ data qubits into fresh local zero memories,
+otherwise do nothing. Forget this choice. The data fidelities are
+$1/2$ and one, giving $\eps=\kappa/2$. The $AC$ memory state is
+$(1-\kappa)\proj{00}+\kappa\proj\Phi$. The same singlet witness and
+deletion of the off-diagonal coherence give
+$\DD=\kappa/2=\eps$. The heralding probability stays $1/4$.
+This completes the proof of Theorem~\ref{thm:memory}.

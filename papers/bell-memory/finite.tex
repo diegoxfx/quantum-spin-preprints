@@ -1,0 +1,72 @@
+\section{Uniform estimates for the correct memory component}\label{sec:finite}
+
+\begin{prop}\label{prop:finite}
+In the notation of Section~1, for $F>0$,
+\[
+ s\le100\eps^2,\qquad
+ s\le16\eps^2\quad\text{if }\eps\le 10^{-3}.
+\]
+\end{prop}
+
+We prove this here and in Section~\ref{sec:det}. Write $1-d,1-e$
+for the largest squared Schmidt coefficients of $\chi$ across
+$AB|CD,AD|CB$. Apply~\eqref{eq:proj} with $T=Y\chi$.
+Then $\alpha^2=(1-d)/4$, $\beta^2=(1-e)/4$ and
+\[
+  1-\eps=\abs{\ip{T}{V}}^2\le 1-(d+e)/2.
+\]
+Thus $s\le9\eps$. Indeed closest cut products $ab,uv$ on the two
+cuts are within trace distance $\sqrt d+\sqrt e$ of one another.
+The best overlap of $ab$ across the other cut is attained by a fully
+product vector, by multiplication of Schmidt coefficients. Hence
+$\sqrt s\le\sqrt{\min(d,e)}+\sqrt d+\sqrt e\le3\sqrt\eps$.
+
+\begin{lemma}\label{lem:start}
+If $\eps\le9/100$ then $s\le(14/5)\eps$.
+\end{lemma}
+\begin{proof}
+Assume $d\le e$ by exchanging cuts. Comparing both products with
+$\chi$ yields
+\[
+ \abs{\ip{ab}{uv}}\ge\sqrt{(1-d)(1-e)}-\sqrt{de}
+            \ge1-d-e\ge1-2\eps ,
+\]
+where the middle step follows by squaring and $d+e\ge2\sqrt{de}$.
+Choose unit products within $a,b$ with respective optimal overlaps
+$l_1,l_2\ge0$. Then $l=l_1l_2\ge1-2\eps$. The Schmidt remainder of
+$\chi$ is orthogonal to $a$ on $AB$ and to $b$ on $CD$.
+Since $\sqrt{(1-l_1^2)(1-l_2^2)}\le1-l$,
+\[
+ \sqrt{1-s}\ge\sqrt{1-d}\,l-\sqrt d(1-l)
+ \ge\sqrt{1-\eps}(1-2\eps)-2\eps\sqrt\eps .
+\]
+Squaring gives $s\le(5+4\sqrt\eps)\eps\le279/500$.
+
+Choose local memory bases with an optimal product $\ket{0000}$, and
+positive overlap. Components having precisely one excited site vanish
+by optimality with the other three sites fixed. Here excited means
+orthogonal to the local zero vector. On each cut, write
+\[
+ \chi=\begin{pmatrix}\sqrt{1-s}&x^\pt\\ y&Z'\end{pmatrix}.
+\]
+Put $p_i=\norm x\norm y$ on cut $i=1,2$. The four boundary vectors
+use disjoint two-site sectors, so $p_1+p_2\le s/2$. If $h$ is the
+squared weight of the four-site sector, the sum of the two
+$\norm{Z'}_F^2$ is at least $s+h$. Both $yx^\pt$ use only that
+four-site sector. The sum of squares of absolute second minors of a
+unit matrix in Frobenius norm is the sum of pairwise products of its
+squared singular values, at most one minus the largest squared
+singular value. Keeping the minors involving the corner gives
+\begin{align*}
+ 2\eps\ge d+e
+ &\ge\sum_{\rm cuts}\norm{\sqrt{1-s}\,Z'-yx^\pt}_F^2\\
+ &\ge (1-s)(s+h)-2\sqrt{(1-s)h}(p_1+p_2)+p_1^2+p_2^2\\
+ &\ge s(1-s)-2p_1p_2\ge s-9s^2/8 .
+\end{align*}
+For $0<\eps\le9/100$ the concave quadratic $x-9x^2/8$ exceeds
+$2\eps$ at both ends of $[(14/5)\eps,279/500]$. This proves the lemma.
+\end{proof}
+
+For $\eps\ge9/100$ use $s\le9\eps$, and for
+$7/250\le\eps\le9/100$ use Lemma~\ref{lem:start} to obtain
+$s\le100\eps^2$. The rest of the proof concerns $\eps\le7/250$.

@@ -1,0 +1,153 @@
+\section{Filtering a cycle and the cost of a discontinuity}\label{sec:cost}
+
+Absorb $sz$ into $W$ and take as input the normalized data proportional
+to $P(W)_{abcd}=\delta_{ab}\delta_{cd}+W_{ad}\delta_{cb}$.
+Hereafter the variables $a,b,c,B$ use a convenient rescaling for this family.
+
+\begin{prop}\label{prop:cycle}
+Write $W=\ee^{i\theta}U$ with $U\in\mathrm{SU}_2$, $u=\cos\theta$ and
+$v=\Tr U/2$. Choose the simultaneous sign so that $u+v\ge0$, taking
+$u\ge0$ in a tie. Put
+\[
+ a=\sqrt{(1+u)/2},\quad b=\sqrt{(1-u)/2},\quad
+ c=\sqrt{(u+v)/2},\quad B=1+2c^2,\quad S=a+c .
+\]
+Then $0\le c\le a$, and the optimal squared fidelity is
+\[
+ F_*=\begin{cases}
+ \max(1/2,b^2/B),&u\le0\ \text{or}\ a=c,\\[2pt]
+ a^2/B,&u>0,\ a>c,\ u\ge 2cS,\\[2pt]
+ (2S^2-u)/(4(S^2-u)),&u>0,\ a>c,\ u<2cS .
+ \end{cases}
+\]
+\end{prop}
+\begin{proof}
+The $AC|BD$ matrix is $I+(W\otimes I)\mathrm{SWAP}$.
+In magic coordinates, absorbing the real orthogonal
+$Q^\dagger\ol Q$ on the right leaves $I+\ee^{i\theta}O$ with $O$
+real orthogonal of determinant $-1$ and trace $2v$. Indeed the
+special unitary factors are real orthogonal in these coordinates and
+the swap commutes with exchanging the two qubits of the basis up to
+the sign on the antisymmetric column. The eigenvalues of $O$ are
+$1,-1,\ee^{\pm i\eta}$ with $\cos\eta=v$. Multiply by
+$\ee^{-i\theta/2}/2$. The resulting $XX^\pt$ equals
+$(2uI+O+O^\pt)/4$ and has eigenvalues $a^2,-b^2,c^2,c^2$.
+It is diagonalizable. Thus $\diag(a,c,c,ib)$ is available in the
+closure. Neither exceptional cut occurs since each corresponding
+matrix is a rank-four matrix plus a rank-one matrix.
+
+For any invertible product filter with nonzero output entry $00$, scale that
+entry to one. The bound then extends by continuity as in Section~1. Let $x,y$ be the absolute real and imaginary parts of this
+overall scalar relative to the rescaled orbit above. For the resulting
+matrix $V$, write $N=\norm V_F^2$ and $L_0=\norm{\real V}_F^2$.
+By~\eqref{eq:norm},
+\[
+ N=2L_0+(B-2a^2-4c^2)x^2+(B-2b^2)y^2,\qquad
+ N\ge B(x^2+y^2).
+\]
+If $ax\ge1$ or $by\ge1$, the fidelity is at most $a^2/B$ or $b^2/B$,
+respectively. Otherwise Lemma~\ref{lem:reserve} gives
+\[
+ L_0\ge c^2x^2+1+[(a+c)x-1]_+^2 .
+\]
+Indeed reserve one $cx$. The first two partial sums in the enlarged
+space are at least $1$ and $(a+c)x\le2$, respectively. Convexity gives
+the displayed estimate, also valid for $c=0$. When $a=c$, reserve
+two copies and use $L_0\ge 2a^2x^2+1$.
+
+For $a=c$ the resulting lower bound on $N$ has $x^2$ coefficient one.
+For $a>c$ we obtain
+\[
+ N\ge 2-u x^2+(B-2b^2)y^2+2[Sx-1]_+^2 .
+\]
+For $u\le0$ or $a=c$, using $by\le1$ gives the first case, including
+the previously separated endpoints since $a^2/B\le1/2$ there.
+Both $1/2$ and $b^2/B$ are lower bounds by the baseline protocol and
+the diagonal form. Otherwise the $y^2$ coefficient is positive, and
+the minimum of $2-u x^2+2[Sx-1]_+^2$ on $[0,1/a]$ is attained at
+\[
+ x_0=\min\left(1/a,\frac{2S}{2S^2-u}\right).
+\]
+This includes the bound from $ax\ge1$, and $b^2/B\le1/2$.
+For equality, conjugate the diagonal representative by
+\[
+ O_t=\begin{pmatrix}\sqrt{1+t}&i\sqrt t\\-i\sqrt t&\sqrt{1+t}
+          \end{pmatrix}\oplus I_2,\qquad
+ t=\frac{1/x_0-a}{a-c}\ge0 .
+\]
+The first block has diagonal $1/x_0,S-1/x_0$ and purely imaginary
+off-diagonal entries. Scaling by $x_0$ saturates the bound. Evaluation
+gives the two remaining expressions.
+\end{proof}
+
+\subsection{Success probability at a fixed fidelity}
+Take $W_\alpha=\diag(\ee^{i\alpha},\ee^{-i\alpha})$ for small $\alpha\ge0$.
+Here $u=1$ and $c=\cos(\alpha/2)$. The data are locally unitarily
+equivalent to the canonical input
+\[
+ X_c=\diag(1,c,c,0)/\sqrt B,\qquad B=1+2c^2 .
+\]
+Indeed the rescaled matrix is real and its two-dimensional block is
+$c$ times a real orthogonal matrix. Correct orientations at the zero
+coordinate. Real special orthogonals are implemented by
+$\mathrm{SU}_2\times\mathrm{SU}_2$ by the same dimension and
+connectedness argument as in Section~1. With $S=1+c$, we find
+\[
+ F_*(X_1)=1/2,\qquad
+ F_*(X_c)=\frac{2S^2-1}{4(S^2-1)}\longrightarrow \frac7{12}
+ \quad(\alpha\downarrow0,\ \alpha>0).
+\]
+
+\begin{theorem}\label{thm:fourth}
+For fixed $1/2<f\le7/12$, let $p_f$ be the supremum of the success
+probability of producing mean conditional squared fidelity at least $f$
+from the known normalized input $X_c$. For both LOCC and separable
+instruments, $p_f=\Theta(\alpha^4)$ as $\alpha\downarrow0$.
+\end{theorem}
+\begin{proof}
+For a local construction put $\sinh^2 g=t$ from the preceding proof,
+$g\ge0$. The action of
+$R=\diag(\ee^{g/2},\ee^{-g/2})$ on each of the two sites of a pair is
+$O_t$ in magic coordinates, by direct substitution. Divide each local
+matrix by $\ee^{g/2}$ to obtain a contraction. Using all four successes
+reaches $F_*(X_c)>7/12$ for small positive $\alpha$, with probability
+\begin{equation}\label{eq:p1}
+ p_1=\frac{\ee^{-4g}}{B x_0^2 F_*(X_c)}
+       \sim \frac{7}{2304}\alpha^4 ,
+\end{equation}
+since $x_0\to4/7$, $t\sim6/\alpha^2$, and $\ee^{-4g}\sim1/(16t^2)$.
+Here $p_1$ denotes this single branch, without an optimality claim for
+its coefficient.
+
+Stack all refined successes as a contraction $K$ with outcome labels
+and write $\Pi$ for projection on $Y$ in each output branch. The function
+$\norm{\Pi KX}-\norm{(I-\Pi)KX}$ is $\sqrt2$-Lipschitz by orthogonality.
+It is nonpositive on every multiple of $X_1$. At $X_c$ it is at least
+$\sqrt p(\sqrt f-\sqrt{1-f})$ if the overall success probability is $p$.
+Comparing with the closest multiple of $X_1$, use
+\[
+ q=1-\abs{\ip{X_1}{X_c}}^2=\frac{2(1-c)^2}{3B},
+ \qquad
+ p\le\frac{4(1-c)^2}{3B(\sqrt f-\sqrt{1-f})^2}.
+\]
+This covers mixtures with different branch fidelities and proves the order.
+\end{proof}
+
+\subsection{How many copies detect the change?}
+Suppose instead that the source supplies either canonical state $X_1$
+or $X_c$, with no additional record or parameter-dependent frame.
+To distinguish them with worst error $\delta<1/4$, even a collective
+test needs at least $\ln(1/(4\delta))/[-\ln(1-q)]$ copies by pure-state
+discrimination. Measuring all qubits locally in the computational basis
+suffices at the same order. In these fixed frames $\ket{1111}$ has
+amplitude $(1-c)/(2\sqrt B)$ by the columns of $Q$. It never occurs at
+$c=1$. Declaring $X_c$ on any occurrence gives worst error at most
+$\exp[-n(1-c)^2/(4B)]$ in $n$ independent trials.
+Thus the cost is of order $\alpha^{-4}\ln(1/\delta)$ for small
+$\alpha,\delta$. Since the fidelities differ by more than $1/12$, no
+uniform finite copy bound exists for estimating $F_*$ to absolute
+error less than $1/24$ at fixed failure probability below $1/4$.
+This concerns the specified canonical inputs. Extra apparatus settings
+or records can change the statistical problem. Neither cost law
+optimizes the overall probability of exact conversion from
+the original flagged state~\eqref{eq:psi}.

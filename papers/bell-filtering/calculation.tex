@@ -1,0 +1,92 @@
+\section{Decision tests and a finite evaluation}\label{sec:finite}
+
+\begin{cor}\label{cor:half}
+For any nonzero pure input the condition $F_*>1/2$ is equivalent to
+\begin{equation}\label{eq:half}
+  \left|\sum_j k_j\lambda_j\right|>\sum_j(m_j-k_j)\abs{\lambda_j}.
+\end{equation}
+The supremum is one exactly when the nonzero spectrum consists of
+a single simple eigenvalue. Fidelity one is achievable with positive
+probability exactly when $X$ has rank one and both two-qubit factors
+are entangled.
+\end{cor}
+\begin{proof}
+For $B>0$ the fraction in~\eqref{eq:F} exceeds $1/2$ precisely when
+$B<2[h^2+\sum_jk_j(\mu_j^2-h^2)_+]$. The right side is nonincreasing
+in $h$ on the allowed interval. Take $h=0$, use
+$2\mu_j^2=\abs{\lambda_j}+\real(\ee^{2i\phi}\lambda_j)$ and maximize
+over $\phi$. For $B=0$ the test fails. On either product cut
+$M$ is a Kronecker product up to the column swap. The identity
+$UJU^\pt=(\det U)J$ shows that $L$ is scalar there, so the test fails
+as well.
+
+A single nonzero simple eigenvalue suffices by the closure construction.
+Conversely, if the fidelity tends to one, normalized representatives can
+be phased to converge to $E_{00}$. Their products with their transposes
+also converge to $E_{00}$. The eigenvalues at each stage are all scaled
+by the same scalar relative to the original spectrum. Continuity as a
+multiset forces exactly one nonzero eigenvalue of multiplicity one.
+For exact success, rank loss at any site precludes a Bell pair there,
+and invertible operations preserve rank at $AC|BD$. The converse follows
+by filtering the two entangled factors independently.
+\end{proof}
+
+With just one chain per nonzero root, \eqref{eq:half} reduces to
+$\Tr XX^\pt=\Psi^\pt J^{\otimes4}\Psi\ne0$, the bilinear form in the
+four-qubit spin flip~\cite{wc}. In general that test alone fails.
+For example, take $X=(I_3+N)\oplus0$, $v=(1,i,0)^\pt$,
+$e=(0,0,1)^\pt$. Rank three excludes both product cuts, whose possible
+ranks are $1,2,4$. The nonzero spectrum of $L$ before normalization
+consists of three copies of one in all three cases.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ $N$ & $0$ & $vv^\pt$ & $ve^\pt+ev^\pt$\\
+\midrule
+ Longest chain & 1 & 2 & 3\\
+ Optimal squared fidelity & $1/2$ & $7/12$ & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $v^\pt v=v^\pt e=0$, and the last $N$ squares to $vv^\pt$.
+The phase with $\mu=1$ suffices by scaling $h$ with $\mu$.
+With $k>1$, maximize $[1+(k-1)t]^2/[3+2k(k-1)t^2]$ for $t=1-h$,
+whose stationary point is $3/(2k)$. The three orbits have a common
+point in their closures by the chain contraction, so every polynomial
+invariant of the special linear action agrees on these unnormalized
+representatives. In the contraction the conjugating scalings have
+determinant one.
+
+\subsection{Finite prescription}
+Write $p_j=(\real d_j,-\im d_j)$ and $\mu_j=\abs{p_j\cdot w}$.
+Homogenize by replacing $B$ by $B\norm w^2$ and allowing nonzero $w$
+of any length. The quotient is invariant under common positive scaling
+of $w,h$ and under sign reversal of $w$. Set $a=1$. No direction with
+$a=0$ is needed for $B>0$. Project $w$ to the real span of the $p_j$,
+which preserves the constraints and can only reduce the denominator.
+For each nonempty active set $I$ choose signs $\sigma_j$ there and set
+$K=\sum_{j\in I} k_j$. Impose
+\begin{align*}
+ h&\ge0,\quad \sigma_j p_j\cdot w\ge h\ (j\in I),\quad
+             \abs{p_j\cdot w}\le h\ (j\notin I),\\
+ 1&=\sum_{j\in I}k_j\sigma_j p_j\cdot w-(K-1)h .
+\end{align*}
+Ties are allowed either way. Each region is compact since $h$ and
+the absolute projections are bounded by one. Minimize
+\[
+ 2+B\norm w^2-2\sum_{j\in I}k_j(p_j\cdot w)^2+2(K-1)h^2 .
+\]
+There are at most $3^4-1=80$ regions of dimension at most two.
+Enumerate up to two independent tight inequalities in addition to the
+equality. Retain feasible unique stationary points on each affine
+space, including vertices. A nonunique stationary minimum in the
+relative interior of a face lies on a line of constant stationary
+values meeting its boundary. Descending in dimension covers this case.
+Take the reciprocal of the least value and compare with $1/2$.
+
+This works with exact real algebraic arithmetic. The accompanying
+\texttt{bell\_filter.py} implements the rational-coordinate case.
+It accepts certified square roots, multiplicities, chain lengths and
+a product-cut flag. It does not infer exact Jordan data from noisy
+samples. The checks in \texttt{verify\_filter.py} include an independent
+numerical evaluation.

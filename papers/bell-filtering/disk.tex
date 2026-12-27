@@ -1,0 +1,301 @@
+\section{An equivalent planar problem}\label{sec:disk}
+
+The remaining local optimization in Theorem~\ref{thm:best} has an exact
+form with only four moving points, extending a three-point problem in
+\cite{three}. Start four points at zero in the closed planar unit disk.
+At each turn one point can be moved randomly with conditional mean
+equal to its present location. The record is public. Write $M_4(r)$ for
+the supremum of the probability that all four agree on the circle of
+radius $r$ at a finite stopping time. The order is unrestricted.
+\begin{prop}\label{prop:disk}
+For $c_0<c<1$ the exact local supremum satisfies
+\[
+ p_{\rm loc}=K M_4(r).
+\]
+At fixed $c$ the same value is the largest limiting success probability
+along LOCC protocols whose conditional fidelities tend to $F_*(X_c)$.
+If the points are restricted to a fixed diameter, the value of the
+game is $L(r)$, with the five-step construction of Section~\ref{sec:best}
+optimal even with unbounded rounds on that diameter.
+\end{prop}
+\begin{proof}
+Every planar process is implementable as local effects by the split
+construction in Section~\ref{sec:best}. For continuous outcomes integrate
+the child effects against their conditional probability law. On a hit the four effects
+satisfy~\eqref{eq:surface} at $y=0$, so the physical probability is $K$
+times the reference probability. Conversely project any local process
+onto the plane, retaining the full public record. Its coordinates
+remain martingales. On an optimal success the four projected points
+agree at $\rho n$ where $\rho=r\sqrt{1-y^2}$. Independently send them
+to $\pm rn$ with probability $(1+\rho/r)/2$ of the plus sign.
+This preserves the means, and the probability of four plus signs is at
+least $(\rho/r)^4=(1-y^2)^2$. Thus the planar process achieves at
+least the original physical success probability divided by $K$.
+The projection argument concerns attainable probabilities and can add
+turns to the protocol.
+
+For stability retain only the shrinking success neighborhoods of
+Section~\ref{sec:best}. On them every projected point is within
+$\delta=o(1)$ of a common $\rho n$ with $\rho\le r$ from a nearby
+effect quadruple in~\eqref{eq:surface}, allowing its endpoints. Such
+choices can be made measurably by using a finite net on the compact
+parameter space at each accuracy. Send each point $x$ to $\rho n$
+with probability $1-\lambda$, where $\lambda=\delta/(1-r)$, and
+otherwise to $\rho n+(x-\rho n)/\lambda$. The latter point lies in
+the unit disk and the mean is $x$. At zero error omit this step.
+Four such successes cost only $o(1)$ probability. The previous split
+then gives at least $w/K-o(1)$ by continuity, uniformly over the
+retained leaves. Integration shows that the limiting physical
+probability is at most $K M_4(r)$. The converse follows by the
+exact protocols. The same bound applies to the closure of finite
+protocols. For limits of instruments with convergent unnormalized
+success outputs of nonzero trace, the conditional fidelity converges
+by continuity.
+
+On a diameter assign values $1,q,q^2$ at the vertices of $[-r,r]^4$
+according to whether the smaller sign count is zero, one or two,
+where $q=(1-r)/(1+r)$. Interpolate affinely in each coordinate.
+Extend beyond $[-r,r]$ in any coordinate $x$ by clipping to the nearer
+endpoint and multiplying by $(1-\abs x)/(1-r)$. This nonnegative
+function is separately concave on the full cube. Indeed in any one
+coordinate the values at the two inner endpoints are within factors
+$q$ and $1/q$ of each other, first for every fixed vertex of the
+remaining cube and then by nonnegative interpolation and extension.
+These are exactly the two slope conditions at the clipping points.
+The value is one at both hits, so conditional expectation bounds
+success by its initial value $(1+4q+3q^2)/8=L(r)$. The sign protocol
+attains it.
+\end{proof}
+\subsection{A continuum of exactly solvable radii}
+
+\begin{theorem}\label{thm:half}
+For $1/2\le r\le11/20$ in the planar disk,
+\begin{equation}\label{eq:diskans}
+ M_4(r)=\frac{1-r/2}{(1+r)^2},\qquad p_{\rm loc}=K\,\frac{1-r/2}{(1+r)^2}.
+\end{equation}
+More generally the diameter strategy is optimal for initial points
+$s_i n$ on any common diameter with $\abs{s_i}\le r$ even when future
+moves can use the whole disk. In terms of $c$ this gives
+\[
+ \frac12\le c\le\frac{(11/20)^2-1+\sqrt{3+(11/20)^4}}{2}.
+\]
+Throughout this interval five local visits suffice and four do not.
+At $c=1/2$ the optimal squared fidelity $7/10$ is reached with maximal
+probability $35/144$ by LOCC and $35/99$ by separable instruments.
+\end{theorem}
+
+We give an exact, computer-assisted proof. Write $T=1/r$, so
+$20/11\le T\le2$. Rescale the moving points by $T$. They now lie in
+the disk of radius $T$, with target agreement on the unit circle.
+For a unit direction $n$ define
+\[
+ \ell_n(X)=(T-n\cdot X)/(T-1).
+\]
+This affine function is nonnegative on the entire disk and equals
+one at $n$. The proof uses a symmetric real polynomial $F_T$ in the
+four rescaled points. Its construction and an integer and rational
+certificate are given below.
+
+\begin{lemma}\label{lem:angles}
+The polynomial $F_T$ has the following four properties.
+\begin{enumerate}[label=(\roman*)]
+\item On a common diameter, with rescaled coordinates $x_i$,
+\[
+ F_T=\frac{2T-1+\sum_{i<j} x_i x_j+[(2-T)/T]\prod_i x_i}
+              {2(T+1)^2/T} .
+\]
+\item It is concave in any one point whenever the other three have
+norm at most one.
+\item It is nonnegative on the unit disk in all four variables and
+also when three points are on the unit circle and the fourth
+has norm at most $T$.
+\item For all unit $n_1,n_2,n_3,u$,
+$F_T(n_1,n_2,n_3,u)\prod_{j=1}^3\ell_{n_j}(u)\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:half} from the lemma]
+For any subset $I$ of at most three sites, and any unit directions
+$n_i$ for $i\in I$, put
+\[
+ B_I(X)=F_T(X')\prod_{i\in I}\ell_{n_i}(X_i),\qquad
+ X'_i=\begin{cases}n_i&i\in I,\\ X_i&i\notin I.\end{cases}
+\]
+This bounds every future success probability whenever the sites
+outside $I$ have norm at most one. For $\abs I=3$ the bound works
+on the entire disk at all sites, by (ii)--(iv) and conditional Jensen.
+
+Descend in $\abs I$, and for each size induct on the remaining number
+of turns. On a hit fill the directions up to three with the common
+unit point, so the added factors are one. The bound is nonnegative
+on failures. A move at a site of $I$ is covered by affinity.
+For a move at $j\notin I$ hold the other points fixed. Regard $B_I$
+as a concave function $f$ of $X_j$ in the unit disk. Put
+\[
+ g(X_j)=\inf_{\norm n=1} B_{I\cup\{j\}}(X)
+       \quad\text{with }n_j=n .
+\]
+This is continuous and concave on the radius-$T$ disk by compactness
+and affinity. It bounds continuation by the larger-subset result.
+On $\norm{X_j}=1$ we have $g\le f$ by taking $n=X_j$.
+Use $\min(f,g)$ inside the unit disk and $g$ outside. This is concave.
+On each line segment the inner piece is concave and equals $g$ at
+the transitions. Its one-sided slopes at entrance can only be smaller,
+and at exit only larger, than those of $g$ on the inner side, since it
+lies below $g$ there. Thus the slopes do not increase across either join.
+By the remaining-turn induction this function bounds every child.
+Jensen bounds their mean by $f$ at the parent. This includes jumps
+across the circle and continuous outcome laws. Truncation gives the
+same bound for successes at arbitrary finite stopping times.
+
+Take $I=\varnothing$. At the inner vertices of any common diameter,
+part (i) gives $1,q,q^2$ according to the smaller sign count.
+Interpolation is exact by separate affinity on that diameter. The
+local strategy attains it by initially choosing a plus sign with
+probability $(1+s_i/r)/2$ at site $i$. At zero this is~\eqref{eq:diskans}.
+Solving for $c$ yields $c=(r^2-1+\sqrt{3+r^4})/2$, increasing in $r$.
+At $c=1/2$ we have $z=7/6$, $r=1/2$, $K=35/48$ and $H=33/16$.
+Apply Theorems~\ref{thm:best} and~\ref{thm:short} and
+Proposition~\ref{prop:disk}.
+\end{proof}
+
+\subsection{Constructing the polynomial}
+
+At $T=2$ a simple expression explains the construction. For real
+two-vectors $X_i$ let $s=\sum_i X_i$. Then
+\begin{equation}\label{eq:detdisk}
+ F_2(X)=\det\left(6I-\sum_i X_i X_i^\pt+ss^\pt\right)/108 .
+\end{equation}
+Changing one point by $h$ adds $hv^\pt+vh^\pt$ to the matrix,
+where $v$ sums the other three points. The quadratic coefficient in
+the determinant is $-\det[h,v]^2\le0$. The matrix is positive
+semidefinite if three points have norm at most one and the fourth
+has norm at most two. Indeed on a real unit $e$ the quadratic form is
+$6+2\sum_{i<j}t_i t_j$ with $t_i=e\cdot X_i$. Its minimum over three
+intervals $[-1,1]$ and one $[-2,2]$ occurs at endpoints by separate
+affinity, and there it is $-1+(\sum_i t_i)^2\ge0$ since the sum is odd.
+For other radii the following polynomial retains the more limited
+positivity required by the lemma.
+
+Identify the plane with $\C$. For an input $z$, use the alphabet
+$o=1$, $a=z$, $A=\ol z$, $b=z^2$, $B=\ol z^2$, $q=\abs z^2$.
+A word of length four denotes the sum over \emph{distinct} words
+obtained by permutations and simultaneous conjugation, each evaluated
+with one letter per site. This sum is real and invariant under a
+common rotation and reflection for every word below. Use parameters
+\begin{align*}
+ d&=2-T,\qquad h=T-1,\qquad m=19/110+d/20,\qquad Q=3d/484,\\
+ A_0&=1-(3T+1)dm-2Q,\quad B_0=Th+hdm,\\
+ C_0&=d((T+3)m-1)/2+2Q,\qquad E_0=dhm.
+\end{align*}
+Let $P_T$ be the linear combination in the table. The required
+normalization is $F_T=P_T/N_T$ with $N_T=24T(T-1)(T+1)^2$.
+\begin{center}
+\begin{tabular}{lrlrlr}
+\toprule
+Word & Weight & Word & Weight & Word & Weight\\
+\midrule
+$oooo$ & $12T^2h(2T-1)$ & $ooAa$ & $6T^2h$ & $ooBb$ & $A_0$\\
+$ooqq$ & $-2A_0$ & $oAAb$ & $B_0$ & $oAaq$ & $-B_0$\\
+$oBqb$ & $C_0$ & $oqqq$ & $-6C_0$ & $AAaa$ & $2dTh$\\
+$AAqb$ & $-E_0$ & $ABab$ & $E_0$ & $BBbb$ & $-2Q$\\
+$qqqq$ & $12Q$ & & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $T=2$ expansion gives~\eqref{eq:detdisk}. For example, writing
+$X_i=(x_i,y_i)$, the determinant uses the products of
+$6+2\sum_{i<j}x_ix_j$ and $6+2\sum_{i<j}y_i y_j$, minus the square of
+$\sum_{i\ne j}x_i y_j$.
+
+\subsection{Proof and reproducible certificate for Lemma~\ref{lem:angles}}
+
+\begin{proof}
+The file \texttt{verify\_interval.py} accompanies the proof. It contains
+the integer Gram data and verifies the following finite identities and
+coefficient comparisons using standard Python rational arithmetic.
+Run it with assertions enabled. No optimization software is required.
+
+\paragraph{Diameter.}
+Set all inputs real and collect by exponent. The constant coefficient
+of $P_T$ is $12T^2h(2T-1)$, the six pair coefficients are $12T^2h$
+each, the full product has coefficient $12Th(2-T)$ and all remaining
+coefficients vanish. The program checks this at $T=0,1,2,3,4$, which
+suffices for polynomials of degree at most four before normalization.
+Division gives (i).
+
+\paragraph{Separate concavity.}
+The degree is at most two at each site. By rotation and permutation it
+suffices to test the coefficient of $x^2$ at a real first input $x$.
+Let $H$ be minus one quarter of this coefficient in $P_T$, leaving
+three complex inputs $a_j+i b_j$. We describe a sum of squares on
+three unit disks. In the variable $\eta=11(2-T)/2\in[0,1]$,
+\[
+ H=\sum_{j=0}^3\binom3j\eta^j(1-\eta)^{3-j} H_j,\qquad
+ H_0=(b_1+b_2+b_3)^2 .
+\]
+Indeed the coefficient of $x^2$ has degree at most three in $T$.
+For $j=1,2,3$ the file lists eight real symmetric Gram matrices in
+\texttt{GRAMS} as lower triangles in row order with common denominator
+$1331000000$. For each block with $k$ active sites and monomial
+column $v$ in \texttt{BLOCKS}, form
+\[
+ (v^\pt G v)\prod_{\ell=k+1}^3(1-a_\ell^2-b_\ell^2).
+\]
+A monomial is a tuple of indices in $(a_1,a_2,a_3,b_1,b_2,b_3)$
+starting at zero. Sum the blocks and average over all six site
+permutations to obtain $H_j$. The eight matrix orders are
+$1,1,2,2,3,7,3,6$. Exact symmetric elimination verifies positive
+semidefiniteness, requiring a zero row at a zero pivot. The program
+compares sums of coefficients on each permutation orbit with those
+obtained by expanding the original words at
+$\eta=0,1/3,2/3,1$. These tests prove the polynomial identity, hence
+$H\ge0$ on the three unit disks. This proves (ii).
+
+\paragraph{Two circle tests.}
+By rotation fix $u=(1,0)$ and write
+\[
+ n_j=\frac{(1-p_j^2,2p_j)}{1+p_j^2},\qquad
+ D=\prod_{j=1}^3(1+p_j^2).
+\]
+The two polynomial expressions to check are
+\begin{align*}
+ R&=D^2 P_T(Tu,n_1,n_2,n_3),\\
+ S&=D^2 P_T(u,n_1,n_2,n_3)
+       \prod_{j=1}^3[(T-1)+(T+1)p_j^2]
+       -N_T(T-1)^3D^3 .
+\end{align*}
+They have degrees bounded by $(m,b)=(6,4)$ and $(7,6)$ respectively,
+where $m$ bounds the degree in $T$ and $b$ the degree in each $p_j$.
+In the complex notation $n_j=(1+i p_j)/(1-i p_j)$, so each word
+can be expanded using only binomial coefficients. Evaluate at integer
+$T=0,\ldots,m$, interpolate by Lagrange's formula, substitute
+\[
+ T=\frac{2+(20/11)v}{1+v}
+\]
+and multiply by $(1+v)^m$. We show that each coefficient in $v$ is
+nonnegative for all real $p_j$. Positive common denominators are cleared
+individually for each coefficient.
+
+Write $p_j=\pm t_j$ or $\pm 1/t_j$ with $0<t_j\le1$, multiplying by
+$t_j^b$ in the latter case. By permutation symmetry order the $t_j$
+decreasingly. Simultaneous sign reversal allows the first sign to be
+positive, leaving $2^2\,2^3=32$ cases. Set
+\[
+ (t_1,t_2,t_3)=(x,xy,xyz),\quad
+ (x,y,z)=\left(\frac{X}{1+X},\frac{Y}{1+Y},\frac{Z}{1+Z}\right)
+\]
+and multiply by $(1+X)^{3b}(1+Y)^{2b}(1+Z)^b$.
+All resulting coefficients in $X,Y,Z$ are nonnegative. The respective
+numbers of coefficient arrays and strictly positive entries summed
+over them are $(224,112840)$ and $(256,401856)$. This is the
+\texttt{check\_angles} step in the certificate. Continuity in the
+original circle variables and $T$ includes all omitted endpoints.
+
+Nonnegativity of $S$ proves (iv), hence nonnegativity of $F_T$ on
+four unit circles. This extends to the product of the four unit disks
+by (ii) in succession. Nonnegativity of $R$ gives the remaining
+boundary test for (iii), and (ii) with the three unit points fixed
+extends it to the full radius-$T$ disk for the fourth point. This
+completes the proof.
+\end{proof}

@@ -1,0 +1,89 @@
+\input{header}
+\begin{abstract}
+In a coherent superposition of two Bell matchings, four laboratories
+seek the third matching with an exact success announcement. At an
+intermediate record, suppose we know lower bounds on the squared
+condition numbers of all four links. We determine the sharp upper
+bound on the remaining success weight relative to the record weight
+of the incoherent mixture. The answer is a one-variable optimization
+and remains sharp for a prescribed posterior of the two matching
+alternatives. An upper bound for separable continuations is attained
+by local projections starting at suitable records of local ranks at
+most three. For one known link the sharp transition for the quarter
+bound in this normalization occurs at squared condition number seven.
+A different weight retaining interference already gives a strict
+bound below one quarter for protocols crossing level six. A separate
+obstruction arises when trying to combine individually favorable
+records. We construct a family supporting a complete separable
+instrument with success above one quarter. A separately convex
+function of the cycle products bounds all successes through this
+family strictly below one quarter for local prefixes, even with
+separable continuations. The unrestricted initial problem remains
+open.
+\end{abstract}
+
+\section{A record in the Bell square}
+
+Let $\Phi=(\ket{00}+\ket{11})/\sqrt2$. Each laboratory $A,B,C,D$
+holds a flag and a data qubit. Use one copy of
+\[
+ \Psi=\frac{\ket{0000}_{\rm flags}\Phi_{AB}\Phi_{CD}
+         +\ket{1111}_{\rm flags}\Phi_{AD}\Phi_{CB}}{\sqrt2},
+ \qquad Y=\Phi_{AC}\Phi_{BD}.
+\]
+The goal is to announce production of $Y$ exactly, with local
+corrections and no additional shared entanglement. Local operations
+and classical communication (LOCC) attain probability $1/4$
+\cite{cross}. For example, use at each site the two maps
+$[I,\pm T_i]/\sqrt2$ on the two flag blocks, with
+$T_A=T_C=J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and $T_B=T_D=I$. Each of the eight patterns of positive sign product
+gives amplitudes
+$(\delta_{ab}\delta_{cd}+J_{ad}J_{cb})/\sqrt{128}
+ =\delta_{ac}\delta_{bd}/\sqrt{128}$ and probability $1/32$.
+It remains open whether a general local protocol can do better
+\cite{post}. Separable instruments can attain $1/3$ \cite{cross}.
+
+At a fine record write each cumulative local map as
+$K_i=[i_0,i_1]$, in two blocks of two columns, with all local
+environments retained if needed. Define links in physical scale
+\[
+ M=A_0B_0^\pt,\qquad N=C_0D_0^\pt,\qquad
+ R=A_1D_1^\pt,\qquad S=C_1B_1^\pt.
+\]
+Here $\pt$ denotes transpose without conjugation. Define vectors
+$\alpha_{abcd}=M_{ab}N_{cd}/2$, $\beta_{abcd}=R_{ad}S_{cb}/2$ and
+weights
+\[
+ w(T)=\norm{T}_F^2/2,\quad m=\norm\alpha^2=w(M)w(N),\quad
+ n=\norm\beta^2=w(R)w(S),\quad D_*=(m+n)/2 .
+\]
+The record has physical probability
+$D_*+\real\ip{\alpha}{\beta}$ on $\Psi$, with the inner product
+conjugate linear in its first entry.
+On the equal incoherent mixture it has probability $D_*$ and
+the posterior of the first alternative is $\mu=m/(m+n)$ when
+$D_*>0$. We use $D_*$ as an accounting weight because it is
+nonnegative, linear in each local effect separately and one at
+the root. It adds over children and sums to at most one on any line of
+pairwise incomparable records.
+
+Write $H$ for the total physical weight from the initial source of
+all exact successes below this record, including the cost of reaching
+it. We allow separable continuations (SEP), namely product Kraus
+outcomes whose effects sum to the identity, or to at most the identity
+for a selected subset. Counted outputs can be refined to product maps
+to qubits since the target is pure. For continuous outcomes all
+sums are integrals using densities, and record identities hold almost
+everywhere. Each link must have rank two for $H>0$, as proved below.
+For such a link with singular values $\sigma_1\ge\sigma_2>0$ put
+\[
+ t(T)=(\sigma_1/\sigma_2)^2 .
+\]
+All bounds below concern exact successful outcomes, including those
+announced at arbitrary finite times. Our normalization is the one in
+the exact-leaf calculation of \cite[Section 2.1]{neighbor}.
+
+\input{link-tests}
+\input{stops}
+\input{interference}

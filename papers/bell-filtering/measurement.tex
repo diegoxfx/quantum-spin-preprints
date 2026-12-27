@@ -1,0 +1,94 @@
+\section{Optimal unitary correction and a measurable diagnostic}
+
+\begin{prop}\label{prop:unitary}
+At production setting $z=1$ let $x=\real T$ and
+$\gamma=\sqrt{(1+\real d)/2}$. The best squared fidelity after local
+unitary corrections, conditional on parity $s$, is
+\begin{equation}\label{eq:unitary}
+ F_s^{\rm U}=\frac{1+\gamma}{4+sx}.
+\end{equation}
+For two independent calibration trials at the same setting $z$,
+the probability of opposite parities and a local singlet on the two
+data qubits at each site, counted before conditioning on parity, is
+\begin{equation}\label{eq:singlet}
+ p(z)=\frac{\abs{1-z^2d}^2}{128}.
+\end{equation}
+\end{prop}
+\begin{proof}
+The corrected targets have entries $U_{ac}V_{bd}/2$ for arbitrary
+unitaries $U,V$. The unnormalized overlap times two is
+$\Tr U^\dagger(\ol V+sW V^\dagger)$. Maximizing in $U$ gives the
+trace norm, invariant under right multiplication by $V$.
+The matrices $\ol V V$ range over $\mathrm{SU}_2$. Indeed real
+rotations squared meet every conjugacy class, and $V\mapsto L^\pt V L$
+induces unitary conjugation. Writing $sW=\ee^{i\theta}S$ with
+$S\in\mathrm{SU}_2$, the maximum is
+\[
+ \max_\varphi \left(2\abs{\cos((\theta+\varphi)/2)}
+                   +2\abs{\cos((\theta-\varphi)/2)}\right)
+ =4\max(\abs{\cos(\theta/2)},\abs{\sin(\theta/2)}).
+\]
+Use $\abs{u+v}+\abs{u-v}=2\max(\abs u,\abs v)$ for real $u,v$.
+Square, divide by $4n_s(1)$ and use $\abs{\cos\theta}=\gamma$.
+
+For the singlets, symmetry of $J^{\otimes4}$ cancels both cross terms
+in $P_+(z)^\pt J^{\otimes4}P_-(z)$. Each matching contracted with
+itself gives four times the product of its link determinants, so the
+result is $4(1-z^2d)$. Four normalized singlets divide this amplitude
+by four. Each ordered pair of patterns contributes the same squared
+modulus divided by $128^2$ and there are $2\cdot8^2$ eligible pairs.
+This proves~\eqref{eq:singlet}. A local frame repeated on the two
+copies contributes only a phase by $L^\pt JL=(\det L)J$.
+\end{proof}
+
+In particular $Z$ and $iZ$ yield $1/4$ and $1/2$, respectively, for
+either parity despite the identical sign records. With $z=i$ the event
+probability is $\gamma^2/32$. Settings $1$ and $\ee^{i\pi/4}$ give
+$(1-\gamma^2)/32$ and $(1+\im d)/64$. This use of the spin flip and
+local replica tests \cite{wc,am} consumes calibration trials. Production
+still uses one copy per attempt. These tests estimate the optimal
+values. Learning which local frames implement the corrections may
+require further information.
+
+\begin{prop}
+Assume independent trials with stable hidden matrices, access to signs
+and output qubits, and classical choice of the phase. To estimate both
+values in~\eqref{eq:unitary} to absolute error $\eps$ with failure
+probability at most $\delta$, it suffices to use $3N$ trials, where
+\[
+ N=\left\lceil32\eps^{-2}\ln(4/\delta)\right\rceil .
+\]
+The order $\eps^{-2}\ln(1/\delta)$ is necessary uniformly for small
+$\eps,\delta$, even with collective measurements of the outputs.
+\end{prop}
+\begin{proof}
+Use $N$ signs of parity at setting one to estimate $x$ by four times
+their mean, and $N$ pairs at setting $i$ to estimate $\gamma$ by
+$\sqrt{32\widehat p(i)}$. Clip to $[-2,2]$ and $[0,1]$ respectively.
+Hoeffding bounds the first error tail at $\eps$ by
+$2\exp(-N\eps^2/32)$. For a Bernoulli frequency $q$ of mean $p$,
+Chernoff gives $\Pr(\abs{\sqrt q-\sqrt p}\ge u)\le2\exp(-Nu^2)$
+since the binary relative entropy satisfies, by Jensen,
+\[
+ D(q\Vert p)\ge-2\ln(\sqrt{pq}+\sqrt{(1-p)(1-q)})
+             \ge(\sqrt q-\sqrt p)^2 .
+\]
+Take $u=\eps/\sqrt{32}$. Both partial derivatives of
+\eqref{eq:unitary} have magnitude at most $1/2$ on the clipped rectangle.
+A union bound suffices.
+
+For necessity use $T_A=\ee^{i\theta}Z$ and identity at the other sites.
+All signs are uniform. The two matching tensors are orthogonal with
+equal norms, so each trial can be simulated by sampling signs and
+applying a known setting-dependent isometry to
+$(\ket0+\ee^{i\theta}\ket1)/\sqrt2$. This includes adaptive classical
+phases. Compare $\theta=0$ with $\theta=\arcsin(12\eps)$ for
+$0<\eps\le1/24$. The fidelities differ by $3\eps$. An estimator gives a
+binary test. Two equally likely pure states of squared overlap $r$ have
+optimal average error $(1-\sqrt{1-r})/2\ge r/4$, by diagonalizing the
+difference of the projectors. For $n$ trials this implies
+\[
+ n\ge\frac{\ln(1/(4\delta))}{-2\ln\cos(\theta/2)}.
+\]
+The denominator is $36\eps^2+O(\eps^4)$, as required.
+\end{proof}

@@ -1,0 +1,96 @@
+\section{Which four-qubit states can approximate two Bell pairs?}
+
+Write $\Phi=(\ket{00}+\ket{11})/\sqrt2$ and fix $Y=\Phi_{AC}\Phi_{BD}$.
+For a known nonzero pure state $\Psi$ at $A,B,C,D$, each a qubit, let
+$F_*(\Psi)$ be the supremum of $\bra{Y}\rho_{\rm succ}\ket{Y}$
+over single-copy local operations and classical communication (LOCC),
+with normalized output conditional on a success of positive probability.
+The size of that probability is unrestricted. We use the inner product
+conjugate linear in its first argument, transpose $\pt$, adjoint $\dagger$
+and Frobenius norm $\norm{\cdot}_F$.
+
+The answer uses the matrix model of four qubits
+\cite{vdm,cd}. Set $M_{ac,bd}=\Psi_{abcd}$, let
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+and use the Pauli matrices $Z,\sigma_x$. List a matrix in row order in
+$\operatorname{vec}$. Define
+\[
+ Q=2^{-1/2}\big[\operatorname{vec}I,\operatorname{vec}(iZ),
+       \operatorname{vec}(i\sigma_x),\operatorname{vec}J\big],
+ \qquad X=Q^\dagger M\ol Q,\qquad L=XX^\pt .
+\]
+For each distinct nonzero eigenvalue $\lambda_j$ of $L$, let $m_j$ be its
+algebraic multiplicity and $k_j$ the length of its longest Jordan chain.
+Choose either square root $d_j$ of $\lambda_j$, and set $B=\sum_j m_j\abs{\lambda_j}$.
+We write $u_+=\max(u,0)$.
+
+\begin{theorem}\label{thm:main}
+The LOCC value is unchanged by allowing arbitrary separable instruments.
+For a product across $AB|CD$ or $AD|CB$ it is $1/4$.
+For all other inputs it is $1/2$ if $B=0$. Otherwise it equals
+\begin{equation}\label{eq:F}
+ \max\left\{\frac12,\ \max_{\phi,h}
+ \frac{a^2}{B+2\big(a^2-h^2-\sum_j k_j(\mu_j^2-h^2)_+\big)}\right\},
+\end{equation}
+where
+\[
+ \mu_j=\abs{\real(\ee^{i\phi}d_j)},\quad
+ 0\le\phi\le\pi,\quad 0\le h\le\max_j\mu_j,\qquad
+ a=h+\sum_j k_j(\mu_j-h)_+ .
+\]
+\end{theorem}
+
+The denominator is at least $B$. Indeed, listing
+$\delta_i=(\mu_j-h)_+$ with $k_j$ repetitions, the quantity in
+parentheses equals $(\sum_i\delta_i)^2-\sum_i\delta_i^2$.
+Thus the inner maximum is attained on a compact domain.
+The corresponding physical filters may exist only as a sequence
+with success probabilities tending to zero.
+Section~\ref{sec:finite} gives a finite calculation and an exact test for
+$F_*>1/2$. Sections~\ref{sec:cycle}--\ref{sec:cost} apply the result
+to a cycle of laboratories. In that setting a single locally read flag
+leaves one pure qubit per site. Optimizing the readout itself is a
+different problem.
+
+\subsection{Reduction to a matrix orbit}
+
+Refining discarded local systems in product bases reduces a separable
+success to a mixture of pure outputs of product matrices. Their average
+fidelity cannot exceed the best component. Conversely, scale each of
+four local matrices to a contraction, complete it by a failure outcome
+and communicate the outcomes. This realizes every nonzero product
+output up to normalization. Invertible matrices suffice by continuity at
+any nonzero output. The same upper bounds hold for limits of such
+instruments at positive success probability.
+
+On either exceptional cut the largest squared Schmidt coefficient of
+$Y$ is $1/4$. Preparing $\ket{0000}$ attains this bound. Otherwise a
+product projection at $A,C$ can leave a rank-two matrix at $B,D$, or
+vice versa. Convert that matrix to a Bell pair and prepare $\ket{00}$
+at the other sites to reach $1/2$.
+
+To justify the dichotomy, if all the $B,D$ matrices are singular, their
+entries, as polynomials in the two projecting bras, form a rank-one
+polynomial matrix of bidegree $(1,1)$. Divide a nonzero column by its
+greatest common divisor. Every other column is a polynomial multiple of
+this primitive vector, by unique factorization. The two vector factors
+are bihomogeneous, since extreme degrees in each group add under
+multiplication. Splitting the two degrees between the factors gives one
+of the exceptional cuts. Otherwise $B$ or $D$ factors off. Applying the
+same argument in the reverse direction, if all projections there are
+singular too, one of $A,C$ also factors off or an exceptional cut
+already occurs. Two such fixed factors force an exceptional cut.
+
+The unitary $Q$ satisfies $Q^\pt(J\otimes J)Q=I$. Thus, up to a scalar,
+invertible local matrices act by $X\mapsto OXP^\pt$ with
+$O,P\in\mathrm{SO}_4(\C)$. Every such pair occurs. Indeed the map on each
+side from $\mathrm{SL}_2(\C)^2$ has injective differential by partial
+traces, hence open image by dimension six. The target is connected.
+In the polar decomposition of a complex special orthogonal matrix,
+the positive factor has logarithm $i$ times a real skew matrix, and
+the unitary factor is real special orthogonal. Both connect to the
+identity. We may also allow the full orthogonal groups, since a final
+reflection in a coordinate other than the first on either side corrects
+its determinant without changing the objective. In these coordinates
+$Y$ becomes $E_{00}$ and the objective at $V$ is
+$\abs{V_{00}}^2/\norm V_F^2$.

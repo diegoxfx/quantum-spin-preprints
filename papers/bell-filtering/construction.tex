@@ -1,0 +1,93 @@
+\section{Realizing the bound in the orbit closure}
+
+We use the standard symmetric bilinear form over $\C$ throughout this
+section. We give the reductions explicitly to account for all singular
+cases and repeated roots. For general canonical forms see~\cite{cd}.
+
+\subsection{Choosing and splitting chains}
+Generalized eigenspaces of a symmetric matrix for distinct eigenvalues
+are orthogonal, by moving a polynomial spectral projection across the
+form. Each is therefore nondegenerate and admits an orthonormal basis
+for this form. On the spaces for $\lambda_j\ne0$, $X$ is an isomorphism
+from the right generalized eigenspace of $X^\pt X$ to the left one of
+$XX^\pt$. Take the polynomial square root $S$ of the latter restriction,
+using the truncated Taylor series at $\lambda_j$ with either sign.
+It is symmetric and has the same chain lengths, since the linear
+Taylor coefficient is nonzero. Now $S^{-1}X$ on this block is orthogonal.
+An independent change of right basis reduces $X$ there to $S$.
+
+Two similar symmetric matrices are orthogonally similar. If $RS=TR$,
+then $R^\pt R$ commutes with $S$. Replace $R$ by
+$R(R^\pt R)^{-1/2}$, using a polynomial square root obtained by
+interpolation on all generalized eigenspaces. This proves the assertion.
+
+For a symmetric nilpotent part $N$ of index $\ell$, choose $v$ with
+$v^\pt N^{\ell-1}v\ne0$ by polarization. The chain starting at $v$
+is nondegenerate since the Gram entries are constant and nonzero on
+the antidiagonal and zero beyond it. Its orthogonal complement splits
+off. We can arrange the Gram matrix to be exactly the reversing matrix
+by replacing $v$ with $P(N)v$. First choose $P(0)$ to normalize the
+antidiagonal. Then kill the moments of order $j=\ell-2,\ldots,0$ in
+turn. The coefficient of degree $\ell-1-j$ in $P$ enters linearly
+with multiplier $2P(0)v^\pt N^{\ell-1}v\ne0$ and preserves earlier
+conditions. In the resulting chain basis the factors
+$s^{2j-\ell+1}$ for $j=0,\ldots,\ell-1$ preserve the form and conjugate
+$N$ to $s^2N$. Letting $s\to0$ splits this chain into scalars. This
+can be done independently for any unwanted chains.
+
+The zero generalized block can be sent to zero in the closure.
+Minimize its Frobenius norm in the closure of the two-sided orthogonal
+orbit, using a convergent subsequence of a bounded minimizing sequence.
+At a minimum $R$ the Hermitian matrices $RR^\dagger,R^\dagger R$ are
+real, by differentiating on each side along $i$ times real skew
+matrices. Diagonalize them by real orthogonals. The identity
+$(RR^\dagger)R=R(R^\dagger R)$ shows that each positive singular
+value block is a multiple of a unitary. Hence $RR^\pt$ has an invertible
+summand if $R\ne0$, contradicting nilpotence, which persists in the
+closure.
+
+\subsection{A symmetric matrix with prescribed real part}
+
+Fix $\phi,h$ and call a root active if $\mu_j>h$. Retain one chain
+of length $k_j$ per active root, oriented so that
+$\zeta_j=\pm\ee^{i\phi}d_j$ has real part $\mu_j$. Split all other
+chains as above. If no root is active, put a scalar of largest
+$\mu_j$ in entry $00$. This suffices. Otherwise put
+$n=\sum_{\rm active}k_j$. We need a symmetric $n$ by $n$ block $G$
+with the retained chains and $\real G=hI+vv^\pt$ for a real vector $v$.
+This is a special rank-one inverse spectral problem, related
+to~\cite{at}. Here is an elementary realization.
+
+Form the monic polynomials and rational function
+\[
+ p(z)=\prod_{\rm active}(z-\zeta_j+h)^{k_j},\quad
+ p^\sharp(z)=(-1)^n\ol{p(-\ol z)},\quad q=(p+p^\sharp)/2,\quad f=p/p^\sharp.
+\]
+On the imaginary axis $\abs{f(iy)}=1$ and the derivative of its
+continuous argument with respect to $y$ is
+\[
+ -\sum_{\rm active}\frac{2k_j(\mu_j-h)}{\abs{iy-\zeta_j+h}^2}.
+\]
+The total change is $-2\pi n$ with both endpoint limits of $f$ equal
+to one. Hence $q$ has $n$ simple zeros $iy_l$ on that axis. At each,
+$f(iy_l)=-1$ and $f'(iy_l)>0$. By the residues and the limit at infinity,
+\[
+ 1-\frac pq=\frac{1-f}{1+f}=\sum_l\frac{v_l^2}{z-iy_l},
+ \qquad v_l=\sqrt{2/f'(iy_l)} .
+\]
+The rank-one determinant identity gives
+\[
+ G=hI+i\diag(y_l)+vv^\pt,\qquad
+ \det(zI-(G-hI))=p(z).
+\]
+Each eigenvalue has geometric multiplicity one, since its real part
+exceeds $h$ and the diagonal matrix has been changed by rank one.
+The trace gives $\norm v^2=\sum_{\rm active} k_j(\mu_j-h)$.
+Thus $G$ is orthogonally similar to the retained block.
+A real rotation aligning $v$ with the first coordinate gives
+$\real G_{00}=a$ and $\norm{\real G}_F^2=a^2+(n-1)h^2$.
+The remaining scalar entries contribute their squared real parts.
+Equation~\eqref{eq:norm} now gives exactly the denominator of
+\eqref{eq:F}, with numerator at least $a^2$. Since $B>0$, this point
+of the closure has nonzero norm. Correcting any determinant signs as
+in Section~1 and taking limits proves Theorem~\ref{thm:main}.

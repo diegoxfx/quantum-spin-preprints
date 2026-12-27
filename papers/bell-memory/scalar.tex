@@ -1,0 +1,91 @@
+\section{Proof of the longitudinal inequality}\label{sec:scalar}
+
+\subsection{The two-group estimate}
+
+First we show $Q_0(A,D)\le\norm A^2+\norm D^2$.
+By the same duality this is equivalent to~\eqref{eq:four} in the
+longitudinal sector with $F=0$, $D=B$, and cost $\norm A^2+\norm D^2$.
+In the first group (indices $1,2$) define
+\begin{align*}
+ \alpha&=\sum\abs{A_i}^2,&\beta&=\sum\abs{D_i}^2,&
+ h&=\sum s_i\abs{A_i}^2,& k&=\sum s_i\abs{D_i}^2,\\
+ X&=\sum A_i\ol{D_i},& U&=\sum s_i A_i\ol{D_i},&
+ P&=\alpha+\beta,& R^2&=P^2-4\abs{A_1A_2}^2 .
+\end{align*}
+Thus $R^2=\beta^2+2\alpha\beta+h^2$. Use primes in the second group.
+Let $H$ sum the squared moduli of the four between-group products.
+Expanding the expressions above gives
+\[
+ 2H-PP'=-\alpha\alpha'-\beta\beta'/2+
+          2\real(X\ol{X'})+\sqrt2\real(U k'+U' k).
+\]
+It suffices to bound the right side by $RR'$.
+Indeed $2RR'\le R^2+R'^2$ and the two within-group terms are
+$\abs{A_1A_2}^2$ and its primed counterpart. Now
+\begin{align*}
+ \abs X^2+\abs U^2&=\alpha\beta+hk,\\
+ R^2-2\abs X^2&=2\abs U^2+\beta^2+h^2-2hk
+    \ge2\abs U^2+(\beta-\alpha)_+^2 ,
+\end{align*}
+using $\abs k\le\beta$ and $\abs h\le\alpha$. Put
+$a=\alpha/\beta$, $b=\alpha'/\beta'$, $x=\sqrt2\abs U/\beta$ and
+$y=\sqrt2\abs{U'}/\beta'$, treating zero denominators by continuity.
+Cauchy--Schwarz gives $x\le\sqrt{2a}$ and $y\le\sqrt{2b}$. Applying it
+also to $(\sqrt2\abs X,\sqrt{R^2-2\abs X^2})$ and the primed vector
+reduces the claim to~\eqref{eq:rectangle} below.
+\begin{equation}\label{eq:rectangle}
+ \sqrt{x^2+(1-a)_+^2}\sqrt{y^2+(1-b)_+^2}+ab+\tfrac12\ge x+y .
+\end{equation}
+
+Minimize the difference on $[0,\sqrt{2a}]\times[0,\sqrt{2b}]$.
+At an interior critical point multiplying the two stationarity
+conditions gives $xy=1$. The Hessian determinant has the sign of
+$(1-a)_+^2(1-b)_+^2-x^2y^2$, strictly negative there. By symmetry it
+suffices to examine $x=0$ and $x=\sqrt{2a}$. At zero, use
+$\sqrt{y^2+(1-b)_+^2}\ge y$. If $a\le1$ it remains to check
+$1/2+a(b-y)\ge0$ by $y\le\sqrt{2b}\le b+1/2$, and for $a\ge1$
+one has $ab+1/2\ge y$.
+
+At $x=\sqrt{2a}$ let $N=\sqrt{2a+(1-a)_+^2}\ge1$. By Cauchy--Schwarz
+\[
+ N\sqrt{y^2+(1-b)_+^2}-y\ge (1-b)_+\sqrt{N^2-1}.
+\]
+If $a\le1$, $\sqrt{N^2-1}=a$, so $a+1/2\ge\sqrt{2a}$ suffices.
+If $a\ge1$, $\sqrt{N^2-1}=\sqrt{2a-1}\le a$, and
+$\sqrt{2a-1}+1/2\ge\sqrt{2a}$. This proves~\eqref{eq:rectangle}
+and the desired bound on $Q_0$.
+
+\subsection{Recovering the second coordinate at its exact cost}
+
+On the real space of complex vectors, with inner product
+$\ip{x}{y}_{\mathbb R}=\real(x^\dagger y)$, let $T$ be the
+self-adjoint operator for the form $\real x^\pt Z y$.
+By~\eqref{eq:Z} its spectrum lies in
+$[-\sqrt{2-w^2},\sqrt{2-w^2}]$. For
+$J_0=\norm A^2+\norm D^2-Q_0(A,D)\ge0$, we also have
+\begin{equation}\label{eq:J}
+ J_0\ge-\ip{D}{(T+w^2I)D}_{\mathbb R}/2 .
+\end{equation}
+Indeed substitute $L=Z-W$ in the quadratic term in $D$.
+Completing the square in $\norm A$ loses at most
+$l^2/[2(1-w)]\le(1+w)/2$ times $\norm D^2$, with $w=1$ handled
+by continuity. The remaining scalar coefficient besides $-T/2$ is
+at least $1-w/2-(1+w)/2=1/2-w\ge-w^2/2$.
+
+Subtract~\eqref{eq:long} from~\eqref{eq:longcost}, substitute $B=D+F$
+and diagonalize $T$ over the real space. In a coordinate of eigenvalue
+$v$ with entries $d,f$ of $D,F$, the extra difference beyond $J_0$ is
+\[
+ 2u d^2+2(1+2u-v)df+2(M-v)f^2,\qquad M=1+u+1/u\ge3 .
+\]
+Its minimum in $f$ is $d^2$ times
+\[
+ \frac{(1+v)(3-v)}{2(M-v)}\ge
+ \frac{v+w^2}{M-v}\ge\frac{v+w^2}{M+w^2}.
+\]
+The first inequality uses $v^2\le2-w^2$ and the second reduces to
+a square. Summing gives at least
+$J_0+\ip{D}{(T+w^2I)D}_{\mathbb R}/(M+w^2)$, nonnegative by combining
+$J_0\ge0$ with~\eqref{eq:J}, with weight $2/(M+w^2)$ on the latter.
+This proves~\eqref{eq:dual}, Lemma~\ref{lem:sharp} and the first
+assertion of Theorem~\ref{thm:memory}.

@@ -1,0 +1,104 @@
+\section{Stability for a common four-site label}\label{sec:label}
+
+\begin{prop}\label{prop:label}
+Write $Y_i=Y\ket{iiii}$ with the last registers at the four sites,
+$T=2\sum_i h_iY_i$ for $\abs{h_i}\le1$ and
+$\eta=1-\abs{\ip{T}{V}}^2/4$ for a unit $V$ in~\eqref{eq:sum}.
+Then $\eta\ge0$ and
+\[
+ \max_i\abs{\ip{Y_i}{V}}^2\ge1-32\eta .
+\]
+For a mixture $\omega$ of such branches there is a probability vector
+$\pi$ such that the squared Uhlmann fidelity satisfies
+\[
+ F\left(\omega,\sum_i\pi_i\proj{Y_i}\right)
+ \ge1-32\left(1-\bra T\omega\ket T/4\right).
+\]
+\end{prop}
+
+For $h_i=g_i/\max_j\abs{g_j}$, $\eta$ is precisely the relative loss
+from the optimum of Corollary~\ref{cor:labels} for data qubits. In
+particular every exactly optimal pure branch has a fixed label of
+maximum weight.
+\begin{proof}
+The two cut norms are at most one, so Theorem~\ref{thm:proj} gives
+$\eta\ge0$. We may replace $h_i$ by phases chosen to maximize the
+overlap, reducing $\eta$. Suppose $\delta=4\eta<1/8$, since otherwise
+the conclusion is automatic. A single product across either cut has
+overlap at most one with $T$, so both terms are present.
+
+Use the projection proof, setting $w_i=\norm{M_{ii}}_F^2$,
+$z_i=\norm{R_{ii}}_F^2$ with both label indices fixed to $i$, and
+$a=1-\sum_iw_i$, $b=1-\sum_i z_i$, $t=\sum_j\sigma_j$.
+The base~\eqref{eq:base} contributes exactly $2-a-b$ by direct contraction.
+An angle with $\sigma_j=1$ is impossible since it would lose at least
+two from the bound four. Write $Z_j=Uv_j-Lu_j$ and let $\Pi$ impose
+three equal labels on $ABD$. In each slice at fixed $A$ index,
+$\Pi Z_j$ as a matrix on $BD$ has rank at most two. Indeed it is the
+difference of two products restricted on both sides to the label of
+$A$. The contraction with $T$ in this slice pairs it with the identity
+on the two data qubits times a phase, and different $A$ indices give
+orthogonal $C$ indices. By trace norm duality
+$\norm{c_j-d_j}^2\le2\norm{\Pi Z_j}^2$. Keeping the losses gives
+\begin{equation}\label{eq:loss}
+ \delta\ge2(1-t)+a+b+\sum_j
+ \frac{\sigma_j\norm{(I-\Pi)Z_j}^2}{1-\sigma_j}.
+\end{equation}
+
+Let $p_{ij},q_{ij}$ be the squared weights on label $i$ of $v_j,u_j$
+at $D,B$ respectively. Put
+$C_0=\sum_j\sigma_j\sum_i[w_i(1-p_{ij})+z_i(1-q_{ij})]$.
+Project $Z_j$ onto the two label events $A=B\ne D$ and $A=D\ne B$.
+There the principal terms $Uv_j$ and $-Lu_j$ respectively have combined
+squared norm equal to the inner sum defining $C_0$. The other terms
+have combined squared norm at most $a+b$. The triangle inequality in
+weighted direct sum and~\eqref{eq:loss} yield
+\[
+ \sqrt{C_0}\le
+ \sqrt{\sum_j\sigma_j\norm{(I-\Pi)Z_j}^2}+\sqrt{t(a+b)},
+ \qquad C_0\le(1+t)\delta\le2\delta .
+\]
+
+We have $t>15/16$ and
+$\max w_i+\max z_i\ge2-a-b-C_0/t>8/5$. The maxima occur at a common
+$\ell$. Otherwise the two distributions of the label at $A$ would
+differ on an event by more than $3/5$. Their total variation distance
+is at most $\sqrt{1-t^2}<3/5$. Indeed $t=\norm{M^\dagger R}_1$ is the
+maximum overlap after a unitary aligns the columns, padding by zeros.
+The label probabilities at $A$ do not change, and the trace distance of
+the aligned pure states is $\sqrt{1-t^2}$. In particular
+$w_\ell,z_\ell>3/5$.
+
+Put $p'_j=1-p_{\ell j}$, $q'_j=1-q_{\ell j}$,
+$L_0=\sum_j\sigma_j(p'_j+q'_j)$ and $B_0=\sum_{i\ne\ell}(w_i+z_i)$.
+Then $L_0\le5C_0/3<5/12$. Using $p_{ij}\le p'_j$, $q_{ij}\le q'_j$
+for $i\ne\ell$ also gives
+\[
+ C_0\ge(3/5)L_0+(t-L_0)B_0\ge(3/10)(2L_0+B_0).
+\]
+Apply the projection argument to $T'=T-2h_\ell Y_\ell$. The base
+contribution is $B_0$. The part of $Z_j$ with both $B,D$ outside
+$\ell$ has squared norm at most $(p'_j+q'_j)\norm{Z_j}^2$. Indeed
+the orthogonal components given by $Q$ and $(I-Q)P$ cover $Z_j$,
+and the restriction on them costs factors at most $\sqrt{p'_j}$
+and $\sqrt{q'_j}$ in norm. Use Cauchy--Schwarz. The same slice argument
+then bounds the increase per plane by $2\sigma_j(p'_j+q'_j)$. Thus
+\[
+ \norm{\operatorname{proj}_{\mathcal W\otimes\mathcal H_C}T'}^2
+ \le B_0+2L_0\le(20/3)\delta .
+\]
+Write $x=\abs{\ip{Y_\ell}{V}}$. Restrict $V$ to the complement of
+label $\ell$ at the free site $C$. This stays in the projection space
+and has norm at most $y=\sqrt{1-x^2}$. Hence
+$\sqrt{1-\eta}\le x+\sqrt{(20/3)\eta}\,y$. Since $\eta<1/32$, we may
+subtract the last term and square to get
+$y^2\le\eta+2\sqrt{(20/3)\eta}\,y$. It follows that
+$y\le(\sqrt{20/3}+\sqrt{23/3})\sqrt\eta\le\sqrt{32\eta}$.
+
+For a mixture, pair each pure branch with its chosen $Y_i$, aligning
+phases. Purify both mixtures with a branch register, giving the second
+mixture weights proportional to the original probabilities times the
+corresponding squared overlaps. The squared overlap of purifications
+is the original mean squared overlap, proving the claim. A vanishing
+mean is trivial. Compactness extends the assertion to limits.
+\end{proof}

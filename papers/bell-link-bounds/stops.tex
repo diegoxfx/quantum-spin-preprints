@@ -1,0 +1,48 @@
+\section{Stopping criteria and sharpness}
+
+At any family of pairwise incomparable records, the sum of $D_*$
+is at most one for an LOCC prefix from $\Psi$. Indeed it is the
+total probability of the same records under the incoherent
+mixture. For a stopping rule with no uniform bound on the depth,
+truncate at any depth and pass to the limit by monotonicity.
+If every counted success lies below such a record and the applicable
+bound in Theorem~\ref{thm:bounds} is at most one on each record,
+the initial success probability is at most $1/4$. These are
+sufficient conditions. We have not shown that every protocol
+admits such a stopping rule.
+
+\begin{cor}\label{cor:t}
+Given just one threshold $t\ge1$ at one link, without a prescribed
+posterior, the sharp upper bound on $4H/D_*$ is
+\begin{equation}\label{eq:curve}
+ U(t)=\begin{cases}
+ 8t/(1+t)^2,&1\le t\le2,\\
+ 16/(1+\sqrt{t+2})^2,&t\ge2.
+ \end{cases}
+\end{equation}
+It holds also for the largest observed squared condition number $t$
+of the four links and is sharp for every such maximum. It is at most
+one exactly for $t\ge7$.
+If two distinct links both have threshold $t$ the sharp bound is
+$8t/(1+t)^2$, regardless of their locations, crossing one at
+$t=3+2\sqrt2$.
+\end{cor}
+\begin{proof}
+For one link the expression on $1\le b\le t$ is
+$16b/[(1+b)(t+b+2)]$. Its maximum on that interval occurs at
+$b=\min(t,\sqrt{t+2})$. For $b\ge t$ the function is
+$8b/(1+b)^2$, nonincreasing. In the maximizing construction the
+largest link ratio is exactly $t$. With two prescribed links the
+denominator in~\eqref{eq:sum} for $b\le t$ is
+$(1+t)^2+(1+b)^2$ in the same matching, or $2(1+t)(1+b)$ in
+different matchings. Both objectives increase up to $b=t$ and the
+rest is unchanged.
+\end{proof}
+
+The posterior can matter even when neither it nor one threshold
+suffices alone. For example, take $t_M=5$, other thresholds one,
+and $\mu=2/5$. With only $\mu$, formula~\eqref{eq:ratio} gives
+$4\min(\mu,1-\mu)=8/5$. With only the threshold, $U(5)>1$.
+Together the first term of the minimum gives an upper bound
+$16\mu\cdot5/36=8/9$, attained at $b=5$.
+The same bound holds for $\mu\le2/5$ and $t_M\ge5$.

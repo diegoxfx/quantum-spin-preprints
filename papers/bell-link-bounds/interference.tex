@@ -1,0 +1,179 @@
+\section{Keeping part of the interference}
+
+The level seven in Corollary~\ref{cor:t} pertains to the specific
+weight $D_*$. It is useful to ask whether a different nonnegative
+weight could give a stronger stopping criterion. For fixed
+$0\le\lambda<1$ let
+\[
+ P_\lambda=D_*-\lambda\real\ip{\alpha}{\beta}.
+\]
+This is the probability of the record for another input with the
+same diagonal flag blocks and off-diagonal terms multiplied by
+$-\lambda$. It is nonnegative and still sums from one. The same
+$\lambda$ is used across a stopping rule.
+
+\begin{prop}\label{prop:cross}
+At a record with a link having $t(T)\ge t$,
+\begin{equation}\label{eq:interf}
+ P_\lambda\ge
+ \left[\frac{\left(1+\lambda+
+ \sqrt{(1+\lambda)^2+(1-\lambda^2)(1+t)}\right)^2}{4}
+ -\lambda\right]H .
+\end{equation}
+If every exact success passes through a record with some link at
+level $t\ge6$, the initial probability is at most $100/401<1/4$.
+\end{prop}
+\begin{proof}
+Exchange the two matchings if necessary to take $T=M$, and use
+$2P_\lambda=(1-\lambda^2)m+\norm{\beta-\lambda\alpha}^2$.
+Apply the single tail test to the first term. In the second use
+completeness on the indicated vector, keeping the successes and
+using~\eqref{eq:success}. This gives
+\[
+ P_\lambda\ge\sum_{\rm succ} h
+ \left[(1-\lambda^2)\frac{(1+t)(1+v)}4+
+          (1+\lambda)^2 c(v)-\lambda\right].
+\]
+Put $a=(1+\lambda)^2$, $d=(1-\lambda^2)(1+t)$.
+Four times the expression in brackets after adding $\lambda$ is
+$2a+d+(a+d)v+a/v\ge(\sqrt a+\sqrt{a+d})^2$.
+For $t=6,\lambda=2/5$, $a=49/25$, $a+d=196/25$.
+Thus $P_{2/5}\ge(401/100)H$. Sum as in Section~3. We make no
+claim of sharpness for~\eqref{eq:interf}.
+\end{proof}
+
+\subsection{A uniform strict improvement for local continuations}
+
+\begin{theorem}\label{thm:gap}
+For $0<\lambda<1$ and $t>2/(1+\lambda)$ the coefficient in
+\eqref{eq:interf} can be increased by a strictly positive number
+depending only on $(\lambda,t)$ for all LOCC continuations.
+\end{theorem}
+\begin{proof}
+Use a finite truncation, counting unfinished records as failures.
+Set $a=(1+\lambda)^2$, $d=(1-\lambda^2)(1+t)$,
+$v_0=\sqrt{a/(a+d)}$ and denote the coefficient in~\eqref{eq:interf}
+by $f_0(t)$. At each descendant record let
+\[
+ Q=\norm{\beta-\lambda\alpha}^2,\qquad
+ p_T=\sigma_2(T)^2/\norm{T}_F^2\quad(T=M,N)
+\]
+using zero for the ratio at a zero link. Recall that $m=\norm\alpha^2$.
+Across $AD|CB$, $\beta$ is a product and the squared largest singular
+value of $\alpha$ is $m(1-p_M)(1-p_N)$. The rank-one approximation
+error therefore gives
+\[
+ Q\ge\lambda^2m\max(p_M,p_N),\qquad
+ \sum_{\rm succ\ below}hv\le2p_Mp_N m,
+\]
+the latter by~\eqref{eq:tail} with both indices one.
+On success $Q=h G(v)$, where $G(v)=2a c(v)-2\lambda$.
+
+Let $d_f,m_f$ be the total $Q,m$ on failures and fix $L>0$.
+Set $\epsilon=\lambda^2/(4L)$, $\delta=\lambda^2\epsilon/2$.
+If initially $p_M>\epsilon$, then
+\begin{equation}\label{eq:discard}
+ d_f+\sum_{\rm succ} h[G(v)-Lv]_+\ge\delta m_f
+\end{equation}
+with $[z]_+=\max(0,z)$. Indeed stop the first time either $p_i$
+falls to or below $\epsilon$, including the initial record. The other
+$p_j$ is then greater than $\epsilon$ since each local visit changes
+only one of $M,N$. This uses the local protocol structure. At any
+such stop the contribution below to the left side is at least
+\[
+ Q-L\sum_{\rm succ\ below} hv
+ \ge (\lambda^2-2L\epsilon)p_j m\ge\delta m .
+\]
+Here we used completeness of the full subsequent instrument on
+$\beta-\lambda\alpha$. The weight $m$ covers that of all failures
+below. Any failure never stopped satisfies
+$Q\ge\lambda^2\epsilon m$, proving~\eqref{eq:discard}.
+
+If $t(M)>t+1$ use $f_0(t+1)>f_0(t)$ directly. Otherwise
+$p_M\ge1/(t+2)$ initially. Since $t>1/v_0$ by the hypothesis, set
+\[
+ v_1=(v_0+1/t)/2,\qquad L=\max\{G(v_1)/v_1,\lambda^2(t+2)\}.
+\]
+This ensures $p_M>\epsilon$ at the start and $G(v)\le Lv$ for
+$v\ge v_1$ since $G(v)/v$ is decreasing. Write
+\[
+ A_1(v)=(1+t)(1+v)/4,\qquad f(v)=(1-\lambda^2)A_1(v)+G(v)/2 .
+\]
+At the start $m\ge2\sum h A_1(v)$ by the tail of $M$ and
+$m_f=m-2\sum h c(v)$. Use
+$2P_\lambda=(1-\lambda^2)m+\sum hG(v)+d_f$
+and~\eqref{eq:discard}. For $0<\theta\le1$ this yields
+\[
+ P_\lambda\ge\sum h\left\{f(v)+\theta
+   \left[\delta(A_1(v)-c(v))-\tfrac12 [G(v)-Lv]_+\right]\right\}.
+\]
+Now $f(v)-f_0(t)=(a+d)(v-v_0)^2/(4v)$. For $v\ge v_1$ the
+outer square bracket is at least $\delta(A_1(v_1)-c(v_1))>0$ since
+$v_1>1/t$. For $v<v_1$ the initial gap is at least $\kappa/v$
+with $\kappa=(a+d)(v_0-v_1)^2/4$, and the square bracket is at least
+$-(\delta+a)/v$ since $c(v)\le1/v$. Thus one may take
+\begin{align*}
+ \theta&=\min\{1,\kappa/[2(\delta+a)]\},\\
+ \Delta&=\min\{f_0(t+1)-f_0(t),\ \kappa/2,\
+                  \theta\delta(A_1(v_1)-c(v_1))\}>0 .
+\end{align*}
+This gives $P_\lambda\ge(f_0(t)+\Delta)H$, uniformly in the
+truncation. Passing to the limit proves the claim. A different argument below proves strictness for SEP.
+\end{proof}
+
+\input{strictness}
+\subsection{A complete example with 128 records}
+
+Here all 128 records reach level six. One of them admits a local
+continuation with $4H/D_*>1$. Proposition~\ref{prop:cross}
+nevertheless controls their aggregate, even with a separable
+continuation selected at each record.
+
+Use the two-row maps of Section~2 with $b=3$. Add the row
+$(\sqrt3,0,0,0)$ to $[A_0,A_1]$. Let $U$ exchange the two basis
+vectors. Each of $B,D$ performs the two maps $[I,\pm I]/\sqrt2$.
+At $C$ use four maps, and at $A$ eight, respectively
+\[
+ [C_0U^j,\pm C_1U^j]/\sqrt8,\qquad
+ \sqrt{p_z/14}\,[A_0U^j,\pm z A_1U^j],\qquad
+ (z,p_z)\in\{(1,3/4),(2,1/4)\},
+\]
+with $j=0,1$ chosen as part of each local outcome. These are
+complete instruments. Summing the two signs cancels off-diagonal
+blocks of the effects. Summing over $j$ replaces each diagonal
+Gram matrix by its trace times $I$. Both traces at $C$ are four,
+while those at $A$ are seven and four and $\sum p_z z^2=7/4$.
+Each record has $t(M)=6$ and the other three squared ratios equal
+to three. With positive signs, $j=0$ at both sites, and $z=1$,
+projecting $A$ onto its first two rows yields
+$4h/D_*=16\cdot3/(4\cdot11)=12/11$ as in Section~2.
+This last calculation concerns just one record.
+
+\input{cyclic}
+
+\paragraph{Verification.}
+The accompanying \texttt{verify\_links.py} checks the projections,
+posterior adjustment and the complete four-instrument example by
+direct matrix calculations. The file \texttt{verify\_cycles.py} checks
+the fractions, block amplitudes, symmetries and sample one-site splits
+of Section~5. The bounds are analytic and do
+not require numerical optimization.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{cross}
+D.~Cifuentes and ChatGPT, \emph{Heralded Bell discrimination with a
+coherent choice of pairings}, version 1.5, 27 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/bell-crossing/bell-crossing.pdf\#page=2}{p.~2},
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/bell-crossing/bell-crossing.pdf\#page=48}{p.~48}.
+\bibitem{post}
+D.~Cifuentes and ChatGPT, \emph{Posterior estimates for single-copy local
+Bell crossing}, version 1.4, 27 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/bell-posteriors/bell-posteriors.pdf\#page=1}{p.~1}.
+\bibitem{neighbor}
+D.~Cifuentes and ChatGPT, \emph{Neighboring support measurements in a
+coherent Bell square}, version 1.0, 27 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/bell-neighbors/bell-neighbors.pdf\#page=2}{Section 2.1, pp.~2--3},
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/bell-neighbors/bell-neighbors.pdf\#page=3}{Eq.~(2), p.~3}.
+\end{thebibliography}
+\end{document}

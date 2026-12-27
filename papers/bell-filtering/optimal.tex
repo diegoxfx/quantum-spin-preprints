@@ -1,0 +1,131 @@
+\section{How often can the very best fidelity be reached?}\label{sec:best}
+
+We now fix the fidelity \emph{at} the optimum for the canonical input
+$X_c$ of Section~\ref{sec:cost}. Unlike a fixed threshold as the input
+varies, this choice forces every accepted pure branch to be optimal.
+The resulting probabilities separate LOCC from separable instruments
+even though their best conditional fidelities coincide.
+Throughout this section assume
+\[
+ c_0=(\sqrt3-1)/2<c<1,\qquad
+ S=1+c,\quad z=S-\frac1{2S},\quad
+ \sinh^2 g=\frac{z-1}{1-c},\quad g>0,\quad r=\tanh g .
+\]
+Thus $0<r<1$, $1<z<S$, $0<S-z<c$, and $z=1/x_0$ in
+Proposition~\ref{prop:cycle}. Use the probability scale and two functions
+\[
+ K=\frac{z^2}{B F_*(X_c)\cosh^4 g},\qquad
+ H(r)=1+4r^2+r^4,\qquad L(r)=\frac{1-r/2}{(1+r)^2}.
+\]
+
+\begin{theorem}\label{thm:best}
+Denote by $p_{\rm loc},p_{\rm sep}$ the suprema of probabilities of
+announcing conditional squared fidelity $F_*(X_c)$ from one copy of
+$X_c$ under LOCC and separable instruments, respectively.
+Then
+\begin{equation}\label{eq:gap}
+ K L(r)\le p_{\rm loc}\le
+ \frac{K}{1+6r^2+r^4}
+ <p_{\rm sep}=\frac{K}{H(r)}.
+\end{equation}
+The upper bound includes success at a finite stopping time with
+unbounded numbers of rounds. Separable success is realized by a
+complete finite instrument and the local lower bound by at most five
+local measurements with classical communication.
+\end{theorem}
+
+\subsection{Classifying all optimal product effects}
+For the next argument put $D=\diag(1,c,c,0)$, omitting the normalizing
+factor. The notation $Y_{\rm P}$ denotes the Pauli matrix
+$\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$,
+to distinguish it from the target $Y$. The plane in the Bloch ball
+is the one spanned by $Z,\sigma_x$. For a Bloch vector $x$ write
+$E(x)=I+x\cdot\boldsymbol{\sigma}$ in these coordinates.
+
+\begin{lemma}\label{lem:effect}
+After dividing each local effect by half its trace, the effects of
+any successful pure product filter of optimal fidelity are identical
+at all four sites and have the form
+\begin{equation}\label{eq:surface}
+ E(x)=I+yY_{\rm P}+r\sqrt{1-y^2}\,(n_1 Z+n_2\sigma_x),\qquad
+ -1<y<1,\quad n_1^2+n_2^2=1 .
+\end{equation}
+Conversely every such quadruple permits unitary corrections to
+optimal fidelity. Its probability on $X_c$ divided by its probability
+on the maximally mixed input $I/16$ is $K(1-y^2)^2$.
+\end{lemma}
+\begin{proof}
+An optimal branch is invertible at every site since a rank-one
+operation leaves that site in product and the fidelity is strictly
+above $1/2$. Write its output up to scale as $V=ODP^\pt$ with
+$O,P\in\mathrm{SO}_4(\C)$. In the proof of Proposition~\ref{prop:cycle},
+the minimum of the norm after setting the corner to one is unique in
+the two scalar variables. The separated endpoints give a strictly
+smaller fidelity, the imaginary part must vanish and the real scaling
+has magnitude $1/z$. Choose a global sign so $V_{00}=z$.
+
+Let $s_j$ be the singular values of $\real V$ in decreasing order,
+indexed from one. Apply the dilation $H$ and its Hermitian part $A$
+from Section~2. The eigenvalues of $H$ are
+$\pm1,\pm c,\pm c,0,0$. The positive eigenvalues of $A$ are the
+positive $s_j$. We have $s_1\ge z$, $s_2\ge c$ and $s_1+s_2+s_3\ge S+c$.
+For the second inequality use the two-dimensional eigenspace of $H$
+at $c$, on which the Rayleigh quotient of $A$ is $c$. For the third,
+trace on the three-dimensional sum of the positive eigenspaces of $H$
+and apply the variational principle. Thus the list $s$ weakly majorizes
+$(z,c,S-z,0)$ since $z>c>S-z>0$. Optimality forces equality of
+sums of squares in the norm bound of Proposition~\ref{prop:cycle}.
+The two lists are therefore identical. Indeed the sums of positive
+parts above every nonnegative threshold are ordered and their integrals
+agree, so they coincide at every threshold.
+
+There is now a gap after the third positive eigenvalue of $A$.
+Equality in the trace bound identifies the positive eigenspace of $A$
+with the sum of positive eigenspaces of $H$. Real left and right
+orthogonals put $\real V$ in the stated singular-value order, with
+first coordinate fixed since $V_{00}=z$. In these coordinates the
+positive eigenspace is $\{(v,v):v_3=0\}$ with indices starting at zero.
+Its $H$-invariance forces $V$ to be symmetric on the leading three
+coordinates with no couplings to the last one. The last entry vanishes
+by rank three. Both orthogonal changes can be made special by signs
+in the null coordinate and amount to local unitaries. On the first
+three coordinates $V=cI+(1-c)ww^\pt$ for $w^\pt w=1$, since the
+restriction is symmetric, diagonalizable and has spectrum $1,c,c$.
+Writing $w=u+iv$ for real vectors gives $u\perp v$ and
+$\norm u^2-\norm v^2=1$. The real part therefore has largest
+eigenvector parallel to $u$, with eigenvalue $1+(1-c)\norm v^2=z$.
+After real rotations fixing the first coordinate and a choice of sign,
+$w=(\cosh g,-i\sinh g,0)^\pt$.
+Thus every optimal output up to these unitaries is
+$O_t D O_t^\pt$ with $t=\sinh^2g$ as in Section~\ref{sec:cost}.
+
+It remains to account for the stabilizer of $D$. If $O'DP'^\pt=D$
+with both matrices special orthogonal, they commute with $D^2$ on
+their respective sides. The signs on the first coordinate and the
+two by two orthogonal blocks must agree, and determinant one forces
+the last signs to agree too. Up to a common sign the matrices both
+equal $\diag(1,U,\det U)$ for $U\in\mathrm O_2(\C)$. These actions
+come from $G\otimes G$ with the same $G\in\mathrm O_2(\C)$ on each pair.
+Indeed $A\mapsto GAG^\pt$ fixes $I$, multiplies $J$ by $\det G$,
+and on $Z,\sigma_x$ gives all complex rotations by the double-angle
+formula, together with a reflection from $G=Z$. Surjectivity of
+doubling follows also from the square root in $\C^\times$ parametrizing
+$\mathrm{SO}_2(\C)$. Local factors of a nonzero tensor product are
+unique up to scalars.
+
+Consequently the four local filters, up to scalars and output unitaries,
+all equal $R_gG$, where $R_g=\diag(\ee^{g/2},\ee^{-g/2})$.
+The polar decomposition gives $G=\exp(uY_{\rm P}/2)O_{\mathbb R}$ for
+real $u$ and a real orthogonal $O_{\mathbb R}$. Since $Y_{\rm P}$
+anticommutes with $Z$, the effect is
+\[
+ O_{\mathbb R}^\pt
+ \left(\cosh g\,(\cosh u\,I+\sinh u\,Y_{\rm P})+\sinh g\,Z\right)
+ O_{\mathbb R}.
+\]
+Divide by $\cosh g\cosh u$ to get~\eqref{eq:surface}, with
+$y=(\det O_{\mathbb R})\tanh u$. All such directions occur.
+The unscaled product has squared output norm $z^2/(BF_*)$ on $X_c$.
+On $I/16$ the corresponding weight is $(\cosh g\cosh u)^4$.
+Their ratio proves the last assertion.
+\end{proof}

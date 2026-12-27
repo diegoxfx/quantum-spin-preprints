@@ -1,0 +1,184 @@
+\subsection{Separable value and an explicit local protocol}
+
+Refine each terminal map into product Kraus maps and count any accepted
+branch annihilating $X_c$ as a failure. This changes neither physical
+success probability nor fidelity. For continuous outcomes we use effect densities with respect to the
+reference law, with branchwise assertions holding almost surely.
+Use $I/16$ to assign reference probabilities to all product effects.
+In this probability law the terminal normalized effects
+$A=\bigotimes_i E(x_i)$ have mean $I^{\otimes4}$. Complete any local
+or separable instrument by including failures. In the eigenbasis of
+$Y_{\rm P}$ write $E(x_i)=\left(\begin{smallmatrix}1+y_i&\ol{v_i}\\
+v_i&1-y_i\end{smallmatrix}\right)$.
+Take the normalized symmetric vector $d$ which is the sum of the six
+weight-two basis strings divided by $\sqrt6$. On success the four
+effects are identical, and
+\begin{equation}\label{eq:dicke}
+ d^\dagger A d=(1-y^2)^2+4(1-y^2)\abs v^2+\abs v^4
+             =(1-y^2)^2 H(r).
+\end{equation}
+Indeed from each weight-two string there are four neighbors differing
+in two positions and one opposite string. The test is nonnegative
+everywhere and has mean one. Write
+$P=\E[\mathbf1_{\rm succ}(1-y^2)^2]$ using $\mathbf1$ for the indicator.
+The actual success probability is $KP$ by Lemma~\ref{lem:effect}, so
+$P\le1/H(r)$.
+
+For equality set $P=1/H(r)$ and assign the following reference weights
+to planar configurations, choosing a random permutation of the sites
+and a common rotation through one of eight equally spaced angles.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+ Four planar Bloch vectors, $n\perp m$ unit & Weight\\
+\midrule
+ $(rn,rn,rn,rn)$ & $P$\\
+ $(n,n,n,-n)$ & $P(r^2+r^4)$\\
+ $(n,-n,m,-m)$ & $3Pr^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the first line succeeds. To verify completeness expand $A$ in
+the $Y_{\rm P}$ basis. Rotation averaging removes every term except
+equal numbers of $v$ and $\ol v$. The coefficient for any specified
+pair after permutation is $\sum_{i<j}x_i\cdot x_j/6$.
+The three rows give $r^2,0,-1/3$. The four-site coefficient is the
+average of $v_i v_j\ol{v_k v_l}$ over the six choices of two indices,
+giving $r^4,-1,1/3$. Both weighted sums vanish. The diagonal is one
+and the weights sum to one. Taking local square roots with product
+weights and successful unitary corrections gives a complete separable
+instrument.
+
+Under LOCC the $x_i$ follow a process in the unit ball starting at
+zero. Each turn changes only the acting site's vector to a random
+vector of the same conditional mean. This follows from additivity of
+that site's cumulative effect, normalized by half its trace. Conversely
+any finite such split can be implemented locally by taking the child
+effects relative to the parent on its support and completing on the
+kernel. More explicitly, if $E=\sum_j p_j E_j$ use effects
+$p_j E^{-1/2}E_jE^{-1/2}$ on the support after undoing the isometry
+of the parent by polar decomposition. Subsequent unitaries may be
+chosen after learning the terminal record.
+
+Fix an equatorial unit vector $n$. Send three sites independently
+to $\pm rn$ with equal probability. Choose their majority sign.
+If there is a minority site, move it to the majority point with
+probability $q=(1-r)/(1+r)$ and to the unit vector of the original
+sign otherwise. Independently send the fourth site to the majority
+point with probability $h=1/(1+r)$ and to the opposite unit vector
+otherwise. Both moves preserve the means. Require all sites to agree.
+The reference probability is $h(1+3q)/4=L(r)$ and $y=0$ on every
+success. This proves the lower bound with at most five measurements.
+
+\subsection{A dimension-independent bound by trace exponentials}
+\label{sec:lieb}
+
+We use Lieb's concavity theorem in the form stated in
+\cite[Theorem~1]{tropp}. For fixed Hermitian $A$ the function
+$B\mapsto\Tr\exp(A+\log B)$ is concave on positive definite matrices.
+This gives a useful bound for any number of moving points.
+
+\begin{prop}\label{prop:lieb}
+Start $n\ge2$ points at zero in any finite-dimensional real Euclidean
+unit ball of positive dimension. At each step one point moves with
+its conditional mean preserved, in any adaptive order. The probability
+of reaching a common point of norm at least $r$ at a finite time is
+at most
+\begin{equation}\label{eq:expbound}
+ U_n(r)=\frac{2}{(1+r)^n+(1-r)^n},\qquad 0<r\le1.
+\end{equation}
+The same bound applies if success requires the norm to equal $r$.
+For this last problem a lower bound is
+\[
+ L_n(r)=2^{-n}\sum_{j=0}^n\binom nj q^{\min(j,n-j)},\qquad
+ q=\frac{1-r}{1+r},
+\]
+where $q^0=1$. At $r=1$ both values are $2^{1-n}$.
+For fixed $n$ and $r\uparrow1$ their difference is
+$O((1-r)^{\lceil n/2\rceil})$.
+\end{prop}
+\begin{proof}
+Choose real symmetric traceless matrices $G_j$ of a common size $d$
+satisfying $G_iG_j+G_jG_i=2\delta_{ij}I$. Start with $Z$ for one
+coordinate. At each increase of dimension replace all $G_j$ by
+$G_j\otimes Z$ and append $I\otimes\sigma_x$. Then $G(x)=\sum x_j G_j$
+has square $\norm x^2 I$, with eigenvalues $\pm\norm x$ of equal
+multiplicity for $x\ne0$. For $0<\lambda<1$ set
+\[
+ B_\lambda(x_1,\ldots,x_n)=
+ \frac1d\Tr\exp\left(\sum_{i=1}^n\log(I+\lambda G(x_i))\right).
+\]
+This nonnegative continuous function is concave in each point by
+Lieb's theorem. It starts at one. At a common point $x$ it equals
+$\tfrac12[(1+\lambda\norm x)^n+(1-\lambda\norm x)^n]$, increasing
+in the norm. Conditional Jensen and truncation at finite depths
+give the bound $U_n(\lambda r)$. Send $\lambda$ to one, avoiding
+any logarithm of a singular matrix.
+
+For the lower bound split each point fairly to the two ends of
+a diameter of the radius-$r$ ball, then send each minority sign
+to the majority with probability $q$, breaking ties arbitrarily.
+On a failed move send that point to norm one on its original side.
+Finally write $U_n=2^{1-n}(1+q)^n/(1+q^n)$. Its expansion agrees
+with $L_n$ through every degree strictly below $n/2$.
+\end{proof}
+
+\paragraph{Application to the optimal filters.}
+On each successful record the common Bloch vector has squared
+norm $r^2+(1-r^2)y^2\ge r^2$ and the physical to reference weight
+ratio is at most $K$. Therefore
+\[
+ p_{\rm loc}\le K U_4(r)=\frac{K}{1+6r^2+r^4}<
+ \frac{K}{1+4r^2+r^4}=p_{\rm sep}.
+\]
+This proves Theorem~\ref{thm:best}.
+
+\paragraph{Stability at fixed input.}
+The upper bound also holds for the limsup of success probabilities
+along LOCC protocols whose conditional fidelity tends to $F_*(X_c)$.
+Refine each accepted record into product maps to qubits, including any
+local discards as extra visits. Normalize the four local maps to
+squared Frobenius norm two. These quadruples form a compact space.
+Write $w$ for the squared norm of their output on $X_c$ and $b$ for
+the squared overlap of that unnormalized output with $Y$. Both are
+continuous, $w$ is the physical to reference probability ratio, and
+$F_*w-b\ge0$. Its integral over accepted records tends to zero.
+
+Outside any fixed open neighborhood of the compact set of effect
+quadruples in~\eqref{eq:surface}, including the endpoints $\abs y=1$,
+the accepted physical mass tends to zero. Indeed where $w\ge\delta>0$
+outside the neighborhood the deficit has positive minimum by
+Lemma~\ref{lem:effect}, and $w<\delta$ contributes at most $\delta$.
+Choose shrinking neighborhoods and mark all other leaves as failures
+with $o(1)$ physical loss. On retained leaves $w\le K+o(1)$ by
+continuity, using $w=0$ at the endpoints by the same continuity of
+the effect probability. At any fixed $\lambda<1$ in $(0,1)$ the
+function $B_\lambda$ is at least $1/U_4(\lambda r)-o(1)$ there.
+Integrate, take the limsup and then let $\lambda\uparrow1$. This
+also bounds success in the closure of finite protocols at fixed input.
+
+\paragraph{Two sharp terms near the discontinuity.}
+For $c=\cos(\alpha/2)$ with $\alpha\downarrow0$, the local bounds
+squeeze the first two nonzero coefficients. In fact
+\begin{align*}
+ U_4(r)-L(r)&=\frac{r(1-r)^2(r^2+5)}
+ {2(1+r)^2(1+6r^2+r^4)},\qquad
+ 1-r^2=\frac{2(1-c^2)}{2c+1},\\
+ K U_4(r)&=\frac{c(1-c)^2(c+2)(2c^2+4c+1)}
+ {(2c^2+1)(c^4+8c^3+10c^2-1)} .
+\end{align*}
+The difference between the probability bounds is $O(\alpha^8)$.
+Taylor expansion thus gives
+\begin{equation}\label{eq:twoterms}
+ p_{\rm loc}=\frac{7}{1152}\alpha^4+
+             \frac{25}{27648}\alpha^6+O(\alpha^8),\qquad
+ p_{\rm sep}\sim\frac7{864}\alpha^4,\qquad
+ \frac{p_{\rm loc}}{p_{\rm sep}}\longrightarrow\frac34 .
+\end{equation}
+The five-visit protocol has both displayed local coefficients.
+These probabilities refer to attaining the best fidelity at each
+input, which is more restrictive than imposing a fixed threshold
+as in Theorem~\ref{thm:fourth}. The exact local value for general
+$r$ remains open. Sections~\ref{sec:disk} and~\ref{sec:near} solve two intervals
+of radii. This problem is distinct from optimal heralding
+from~\eqref{eq:psi}.

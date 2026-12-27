@@ -1,0 +1,232 @@
+\section{An exact interval next to the discontinuity}\label{sec:near}
+
+The first two terms of~\eqref{eq:twoterms} follow from the trace
+exponential alone. To get equality on an entire second interval,
+we combine an asymmetric trace exponential with the determinant
+in~\eqref{eq:detdisk}.
+
+\begin{theorem}\label{thm:near}
+For $999/1001\le r<1$, the conclusion of Theorem~\ref{thm:half}
+on optimality of the diameter strategy also holds. In particular
+\[
+ M_4(r)=L(r),\qquad p_{\rm loc}=K L(r).
+\]
+For the corresponding $X_c$ five visits suffice and four do not.
+Consequently the local optimum at the best fidelity is known exactly
+for all sufficiently small positive angles $\alpha$ in the canonical
+family. The endpoint $r=1$ of the ball game is covered by
+Proposition~\ref{prop:lieb}.
+\end{theorem}
+
+\begin{proof}
+Keep the rescaled points of Section~\ref{sec:disk}. Write
+$q=(1-r)/(1+r)$, so $0<q\le1/1000$. We seek a symmetric function $F$
+on four closed unit disks that is nonnegative, separately concave and
+separately affine on each common diameter. At the sign vertices of a
+diameter its values should be $1,q,q^2$ according to the smaller sign
+count. It suffices to show, for unit $n_i,u$,
+\begin{equation}\label{eq:fourtest}
+ F(n_1,n_2,n_3,n_4)\ \ge\ \prod_{i=1}^4
+       (1+Q p_i)^{-1},\qquad
+ p_i=\frac{1-n_i\cdot u}{2},\quad Q=q^{-1}-1 .
+\end{equation}
+In the gluing argument of Theorem~\ref{thm:half}, start at
+$\abs I=4$. On the full disks the function
+$F(n_1,\ldots,n_4)\prod_i\ell_{n_i}(X_i)$
+is separately affine, nonnegative, and pays at least one on a
+hit by~\eqref{eq:fourtest} since $\ell_{n_i}(u)=1+Qp_i$. The same
+descent gives the bound $F$ on the four inner disks. Interpolation
+and the diameter protocol give equality on a common diameter.
+Use Proposition~\ref{prop:disk} and Theorem~\ref{thm:short} for the
+physical conclusions.
+
+\paragraph{Two functions on the inner disks.}
+Write $s=\sum X_i$, $P=\sum X_i X_i^\pt$ for real two-vectors
+$X_i$ with $\norm{X_i}\le1$. Define
+\[
+ V(X)=\det(6I-P+ss^\pt)/12 .
+\]
+This is $9F_2$ in~\eqref{eq:detdisk}. For $0<d<1$ put
+\[
+ A_d(X)=\tfrac12(1+d)I+\tfrac12(1-d)(X_1 Z+X_2\sigma_x)
+\]
+where here the subscripts on the single argument $X$ are its
+coordinates. Let $t=q/50$ and $3.9q\le b\le4q$. Define
+\[
+ G(X_1,\ldots,X_4)=\frac14\sum_{j=1}^4
+ \Tr\exp\left(\sum_{i=1}^4\log A_{d_{ij}}(X_i)\right),
+ \qquad d_{jj}=b,\quad d_{ij}=t\quad (i\ne j).
+\]
+Each matrix in the logarithm is positive definite. Both $G$ and $V$
+are separately concave, by Lieb's theorem and the determinant argument
+of Section~\ref{sec:disk}, respectively. Both are nonnegative and
+separately affine on a common diameter, using commutation there for
+$G$. On unit vectors the determinant identity
+\begin{equation}\label{eq:detV}
+ 12V=12+\det P+2\norm s^2+s^\pt P s
+\end{equation}
+follows from $\Tr P=4$ and $\operatorname{adj}(6I-P)=2I+P$.
+In particular $V\ge1$ there, hence on the product of the four inner disks.
+
+\paragraph{Matching the diameter.}
+The values with zero, one and two minus signs on a diameter are
+\[
+ V_0=9,\quad V_1=3,\quad V_2=1,\qquad
+ G_0=1+bt^3,\quad G_1=(b+3t+t^3+3bt^2)/4,\quad G_2=t(t+b).
+\]
+The other vertices follow by sign reversal. Put
+\[
+ \lambda=\frac{q^2G_0-G_2}{1-9q^2},\qquad
+ Z_0=G_0+9\lambda,\qquad F=\frac{G+\lambda V}{Z_0}.
+\]
+Throughout our range of $b$ we have
+$0<\lambda<1.001q^2$ and $1\le Z_0<1.00001$ by substitution.
+Choose $b$ so that $G_1+3\lambda=qZ_0$. Such a value exists by
+continuity. At $3.9q$ the left side is less than $0.994q$, and at
+$4q$ it exceeds $1.014q$. The resulting $F$ has the three desired
+values. We use the bounds
+\begin{equation}\label{eq:mix}
+ .078\le g=\frac{G_2}{q^2Z_0}\le .081,\qquad
+ \lambda/Z_0=(1-g)q^2 .
+\end{equation}
+
+\paragraph{Reduction to scalar variables.}
+In the basis diagonalizing $u_1Z+u_2\sigma_x$, the two diagonal
+entries of $\log A_d(n_i)$ are $p_i\log d$ and $(1-p_i)\log d$.
+For Hermitian $H$ the diagonal entries of $\exp H$ are at least the
+exponentials of the corresponding diagonal entries of $H$, by scalar
+Jensen on its spectral decomposition. Thus
+\[
+ G(n_1,\ldots,n_4)\ge G'(p)=
+ \tfrac14\sum_j\left(\prod_i d_{ij}^{p_i}+
+                       \prod_i d_{ij}^{1-p_i}\right),
+\]
+with equality at the vertices $p_i\in\{0,1\}$. Write
+\[
+ L_0=\ln(1/t),\quad D=\ln(b/t)\le\ln200<5.3,\quad
+ W=\prod_i(1+Qp_i)^{-1}.
+\]
+Call $p_i\le1/2$ positive and the other indices negative. Let $k$
+count the negative indices. Put
+\[
+ A=\sum_{+}p_i,\qquad B=\sum_{-}(1-p_i).
+\]
+In this proof a corner is the vector obtained by setting the positive
+$p_i$ to zero and the negative ones to one. If $k\ge3$, then
+$W\le(2q)^3\le(1-g)q^2\le F$ by~\eqref{eq:mix}.
+
+We record a geometric estimate for the other cases. In the dot
+products $z_{ij}=n_i\cdot n_j$,
+\[
+ \det P=\sum_{i<j}(1-z_{ij}^2),\qquad
+ \norm s^2=4+2\sum_{i<j}z_{ij},\qquad
+ s^\pt P s=\sum_i(1+\sum_{j\ne i}z_{ij})^2.
+\]
+It follows from~\eqref{eq:detV} that the absolute change in $V$ is
+at most $(22/12)\sum_{i<j}\abs{\Delta z_{ij}}$. Indeed the three
+numerator terms have per-coordinate derivative bounds $2,4,16$.
+If $e_i$ is $p_i$ or $1-p_i$ according to its sign, the difference
+in $z_{ij}$ from its corner is at most $4(e_i+e_j)$, by the squared
+triangle inequality applied to the sign-corrected unit vectors at
+distances $2\sqrt{e_i}$ from $u$. Consequently
+$\abs{V-V_k}\le22(A+B)$.
+
+\paragraph{Zero or one negative index.}
+Convexity of the logarithm of a sum of exponentials of affine functions
+gives a lower bound for $\log G'$ by its corner tangent plane. The
+derivatives in the positive $p_i$ are at least $-L_0$. If $k=1$,
+the derivative in $1-p_i$ at the sole negative index is at least
+$5$. Indeed the first products in $G'$ have logarithmic derivative
+at least $L_0-D$ there. The second products have derivative at least
+$-L_0$ in logarithmic scale and constitute at most
+$(t^3+3bt^2)/(b+3t)\le q^2$ of the value. Use
+$L_0-D\ge\ln(1/(4q))>5.5$ and $L_0\le2(L_0-D)$. Thus
+\[
+ G'\ge G_k\exp(-L_0 A+5 B),\qquad
+ V\ge V_k\exp[-22(A+B)],
+\]
+where the second inequality uses $V,V_k\ge1$. The weight of $V$ at
+the corner in $F$ is $f=\lambda V_k/(q^k Z_0)<.004$. Weighted
+arithmetic-geometric mean now gives
+\[
+ F\ge q^k\exp[-(L_0+.1)A+2B].
+\]
+This dominates $W$. In fact on $[0,1/2]$,
+$\ln(1+Qp)\ge 2p\ln((1+q)/(2q))\ge(L_0+.1)p$ by concavity
+and $1/(200q)\ge5$. For negative indices,
+$(1+Qp)^{-1}=q/[1-(1-q)(1-p)]\le q\exp(2(1-p))$.
+
+\paragraph{Two negative indices.}
+Label the positive sites $1,2$. If $1+QA\ge5$, then
+$W\le4q^2/(1+QA)\le F$ by~\eqref{eq:mix}. Otherwise let $p'$
+be obtained by putting $p_1=p_2=0$, replacing the first two vectors
+by $u$. Denote the new value of $V$ by $V'$. We claim
+\begin{equation}\label{eq:reset}
+ (1+QA)G'(p)\ge G'(p'),\qquad
+ (1+QA)V\ge V'-.058 B .
+\end{equation}
+The first follows from $G'(p)\ge G'(p')\exp(-L_0 A)$ and
+$\ln(1+QA)\ge QA/5\ge L_0 A$. For the second, the change of
+$z_{12}$ is at most $4A$, and on each cross pair $i,j$ it is at most
+$2p_i+4\sqrt{p_i(1-p_j)}$, by projecting on $u$ and its perpendicular.
+Hence $\abs{V-V'}\le15(A+\sqrt{AB})$ by the derivative bound above.
+Use $V\ge1$ and
+$(Q-15)A-15\sqrt{AB}\ge-225 B/[4(Q-15)]\ge-.058 B$.
+
+We next show
+\begin{equation}\label{eq:Vlow}
+ V'\ge1+\tfrac43 B-B^2 .
+\end{equation}
+Write $v_i=1-p_i$ on sites $3,4$. In $\det P+2\norm s^2$ a pair
+with dot product $z$ contributes $1-z^2+4z$, up to the constant.
+Compared with the corner the four cross pairs therefore gain
+$24B-8(v_3^2+v_4^2)$. The pair $3,4$ loses $2d+d^2$, with
+$d=1-z_{34}\le4B-2B^2$ by projecting $n_3+n_4$ on $u$.
+Finally $s^\pt P s\ge 8B^2$ by its first two summands. Using
+$d^2\le16 B^2$ and substituting in~\eqref{eq:detV} proves~\eqref{eq:Vlow}.
+
+For the other term, use $v_3+v_4=B$ and convexity in $v_3,v_4$
+at fixed sum. With $m=L_0-D/2$ we have
+\begin{align*}
+ G'(p')/G_2 &\ge J(B)\\
+ &:=\frac{t\exp(L_0 B)+b\exp(-L_0 B)
+             +b\exp(mB)+t\exp(-mB)}{2(t+b)} .
+\end{align*}
+This follows by setting $v_3=v_4=B/2$ in the four products of each
+type. In particular $J(0)=1$ and
+$J'(0)=-D(b-t)/(4(b+t))\ge-1.325$.
+For $B\ge0$ the positive exponents contribute at least
+$\tfrac12 m^2\exp(mB)$ to $J''$, and the negative ones contribute
+at least $\tfrac12 [b/(b+t)] L_0^2\exp(-L_0 B)$.
+Here $L_0\ge10.8$, $m\ge8.1$, $L_0/m\le4/3$ and
+$b/(b+t)\ge195/196$. Setting $x=mB$, weighted arithmetic-geometric
+mean yields
+\[
+ J''(B)\ge \tfrac12\left(8.1^2\ee^x+
+       \tfrac{195}{196}10.8^2\ee^{-4x/3}\right)>80.
+\]
+For the last strict inequality use weights $4/7,3/7$ and raise to
+the seventh power, comparing
+$(7\cdot8.1^2/8)^4(7\cdot195\cdot10.8^2/(6\cdot196))^3$ with $80^7$.
+Thus $J(B)\ge1-1.325 B+40 B^2$. Combining~\eqref{eq:mix},
+\eqref{eq:reset} and~\eqref{eq:Vlow},
+\begin{align*}
+ \frac{(1+QA)F}{q^2}
+ &\ge g(1-1.325B+40B^2)
+       +(1-g)\big[1+(4/3-.058)B-B^2\big]\\
+ &\ge 1+B+2B^2 .
+\end{align*}
+Finally
+\[
+ (1+QA)W/q^2\le[(1-v_3)(1-v_4)]^{-1}\le1+B+2B^2 .
+\]
+For $B\le1/2$ use $1/(1-B)$ as an intermediate bound. For
+$1/2\le B\le1$ enlarge to $0\le v_i\le1/2$. The largest reciprocal
+at fixed sum then occurs at an endpoint and equals $2/(3/2-B)$, which suffices since
+$(1+B+2B^2)(3/2-B)-2=(1-B)(2B^2-1/2)$.
+This completes~\eqref{eq:fourtest} and the proof.
+\end{proof}
+
+The two radius ranges in this paper are sufficient ranges for our
+proofs. We do not claim that any of the interior endpoints is a
+transition in the optimal protocol.

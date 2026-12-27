@@ -1,0 +1,74 @@
+\section{Classical announcements and quantum memories}
+
+Each laboratory $A,B,C,D$ has a flag and a data qubit. With
+$\Phi=(\ket{00}+\ket{11})/\sqrt2$ the source and data target are
+\begin{equation}\label{eq:source}
+ \Psi= \frac{\ket{0000}_{\rm flags}\Phi_{AB}\Phi_{CD}
+            +\ket{1111}_{\rm flags}\Phi_{AD}\Phi_{CB}}{\sqrt2},
+ \qquad Y=\Phi_{AC}\Phi_{BD}.
+\end{equation}
+We use one copy and no additional shared entanglement. In local
+operations with classical communication (LOCC), an announced success
+can collect different product Kraus branches. Separable instruments
+also have this property. One may purify local ancillas and refine
+outcomes, retaining local environments when necessary. Hence each
+normalized pure branch is of the form
+\begin{equation}\label{eq:sum}
+ V=M_{AB}N_{CD}+R_{AD}S_{CB}.
+\end{equation}
+This follows by applying the two input flag blocks of each local map to
+the two matchings separately. Scalar factors are absorbed into the links.
+Later we use the fact that each link comes from a two-dimensional pair.
+Initially the links can have arbitrary ranks. All branch-dependent
+corrections are included in the maps. We use finite-dimensional complex
+spaces, transpose $\pt$, adjoint $\dagger$, entrywise conjugation
+$\ol{\phantom{a}}$, and inner products conjugate linear in the first
+argument. Fidelity is squared throughout.
+
+For reference we give a binary flag protocol (see also~\cite{cross}). At site $i$ use
+the two maps $[I,\pm T_i]/\sqrt2$ on flag blocks, with
+$T_A=T_C=J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and $T_B=T_D=I$. Their effects sum to the identity. In every pattern
+with positive sign product the data amplitudes are
+\[
+ \frac{\delta_{ab}\delta_{cd}+J_{ad}J_{cb}}{\sqrt{128}}
+ =\frac{\delta_{ac}\delta_{bd}}{\sqrt{128}} .
+\]
+The eight patterns have total probability $1/4$ and each gives
+$Y$ upon normalization. This classical record does not supply
+a coherent superposition of eight labels. We study that distinction
+and the quantum information left in unmeasured local systems.
+We do not assume that $1/4$ is the optimal probability.
+
+Give each site an arbitrary local memory and a data qubit at output.
+For a pure branch define
+\[
+ \theta=(\bra Y\otimes I)V,\quad F=\norm\theta^2=1-\eps,\quad
+ \chi=\theta/\sqrt F,\qquad
+ s=1-\max_{\pi\ {\rm product}}\abs{\ip{\pi}{\chi}}^2 ,
+\]
+using unit products over the four memories when $F>0$.
+Here $\chi$ is a reference amplitude. The projection onto $Y$ need not
+be locally available. The actual memory state is
+$\rho=\Tr_{\rm data}\proj V$. Define
+$\DD(\rho)=\inf_{\sigma\in\SEP}\norm{\rho-\sigma}_1/2$, with
+$\SEP$ the fully separable states and $\norm{\cdot}_1$ the trace norm.
+
+\begin{theorem}\label{thm:memory}
+Over pure product Kraus branches of~\eqref{eq:source} at arbitrary
+positive probabilities,
+\[
+ \lim_{\delta\downarrow0}\ \sup_{0<\eps\le\delta}\frac{s}{\eps^2}
+   =\frac14,\qquad
+ \DD(\rho)=O(\eps^{3/2}).
+\]
+The second exponent is best possible. For mixtures controlled only by
+mean data error $\eps$, one has $\DD(\rho)\le11\eps$ and examples with
+$\DD(\rho)=\eps$. Both sharp orders occur at heralding probabilities
+bounded away from zero.
+\end{theorem}
+
+Sections~\ref{sec:project} and~\ref{sec:label} handle coherent labels.
+Sections~\ref{sec:finite}--\ref{sec:scalar} establish the first assertion
+including finite-error bounds. Section~\ref{sec:physical} treats actual
+memories and mixtures.

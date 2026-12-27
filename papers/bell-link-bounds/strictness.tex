@@ -1,0 +1,131 @@
+
+\subsection{Strictness for separable continuations}
+
+The quantitative proof used a first crossing and hence locality.
+There is also a strict improvement for SEP, now without specifying
+its size.
+
+\begin{theorem}\label{thm:sepgap}
+For fixed $0<\lambda<1$ and $t>2/(1+\lambda)$ there exists a
+constant $\delta_{\rm sep}>0$ such that
+$P_\lambda\ge(f_0(t)+\delta_{\rm sep})H$ at every record covered by
+Proposition~\ref{prop:cross}, even for SEP continuations.
+\end{theorem}
+\begin{proof}
+We first exclude equality for $H>0$, taking the indicated link to
+be $M$. Let
+\[
+ b=\sqrt{1+\frac{(1-\lambda)(1+t)}{1+\lambda}},\qquad
+ d=1-\frac{\lambda(t-b)}b .
+\]
+Thus $t>b>1$. Equality in~\eqref{eq:interf} requires $t(M)=t$
+by strict increase, and $v=1/b$ at almost every success by the
+unique minimum in the proof. Moreover the success maps together
+preserve the norms of both the weak singular part of $M$ tensored
+with $N$, and $\Omega=2(\beta-\lambda\alpha)$. At each success
+the image of the weak part is exactly the weak singular part of
+$M_e$. Indeed all inequalities in the single tail test must be
+equalities and the best rank-one approximation of $M_e$ is unique.
+The strong part therefore also goes to the strong part.
+
+Choose bases and scales so that $M=\diag(\sqrt t,1)$ on its
+singular planes, zero elsewhere, and $\norm N_F^2=b+1$.
+Rescaling inversely within a matching and rescaling both vectors
+together permit these choices without affecting equality.
+At each success we may choose bases so that
+\[
+ M_e=a_e\diag(\sqrt b,1),\qquad
+ N_e=n_eN_0,\qquad N_0=E+\sqrt b\,F,\qquad
+ E=\proj0,\quad F=\proj1 .
+\]
+Indeed a singular value decomposition of $M_e$, with conjugate
+basis changes at $C,D$, preserves $Y$. Write $K_{i,e}$ for the
+continuation maps. On $AB$ the vectors $\ket{11}$ and $\ket{00}$
+in the singular planes map to $a_e\ket{11}$ and
+$a_e\sqrt{b/t}\ket{00}$, respectively, by the tail equalities.
+Define a contraction on matrices in $CD$ with the Frobenius norm by
+\[
+ UZ=(a_e K_{C,e} Z K_{D,e}^{\pt})_e,\qquad z_e=a_e n_e ,
+\]
+with the components indexed by successes. Contractivity follows by
+applying completeness to $\ket{11}_{AB}\otimes Z$. Norm preservation
+on $N$ gives
+\begin{equation}\label{eq:U}
+ UN=(z_e N_0)_e,\qquad U^\dagger U N=N,\qquad \sum_e\abs{z_e}^2=1.
+\end{equation}
+
+Let $Y_1,Y_0$ be the $CD$ matrices of $2\beta$ at $AB=11,00$,
+respectively. Each has rank at most one since $\beta$ is a
+product across $AD|CB$. Let $V$ collect all success maps on the four
+sites, so $V^\dagger V\Omega=\Omega$ by norm preservation. At success
+$2(\alpha_e+\beta_e)$ has entries $\sqrt b\,z_e\delta_{ac}\delta_{bd}$.
+The two $AB$ components of $\Omega_e$ are therefore
+$z_e(-E-\lambda N_0)$ and $z_e(-bF-\lambda\sqrt b\,N_0)$.
+Contracting the identity for $\Omega$ at these indices gives
+\begin{align*}
+ Y_1-\lambda N&=U^\dagger(z_e(-E-\lambda N_0))_e,\\
+ Y_0-\lambda\sqrt t N&=\sqrt{b/t}\,U^\dagger(z_e(-bF-\lambda\sqrt b\,N_0))_e.
+\end{align*}
+Using~\eqref{eq:U} we conclude
+\begin{equation}\label{eq:component}
+ Y_1=-U^\dagger(z_e E)_e,\qquad
+ \sqrt t Y_0+bY_1=-bdN .
+\end{equation}
+
+Restrict the input sites $C,D$ to the singular planes of $N$, in
+bases where $N$ is diagonal there. Denote the corresponding projection
+by a prime, identifying $N$ with its invertible restriction for inverse
+operations. The restricted $K_{C,e}$ and $K_{D,e}$ are invertible since
+their output link has rank two. Use $Z^{-\dagger}=(Z^\dagger)^{-1}$.
+On those planes,
+\[
+ K_{C,e}^\dagger(K_{C,e} N K_{D,e}^\pt)^{-\dagger}
+              \ol{K_{D,e}}=N^{-\dagger}.
+\]
+Since $n_e N_0^{-\dagger}=\abs{n_e}^2
+(K_{C,e} N K_{D,e}^\pt)^{-\dagger}$,
+\[
+ [U^\dagger(z_e N_0^{-\dagger})_e]'=N^{-\dagger}.
+\]
+Now $E=(bN_0^{-\dagger}-N_0)/(b-1)$, so
+$Y_1'=(N-bN^{-\dagger})/(b-1)$. Its rank is at most one. A squared
+singular value of $N$ must therefore equal $b$ and the other equals
+one by the chosen normalization. Order the bases so that $N=N_0$
+on its planes. Then $Y_1'=-E$. As $\norm{Y_1}_F\le1$ by
+\eqref{eq:component}, $Y_1$ is supported there.
+Moreover the contraction $U^\dagger$ preserves the norm of
+$(z_eE)_e$, implying $UY_1=-(z_e E)_e$ and
+$K_{C,e}E K_{D,e}^\pt=n_e E$ at almost every success.
+
+Equation~\eqref{eq:component} now gives
+$\sqrt t Y_0'=b(1-d)E-bd\sqrt b\,F$. Since $1-d>0$, at fixed
+$CD=00$ the $AB$ block of $2\beta$ has two nonzero diagonal entries.
+It has rank at most one, so the $01$ entry must be nonzero.
+Yet the vector $\ket{01}_{AB}\otimes E$ maps at every success to
+a multiple of the corresponding vector in output coordinates, by
+the individual factor directions on $AB$ and the identity for $E$.
+That vector is orthogonal to $\Omega_e$. By $V^\dagger V\Omega=\Omega$
+it is also orthogonal to $\Omega$ in input coordinates. The same
+component of $\alpha$ vanishes, a contradiction.
+
+Finally normalize $P_\lambda=1$. Compress each site to at most four
+dimensions and pad to four. We may optimize over arbitrary rank-at-most-two
+links there with $\sigma_1(M)^2\ge t\sigma_2(M)^2$.
+Since $P_\lambda\ge(1-\lambda)D_*$ the product of the Frobenius norms
+within each matching is bounded. Balance each pair of norms by inverse
+rescaling, setting both factors to zero if their product vanishes.
+This leaves a compact set of link data. For a product success map
+normalize each of its four matrices to Frobenius norm one, absorbing
+the squared scaling into its weight. Allow zero output in the equation
+that the output belongs to the line of $Y$. The sum of product effects
+is at most $I$, so the weights sum to at most $4^4$. Preserve the
+summed effects and the scalar success weight, padding by a zero point.
+Carath\'eodory's theorem in this finite real coordinate space bounds
+the number of terms independently of the record, including for
+integrals of outcomes. The constraints on the resulting finite list
+and the link data are jointly closed with bounded parameters, so a
+maximum is attained. Any positive maximum requires rank two on
+every link. Discard terms giving zero output. The equality argument
+above applies to this larger class with just the effect inequality,
+and excludes $H=1/f_0(t)$. This proves uniform strictness.
+\end{proof}

@@ -1,0 +1,112 @@
+\section{The sharp second-order coefficient}\label{sec:bound}
+
+\begin{lemma}\label{lem:sharp}
+Take one vector $x_i$ per site as above, with corresponding costs $q_i$
+and the same complex orthogonal $C$ throughout. Then
+\begin{equation}\label{eq:four}
+ \sum_{i<j}\abs{x_i^\pt x_j}^2\le\frac14\left(\sum_i q_i\right)^2 .
+\end{equation}
+\end{lemma}
+
+To see its implication for all memory labels, write $Q_i$ for the total
+cost at site $i$. Independently choose a label there with probability
+$q_i/Q_i$, where $q_i$ is the cost of that label, and rescale its
+parameters by $\sqrt{Q_i/q_i}$. Use zero for a zero-cost site. The
+expected left side recovers the sum over all pairs of labels, and the
+costs become deterministic. By~\eqref{eq:cost} and the exact vanishing
+of single-excitation corners, $\sum_i Q_i\le\eps+O(t^3)$. Using
+\eqref{eq:sectors} and~\eqref{eq:bil}, with the normalization
+$1-\eps$ for $\chi$, gives
+\[
+ s\le\tfrac14\eps^2+O(\eps^{5/2}).
+\]
+For equality to leading order, after the sign protocol couple local
+memories at $A,C$ by the isometry
+\[
+ \ket x\longmapsto\sqrt{1-r}\ket x\ket0+\sqrt r\,Z\ket x\ket1
+ \qquad (0<r<1/2).
+\]
+Then $\theta=(1-r)\ket{00}+r\ket{11}$ on the two nontrivial memories,
+$\eps=2r(1-r)$ and $s=r^2/[(1-r)^2+r^2]$. Thus $s/\eps^2\to1/4$
+while total success probability stays $1/4$.
+
+\subsection{Duality and the two transverse coordinates}
+
+We prove Lemma~\ref{lem:sharp} in this section and the next.
+By Euclidean duality in six entries,~\eqref{eq:four} is equivalent to
+\begin{equation}\label{eq:dual}
+ \real\sum_{i,j} Z_{ij}x_i^\pt x_j\le \sum_i q_i
+\end{equation}
+for every complex symmetric four by four matrix $Z$ with zero diagonal
+and $\sum_{i<j}\abs{Z_{ij}}^2=1$. Group sites as $(A,C)$ and $(B,D)$.
+Write $Z=W+L$ for the within-group and between-group parts.
+Set $w=\norm W_{\op}$, the larger absolute internal entry, and
+$l=\norm L_{\op}$. The Frobenius norm of the crossing block gives
+$l^2+w^2\le1$. We will need
+\begin{equation}\label{eq:Z}
+ \norm Z_{\op}\le\sqrt{2-w^2}.
+\end{equation}
+For unit $y$, let $x$ be its squared mass in the group with internal
+entry of modulus $w$. By Cauchy--Schwarz,
+\[
+ \abs{y^\pt Z y}
+ \le wx+\sqrt{1-w^2}\sqrt{(1-x)^2+4x(1-x)}
+ \le\frac{w+2\sqrt{3-2w^2}}3\le\sqrt{2-w^2}.
+\]
+For the middle inequality use $1+2x-3x^2=4/3-3(x-1/3)^2$.
+For the last use the weighted quadratic mean. Polarization using
+$y+v,y-v$ gives~\eqref{eq:Z}.
+
+By independent real special rotations take $C=\exp(\mathrm i r[e_3])$,
+$r\ge0$. Indeed its positive polar factor has Hermitian logarithm
+equal to minus its conjugate by complex orthogonality. It is therefore
+$\mathrm i$ times a real skew matrix. The unitary factor is real
+special orthogonal. Under $C\mapsto U^\pt C V$ rotate $e,g$ by
+$U^\pt,V^\pt$ in the first group and by $V^\pt,U^\pt$ in the second.
+All quantities are unchanged by cross-product equivariance.
+
+Let $p=\exp(r)$. In the circular basis
+$(e_1+\mathrm i e_2)/\sqrt2,(e_1-\mathrm i e_2)/\sqrt2,e_3$
+the matrix $C$ is $\diag(p,p^{-1},1)$ and $C^\pt$ interchanges the
+first two factors. In the first triple of $x_i$ sit the $e$ of group one
+and the $g$ of group two, and vice versa for the other triple.
+The transverse bilinear products pair only the $+$ and $-$ coordinates.
+By multiplying $C_i(\tau_i I+\sigma_i[g_i])$ in this basis, the
+transverse costs are $\abs{e_\pm}^2$ and
+$(2+p^{\pm2})\abs{g_\pm}^2$ with signs interchanged for $C_i=C^\pt$.
+There are no cost cross terms with the longitudinal sector.
+
+For each triple let $A,B$ be diagonal matrices of these four weights
+on $+,-$ respectively. By $2xy\le x^2+y^2$, the corresponding
+transverse contribution to~\eqref{eq:dual} is at most its cost times
+$\norm{A^{-1/2}ZB^{-1/2}}_{\op}$. Reorder the groups and exchange
+the two signs if necessary. The four block norms are bounded entrywise by
+\[
+ \begin{pmatrix}a&l/\sqrt2\\l/\sqrt3&b/\sqrt6\end{pmatrix},
+\]
+where $a,b$ are the absolute internal entries, $a$ in the group using
+$e$. This bounds the operator norm by that of the displayed matrix
+by applying the triangle inequality to each output block. Its Frobenius
+norm is at most one since $a^2+b^2+l^2\le1$.
+
+\subsection{Reduction of the longitudinal coordinate}
+Put $s_i=\sigma_i$ in group one and $s_i=-\sigma_i$ in group two.
+The two signs in either group are opposite. Now use scalar coordinates
+\[
+ e_{i3}=\mathrm i s_i A_i,\qquad
+ g_{i3}=-\mathrm i s_i(B_i-F_i)/\sqrt2,\qquad
+ \tau_i=(B_i+F_i)/\sqrt2.
+\]
+With $D=B-F$, $S=\diag(s_i)$, $u=p^{-2}$, the longitudinal cost is
+\begin{equation}\label{eq:longcost}
+ q=\norm A^2+(1+2u)\norm B^2+(1+2/u)\norm F^2 .
+\end{equation}
+A within-group product is $-A_i A_j+B_iF_j+F_iB_j$.
+Across groups it is
+$(B_i+F_i)(B_j+F_j)/2+s_i s_j(A_iD_j+D_iA_j)/\sqrt2$.
+The longitudinal part of the left side of~\eqref{eq:dual} is hence
+\begin{align}
+ &Q_0(A,D)+2\real B^\pt Z F,\label{eq:long}\\
+ &Q_0(A,D)=\real\left(-A^\pt W A+D^\pt L D/2+
+                           \sqrt2 A^\pt S L S D\right).\notag
+\end{align}

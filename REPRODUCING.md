@@ -19,7 +19,7 @@ python -B verify.py --python --paper werner-threshold
 python -B verify.py --all
 ```
 
-The last command checks the manifest and runs 134 standalone Python checks and 14 C++17 kernels in `papers/`. Six additional Python drivers handle compiled checks, giving 140 Python checks in the final count. Some drivers also call subsidiary scripts. The run is offline once the dependencies and compiler are installed. The separate two-qutrit check below requires the original data file.
+The last command checks the manifest and runs 142 standalone Python checks and 14 C++17 kernels in `papers/`. Six additional Python drivers handle compiled checks, giving 148 Python checks in the final count. Some drivers also call subsidiary scripts. The run is offline once the dependencies and compiler are installed. The separate two-qutrit check below requires the original data file.
 
 Use `--python` for standalone Python checks or `--cpp` for compiled checks and their drivers. Repeat `--paper` to combine directories. The driver selects the working directory for each script and builds the binaries and intermediate tables in temporary directories. For the complex triangular certificate `--jobs N` sets the number of simultaneous processes, with a default of four.
 
@@ -33,6 +33,14 @@ python -B verify.py --cpp
 The release was checked with Python 3.12.16 and the versions in [requirements.txt](requirements.txt). Keep assertions enabled. Do not set `PYTHONOPTIMIZE` or pass `-O`. For most individual scripts run `python -B script.py` in the corresponding directory. For a paper with a compiled or multi-stage certificate, use the main driver as shown below. The integer and interval checks do not need a numerical optimizer.
 
 ## Four-laboratory Bell certificates
+
+For the four-qubit filters, residual memories and link bounds, run
+
+```sh
+python -B verify.py --python --paper bell-filtering --paper bell-memory --paper bell-link-bounds
+```
+
+These directories add eight Python invocations. One runs the examples in the filtering module and seven run dedicated checks. Only `papers/bell-filtering/verify_interval.py` is needed for a computer-assisted proof in these three papers. That certificate uses the Python standard library. The second interval in Section 10 has an analytic proof.
 
 Run the main checks for the prepared family and the unitary graph results separately if desired.
 
@@ -95,6 +103,9 @@ The all-copy argument, operational assumptions, public transcript and security p
 | Folder | Main check and its limits |
 | --- | --- |
 | [bell-crossing](papers/bell-crossing/) | The scripts check finite identities, record thresholds, filters, phases and stopping bounds. `check_joint_phase.py` verifies the discriminant identity and 78 positive coefficients for the adjacent phase product. `check_horizon.cpp` concerns a specified class of count tests. |
+| [bell-filtering](papers/bell-filtering/) | `bell_filter.py` works with certified rational Jordan data. `verify_interval.py` checks the Section 9 polynomial, Gram identities and sign certificates exactly. `verify_example.py` enumerates all histories in Section 11. `verify_filter.py` tests the fidelity calculation, calibration and a single filter. `verify_frequency.py` tests the adaptive protocol and the optimal rates. |
+| [bell-memory](papers/bell-memory/) | `verify_memory.py` checks the two-cut projection, tangent and determinant calculations, finite constants and example sequences. Section 9 concerns physical memories after tracing out the data. |
+| [bell-link-bounds](papers/bell-link-bounds/) | `verify_links.py` checks threshold and posterior constructions, full-rank perturbations and 128 records. `verify_cycles.py` checks the rational bounds in Section 5, output blocks, symmetries and examples of one-site convexity. Theorem 5.2 requires its specific family or the stated neighborhood. |
 | [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational posterior and excursion estimates for 0.2977377. The final lower bound exceeds the competing upper bound by more than 0.000000675. |
 | [bell-restrictions](papers/bell-restrictions/) | `check_polynomials.py` checks two scalar polynomials. `check_scalar.py` verifies the identities used for the joint instrument. `check_sep.py` tests the 32 successful product maps and 256 diagonal cells. |
 | [bell-patterns](papers/bell-patterns/) | `check_patterns.py` verifies identities for separate concavity, success values and angular evaluation in SymPy. `check_angles.py` brackets the root and 1/(2H) by rational Taylor bounds. The exclusion of an extremizing sequence is analytic. |

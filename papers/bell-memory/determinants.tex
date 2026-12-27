@@ -1,0 +1,115 @@
+\section{Determinants of the two matchings}\label{sec:det}
+
+Write $V=Y\theta+E$ with $(\bra Y\otimes I)E=0$, $\norm E^2=\eps$.
+Evaluate all memories on arbitrary complex rows $z_i$ with no
+conjugation of their variables. At each evaluation, using the same
+link letters for the evaluated matrices, write
+\[
+ V(z)=M_{AB}N_{CD}+R_{AD}S_{CB},\quad
+ a=\det M\det N,\quad b=\det R\det S,\quad
+ y=\theta(z),\quad D=\norm{E(z)}^2 .
+\]
+Each link is a Bell matrix acted on at its two ends by local two by
+two matrices linear in the respective rows. Thus $a,b$ each factor
+as a product of four single-site quadratic forms. This step uses the
+local input dimensions.
+
+\begin{lemma}\label{lem:det}
+For every such evaluation,
+\[
+  \abs{2(a+b)-y^2}\le D,\qquad
+  \abs{a-b}^2\le(\abs y^2+D)D .
+\]
+\end{lemma}
+\begin{proof}
+We include the first estimate from~\cite[Eq.~(29)]{cross} and extend
+the argument by an exterior square. On $AC|BD$ use the unitary $Q$
+whose columns vectorize $I,iZ,i\sigma_x,J$ in row order, each divided
+by $\sqrt2$, where $Z,\sigma_x$ are Pauli matrices. Since
+$Q^\pt(J\otimes J)Q=I$, the matrix in these coordinates satisfies
+\[
+ W=Q^\dagger V(z)_{AC|BD}\ol Q=H+L=yE_{00}+G,\qquad \norm G_F^2=D ,
+\]
+where $H,L$ are the two matching matrices. By $MJM^\pt=(\det M)J$
+and the column swap in the second matching,
+\[
+ HH^\pt=aI,\quad LL^\pt=bI,\qquad \det H=a^2,\quad\det L=-b^2.
+\]
+For $ab\ne0$, $O=HL^\pt/\sqrt{ab}$ is complex orthogonal of determinant
+$-1$. Its eigenvalues are $1,-1,r,1/r$ counting multiplicity. Thus
+$WW^\pt$ has eigenvalues $a+b\pm2\sqrt{ab},\zeta,\zeta$ with
+$\zeta=a+b+\Tr(HL^\pt)$. The eigenspace for $\zeta$ has dimension at
+least two. Indeed
+$(O-O^\pt)(O+O^\pt-(\Tr O)I)=0$ by Cayley--Hamilton. The first factor
+is skew of rank at least two unless zero, in which case $O$ is an
+involution with multiplicities three and one. The characteristic
+polynomial and rank bound persist by continuity for $ab=0$.
+
+Choose a Hermitian unit vector $v$ in this eigenspace with $v_0=0$.
+Taking traces,
+$2(a+b)-y^2=\Tr[(I-2vv^\dagger)GG^\pt]$, of modulus at most $D$.
+Also $(a-b)^2$ is an eigenvalue of $\bigwedge^2(WW^\pt)$, of modulus
+at most $\norm{\bigwedge^2 W}_{\op}^2=\sigma_1(W)^2\sigma_2(W)^2$.
+The rank-one approximation $yE_{00}$ gives $\sigma_2(W)^2\le D$,
+and $\sigma_1(W)^2\le\abs y^2+D$.
+\end{proof}
+
+\subsection{Varying the local rows}
+Use the closest product of $\chi$ as origin, setting $z_i=(1,w_i)$.
+Write $\theta(z)=\lambda+H_0(w)$, where
+$\lambda=\sqrt{(1-\eps)(1-s)}$ and $H_0$ contains only terms on at
+least two sites, of coefficient norm $r=\sqrt{(1-\eps)s}$.
+Below subscripts $0,i$ on $a,b$ denote their constant and single-site
+linear terms. Let $E_0,E_i$ denote the squared coefficient norms of
+the corresponding parts of $E$. Then $E_0+\sum E_i\le\eps$.
+Lemma~\ref{lem:det} at the origin gives
+\[
+ \abs{a_0},\abs{b_0}\ge m=(\lambda^2-\eps)/4-\sqrt\eps/2 .
+\]
+Moreover $\norm{a_i},\norm{b_i}\le c\sqrt{E_i}$ for
+$c=1/2+\sqrt\eps$. Indeed take $w_i=R\ee^{it}u$ with $u$ unit and
+all other $w$ zero. Then $y=\lambda$ and the mean of $D$ is at most
+$E_0+R^2E_i$. Extract the first Fourier coefficient of the first
+inequality in the sense of bounding the modulus of the coefficient
+by the mean absolute value. Optimizing in $R$ gives
+$\norm{(a+b)_i}\le\sqrt{E_0E_i}$. For $a-b$, Cauchy--Schwarz gives
+the bound
+\[
+ \inf_{R>0}\frac{\sqrt{(\lambda^2+E_0+R^2E_i)(E_0+R^2E_i)}}R
+ =(\sqrt{\lambda^2+E_0}+\sqrt{E_0})\sqrt{E_i}.
+\]
+Use limits at zeros and $\lambda^2+E_0\le1$.
+
+Let $P$ retain only monomials linear at each participating site with
+at least two such sites. By factorization, the coefficient tensor for
+a set $I$ in $Pa$ is $a_0^{1-|I|}\bigotimes_{i\in I}a_i$.
+Likewise for $b$. Since the sum of products of the $E_i$ over
+$j$-subsets is at most $\eps^j/j!$, for $v=c^2\eps/m^2$ we have
+\[
+ \norm{Pa},\norm{Pb}\le\frac{c^2\eps}{m}
+                  \sqrt{1/2+v/6+v^2/24}.
+\]
+To estimate the residual $R'=2(a+b)-\theta(z)^2$, choose all
+coordinates of the $w_i$ as independent uniform phases. Orthogonality
+of distinct monomials and Lemma~\ref{lem:det} give
+\[
+ \norm{PR'}^2\le\E\abs{R'}^2\le\E D^2\le16\eps^2.
+\]
+The last bound iterates four times the Hilbert-space estimate
+$\E\norm{\sum_j\zeta_j v_j}^4\le 2(\sum_j\norm{v_j}^2)^2$
+for independent phases, by grouping the remaining coefficients in a
+direct sum. The estimate follows by the two possible index pairings.
+One phase may be fixed to one by global phase invariance.
+Finally $\norm{P(H_0^2)}\le r^2$. Only two disjoint two-site supports
+survive and each has a unique complement, so use Cauchy--Schwarz.
+The identity for $R'$ therefore yields
+\[
+ (\lambda-r/2)r\le
+ \left(2+\frac{2c^2}m\sqrt{1/2+v/6+v^2/24}\right)\eps .
+\]
+For $\eps\le7/250$, Lemma~\ref{lem:start} gives $\lambda\ge0.946$,
+$r\le0.28$, $m\ge0.132$, $c\le0.67$, $v\le0.73$,
+$\sqrt{1-\eps}\ge0.985$. Substitution gives
+$\sqrt s=r/\sqrt{1-\eps}\le10\eps$. For $\eps\le10^{-3}$ we can use
+$0.998,0.053,0.232,0.532,0.0053,0.999$ in the same order and directions
+to get $\sqrt s\le4\eps$. This proves Proposition~\ref{prop:finite}.

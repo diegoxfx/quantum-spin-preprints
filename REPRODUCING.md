@@ -19,7 +19,7 @@ python -B verify.py --python --paper werner-threshold
 python -B verify.py --all
 ```
 
-The last command checks the manifest and runs 142 standalone Python checks and 14 C++17 kernels in `papers/`. Six additional Python drivers handle compiled checks, giving 148 Python checks in the final count. Some drivers also call subsidiary scripts. The run is offline once the dependencies and compiler are installed. The separate two-qutrit check below requires the original data file.
+The last command checks the manifest and runs 165 standalone Python checks and 16 C++17 kernels in `papers/`. Six additional Python drivers handle compiled checks, giving 171 Python checks in the final count. Some drivers also call subsidiary scripts. The full run includes the large finite search described below. The run is offline once the dependencies and compiler are installed. The separate two-qutrit check below requires the original data file.
 
 Use `--python` for standalone Python checks or `--cpp` for compiled checks and their drivers. Repeat `--paper` to combine directories. The driver selects the working directory for each script and builds the binaries and intermediate tables in temporary directories. For the complex triangular certificate `--jobs N` sets the number of simultaneous processes, with a default of four.
 
@@ -60,6 +60,35 @@ The full-interval extension in `bell-plateau/ranges/check.py` builds two kernels
 For [the three thresholds](papers/bell-onsets/), `certificates/verify.py` runs 19 subsidiary checks, including the complex, real and restricted-metric branches. It counts as one standalone Python check. Use the driver to preserve the subdirectories and parameters. For [neighboring supports](papers/bell-neighbors/), `check.py` first checks weights and radii and then builds and verifies the angle, high-contrast and quartic tables in a temporary directory.
 
 For [the unitary graphs](papers/unitary-graphs/), the runner compiles the complex triangular check and passes the executable to `check_boxes.py`. All **496 boxes** must pass. The separate real triangular check covers 31 closed slabs in each of two orientations. Floating-point calculations only suggest candidate multipliers. The final exclusions use integer tests. The number of subdivisions can vary by compiler.
+
+### Finite search with changing bases
+
+For [fixed support bases and adaptive measurements](papers/bell-grid/), the full test and its shorter alternative are
+
+```sh
+python -B verify.py --python --cpp --paper bell-grid
+python -B verify.py --python --cpp --paper bell-grid --grid-small
+```
+
+The first command runs the exact sign calculation, the determinant objective at M = 1, 2 and 3, the arithmetic comparison at M = 2 and independent orbit counts at all three sizes. The second skips only the large M = 3 dynamic program. Both C++ sources must be in the same directory. They require a 64-bit compiler with signed 128-bit integers and the C++ standard library. Keep assertions enabled. The driver checks the exact numerators and orbit counts, including the arithmetic objective of 2352/8192.
+
+| M | States | Actions inspected | Determinant payoff |
+| --- | ---: | ---: | ---: |
+| 1 | 75 | 1,736 | 8/32 |
+| 2 | 131,549 | 6,512,434 | 128/512 |
+| 3 | 25,341,474 | 7,902,854,102 | 648/2592 |
+
+Allow several gigabytes of free memory and substantial CPU time for M = 3. Section 11 gives standalone compilation instructions. To reproduce the additional comparison with at most two live children, run `./full 3 1 1` in place of `./full 3 1 2` after compilation. This optional comparison has the same payoff and 5,328,525,846 actions. The finite calculation gives no approximation guarantee for larger alphabets.
+
+### Protocol order and conditional bounds
+
+The following groups select the stopping, measurement-order and readout checks. The two uses of 1/8 in the waiting and first-interference papers concern different experiments.
+
+```sh
+python -B verify.py --python --paper bell-weak --paper bell-entry --paper bell-waiting --paper bell-traces
+python -B verify.py --python --paper bell-posteriors --paper bell-signals --paper tunable-pairs
+python -B verify.py --python --paper bell-dispersion --paper bell-angles --paper unitary-variance --paper bell-columns --paper bell-obstruction
+```
 
 ## Adaptive singlet extraction
 
@@ -106,7 +135,19 @@ The all-copy argument, operational assumptions, public transcript and security p
 | [bell-filtering](papers/bell-filtering/) | `bell_filter.py` works with certified rational Jordan data. `verify_interval.py` checks the Section 9 polynomial, Gram identities and sign certificates exactly. `verify_example.py` enumerates all histories in Section 11. `verify_filter.py` tests the fidelity calculation, calibration and a single filter. `verify_frequency.py` tests the adaptive protocol and the optimal rates. |
 | [bell-memory](papers/bell-memory/) | `verify_memory.py` checks the two-cut projection, tangent and determinant calculations, finite constants and example sequences. Section 9 concerns physical memories after tracing out the data. |
 | [bell-link-bounds](papers/bell-link-bounds/) | `verify_links.py` checks threshold and posterior constructions, full-rank perturbations and 128 records. `verify_cycles.py` checks the rational bounds in Section 5, output blocks, symmetries and examples of one-site convexity. Theorem 5.2 requires its specific family or the stated neighborhood. |
-| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational posterior and excursion estimates for 0.2977377. The final lower bound exceeds the competing upper bound by more than 0.000000675. |
+| [bell-posteriors](papers/bell-posteriors/) | `check_bound.py` verifies the rational inequalities excluding 0.297719. The cap calculation uses 108 intervals and 1,049 boxes. The final strict margin exceeds 0.00000084. The separate gap for vanishing imaginary interference is analytic. |
+| [bell-weak](papers/bell-weak/) | `check_weak.py` checks the absorbing walk, transfer inequalities and terminal equations exactly. `check_endgames.py` combines numerical tests of the final filters with exact rational checks of the bias example. |
+| [bell-entry](papers/bell-entry/) | `check_entry.py` tests the preparation formulas exactly. `check_timing.py` verifies 256 sign tables. The integer interval proof in `check_eight.py` uses 1,801 boxes at maximum depth 23 for the equal-probability question count. |
+| [bell-waiting](papers/bell-waiting/) | `check_gain.py` verifies the branch effects, an explicit gain and polynomial signs for a nondiagonal protocol. The two orders are defined in Section 7. The transition in Section 14 concerns a specified strategy. |
+| [bell-traces](papers/bell-traces/) | `check_triangle.py` checks the constants in the first analytic bound. `check_phase.py` verifies the rational inequalities for the stronger estimate, including 14 Bernstein rectangles. The stopping condition is essential. |
+| [bell-dispersion](papers/bell-dispersion/) | `check_dispersion.py` compares 1,500 physical answers and transformed quadratic forms numerically. The general bound and Gram test are analytic. |
+| [bell-grid](papers/bell-grid/) | `check_five.py` checks eight prefixes, 80 marks and five radical sums exactly. The two C++ files evaluate the finite alphabets and count symmetry orbits. See the [finite search](#finite-search-with-changing-bases) above. |
+| [bell-signals](papers/bell-signals/) | `check_signals.py` tests the phase and readout constructions numerically. The four other scripts certify the contact, corrected bound, stability constants and single-edge obstruction by exact arithmetic. The corrected estimate uses 52 boxes at maximum depth eight. |
+| [tunable-pairs](papers/tunable-pairs/) | `check_tuned.py` uses fractions for 116 separable examples and 33 sets of 64 local records. The local gap follows from the proofs in the paper. |
+| [bell-angles](papers/bell-angles/) | `check_response.py` verifies the polynomial inequalities for the response bound. `check_five.py` cross-checks the five-stage proof with NumPy. `check_six.py` compares two cuts of a protocol with 19,968 terminal records by exact arithmetic. |
+| [unitary-variance](papers/unitary-variance/) | `check_intervals.py` verifies the scalar certificate with 2,255 terminal boxes. `check_variance.py` cross-checks finite distributions and higher-dimensional examples using rational arithmetic. |
+| [bell-columns](papers/bell-columns/) | `check_columns.py` checks scalar identities, four protocols from identity and two complete product sums. The optimization in the theorem also varies the initial effects. |
+| [bell-obstruction](papers/bell-obstruction/) | `check_step.py` tests the first separable instrument, the associated probabilities and the obstruction for mixed differences. The proofs are analytic. |
 | [bell-restrictions](papers/bell-restrictions/) | `check_polynomials.py` checks two scalar polynomials. `check_scalar.py` verifies the identities used for the joint instrument. `check_sep.py` tests the 32 successful product maps and 256 diagonal cells. |
 | [bell-patterns](papers/bell-patterns/) | `check_patterns.py` verifies identities for separate concavity, success values and angular evaluation in SymPy. `check_angles.py` brackets the root and 1/(2H) by rational Taylor bounds. The exclusion of an extremizing sequence is analytic. |
 | [bell-seven](papers/bell-seven/) | `check_determinant.py` uses the standard library to check `squares.json`. Expect 104 Gram certificates, 1,160 positive definite blocks, 15,917 pivots and 2,508 nonzero power coefficients. `check_scalar.py` checks the scalar expansions with SymPy. |

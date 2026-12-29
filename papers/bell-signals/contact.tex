@@ -1,0 +1,129 @@
+\section{Exact threshold of the terminal relaxation}\label{sec:contact}
+Consider probability laws on answers \eqref{eq:shape} and
+product discards with $c=1$ satisfying only $\E_P c=0$, $p=1-2r$
+and \eqref{eq:D} for all real $b$. This relaxation drops both
+completeness of the product effects and consistency of the
+intermediate histories.
+
+\subsection{Reducing the angle}
+Take $j=b-1/2\ge1/8$ and $l\ge3/4$.
+Set $B_0=2j(\dif\alpha)^2+|\dif m'|^2$.
+For $c\ge0$, \eqref{eq:D} gives $D_b-lc\le b^2-B_0/4$
+by $\av{\alpha_i^2}=t+(\dif\alpha)^2/2$. For $c<0$,
+\[
+ z=\sqrt{1/2+c/w^2}\in[0,1/\sqrt2),\qquad
+ B(w,z)=
+ \begin{cases}
+ b-z+wz(1-z),&z\le1/2,\\
+ b-(1-w)/4-z^2,&z\ge1/2 .
+ \end{cases}
+\]
+We shall prove
+\begin{align}
+ -\real\av{m'}/w&\ge B(w,z),\label{eq:angle}\\
+ D_b-lc&\le b^2+f(w,z)-B_0/4-(\im\av{m'})^2,\label{eq:reduced}\\
+ f(w,z)&=w^2\big[l/2-(l+2b-1)z^2+
+       w^2z^2(1-z^2)/2-B(w,z)_+^2\big].\nonumber
+\end{align}
+The second inequality follows from the first by separating the
+mean and the difference in the two squares of \eqref{eq:D}.
+
+Take $M=\diag(x,y)$ and $R=U\diag(u,v)V$, with nonnegative
+decreasing singular values. Write the first rows of $U,V\in SU(2)$
+as $(p_1,q_1),(p_2,q_2)$ and their second rows as
+$(-\bar q_i,\bar p_i)$. Set
+\begin{align*}
+ P'&=|p_1p_2|,\quad Q'=|q_1q_2|,\quad
+ L=P'^2+Q'^2,\quad J=P'^2-Q'^2,\\
+ A&=\real(p_1p_2\bar q_1 q_2),\qquad
+ B'=\real(\bar p_1p_2\bar q_1\bar q_2),\\
+ Z&=\real[(p_1 q_2)^2+(q_1\bar p_2)^2].
+\end{align*}
+Expansion gives
+\begin{align*}
+ 2c&=L+(x^2-y^2)(u^2-v^2)J-2\beta A-2\alpha B'-tZ,\\
+ 2\real d_M&=\alpha L-2tA-2B'-\beta Z,\\
+ 2\real d_R&=\beta L-2tB'-2A-\alpha Z .
+\end{align*}
+For the last line one can diagonalize $R$ and use $U^\dagger M V^\pt$.
+Define
+\begin{gather*}
+ u'=P'+Q'\le1,\quad v'=Q'-P',\quad
+ \delta'=\sqrt{(1-\alpha)(1-\beta)},\\
+ h'=\tfrac12(\delta' u'-\sqrt{(1+\alpha)(1+\beta)}\,v'),\\
+ g_A=\beta(P'Q'-A),\quad g_B=\alpha(P'Q'-B'),\quad
+ g_Z=t(1-L-Z)/2 .
+\end{gather*}
+
+All three $g$'s are nonnegative. With $L_1=\alpha+\beta-2t$,
+regrouping gives
+\begin{align*}
+ c+t/2&=h'^2+g_A+g_B+g_Z,\\
+ \real(d_M+d_R)&=2c-L_1/2-2\delta' u'h'+(L_1/t)g_Z\\
+ &\quad +(1/\beta+\alpha-2)g_A+(1/\alpha+\beta-2)g_B .
+\end{align*}
+The last two coefficients are at most $L_1/t$, with differences
+$1/\alpha-\alpha$ and $1/\beta-\beta$. Write $J'=|h'|/w\le z$.
+Since $z^2-J'^2-1/2\le0$, use $L_1\ge 2w(1-w)$ and
+$\delta'\le1-w$ to conclude
+\[
+ \real\av{d_i}\le c+w(1-w)(z^2-1/2+J'-J'^2).
+\]
+Maximize the last two terms at $J'=\min(z,1/2)$ and use
+$\av{\alpha_i}\ge w$. This proves \eqref{eq:angle}.
+For $z^2\ge1/4$ the bracket in $f$ is concave in $z^2$,
+with right derivative at $1/4$ at most $-l+w^2/4+w/2\le0$.
+Hence it suffices to optimize on $[0,1]\times[0,1/2]$,
+where $B(w,z)>0$.
+
+\subsection{The extremum}
+On this rectangle put
+\[
+ R_0=w^2(1/2-z^2),\quad g=z-wz(1-z),\quad
+ d_b=b^2-2b+1/2,\quad
+ \mathcal E=b^2+f+R_0(d_b-l).
+\]
+
+Choose $(b,l,w_*,z_*)$ as the solution of
+\begin{equation}\label{eq:stationary}
+ \mathcal E=\partial_b\mathcal E=\partial_w f=\partial_z f=0,
+ \qquad p_*=(1-R_0)/(1+R_0)
+\end{equation}
+within radius $10^{-22}$ in each coordinate of
+\begin{align*}
+ b&=.749562591519706274587745,& l&=1.269943114144481693922927,\\
+ w_*&=.942033566235372323809884,& z_*&=.272785143380929256846125 .
+\end{align*}
+Here $R_0$ in $p_*$ is evaluated at the solution.
+Section~\ref{sec:check} certifies existence, uniqueness, the stated
+interval for $p_*$ and global maximality of $f(w_*,z_*)$ at these
+$b,l$. In particular $p_*$ is algebraic by isolation of a real
+solution of rational polynomial equations.
+
+\begin{prop}\label{prop:sharp}
+The minimum $p$ in the terminal relaxation is exactly $p_*$.
+\end{prop}
+\begin{proof}
+On answers $D_b-lc\le B_*:=b^2+f(w_*,z_*)=R_0(l-d_b)$,
+whereas on discards $D_b-lc=d_b-l$. Consequently
+$r\le R_0/(1+R_0)$.
+
+For the reverse bound, take $M=\diag(x,y)$ of unit norm,
+$x\ge y>0$, $2xy=w_*$. Set $R=UMU$ for a real rotation with
+first row $(\sqrt{\lambda},\sqrt{1-\lambda})$, where
+$\lambda=w_*(1-z_*)/(1+w_*)$. This makes
+$g_A=g_B=g_Z=0,\ u'=1,\ h'=-w_* z_*$ and
+\[
+ c=-R_0,\qquad d_M=d_R=w_*(g-1/2).
+\]
+
+Mix this answer and a discard in proportions $1:R_0$. Their mean
+$c$ vanishes. For any slope $b'$ the quantity
+$(1+R_0)\E_P D_{b'}$ is the polynomial $\mathcal E$ in $b'$,
+with $l,w_*,z_*$ fixed and the square $(b'-g)^2$ used without
+truncation. By \eqref{eq:stationary} it equals
+$(1-w_*^2+R_0)(b'-b)^2$. Thus every required moment is nonnegative.
+\end{proof}
+This abstract law gives an obstruction to the moment method alone.
+Its incompatibility with local operations follows from the next
+two sections.

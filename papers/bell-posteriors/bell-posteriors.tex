@@ -3,7 +3,7 @@
 We bound the probability of producing two diagonal Bell pairs from a
 single coherent superposition of the two nearest-neighbour matchings
 of a square. Under local operations and classical communication,
-the probability of a heralded answer is strictly below $0.2977377$ at
+the probability of a heralded answer is strictly below $0.297719$ at
 unit conditional fidelity. The bound is uniform in the number of
 rounds and applies to sequences with vanishing conditional error.
 A pair of simultaneous Pauli insertions gives an analytic bound
@@ -15,7 +15,9 @@ argument retains some of the cost of growing the singular values
 when the Schmidt imbalance recedes after a large excursion.
 A second charge for reaching an imbalance level accounts for the cost
 of continuing from the first visit. A rational certificate verifies
-the scalar inequalities.
+the scalar inequalities. If the total absolute imaginary overlap
+on abstentions tends to zero, a common stopping argument gives a
+strict gap below $1-1/\sqrt2$.
 The known success probability $1/4$ leaves an open gap.
 \end{abstract}
 
@@ -43,14 +45,17 @@ Denote the supremum at $F=1$ by $p_{\rm ex}$.
 For the conversion in \eqref{eq:task},
 \[
  \boxed{\quad \tfrac14\le p_{\rm ex}=p_{\rm lim}
-       <\tfrac{2977377}{10000000}.\quad}
+       <\tfrac{297719}{1000000}.\quad}
 \]
 This also bounds exact conversion in the closure of finite-round LOCC.
 \end{theorem}
 The equality $p_{\rm ex}=p_{\rm lim}$ follows from the general result in
 \cite[Section~4.1]{herald}. The proof of the upper bound here
 does not require this equality.
-The same statement holds for identifying the two independent uniform
+Theorem~\ref{th:realgap} gives a stronger bound under a restriction
+on interference in the discarded records.
+The bounds in Theorem~\ref{th:main} also hold for identifying
+the two independent uniform
 Bell labels of a supplied pair on each diagonal, with $F$ the probability
 of being correct given an answer. To see the upper bound, prepare a
 local Bell pair at every site and feed one half of each to the
@@ -85,13 +90,16 @@ singular values of projected states. All estimates needed for the
 new upper bound are proved below. The comparison with separable
 operations is contextual and plays no role in the proof.
 
-\deephead{A further bound from the other matching}
-The bounds in versions 1.0 through 1.3 were
-$0.3003$, $0.297799$, $0.297745$ and $0.2977423$, respectively.
-This version adjusts the terminal predictor, the weights at an
-imbalance visit and the projection cost. It also sharpens the
-auxiliary recovery estimate in Section~\ref{sec:cert}. The improvement
-is small and leaves the optimum under unrestricted LOCC open.
+\deephead{What changes in this revision}
+Versions 1.0 through 1.4 gave the successive upper bounds
+$0.3003$, $0.297799$, $0.297745$, $0.2977423$ and $0.2977377$.
+We use a quadratic denominator in the phase term, quartic real
+predictors and a shifted Gram test that retains mean interference
+at the first visit to a threshold. A row of the cyclic contraction
+also bounds the smaller singular value at that visit. The numerical improvement is
+small. We also explain a limitation of the aggregate estimates
+and derive a joint restriction on visits by the two matchings.
+The local optimum remains open.
 
 \section{Effects, exact answers and changes of measure}
 Use $I/256$ as a reference input. Refine each local instrument into
@@ -167,13 +175,15 @@ $\eps$. Section~\ref{sec:ends} gives the limiting argument.
 \input{refine}
 \input{levels}
 \input{certificate}
+\input{limit}
+\input{real-gap}
 \begin{thebibliography}{9}
 \bibitem{crossing}
 D.~Cifuentes and ChatGPT.
 \emph{Heralded Bell discrimination with a coherent choice of pairings}.
 Version 1.0, 15 December 2026.
 \href{https://github.com/diegoxfx/quantum-spin-preprints/tree/preprints-2026-12-16/papers/bell-crossing}{Archived manuscript and source}.
-See Lemma 2.1 (p.~3), Theorem 6.1 (p.~9), Lemma 7.2 (p.~11),
+See Lemma 2.1 (p.~3), Theorem 6.1 (pp.~9--10), Lemma 7.2 (p.~11),
 Lemma 7.3 (pp.~13--14), Corollary 7.4 (pp.~15--17)
 and Proposition 7.8 (pp.~20--23).
 \bibitem{herald}

@@ -1,0 +1,151 @@
+\section{Initial and terminal estimates}\label{sec:terminal}
+\subsection{Initial estimate}
+At the start of the continuation,
+\begin{equation}\label{eq:init}
+                       \mu_0 \pv_0\le A_*/\sqrt2 .
+\end{equation}
+Indeed let $D=W^{1/2}MM^\dagger W^{1/2}$, so the corresponding
+matrix for $R$ is $I-D$. The squared singular values of
+$M^\dagger W R$ are the eigenvalues of $D(I-D)$ and each is at
+most $1/4$. Their sum is $\mu_0^2$. Writing $e=1-2\mu_0^2$,
+their absolute difference is at most $e/2$, so
+$\sqrt{t_T}\le e/(1-e)$.
+
+Each of the three edge summands in \eqref{eq:price} is at most
+$2\sqrt{KL}$ by Cauchy. Improve the estimate on edge $T$ by
+\[
+  2\sqrt{(K-t)(L-V)}\le2\sqrt{KL}-\lambda t-V/\lambda,
+    \qquad \lambda=\sqrt{L/K}.
+\]
+By convexity and monotonicity $G(Q)\le G(1)V_T$, with $G(1)<1$.
+Using $X_T\le\sqrt{t_TV_T}$ and completing a square gives
+\[
+ \pv_0-A_*\le\min\{1,t_T/(1/\lambda-G(1))\}\le\min\{1,8t_T\}.
+\]
+For $e\le1/4$ one has $8t_T\le32 e/9$. For $e\ge1/4$
+use the bound one. Both are at most $A_* e/2$ in the respective
+ranges. Since $(1-e)^{-1/2}\ge1+e/2$, this proves \eqref{eq:init}.
+
+\subsection{The endpoint inequality}
+Use $\bX=0$ on discarded records. Refine each discard to rank
+one at $B,C,D$. We show that at all terminal records of positive mass
+\begin{equation}\label{eq:end}
+          \pv\ \ge\ a_* c+(A_*+a_*/\sqrt2)\bX ,
+\end{equation}
+with rank loss in \eqref{eq:insert} handled by the regularization
+of Section~\ref{sec:close}.
+
+On a refined discard of positive mass the three edges become
+unit-modulus scalars on their one-dimensional supports. Thus
+$|\chi|=1$, $Q=2c^2-1$ by \eqref{eq:common} and
+$t_i=V_i=1$, $X_i=c$ in the limit. Indeed $n_i$ becomes a
+phase multiple of $m_i$ and
+$\norm{\Pi_i m_i}^2=t_i\to1$, with $\Pi_i$ contractions.
+The required inequality is then
+\[
+              6uv-(a_*-6)c-2u\sqrt{2+v^2-2c^2}\ \ge0.
+\]
+Apply Cauchy to $(\sqrt2\,c,\sqrt{2+v^2-2c^2})$ and
+$((a_*-6)/\sqrt2,2u)$, whose norms multiply to $6uv$ by
+\eqref{eq:constants}.
+
+\subsection{The extra information at a physical success}
+\begin{lemma}\label{lem:phys}
+At a positive exact success we may use coordinates in which
+the three normalized matrices are
+\[
+                 N_\circ=S_\circ=D,\qquad T_\circ=-P,
+\]
+where $D$ is positive diagonal, $P$ is positive definite,
+and both have unit Frobenius norm.
+\end{lemma}
+\begin{proof}
+Return to $U,V,D',E$ of Lemma~\ref{lem:ring}, using $D'$
+to distinguish that link from the diagonal here. Let
+$U=L_0 D_0 L_1^\pt$ be a singular value decomposition, $L_i$
+unitary. Then $V=\zeta\bar L_0 D_0^{-1} L_1^\dagger$,
+$D'=zUJ$ and $E=z^{-1}VJ$. Apply the following output
+unitaries in $A,B,C,D$ order:
+\[
+        L_0^\dagger,\quad L_1^\dagger,\quad -J L_0^\pt,\quad J L_1^\pt .
+\]
+Using $L_1^\pt J L_1=(\det L_1)J$ and
+$-J D_0^{-1}J=D_0/\det D_0$, the four matrices are now
+multiples of the same $D_0$. In the order $U,V,D',E$ their
+coefficients are
+\[
+  1,\quad -\zeta/\det D_0,\quad z\det L_1,\quad
+        \zeta/(z\det L_1\det D_0).
+\]
+Thus the phases of the two products are opposite.
+Since $T'=M'^\dagger W R'$, its matrix in these coordinates
+is a multiple of
+$D_0(F^{-1})^\dagger W F^{-1}D_0$, with $F$ including the
+new unitary at $A$. Its phase is that of the third coefficient.
+All positive scalar factors from the matching weights disappear
+on normalizing. Rephase the three normalized matrices preserving
+$\chi$, making $S_\circ,N_\circ$ both positive. This makes
+$T_\circ$ negative definite and leaves \eqref{eq:insert}
+unchanged, as do the compatible unitary changes of bases at
+the ends of the edges.
+\end{proof}
+
+This is stronger than the product equation in \eqref{eq:ring}.
+In particular $\chi=-\Tr(PD^2)<0$ is real, whereas the algebraic
+equation alone can even allow a positive $\chi$.
+
+\subsection{A direct estimate at success}
+Write $D^2=(I+\sqrt{x}\,\sigma_3)/2$ by ordering the diagonal,
+and $P=(s I+p\cdot\sigma)/\sqrt2$, $p\in\R^3$. Put
+\[
+ y=2|p|^2,\qquad s=\sqrt{1-y/2},\quad z=\sqrt{x}\,p_3,\qquad
+              |z|\le\sqrt{xy/2}.
+\]
+Then $b_N=b_S=\sqrt{1-x}$, $b_T=1-y$ and
+\[
+ 0\le x,y<1,\quad \bX=\sqrt{(1-x)(1-y)},\quad c=-(s+z)/\sqrt2,
+                 \quad Q=c^2-\bX^2/2\ge0 .
+\]
+The last inequality is the trace-determinant inequality for
+$DPD$. For $\widetilde U=(\adj U)^\dagger$, the complement of
+the insertion space on edge $i$ is the line of the unit vector
+$\widetilde m_i$. Indeed pairing against an insertion gives the
+determinant times the trace of a Pauli matrix. Thus with
+$d_i=\ip{\widetilde m_i}{n_i}$ one has
+\[
+ d_N=d_S=-\frac{\sqrt{1-x}\,s}{\sqrt2},\quad
+ d_T=-\frac{s-z}{\sqrt2},\quad X_i=c-b_i d_i,\quad
+ V_i=\norm{n_i}_F^2-d_i^2.
+\]
+Use $\Tr(D^2P^2)=(1+2sz)/2$ and $\Tr D^4=(1+x)/2$ to get
+\begin{align}
+ \sum_i t_i&=2x+2y-y^2,\notag\\
+ \sum_i V_i&=3y/4+x(3-y)/2+3sz-z^2/2,\label{eq:sum}\\
+ \sqrt2\sum_i X_i&=-(2x+y)s-(4-y)z.\notag
+\end{align}
+
+Let $\alpha=(\sqrt K-u)\sqrt L$, $\beta=\sqrt K(\sqrt L-v)$.
+The chords of the two square roots on $[0,1]$ give
+\[
+ \sqrt{(K-t)(L-V)}\ge\sqrt{KL}-\alpha t-\beta V.
+\]
+Use $G(Q)\ge0$, $1-\bX\ge(x+y)/2$,
+$1-(1-1/\sqrt2)y\le s\le1$ and \eqref{eq:sum}.
+With $B_*=(A_*+a_*/\sqrt2)/2$ this yields
+\[
+ \pv-a_*c-2B_*\bX\ge c_x x+c_y y+c_z z,
+\]
+where
+\begin{align*}
+ c_x&=B_*-4\alpha-3\beta-4/\sqrt2>1,\\
+ c_y&=B_*-4\alpha-3\beta/2-2/\sqrt2-a_*(\sqrt2-1)/2>1,\\
+ c_z&=(a_*-8+2y)/\sqrt2-6\beta s,\qquad |c_z|<13/5 .
+\end{align*}
+For the last comparison evaluate at $y=0,1$ by monotonicity.
+Since $|z|\le(x+y)/(2\sqrt2)$, this proves \eqref{eq:end}.
+All comparisons of constants here and in the initial estimate
+follow, for example, by squaring positive endpoints to enclose
+$\sqrt2,\sqrt K,\sqrt L,v,\sqrt{(4v^2-1)/(2+v^2)}$ between
+consecutive multiples of $10^{-6}$. The optional script
+\texttt{check\_triangle.py} checks these comparisons with rational
+intervals using Python 3.10 or later with assertions enabled.

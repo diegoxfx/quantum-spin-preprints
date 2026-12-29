@@ -1,0 +1,94 @@
+\section{The two quadratic forms}\label{local}
+
+\subsection{Exact answers}
+Superscripts $\pt,\dagger$ and the bar denote transpose, adjoint
+and entrywise conjugation. Let $h$ be the physical weight of a
+positive exact record. We recall the calculation of
+\cite[Section~2.1]{neighbor}. In corrected output bases put
+\[
+ M=A_0B_0^\pt,\quad N=C_0D_0^\pt,\quad
+ R=A_1D_1^\pt,\quad S_1'=C_1B_1^\pt .
+\]
+The output condition is
+\[
+             M_{ab}N_{cd}+R_{ad}(S_1')_{cb}
+                  =\eta\delta_{ac}\delta_{bd},\qquad |\eta|^2=2h .
+\]
+Across $AB:CD$ the right side has rank four, while the first
+term has rank at most one. Therefore
+$\rank R\,\rank S_1'\ge3$, forcing both matrices to be invertible.
+Exchanging $B,D$ proves the same for $M,N$ and hence every
+two-row local block is invertible. Contract $a,b$ against
+$x,JM^\pt x$ to kill the first term. Then $R^\pt x$ is
+proportional to $JM^\pt x$ for all nonzero $x$, giving
+$R=zMJ$ for some scalar $z\ne0$. Contracting $a,d$ with
+$x,M^\pt x$ and substituting back gives
+\begin{equation}\label{eqs}
+     N=\eta M^{-\pt},\qquad S_1'=z^{-1}NJ,\qquad R=zMJ .
+\end{equation}
+Consequently $R N^{-1} S_1'=-M$. In particular
+\begin{equation}\label{translate}
+       A_0B_0^\pt=-A_1 U B_1^\pt,\qquad
+       C_0D_0^\pt=C_1 U^{-1}D_1^\pt,\qquad
+                   \prod_I |\det I_1|=2h .
+\end{equation}
+
+\subsection{Forms along the tree}
+Here the maps can have arbitrary local output dimensions. Write
+$\Gamma(V)=SVT$, with $S,T$ as in Theorem~\ref{main}. Its
+adjoint for the Hilbert--Schmidt inner product is
+$\Gamma^\dagger(V)=S^\dagger V T^\dagger$.
+At a node use the two nonnegative quadratic polynomials on the
+real vector space of complex matrices of order two,
+\begin{align}
+ F_L(V)&=w(C_0D_0^\pt+C_1(\Gamma^\dagger(V))^\dagger D_1^\pt),
+                                                        \notag\\
+ F_R(V)&=w(A_0B_0^\pt-A_1\Gamma^{-1}(V) B_1^\pt).
+                                                        \label{forms}
+\end{align}
+Write $a_i=F_i(0)$, $i=L,R$.
+For every fixed $V$ the value is bilinear in the two cumulative
+effects $E_I=[I_0,I_1]^\dagger[I_0,I_1]$ of its pair. This
+follows by expanding the squared norm, in which each term
+contains one block $I_j^\dagger I_k$ per site up to transposes
+or conjugations. Thus these values are additive on a complete
+separable split of the pair. Each outcome of such a split has
+a single product map after fine graining. The sum of the two-site
+child effects equals the two-site parent effect.
+
+The quadratic terms of \eqref{forms} are
+$\tau(V^\dagger P_i V Q_i)$, with
+\begin{align*}
+ P_L&=S D_1^\pt\ol D_1 S^\dagger,&
+ Q_L&=T^\dagger C_1^\dagger C_1 T,\\
+ P_R&=S^{-\dagger} A_1^\dagger A_1 S^{-1},&
+ Q_R&=T^{-1}B_1^\pt\ol B_1 T^{-\dagger}.
+\end{align*}
+For each pair set
+\begin{equation}\label{d}
+      d_i=\sqrt{\det P_i\det Q_i}
+                   =(\det(P_i\otimes Q_i))^{1/4}.
+\end{equation}
+These numbers are independent of $S,T$. The tensors $P_i\otimes Q_i$
+are additive on such a split, since they are obtained by linear
+operations on the product effect. Hence $d_i$ is superadditive,
+with parent value at least the sum over the children. Indeed for
+any positive semidefinite $n$ by $n$ matrix $H$ one has
+\[
+       (\det H)^{1/n}=\inf_{Z\succ0,\det Z=1}\Tr(ZH)/n .
+\]
+Apply the arithmetic-geometric mean to $\sqrt Z H\sqrt Z$.
+When $H$ is invertible use a multiple of its inverse for equality.
+At the boundary apply the formula to $H+\eps I$ and take a limit.
+By \eqref{translate}, $d_Ld_R=2h$ at a positive exact answer.
+
+All quantities on a pair in this section include the weights
+of the maps on that pair. For a probability-law version,
+normalize each cumulative effect to trace four and use the
+reference input $I_{256}/256$. Products of the removed factors
+$\Tr E_I/4$ are precisely the reference masses or densities.
+The same equalities and inequalities then hold in conditional
+expectation. In particular this convention handles continuous
+outcome spaces. A sum of $h$ over answers in this paper means
+the integrated physical probability, using reference weights
+if the cumulative effects have been normalized.

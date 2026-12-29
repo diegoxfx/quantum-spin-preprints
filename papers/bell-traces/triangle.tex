@@ -1,0 +1,117 @@
+\section{Reduction to a triangle}\label{sec:reduce}
+In an exact protocol refine every success to a product of
+two-row maps, incorporating corrections. A positive decomposition
+of a pure output consists of multiples of that output.
+Use the maximally mixed product input as the reference law
+for the prefix. Remove local scalar factors into this law so
+that the accumulated local effects have trace four. With
+$\mathcal K=\bigotimes_i K_i$, put
+\[
+ m_s=\mathcal K u_s,\quad P_s=\norm{m_s}^2,\quad
+ g=\sqrt{P_0P_1}.
+\]
+The $P_s$ are nonnegative martingales starting at one. At a
+record write $h$ for the physical success weight of a continuation
+on $(m_0+m_1)/\sqrt2$, without renormalizing this input.
+To obtain a conditional probability divide by the squared norm
+of this vector when positive.
+
+Suppose laboratory $A$ now has joint support dimension at most
+two. By symmetry its choice is immaterial. Across $AB:CD$, the
+first matching has rank at most one and the second contributes
+the product of its edge ranks. Since $Y$ has rank four, both
+edges of the second matching must have rank two on any path to
+positive success. The cut $AD:CB$ gives the same for the first.
+Assume these ranks henceforth, so $P_s>0$ and $A$ has dimension
+two on its support. Write
+\[
+ m_0=\sqrt{P_0} M_{AB}N_{CD},\qquad
+ m_1=\sqrt{P_1} R_{AD}S_{CB},
+\]
+using coefficient matrices of Frobenius norm one and absorbing
+phases into them. Put
+\[
+ W=(MM^\dagger+RR^\dagger)^{-1},\qquad
+ c_W=\real\Tr(N^\dagger S M^\dagger W R).
+\]
+\begin{theorem}\label{th:local}
+Every exact LOCC continuation satisfies
+\begin{equation}\label{eq:local}
+ h\le g\,\frac{A_*-\sqrt2\,a_* c_W}{2(A_*+a_*/\sqrt2)} .
+\end{equation}
+\end{theorem}
+A zero cross block at $B,C$ or $D$ makes $c_W=0$ by contraction
+at that laboratory. Theorem~\ref{th:root} follows by stopping
+on the first visit to \eqref{eq:stop} and averaging
+$h\le\aT g\le\aT(P_0+P_1)/2$ on these records. The total of
+the last average of the two weights on any stopping line is at
+most one by optional sampling or truncation. No martingale
+assumption on $c_W$ before the stop is needed.
+
+\subsection{Accounting for all future operations at the qubit}
+For the continuation we absorb branch weights into the local
+maps, so sums over children are literal sums. Let $F$ be the
+subsequent filter at $A$, and use primes for updates of $M,R,S,N$
+by all other parties. Set
+\[
+ w_A=\tfrac12\Tr(W^{-1}F^\dagger F),\qquad
+ T'=M'^\dagger W R',\qquad
+ \mu=w_A\norm{T'}_F\norm{S'}_F\norm{N'}_F.
+\]
+Initially $w_A=1$. Under local maps $L_i$ at $B,C,D$ the three
+edges transform as
+\[
+ T'\mapsto\bar L_B T' L_D^\pt,\qquad
+ S'\mapsto L_C S' L_B^\pt,\qquad
+ N'\mapsto L_C N' L_D^\pt.
+\]
+At positive mass let $m_i$ for $i=T,S,N$ be the three matrices
+$T',S',N'$ divided by their respective norms, also written
+$T_\circ,S_\circ,N_\circ$. The indices $i$ on these matrices
+are distinct from the matching indices $s=0,1$. Define
+\[
+ \chi=\Tr(N_\circ^\dagger S_\circ T_\circ),\quad c=\real\chi,\quad
+ b_i=2\sigma_{i,1}\sigma_{i,2},\quad
+ \bX=(b_N b_S b_T)^{1/2},
+\]
+where $\sigma_{i,j}$ are the singular values of $m_i$, using
+zero for a missing singular value. The quantity $\mu$ is
+superadditive over children by Cauchy applied to the two
+changing edge norms. The signed quantity $\mu c$ is additive,
+by linearity in the acting effect, including at mass zero by
+continuity. Initially $\mu_0 c_0=c_W$.
+
+\begin{lemma}\label{lem:ring}
+At each positive exact success $\nu$ one has
+\begin{equation}\label{eq:ring}
+ N_\circ=-S_\circ H T_\circ\quad\text{for some }H\succ0,\qquad
+ 4h_\nu\le2\sqrt2\, g\,\mu_\nu \bX_\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the four invertible two-row link matrices
+$U=FM'$, $V=\sqrt{P_0}N'$, $D=FR'$, $E=\sqrt{P_1}S'$.
+The output equation is
+$U_{ab}V_{cd}+D_{ad}E_{cb}=\zeta\delta_{ac}\delta_{bd}$
+with $h_\nu=2|\zeta|^2$. For
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+contracting $a,b$ with $v,JU^\pt v$ gives
+$D^\pt v$ parallel to $JU^\pt v$ for every $v$.
+Hence $D=zUJ$ for some $z\ne0$. Contracting $a,d$ with
+$v,U^\pt v$ gives $VU^\pt=\zeta I$ and then $E=z^{-1}VJ$
+by substitution. In particular $V=-EU^{-1}D$ and
+$|\det U\det V|=|\det D\det E|=|\zeta|^2$.
+Thus
+\[
+ N'=-\sqrt{P_1/P_0}\,S'(M')^{-1}R'
+    =-\sqrt{P_1/P_0}\, S'(M'^\dagger W M')^{-1} T' .
+\]
+Normalization gives the first claim. Taking the geometric mean
+of the two determinant formulas and using
+$w_A\ge|\det F|/\sqrt{\det W}$ gives
+\[
+ 4h_\nu=8g|\det F|\sqrt{|\det M'\det R'\det S'\det N'|}
+       \le8g w_A\sqrt{|\det T'\det S'\det N'|},
+\]
+which gives the second.
+\end{proof}

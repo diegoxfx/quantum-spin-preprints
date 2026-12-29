@@ -1,0 +1,39 @@
+\section{Integration, singularities and approximate stops}\label{sec:close}
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+Start with a finite tree. Include the terminal refinements on
+both success and discard. To justify the full-rank calculations,
+at each of $B,C,D$ use fixed input coordinates for the continuation
+of local dimension $d$. Replace every cumulative local effect $E$
+by
+\[
+           (1-\epsilon)E+\epsilon(\Tr E)I/d .
+\]
+Omit zero maps. These effects are positive definite, preserve
+each local sum, and leave the initial identities unchanged.
+Realize them by their positive square roots, using the quotient
+of child and parent square roots as the next map. Local polar
+isometries on output supports do not affect the contractions or
+projection norms. No success condition is imposed on the perturbed
+leaves. A success of zero weight in the original tree is treated
+as a discard throughout.
+
+Apply Lemma~\ref{lem:prop} in this regularized tree and then
+pass to the limit at the leaves. All quantities in
+\eqref{eq:price} are uniformly bounded. A vanishing mass
+therefore contributes zero. At each positive success the edge
+ranks are two in the limit, so the projections are continuous
+and \eqref{eq:end} holds. At a positive-mass discard use the
+rank-one limit established above. For general outcome measures
+at fixed depth, use scalar densities with local effect traces
+normalized to $d$ and the removed factors in the reference
+law. The arguments with sums apply to integrals and boundedness
+of all masses in these coordinates gives dominated convergence.
+
+Using the additivity of $\mu c$ and \eqref{eq:init} gives
+\[
+ (A_*+a_*/\sqrt2)\sum_{\nu\ {\rm success}}\mu_\nu \bX_\nu
+     \le\mu_0\pv_0-a_*\mu_0 c_0\le A_*/\sqrt2-a_*c_W.
+\]
+Apply Lemma~\ref{lem:ring} and sum to obtain \eqref{eq:local}.
+Truncation gives the finite-time assertion by monotone convergence.
+\end{proof}

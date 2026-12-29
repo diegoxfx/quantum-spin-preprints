@@ -9,7 +9,7 @@ at every turn, conditional on all preceding classical results.
 There is no extra quantum space at this laboratory.
 
 \begin{theorem}\label{th:projective}
-If two opposite laboratories operate this way, with unrestricted
+If any two laboratories operate this way, with unrestricted
 local instruments at the other two, the sharp probability of
 exact conversion is $1/4$, also for limits of fidelity tending to
 one. All four sites can act repeatedly.
@@ -18,12 +18,12 @@ More generally, in any finite exact conversion tree, consider at
 each site on a positive success path the first local turn with
 at least two outcomes each admitting positive subsequent success.
 If $p>1/4$, on a set of successes of physical probability at least
-$p-1/4$, two adjacent sites each have such a first turn and at
+$p-1/4$, at least three sites each have such a first turn and at
 each of them the sum of the ranks of the accumulated effects
 over these viable outcomes is at least five.
 \end{theorem}
 
-The second assertion is a requirement on two different turns
+The second assertion is a requirement on three different turns
 on the same path. A rank sum of five is possible, for example,
 with ranks three and two. It is not a sufficient condition for
 an improvement. If a turn is realized by an isometry followed by
@@ -64,21 +64,30 @@ Consider the resulting first actual turns. Mark a turn before
 reading its outcome if all its viable effects have rank at most
 two. Also mark a final execution of a postponed composition.
 The latter has an unchanged effect thereafter, so its rank on an
-exact positive answer is two as well. If both ends of some diagonal
-have marked first turns, stop just before the first marked turn
-that completes such a diagonal. This choice is predictable from
-the history and the instrument about to be used. The site acting
-next is untouched and its opposite has rank two on any contributing
-history. The new site has rank two after the turn on all positive
-successes. Thus Theorem~\ref{thm:opposite} applies, including if
-either of the two sites will act again. If no diagonal qualifies,
-stop at termination and count zero on that history. The mean of
-$(P_0+P_1)/2$ at the stop is one, so the total probability of
-successes with a qualifying diagonal is at most $1/4$.
+exact positive answer is two as well. Stop just before the second marked
+first turn at distinct sites, or at termination with zero count
+if there is no such turn. The decision is made from the simulated
+history and the next instrument, before reading its outcome.
+The second site is untouched, so its cross block vanishes.
+On contributing histories the first marked site has rank two
+since ranks cannot increase and rank below two excludes success.
+The new site has rank two after the turn on all positive successes.
 
-On each remaining positive success, at least one site on each
-diagonal has an unmarked first turn. These two sites are adjacent.
-Each has a viable outcome of rank at least three and at least one
+If two earlier sites are already fixed,
+\cite[Lemma~3.1]{restrict} suffices since the incoming site
+has zero cross block. With just one earlier fixed site,
+apply Theorem~\ref{thm:opposite} for an opposite pair.
+For neighbors apply \cite[Theorem~3.3]{restrict}, which permits any
+number of outcomes and only requires rank at most two after this
+turn on the counted answers. In all cases later local filters
+are allowed. The conditional weight is at most $(P_0+P_1)/8$.
+Since $(P_0+P_1)/2$ is a martingale of initial mean one, successes
+with at least two marked first turns have total probability
+at most $1/4$. The choice between tests depends only on the past.
+
+On each remaining positive success, at least three sites have
+unmarked first turns. Each has a viable outcome of rank at
+least three and at least one
 more of rank at least two. These are exactly the accumulated
 effects at the respective first choices in the original tree.
 This proves the second assertion.
@@ -87,7 +96,7 @@ For projective measurements within dimension four each such sum
 is at most four. If $K$ is the preceding accumulated map, the
 ranks of $K^\dagger \Pi_j K$ are at most the ranks of the mutually
 orthogonal projectors $\Pi_j$. This holds also after a unitary
-change of basis. Hence the two specified opposite sites have marked
+change of basis. Hence the two specified sites have marked
 first turns on every positive success. The flag protocol uses
 complementary rank-two projectors and attains the bound. To see
 that it fits the local dimension, map each measured two-dimensional
@@ -100,13 +109,33 @@ $2p(1-F)$ since a normalized output product across such a cut has
 squared overlap at most $1/2$ with the target, also after local
 environments are traced out. Use positive probability of a
 remaining answer in place of viability. The same postponement
-works. At the two specified sites first choices have rank at most
-two on answers. For a postponed composition executed at the end,
-keep the indicator of this case and the unchanged terminal effect.
-In the weak limit at the two recorded first turns the first rank
-condition is closed, and the second case has rank two on positive
-answers by equality with the terminal effect. The limiting argument
-of Theorem~\ref{thm:opposite} gives the asserted upper bound.
+works. At either designated site a genuine first choice has
+rank at most two on retained answers. A postponed composition
+executed at the end can instead be recognized by its unchanged
+terminal effect.
+
+Stop just before the second of the two designated first turns,
+padding missing visits on abstentions with identity operations.
+Retain the effects before and after each such turn and at
+termination, the site identities, execution types, answer bit
+and corrected terminal maps. These data lie in a common compact
+space after trace normalization and compression of environments
+as in Section~\ref{sec:repeat}. Take a weak limit along a
+subsequence attaining the limsup. Test conditional product-effect
+identities only against continuous functions of records already
+observed. This passes the identities to the limit, and positivity
+gives support inclusion, so the earlier rank bound persists.
+The constraint of rank at most two for a genuine choice is closed.
+For a final execution, equality of its effect with the terminal
+effect is closed. Positive answers in the limiting law are exact
+since their mean orthogonal weight tends to zero, so their
+terminal ranks are two. Thus
+the same two conditional estimates apply in the limiting law,
+as in Theorem~\ref{thm:opposite} and the limiting argument
+for \cite[Theorem~3.3, pp.~4--5]{restrict}. The second
+designated turn need not be the last first visit. Both tests
+use only the current pair of sites and the subsequent
+completeness identities. Averaging again gives $1/4$.
 \end{proof}
 
 For discrimination the same argument applies to the accumulated

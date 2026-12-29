@@ -1,0 +1,124 @@
+\input{header}
+\newcommand{\ep}{\epsilon}
+\newcommand{\ma}{m_{\!a}}
+\newcommand{\no}{n_{\!d}}
+\newcommand{\vo}{v_{\!ad}}
+\newcommand{\de}{\mathcal D}
+
+\begin{abstract}
+Four laboratories share a coherent choice of two Bell matchings
+on a square and seek a pair on each diagonal. Suppose one party
+has reduced its memory to a qubit while another can still
+distinguish the matchings. If one neighbor of the qubit waits
+until the other neighbor also reaches a qubit, the sharp success
+probability is $1/4$. The three active parties may act arbitrarily
+often and all four may act after the second compression. We
+derive necessary conditions for equality and compare the two
+orders on the same deterministically reachable input. With
+two opposite qubits, one distinguishing laboratory and two
+planes of principal cosines $a\ge b$ at the fourth, the optimum
+is $1/4$ if the distinguishing party waits. In the reverse order
+it is at most $1/4-(a-b)^2/8$ and equals $(1+b)/8$ at $a=1$.
+We give an exact formula on a two-dimensional region and find
+a sharp transition for a diagonal strategy on $b=0$. The upper
+bounds allow two successive complete separable instruments.
+The unrestricted local optimum on the original square remains open.
+\end{abstract}
+
+\section{Which laboratory waits?}
+The source at laboratories $A,B,C,D$ in cyclic order and the target are
+\begin{equation}\label{eq:source}
+ \psi=(\ket{0000}\Phi_{AB}\Phi_{CD}
+          +\ket{1111}\Phi_{AD}\Phi_{CB})/\sqrt2,\qquad
+ Y=\Phi_{AC}\Phi_{BD},\qquad
+ \Phi=(\ket{00}+\ket{11})/\sqrt2 .
+\end{equation}
+Each party holds a flag and a data qubit. One copy is supplied
+with no other shared entanglement. A success is heralded and
+exact, allowing local corrections. To see the benchmark,
+measure the four flags in the sign basis and accept odd parity.
+The identity
+\[
+ \delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}
+           =\ep_{ac}\ep_{bd},\qquad
+ \ep=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\]
+gives eight successes each of weight $1/32$ \cite[Theorem~6.1]{square}.
+
+In a protocol using local operations and classical communication
+(LOCC), refine all records to single local maps. Their two
+column blocks correspond to the two flags. A site \emph{distinguishes}
+the matchings when the column spaces of its two blocks are orthogonal.
+A site has \emph{reached a qubit} when their joint span has dimension
+at most two, regardless of any extra output space. An isometry
+allows the use of just this span. These conditions refer to the
+maps at that record. We ask how the first compression affects
+the rest of the protocol.
+
+\begin{theorem}[Waiting rule]\label{th:rule}
+Consider a stopping line at which one laboratory, called $B$,
+has reached a qubit and at least one other laboratory still
+distinguishes the matchings. Call the neighbors of $B$ by the
+names $A,C$. Choose one, say $C$, to wait at this record.
+Until $A$ reaches a qubit, only $A,B,D$ may operate. Thereafter
+all four parties may act freely. The total probability of
+successes covered by this rule is at most $1/4$. All roles
+may be chosen at the record. The bound is attained.
+\end{theorem}
+A stopping line is a family of mutually exclusive records with
+no record a proper ancestor of another. Only successes counted
+through that line must obey the rule. The sign protocol can
+use $B$ and then $A$ first. Previous sufficient rules include
+waiting for both of two sites to compress
+\cite[Theorem~12.1]{square} and requiring that the next actor be a neighbor
+of $B$ that still distinguishes the matchings and compresses
+to a qubit on that turn
+\cite[Theorem~3.3]{restricted}. Here even $D$ may retain
+its full input dimension after $A$ compresses. No lower bound
+on measurement strength or upper bound on the number of turns
+is required.
+
+\paragraph{The input at the stop.}
+Identify a bipartite vector with its coefficient matrix in
+the indicated order. Use $\tau(Z)=\Tr Z/2$ (also in larger
+spaces) and $w(Z)=\tau(Z^\dagger Z)$. By factoring the two
+links to $D$ and redistributing the two scales, write
+\begin{equation}\label{eq:input}
+ \Psi=\frac{M_{AB}(Un)_{CD}+(Vr)_{AD}S_{CB}}{2\sqrt2},
+ \qquad w(M)=w(S)=1,\qquad U^\dagger U=V^\dagger V=I_2 .
+\end{equation}
+Here $M,S$ have two columns and $n,r$ have two rows. Set
+$v=Vr$, $x=w(n)$, $y=w(r)$ and $\sigma=x+y$. Zero links
+preclude success as proved below. Unused local dimensions
+can be padded. At the three sites $A,C,D$ the respective
+orthogonality conditions are
+\begin{equation}\label{eq:zero}
+ M^\dagger V=0,\qquad S^\dagger U=0,\qquad nr^\dagger=0 .
+\end{equation}
+This equivalence assumes full link ranks. If any one condition
+holds then $\norm{\Psi}^2=\sigma/2$. Write $h$ for a single
+success weight and $p=\sum h/\norm{\Psi}^2$ on this fixed
+nonzero input. A link is \emph{flat} if it has two equal
+positive singular values.
+
+\input{transport}
+\input{adaptive}
+\input{equality}
+\paragraph{The remaining order.}
+If only $A$ distinguishes and $C$ must wait, equal weights
+and flat links need not suffice. For a qubit at $D$, the
+criterion is precisely equality of the two principal cosines
+at $C$. We prove this in \secn{sec:orders} and
+Theorem~\ref{ord-th:gap} below. We first give two extensions
+of the waiting rule.
+\input{coherence}
+\input{interleaved}
+\input{orders}
+\input{plane}
+\input{square}
+\input{payoff}
+\input{envelope}
+\input{joint}
+\input{improve}
+\input{threshold}
+\input{references}

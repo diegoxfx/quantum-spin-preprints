@@ -1,0 +1,124 @@
+\section{Transferring a conditional advantage}\label{sec:transfer}
+Consider a record
+\begin{equation}\label{eq:record}
+ E_A=\begin{pmatrix}P&X\\X^\dagger&Q\end{pmatrix},\qquad
+ E_j=\G(t_j)\quad(j=B,C,D),\qquad -1\le t_j\le1 .
+\end{equation}
+Here $E_A$ is an arbitrary positive semidefinite effect of trace
+four. Set
+\[
+ \tau=\Tr/2,\quad x=\real\tau(X),\quad
+ d=\tau(P)-1,\quad T=t_B t_C t_D,\quad
+                    h_0=(1-Tx)/4 .
+\]
+Positivity implies $x^2+d^2\le1$ by taking the partial trace
+over data. The physical input at the record has squared norm
+$1+Tx/2$. In fact the individual matching weights are $1+d,1-d$
+and the real part of their overlap is $Tx/2$. The benchmark $h_0$
+is affine in the free effect. A conditional probability should
+be compared with $h_0/(1+Tx/2)$.
+
+\begin{theorem}\label{th:transfer}
+If a finite LOCC continuation from \eqref{eq:record} has
+unnormalized success weight $h=h_0+\delta$ with $\delta>0$,
+then an explicit finite LOCC protocol from \eqref{eq:task}
+has probability at least
+\[
+                 \frac14+\frac{\delta^2}{1+4\delta}.
+\]
+If $d=0$ or $t_B=t_D$, the lower bound can be replaced by
+$1/4+\delta/(1+|x|)$.
+\end{theorem}
+
+\begin{proof}
+First prepare the three indicated effects, leaving $A$ untouched.
+At each of $B,C,D$ split into $\G(\pm t_j)$ with equal reference
+probabilities. Each resulting tuple is equivalent to the
+prescribed one. Reverse the necessary flag signs and choose
+the sign reversal at $A$ to preserve the product of signs.
+These local input unitaries fix $\psi$. Thus all outcomes can
+run the suitably conjugated continuation, using the same weights.
+
+The successful strategy at \eqref{eq:record} works equally well
+for every effect in an ensemble with mean
+\[
+ \bar E=\begin{pmatrix}(1+d)I&xI\\ xI&(1-d)I\end{pmatrix}.
+\]
+Indeed simultaneous data conjugations by the same real Pauli
+from $\{I,\sigma_x,\sigma_z,J\}$ at all sites preserve both
+matchings, $Y$, and the three scalar effects. They average every
+data block to its normalized trace times $I$. Also include
+complex conjugation of all the effects and of the protocol
+matrices, since the input and target are real. This means using
+the conjugate protocol, with ordinary linear local operations.
+The ensemble has identical success weight on every member.
+Equivalence under input symmetries follows also by observing
+that local maps with the same effect differ only by an isometry
+on their images.
+
+If $t_B=t_D$, a further symmetry is the exchange of the roles of
+$B,D$ together with flipping all four flags. It exchanges the
+two matchings, preserves the target and scalar effects, and
+replaces $d$ by $-d$ in the mean. Relabeling laboratories in
+the protocol requires no transmission of quantum systems.
+We may use $d=0$ in the ensemble mean in this case.
+
+For $0<u<1$ choose this ensemble at $A$ with total reference
+probability $s=u/(1+u)$. The complementary effect, with
+probability $1-s$, is
+\[
+ E^-=\begin{pmatrix}(1-ud)I&-uxI\\-uxI&(1+ud)I\end{pmatrix}.
+\]
+It is positive definite by $x^2+d^2\le1$, and the overall
+mean is $I$. On this complementary record let $B,C,D$ complete
+their measurements to the signs $\G(\pm1)$ with individual
+means $\G(t_j)$. The product $v$ of their signs has mean $T$.
+Site $A$ can then extract $\G(-v)$ with reference weight
+\[
+ \frac{1-u^2(d^2+x^2)}{2(1-vux)} .
+\]
+Indeed the scalar two by two block of $E^-$ dominates this
+multiple of the outer product of $(1,-v)^\pt$ by inversion.
+The success weight is half the extracted weight, by the sign
+protocol. Averaging in $v$, the complementary branch therefore
+contributes, before its own selection probability,
+\[
+ \frac{1+uTx}{4}
+ \left(1-\frac{u^2d^2}{1-u^2 x^2}\right).
+\]
+Combined with $s(h_0+\delta)$ from the first part, the net
+gain over $1/4$ is
+\[
+ \frac{u}{1+u}\left(\delta-
+             \frac{u d^2(1+uTx)}{4(1-u^2x^2)}\right)
+ \ge\frac{u}{1+u}\left(\delta-\frac{u}{4(1-u)}\right).
+\]
+Choosing $u=2\delta/(1+2\delta)$ proves the first assertion.
+
+If the ensemble mean has $d=0$, take $s=1/(1+|x|)$.
+For $x=0$ this is the full instrument. Otherwise the complementary
+effect is $\G(-\operatorname{sgn}x)$, and completing signs achieves
+its affine benchmark directly, including the singular endpoint.
+The net gain is $s\delta$.
+\end{proof}
+
+\begin{cor}\label{cor:equiv}
+Optimality of $1/4$ is equivalent to the bound
+\[
+ h\le\frac{1-t_Bt_Ct_D\,\real\tau(X)}4
+\]
+for all continuations of all records \eqref{eq:record}.
+If the initial optimum is $1/4$, every record with all four
+effects of the form $\G(t_i)$ has exact optimal weight
+$(1-\prod_i t_i)/4$.
+\end{cor}
+\begin{proof}
+The initial tuple itself is among the records and the other
+implication follows from Theorem~\ref{th:transfer}. When all
+four effects are scalar in this sense, finishing the signs
+independently achieves that weight.
+\end{proof}
+
+For example, a gain of $1/100$ in unnormalized weight at one
+such input would give a root gain of at least $1/10400$, or
+at least $1/200$ for equal flag traces. The example specifies the required gains in a hypothetical counterexample.

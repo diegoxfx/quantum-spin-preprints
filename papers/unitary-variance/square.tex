@@ -1,0 +1,123 @@
+\section{Four alternating stages on a Bell square}\label{sec:square}
+Use four laboratories $A,B,C,D$ in cyclic order, with one flag
+and one data qubit each. There is no additional shared resource.
+Consider the one-copy conversion
+\[
+ \frac{\ket{0000}\Phi_{AB}\Phi_{CD}+\ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2}
+       \longrightarrow\Phi_{AC}\Phi_{BD},\qquad
+ \Phi=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\]
+We consider the special records studied in \cite[Section~6]{graphs}.
+Number $A,D,C,B$ by $0,1,2,3$. Keep each accumulated local
+effect at trace four and at sites $1,3$ transpose it in full
+and swap the flag blocks. Let
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{pmatrix},
+ \qquad\Gamma(V)=\begin{pmatrix}I&V\\V^\dagger&I\end{pmatrix}.
+\]
+The reference law uses input $I/256$. A stage on two consecutive
+sites can be any refinement of their effects preserving the
+conditional mean of the tensor product of those effects.
+Thus every sequence of local operations and classical communication
+on those two sites is allowed, as is any complete separable
+instrument with each product Kraus record retained. Indeed,
+dividing out the scalar giving the reference probability preserves
+the indicated mean by completeness. Each stage may use the preceding
+records, including the results of instruments on the other two sites.
+
+Mark any subset of terminal records with $E_i=\Gamma(U_i)$,
+$U_i$ unitary and $U_0U_1U_2U_3=-I$. Their total physical probability
+equals half their reference probability. To see this, the actual
+maps have blocks $[I,T_i]$ up to output isometries, with $T_i=U_i$
+at $0,2$ and $T_i=U_i^\pt$ at $1,3$.
+Setting $V=U_2U_3$, the output has entries
+$(\delta_{ab}\delta_{cd}-(V^\dagger)_{ad}V_{cb})/\sqrt8$.
+These are obtained by local unitaries $V^\dagger,V^\pt$ at $A,B$
+from $(\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb})/\sqrt8$.
+The latter equals $J_{ac}J_{bd}/\sqrt8$ with
+$J_{01}=-J_{10}=1$, $J_{00}=J_{11}=0$. It has squared norm
+$1/2$ and gives the desired Bell pairs after normalization
+and local corrections.
+
+For an ordered pair $i,j$, use the compression
+of \cite[Lemma~7.2]{graphs}, in the convention
+\[
+ R=\begin{pmatrix}a&x^*\\x&B\end{pmatrix},\qquad
+ a=\tau(Q_iP_j),\quad x=X_iX_j,\quad B(Y)=P_iYQ_j .
+\]
+It is linear in the product effect and positive. Indeed for
+$E_i=[G_i,J_i]^\dagger[G_i,J_i]$ and likewise at $j$, evaluation
+on $(v,Y)$ gives
+$\norm{vJ_iG_j^\dagger+G_iYJ_j^\dagger}_F^2/2$ for real $v$.
+At sites $2,3$ act on the second coordinate by the real
+isometry $Y\mapsto-Y^\dagger$. The compression there has
+$b=\tau(Q_2P_3)$, $z=-(X_2X_3)^\dagger$ and $D(Y)=Q_3 Y P_2$.
+With these conventions the two compressed matrices on any marked
+record agree and equal
+\[
+        F(U)=\begin{pmatrix}1&U^*\\U&I\end{pmatrix},
+        \qquad U=U_0U_1=-(U_2U_3)^\dagger .
+\]
+
+For $B=tI$, \cite[Theorems~6.1 and~9.1]{angles} treats
+multiples of unitaries $x$ without a norm cutoff and a related
+five-stage case. Here $x$ may have unequal singular values.
+
+\begin{theorem}\label{th:square}
+Start at identity and allow four stages on $01,23,01,23$,
+respectively. Suppose at the end of the first stage
+\[
+        B=tI,\qquad \norm x_{\op}\le \tfrac34\,\frac{a+t}{2}.
+\]
+Then the maximum physical probability of marked records is $1/4$.
+There is no restriction on the two factors of $D$.
+\end{theorem}
+\begin{proof}
+Condition on the first stage and write $r=(a+t)/2$.
+If $r=0$ no marked record can follow. For $r>0$ use
+$x_0=x/r$. At the end of stage two, let $sr$ be the conditional
+reference probability that stage three ends in a pair of graphs
+on $01$. On these records use the conditional distribution of
+their product $U$, its mean $Z$, and the probability $q$ of being
+marked in stage four given the full record through stage three.
+The case $s=0$ contributes nothing.
+
+Subtract the selected part of the mean on the first pair.
+Positivity gives $sr\le\min(a,t)$ and
+\[
+       |x-srZ|\le\sqrt{(a-sr)(t-sr)}\le r(1-s).
+\]
+On the second pair subtract $qF(U)$ from the compression after
+stage two. This gives \eqref{eq:rest} for the same $b,z,D$ on
+all the requests following this stage-two record.
+Theorem~\ref{th:price} yields
+\[
+          4sr\E q\le r(b+2\ip{z}{x_0}+|x_0|_D^2+\Cst_{x_0}) .
+\]
+All four terms in parentheses are linear in the product of the
+two effects on $23$ for fixed $x_0$. At identity they sum to two,
+since $|x_0|^2+T_{x_0}=1$. Averaging over stage two bounds the
+reference probability by $r/2$ conditional on the first stage.
+Finally $\E r=1$ by linearity of $a$ and
+$t=\tau(P_0)\tau(Q_1)$ in the product on $01$. This gives the
+physical upper bound. For attainment leave stage one empty and
+measure all flags in the sign basis in stages two and three.
+Odd parity has reference probability $1/2$ and meets the marking
+condition. The last stage can be empty.
+\end{proof}
+
+The norm hypothesis on $x$ can be omitted if
+$\norm{x-srZ}_{\op}\le r(1-s)$ for every nonzero request law,
+by the other case of Theorem~\ref{th:price}. In particular this
+holds for $s=1$. One may also mix these hypotheses across records
+provided that $x/r$ is a contraction and the same right side of
+\eqref{eq:price} is used for each continuation of a fixed first
+record. The result leaves open unrestricted numbers of stages
+and general successful filters in the Bell square.
+
+\paragraph{Reproducibility.}
+Run \texttt{check\_variance.py} for rational examples and
+counterexamples, and \texttt{check\_intervals.py} for the
+certificate in \secn{sec:intervals}. Use Python 3.10 or later
+with assertions enabled. Only the second script is needed for
+the proof.

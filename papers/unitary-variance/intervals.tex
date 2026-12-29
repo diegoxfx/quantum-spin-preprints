@@ -1,0 +1,123 @@
+\section{The remaining scalar inequality}\label{sec:intervals}
+Define
+\[
+ l=1-1/H,\qquad c=(l/(1-l))^2,\qquad d=1-F,\qquad
+ \alpha=d/r,\qquad g=T_x(1-L)/r.
+\]
+For $l\ge11/20$ we have $HF\le Hs^2/T=4(1-l)^3/T<1$,
+which suffices by \eqref{eq:clip}. Assume
+$1-1/\sqrt2\le l\le11/20$. Since
+$(HF-1)_+^2=c(1-d/l)_+^2$, either condition
+\begin{equation}\label{eq:d}
+       d\ge l,\qquad\text{or}\qquad
+       23(1-d/l)_+^2\le7(1-d)
+\end{equation}
+suffices by \eqref{eq:ratio} and \eqref{eq:clip}.
+For $d<l$ it remains sufficient to show
+\begin{equation}\label{eq:jointrows}
+ c\left[g-T_x\frac{\alpha}l\left(2-\frac{r\alpha}l\right)\right]\le S .
+\end{equation}
+Indeed multiplying the left side by $r$ gives
+$T_x c[(1-d/l)^2-L]$.
+
+\subsection{Using both rows}
+Use row subscripts on $Y,x,U$ and put
+\[
+ h=\norm{Y_1}/\sqrt2,\quad \beta=\sqrt{1-h^2},\quad
+ w=\real(x_1Y_1^\dagger)/(2h),\quad W=531/1000.
+\]
+For $h=0$ put $w=0$. Then
+$|w|\le\norm{x_1}/\sqrt2\le3/(4\sqrt2)<W$,
+$\norm{x_2}/\sqrt2<W$, and $\norm{Y_2}/\sqrt2\le\beta$.
+By $sZ=x-rY$ and the two unit rows of $U$,
+\begin{align}
+ \alpha&=\frac{2-4wh+r(2h^2-1)}{a(x)},\quad
+ T\le a(x)\le 1-2w^2,\quad T\le T_x\le1-w^2, \label{eq:alpha}\\
+ g&=1+s-2\ip{x}{Y}+r|Y|^2\le2-2wh+2W\beta,\quad
+ S\ge s(2-\sqrt2(h+\beta)).\nonumber
+\end{align}
+We may therefore replace $g$ in \eqref{eq:jointrows} by
+$g_*=2-2wh+2W\beta$ and $S$ by $s(2-\sqrt2(h+\beta))$.
+An alternative bound for their combination is useful. Whenever
+\begin{equation}\label{eq:change}
+             c\le1,\quad c\beta\le h,\quad 2c(w-rh)\le\sqrt2\,s ,
+\end{equation}
+one may instead take $g_*=2-2wh-2\beta(w-rh)$ with the same
+replacement for $S$.
+
+To prove this write $k=\norm{Y_2}/\sqrt2\le\beta$. If $k>0$, put
+$z_2=\real(x_2Y_2^\dagger)/(2k)$. Here $h>0$ by \eqref{eq:change}.
+Then $t=(hA+kB)/\sqrt2$ with
+\[
+ A=\frac{\real(U_1Y_1^\dagger)}{\sqrt2 h},\qquad
+ B=\frac{\real(U_2Y_2^\dagger)}{\sqrt2 k}.
+\]
+Since $|A+B|+|A-B|\le2$ and $ck\le\min(h,k)$,
+\[
+ |hA+kB|\le h+k-\min(h,k)|A-B|\le h+k-ck(A-B).
+\]
+Use $s\E A=\sqrt2(w-rh)$, $s\E B=\sqrt2(z_2-rk)$ to obtain
+$S\ge s(2-\sqrt2(h+k))+2ck(w-rh-z_2+rk)$.
+Combining with $g\le2-2wh-2kz_2$ cancels $z_2$ and gives
+\[
+ cg-S\le c(2-2wh-2k(w-rh))-s(2-\sqrt2(h+k)).
+\]
+For $k=0$ this follows directly. The right side is nondecreasing
+in $k$ by \eqref{eq:change}, so we may replace $k$ by $\beta$.
+
+\subsection{An exact interval certificate}
+The following gives the full rational calculation in
+\texttt{check\_intervals.py}. Parametrize $h=(1-i^2)/(1+i^2)$ and
+$\beta=2i/(1+i^2)$. Start with the box
+\[
+ (l,i,w)\in[2/7,11/20]\times[0,1]\times[-W,W].
+\]
+Take $r=\max(0,1-2(1-l)^2)$, which equals $1-s$ on the required
+range. Use subscripts $-,+$ for interval endpoints. Compute
+extrema of $h,\beta,r$ by monotonicity and of $wh$ by the sign
+of $w$. Set
+\[
+ m=\max(0,w_-,-w_+),\qquad
+ n=2-4(wh)_++\min_{R\in\{r_-,r_+\}} R(2h_-^2-1).
+\]
+In this paragraph $(wh)_+$ is the upper endpoint. By
+\eqref{eq:alpha}, a lower bound $a_-$ for $\alpha$ is $n/(1-2m^2)$
+when $n\ge0$, and $n/T$ otherwise. Take $d_-=\min(r_-a_-,r_+a_-)$.
+Accept the box if $d_-\ge l_+$, or if
+$d_-\ge0$ and $23(1-d_-/l_+)^2\le7(1-d_-)$.
+Indeed $(1-d/l)^2/(1-d)$ decreases in $d$ and increases in $l$
+for $0\le d<l$, proving \eqref{eq:d} where still needed.
+
+For the remaining points with $d<l$ set
+\[
+ c_+=(l_+/(1-l_+))^2,\qquad g_+=2-2(wh)_-+2W\beta_+ .
+\]
+When $c_+\le1$, $c_+\beta_+\le h_-$ and
+$2c_+\max(0,w_+-r_- h_-)\le(7/5)(1-r_+)$, condition
+\eqref{eq:change} holds throughout the box. Reduce $g_+$ to
+the minimum of its old value and
+\[
+           2-2(wh)_- -2\min(\beta_-q_*,\beta_+q_*),
+             \qquad q_*=w_--r_+h_+ .
+\]
+Now $g_+$ bounds a permissible $g_*$ from above. Put
+\[
+ j_-=\min(a_-/l_-,a_-/l_+),\qquad
+ E_+=g_+-j_-(2-r_+j_-)
+ \begin{cases}T&j_-\ge0,\\1-m^2&j_-<0.\end{cases}
+\]
+This bounds the bracket with $g_*$ from above since
+$j_-\le\alpha/l$, the function $j\mapsto j(2-rj)$ increases up
+to $rj=1$, and $r\alpha/l<1$. Its sign at $j_-$ agrees with
+that of $j_-$. Substitute the corresponding bound on $T_x$
+before increasing $r$ to $r_+$.
+Accept the box if $E_+\le0$ or if
+\[
+             c_+E_+\le(1-r_+)\max(0,2-(99/70)(h_++\beta_+)).
+\]
+Here $7/5<\sqrt2<99/70$. In all other cases bisect along all
+three coordinates and repeat on the eight children. Exact rational
+arithmetic gives 2,255 terminal boxes at maximum depth seven.
+Of these 808 pass the $d$ comparison, 510 have $E_+\le0$, and
+937 pass the last comparison. This proves \eqref{eq:jointrows}
+where needed, completing the proof of Theorem~\ref{th:price}.

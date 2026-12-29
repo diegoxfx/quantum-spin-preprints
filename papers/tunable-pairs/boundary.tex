@@ -1,0 +1,326 @@
+\section{Excluding the deterministic boundary in the local closure}
+\label{sec:boundary-gap}
+\begin{theorem}\label{thm:boundary-gap}
+If $c,d>0$ and $c+d+cd=1$, then $p_{\LO}^{\rm lim}<1$.
+\end{theorem}
+
+We work on the compact space of tuples $x=(E_i)_i$ of positive
+semidefinite trace-four effects. Write
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{pmatrix},
+ \qquad E(x)=\bigotimes_i E_i .
+\]
+Indices $i$ on the blocks denote sites, whereas $P_s$, for $s=0,1$,
+still denotes the squared norm of the corresponding matching.
+Put $H_{i0}=P_i$, $H_{i1}=Q_i$. For a link $e=ij$ of matching $s$
+set
+\[
+ D_e=\sqrt{\det H_{is}\det H_{js}}=2\lambda_1(L_e)\lambda_2(L_e),
+ \qquad \lambda=\sqrt{2cd}.
+\]
+Thus $D_e/p_e$ is the concurrence of the link when $p_e>0$.
+The function $D_e$ is concave in each local effect separately,
+by concavity of the square root of the determinant in dimension two.
+
+Call a tuple a positive answer if $\pb>0$, $h=P_0=P_1=\pb$,
+and it admits two-row factors producing the requested two pure
+pairs after local corrections.
+Write $\mathcal S$ for this set. The property depends only on the
+effects since any two factorizations differ by local isometries on
+the image. It is closed away from $\pb=0$, for instance by using
+compactness of trace-normalized two-row maps with output corrections.
+If $x\in\mathcal S$, the two inequalities in \eqref{pay}
+are equalities. In output bases corrected to the target, the normalized
+factors of each matching are therefore complex conjugate up to phase
+after identifying opposite links. Indeed equality holds for the
+overlap of their tensor product with a four-dimensional maximally
+entangled state. Thus both links in a matching have equal concurrence.
+By \eqref{det} their product is $2cdh/P_s=2cd$, so that
+\begin{equation}\label{eq:boundary-conc}
+                      D_e=\lambda p_e
+             \quad\text{on $\mathcal S$ for every link $e$}.
+\end{equation}
+
+We shall retain a condition even on links whose opposite link has
+zero weight. Define the compact sets
+\begin{align*}
+ \mathcal G&=\mathcal S\ \cup\
+ \{x:\pb=0,\ D_e\ge\lambda p_e\text{ for all }e\},\\
+ \mathcal D&=\{x:E(x)\in\operatorname{conv} E(\mathcal G)\}.
+\end{align*}
+In particular at every $x\in\mathcal D$ one has
+$h=P_0=P_1=\pb$ by linearity. For such a tuple there is a law
+$\pi$ supported on $\mathcal G$ with
+\begin{equation}\label{eq:boundary-mean}
+                        \E_\pi E(z)=E(x).
+\end{equation}
+Taking partial traces preserves this equality for any subset of
+sites since every effect has trace four.
+
+\subsection{An isolated set of positive answers}
+We first make two observations. At any $t\in\mathcal S$ all blocks
+of the two-row maps are invertible by \eqref{det}. The local
+effect is supported on the graph specified by
+$T_i=K_{i0}^{-1}K_{i1}=P_i^{-1}X_i$, in the sense that the local
+map has the form $K_{i0}[I,T_i]$. These ratios obey \eqref{cycle}.
+In particular, fixing any three fixes the fourth.
+
+First, two tuples in $\mathcal S$ agreeing at three sites agree at
+the fourth. The common graph permits us to write the change at the
+remaining site as left multiplication by an invertible $F$ on its
+output. For definiteness this site belongs to $AC$. For the two
+tuples and the tuple with the mean effect at this site, the outputs
+are pure products on $AC,BD$ and $h=P_0=P_1$ by linearity. The
+concurrences at the second tuple are $c,d$, whence
+$h_{\rm second}/h_{\rm first}=|\det F|$ by the determinant formula
+for two-qubit concurrence. For the mean tuple the filter may be
+taken as $\sqrt{(I+F^\dagger F)/2}$. Its $AC$ concurrence equals
+\[
+ c\,\frac{\sqrt{\det((I+F^\dagger F)/2)}}{(1+|\det F|)/2}.
+\]
+This exceeds $c$ unless $F^\dagger F$ is scalar, by the two
+eigenvalues. A strict increase is impossible by \eqref{pay}
+applied with the new concurrences and $h=P_0=P_1$. The scalar is
+one by trace normalization. The proof at a site in $BD$ is identical.
+
+Second, if $x\in\mathcal D$ has $\pb>0$ and all maps have the form
+$K_{i0}[I,T_i]$ with $K_{i0}$ invertible, then $x\in\mathcal S$.
+Indeed every local map at $\pi$-almost every $z$ vanishes on the
+kernel of the local map at $x$, by positivity and
+\eqref{eq:boundary-mean}. Some positive answer occurs since
+$\E_\pi\pb(z)=\pb(x)>0$. The node $x$ therefore differs from such
+an answer by invertible output filters, so it already produces
+two pure pairs, say of concurrences $c',d'$. Postcomposing its
+maps with filters $F_i(z)$ realizes every $z$ in the decomposition.
+The maps at $x$ are surjective, so \eqref{eq:boundary-mean} gives
+\[
+                 \E_\pi\bigotimes_i F_i(z)^\dagger F_i(z)=I .
+\]
+Consequently $c'\ge c$ and $d'\ge d$. For example, on the
+normalized input to these filters, let $r_{BD}(z)$ be the squared
+norm of the filtered $BD$ pair. Averaging the unnormalized $AC$
+concurrence gives
+\[
+ c=c'\E_\pi\big[|\det F_A\det F_C|\, r_{BD}\big]\le c',
+\]
+since $|\det F_i|\le\Tr(F_i^\dagger F_i)/2$ and the effect identity
+can be tested on maximally mixed $A,C$ and the given $BD$ pair.
+Zero outputs contribute zero to this equality. But \eqref{pay}
+also gives $c'+d'+c'd'\le1$, forcing equality of both concurrences.
+
+\begin{lemma}\label{lem:boundary-iso}
+The set $\mathcal S$ is relatively open in $\mathcal D$.
+\end{lemma}
+\begin{proof}
+Suppose $x_n\in\mathcal D\setminus\mathcal S$ tends to
+$t\in\mathcal S$. Choose laws $\pi_n$ as in \eqref{eq:boundary-mean}.
+For large $n$ put
+\begin{align*}
+ T_{in}&=P_i(x_n)^{-1}X_i(x_n),&
+ U_i(z)&=K_{i1}(z)-K_{i0}(z)T_{in},\\
+ Z_i(z)&=K_{i0}(z)^\dagger U_i(z),&
+ w_i(z)&=\norm{U_i(z)}_F^2 .
+\end{align*}
+The last two quantities depend linearly on $E_i(z)$ and the
+dependence on $n$ is suppressed. Set
+$\delta_i=\E_{\pi_n}w_i$, $\delta=\sum_i\delta_i$. Then
+$\delta_i=\Tr(Q_i-X_i^\dagger P_i^{-1}X_i)(x_n)$, so $\delta\to0$.
+We have $\delta>0$ by the second observation above. By construction
+the $Z_i$ are centered under $\pi_n$ and distinct sites are
+orthogonal entry by entry, including after complex conjugation of
+either factor, by \eqref{eq:boundary-mean}.
+
+We show that for each $i$ with $\delta_i>0$ the laws
+$\nu_{in}=w_i\pi_n/\delta_i$ converge to the point mass at $t$
+along the indices where they are defined. Take a weak limit.
+For $j\ne i$ one has $\E_{\nu_{in}}w_j=\delta_j$ by
+\eqref{eq:boundary-mean}. Thus in the limit all three remaining
+sites have maps $K_{j0}[I,T_j(t)]$. Moreover for any link $e=jk$
+not incident to $i$ the limiting law has mean
+$E_j(t)\otimes E_k(t)$ for its two effects, also by
+\eqref{eq:boundary-mean}. For $a=j,k$ put
+\[
+       V_a=H_{as}(t)^{-1/2} H_{as}(z) H_{as}(t)^{-1/2}.
+\]
+Both have strictly positive trace since the graph ratio is invertible
+and the full local trace is four. Under the limiting law,
+\[
+ \lambda p_e(t)=\lambda\E p_e(z)
+ \le \E D_e(z)
+ \le D_e(t)\E\!\left[\frac{\Tr V_j}2\frac{\Tr V_k}2\right]
+ =D_e(t)=\lambda p_e(t).
+\]
+Equality in the determinant bounds makes both $V_a$ scalar almost
+surely. The graph and trace conditions then fix these effects to
+their values at $t$. The two links not incident to $i$ cover the
+other three sites. A null tuple is now impossible, since both
+matching weights could vanish only if both blocks at $i$ vanished.
+The first observation above fixes the remaining effect as well.
+This proves the asserted convergence. In particular for every
+neighborhood $O$ of $t$,
+\begin{equation}\label{eq:boundary-tail}
+       \E_{\pi_n}\!\left[\mathbf1_{z\notin O}\sum_i w_i\right]
+                       =o(\delta).
+\end{equation}
+
+For clarity, write the cycle residual as the matrix polynomial
+\[
+       R(T)=I+T_A T_D^\pt T_C T_B^\pt ,
+ \qquad
+       \mathcal L_i(Z)=
+       \partial_i R(T(t))[P_i(t)^{-1} Z] .
+\]
+Each $\mathcal L_i$ is an invertible linear map on the two-by-two
+matrices. On a small neighborhood of $t$ in $\mathcal G$, every
+point is a positive answer. There
+$T_i(z)-T_{in}=P_i(z)^{-1} Z_i(z)$ and $R(T(z))=0$.
+For every $\epsilon>0$, on a sufficiently small such neighborhood
+and for all large $n$, differentiability therefore gives
+\begin{equation}\label{eq:boundary-linear}
+ \left\|R(T_n)+\sum_i\mathcal L_i(Z_i(z))\right\|_F
+                      \le\epsilon\sum_i \sqrt{w_i(z)} .
+\end{equation}
+Globally $\norm{Z_i}_F\le 2\sqrt{w_i}$. Also $\pi_n$ concentrates
+on any fixed neighborhood of $t$ in the limit. To see the latter,
+at a weak limit of $\pi_n$ all four sites have the fixed graphs
+because $\delta\to0$, and the determinant argument just given
+applies to every link. The triangle inequality and
+\eqref{eq:boundary-linear} with $\epsilon=1$ give
+$\norm{R(T_n)}_F^2\le C\sum_i w_i$ throughout a fixed neighborhood.
+Integrating there gives $\norm{R(T_n)}_F^2=O(\delta)$. Hence
+\eqref{eq:boundary-tail} bounds the contribution outside any
+fixed neighborhood to the mean square on the left of
+\eqref{eq:boundary-linear} by $o(\delta)$. Sending $\epsilon$
+down to zero gives
+\[
+ o(\delta)=\E_{\pi_n}\left\|R(T_n)+\sum_i\mathcal L_i(Z_i)\right\|_F^2
+   =\norm{R(T_n)}_F^2+\sum_i\E_{\pi_n}\norm{\mathcal L_i(Z_i)}_F^2.
+\]
+The final equality uses centering and orthogonality. Near $t$
+the smallest singular values of the square $K_{i0}$ are bounded
+below, so $\norm{\mathcal L_i(Z_i)}_F^2\ge a w_i$ for some $a>0$
+uniformly on that neighborhood. By \eqref{eq:boundary-tail}
+the right side is at least $a(\delta-o(\delta))$, a contradiction.
+\end{proof}
+
+\subsection{A path that retains the link bounds at zero weight}
+\begin{proof}[Proof of Theorem~\ref{thm:boundary-gap}]
+Assume a sequence of protocols with response and conditional
+fidelity tending to one. We may use finite trees with finite
+branching by the compact finite-depth argument above, refining
+the final outputs to two-row maps. Binary splits suffice by
+grouping the children of a local operation and using conditional
+means. Pass to a weakly convergent subsequence of terminal laws
+including the response mark and the corrected maps. At a positive
+$h$ the limiting record is an exact answer almost surely, since
+the mean failure weight and the mean fidelity deficit vanish.
+Consequently $h\le\pb$ almost surely by \eqref{pay}, also at $h=0$.
+Both means are one, so $h=\pb$ almost surely and \eqref{pay}
+forces $P_0=P_1$ at positive answers. The limiting tuple thus
+belongs to the compact set
+$\mathcal A=\mathcal S\cup\{x:\pb=0\}$ almost surely.
+
+At termination form the continuous nonnegative cost
+\[
+ b=\operatorname{dist}(x,\mathcal A)+|P_0-P_1|
+       +\sum_{s=0,1}\sum_{e\text{ in }s}
+         (\lambda P_s-D_e p_f)_+ ,
+\]
+where $f$ denotes the opposite link in the same matching.
+Its expectation tends to zero by \eqref{eq:boundary-conc} and
+the zero-weight convention. At each node use its conditional
+expectation as $b$. Because $D_e p_f$ is separately concave,
+at all nodes
+\begin{equation}\label{eq:boundary-b}
+          |P_0-P_1|\le b,\qquad
+          \lambda P_s\le D_e p_f+b .
+\end{equation}
+The same holds on each segment between the two children of a
+binary split, interpolating the active effect and $b$ affinely.
+Here a segment interpolates the pair consisting of the effect and
+the cost, even when the child effects agree. A point of the segment carries the continuation that first
+splits to the two children with its barycentric weights.
+
+Choose $\eta\downarrow0$ with root cost $o(\eta^2)$. Trim a tree
+at $\pb=1/2$ or $b=\eta^2$, or stop at a terminal. On each
+segment from the parent toward either child, replace the endpoint
+by the first boundary encountered if necessary. Keep the original
+parent as barycenter of the new endpoints. This preserves the
+martingale properties of $E(x)$, $\pb$ and $b$ with respect to
+the new reference probabilities. At the stop the $\pb$-weighted
+mass of the first boundary is at most $1/2$, and that of the
+second is at most $\sup\pb\, b_{\rm root}/\eta^2=o(1)$. Hence
+one original terminal is reached with no boundary encountered.
+Its path, including the segments traversed, satisfies
+$\pb\ge1/2$ and $b\le\eta^2$. The endpoint approaches
+$\mathcal S\cap\{\pb\ge1/2\}$ by compactness and the definition of
+the terminal cost.
+
+Every accumulation point of arbitrary points along these paths
+lies in $\mathcal D$. Indeed start at any chosen point with its
+original continuation, and this time trim at $\pb=\sqrt\eta$
+or $b=\eta$. The second boundary has reference probability at
+most $\eta$ by conservation of $b$. At every stopped tuple
+$P_s\ge\sqrt\eta-\eta$ by \eqref{eq:boundary-b}. Thus
+\[
+                         D_e\ge
+        \left(\lambda-\frac{\eta}{\sqrt\eta-\eta}\right)p_e
+                       \quad\text{for all links.}
+\]
+Every weak limit of the stopped laws is supported on $\mathcal G$.
+Indeed a positive-weight limit away from the negligible
+$b$-boundary must come from original terminals with cost tending
+to zero. A zero-weight limit retains all the displayed link
+inequalities. Conservation of $E(x)$ gives \eqref{eq:boundary-mean}
+for the limiting starting tuple.
+
+Finally, on the compact region $\pb\ge1/2$ the positive answers
+are both relatively closed and relatively open in $\mathcal D$
+by Lemma~\ref{lem:boundary-iso}. The root lies outside the answer
+set, since its local effects have rank four. The compact set of
+positive answers in this region is therefore separated by a
+positive distance from its complement in $\mathcal D$ in the same
+region. The continuous paths just obtained go from the root to
+within vanishing distance of the former set. Taking points at
+half the separation distance and passing to a subsequence
+contradicts the assertion about all their accumulation points.
+\end{proof}
+
+\begin{prop}
+Both local suprema are continuous in $(c,d)$ on $[0,1]^2$.
+\end{prop}
+\begin{proof}
+Write $r_\pm(c)=(1\pm\sqrt{1-c^2})/2$. For positive $c,c'$
+put $\alpha(c,c')=\min_{\pm}r_\pm(c)/r_\pm(c')$.
+A diagonal filter at one site with entries
+$\sqrt{\alpha(c,c')r_\pm(c')/r_\pm(c)}$ outputs $\phi_{c'}$
+from $\phi_c$ with probability $\alpha(c,c')$. Consequently for
+either supremum $p$ at positive parameters,
+\[
+ p(c',d')\ge \alpha(c,c')\alpha(d,d')p(c,d).
+\]
+For approximate answers use continuity of the subnormalized
+filtered output and the strictly positive limiting conditional
+probability of passing both filters. Interchange the two parameter
+pairs for the reverse comparison. At the axes use
+$p(c,d)\ge p(c,1)\to1$ as $c\downarrow0$ by \eqref{lower} and
+deterministic degradation, and likewise for $d$.
+\end{proof}
+
+\begin{cor}\label{near-boundary}
+For every compact subset of the curve $c+d+cd=1$ with $c,d>0$
+there are a relative neighborhood in $[0,1]^2$ and a constant
+$\xi>0$ on which $p_{\LO}^{\rm lim}\le 1-\xi$.
+\end{cor}
+\begin{proof}
+Otherwise choose parameters approaching the compact set and finite
+protocols with both response and conditional fidelity tending to
+one for those parameters. Along a subsequence the parameters tend
+to a point on the specified curve. The target projectors converge
+in operator norm, so the same protocols have conditional fidelity
+tending to one at that fixed point, a contradiction.
+\end{proof}
+This also excludes deterministic local conversion at some points
+with $\sigma<1$. The neighborhood and $\xi$ are not quantified by
+this argument. The full region $0<c,d<1$, $\sigma<1$, remains to
+be classified.

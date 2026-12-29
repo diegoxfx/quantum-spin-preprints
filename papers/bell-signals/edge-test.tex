@@ -1,0 +1,97 @@
+\section{A test on the two edges}\label{sec:test}
+We give the Gram argument underlying the moment conditions, using
+the uncorrected two-edge calculation of \cite[Lemma~7.3]{cross}.
+Its local structure will allow us to change the cost.
+
+Regularize each normalized effect $E_i$ as
+$(1-\varepsilon)E_i+\varepsilon I$, $0<\varepsilon<1$. This
+preserves the single-site martingale property. Use any factors of
+the regularized effects as maps. Fix one matching $s$, let
+$o=1-s$ and work with the regularized density $P_s$. Write
+\[
+ m=m_s/\sqrt{P_s}=m_e\otimes m_f,\qquad n=m_o/\sqrt{P_s},
+\]
+with unit edge vectors and phases inherited from the local maps.
+Insert each Pauli matrix on one end of edge $i$ before the maps,
+keeping the original edge normalization. Call the matrix of
+the three resulting columns $V_i$. In the order $e,f$ put
+\begin{align*}
+ W_i&=V_i^\dagger V_i,\qquad x_i=V_i^\dagger m_i,\\
+ z_e&=(V_e^\dagger\otimes m_f^\dagger)n,\qquad
+ z_f=(m_e^\dagger\otimes V_f^\dagger)n .
+\end{align*}
+With fixed insertions these entries are martingales, since after
+multiplication by $P_s$ they are linear in each local effect.
+
+For a single turn take $e$ to contain the active site. Transposing
+the insertions transfers them between ends. Changing the edge maps
+$A,B$ on this flag to $AS,BS^{-\pt}$ preserves $AB^\pt$ and acts
+on traceless insertions by a complex orthogonal matrix by invariance
+of the trace of a product. Make the passive map isometric.
+Keep this frame at every child and make a corresponding choice on $f$.
+On each edge the Pauli trace identities give, suppressing $i$,
+\begin{equation}\label{eq:frame}
+ x\in\R^3,\quad W=I+\mi[x]_\times,\qquad
+ T=1-|x|^2,\quad \alpha_i=\sqrt T,\qquad [x]_\times y=x\times y .
+\end{equation}
+In fact $I+x\cdot\sigma$ is the active Gram divided by its
+mean eigenvalue, in a convention placing insertions on that end.
+Thus $\alpha_i$ is twice the product of the two Schmidt coefficients.
+For real $b$ set
+\[
+ h=b x-z,\qquad U=h^\dagger W^{-1}h,\qquad
+ I_h=\real(x^\pt h),\qquad Y_h=\im(x^\pt h),\quad
+ S=U-\real(h^\pt h).
+\]
+These scalars and $z^\pt z$ are frame invariant. In particular,
+$U$ is the squared norm of the projection of $bm-n$ onto the
+three-column space on $i$ tensored with the line of the other
+edge. Since $\bar W W=T I+xx^\pt\preceq I$, one has
+\begin{equation}\label{eq:S}
+ |h^\pt h|\le U,\qquad 0\le S_0:=S-2Y_h^2\le S\le 2U .
+\end{equation}
+
+Indeed $(W^{1/2})^\pt W^{1/2}$ is a contraction, and the direction
+of nonzero $x$ alone contributes $2Y_h^2/|x|^2$ to $S$.
+
+\begin{lemma}\label{lem:gram}
+Suppose an invariant edge cost $\mathcal V$ vanishes at the root and
+is convex in $(x,h)$ in \eqref{eq:frame}. Suppose also that
+$\mathcal V-\real(z^\pt z)$ is convex in $h$ at fixed $x$.
+Then the expected terminal value in the $P_s$ law satisfies
+\begin{equation}\label{eq:edge}
+   \E_s\sum_{i=e,f}\big[\mathcal V_i-
+                         \tfrac12\real(z_i^\pt z_i)\big]\ge0 .
+\end{equation}
+In particular this holds for $\mathcal V=U$.
+\end{lemma}
+\begin{proof}
+At parent and child one has $z_e^\pt z_e=z_f^\pt z_f$.
+For example in matching zero let $X_I=K_{I0}^\dagger K_{I1}$
+for the local flag blocks. With insertions $L,N$ at $A,C$ the
+cross contraction is
+\[
+ \Tr(L^\dagger X_A X_D^\pt N^\dagger X_C X_B^\pt)/(4P_s).
+\]
+The two cyclic products tested by single insertions have equal
+traces and determinants, so use
+$\sum_j\Tr(Z\sigma_j)^2=(\Tr Z)^2-4\det Z$.
+Thus the whole bilinear subtraction can be placed on the passive
+edge $f$. Apply conditional Jensen to both costs and iterate from
+the root. For $U$, joint convexity follows from the matrix
+perspective, or from maximizing $2\real(v^\dagger h)-v^\dagger Wv$
+over $v$. With $x$ fixed, the second cost differs from $S$ by an
+affine term, so \eqref{eq:S} proves its convexity.
+\end{proof}
+
+We will use continuous costs of at most linear growth in $U$.
+In the reference law, $P_s U\le (|b|\sqrt{P_s}+\sqrt{P_o})^2$
+and $P_s |z^\pt z|\le P_o$. Thus each weighted integrand is
+dominated by a constant times $P_0+P_1$, uniformly bounded
+since each local effect has trace four. At fixed regularization
+it is continuous on the compact space of terminal maps.
+Consequently we can first pass to a weak limit and then take an
+upper limit as regularization vanishes, using the bounds just given.
+For the latter step we may realize the regularization by the maps
+$\sqrt{1-\varepsilon}K_i\oplus\sqrt\varepsilon I$ in enlarged
+output spaces.

@@ -1,0 +1,100 @@
+\section{A certificate from three occupied directions}
+Use the three saturated directions of \eqref{ord-eq:strategy}.
+For $T=\left(\begin{smallmatrix}u&v\\w&z\end{smallmatrix}\right)$
+write $\Delta=uz-vw$. Put
+\[
+ \ca=\frac{2(1-a)}{1-b^2},\quad
+ \cb=\frac{2a(1+b)}{1-a^2},\quad
+ \gamma=\frac{ab}{(1+a)(1-b)} .
+\]
+For a map $f$ on $A$, use the positive linear functional
+of its effect
+\begin{equation}\label{ord-eq:price}
+ C(f)=\frac{a(1+b)}{4(1+a)}\norm{(F-H)e_1}^2+
+          \frac{1-a}{4}\big(\norm{Fe_2}^2+\norm{H e_2}^2\big).
+\end{equation}
+It satisfies $C(I)=2\PP(a,b)$.
+\begin{lemma}\label{ord-lem:cost}
+At a useful record with $\alpha=\si(P)^2$,
+\begin{equation}\label{ord-eq:cost}
+ \frac{4C(f)}{\alpha}\ \ge\
+ 1+|\Delta|^2+|u|^2+|z|^2+\ca |v|^2+\cb|w|^2
+                         +\gamma|1-u+z-\Delta|^2.
+\end{equation}
+Equality holds for the minimal choice in \eqref{ord-eq:gram}.
+\end{lemma}
+\begin{proof}
+Substitute \eqref{ord-eq:gram}. To expand each quadratic form,
+for any column $y$ use
+\[
+   y^\dagger\ad W_T\,y=\norm y^2+
+       \sum_{i=1}^2\frac{|\det[y,(T+L)e_i]|^2}{1-l_i^2},
+       \qquad (l_1,l_2)=(a,b).
+\]
+For $y=(I-T)e_1$ the two determinants are $(1+a)w$
+and $z-\Delta+b(1-u)$. For $y=e_2$ they are $-u-a,-v$
+and for $y=Te_2$ they are $-\Delta-az,bv$.
+Collect squares, using
+$2\real(u+\bar z\Delta)=1+|u|^2+|z|^2+|\Delta|^2
+-|1-u|^2-|z-\Delta|^2$, to obtain \eqref{ord-eq:cost}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ord-th:main}]
+It remains to prove the indicated upper bounds for $a<1$.
+Write $r=|\Delta|$. Always $\si(Q)^2\le r w(g)w(d)$.
+If $4a\ge(1+a)(1-b)$, then $\ca\cb\ge1$.
+By arithmetic-geometric mean the right side of
+\eqref{ord-eq:cost} is at least $2r+2|uz|+2|vw|\ge4r$.
+This last bound also holds if $v=w=0$, for any $a,b$.
+
+If both qubit maps are proportional to isometries, put $s=\si(T)$.
+Then $\si(Q)^2=s^2 w(g)w(d)$. Now $\ca+\cb\ge2$ since
+$\ca\ge2(1-a)$ and $\cb\ge2a$. Also
+$|u|^2+|z|^2+2\min(|v|^2,|w|^2)\ge2s^2$ by row and column
+norms, and $1+r^2\ge2r\ge2s^2$.
+Thus the right side of \eqref{ord-eq:cost} is at least $4s^2$.
+In each case \eqref{ord-eq:branch} gives $2h\le C(f)w(g)w(d)$.
+Summing this linear cost by first-stage completeness finishes
+the proof.
+\end{proof}
+
+\subsection{Exact range of this linear certificate}\label{ord-sec:strong}
+\begin{prop}
+For $a<1$, the estimate $2h\le C(f)w(g)w(d)$ holds
+on every record if and only if
+\begin{equation}\label{ord-eq:quartic}
+ (2+\ca t+\cb/t)(2+t+1/t)\ge16\qquad(t>0).
+\end{equation}
+In particular $\pc=\PP(a,b)$ also throughout this range.
+\end{prop}
+\begin{proof}
+By $T^{-1}=d^{\pt} Q^{-1}g\ep$ and the trace-norm
+product inequality,
+\begin{equation}\label{ord-eq:balance}
+ \frac{\si(Q)^2}{w(g)w(d)}
+ \le\frac4{\norm{T^{-1}}_1^2}
+ =\frac{4r^2}{\norm{T}_F^2+2r},\qquad r=|\Delta|.
+\end{equation}
+This is attainable by splitting the inverse square roots
+of the singular values evenly between the two filters in
+singular bases. Scalar rescaling makes the maps contractive.
+Set $\theta=|vw|/r$ and $t=|v|/|w|$ when both are nonzero.
+Then $(|u|^2+|z|^2)/r\ge2|1-\theta|$. Using
+$r+1/r\ge2$ in \eqref{ord-eq:cost}, it suffices that
+\[
+ (2+2|1-\theta|+\theta(\ca t+\cb/t))
+ (2+2|1-\theta|+\theta(t+1/t))\ge16 .
+\]
+For $0\le\theta\le1$ the logarithm of this product is
+concave, and for $\theta\ge1$ the product is increasing.
+The test at zero is equality and the test at one is
+\eqref{ord-eq:quartic}. Cases with a zero off-diagonal follow
+by continuity. Conversely use
+$T=\left(\begin{smallmatrix}0&\sqrt t\\-1/\sqrt t&0\end{smallmatrix}\right)$
+and equality in \eqref{ord-eq:gram}, \eqref{ord-eq:balance}. Now
+$\Delta=1$ so the last square in \eqref{ord-eq:cost} vanishes.
+All of the estimates are equalities.
+\end{proof}
+Condition \eqref{ord-eq:quartic} is an exact test for this
+particular certificate. Its failure alone gives no physical
+improvement.

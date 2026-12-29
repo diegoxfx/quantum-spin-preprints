@@ -1,0 +1,181 @@
+\section{A limitation of the aggregate estimates}\label{sec:limit}
+It is useful to ask whether optimizing more parameters in the
+last reduction can settle the value $1/4$. We give an obstruction
+for a specified relaxation and a test using both matchings that
+detects it.
+
+\subsection{A scalar witness}
+In this relaxation keep the mass and $z^2$ balances following
+\eqref{eq:Q} and the laws of $(R_*,z)$ on answers for each matching.
+Keep nonnegativity of the available budgets in
+\eqref{eq:budget}--\eqref{eq:budget1}, the combination of
+\eqref{eq:upper} and \eqref{eq:stop}, the integrated
+\eqref{eq:vis}, and \eqref{eq:sv1}--\eqref{eq:sv2} with the
+nonnegative $S$ term dropped. All errors here are zero.
+The relaxation does not require an actual joint tree of visits,
+or even conditional realizability of the assigned histories.
+
+\begin{prop}\label{prop:limit}
+These aggregate tests admit $p=1-1/\sqrt2$. This persists
+simultaneously for the following parameter changes:
+\begin{itemize}
+\item arbitrary real slopes in \eqref{eq:budget}--\eqref{eq:budget1},
+and any initial level in $(0,1)$ with recoveries as in
+\eqref{eq:rec} bounded by one at $z=0$,
+\item nonnegative visit multipliers giving \eqref{eq:vis}
+with $S_*\ge\int_{r_0}^1 C_g\,\dd r$, including nonnegative
+shifts $\omega_0<D_g$ for which the same estimates hold,
+\item all main parameters satisfying the conditions given
+in the proof.
+\end{itemize}
+\end{prop}
+\begin{proof}
+For $0<p\le1-1/\sqrt2$ put
+$Q=L,\ \Xi=0$ and take all answers of matching mass $2p$
+to have $z=0$ and no positive level visited. Thus $R_*=r_0$
+for every positive initial level. Assign every failure all levels
+below one. The balances and the two singular-value inequalities
+hold. Write $q=p/L\le1/\sqrt2$. For every $b$,
+\[
+             (1+2b^2)L-4bp=L[1-2q^2+2(b-q)^2]\ge0 .
+\]
+In \eqref{eq:vis} the total for answers is $2pJ_1/8$
+plus $2p\int\omega_0 w_g$. The first part is covered by
+$J_1B_0(b')$ and the second by $L\int C_g$, using $L\ge p$
+and $1+\omega_0^2\ge2\omega_0$.
+
+For the main estimate put $B=b_D$ and
+$\Lambda=\lambda\alpha\ge h_1=\lambda/(1-\delta)$.
+Require $\gamma>0$, $0<\lambda<\delta<1$ and
+\[
+ 0\le h_*(t)\le\frac{\lambda t}{1-\delta t},\qquad
+ D_0(s,t)\le B^2\frac{h_*(t)}{1+h_*(t)}.
+\]
+The latter follows by setting $l=0$ and minimizing in $w$
+in the definition of $\mathcal D_t$ and using \eqref{eq:radialD}.
+From \eqref{eq:phi} and the definition of $G_0$,
+\[
+ \Phi(1,1)\le 2 B^2\int_0^1
+       \frac{\lambda t}{1-(\delta-\lambda)t}\,\dd t
+      \le B^2 h_1/(1+h_1).
+\]
+Since $\mathcal C(1)=\Lambda(1+b)^2-\Phi(1,1)$ and
+$(1-p)/L=1+q$, substitution in \eqref{eq:upper} gives
+\begin{align*}
+ \frac{U_0+C_Q L-\gamma p}{L}
+ &=1-2q^2+2(B-q)^2+\Lambda[(b-q)^2+1-q^2]-\Phi(1,1)
+ \ \ge\ 0 .
+\end{align*}
+Indeed $2(B-q)^2-B^2h_1/(1+h_1)\ge-2h_1 q^2/(2+h_1)
+\ge-h_1q^2$. The required payment in \eqref{eq:stop} is at
+most $2p$, while $4(U_0+C_QL)/\gamma\ge4p$.
+\end{proof}
+
+The terminal scalars, apart from the fictitious visits, even
+come from complete separable instruments. With probability $3p$
+use the instrument in \cite[proof of Theorem~6.1]{crossing}
+and otherwise measure locally in the sign bases of the flags,
+the $Z$ basis of the data at $A,C$ and the $X$ basis at $B,D$,
+declaring failure. In the first instrument the initial phase
+averaging fixes both inputs $u_s$, and the real edge operations
+do also. Its flat answers have $P=P'=1$, $h=1/2$ and $z=0$.
+On failures the opposite bases have overlaps of modulus $1/\sqrt2$.
+All records in the mixture have $P=P'=1$ and real $C$.
+These facts also follow directly from the two product maps in
+that construction.
+
+\subsection{A common stop for the two matchings}
+In the following estimates $P_0,P_1$ are the two matching
+densities. Let $\E_{\rm av}$ use the density
+$\bar P=(P_0+P_1)/2$. Write $X_j$ for a visit by either link of
+matching $j$ to its level $r_j'\in(0,1)$.
+\begin{prop}\label{prop:joint}
+With a common refinement recording first crossings at equality,
+put $\omega=\sqrt{(1+(r_0')^2)(1+(r_1')^2)}$. Then
+\begin{equation}\label{eq:joint}
+ \E_{\rm av}[1+\omega+z^2\,;\,\ans\setminus(X_0\cup X_1)]
+                    \le\omega+o(1).
+\end{equation}
+In this formula one may use the mean of the two terminal $z^2$
+variables. Without refining the given protocol, count visits at
+or above the levels and take $\omega=\sqrt{(1+r_0')(1+r_1')}$.
+For exact protocols and a common level $r$ the physical
+probability of answers with no visit in the original tree satisfies
+\begin{equation}\label{eq:original}
+             p_{\rm no\ visit}\le\frac{1+r}{2(2+r)} .
+\end{equation}
+\end{prop}
+\begin{proof}
+Stop at the first visit in either matching or at the end.
+At a node of positive matching masses let $L_i$ be the four
+link matrices normalized to unit Frobenius norm. Their squared
+singular values, padded by zeros if needed, are $(1\pm\rho_i)/2$.
+By writing the four output indices in order around the square,
+$C/\sqrt{P_0P_1}$ is the trace of their cyclic product with
+appropriate transposes and conjugations. The absolute value of
+this trace is bounded by the product of their Schatten four-norms.
+Indeed apply Frobenius Cauchy--Schwarz to the two products of
+two matrices and again to their individual Gram matrices.
+Therefore in the refined tree
+\[
+ 2\Re C\le\sqrt{P_0P_1}\prod_i(1+\rho_i^2)^{1/4}\le\omega\bar P
+\]
+at the stop. A zero mass is trivial.
+For the common refinement apply Section~\ref{sec:recovery}
+with the first fraction at which \emph{any} pending level is
+reached. Remove the level from the pending list along that path,
+retaining the record even on a return. Apply this rule to the
+remaining steps including returns and redraws, interpolating
+the original effects as before. Each insertion on a nontrivial
+segment consumes at least one pending level on the affected
+branch, and each normalized Gram traverses its segment by a
+monotone change of parameter. For finitely many levels this
+gives a finite common refinement of any finite-depth tree.
+Both sets of visits are evaluated in that same tree.
+
+The stopped variable $\omega\bar P-2\Re C$ is nonnegative and
+has mean $\omega$. Discard all visits and all remaining failures.
+On the other records Lemma~\ref{lem:leaf} gives
+$2\Re C=-\bar P(1+z^2)$ in the terminal limit, including null
+answers of positive matching mass. Under the order of limits
+of Section~\ref{sec:ends} the integral of the absolute error
+on answers tends to zero by terminal compactness and
+$|C|\le\sqrt{P_0P_1}$. Hence the replacement is valid on the
+selected subsets without convergence of paths.
+
+For visits in the original tree, retain local environments and
+keep only the actual interventions in the count. Auxiliary terminal
+readouts used to apply the leaf identities are summed out and do
+not create visits. Without refinement a single turn can change just two links,
+one in each matching. The two passive links retain imbalances
+at most their respective levels at the stop. Bound the trace
+by the product of their operator norms times the Frobenius
+norms of the other two links. This gives the stated second
+value of $\omega$, also when stopping at an unvisited end.
+For an exact protocol do this directly without regularization
+and use $2h=\bar P(1-z^2)$ on answers. A zero link precludes
+any positive exact answer later. For approximate protocols with
+visits in the original unregularized tree, the same probability
+bound with $o(1)$ follows by terminal compactness applied to the
+positive part of $2(1+\omega)h-\omega\bar P+2\Re C$ on answers.
+\end{proof}
+
+For a common refined level $r$ the answers that visit must
+therefore carry physical mass at least
+\[
+                p-\frac{1+r^2}{2(2+r^2)}-o(1).
+\]
+At $p=1-1/\sqrt2$ and $r=1/2$ this is strictly positive,
+excluding the particular scalar witness of
+Proposition~\ref{prop:limit}. Other visit distributions may
+still be feasible. In the original tree \eqref{eq:original}
+implies a necessary condition for an exact protocol with $p>1/4$.
+For every
+\[
+                       0<r<\frac{4p-1}{1-2p}
+\]
+a positive mass of successful paths must exhibit imbalance at
+least $r$ on some original link. At $p=.27$ the threshold is
+$4/23$. The condition allows the imbalance to recede before
+success. It concerns the two hypothetical matching inputs to
+the same sequence of operations.

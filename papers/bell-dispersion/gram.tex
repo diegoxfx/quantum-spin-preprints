@@ -1,0 +1,134 @@
+\section{Simultaneous zero deviation}\label{real}
+It is useful to know when the best choice of parameters in the
+bound has zero mean loss, allowing unbounded sequences of
+coordinate changes. No common diagonalization of the local
+filters is needed. For complex matrices of order two put
+\[
+        [V,W]=\tau(\adj(V)W),\qquad [V,V]=\det V .
+\]
+This is complex bilinear and symmetric. We do not conjugate
+the first argument.
+
+\begin{theorem}\label{gramtest}
+The following are equivalent for the conditional physical law
+of $U$ on the selected answers.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The infimum of $\E_{\rm succ}\mathcal L_\delta(SUT)$
+over fixed $S,T,\delta$ is zero.
+\item On a set of full conditional measure all determinants
+have the same phase $\delta$. Fix $\zeta^2=\delta$ and write
+$V_i=U_i/(\zeta\sqrt{|\det U_i|})$ for the products on this
+set. Every finite Gram matrix $([V_i,V_j])_{ij}$ is real
+positive semidefinite.
+\item For a fixed phase $\delta$ there exist common sequences
+$S_j,T_j\in{\rm SL}_2(\C)$ such that $S_j U T_j$ converges
+almost surely to a positive multiple of a unitary of
+determinant $\delta$.
+\end{enumerate}
+When these conditions hold, put $t=\sqrt{|\det U|}$. Then
+\begin{equation}\label{weighted}
+         p\,\E_{\rm succ}(t+t^{-1})^2\le 1 .
+\end{equation}
+In particular $p\le1/4$, with equality requiring $t=1$ almost
+surely.
+\end{theorem}
+\begin{proof}
+For (i) choose a sequence with summable losses in expectation.
+By passing to a subsequence take the phases converging to $\delta$.
+The losses tend to zero on a common set of full measure,
+by summability. Formula \eqref{loss} and its singular-value
+description show that the determinant phases there equal
+$\delta$ and both singular values of each transformed $V_i$
+converge to one. For each finite set extract a further
+subsequence on which its transformed matrices converge to
+special unitaries. The bilinear form is unchanged by the
+transformations by polarization of the determinant. On
+special unitaries it is the real Euclidean inner product in
+the $F$ coordinates, proving (ii).
+
+Assume (ii). First multiply all normalized matrices on the
+left by the inverse of one member to include $I$ in the set.
+This preserves their Gram. Write $V_i=c_i I+H_i$ with
+$c_i=\tau(V_i)=[I,V_i]\in\R$. The traceless parts have real
+positive semidefinite Gram by orthogonal projection off $I$.
+For traceless matrices the identities
+\[
+       [X,Y]=-\tau(XY),\qquad XY+YX=-2[X,Y]I
+\]
+follow from Cayley--Hamilton.
+
+If some $H_i$ has positive squared length, normalize it by a
+real factor to a matrix $J_1$ of square $-I$. Conjugate by a
+determinant-one matrix to set $J_1=\mi\sigma_3$. If there is
+a second positive direction after real orthogonal projection
+off $J_1$, normalize it to $J_2$ of square $-I$. It
+anticommutes with $J_1$, so its off-diagonal entries have
+product $-1$ and its diagonal is zero. A determinant-one
+diagonal conjugation puts it at $\mi\sigma_1$, preserving $J_1$.
+Each $H_i$ has real components along both directions.
+Its remainder is a complex multiple of $\mi\sigma_2$ whose
+coefficient has nonnegative real square by Gram positivity.
+Hence that coefficient is real. All matrices have become
+special unitaries in this case.
+
+If there is at most one positive direction, remove its projection
+when present. All remaining traceless parts are isotropic and
+mutually orthogonal by Gram positivity. If one is nonzero
+it is nilpotent. In the absence of $J_1$ conjugate it to
+strictly upper triangular form. In the presence of $J_1$
+it is already strictly triangular, by orthogonality to $J_1$,
+and one may interchange coordinates by a special unitary to
+make it upper triangular. Orthogonality to this one nonzero
+remainder and nilpotence then force all the remainders to be
+strictly upper triangular. Simultaneous conjugation by
+$\diag(j^{-1},j)$ sends all of them to zero as $j\to\infty$,
+leaving the diagonal terms unchanged. If every remainder
+vanishes, this limit is unnecessary. The remaining real
+components and determinant one give special unitaries.
+Undoing the scalar normalization proves (iii).
+
+Bounded convergence gives (i) from (iii). For \eqref{weighted}
+use the first inequality in \eqref{fraction} and
+\eqref{exactprice}. The transformed parameter $a$ tends to
+zero and the angle has $\cos^2\theta=1$, so $r\to1$ and
+$z_*\to1$. Integrate the nonnegative terminal values, bounded
+in integral by two. Fatou's lemma gives \eqref{weighted}.
+The same argument applies to the limiting laws of
+\secn{limits}.
+\end{proof}
+
+\subsection{Examples and finite tests}
+For two products with common determinant phase the criterion
+is simply $\tau(V_1^{-1}V_2)\in[-1,1]$, including nondiagonalizable
+endpoint cases. For instance the family
+\[
+           U=t\zeta\begin{pmatrix}e^{\mi\alpha}&u\\
+                         0&e^{-\mi\alpha}\end{pmatrix}
+\]
+admits arbitrary real $\alpha$, complex $u$ and positive $t$,
+record by record, with common $\zeta$. Direct conjugation by
+$\diag(j^{-1},j)$ suffices. Inequality \eqref{weighted} controls
+the answer law even with unbounded off-diagonal entries.
+
+For any collection it suffices to check a subcollection spanning
+the real linear span of the $V_i$, hence at most eight elements.
+The form then stays real positive semidefinite on every real
+linear combination. Pairwise checks alone need not suffice.
+For example the three by three real symmetric matrix with
+ones on the diagonal and all other entries $-3/4$ has positive
+two by two principal minors but a negative eigenvalue. It is
+the bilinear Gram of three vectors in $\C^4$ with squares one:
+orthogonally diagonalize the matrix, take complex square roots
+of its eigenvalues, and append a zero coordinate. Applying
+$F$ to those vectors gives determinant-one matrices of the
+required kind.
+
+\section*{Reproducibility}
+The argument is analytic. The optional program
+\texttt{check\_dispersion.py} uses Python and NumPy to check
+the exact-output construction, both forms and coordinate
+changes, the reflection formula, proportionality, the scalar
+identity and its lower bounds in randomly generated examples.
+It takes independent square completions of the two forms to
+compare with \eqref{exactprice}. Floating-point tests are not
+used in the proof.

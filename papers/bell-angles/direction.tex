@@ -1,0 +1,87 @@
+\section{A test at the first handoff only}\label{sec:direction}
+Return to $\LL,\RR,\LL,\RR$ and normalize only the first
+compression, so $(a+t)/2=1$, with $t=\Tr(B)/4$ on the
+four-dimensional complex matrix space. The right-hand compression
+still has mean identity. The retained mass $s$ is divided by the
+scale removed on the left. The following test uses no product
+structure beyond the residuals in \eqref{eq:two}.
+
+\begin{prop}\label{prop:direction}
+Put $M=\min(a,\lmin(B))$. If $M\le1/2$, then
+$\E_{\RR}sQ\le1/2$. Otherwise the same conclusion follows
+whenever there is a matrix $T$, $|T|=1$, satisfying
+\begin{equation}\label{eq:chord}
+  T\cdot x\ \ge\
+   \max_{1/2\le s\le M}
+    \left(p\sqrt{2s-1}+\sqrt{(a-s)(d-s)}\right),
+  \quad p=\max_{U\text{ unitary}} T\cdot U,\quad d=\ip{T}{BT}.
+\end{equation}
+Equivalently the test passes if no $(s,Y)$ solves
+\begin{equation}\label{eq:feasible}
+ \tfrac12<s\le M,\quad
+ \begin{pmatrix}a-s&(x-Y)^*\\ x-Y&B-sI\end{pmatrix}\succeq0,
+ \qquad \norm{Y}_{\op}^2<2s-1 .
+\end{equation}
+In particular a conditional advantage requires feasibility of
+this convex system. A witness need not be the sublaw used in
+the actual protocol.
+\end{prop}
+\begin{proof}
+Always $s\le M$, $q\le b$, proving the first assertion.
+The number $p$ is the half-sum of the singular values of $T$.
+For $0<c\le p$, $c<1$, test the right residual at $(1,\pm T)$
+and average with sign mean $c/p$. This gives
+\[
+      P=b+\ip{T}{DT}+2(c/p)T\cdot z
+               \ \ge\ 2q(1+(c/p)T\cdot U).
+\]
+The chord bound $1/(1+v)\le(1-v)/(1-c^2)$ for $|v|\le c$
+and the left residual yield
+\[
+   4sQ\le \frac{2P}{1-c^2}
+   \left[s-(c/p)\left(T\cdot x-\sqrt{(a-s)(d-s)}\right)\right].
+\]
+Since $\E_{\RR}P=2$, it suffices that for every $s\in[0,M]$
+\begin{equation}\label{eq:tgt}
+       T\cdot x\ge\frac{p(2s-1+c^2)}{2c}+\sqrt{(a-s)(d-s)}.
+\end{equation}
+
+Let $s_0$ maximize the right side of \eqref{eq:chord}. The
+second square root is concave with derivative at most $-1$
+in the interior, and the first term has unbounded right
+derivative at $1/2$. Thus $1/2<s_0\le(1+p^2)/2$.
+Take $c=\sqrt{2s_0-1}$. The first term of \eqref{eq:tgt} is
+the tangent to the first term of \eqref{eq:chord} there.
+The sum in \eqref{eq:tgt} is still concave with a maximum at
+$s_0$, also when $s_0=M$ by the left derivative.
+The only excluded case $c=1$ implies $p=s_0=M=1$, $a=t=1$,
+$B=I$ and $T\cdot x\ge1$. Positivity forces $x=T$, a unitary.
+Apply Theorem~\ref{th:nonzero}(ii).
+
+For the equivalence, consider the set of $x$ obeying the closed
+version of \eqref{eq:feasible}, with $s\ge1/2$ and a non-strict
+norm inequality. It is compact and convex by Schur complements.
+For fixed $s$ one adds the operator ball of radius $\sqrt{2s-1}$
+to the ellipsoid $\sqrt{a-s}(B-sI)^{1/2}u$, $|u|\le1$.
+The support of the resulting union in direction $T$ is precisely
+the maximum in \eqref{eq:chord}. A solution with strict norm
+bound is interior by variation of $Y$. Conversely an interior
+point is a strict convex combination of zero and a point in
+the closed set. Use $Y=0$ and any $s\in(1/2,M)$ at zero.
+Mixing the two witnesses gives the strict inequalities.
+Separation proves the equivalence.
+\end{proof}
+
+For example $a=1$, $B(W)=\diag(16/25,34/25)W$,
+$x=(13/20)E_{11}$ satisfy \eqref{eq:tgt} strictly with
+$T=\sqrt2 E_{11}$ and $c=1/2$. After multiplying by $\sqrt2$
+the desired comparison is
+\[
+       7/5-2s>\sqrt{2(1-s)(16/25-s)} .
+\]
+The left side is positive and the difference of squares equals
+$2(s-29/50)^2+9/1250$. Such a node is physically possible.
+Use $P_0=\diag(16/25,34/25)$ and $Q_0=P_1=Q_1=I$, with
+$X_0=(3/4)E_{11}$ and $X_1=(13/15)E_{11}$.
+Both local effects are positive and can occur with positive
+reference probability by taking small multiples and completing.

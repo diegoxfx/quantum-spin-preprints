@@ -1,0 +1,126 @@
+\section{The value at a forced record}\label{sec:value}
+Fix a record, with cumulative maps
+$K_i=[K_{i0},K_{i1}]$ on the two flag blocks. Write
+$K=\bigotimes_iK_i$ and $E_i=K_i^\dagger K_i$. In this
+section arbitrary scalings are allowed. We seek the optimal
+weight on $K\psi$, normalized as in Section~1 only when we
+average over a protocol. The support equation in
+\secn{sec:rational} restricts the last four tests.
+The projection argument of \cite[Section~9.2.1]{ranks}
+for independent rows extends to arbitrary records at which
+the four ratios are determined.
+
+Call a quadruple of invertible two by two matrices $T_i$ feasible
+if, with $L_i=[I,T_i]$,
+\begin{equation}\label{eq:feas}
+  \ker K_i\subseteq\ker L_i\quad(i=A,B,C,D),\qquad
+              T_A T_D^\pt T_C T_B^\pt=-I .
+\end{equation}
+No condition of unitarity is made. We write $+$ in a superscript
+for the Moore--Penrose inverse. For any feasible quadruple set
+\[
+       W_i=L_i K_i^+,\qquad
+       H_i=(W_iW_i^\dagger)^{-1/2}
+               =(L_i E_i^+ L_i^\dagger)^{-1/2}.
+\]
+These matrices $H_i$ are positive definite since $W_i K_i=L_i$.
+Write $V=T_A T_D^\pt$. Define the two pair matrices
+\begin{equation}\label{eq:pairs}
+       G=H_A J V^{-\pt} H_C^\pt,\qquad
+       H=H_B J V H_D^\pt .
+\end{equation}
+The superscript $-\pt$ denotes inverse transpose, without conjugation.
+
+\begin{theorem}\label{th:forced}
+If \eqref{eq:feas} has no solution, the success weight is zero.
+If it has a unique solution, the optimal weight under arbitrary
+local operations and classical communication (LOCC) is
+\begin{equation}\label{eq:pay}
+      \Om=\tfrac12\SM(G)^2\,\SM(H)^2 .
+\end{equation}
+These values also hold for complete separable instruments (SEP)
+and for the supremum of limiting weights as the conditional
+fidelity tends to one. The positive value is achieved by a finite
+local protocol. With multiple solutions, \eqref{eq:pay} gives
+the exact maximum weight on a \emph{specified} solution when
+only exact successes using that quadruple are counted.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.}
+Refine successful outputs to product Kraus maps into four qubits.
+Unused environments may be measured in product bases, since an
+exact pure output is unchanged on every nonzero refined success.
+Include the final corrections. By the two rank cuts in
+\secn{sec:delay}, all eight terminal flag blocks are
+invertible. Hence the corrected terminal maps have the
+form $B_i[I,T_i]$ with $B_i,T_i$ invertible. The calculation
+in \secn{sec:rational} gives exactly the ring equation in
+\eqref{eq:feas}. The kernel conditions follow because each
+terminal local map factors through $K_i$.
+
+\paragraph{The local projections.}
+Fix a solution of \eqref{eq:feas}. The map $D_i=H_iW_i$
+is a coisometry from the current image to a qubit. Each site
+can project onto its row space, then use $D_i$ there. We have
+$D_i K_i=H_i L_i$. Every counted local Kraus map on the current
+image has the form of an invertible multiplier times $W_i$,
+since its composition with $K_i$ is an invertible multiplier
+times $L_i$. Thus the four projections leave all counted maps
+unchanged. Compressing all Kraus maps to these four spaces
+preserves product structure and completeness for the resulting
+instrument. Upper bounds for SEP on the compressed input therefore
+apply to all the counted successes, including those with arbitrarily
+interleaved local filters.
+
+After projection, the two flag-zero pair matrices are
+$H_AH_B^\pt,H_CH_D^\pt$. The other two are
+$H_A V H_D^\pt,-H_C V^{-1}H_B^\pt$.
+Apply the alternating tensor identity to the four local factors
+$H_A,H_B,H_C V^{-1},H_D V^\pt$. The resulting vector in the
+order $AC,BD$ is
+\[
+              \frac{\ve(G)\otimes\ve(H)}{\sqrt8},
+       \qquad \ve(G)=\sum_{a,c}G_{ac}\ket{ac}.
+\]
+This proves the factorization, with all factors determined by
+the original effects and the prescribed support ratios.
+
+\paragraph{The last two pairs.}
+Across $AB:CD$ the smallest Schmidt coefficient of the projected
+input is $\SM(G)\SM(H)/\sqrt8$. Omitting this coefficient gives a
+rank-three vector. Under each product Kraus map this approximant
+still has rank at most three. An output of weight $w$ proportional
+to $Y$ has squared distance at least $w/4$ from any such
+approximant, by testing its coefficient matrix on a unit vector
+in the kernel of the approximating matrix. Summing the squared
+errors over successes and using completeness proves
+\eqref{eq:pay} as an upper bound. To attain it, use the local
+contractions $\SM(G)G^{-1}$ at $A$ and $\SM(H)H^{-1}$ at $B$.
+Both pair matrices then become multiples of the identity.
+
+\paragraph{Limits.}
+For a fixed record all input and output spaces are finite
+dimensional. Success and failure maps of complete separable
+instruments form a compact set in Choi coordinates. Indeed each
+positive separable Choi matrix is a bounded multiple of a point
+of the convex hull of a compact set of normalized product
+projectors, and trace preservation is closed. Local instruments
+and their limits belong to this set. For a sequence with positive
+limiting weight and conditional fidelity tending to one, a
+converging subsequence has an exact output in the limit.
+This proves the limiting assertions.
+\end{proof}
+
+\paragraph{Use at a leaf of the weak tree.}
+The projections and the two attenuations compose into a
+single local contraction at each site. No party has to
+choose its contraction from another party's test result.
+Consequently, for a given leaf, taking the supremum of
+\eqref{eq:pay} over feasible ratios gives the supremum
+with one simultaneous set of local tests, taken as zero when
+the feasible set is empty. An arbitrary continuation can
+combine different ratios, so the same conclusion for that
+larger class requires a separate argument. The uniqueness
+condition above gives such an argument at a fixed record.
+It gives no uniform estimate as the record varies.

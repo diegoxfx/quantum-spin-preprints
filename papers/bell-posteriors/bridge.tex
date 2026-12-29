@@ -3,12 +3,20 @@ Let $\E_\tau$ denote conditional expectation under the matching law at
 the visit. Write $A=\E_\tau[(1-z^2)\evt_\ans/2]$ and
 $B_1=\E_\tau[(1-z)\evt_\ans]$, so $B_1\le1-r$ and
 $2(B_1-A)=\E_\tau[(1-z)^2\evt_\ans]\le B_1$.
-Set $g=P'/P$ at the visit. For any fixed real $d$ we claim
+Set $g=P'/P$ at the visit. Take $q_g(z)=\min(z,(1-z)/2)$,
+$Z_\tau=\E_\tau[q_g(z)\evt_\ans]$. Set
+\[
+ \omega_0=.7,\qquad D_g=8,\qquad d_1=D_g-\omega_0,
+ \qquad a_g=1+\omega_0 .
+\]
+For $d=0$ and $d=d_1$ we have
 \begin{equation}\label{eq:bridge}
- g-2d(x_c-a_e)+2d^2(1-r)
-       \ge(1+2d^2)B_1+2d(B_1-A)-o_{L^1}(1).
+\begin{aligned}
+ &g-2\omega_0 x_c-2d(x_c-a_e)+\omega_0^2+2d(d+\omega_0)(1-r)\\
+ &\qquad\ge [1+\omega_0^2+2d(d+\omega_0)]B_1
+      +2(d+\omega_0)(B_1-A)+a_g^2 Z_\tau-o_{L^1}(1).
+\end{aligned}
 \end{equation}
-In particular $g\ge B_1$ up to the stated error.
 The error concerns the positive part of a deficit on visits,
 integrated under the matching law. It tends to zero uniformly
 for levels in a compact subinterval of $[r_0,1)$.
@@ -19,31 +27,41 @@ $m'$ by a traceless Pauli insertion on the visiting edge. Choose
 the longitudinal direction of \eqref{eq:bloch} at the visit and
 freeze the insertion in the original flag coordinates throughout
 the continuation. The insertion there is similar to
-$\diag(1,-1)$. At a nonzero exact answer,
+$\diag(1,-1)$. At a positive exact answer with $d=d_1$, the pair matrix in
+$(a_g+d)m'-d v'$ is obtained by multiplication on one side by a
+matrix with eigenvalues $a_g,l=a_g+2d$ by similarity through an
+invertible endpoint. The multiplier's larger singular value $y$ is at least
+$l$ and the smaller one is $a_g l/y$. The squared singular values
+of the original pair in $m'$ normalized to unit Frobenius norm are $(1\pm z)/2$.
+Pairing the larger weight with the smaller value bounds the trace
+from below, so
+\begin{align*}
+ \frac{\norm{(a_g+d)m'-d v'}^2}{P}
+ &\ge\frac{1-z}2 y^2+\frac{1+z}2\frac{a_g^2 l^2}{y^2}\\
+ &\ge (1-z)[a_g^2+2d(a_g+d)]+a_g^2 q_g(z).
+\end{align*}
+For $z\le1/3$ the first expression on the right is minimized at
+$y=l$, since $(1-z)l^2\ge(1+z)a_g^2$. Its value there equals the
+final bound. For fixed $y$, interpolate between $z=1/3$ and $z=1$
+using affinity and nonnegativity at one. For $d=0$ the left
+side is $a_g^2$ and the bound follows from $q_g(z)\le z$.
+
+The inner products of $m',v'$ with $m'+n'$ are $h,0$
+by Lemma~\ref{lem:leaf}. For the second the inverse transpose
+in the other pair reduces the contraction to the trace of the
+insertion. Subtract $(a_g+d)m'-d v'$ from $m'+n'$, using
+$\norm{m'+n'}^2=2h$ and $2h/P=1-z^2$ at a positive answer.
+The change from the squared norm just bounded is
+$-P(\omega_0+d)(1-z^2)$. The resulting squared norm is at least
 \[
-     \norm{a m'+b v'}^2\ge P(1-\rho)(|a|^2+|b|^2)
-                           \quad(a,b\in\C).
+ P\big\{[1+\omega_0^2+2d(d+\omega_0)](1-z)
+            +(d+\omega_0)(1-z)^2+a_g^2 q_g(z)\big\}.
 \]
-Indeed factor out the affected pair matrix on one side of the
-inserted combination. The other factor has eigenvalues $a+b,a-b$
-by similarity through an invertible endpoint. Its Frobenius norm
-squared is at least $2(|a|^2+|b|^2)$ by unitary triangularization.
-The unit pair matrix has smaller squared singular value
-$(1-\rho)/2$. Furthermore the inner products of $m',v'$ with
-$m'+n'$ are $h,0$ by Lemma~\ref{lem:leaf}. For the second one
-the inverse transpose in the other pair reduces the contraction
-to the trace of the insertion. We have proved
-\[
- \operatorname{Gram}(m',v',m'+n')\succeq
- \begin{pmatrix}P(1-\rho)&0&h\\0&P(1-\rho)&0\\h&0&2h\end{pmatrix}
-\]
-at such answers. At zero-weight answers set the right hand side
-to zero. Apply the form to $n'-d(m'-v')$, average over the
-continuation and divide by the visiting mass $P$.
-The left hand side at the visit uses
-$\norm{v'}^2=P$, $\la v',m'\ra=rP$ and
-$\Re\la v',n'\ra=a_eP$ in the real frame.
-The right hand side gives precisely \eqref{eq:bridge}.
+At zero-weight answers take the lower bound zero. Average over
+the continuation and divide by the visiting mass $P$. The left
+side at the visit uses $\norm{v'}^2=P$, $\la v',m'\ra=rP$ and
+$\Re\la v',n'\ra=a_eP$ in the real frame. This gives
+\eqref{eq:bridge}.
 
 For the regularized trees the squared norm of this test with
 the frozen insertion is still linear in the product effect,
@@ -55,7 +73,7 @@ bounded away from one. Thus all transferred insertions have norm
 bounded by a common constant. At terminal answers bound the
 positive deficit of the squared norm relative to
 \[
-                P[(1+2d^2)(1-z)+d(1-z)^2]
+                P\big\{[1+\omega_0^2+2d(d+\omega_0)](1-z)+(d+\omega_0)(1-z)^2+a_g^2 q_g(z)\big\}
 \]
 by the maximum positive deficit over both edge choices and all
 bounded insertions of trace zero and determinant $-1$ within

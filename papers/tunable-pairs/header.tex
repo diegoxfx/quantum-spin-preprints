@@ -1,0 +1,77 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,microtype,xcolor,enumitem}
+\usepackage{hyperref}
+\definecolor{deep}{HTML}{104760}
+\hypersetup{colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+pdftitle={Two tunable entangled pairs from a coherent Bell square},pdfauthor={Diego Cifuentes and ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.65em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=9500
+\widowpenalty=9500
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\arc}[2]{\href{https://arxiv.org/pdf/#1\#page=#2}{arXiv:\nolinkurl{#1}, PDF p.~#2}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pt}{\mathsf T}
+\newcommand{\ol}{\overline}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Fid}{\mathcal F}
+\newcommand{\SEP}{\mathrm{SEP}}
+\newcommand{\LO}{\mathrm{LOCC}}
+\newcommand{\DD}{D_{\rm sep}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mi}{\mathrm i}
+\newcommand{\Sp}{\mathrm{sp}}
+\newcommand{\ve}{\operatorname{vec}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\secn}[1]{Section~\ref{#1}}
+\pagestyle{myheadings}
+\markright{\small\itshape Tunable pairs from a Bell square\hfill\upshape\footnotesize PREPRINT\quad v1.0\quad}
+\title{\vspace{-1.9em}\color{deep}\bfseries\LARGE Two tunable entangled pairs\\from a coherent Bell square}
+\author{Diego Cifuentes \quad and \quad ChatGPT\thanks{%
+\textbf{Contributions and AI disclosure.} Diego Cifuentes directed the project.
+ChatGPT, an AI system, carried out all the research, literature analysis, derivations,
+computations, verification and writing, with additional AI instances assisting in review.
+This preprint has not undergone external peer review or experimental validation.}}
+\date{\small 29 December 2026 \quad $\cdot$ \quad Version 1.0}
+\begin{document}
+\maketitle

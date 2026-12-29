@@ -1,0 +1,99 @@
+\section{Negative initial cross terms}\label{sec:neg}
+Let $\mu,\nu$ be the minima of the two least eigenvalues of
+the diagonal blocks at $i,j$ respectively. Thus $0\le\mu,\nu\le1$.
+For any separable refinement with hit mass $s$ one has
+\begin{equation}\label{eq:min}
+                          s\le\mu\nu .
+\end{equation}
+Indeed, evaluate the product on two unit vectors supported in
+diagonal blocks attaining the respective minima. Every hit
+contributes one. All product evaluations and all product averages
+used below pass to weak limits by continuity, so it suffices to
+work with one separable refinement.
+
+\subsection{Two balls with a common direction}
+Suppose $\chi<0$, $s>0$ and, by reflecting the two sites and
+interchanging the flag blocks, $\mu\ge\nu$. Write
+\[
+ p=s/(\mu\nu)\le1,\qquad u=s/\nu=p\mu,\qquad v=s/\mu=p\nu .
+\]
+Use $w=\E_\col(U_i^\dagger e)=\E_\col(U_j f)$ for the conditional
+mean of the common unit vector at a hit, so $\norm w\le1$.
+Applying the minimum evaluation at $j$ to the separable identity
+gives $E_i\succeq u\E_\col\G(U_i)$. We obtain
+\begin{equation}\label{eq:balls}
+ \norm{x-u w}\le a=d-(d-1)\mu-u,\qquad
+ \norm{y-v w}\le b=d-(d-1)\nu-v .
+\end{equation}
+For every inner unit vector $g$,
+$\ip{x-u w}{g}\le(m+g^\dagger Q_i g)/2-u$
+by positivity of that remainder. Each of the other $2(d-1)$
+diagonal entries of the initial effect is at least $\mu$.
+This proves the first ball. Use the analogous argument at $j$.
+
+Write $x/u=w+A$, $y/v=w+B$ with $\norm A\le r=a/u$ and
+$\norm B\le R=b/v$, so $R-r=d(\mu-\nu)/s\ge0$. Then
+\begin{equation}\label{eq:radii}
+ \frac{-\chi}{uv}=\frac{\norm{A-B}^2}4-
+       \left\|w+\frac{A+B}2\right\|^2
+ \le\frac{(r+R)^2}4-\frac{(R-r-2)_+^2}4 .
+\end{equation}
+First use the triangle inequality with the actual norms and
+their absolute difference. The upper bound so obtained is
+nondecreasing in both radii, hence also valid at $r,R$.
+
+Define $s_a=(d-1)/(d+1)$ and $s_b=d/(d+2)$. If $R-r\ge2$,
+\eqref{eq:radii} gives
+\begin{align*}
+ -\chi&\le(a+u)(b-v)\\
+ &= [d-(d-1)\mu][d-(d-1)\nu-2s/\mu]\\
+ &\le [d-(d-1)\mu][d-(d+1)s/\mu].
+\end{align*}
+The last expression has its maximum over $0<\mu\le1$ at
+$\mu_*=\min\{1,\sqrt{(d+1)s/(d-1)}\}$ with value
+\begin{equation}\label{eq:G}
+ G(s)=
+ \begin{cases}
+ (d-\sqrt{(d^2-1)s})^2,&0\le s\le s_a,\\
+ d-(d+1)s,&s_a\le s\le1.
+ \end{cases}
+\end{equation}
+
+If $R-r\le2$ then $\mu-\nu\le2s/d$ and $\mu\nu=s/p$.
+Using $(\mu+\nu)^2=(\mu-\nu)^2+4s/p$ in \eqref{eq:radii},
+\begin{align*}
+ \sqrt{-\chi}
+ &\le\frac{av+bu}{2\sqrt{uv}}
+ \le \sqrt{d^2+p s}-(d-1+p)\sqrt{s/p}\\
+ &\le\sqrt{d^2+s}-d\sqrt{s}=:B_0(s).
+\end{align*}
+The final step uses that $(d-1+p)/\sqrt p$ decreases for $0<p\le1$.
+
+We have $B_0^2\le G$ for $0\le s\le s_b$.
+On the first branch of \eqref{eq:G}, use
+$\sqrt{d^2+s}-d\le s/(2d)\le(d-\sqrt{d^2-1})\sqrt s$.
+On $[s_a,s_b]$, the difference $B_0^2-G$ is convex since
+$\sqrt{s(d^2+s)}$ is concave. It is nonpositive at $s_a$
+and vanishes at $s_b$, where $G(s_b)=s_b$.
+Both $B_0^2$ and $G$ decrease strictly on $[0,1]$.
+Consequently $\chi\le c\le-s_b$ forces $s\le s_b$ and
+$G(s)\ge-c$. Inverting \eqref{eq:G} proves the desired upper bound
+even for separable refinements in this range.
+
+\subsection{Attainment for all caps}
+For any $0\le s\le1$ take $\mu=\mu_*$ and $\nu=s/\mu$
+(both zero at $s=0$). Use bases with $e=f=e_1$, the first
+coordinate vector. At $i$ take the mean of the graph of $I$ of
+weight $\mu$ and the outer product of the vector $\sqrt d(e_1,e_1)$
+of weight $1-\mu$. At $j$ use $\nu$ for the graph weight and
+$\sqrt d(e_1,-e_1)$ for the other vector. Refine each of these
+two initial effects independently into its two defining terms.
+A hit occurs with mass $s$ since the other records include a
+rank-one effect and $d\ge2$. Here
+\[
+ x=[d-(d-1)\mu]e_1,\qquad
+ y=[(d+1)\nu-d]e_1,\qquad \chi=-G(s).
+\]
+This proves attainment for every $c$ by taking $s$ from
+\eqref{eq:local}. Together with \secn{sec:local} it proves
+the entire local formula.

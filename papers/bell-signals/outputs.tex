@@ -1,0 +1,65 @@
+\section{The records on the line}\label{sec:output}
+Keep the local environments and refine terminal maps to product
+Kraus operators $K=\bigotimes K_i$ with two output rows per site.
+On discards read out locally and prepare $\ket{0000}$. Work under
+the reference input $I/256$. Normalize each cumulative local effect
+$K_i^\dagger K_i$ to trace four. The removed factors multiply to the
+reference probability or, for general result spaces, give the
+corresponding change of density. At a turn only one effect changes,
+preserving its conditional mean by completeness. Simultaneous turns
+can be serialized.
+
+Write $m_s=Ku_s$ and $P_s=\norm{m_s}^2$ for the two branches
+($s=0,1$). Their pairing orders are $(AB,CD)$ and $(AD,CB)$.
+In either order $m_s$ is a product over two edges. Put
+\[
+ P=(P_0+P_1)/2,\qquad \mu_s=m_s/\sqrt P,\qquad
+ c=\ip{\mu_0}{\mu_1},\qquad r=\Prb_P(\fail).
+\]
+Here $\E_P,\Prb_P$ use density $P$ relative to the reference law.
+We omit records of zero density in this law. The unweighted
+orthogonality of the two inputs gives $\E_P c=0$.
+For each record define the loss
+\begin{equation}\label{eq:loss}
+ D=\begin{cases}
+   2-2|\ip{Y}{\mu_0+\mu_1}|^2 &\text{on answers},\\
+   1-\real c &\text{on discards}.
+ \end{cases}
+ \qquad
+ \E_P D=1+p-4q,\qquad r\ge(1-p)/2 .
+\end{equation}
+Indeed the probability density on $\psi_+$ relative to $P$ is
+$1+\real c\in[0,2]$. In either pairing $Y$ has coefficient matrix
+$I_4/2$, so $|\ip{Y}{\mu_s}|\le\norm{\mu_s}/2$ by the product
+structure. Since $\sum_s\norm{\mu_s}^2=2$, we have $D\ge0$.
+
+On the line $4q=1+p$ all equalities hold almost surely. Thus
+$P_0=P_1=P$ and, after removing a common phase,
+\begin{equation}\label{eq:shape}
+ (\mu_0)_{abcd}=M_{ab}\bar M_{cd},\qquad
+ (\mu_1)_{abcd}=R_{ad}\bar R_{cb},\qquad
+ \norm M_F=\norm R_F=1 .
+\end{equation}
+This follows by equality in Cauchy--Schwarz on answers. On discards
+$\mu_0=\mu_1$, both proportional to $\ket{0000}$. Choose the phases
+of $M,R$ so that their determinants are nonnegative. Put
+\[
+ \alpha=2\det M,\quad\beta=2\det R,\quad t=\alpha\beta,\quad
+ w=\sqrt t,\quad H=M^\dagger R .
+\]
+These two concurrences $\alpha,\beta$ are in $[0,1]$. We have
+\begin{equation}\label{eq:scoredata}
+ c=\Tr(H\bar H)\in\R,\qquad c\ge-t/2,\qquad p=1-2r.
+\end{equation}
+Indeed $\det(H\bar H)=t^2/16$. Nonreal eigenvalues form a conjugate
+pair. An eigenspace with negative real eigenvalue must have complex
+dimension two, since the antilinear map $v\mapsto H\bar v$
+preserves it and on a complex line has nonnegative square.
+Thus in this case $H\bar H=-(t/4)I$. On answers of positive
+weight the individual squared fidelity is $1/[2(1+c)]$.
+
+These terminal conditions also describe the limit of protocols
+with $\E_P D\to0$. The normalized terminal maps and the answer bit
+range over a compact set. Pass to a weak limit of reference laws,
+noting that $P D$ extends continuously by zero at $P=0$.
+A zero mean of the nonnegative loss gives the same conclusions.

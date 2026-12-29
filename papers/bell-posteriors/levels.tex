@@ -84,12 +84,13 @@ slope enters the drift, since $X_f=\Re(r_f^\top z_f)$ is a martingale
 and $t_f$ stays fixed during the step.
 
 Suppose $r=\rho_e\ge S=\rho_f$. Put $k_i=\sqrt{1-\rho_i^2}$,
-$p_i=\norm{z_{i,\perp}}_i^2$, $M_0=\max_i|a_i|$, $x_c=\Re c$.
-We claim
+$p_i=\norm{z_{i,\perp}}_i^2$ and $x_c=\Re c$. We claim that for
+$m^2=D(0)-(1-r^2)H/4$,
 \begin{equation}\label{eq:interference}
- D(0)\ge M_0^2+\alpha_r|M_0^2-x_c^2|+\tfrac14(1-r^2)H,
- \qquad \alpha_r=\min\left\{\tfrac12,\frac{1+r^2}{4k_e}\right\}.
+ m^2\ge a_f^2,\qquad m^2\ge a_e^2+\alpha_r|a_e^2-x_c^2|,
+ \qquad \alpha_r=\frac{1+r^2}{4k_e}.
 \end{equation}
+The stronger coefficient is applied only to the visiting edge $e$.
 In longitudinal and transverse coordinates
 $S_i=(W_i^{1/2})^\top W_i^{1/2}=\diag(1,k_i,k_i)$.
 The complex orthogonal map $O_i=S_i^{1/2}W_i^{-1/2}$ preserves
@@ -108,21 +109,94 @@ the two extra nonnegative weights gives
 \[
  V-|c|^2\ge 2(1/k_e+1/k_f-1)|\chi|-\sum_i(1-k_i)p_i .
 \]
-Take the edge $i$ attaining $M_0$, with other edge $j$. As in the
+Take either edge $i$, with other edge $j$. As in the
 proof of \eqref{eq:point}, charge $y_i^2/2$ and $y_j^2/2$ for the
 phase. Using $|\Re(z_{i,\perp}^\top z_{i,\perp})|\le k_i p_i$,
 the two edge terms now give at least
-$M_0^2-q_0/2+(3-k_i)p_i/4$ and $q_0/2+3(1-k_j)p_j/4$.
+$a_i^2-q_0/2+(3-k_i)p_i/4$ and $q_0/2+3(1-k_j)p_j/4$.
 After adding the estimate for $(V-|c|^2)/4$, at least $p_i/2$
-is left in addition to $M_0^2$ and the term in $|\chi|$.
+is left in addition to $a_i^2$ and the term in $|\chi|$.
 By the determinant estimate $|\chi|\ge k_e k_f H$, so paying
 $k_e^2H/4$ leaves a coefficient of $|\chi|$ at least
 \[
  (2/k_e+2/k_f-2-k_e/k_f)/4\ge(2/k_e-k_e)/4 .
 \]
-Finally $|M_0^2-x_c^2|\le |(a_i+\mathrm i y_i)^2-c^2|
-\le p_i+|\chi|$ by factoring the difference of squares.
-This proves \eqref{eq:interference}.
+On choosing $i=e$, use
+\[
+ |a_e^2-x_c^2|\le |(a_e+\mathrm i y_e)^2-c^2|
+                   \le k_e p_e+|\chi| .
+\]
+The first comparison follows by factoring the difference of
+squares, the second by the transverse bound. Since
+$\alpha_r k_e\le1/2$, this gives \eqref{eq:interference}.
+
+\subsection{An additional bound from the smaller singular value}
+We strengthen the part of \eqref{eq:interference} where the observed
+real interference is small. For this subsection only write
+$k=k_e$, $l=k_f$, $a=|a_e|$, $x=|x_c|$, and $\alpha=\alpha_r$.
+Use the passive isometry $B_0$ and matrix $A^\circ$ from the proof
+of \eqref{eq:long}, with the projected links $M,N'$ of \eqref{eq:rank}.
+On the two-dimensional local images put
+\[
+ T=M m_f^\dagger N'\overline{B_0}/\sqrt P,\qquad Y=(A^\circ)^\dagger T .
+\]
+Here $m_f$ is used as a pair matrix. In the longitudinal basis
+$(A^\circ)^\dagger A^\circ=\diag(1+r,1-r)/2$ we have
+$\Tr Y=c$, $4\det Y=\chi$, $Y_{22}=(c-a_e-\mathrm i y_e)/2$.
+These identities follow by contracting the four links with
+the identity or the longitudinal Pauli insertion.
+For $x<a$ the singular values $s_1\ge s_2$ of $T$ satisfy
+\[
+ s_1^2\ge\frac{(a-x)^2}{2(1-r)},\qquad
+ s_2^2\ge\frac{1-S}{2}H,\qquad s_1^2s_2^2=\frac{|\chi|^2}{4k^2}.
+\]
+The first bound uses the second row of $Y$. The second multiplies
+the least singular values of the three factors between local images.
+Both estimates allow singular projections. It follows that
+\[
+ k^2H\le\min\left\{\frac{k}{l}|\chi|,\
+            \frac{1-r}{1-S}\frac{|\chi|^2}{(a-x)^2}\right\}.
+\]
+Write $v=x/a$, $t=|\chi|/(a^2-x^2)$ and
+$F(v)=(1-r)(1+v)/[(1-S)(1-v)]$. Before subtracting $k^2H/4$
+the preceding transverse calculation gave
+\[
+ D(0)-a^2\ge p_e/2+(1/k+1/l-1)|\chi|/2,\qquad
+ kp_e\ge (a^2-x^2-|\chi|)_+ .
+\]
+Thus $4(m^2-a^2)/(a^2-x^2)$ is at least
+\[
+ \frac2k(1-t)_++(2/k+2/l-2)t-\min\{kt/l,F(v)t^2\}.
+\]
+On $[0,1]$ either alternative for the subtraction gives a concave
+lower bound with value $2/k$ at zero. Use the better endpoint
+estimate. For $t\ge1$ the expression is increasing, since even
+on the quadratic branch its derivative is at least
+$2/k+2/l-2-2k/l>0$ for $r\ge r_0=.44$. Hence
+\[
+ \frac{4(m^2-a^2)}{a^2-x^2}\ge
+ 4\alpha+\min\{k,\max\{(2-k)(1/l-1),\,k+2/l-2-F(v)\}\}.
+\]
+For $\beta_*\ge1$ put $\Delta=\beta_*^2-1-\alpha$. We will use
+\begin{equation}\label{eq:linecap}
+                       m\ge\beta_*a-(\beta_*-1)x.
+\end{equation}
+It suffices that $\Delta\le0$ or that $0<4\Delta\le k$,
+$\Delta<\alpha$ and one of the following holds,
+\begin{equation}\label{eq:capcheck}
+ \begin{aligned}
+ &(2-k)(1/l-1)\ge4\Delta,\\
+ &k+2/l-2-F(0)\ge4\Delta,\qquad k+2/l-2-F(\Delta/\alpha)\ge0 .
+ \end{aligned}
+\end{equation}
+Indeed the improvement over $4\alpha$ required by squaring
+\eqref{eq:linecap} for $x<a$ is
+\[
+ 4\frac{\Delta-(\alpha+(\beta_*-1)^2)v}{1+v}
+ \le4(\Delta-\alpha v)_+ .
+\]
+For the second alternative use concavity of $k+2/l-2-F(v)$
+on $[0,\Delta/\alpha]$. If $x\ge a$, use $m\ge a$.
 
 \input{bridge}
 \subsection{Choosing a slope from the observed sign}
@@ -131,24 +205,49 @@ of the main slope. At a first visit to $r\in[r_0,1)$, $r_0=.44$, take $e$
 to be the edge reaching $r$, and set
 \begin{align*}
  u&=(r-r_0)/(1-r_0),\quad v_r=1-(1-u)^3,\quad
- \kappa=.087+.021[1-(1-u)^2],\quad k=r\kappa,\\
- \sigma&=\begin{cases}1& x_c\ge0,\\-1& x_c<0,\end{cases}\qquad
- B=b'(r+S)+\sigma kr,\quad J=b'-k,\qquad Q_0=J-\kappa .
+ \kappa=.087+.042u+.027u^2+.030u^3+.014u^6,\\
+ \eta&=1.045+.105u(1-u),\quad
+ k_-=r\eta\kappa,\quad k_+=r\eta(\kappa+.22u^7),\\
+ &
+ \sigma=\begin{cases}1& x_c\ge0,\\-1& x_c<0.\end{cases}
 \end{align*}
-The certificate checks $Q_0>0$ and $(1+\alpha_r)Q_0^2\ge J^2$.
-For the second branch of the minimum, square the comparison
-$(1+r^2)Q_0^2\ge4k_e(J^2-Q_0^2)$. Since $B\ge rJ>k$, we get
-$(B-k)^2\ge B^2/(1+\alpha_r)$. Thus
+Use $k=k_\sigma$, $A_\sigma=r(b'+\sigma k)$, $C=b'S$,
+$B=A_\sigma+C$. The two slopes in the subsequent subtree can
+depend on the observed sign. Set
+\[
+ J=b'-k_-,\qquad Q_0=J-k_-/r,\qquad Y_0=b'r-k_+(1-r).
+\]
+The certificate checks $Q_0,Y_0>0$. For
+\[
+ j=.0015+.047u+.018u^3+.045u^6,\qquad
+ \beta_*=\max\left\{\frac J{Q_0},\,\frac{Y_0+k_++j}{Y_0}\right\}
+\]
+it verifies the sufficient conditions for \eqref{eq:linecap}.
+In particular
+\[
+     (A_\sigma+j_*)/\beta_*\le A_\sigma-k
+\]
+for $j_*=0$ in both branches and for $j_*=j$ in the positive one.
+Consequently
 \begin{align}
  D(b'+\sigma k,b')+2\sigma kx_c
  &\ge (b'+\sigma k)^2r^2+b'^2S^2-(B-k)^2
              +(1-r^2)H/4 .\label{eq:tilted}
 \end{align}
-Indeed the variable part of the lower bound is
-$M_0^2+\alpha_r|M_0^2-x_c^2|-2BM_0+2k|x_c|$.
-It is concave on $0\le|x_c|\le M_0$ and increasing thereafter.
-At the two endpoints, minimization over $M_0$ gives
-$-B^2/(1+\alpha_r)$ and $-(B-k)^2$.
+Indeed put $x=|x_c|$. For $j_*=0$ the variable part to bound is
+\[
+                 m^2-2(A_\sigma+j_*)a_e-2C a_f+2(k+j_*)x .
+\]
+For $0\le x\le m$, \eqref{eq:linecap} gives
+\[
+ (A_\sigma+j_*)a_e-(k+j_*)x
+ \le\frac{A_\sigma+j_*}{\beta_*}m+
+     \left(A_\sigma-k-\frac{A_\sigma+j_*}{\beta_*}\right)x
+ \le (A_\sigma-k)m .
+\]
+For $x\ge m$ the same conclusion follows from $a_e\le m$.
+Using $a_f\le m$ gives $m^2-2(B-k)m\ge-(B-k)^2$ as a lower
+bound, including the indicated extension to $j_*=j$.
 
 Use the fixed slopes of \eqref{eq:tilted} from the visit onward.
 Write $\E_\tau$ for the conditional expectation under the matching
@@ -178,34 +277,53 @@ Besides recovery we obtain the lower bound, up to the stated error,
  -2b'^2rS+2\sigma k\big[(1+2b'+\sigma k)A
    -b'(1-\sigma r)(1-\sigma S)-\sigma k(1-\sigma r)\big] .
 \end{equation}
+In comparing branches let
+\begin{align*}
+ H_c&=(k_++k_-)(1+2b'+k_+-k_-),\\
+ Z_c&=k_-(b'-k_-)(1+r)+k_+(b'+k_+)(1-r).
+\end{align*}
 The negative branch minus the positive branch is
-$4k[b'(1+rS)-kr-(1+2b')A]$.
-The certificate checks
-$2(b'-kr)\ge(1+2b')(1-r)(1+.32v_r)$.
-Since $\E_\tau[(1-z)\evt_\ans]\le1-r$, we may always use the
-positive branch of \eqref{eq:bothsigns} after subtracting
+$2Z_c+2b'S[k_-(1+r)-k_+(1-r)]-2H_c A$.
+The certificate checks $k_-(1+r)\ge k_+(1-r)$ and
 \[
- 2k(1+2b')\E_\tau[(1-z)(z-.32v_r)_+\evt_\ans].
+ 2Z_c\ge [H_c(1+.32v_r)+j](1-r),\qquad
+                   0<H_c\le2k_+(1+2b').
 \]
+For the latter use $k_+\ge k_->0$ and $k_++k_-\le1+2b'$.
+Since $B_1\le1-r$, we may use the positive branch of
+\eqref{eq:bothsigns} after subtracting
+\[
+       H_c\E_\tau[(1-z)(z-.32v_r)_+\evt_\ans].
+\]
+This follows by writing $2A$ with the factor $(1-z)(1+z)$.
+It still holds if only the positive branch is increased by
+at most $j(1-r)$ in the comparison.
 
 \input{bridgecost}
 \subsection{Integrating the visit inequalities}
-Let $T,E_{\rm o},E_{\rm n}$ be the three degree-nine polynomials
-in $u$ specified in \texttt{visits()} of \texttt{check\_bound.py}
-in ascending powers, including the respective scale factors
-$.997384$, $1.00070866$ and $.9986835$ used there.
+In all integrals use $k=k_+$. Let $T,E_{\rm o},E_{\rm n}$ be the
+three polynomials of degree eleven in $u$ specified by the
+coefficient arrays of \texttt{visits()} in \texttt{check\_bound.py}
+in ascending powers, with the respective factors
+$.9992$, $.99815$ and $.9952$ included as in that function.
 Put $E_0=E_{\rm o}+E_{\rm n}$, $E=rE_0$,
 $w=(1-r)E_0/(2b'^2)$. Use the second bound for the part of $w$
 from $E_{\rm n}$ and write
 \[
- w_g=m_0(1-r)E_{\rm n}/(2b'^2),\quad C_g=w_g[1+2d^2(1-r)] ,
- \quad
- B_g=w_g[(1+2d^2)(1-z)+d(1-z)^2]-C_g .
+ w_g=m_0(1-r)E_{\rm n}/(2b'^2),\qquad
+ C_g=w_g[1+\omega_0^2+2d_1D_g(1-r)].
 \]
-Here $B_g$ depends on $r,z$. The second bound costs $C_g Q$
-and contributes $B_g$ on visited answers. In fact the constant
-$2d^2(1-r)$ uses $\Pr_s(X_r)\le Q+\Pr_s(\ans\cap X_r)+o(1)$,
-and the term in $g$ uses the bound just proved.
+The visited and unvisited answer contributions are, respectively,
+\begin{align*}
+ B_g(r,z)&=w_g[(1+\omega_0^2+2d_1D_g)(1-z)+D_g(1-z)^2
+                   +a_g^2 q_g(z)]-C_g,\\
+ B_{\rm u}(r,z)&=\omega_0 w_g(1+z^2).
+\end{align*}
+Indeed the correction costs at most $C_g Q$ in addition to the
+visited answer adjustment, using
+$\Pr_s(X_r)\le Q+\Pr_s(\ans\cap X_r)+o(1)$ and the bound on $g$.
+The contribution $B_{\rm u}$ comes from the preceding stopped
+identity for $x_c$.
 Add \eqref{eq:sv1},
 \eqref{eq:sv2} and the terminal upper bound \eqref{eq:budget} for
 $D(b')$ with respective multipliers
@@ -213,7 +331,7 @@ $D(b')$ with respective multipliers
  T,\qquad E-2kb'w,\qquad w .
 \]
 All three are nonnegative by the certificate, using
-$b'\ge\kappa(1-r)$. The coefficient of $S$ in the sum cancels.
+$Y_0>0$. The coefficient of $S$ in the sum cancels.
 On unvisited answers use \eqref{eq:success}, which gives terminal
 value $1/8+c_*z^2$ with $c_*=2b'^2+4b'+7/8$, up to a vanishing
 weighted error. On unvisited failures use $D(b')\ge-2b'^2$.
@@ -223,7 +341,7 @@ between failures and answers. Define
  J_0(r)&=\int_{r_0}^r w(v)\,\dd v,\quad J_1=J_0(1),\quad I(r)=J_1-J_0(r),\\
  S_*&=\int_{r_0}^1[(1-r)(T+E+2k^2w)+C_g]\,\dd r,\\
  \mathcal B(r,z)&=w\big\{k[1+4b'z-(1+4b')z^2]+k^2(2r-1-z^2)\\
- &\hspace{32mm}{}-2k(1+2b')(1-z)(z-.32v_r)_+\big\}.
+ &\hspace{32mm}{}-H_c(1-z)(z-.32v_r)_+\big\}.
 \end{align*}
 The term $2k^2w(1-r)$ in $S_*$ accounts for the visited failure
 cost after the $2kb'w$ terms cancel. The visited answer integrand
@@ -232,7 +350,8 @@ Consequently, writing the variable of integration as $v$, put
 \begin{equation}\label{eq:visdef}
 \begin{aligned}
  \mathcal V(r,z)={}& I(r)(1/8+c_*z^2)+J_0(r)\mathcal P_{\rm v}(r,z)/16\\
-  &+\int_{r_0}^r[T(v)(v-z)+E(v)(v-2z+z^2)\\
+  &+\int_r^1 B_{\rm u}(v,z)\,\dd v\\
+ &+\int_{r_0}^r[T(v)(v-z)+E(v)(v-2z+z^2)\\
  &\hspace{28mm}{}+\mathcal B(v,z)+B_g(v,z)]\,\dd v .
 \end{aligned}
 \end{equation}

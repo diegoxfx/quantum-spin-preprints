@@ -1,0 +1,109 @@
+\section{What equality requires}\label{sec:eq}
+\begin{theorem}\label{th:eq}
+At a fixed input with at least one orthogonality in
+\eqref{eq:zero}, the supremum $p$ in the waiting model of
+\secn{sec:transport} equals $1/4$ only if $x=y$ and all
+four links are flat. The same necessity holds in the
+adaptive model of Theorem~\ref{th:adaptive} under its
+principal-line or flatness hypothesis. In both models these
+conditions suffice if $C$ or $D$ distinguishes the alternatives.
+In the adaptive model they also suffice if $A$ distinguishes.
+All sufficiency statements hold by finite LOCC.
+\end{theorem}
+
+\begin{proof}
+For fixed order, \eqref{eq:area} gives strict inequality for
+$s_0\le 1/4$ if both weights are positive, and
+Theorem~\ref{th:rule}'s proof is strict in the other range
+unless $m_0=s_0=1$. In the adaptive model use the strictness
+proved in \secn{sec:adaptive}. We can now take $S=J$,
+$R_0=P=I$, $m=M$ in singular frames, changing the common
+coordinates on the $B$ qubit when needed.
+
+\paragraph{Attainment for the upper model.}
+The SEP maximum is attained. Compress each local memory
+to at most its input dimension, refine the last outputs to
+two rows and pad with zeros. Normalize local maps to have
+unit Frobenius norm and use scalar weights for product effects.
+At each instrument their total is the trace of its input identity.
+The number of outcomes can be bounded by Carath\'eodory's
+theorem applied to the joint effect and one scalar payoff,
+first at the last stage and then recursively. Retain the
+choice of order and success labels as finite discrete choices.
+The parameters form a compact set. Completeness and membership
+of each weighted accepted vector in the target line are closed,
+including zero vectors. This argument also applies to general
+outcome spaces by using compact sets at each stage. A supremum
+of $1/4$ for LOCC thus forces equality at a SEP maximizer.
+
+\paragraph{Saturation at every retained record.}
+Use $T_1$ alone with $t=1$. At any compression record leading
+to positive success we have
+\begin{equation}\label{eq:scalar}
+                  H=h_0 I,\qquad h_0>0 .
+\end{equation}
+Indeed \eqref{eq:det} forces $h_1=h_2$, and the loss
+\[
+ \de_\rho(H^\dagger H)-E^\dagger E
+              =\diag(0,(1-\rho^2)|H_{12}|^2)
+\]
+must vanish since $\no$ has full row rank and $w(G_0)>0$.
+If $\rho=1$, the principal cosines are equal, so every
+orthonormal basis on the plane of $J$ is allowed. Rotate both
+frames together, with the corresponding change of $m$.
+The root cost stays unchanged. In particular use a right
+singular basis of $\ma$ at the chosen record to see that its
+singular values coincide. This also gives \eqref{eq:scalar}
+in the original frame.
+
+\paragraph{A first variation.}
+Freeze the entire physical protocol. Perturb $n$ to
+$(I+\eps K)n$ for arbitrary complex $K$ and real $\eps$ in
+the tests only. The analogous perturbation is allowed on
+$r$. On a retained history use the frames of its orientation.
+Changes of basis act on $K$ by similarity. In the ordering of
+\eqref{eq:links}, the matrix $Z$ in a success now reads
+\[
+   Z(\eps)=\ma h_0(2I+\eps K'),\qquad
+   K'=\Omega^{-1}K\Omega
+\]
+for the first perturbation. For the second,
+$K'=(T aV)K(TaV)^{-1}$, since $aV$ is invertible on
+a success. The orientations merely exchange the two roles.
+The trace estimate in \eqref{eq:tests-bound} for the perturbed
+test is therefore $8h|1+\eps\Tr K/4|^2$. It holds whether
+or not the perturbed input succeeds with these filters.
+At zero every loss vanishes since the upper bound is attained.
+Each majorization gap and each discarded test is nonnegative
+for both signs of $\eps$, so its derivative vanishes.
+
+By completeness, and the common price at the order choice in
+the adaptive case, the sum of the majorants is just the
+perturbed root cost. Its cross term stays zero in each case
+of \eqref{eq:zero}. Taking $K=I$ gives
+$2x=8\sum h=2y$. Taking traceless Hermitian matrices gives
+$nn^\dagger=xI$ and $rr^\dagger=yI$. This proves necessity.
+
+\paragraph{Constructions.}
+Remove the common scale. Each party other than $B$ now has
+two isometric embeddings of data qubits into its local space.
+For embeddings $J_0,J_1$, express the contraction
+$J_0^\dagger J_1$ as a finite convex combination
+$\sum p_j U_j$ of unitaries by singular value decomposition
+and random signs on the diagonal. On their span the assignment
+\[
+    [J_0,J_1]\longmapsto\sqrt{p_j}[I,U_j]
+\]
+defines a complete instrument since the sums of Gram matrices
+agree, which also ensures well-definedness on intersections.
+If $D$ distinguishes, let $A,C$ do this in order. If $C$
+distinguishes, let $A,D$ do it. At the remaining site the
+orthogonal planes admit any two opposite relative unitaries
+with weights $1/2,1/2$. Pick the relative unitary so that
+one sign gives the alternating identity of \secn{sec:transport}.
+Indeed the three already fixed unitary links form a path, so
+local output bases put all three equal to $I$ and one then
+chooses the fourth to be $-I$. The sign of interest gives
+weight $(1/2)(1/2)=1/4$ after summing the previous labels.
+For adaptive order one can also arrange to leave $A$ last.
+\end{proof}

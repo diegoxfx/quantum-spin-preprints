@@ -1,0 +1,97 @@
+\section{One arc and the product of two graph labels}\label{sec:arc}
+Write $\tau=\Tr/2$ and equip $\HH=\C^{2\times2}$ with the real
+scalar product $\ip{V}{W}=\real\tau(V^\dagger W)$ and norm $|V|$.
+An asterisk on a vector denotes its scalar product functional.
+For an adjacent ordered pair $i,j$ compress the two effects to
+\begin{equation}\label{eq:compression}
+ R=\begin{pmatrix}a&x^*\\x&B\end{pmatrix},\quad
+ a=\tau(Q_iP_j),\quad x=X_iX_j,\quad
+ B(W)=P_iWQ_j,\qquad t=\tau(P_i)\tau(Q_j).
+\end{equation}
+This is the positive test of \cite[Lemma 7.2]{graphs} with a choice
+of sign. Indeed, write $E_i=[G_i,J_i]^\dagger[G_i,J_i]$, and similarly
+at $j$. Its evaluation on $(v,W)$ for real $v$ is
+\[
+        \tfrac12\norm{vJ_iG_j^\dagger+G_i W J_j^\dagger}_F^2 ,
+\]
+with the usual Frobenius norm. All entries and $t$ are linear in
+the tensor product of the local effects. An arc of two graphs gives
+$t=1$ and
+\[
+ F(U)=\begin{pmatrix}1&U^*\\U&I\end{pmatrix},\qquad U=U_iU_j.
+\]
+On $\RR$ use instead $U=-(U_2U_3)^\dagger$, acting by the real
+isometry $W\mapsto-W^\dagger$ on the second block. This takes
+$x$ to $-(X_2X_3)^\dagger$ and $B$ to $W\mapsto Q_3 W P_2$.
+The two labels on marked records now agree.
+
+The following two bounds distinguish a specified distribution
+of labels from the ability to supply a single requested label.
+The distribution retains the scalar phase of each unitary.
+\begin{prop}\label{prop:law}
+Starting with the two identity effects, the maximum reference mass
+of a selected pair of graphs with conditional distribution $\nu$
+of its label and $Z=\int U\,\dd\nu$ is $1/(1+|Z|)$.
+Three single-site turns suffice. For finite support all the local
+instruments can be finite.
+\end{prop}
+\begin{proof}
+At the identity the compression is the identity. Subtracting the
+contribution of the selected outcomes of mass $s$ gives a positive
+remainder, so $s|Z|\le1-s$. We give the construction in the
+unreflected convention. If $Z=0$, have $j$ choose the graph of
+$W=\pm I$ with a fair sign. At $i$ output the graph of $UW^\dagger$
+with $U$ drawn according to $\nu$.
+
+Otherwise put $s=1/(1+|Z|)$ and $D_0=sI+s^2 Z^\dagger Z/(1-s)$.
+As $\tau(D_0)=1$, site $i$ can split into the four effects
+$\diag(I,V D_0 V^\dagger)$ indexed by equally likely Pauli matrices
+$V$ including $I$. Site $j$ supplies the graph of $W=\pm V$ by a
+fair sign. At $i$ reserve mass $s$ for graphs of $UW^\dagger$ with
+the required law. The remaining unnormalized effect has diagonal
+blocks $(1-s)I,s^2WZ^\dagger ZW^\dagger/(1-s)$ and upper cross block
+$-s ZW^\dagger$. Its Schur complement vanishes, so it is positive.
+Each such split is a local measurement. If $K$ is the cumulative
+map, a sum of effects $H_\alpha$ equal to $K^\dagger K$ is
+implemented on its image with effects
+$(K^+)^\dagger H_\alpha K^+$ there, using the inverse on the
+support. The same reasoning holds with integrals.
+\end{proof}
+
+\begin{lemma}\label{lem:single}
+If $R-qF(U)\succeq0$ for $q\ge0$, put $T=\sqrt t B^{-1/2}$,
+using the inverse on the support. Then
+\[
+ 2q\le (a+t)/2+\ip{Tx}{U},\qquad |Tx|\le\sqrt{at}.
+\]
+\end{lemma}
+\begin{proof}
+The norm bound is the Schur complement of $R$, so the assertion
+is immediate for $q=0$. For $q>0$, $B\succeq qI$. In eigenbases
+of $P_i,Q_j$, the squared moduli of the entries of $U$ sum to
+one in each row and column. Thus
+\begin{equation}\label{eq:log}
+ \ip{U}{(\log T)U}=
+ \tfrac12\log\frac{t}{\sqrt{\det P_i\det Q_j}}\ge0,\qquad
+ \ip{U}{TU}\ge1
+\end{equation}
+by the arithmetic and geometric mean inequality, first on the
+two factors and then on the eigenvalues of $T$. Testing with
+$(1,TU)$ yields $q|U+TU|^2\le a+t+2\ip{Tx}{U}$. The left side
+is at least $4q$.
+\end{proof}
+
+\begin{proof}[Three stages in Theorem~\ref{th:alternating}]
+Condition on the first handoff and use the data of $\LL$ there.
+In the next stage $\RR$ starts at identity. Let $s$ be the reference
+mass of its retained pairs of graphs, with conditional label mean $Z$,
+omitting $s=0$. By Proposition~\ref{prop:law}, $s|Z|\le1-s$.
+At the last stage $\LL$ must supply this label. Twice the conditional
+marked probability is at most
+\[
+ s(a+t)/2+s\ip{Tx}{Z}
+ \le s(a+t)/2+(1-s)\sqrt{at}\le(a+t)/2.
+\]
+The latter has expectation one because the first stage preserves
+the mean of the product effect. This proves (i).
+\end{proof}

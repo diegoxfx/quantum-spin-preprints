@@ -1,0 +1,76 @@
+\section{The first approach to a small opposite-phase weight}
+We now prove \eqref{gap}. On a positive exact answer,
+$q>0$ and $0<h/q\le1/\sigma$. With
+$\pb=(h+q)/2$, Lemma~\ref{link} gives
+\[
+ M\ \ge\ q\varphi_k(h/q),\qquad
+ \varphi_k(y)=\frac{1+y}{2} H\left(\frac{2ky}{1+y}\right).
+\]
+This is \eqref{param} by expansion and is well defined throughout
+$[0,1/\sigma]$, since $4k\le1+\sigma$. It is strictly convex
+by the perspective formula and strict convexity of $H$,
+and is increasing from zero with initial derivative zero.
+For the parameter $v$ in the theorem set $a=\varphi'_k(v)>0$
+and $b=av-e\ge0$. The tangent gives the terminal inequality
+\begin{equation}\label{tangent}
+          a h\mathbf1_{\good}\le M+b q .
+\end{equation}
+For approximate answers its positive deficit has expectation
+$o(1)$ by the compactness argument in \secn{sep}. This use of
+a tangent avoids dividing by small terminal probabilities.
+
+Since $0<e\le(1+v)/2<1$, the number $x$ in \eqref{param}
+satisfies $0<x<1/2$ and $H(x)=xe$. Stop a local protocol the
+first time $q-x\pb$ reaches zero from above. The index is linear
+in each effect. We may insert intermediate steps giving equality
+at the first crossing without changing the final law.
+
+Here is the refinement explicitly. At a parent $E$ above the
+threshold let $E_y$ denote the active child effect of reference
+law $\pi$. Take $\lambda_y$ the fraction of the segment to $E_y$
+at first equality, or one if no crossing occurs. This measurable
+fraction is bounded away from zero at the given parent by
+compactness. Draw $E+\lambda_y(E_y-E)$ with law
+$\pi(\dd y)/(Z\lambda_y)$ where $Z=\int\pi(\dd y)/\lambda_y$.
+The mean is $E$. From there choose $E_y$ with probability
+$\lambda_y$ and $E$ otherwise. On return to $E$ draw a fresh
+original child with law $\pi$, keeping the visit recorded.
+The arriving law is $\pi/Z+(1-1/Z)\pi=\pi$. Each added split
+has the required one-site conditional mean. For estimates on
+effects this suffices. Physically any such split is implemented
+by inverting the cumulative map on its support and completing
+off that support. The final two-row maps can be kept by local
+isometries. Iterate until first visit or termination.
+This is the single linear threshold version of the refinement
+used for link levels in \cite[Section~7.3]{post}.
+
+At each first hit, conditional expectation in the remaining tree,
+\eqref{before} and \eqref{tangent} yield
+\begin{equation}\label{stop}
+ a\,\E[h_{\rm end}\mathbf1_{\good}\mid\mathrm{hit\ record}]
+ \le M_{\rm hit}+bq_{\rm hit}
+ \le (xe+bx)\pb_{\rm hit}=a x v\pb_{\rm hit}.
+\end{equation}
+For approximate records add the conditional expected deficit
+to the right. Its total integral over first hits is $o(1)$.
+If $\pb=0$ the nonnegative input weights stay zero in conditional
+expectation and the result is immediate.
+
+Let $\ell$ be affine through $(x,xv)$ and
+$(u_*,2-u_*)=(u_*,u_*/\sigma)$. This is an increasing line.
+On a terminal record without a hit write $u=q/\pb\ge x$.
+The line is nonnegative on failures. On a positive exact answer
+\eqref{pay} implies $u\ge u_*$, so $h/\pb=2-u\le\ell(u)$.
+For limiting answers use compactness on the closed set
+$q\ge x\pb$, observing that $\pb\ell(q/\pb)$ extends linearly
+through $\pb=0$. Thus the positive deficit on the unvisited
+part also has vanishing integral. At a first hit the same line
+bounds the entire subsequent payment by \eqref{stop}. Averaging
+the stopped linear expression gives
+\[
+ p\le\ell(1)+o(1)
+  =\frac{(1-x)u_*/\sigma+(u_*-1)xv}{u_*-x}+o(1),
+\]
+since initially $q=\pb=1$. This is exactly \eqref{gap}.
+The strict loss uses both $u_*>1$ and $v<1/\sigma$. It is
+independent of the number of local turns.

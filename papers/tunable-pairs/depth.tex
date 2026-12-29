@@ -1,0 +1,65 @@
+\section{A fixed-depth obstruction for all positive pairs}\label{finite}
+\begin{prop}\label{fixeddepth}
+If $c,d>0$, every fixed upper bound on the number of local turns
+imposes a strictly positive loss from probability one, even for
+vanishing conditional error. This holds also when $\sigma\le1$.
+\end{prop}
+\begin{proof}
+First suppose a finite, finitely branching fine tree is exact
+and deterministic on $\psi_+$. At an answer of positive weight,
+the proof of \eqref{det} shows that the four local supports have
+dimension two, with both flag blocks invertible. Their support
+ratios satisfy
+\begin{equation}\label{cycle}
+ T_A T_D^\pt T_C T_B^\pt=-I,\qquad T_i=K_{i0}^{-1}K_{i1}.
+\end{equation}
+Indeed, in the notation of that proof one has $B=\eta A^{-\pt}$
+and $R=zAJ$. Substitution gives $S=z^{-1}BJ$ by the alternating
+tensor identity, so $R B^{-1} S A^{-1}=-I$. Conjugate by
+$K_{A0}$ to get \eqref{cycle}. Invertible postfilters leave each
+ratio unchanged. A two-dimensional support of this kind determines
+its ratio uniquely because changing the factorization amounts
+to invertible left multiplication.
+
+Among all positive branches choose a latest turn at which a
+local rank falls from above two to two. Every other site already has
+rank two. Its support along this branch must agree with the
+terminal one, since ranks of cumulative maps cannot increase.
+Suppose the active site is $A$, by a symmetry of the square.
+With the other three maps fixed at that turn, the four input
+columns at $A$ have independent partners at $BCD$.
+Indeed flag zero gives the qubit at $B$ times the rank-two
+link at $CD$, and flag one gives the link at $CB$ times the
+qubit at $D$. Their two-dimensional spans intersect only at
+zero by Schmidt rank across $B:CD$. Thus every nonzero local
+child effect has positive physical probability. It must have a
+successful continuation. Each child therefore has rank at least
+two and, by the latest-turn choice, at most two. Equation
+\eqref{cycle} fixes the same ratio for every such child because
+the other three supports are fixed. The sum of the child effects
+then has rank two, contradicting the parent rank.
+
+For the uniform claim, measure discarded local environments,
+adding at most four turns. On the compact space of normalized
+local effects consider terminal records with a mark for response
+and a two-row map at each site, including the correction.
+Allow a different copy of the space for failures. Record the
+two integrated numbers $h\mathbf1_{\good},D\mathbf1_{\good}$,
+using $D$ from \secn{sep}. Feasible terminal tuples of effects
+and these numbers form a compact set by continuity. Inductively
+a local turn fixes the passive effects and takes the convex hull
+in the active effect and the two numbers. This again has compact
+graph: by Carathéodory at most $18$ points suffice (the Hermitian
+trace-four effect has $15$ real degrees of freedom). Keeping all
+passive effects equal is a closed condition. Take a finite union
+over the acting sites and allow an idle turn. This also includes
+arbitrary outcome spaces by barycentric integration.
+A limiting value $(1,0)$ would consequently be realized by a
+finite tree of one-site splits. These splits have physical
+implementations on the cumulative supports as in the crossing
+argument. This contradicts the first part.
+\end{proof}
+
+The argument uses a latest rank drop and gives no
+depth-independent constant in the deterministic separable
+region. Equation \eqref{gap} bypasses that issue when $\sigma>1$.

@@ -1,0 +1,131 @@
+\input{header}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cLw}{\mathcal L}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\tn}[1]{\norm{#1}_1}
+\newcommand{\sd}{\sigma_{\min}}
+\newcommand{\sC}{\mathsf C}
+\newcommand{\vH}{\mathsf H}
+\newcommand{\vW}{\mathsf W}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\begin{abstract}
+For a single coherent superposition of two Bell matchings on
+a square we study heralded conversion to the two diagonal Bell
+pairs by local operations and classical communication. An arbitrary
+protocol prefix while some laboratory still has orthogonal flag
+images can be replaced by three local instruments, two of which can
+act in parallel. At the next instrument it suffices to retain
+nine outcomes with zero mean for a complex matrix of order two.
+The reduction preserves the optimum at every fixed horizon.
+The suffix may use arbitrary feedback. We also determine the exact
+cost of preparing prescribed branches at this step, including the
+effect of product unitary symmetries. It is the sum of their
+incoherent weights plus twice a trace norm. We exhibit two
+orthogonal-alternative examples with different preparation
+probabilities and a nine-target family requiring all nine labels.
+A backward
+recursion eliminates all measurements of one laboratory, giving
+a semidefinite program for every finite tree of instrument choices
+of the other three. In an eight-question experiment, deferring
+one message until the question is known doubles the exact
+probability, even if an early sender retains unlimited quantum
+memory for a final filter. We show that eight is the minimum
+number of equally likely qubit questions for this factor of two.
+The unrestricted conversion probability
+remains open.
+\end{abstract}
+
+\section{The conversion}
+At four sites in cyclic order $A,B,C,D$ let
+$\Phi=(\ket{00}+\ket{11})/\sqrt2$. The source and target are
+\begin{equation}\label{eq:task}
+ \psi=\frac{\ket{0000}\Phi_{AB}\Phi_{CD}
+              +\ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2},
+                 \qquad Y=\Phi_{AC}\Phi_{BD}.
+\end{equation}
+Each party receives a flag and a data qubit. One copy is supplied
+without any other shared entanglement. A heralded success must
+produce $Y$ exactly after local corrections.
+Write $p_*$ for the supremum over finite protocols using local
+operations and classical communication (LOCC). One turn is a
+single party's instrument including the announcement of its
+outcome. Local isometries, corrections and choices of classical
+roles are free. A fixed horizon is a bound on the number of
+turns on any path. We count any final local yes/no tests that
+report an outcome. Flag measurements in the sign basis followed
+by local corrections achieve $1/4$ \cite[Theorem~6.1]{square}.
+
+Our aim is to test the conjecture $p_*=1/4$ by reducing the
+cost of specifying a counterexample. Along a fine record the
+accumulated local maps have two column blocks $K_i=[K_{i0},K_{i1}]$.
+Put $X_i^{\rm loc}=K_{i0}^\dagger K_{i1}$. A zero block means
+that the two flag images are orthogonal there. In particular,
+the two matching vectors remain orthogonal. The converse can
+fail. By the first interference step we mean the first local
+turn that can leave \emph{all four} cross blocks nonzero. We
+will use a stopping rule just before that turn.
+
+\begin{theorem}[Prefix reduction]\label{th:prefix}
+To optimize the success probability at any horizon $n\ge4$ it
+suffices to use the following form, allowing a known symmetry
+of the square to determine the party labels.
+\begin{enumerate}
+\item One party $B$ performs an instrument. Its neighbors $A,C$
+perform instruments that can run in parallel. All outcomes give
+the same prescribed normalized state up to known local isometries
+and possibly interchanging the roles of $A,C$. Site $D$ has not
+yet had to measure.
+\item $D$ performs a single instrument with at most nine
+outcomes. The states after correction are purifications of
+$J R_j J^\dagger$, up to normalization, on a common support
+specified in Section~\ref{sec:frames}. With the weights absorbed
+into the positive matrices $R_j$ of order four, the only
+constraints on the list are
+\begin{equation}\label{eq:balance}
+ R_j=\begin{pmatrix}P_j&X_j\\ X_j^\dagger&Q_j\end{pmatrix}
+ \succeq0,\qquad \sum_j \Tr R_j=1,\qquad \sum_j X_j=0 .
+\end{equation}
+The state in the first step is chosen according to the sum of
+these matrices.
+\item From outcome $j$ an arbitrary local continuation with
+at most $n-4$ turns is allowed.
+\end{enumerate}
+If a finite protocol beats $1/4$, one of this form beats $1/4$
+with no longer horizon. In selecting such a protocol one can
+require all four local cross blocks to be nonzero immediately
+after the fourth turn.
+\end{theorem}
+
+Nine is an outcome bound at a single turn. Arbitrarily many
+later turns are still allowed in the unrestricted optimization.
+The smaller number of distinct continuations in the presence of
+symmetries is discussed in Section~\ref{sec:dual}.
+
+\paragraph{Background.}
+Remote preparation of an ensemble from a purification goes back
+to Hughston, Jozsa and Wootters \cite{hjw}. We give the elementary
+matrix implementation needed here, retaining a purification at
+the measuring party. Symmetries and convex decompositions
+also enter one-round pure-state manipulation
+\cite[Lemma~3]{sym}. Here the starting diagonal blocks may be
+chosen, and the support of the two remaining alternatives is
+part of the optimization. A restart estimate for the same square
+at zero cross block appears in \cite{square}. That estimate
+bounds the continuation using the individual edge spectra.
+
+\input{frames}
+\input{prefix}
+\input{intrinsic}
+\input{prices}
+\input{transport}
+\input{dual}
+\input{suffix}
+\input{timing}
+\input{tcount}
+\input{tseven}
+\input{examples}
+\input{references}

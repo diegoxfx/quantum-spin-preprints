@@ -1,0 +1,276 @@
+\section{Excluding seven uniform questions}
+\begin{proof}[Completion of the proof of Theorem~\ref{th:eight}]
+Suppose seven uniform labels suffice. Rescale the signed sum
+and reuse $A,X,B,D$ with the following meanings.
+\[
+t=1/7,\quad B=1/(4t)=7/4,\quad
+ S=\sqrt t\sum_i\epsilon_i V_i,\quad V_i=e^{\mathrm i\theta_i}q(v_i),
+\]
+\[
+ G=SS^\dagger=A I+r\cdot\boldsymbol\tau,\quad
+ G'=S^\dagger S=A I+s\cdot\boldsymbol\tau.
+\]
+\[
+X=|r|^2=|s|^2=A^2-|\det S|^2,\quad
+ x=\mathbb E X,\qquad \mathbb E A=1,\qquad v=\operatorname{Var} A.
+\]
+The complemented certificate above gives fixed $p,u$ of
+squared lengths at most $1-4t$ with
+\[
+\begin{pmatrix}
+ I+p\cdot\boldsymbol\tau&S/\sqrt B\\
+ S^\dagger/\sqrt B&I+u\cdot\boldsymbol\tau
+ \end{pmatrix}\succeq0.
+\]
+For each table there are vectors $a_i$ of length at most
+one with
+\[
+\sum_i t a_i=p,\qquad \sum_i t R_i^\mathsf T a_i=u,\qquad
+ \sqrt t\sum_i \epsilon_i (a_i\cdot\boldsymbol\tau)V_i=S.
+\]
+Indeed take $a_i\cdot\bm\tau=I-W_i$ with $R_i$ the rotation
+from conjugation by $V_i$. In this normalization the block
+determinant and the averaged Schur estimate against $G$ give
+\[
+F_0=(B-1)^2+v-x\ge0,\qquad x+v-4t x v\le B-1.
+\]
+The bound on $t^2$ from \secn{sec:count} after summing over $k$
+gives $1\le(1/(2t)-1)x$. The moment identities below give
+$x\le1$, so $v\le(B-1-x)/(1-4tx)$ yields
+\[
+2/5\le x\le1,\qquad 0\le v\le49/108<1/2.
+\]
+
+\paragraph{Four necessary inequalities.}
+Write $P=|p|^2+|u|^2$, $L=p\cdot r+u\cdot s$,
+$D=|\det S|^2$ and
+\[
+\begin{aligned}
+ \lambda&=7/2,\\
+ F_1&=\mathbb E\sum_i t\big|b_i-\lambda(r+R_i s)/4\big|^2-\mathbb E A^2,\\
+ F_2&=\mathbb E A(B^2-2BA+D),\\
+ F_3&=\mathbb E[B(A^2+X)-A^3-3AX],
+ \end{aligned}
+\]
+where $b_i$ is the Pauli vector of the Hermitian part of
+$\epsilon_i V_i S^\dagger/\sqrt t$. Then $\sum t\,a_i\cdot b_i=A$.
+Cauchy applied after subtracting $\lambda(r+R_i s)/4$
+and discarding a nonpositive squared term gives
+\[
+0\le F_1+(\lambda/2)\mathbb E AL.
+\]
+Put $\gamma=B^2(1+4t)/2-B$. The block determinant
+multiplied by $B^2$ is
+\[
+B^2(1-|p|^2)(1-|u|^2)-2B[A-L+C]+D,
+ \qquad C=\tfrac12\operatorname{Tr}[(p\cdot\boldsymbol\tau) S
+                                 (u\cdot\boldsymbol\tau) S^\dagger].
+\]
+Using $|C|\le A|p||u|\le AP/2$,
+$|p|^2|u|^2\le(1-4t)P/2$ and $\E L=0$,
+average directly and also after multiplying by $A$ to get
+\[
+0\le F_0-\gamma P,\qquad
+                   0\le F_2+2B\mathbb E AL-(\gamma-Bv)P.
+\]
+The Schur complement gives
+\[
+S(I-u\cdot\boldsymbol\tau)S^\dagger
+ \preceq B(1-|u|^2)(I+p\cdot\boldsymbol\tau).
+\]
+Take half the trace against $G^2=(A^2+X)I+2A r\cdot\bm\tau$.
+The Pauli vector of $(G')^3$ is $(3A^2+X)s$. Average with
+the block-swapped inequality, then over signs, to find
+\[
+\begin{aligned}
+ 0\le F_3 &-\tfrac B2(1+v+x)P+
+ B\mathbb E A[(1-|u|^2)p\cdot r+(1-|p|^2)u\cdot s]\\
+ &+\tfrac12\mathbb E(3A^2+X)L .
+ \end{aligned}
+\]
+Sum the four inequalities with respective weights
+$8/\lambda^2,1/4,1/2,1/2$. Defining
+\[
+H=\tfrac14F_0+\tfrac8{\lambda^2}F_1+\tfrac12(F_2+F_3),\quad
+ Q=\tfrac34 \gamma+\tfrac B4(1+x-v)\ge9/10 ,
+\]
+by the above ranges, we obtain
+\[
+0\le H-QP+\mathbb E[A(c_p p\cdot r+c_u u\cdot s)]
+              +\tfrac14\mathbb E(3A^2+X)L ,
+\]
+where $c_p=B+4/\lambda+B(1-|u|^2)/2$ and $c_u$ interchanges
+$p,u$.
+
+\paragraph{Scalar moments.}
+Introduce
+\[
+\begin{aligned}
+ z_i&=e^{2\mathrm i\theta_i},& k&=t\sum_i z_i,& \kappa&=|k|^2,\\
+ M&=t\sum_i v_iv_i^\mathsf T,& T&=t\sum_i z_i v_iv_i^\mathsf T,\\
+ a&=\operatorname{Tr}M^2,& b&=\operatorname{Tr}TT^\dagger,&
+ h&=\Re[\bar k\operatorname{Tr}MT],\\
+ a_3&=\operatorname{Tr}M^3,& b_3&=\operatorname{Tr}MTT^\dagger.
+ \end{aligned}
+\]
+The identities we need are
+\[
+\begin{aligned}
+ v&=a+b-2t,\qquad x=1-a+b-\kappa,\\
+ F_1&=(1/(2t)-\lambda)x+\tfrac{\lambda^2}2(a-a_3-h+b_3)-1-v,\\
+ \mathbb E A^3&=1+3v+2(a_3+3b_3)-12t(a+b)+16t^2,\\
+ \mathbb E AD&=\kappa+2a-2t+4h-4t\kappa+4(a_3+b_3)-8t(2a+b)+16t^2 .
+ \end{aligned}
+\]
+In particular $b\le a$ by expanding into pairs, hence
+$x\le1$ as used above. To verify them put
+$d_{ij}=v_i^{\pt} v_j$, $c_{ij}=\cos(\theta_i-\theta_j)$,
+$e_{ij}=\sin(\theta_i-\theta_j)$, $C_{ij}=d_{ij}c_{ij}$ and
+$J'_{ij}=d_{ij}\exp(\mi(\theta_i+\theta_j))$. Then
+\[
+A=1+2t\sum_{i<j}\epsilon_i\epsilon_j C_{ij},\qquad
+ \det S=k+2t\sum_{i<j}\epsilon_i\epsilon_j J'_{ij}.
+\]
+This gives $v=2t^2\sum_{i\ne j} C_{ij}^2$ and
+$\E D=\kappa+2a-2t$. In $\E(A-1)^3$ and
+$\E[(A-1)|\det S-k|^2]$ only triangles survive. The summands
+on ordered triples of distinct indices multiplied by $8t^3$
+are respectively
+\[
+C_{ij}C_{jl}C_{li},\qquad C_{ij}c_{ij}d_{il}d_{jl}.
+\]
+Sum the first without index restrictions, using
+$4c_{ij}c_{jl}c_{li}=1+\cos(2\theta_i-2\theta_j)+
+\cos(2\theta_j-2\theta_l)+\cos(2\theta_l-2\theta_i)$.
+The total is $2(a_3+3b_3)$. Subtract the three coincidences
+of two indices, each $4t(a+b)$, and add $16t^2$ for triple
+coincidence. In the second sum the total is $4(a_3+b_3)$.
+Subtract $8ta,4t(a+b),4t(a+b)$ and again add $16t^2$.
+Finally $2\real\bar k\E[(A-1)(\det S-k)]$ with real part
+taken on the full product equals $4h-4t\kappa$.
+
+Set
+\[
+Z=\sqrt t\sum_i\epsilon_i e^{\mathrm i\theta_i}v_i,\qquad
+ Y=\Im(ZZ^\dagger)=t\sum_{ij}\epsilon_i\epsilon_j e_{ij}v_iv_j^\mathsf T .
+\]
+For real antisymmetric $Y$ the associated vectors satisfy
+\[
+r\cdot\boldsymbol\tau=\mathrm i\sum_{ij}Y_{ij}q_i q_j^\dagger,\qquad
+ s\cdot\boldsymbol\tau=-\mathrm i\sum_{ij}Y_{ij}q_i^\dagger q_j ,
+\]
+where the indices here denote the four quaternion axes. Then
+\[
+|r|^2+|s|^2=4\|Y\|_F^2.
+\]
+by applying this linear map to the six elementary skew matrices,
+which have orthogonal images of squared norm eight. Also
+\[
+(r+R_i s)\cdot\boldsymbol\tau=4\mathrm i q(Yv_i)q(v_i)^\dagger.
+\]
+as is seen by replacing $S$ by $SV_i^\dagger$ to rotate $v_i$
+to the scalar axis up to the global phase. Now
+$\sum t b_i=r$ and $\sum t R_i^{\pt}b_i=s$. Expanding the
+Hermitian parts of the quaternion products yields
+$\E\sum t|b_i|^2=t\sum_{ij}e_{ij}^2(1-d_{ij}^2)=x/(2t)$.
+Moreover
+\[
+\mathbb E\sum_i t |Yv_i|^2
+ = t^2\sum_{ij} e_{ij}^2
+       (v_i^\mathsf T M v_i-d_{ij}v_i^\mathsf T Mv_j)
+ =\tfrac12(a-a_3-h+b_3).
+\]
+by pairing the signs. This gives the identity for $F_1$.
+Using $F_2+F_3=B^2-B(1+v-x)-4\E AX$ and
+$\E AX=\E A^3-\E AD$, the cubic moments cancel in $H$,
+giving
+\[
+H=\frac{6077}{21952}-\frac{205}{196}a-\frac{270}{49}b+
+                \frac{13}{56}\kappa+4h.
+\]
+
+\paragraph{The common dual need not be scalar.}
+Write $M_0=M-I_4/4$, $T_0=T-k I_4/4$,
+$m=a-1/4=\norm{M_0}_F^2$, $z=b-\kappa/4=\norm{T_0}_F^2$,
+$J=\im(TT^\dagger)$, with entrywise imaginary part. We have
+\[
+\begin{aligned}
+ \mathbb E AY&=J,\\
+ \mathbb E A^2Y&=(2-8t)J+2\Im(TMT^\dagger)+2(MJ+JM),\\
+ \mathbb E DY&=2\Im[\bar k(TM-MT)]+4\Im(TMT^\dagger)-8tJ .
+ \end{aligned}
+\]
+Indeed multiply the expansions of $A,\det S$ by $Y$.
+For the first identity use $2e_{ij}c_{ij}=\sin(2\theta_i-2\theta_j)$.
+In $\E(A-1)^2Y$, sum over ordered distinct triples the matrices
+$8t^3 e_{ij}c_{il}c_{jl} d_{il} d_{jl}v_i v_j^{\pt}$.
+Expand $4 e_{ij}c_{il}c_{jl}$ as the sum of the three
+double-angle sines for pairs $ij,il,lj$. Removing the
+coincidences $l=i,j$ subtracts $8tJ$. For
+$\E|\det S-k|^2Y$ replace $c_{il}c_{jl}$ by $c_{ij}$,
+with the same correction. For the term linear in $\bar k$
+use $2e_{ij}\exp(\mi(\theta_i+\theta_j))=(z_i-z_j)/\mi$.
+
+Each column $a'+\mi b'$ of a matrix $U$ contributes a skew
+matrix of Frobenius norm at most $\sqrt2|a'||b'|$ to
+$\im(UU^\dagger)$. Hence $\norm{\im(UU^\dagger)}_F\le
+\norm U_F^2/\sqrt2$ and $\norm J_F\le z/\sqrt2$ since
+$J=\im(T_0T_0^\dagger)$. Combine the skew moments to find
+\[
+\mathbb E (3A^2+X)Y=(8-24t)J+4\Im(T_0 M T_0^\dagger)
+                 +8(MJ+JM)-\Im[\bar k(T M-M T)] .
+\]
+In an eigenbasis of $M$ of trace one, $\norm{MJ+JM}_F\le
+\norm J_F$ since the diagonal of $J$ vanishes. Also
+$\norm{TM-MT}_F\le\sqrt{2mz}$ by eigenvalue differences of
+$M_0$. Applying the imaginary-part bound to $T_0\sqrt M$
+and the skew isometry above gives
+\[
+\begin{aligned}
+ |\mathbb E AL|&\le\sqrt{2P}\,z,\\
+ \left|\mathbb E[A(c_p p\cdot r+c_u u\cdot s)]
+        +\tfrac14\mathbb E[(3A^2+X)L]\right|
+ &\le\sqrt P\left[
+ \left(\sqrt2(3B/2+4/\lambda)+\frac{20-24t}{2\sqrt2}\right)z+
+             \sqrt{\kappa m z/2}\right].
+ \end{aligned}
+\]
+The coefficient of $z$ inside brackets is less than $11.3$.
+Using $G$ in place of $G^2$ in the averaged Schur bound
+also gives
+\[
+x+v\le B-1-\tfrac B2 P+\mathbb E AL
+                  \le 3/4-\tfrac78 P+\sqrt{2P}\,z.
+\]
+
+\paragraph{Final contradiction.}
+By Cauchy $h\le\kappa/4+\sqrt{\kappa m z}$. Put
+$w=\sqrt P$, $R=\sqrt{\kappa m z}$. Substituting in the
+bound with $H,Q$ above, rounding its right side up, requires
+\[
+0\le .016-1.04m-5.51z-.14\kappa+4R+(11.3z+.71R)w-.9w^2.
+\]
+But $m,z,\kappa\in[0,1]$, $z+\kappa/4\le1/4+m$, and
+\[
+\begin{gathered}
+ 2m+\kappa\ge25/112,\quad x=3/4-m-3\kappa/4+z\ge2/5,\quad
+ 0\le v=m+\kappa/4+z-1/28\le1/2,\\
+             \tfrac78 w^2-\sqrt2\,z w+2z-\kappa/2-1/28\le0,\qquad w\ge0.
+ \end{gathered}
+\]
+The integer certificate \texttt{check\_eight.py} excludes
+the displayed lower bound on zero throughout this set.
+It starts on the unit cube of $m,z,\kappa$ in units
+of $2^{-30}$ and bisects a longest side. Linear constraints
+and the upper bound on the last discriminant reject boxes
+directly. Otherwise the larger root has an upper bound
+computed by rounding square roots outwards. Maximize the
+upper quadratic in $w$ between zero and this bound at its
+vertex or endpoint. The certificate rejects 1801 boxes
+at maximum depth 23 using only integer comparisons.
+This excludes seven equal weights.
+\end{proof}
+
+The case of seven nonorthogonal questions with general
+probabilities is not decided by this argument. The question
+count concerns the specified schedule and instruments only.

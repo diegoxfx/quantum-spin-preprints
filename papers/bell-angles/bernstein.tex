@@ -1,0 +1,58 @@
+\section{An exact polynomial check}\label{sec:bern}
+Here are full instructions for reproducing the finite calculation
+in \texttt{check\_response.py}. With coordinates $o,t,w,v$ in
+$[0,1]$ use the following three charts.
+\[
+\begin{array}{c|ccc}
+j&m&d&H\\\hline
+0&o/5&mt&9m/4\\
+1&(2+3o)/10&mt&1-Q\\
+2&(1+o)/2&(1-m)t&1-Q
+\end{array}
+\]
+Compute $x_1,x_2,Q$ as in \secn{sec:response}. Put
+$L=1+x_1$, $h_0=(d+d^2/2)/L$. By \eqref{eq:mu} and $\mu\ge Q$,
+$1-\mu\le H$. Also $h_0\le1-Q$ since $x_1\le1$,
+and $h_0\le9m/4$. Split each chart in two parts.
+\[
+\begin{array}{c|cc}
+ k&1-\mu& n_1\\\hline
+ 0&w h_0&Q\\
+ 1&(1-w)h_0+wH&\mu(1+x_1)-Q
+\end{array}
+\qquad
+ u=\mu+2(1-\mu)v.
+\]
+These formulas use $\mu\le u\le 2-\mu$.
+As $x_2<\delta$, always $n_2=\mu(1+x_2)-Q$.
+
+Multiply the left side minus the right side of \eqref{eq:poly}
+by $\mu L^3$, positive on the required domain. In the script
+the variables named \texttt{mu,u,n1,n2} represent the corresponding
+quantities multiplied by $L$. This gives a polynomial with rational
+coefficients. Transform to the Bernstein basis, using the degrees
+in the table for $o,t$ and degree 18 for both $w,v$. In degree $n$
+the monomial of degree $i$ contributes
+$\binom ji/\binom ni$ at index $j$ (zero for $j<i$).
+Take the product of these factors across axes. Denominators
+are cleared by a single positive factor at each step.
+\[
+\begin{array}{cc|ccrr}
+ \toprule
+ j&k&\deg o&\deg t&\text{zeros}&\text{negative}\\\midrule
+ 0&0&12&12&13357&0\\
+ 0&1&12&12&9595&0\\
+ 1&0&12&12&4693&0\\
+ 1&1&15&15&304&0\\
+ 2&0&12&12&13357&0\\
+ 2&1&15&15&11818&0\\\bottomrule
+\end{array}
+\]
+Among the $428868$ coefficients none is negative. On the final
+$t$ index, all coefficients are positive for the following $o$
+indices, independently of $w,v$. Use the last for chart zero,
+both endpoints for chart one and the first for chart two.
+Because $t>0$, with $o>0$ on chart zero and $o<1$ on chart two,
+at least one such coefficient has positive basis weight.
+Thus the polynomial is strictly positive, contradicting
+\eqref{eq:poly} and proving Theorem~\ref{th:response}.

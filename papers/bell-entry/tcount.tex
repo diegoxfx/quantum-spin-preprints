@@ -1,0 +1,236 @@
+\section{How many questions are required?}\label{sec:count}
+Allow positive probabilities $w_i$ summing to one, using
+$\sqrt{w_i/2}$ at $B$ in place of $1/\sqrt{2n}$. The uniform
+average in \eqref{eq:tim} becomes the weighted average.
+\begin{theorem}\label{th:eight}
+To have $p_{\rm early}=1/8$ requires at least seven questions
+distinct modulo sign. For equal probabilities at least eight
+labels are needed, counting before merging repetitions.
+Eight are also necessary for questions orthogonal under
+$\real\Tr(V_i^\dagger V_j)$, with any probabilities. Both
+eight-question bounds are attained by Theorem~\ref{th:timing}.
+\end{theorem}
+We prove the general and orthogonal bounds here. The next
+section treats seven equal weights. The two possible signs
+make repetitions modulo sign immaterial after adding their
+probabilities.
+
+\subsection{A common dual for all tables}
+For each sign table $\epsilon$ write $P_i=P(\epsilon_i V_i)$.
+The early value is $1/8$ exactly when there is a common
+matrix $B$ of trace one such that for each table
+\[
+B=\sum_i w_i Y_{i,\epsilon},\qquad
+ Y_{i,\epsilon}\succeq0,\quad \operatorname{Tr}Y_{i,\epsilon}=1,\quad
+ Y_{i,\epsilon}=P_iY_{i,\epsilon}P_i.
+\]
+Indeed testing against these states gives the upper bound.
+Conversely replace $I_4/4$ in \eqref{eq:tim} by $R$ and omit
+the factor $1/2$. The resulting supremum is finite, homogeneous
+and concave by adding decompositions. A linear upper support
+at $I_4/4$ with value $1/4$ has the form $\Tr(BR)$ with
+$\Tr B=1$. It dominates every table. For $R=I_4+\delta H$,
+as $\delta\downarrow0$ we have
+\[
+d(R,P)=1+\delta\lambda_{\min}(PHP|_{\operatorname{im}P})+O(\delta^2)
+\]
+by inversion and compression. Thus $\Tr(BH)$ dominates the
+minimum of $\Tr(ZH)$ over the compact convex right-hand side
+of the table condition, for every Hermitian $H$. Separation
+gives membership. Conjugating by $\diag(I,-I)$ permutes
+tables so we may average to make $B$ block diagonal.
+
+Use $V_i=\exp(\mi\theta_i)q(v_i)$ with $v_i$ a real unit
+four-vector, using the quaternion basis \eqref{eq:q}.
+Suppressing the dependence on the table, write
+\[
+Y_i=\tfrac14\binom{I}{\epsilon_i V_i^\dagger}
+     W_i\begin{pmatrix}I&\epsilon_i V_i\end{pmatrix},\qquad
+ W_i=I-\mathrm i q(h_i)q(v_i)^\dagger,\qquad h_i\perp v_i,\quad |h_i|\le1 .
+\]
+This parametrizes all possible trace-two positive $W_i$ since
+$h_i\mapsto-\mi q(h_i)q(v_i)^\dagger$ on that three-plane
+ranges over traceless Hermitian matrices with operator norm
+$|h_i|$. The table conditions give
+\[
+\sum_i w_i\epsilon_i e^{\mathrm i\theta_i}(v_i-\mathrm i h_i)=0,\qquad
+ \sum_i w_i h_i^{\mathsf T} T v_i\ \text{independent of }\epsilon
+ \quad(T^{\mathsf T}=-T).
+\]
+Indeed the diagonal blocks encode the six components of
+$\sum w_i h_i\wedge v_i$. On distinct coordinate pairs
+the map to $(q(h)q(v)^\dagger,q(v)^\dagger q(h))$ gives the
+three generators with equal signs for pairs including the
+scalar axis and with opposite signs for the others.
+
+Complementing each $W_i$ to $2I-W_i$ gives another positive
+matrix on its graph. Twice their weighted sum in the same
+representation now gives
+\[
+\begin{pmatrix}\rho&S_\epsilon\\ S_\epsilon^\dagger&\sigma\end{pmatrix}
+ \succeq0,\qquad S_\epsilon=\sum_i w_i\epsilon_i V_i,
+\]
+with fixed qubit states $\rho,\sigma$. Both are invertible
+since the $S_\epsilon$ span at least one unitary.
+Take independent uniform signs and define
+\[
+\begin{gathered}
+ t=\sum_i w_i^2,\quad c=\tfrac14-t,\quad
+ x+\mathrm i y=\sum_i w_i\epsilon_i e^{\mathrm i\theta_i}v_i,\quad
+ A=|x|^2+|y|^2,\quad d_\epsilon=|x\wedge y|^2,\\
+ D=\mathbb E d_\epsilon=\sum_{i<j}w_i^2w_j^2
+      \sin^2(\theta_i-\theta_j)(1-(v_i^{\mathsf T}v_j)^2).
+ \end{gathered}
+\]
+Then $\E A=t$, $|\det S_\epsilon|^2=A^2-4d_\epsilon$ by
+the quaternion determinant and
+$S_\epsilon^\dagger S_\epsilon=A I+s_\epsilon\cdot\bm\tau$
+in Pauli matrices, $|s_\epsilon|^2=4d_\epsilon$,
+$\E s_\epsilon=0$. Write $\rho=(I+p\cdot\bm\tau)/2$,
+$\sigma=(I+u\cdot\bm\tau)/2$. The two Schur complements give
+\[
+0\le H=\tfrac12\operatorname{Tr}[S_\epsilon(I-u\cdot\boldsymbol\tau)
+ S_\epsilon^\dagger]=A-u\cdot s_\epsilon\le(1-|u|^2)/4,\quad
+ |p|^2,|u|^2\le1-4t.
+\]
+using $\E H=t$ and its reversed version. Bounding the second
+moment by the maximum times the mean gives standard deviation
+at most $\sqrt{t(c-|u|^2/4)}$. Thus
+\[
+\sqrt{\operatorname{Var} A}
+ \le\sqrt{t(c-|u|^2/4)}+2|u|\sqrt D\le \sqrt{c(t+16D)}.
+\]
+The block determinant is $\det\rho\,\det\sigma-
+\Tr[(\adj\rho)S_\epsilon(\adj\sigma)S_\epsilon^\dagger]
++|\det S_\epsilon|^2$. The expected trace term is at least
+$t(1-|p||u|)/2$ since each unitary acts by a rotation.
+The expected correction to the first two terms relative to
+$p=u=0$ is at most
+\[
+\frac{-|p|^2-|u|^2+|p|^2|u|^2+8t|p||u|}{16}
+ \le\frac{(4t-1)|p||u|}{16}\le0 .
+\]
+using $|p||u|\le1-4t$. Nonnegativity gives
+\[
+4D\le c^2+\operatorname{Var}A\le c^2+c(t+16D),\qquad
+                  D\le\frac{c}{64t}.
+\]
+
+\subsection{An estimate in the other direction}
+Take the real inner product of the first table equation in
+quaternion coordinates with $x+\mi y$ and average. This gives
+\[
+t=\sum_{i<j}w_iw_j\sin(\theta_i-\theta_j)\,
+ \mathbb E[\epsilon_i\epsilon_j(v_i^{\mathsf T}h_j-v_j^{\mathsf T}h_i)] .
+\]
+Put $T_{ij}=v_iv_j^{\pt}-v_jv_i^{\pt}$,
+$a_{ij}=1-(v_i^{\pt}v_j)^2$, $\Pi_k=I-v_kv_k^{\pt}$.
+In parentheses we may subtract
+$2\sum_k w_k h_k^{\pt} T_{ij}v_k$ without changing the mean
+by the second table equation. Define
+\[
+R_{ij,k}=\Pi_k(w_i v_i \mathbf1_{k=j}-w_j v_j\mathbf1_{k=i})
+                  -2w_iw_j T_{ij}v_k.
+\]
+Cauchy with $\E\sum w_k |h_k|^2\le1$ and orthogonality of
+the functions $\epsilon_i\epsilon_j$ gives
+\[
+t^2\le\sum_{i<j}\sin^2(\theta_i-\theta_j)\sum_k w_k|R_{ij,k}|^2 .
+\]
+Since $T_{ij}v_j=\Pi_j v_i$, $T_{ij}v_i=-\Pi_i v_j$
+and $\norm{T_{ij}}_{\op}^2=a_{ij}$, the inner sum is at most
+$a_{ij}w_iw_j(w_i+w_j-4w_iw_j)$.
+
+Set $V=\operatorname{Var}A$, $X=4D$ and use
+\[
+S_\epsilon(I-u\cdot\boldsymbol\tau)S_\epsilon^\dagger
+ \preceq(1-|u|^2)(I+p\cdot\boldsymbol\tau)/4
+\]
+Take half the trace against $S_\epsilon S_\epsilon^\dagger$
+and average. The left scalar is
+$A^2+4d_\epsilon-2A u\cdot s_\epsilon$ by cyclicity.
+Since $\E S_\epsilon S_\epsilon^\dagger=tI$,
+\[
+V+X\le t(c-|u|^2/4)+2|u|\sqrt{VX}\le tc+4VX/t.
+\]
+using Cauchy and optimizing in $|u|$. For $t\ge1/6$
+we have $4X/t\le c/(4t^2)\le3/4$, so $X\le tc$.
+Use $V\ge X-c^2$ to obtain
+\[
+X(2+4c^2/t-4X/t)\le c/4 .
+\]
+The left side is increasing on $[0,tc]$ since $2-8c>0$.
+At $X=2c/15$ it is at least $c/4$ since
+$32c(2/15-c)\le32/225<1/6\le t$. Thus
+\[
+D\le c/30.
+\]
+
+Suppose that at most six questions suffice. Pad with zero
+weights to six, so $t\ge1/6$. Subtract $13D/2$ from
+the preceding table bound on $t^2$ after summing over $k$.
+Cauchy and $a_{ij}\sin^2(\theta_i-\theta_j)\le1$ give,
+with $k=21/2$,
+\[
+t^2-\tfrac{13}2D\le\sqrt{D C},\qquad
+ C=\sum_{i<j}(w_i+w_j-k w_iw_j)^2 .
+\]
+Write $w_i=1/6+\delta_i$, $d=\sum\delta_i^2=t-1/6$. Then
+\[
+C=4t+1-2k(t-\sum w_i^3)+\tfrac{k^2}2(t^2-\sum w_i^4).
+\]
+Using $\sum w_i^3=1/36+d/2+\sum\delta_i^3$,
+$\sum w_i^4=1/216+d/6+(2/3)\sum\delta_i^3+\sum\delta_i^4$
+and $|\sum\delta_i^3|\le d^{3/2}\le5d^2+d/20$ yields
+\[
+C\le C_0=\tfrac{1071}{8}d^2+\tfrac{139}{40}d+\tfrac5{192}.
+\]
+We would have $0<t^2-13c/60\le\sqrt{cC_0/30}$, whereas
+\[
+(t^2-13c/60)^2-\frac{cC_0}{30}
+ =d^4+\frac{89}{16}d^3+\frac{949}{14400}d^2+
+       \frac{11}{5760}d+\frac{23}{1036800}>0 .
+\]
+This proves the general lower bound of seven.
+
+\subsection{Orthogonal questions}
+In this case $u_i\otimes v_i$ are orthonormal in
+$\R^2\otimes\R^4$ for $u_i=(\cos\theta_i,\sin\theta_i)$.
+Complete to a product basis by grouping phases modulo $\pi/2$.
+The spaces spanned by $v_i$ in distinct groups are orthogonal.
+For each of the two phase lines within a group, complete
+the corresponding $v_i$ to a basis of the group space.
+Use any pair of orthogonal phases on the remaining complement.
+Add the new questions with zero weight. In the complete basis
+$\sum u_i u_i^{\pt}=4I_2$ and $\sum v_i v_i^{\pt}=2I_4$.
+Use the matrix with entries
+\[
+W_{ij}=\sin^2(\theta_i-\theta_j)(1-(v_i^\mathsf T v_j)^2).
+\]
+Off the diagonal $W_{ij}=1-(u_i^{\pt}u_j)^2-(v_i^{\pt}v_j)^2$,
+so its row sums are three. Now $A=t$ identically and the
+determinant estimate gives $4D\le(1/4-t)^2$.
+If there are at most seven positive labels, put $w_8=0$,
+so $\sum_{i<j\le7}W_{ij}=9$. By Cauchy,
+\[
+\begin{aligned}
+ \tfrac14&\ge t+2\sqrt D
+ =t+2\sqrt{\sum_{i<j\le7} W_{ij}w_i^2w_j^2}\\
+ &\ge t+\tfrac23\sum_{i<j\le8} W_{ij}w_iw_j
+ =\tfrac13\sum_{i<j\le8}W_{ij}(w_i+w_j)^2
+ \ge\tfrac14,
+ \end{aligned}
+\]
+using $\sum_{i<j} W_{ij}(w_i+w_j)=3$ and
+$\sum_{i<j}W_{ij}=12$. Equality forces $w_i+w_j=1/4$
+on every positive edge. The component containing index eight
+alternates weights zero and $1/4$, with at least three vertices
+in each class by the row sums. At most two vertices remain,
+too few for another component. Thus there are four positive
+weights and no edges between them. Parallel $v_i,v_j$ here
+would have perpendicular phases, forcing a third vector
+orthogonal to both with its phase on both lines.
+Therefore all four phases agree modulo $\pi$. Absorb signs,
+remove the common phase and take real parts in the quaternion
+table equation. This requires $\sum w_i\epsilon_i v_i=0$
+for all tables, a contradiction.

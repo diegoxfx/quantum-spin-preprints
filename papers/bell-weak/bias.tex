@@ -1,0 +1,146 @@
+\section{Four prescribed local biases}\label{sec:bias}
+We now optimize over a family of prefixes, including arbitrary
+adaptive choices of the data bases. Specify four numbers
+$0\le r_i<1$. At a common cut, with the trace-four convention,
+assume the product records have local effects in the physical
+flag order
+\begin{equation}\label{eq:bias}
+ E_i=\begin{pmatrix}1&\lambda_i\\\bar\lambda_i&1\end{pmatrix}
+                \otimes P_i,\quad
+ \operatorname{spec}P_i=\{1+r_i,1-r_i\},\quad |\lambda_i|\le1 .
+\end{equation}
+Require at least three $|\lambda_i|=1$ per record. The exceptional
+site may depend on the record. Write $\tau=\Tr/2$, and put
+\[
+ c=\prod_i\lambda_i,\qquad w=(1-\real c)/2,\qquad
+ k=\begin{cases}
+ (1-|c|^2)/(2+2\real c),&c\ne-1,\\
+ 1,&c=-1 .
+ \end{cases}
+\]
+Thus $0\le k\le w$ with equality in $k\le w$ exactly for real $c$.
+
+For either diagonal $ij=AC,BD$ write
+\begin{align*}
+ t_{ij}&=\tau(P_i\adj P_j),& d_{ij}&=(1-r_i^2)(1-r_j^2),\\
+ f_{ij}(t)&=t-\sqrt{t^2-d_{ij}},&
+ L_{ij}&=1-\sqrt{1-d_{ij}},\qquad
+ U_{ij}=1-\max(r_i,r_j).
+\end{align*}
+
+A more restrictive success criterion counts only \emph{unitary
+graphs}. It requires the four final trace-four effects to be
+$\G(U_i)=\left(\begin{smallmatrix}I&U_i\\U_i^\dagger&I\end{smallmatrix}\right)$
+with $U_i$ unitary and $U_A U_D^\pt U_C U_B^\pt=-I$.
+This criterion was studied in \cite{graphs}. Here its physical
+weight is half the reference mass, by \eqref{eq:pairs} with
+$H_i=I$.
+
+\begin{theorem}\label{th:bias}
+For any complete prefix of the stated type the optimal
+continuation weights at a record for general exact success
+and graph success, respectively, are
+\begin{equation}\label{eq:biasrecord}
+     \Om=\frac k2 f_{AC}(t_{AC}) f_{BD}(t_{BD}),
+        \qquad \Om_{\rm g}=\frac k2\prod_i(1-r_i).
+\end{equation}
+Over all such prefixes and continuations, the respective sharp
+probabilities are
+\begin{equation}\label{eq:best}
+          p_{\max}=\tfrac14 U_{AC}U_{BD},\qquad
+          p_{{\rm g},\max}=\tfrac14\prod_i(1-r_i).
+\end{equation}
+The upper bounds permit a complete SEP prefix with fine product
+records and complete SEP continuations. Finite LOCC attains them.
+If $c$ is real almost surely, the optimal continuation from the
+given prefix also satisfies the sharp lower bound
+\[
+                     \E\Om\ \ge\ \tfrac14 L_{AC}L_{BD}.
+\]
+\end{theorem}
+
+\begin{proof}
+At a fixed site the ratio is $\lambda_i I$. The ring requires
+at the remaining site $j$ the ratio $\eta I$, where
+$\eta=-1/\prod_{i\ne j}\lambda_i$. If all sites are fixed and
+$c\ne-1$ the weight is zero. Otherwise $H_i^2=P_i$ at the
+fixed sites. When $|\lambda_j|<1$, \eqref{eq:feas} is satisfied
+and the formula for $H_j$ gives
+\[
+ H_j^2=\frac{1-|\lambda_j|^2}{2-2\real(\lambda_j\bar\eta)}P_j
+             = k P_j .
+\]
+The phase in $V$ drops out of both singular values. For a pair,
+the squared singular values without the factor $k$ have mean
+$t_{ij}$ and product $d_{ij}$ since $J P_j^\pt J^\dagger=\adj P_j$.
+This proves the first formula.
+
+For the second formula, the graph effect at each site is forced,
+say $\G(T_i)$. The largest local mass $m_i$ satisfying
+$E_i\succeq m_i\G(T_i)$ is the smallest eigenvalue of $H_i^2$.
+Indeed, on the current image the desired effect is
+$m_i W_i^\dagger W_i$. The largest mass with
+$\bigotimes E_i\succeq m\bigotimes\G(T_i)$ is $\prod_i m_i$,
+by the tensor product norm. This bounds even SEP completions
+and is attained by the four local tests. Multiplication by
+$1/2$ gives \eqref{eq:biasrecord}.
+
+\paragraph{A weighted law on the data.}
+By completeness, taking respectively the all-zero diagonal
+block and the all-zero to all-one cross block of the product
+effects gives
+\[
+       \E\bigotimes P_i=I,\qquad
+       \E\,c\bigotimes P_i=0,\qquad
+       \E\,2w\bigotimes P_i=I .
+\]
+For the last equality take the Hermitian part of the second.
+Since $\tau(P_i)=1$, $2w$ is a probability density. Under that
+law, denoting expectation by $\E_*$, multilinearity gives
+\[
+   \E_* t_{AC}=\E_* t_{BD}=\E_* t_{AC}t_{BD}=1 .
+\]
+Here the adjugate in order two is linear. Nothing requires the
+two diagonals to have independent records.
+
+The interval of each $t_{ij}$ is $[1-r_i r_j,1+r_i r_j]$.
+Indeed, writing $P_i=I+L_i'$ with $L_i'$ traceless, one has
+$t_{ij}=1-\tau(L_i'L_j')$ and $\tau((L_i')^2)=r_i^2$.
+Each $f_{ij}$ is positive and convex there. Its endpoint values
+are $(1-\max(r_i,r_j))(1+\min(r_i,r_j))$ and
+$(1-r_i)(1-r_j)$ respectively, so its affine chord takes
+value $U_{ij}$ at one. Use the constant function for a singleton
+interval. Since $k\le w$, the product of the two nonnegative chords
+and the three moment identities give
+$\E\Om\le U_{AC}U_{BD}/4$. The graph bound follows directly.
+
+For the lower bound, $k=w$ by hypothesis and $\log f_{ij}$
+is convex, being a constant minus
+$\operatorname{arcosh}(t/\sqrt{d_{ij}})$.
+Thus the product is jointly convex, including the endpoints
+by continuity. Apply Jensen under $\E_*$ at $(1,1)$.
+Moreover the upper bound for general success is an equality
+exactly when $c$ is real almost surely and each $t_{ij}$ is at
+an endpoint almost surely under $\E_*$. This follows by strict
+convexity on each nonsingleton interval and positivity of both
+factors.
+
+\paragraph{Attainment.}
+Independently at each site choose a fair flag sign $\lambda_i=\pm1$
+and an independent data sign $\epsilon_i=\pm1$. Use effects
+\eqref{eq:bias} with $P_i=I+\epsilon_i r_i Z_i$, where $Z_i$
+is a traceless Hermitian unitary. These outcomes have reference
+probability $1/4$ per site because the four effects average to
+identity. Take equal $Z_i$ on each diagonal for the upper bounds.
+Take $\tau(Z_i Z_j)=0$ on each diagonal for the lower bound.
+The indicated continuations are local. One flag sign can instead
+be multiplied by a real number in $(0,1)$ without changing any
+of the stated averages.
+\end{proof}
+
+Consequently the ratio of the graph maximum to the unrestricted
+continuation maximum is
+$(1-\min(r_A,r_C))(1-\min(r_B,r_D))$.
+The optimal filters exploit the orientation of the two biases
+within each diagonal. The graph criterion requires the data
+block at every site to be individually flat.

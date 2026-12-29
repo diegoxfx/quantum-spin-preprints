@@ -1,0 +1,115 @@
+\section{Real changes of basis without polar closure}\label{freepolar}
+For certain fixed frames even the polar condition in
+\eqref{polar} can be removed. This matters since the unitary
+polar factor of a product can differ from the product of the
+unitary polar factors.
+
+\begin{theorem}\label{generic}
+Fix frames in the oriented coordinates of \secn{leaf}.
+Suppose that after fixed choices of column signs their changes
+of basis $B_i^\dagger A_{i+1}$ are real rotations $R(\theta_i)$
+with $0<\theta_i<\pi/2$. Assume
+\begin{equation}\label{quadrangles}
+   \theta_i<\sum_{j\ne i}\theta_j,\qquad
+   \frac{\pi}{2}-\theta_i<
+          \sum_{j\ne i}\left(\frac{\pi}{2}-\theta_j\right)
+                    \qquad(1\le i\le4).
+\end{equation}
+On the counted exact answers suppose $L_i^{-1}R_i$ is real
+diagonal between the given frames with arbitrary nonzero
+entries. As in Theorem~\ref{phases} one may also multiply both
+entries by conjugate phases on a fixed pair of opposite sites.
+The probability is at most $1/4$, without requiring the polar
+factors to satisfy any cycle equation.
+\end{theorem}
+
+\begin{proof}
+Use $T_A,T_D^\pt,T_C,T_B^\pt$ in the order of \eqref{ring}.
+At the two transposed sites these matrices differ from
+$L_i^{-1}R_i=\ol T_I^{-1}$ in general. However if the latter
+has diagonal entries $t_j$ in the stated frames, the former
+has entries $1/\ol t_j$ in the same frames, preserving each
+phase and sign. The following argument uses their magnitudes
+only for the exact cycle, with no equality assumption between
+the two conventions. Strip off the opposite scalar phases.
+After removing a positive scalar write each diagonal as
+$\eta_i D_i\diag(1,\sigma_i)$ with $D_i$ positive diagonal
+of determinant one and $\eta_i,\sigma_i$ signs.
+Cyclically remove the initial frame. Taking determinants in
+\eqref{ring}, expressed for the oriented ratios, shows that
+the removed positive factors multiply to one and $\prod\sigma_i=1$.
+Commuting the reflections to the right gives
+\[
+  \prod_{i=1}^4 D_i R(\epsilon_i\theta_i)=\kappa I,\qquad
+  \epsilon_i=\prod_{j=1}^i\sigma_j,\qquad \kappa=-\prod_i\eta_i.
+\]
+In particular $\epsilon_4=1$.
+
+Compare two successive rotations and their intervening diagonal
+to the inverse pair on the other side. These two matrices differ
+by the sign $\kappa$ and left and right positive diagonal factors
+of determinant one. Thus their products of diagonal entries
+are equal, and entry signs agree up to $\kappa$.
+For $W=R(\alpha)\diag(t,1/t)R(\beta)$, $t>0$, one has
+\begin{equation}\label{diagonalproduct}
+ W_{11}W_{22}=\cos^2(\alpha+\beta)-
+   \cos\alpha\cos\beta\sin\alpha\sin\beta\,(t-1/t)^2 .
+\end{equation}
+Two positive angles give strictly negative upper-right and
+strictly positive lower-left entries. Two negative angles
+reverse these signs. Opposite signs give positive diagonal
+entries.
+
+Three angles of one sign and one of the other are impossible.
+Choose two consecutive angles of the majority sign. If their
+moduli are $\alpha,\beta$ and the remaining moduli are
+$\gamma,\delta$, \eqref{diagonalproduct} requires
+\[
+        \cos^2(\alpha+\beta)\ge\cos^2(\gamma-\delta).
+\]
+Either $\alpha+\beta\le|\gamma-\delta|$ or
+$\pi-\alpha-\beta\le|\gamma-\delta|$. These alternatives
+contradict the first and second sets of inequalities in
+\eqref{quadrangles}, respectively.
+
+For all positive signs the off-diagonal comparison gives
+$\kappa=-1$. For two positive and two negative signs we get
+$\kappa=1$, by comparing the two positive rotations with the
+inverse negative pair if adjacent, and by the diagonal signs
+if alternating. We have proved $\prod_i\epsilon_i=1$, or
+$\sigma_1=\sigma_3,\ \sigma_2=\sigma_4$. Among these four
+possible patterns the product $\prod\eta_i$ is positive exactly
+for the all-positive $\sigma$ pattern. Interchanging the two
+columns at sites 1 and 2 in both of their frames replaces
+$\eta_1,\eta_2$ by $\eta_1\sigma_1,\eta_2\sigma_2$.
+This gives precisely \eqref{exception}. The proof in
+\secn{opposite} requires only this table, the corresponding
+column equations and the determinant bound. This proves the
+claim, using a cyclic relabeling for the other choice of
+opposite sites.
+\end{proof}
+
+\subsection{An exact answer missed by the polar test}
+Choose $\tan a=1/2$, $\tan b=2/3$ and angles $(b,b,a,a)$,
+which satisfy \eqref{quadrangles}. Write $D(t)=\diag(t,1/t)$,
+$q(a)=\cot a-\tan a$ and $\ell=\sqrt{q(a)/q(b)}$. Then
+\[
+ R(a)D(\cot a)R(a)=
+ \begin{pmatrix}q(a)&-1\\1&0\end{pmatrix}
+      =D(\ell)R(b)D(\cot b)R(b)D(\ell).
+\]
+Use $D_1=D_3=D(1/\ell)$, $D_2=D(\tan b)$, $D_4=D(\cot a)$,
+and $\epsilon=(-,-,+,+)$. The resulting signed-angle product
+is identity by the displayed calculation. Take $\prod\eta_i=-1$,
+and choose the frames, for example, with $A_i=I$ and
+$B_i^\dagger=R(\theta_i)$. The original cycle is then $-I$,
+whereas the polar cycle is $-R(2a-2b)\ne-I$.
+
+To realize these ratios physically put $Z=T_C T_B^\pt$ and
+choose $K_{A0}=K_{B0}=I$, $K_{C0}=J Z^{-1}$,
+$K_{D0}^\pt=Z J^{-1}$, with $J$ from \secn{leaf}.
+Take $K_{I1}=K_{I0}T_I$. Then $M=N=I$ and $R=S=J$ in
+the answer equations, giving the requested Bell product.
+Rescale each local map to a contraction and add a failure
+outcome. This realizes one answer of strictly positive
+probability by local operations.

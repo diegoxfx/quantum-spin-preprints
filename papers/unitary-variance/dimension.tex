@@ -1,0 +1,66 @@
+\section{Dimension, real weights and a dual statement}\label{sec:other}
+For matrices of order $d$ in this section let $\tau=\Tr/d$.
+When the right side is positive, denote the ratio in
+\eqref{eq:var} by $\mathcal R$. The normalization of trace cancels
+after clearing $T_X$.
+
+\begin{prop}\label{prop:other}
+For $d\ge2$, even for real diagonal sign matrices and real $c$,
+the supremum of $\mathcal R$ is at least $d-1$. If $c$ can be
+complex the ratio is unbounded already in order two.
+\end{prop}
+\begin{proof}
+Choose signs $\xi,\zeta$ with disjoint negative events of probabilities
+$\delta,e>0$ and $\delta+e<1$. Set
+\[
+ U=\diag(\xi,\zeta,\ldots,\zeta),\qquad
+ c=\zeta,\qquad P=Q=\diag(1,\epsilon,\ldots,\epsilon).
+\]
+Use $\mu=1-2\delta,\ \nu=1-2e,\ t=1-2(\delta+e)$.
+Only the first entry $\xi\zeta-t$ of $W$ can be nonzero, giving
+\[
+ \mathcal R=
+ \frac{(\nu-\mu t)^2[1-\mu^2+(d-1)(1-\nu^2)]}
+ {(1-t^2)[1-\mu^2+\epsilon(d-1)(1-\nu^2)]^2}.
+\]
+Since $\nu-\mu t=2\delta(1+t)$, setting $\epsilon=\delta=e^2$
+and taking $e\downarrow0$ gives $d-1$. For example in order three,
+$e=1/20$ gives $\mathcal R=311159/211071>1$.
+
+Next let $\eta$ be a fair sign and take
+$U=\diag(e^{\mi\eta\theta},e^{\mi\eta\pi/2})$,
+$c=e^{-\mi\eta\pi/2}$ and $P=Q=\diag(1,\epsilon)$.
+For $0<\theta<\pi/2$, $W$ is supported on the first diagonal
+entry with value $-\mi\eta\cos\theta$. Thus, writing
+$r=\sin^2\theta$,
+\[
+ \mathcal R=\frac{r(1+r)}{(r+\epsilon)^2},
+\]
+which tends to infinity for $\epsilon=r\downarrow0$.
+\end{proof}
+
+\input{growth}
+
+\subsection{A dual statement in order two}
+\begin{cor}\label{cor:dual}
+In order two, for any law of $U$ with mean $X$ there is a random
+matrix $\Theta$ satisfying
+\[
+ \E\Theta=0,\qquad
+ \ip{U}{\Theta}=1-\ip{U}{X}\quad\text{almost surely},\qquad
+ \E|\Theta|_D^2\le\Cst_X.
+\]
+\end{cor}
+\begin{proof}
+In the real Hilbert space of centered matrices with squared norm
+$\E|W|_{D^{-1}}^2$, the linear functional
+\[
+ cU-\E(cU)\longmapsto \E c(1-\ip{U}{X})
+\]
+is well defined and has norm at most $\sqrt{\Cst_X}$ on its
+domain, by Theorem~\ref{th:var}. Extend to the closure and take
+the Riesz representative $V$. Then $\Theta=D^{-1}V$ has the
+required mean and energy. Pairing against every real $c$ gives
+the asserted identity almost surely. When $T_X=0$ one can
+simply use $\Theta=0$.
+\end{proof}

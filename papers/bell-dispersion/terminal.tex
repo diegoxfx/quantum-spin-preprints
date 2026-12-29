@@ -1,0 +1,215 @@
+\section{Exact terminal calculation for arbitrary products}\label{calc}
+We use the full physical equations \eqref{eqs} in addition
+to the cycle condition. The two reduced linear coefficients
+turn out to be positively proportional, even when the support
+product has unequal singular values and a different determinant
+phase from the test.
+
+\subsection{Complex orthogonal coordinates}
+Let $\sigma_1,\sigma_2,\sigma_3$ be the Pauli matrices and
+identify $y\in\C^4$ with
+$F(y)=y_0 I+\mi\sum_{j=1}^3 y_j\sigma_j$. Then
+\[
+          \det F(y)=y^\pt y,\quad
+          w(F(y))=\norm y^2,\quad
+          \adj(F(y)^\dagger)=F(\ol y).
+\]
+For a unit phase $\zeta$ with $\zeta^2=\delta$, write
+$V=\zeta F(v)$. Thus $\cH_\delta$ has real coordinates.
+Take
+\[
+      Y=\zeta t e^{\mi\theta} F(q),\qquad
+      q^\pt q=1,\quad t=\sqrt{|\det Y|}>0 .
+\]
+The two coordinate translations in \eqref{shifts} are
+$t^{-1}e^{\mi\theta}\ol q,\ t e^{\mi\theta}q$.
+Let $O$ be the matrix in the $F$ coordinates of
+\[
+        V\longmapsto A V B ,
+\]
+where $A=A_1 S^{-1}$, $B=T^{-1}B_1^\pt$ are each divided
+by a square root of their own determinant. Thus $A,B$ denote
+the normalized matrices in this section. Preservation of
+determinants gives $O^\pt O=I_4$. Define
+\[
+               H_q=2qq^\pt-I_4,\qquad O'=\ol{O H_q}.
+\]
+
+\begin{lemma}\label{reflection}
+At the answer the forms are
+\[
+ \frac{F_R(V)}{d_R}=\norm{O(v+t e^{\mi\theta} q)}^2,\qquad
+ \frac{F_L(V)}{d_L}=\norm{O'(v+t^{-1} e^{\mi\theta}\ol q)}^2.
+\]
+\end{lemma}
+\begin{proof}
+For the first this follows from the definition of $O$. For
+the second, \eqref{eqs} and \eqref{translate} give
+\[
+  D_1^\pt\ \propto\ U B_1^\pt J,\qquad
+  C_1\ \propto\ J A_1 U .
+\]
+For the latter equality use $M^{-\pt}J=JM/\det M$.
+Thus $S D_1^\pt$ and $C_1 T$ normalized to determinant one
+agree up to signs with $F(q) B J$ and $J A F(q)$.
+The left homogeneous form divided by $d_L$ is consequently
+\[
+                    w(B^\dagger F(q)^\dagger F(v) F(q)^\dagger A^\dagger).
+\]
+In fact $\tau(V^\dagger P_LVQ_L)=
+w((S D_1^\pt)^\dagger V(C_1 T)^\dagger)$ and the omitted
+unitaries preserve $w$. Taking the adjugate preserves this
+norm and reverses factor order. By polarization of the
+two by two determinant,
+\[
+ F(H_q v)=F(q)\adj(F(v))F(q).
+\]
+In $F$ coordinates the operator obtained after taking the
+adjugate is precisely $\ol{O H_q}$, as
+$\adj(F(v)^\dagger)=F(\ol v)$. Now use \eqref{shifts}.
+\end{proof}
+
+\subsection{Reduction in coordinates}
+Write $R=\real O$, $L=R^{-1}\im O$. The identity
+$O O^\pt=I$ implies $R R^\pt\succeq I$ and
+\begin{equation}\label{cayley}
+             L^\pt=-L,\qquad I-L L^\pt=R^{-1}R^{-\pt}.
+\end{equation}
+In particular $R$ is invertible and $\norm L_{\op}<1$.
+For a complex shift $x=u+\mi v$ with $u,v$ real and for
+real vectors $w_0$, the infimum in \eqref{hat} for the
+normalized polynomial $\norm{O(\cdot+x)}^2$ is
+\begin{equation}\label{complete}
+             \norm{w_0+u-Lv}^2+\tfrac12\norm{R^{-\pt}v}^2 .
+\end{equation}
+Indeed for $h=w_0+u$ and a real variable $s$,
+\[
+ \norm{O(h+\mi s)}^2+\norm{s-v}^2
+  =\norm h^2+\norm v^2-2v^\pt s+2\norm{R(s+Lh)}^2 .
+\]
+Use the real part of $(O(h+\mi s))^\pt O(h+\mi s)$ plus
+twice the squared norm of the imaginary part. Minimize at
+$s+Lh=R^{-1}R^{-\pt}v/2$ and use \eqref{cayley}.
+In particular $u-Lv=R^{-1}\real(Ox)$.
+
+\subsection{Collinearity after reduction}
+Write
+\[
+ q=c e+\mi s f,\qquad c=\cosh a,\quad s=\sinh a,\qquad a\ge0 ,
+\]
+with $e,f$ real orthonormal. This follows from $q^\pt q=1$.
+When $s=0$ choose any unit $f$ orthogonal to $e$.
+The singular values of $F(q)$ are $e^a,e^{-a}$ by its
+determinant and $w(F(q))=c^2+s^2$.
+Set
+\begin{align*}
+ g_0&=R^{-1}\real(Oq)=ce-sLf,&
+ g_1&=R^{-1}\im(Oq)=sf+cLe,\\
+ k&=f^\pt L e,&
+ r&=c^2+s^2+2cs k .
+\end{align*}
+As $|k|\le1$, $e^{-2a}\le r\le e^{2a}$. Also
+\[
+ f^\pt g_0=e^\pt g_1=0,\quad
+       e^\pt g_0=c+sk,\quad f^\pt g_1=s+ck.
+\]
+Using $R'=\real O'$, define
+\[
+            M_*=R^{-1}R'
+                  =2c g_0 e^\pt-2s g_1 f^\pt-I .
+\]
+Then $M_*g_0=r g_0,\ M_*g_1=-r g_1$ and
+$M_*^\pt e=r e,\ M_*^\pt f=-r f$. These relations also
+hold if $g_1=0$. Define
+\[
+       g=g_0\cos\theta-g_1\sin\theta,\qquad
+       v=ce\sin\theta+sf\cos\theta,\qquad l=R^{-\pt}v .
+\]
+Since $O'\ol q=\ol{Oq}$, we obtain
+\begin{align*}
+ (R')^{-1}\real(O'e^{\mi\theta}\ol q)
+   &=M_*^{-1}(g_0\cos\theta+g_1\sin\theta)=g/r,\\
+ (R')^{-\pt}\im(e^{\mi\theta}\ol q)
+   &=R^{-\pt}M_*^{-\pt}(ce\sin\theta-sf\cos\theta)=l/r .
+\end{align*}
+Thus \eqref{complete} gives the two normalized linear
+coefficients $z_R/d_R=tg$ and $z_L/d_L=g/(tr)$ in real
+coordinates. This is the proportionality claimed above.
+
+\subsection{The exact value and a scalar lower bound}
+For $u=\real(e^{\mi\theta}q)$ we have $g=u-Lv$.
+By \eqref{cayley},
+\[
+  \norm g^2+\norm l^2=\norm u^2+\norm v^2-2u^\pt Lv=r.
+\]
+Let $z_*=\norm g^2/r\in[0,1]$. The two constant terms in
+\eqref{complete} divided by their respective $d_i$ are
+$t^2(\norm g^2+\norm l^2/2)$ and
+$(\norm g^2+\norm l^2/2)/(tr)^2$. Hence
+\begin{equation}\label{exactprice}
+       \frac{\cP}{2h}
+       =(1+z_*)\cosh(\log(t^2 r))+2z_* .
+\end{equation}
+The component of $g$ along $e$ is $(c+sk)\cos\theta$ and
+$2c(c+sk)=1+r$. Therefore
+\begin{equation}\label{fraction}
+       z_*\ge
+        \frac{(1+r)^2\cos^2\theta}{4r\cosh^2 a}
+       \ge\frac{\cos^2\theta}{\cosh^2 a}
+       =1-\mathcal L_\delta(Y).
+\end{equation}
+Equations \eqref{exactprice} and \eqref{fraction} give
+$\cP\ge 2h(4-3\mathcal L_\delta(Y))$ for every exact
+positive answer. Nonnegativity at the remaining records,
+Proposition~\ref{super} and the root value two prove
+Theorem~\ref{main}. For unbounded depth, stop at a finite
+horizon, omit all records without a counted answer by then
+and pass to the limit by monotone convergence.
+
+\subsection{Sharpness of the reduction on one answer}
+One can retain the modulus and both components of $g$.
+For $a>0$, set $y=\tfrac12\log r$, $|y|\le a$, and put
+\[
+ z(y)=\frac{\cosh^2y}{\cosh^2a}\cos^2\theta+
+                         \frac{\sinh^2y}{\sinh^2a}\sin^2\theta .
+\]
+When $a=0$ set $z(0)=\cos^2\theta$ on the singleton domain.
+For fixed scalar data $t,a,\theta$ the infimum of
+$\cP/(2h)$ on positive answers with those data, using identity
+coordinate changes, is
+\begin{equation}\label{optimal}
+      \min_{-a\le y\le a}
+      \big[(1+z(y))\cosh(2\log t+2y)+2z(y)\big].
+\end{equation}
+For the lower bound, augment the estimate of the component along
+$e$ by the component along $f$, which is $-(s+ck)\sin\theta$,
+and use $2s(s+ck)=r-1$. This gives $z_*\ge z(y)$ in
+\eqref{exactprice}. Consequently the expression under the minimum
+can also be used after arbitrary changes of coordinates.
+
+For equality of the infima choose $F(e)=I$, $F(f)=\mi\sigma_3$,
+$U=\zeta t e^{\mi\theta}F(ce+\mi sf)$ and
+$A_1=\diag(e^{-b},e^b)$, $B_1=I$. Here $\sigma_3=\diag(1,-1)$.
+Left multiplication by $A_1$ gives $Le=(\tanh b)f$,
+$Lf=-(\tanh b)e$. Thus $g$ lies in their span and any
+$-a<y<a$ is realized by some real $b$. Endpoints follow by
+a limit. If $a=0$, choose $b=0$.
+To obtain an actual positive answer take
+\[
+ D_1^\pt=-UJ,\quad C_1=-JA_1U,\quad M=-A_1 U,\quad
+ N=C_1 U^{-1}D_1^\pt,\quad A_0=M,\ B_0=C_0=I,\ D_0^\pt=N .
+\]
+Then $N=(\det M)M^{-\pt}$ and \eqref{eqs} holds with $z=1$,
+$\eta=\det M$. Substitution gives the desired output. Scale
+each local map to a contraction and complete it by a failure
+outcome. Such scaling does not change the ratio $\cP/(2h)$.
+Thus the scalar reduction is sharp as a bound on a single
+answer. Simultaneous realization of many answers with given
+masses is a different constraint.
+
+At $t=1$, $y=0$ minimizes \eqref{optimal}, and the scalar
+answer bound $4-3\mathcal L_\delta(Y)$ is exact in this sense.
+At $a=0$, \eqref{optimal} becomes
+\begin{equation}\label{flat}
+    (1+\cos^2\theta)\cosh(2\log t)+2\cos^2\theta .
+\end{equation}

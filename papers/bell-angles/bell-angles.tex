@@ -1,0 +1,148 @@
+\input{header}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\Gamma}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\marked}{\mathcal G}
+\begin{abstract}
+We study a coherent choice between two pairings of four qubits.
+At a counted record four local effects are graphs of unitaries
+whose ordered product is minus the identity. Divide the cycle into
+two adjacent pairs of sites and allow a whole separable instrument
+within a pair at each stage. Three alternating stages have sharp
+physical success probability $1/4$. The same holds for four stages
+if the first pair leaves the product of its cross blocks zero at
+the first handoff. A one-sided projection condition suffices as well. We also prove the quarter bound when the first product is a nonzero multiple of a unitary and the two outer blocks are scalar.
+In five stages it suffices to have these scaled forms on the second arc to act at its first handoff, with no extra condition on the other arc.
+The main estimate concerns a random request for a unitary matrix.
+If its mean has singular values $m\pm d$, the last pair can answer
+with normalized mean mass at most $(1+m-d^2/2)/2$, strictly so for
+$d>0$. We describe equality and give a different sufficient
+condition for the quarter bound with arbitrarily many alternations.
+Neither the unrestricted graph problem nor the conversion with
+arbitrary successful filters is settled here.
+\end{abstract}
+
+\section{Question and results}
+Use one copy of the pure state on the left of
+\begin{equation}\label{eq:task}
+ \frac{\ket{0000}\Phi_{AB}\Phi_{CD}+\ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2}
+ \ \longrightarrow\ \Phi_{AC}\Phi_{BD},\qquad
+ \Phi=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\end{equation}
+Each laboratory holds a flag qubit and a data qubit. The flags
+in the two terms are in $A,B,C,D$ order. No other resource is
+shared. The successes under study are the unitary graph outcomes of
+\cite[Section 6]{graphs}. We recall the model in full. The restriction
+is on the counted records only.
+
+Order the laboratories as $A,D,C,B$, numbered $0,1,2,3$.
+At each site keep the cumulative positive effect $E_i$ normalized
+to trace four, initially $I$. In the displayed convention below,
+at $D,B$ transpose the full effect and exchange the two flag
+blocks after transposing. Define
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{pmatrix},\qquad
+ \G(U)=\begin{pmatrix}I&U\\U^\dagger&I\end{pmatrix}.
+\]
+Each block has order two. We mark any subset of the records with
+\begin{equation}\label{eq:graphs}
+        E_i=\G(U_i),\quad U_i^\dagger U_i=I,\qquad U_0U_1U_2U_3=-I.
+\end{equation}
+Use the reference probability obtained with input $I/256$.
+Under this probability a local step changes just one $E_i$ and
+its conditional mean is the old effect. Indeed one can retain
+each local Kraus record, and normalization removes the probability
+factor for that record. The same reasoning gives a broader model.
+
+Once the orientation at $D,B$ has been fixed, cyclically relabel
+the sites if desired. Use $\LL=01,\RR=23$ in this labeling
+throughout all arc formulas.
+A stage on one arc updates its two effects, preserving the conditional
+mean of their tensor product, with all records available for the next
+stage. It can include any number of local operations and classical
+messages (LOCC) within the arc, with quantum memory and adaptive
+stopping. It can even be a complete separable instrument, whose
+Kraus operators within the stage are products. We use fine product
+records throughout. Transposition and block exchange at a fixed
+site preserve this averaging rule. Arbitrary standard Borel outcomes,
+public randomness and empty stages are allowed.
+
+The physical success probability is half the marked reference
+probability. For a proof take the starting site to be $A$.
+The maps, up to output isometries and the removed normalization,
+are $[I,T_i]$ with $T_A=U_0,T_D=U_1^\pt,T_C=U_2,T_B=U_3^\pt$.
+Writing $S=U_2U_3$, the output has entries
+\[
+   (\delta_{ab}\delta_{cd}-(S^\dagger)_{ad}S_{cb})/\sqrt8 .
+\]
+These are obtained by applying $S^\dagger$ at $A$ and $S^\pt$ at $B$
+to $(\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb})/\sqrt8$.
+The latter is a product of two alternating tensors by the order-two
+determinant identity. It has squared norm $1/2$ and gives the desired
+two Bell pairs after local corrections and normalization.
+
+\begin{theorem}\label{th:alternating}
+The maximum physical probability of \eqref{eq:graphs} is $1/4$
+under each of the following schedules.
+\begin{enumerate}[label=(\roman*)]
+\item Three stages $\LL,\RR,\LL$, without any restriction on the
+intermediate outcomes.
+\item Four stages $\LL,\RR,\LL,\RR$ with $X_0X_1=0$ at the end of
+the first stage. It suffices to impose this condition only
+on branches with nonzero subsequent marked probability.
+\end{enumerate}
+In part (ii) the projection condition of \eqref{eq:projection}
+also suffices. In particular no prior choice of the number, phases
+or probabilities of the requests made to $\RR$ is necessary.
+\end{theorem}
+
+A first stage at just one site satisfies (ii). The same is true
+if both sites act and their cross blocks have zero product. Later
+stages may respond to the entire available record. Independent
+measurements of the flags in the sign basis with odd parity
+selected achieve both maxima. For (ii) one may take the initial
+stage empty. More generally a finite schedule qualifies whenever
+its steps can be grouped in the stated order, with the cuts made
+using the information then available.
+
+Sections~\ref{sec:arc}--\ref{sec:bern} give the proof and the
+equality conditions for (ii). Section~\ref{sec:handoff} treats two cases with a nonzero first product.
+Sections~\ref{sec:clip}--\ref{sec:five} address scalar factors, a convex test on one arc and the five-stage bound. Section~\ref{sec:energy} gives a
+sufficient condition using conditional expectations with any finite
+number of changes of arc. All upper bounds below concern the marked
+reference mass until we convert it to a physical probability.
+
+A complementary result for four stages is the weighted
+variance bound of \cite[Theorem~7.1]{variance}. In the notation of
+\secn{sec:arc}, it allows $B=tI$ and $\norm{x}_{\op}\le3(a+t)/8$
+at the first handoff, with no requirement that $x$ be a multiple
+of a unitary or that a factor at the next handoff be scalar.
+Theorem~\ref{th:nonzero}(i) below covers multiples of unitaries
+without that norm restriction.
+
+\input{compression}
+\input{stages}
+\input{response}
+\input{bernstein}
+\input{handoff}
+\input{clip}
+\input{direction}
+\input{fivestages}
+\input{energy}
+\input{six}
+\begin{thebibliography}{9}
+\small
+\bibitem{graphs}
+D.~Cifuentes and ChatGPT,
+\emph{Three and four unitary graphs in Bell crossing with local and
+separable operations}, version 2.1, 27 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/unitary-graphs/unitary-graphs.pdf\#page=9}{Section 6, pp.~9--10},
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/unitary-graphs/unitary-graphs.pdf\#page=14}{Lemma 7.2, p.~14}.
+\bibitem{variance}
+D.~Cifuentes and ChatGPT,
+\emph{A weighted variance inequality for random unitaries of order two},
+version 1.0, 29 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-29/papers/unitary-variance/unitary-variance.pdf\#page=12}{Theorem~7.1, p.~12}.
+\end{thebibliography}
+\end{document}

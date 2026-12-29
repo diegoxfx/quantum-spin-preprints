@@ -1,0 +1,119 @@
+\section{The complete separable instrument}\label{sep}
+\subsection{Bookkeeping with two inputs}
+Keep fine Kraus records. Any unused environments can be measured
+locally in product bases at the end, without changing the response
+probability or its fidelity numerator. The corrected final maps
+can therefore be taken to have two rows per site. At interior
+nodes write $K=\bigotimes K_i$ for the cumulative map. Normalize
+each local effect $E_i=K_i^\dagger K_i$ to trace four, recording
+the product of the removed trace factors as probability under
+the reference input $I/256$. With these normalized maps define
+\begin{align*}
+ m_s&=K u_s,\qquad P_s=\norm{m_s}^2,\qquad
+ \pb=(P_0+P_1)/2,\qquad C=\langle m_0,m_1\rangle ,\\
+ h&=\norm{K\psi_+}^2=\pb+\real C,\qquad
+ q=\norm{K\psi_-}^2=\pb-\real C .
+\end{align*}
+These scalar functions are linear in the product effect.
+Each has its root value as expectation for a complete instrument.
+In a local protocol they are also martingales, since at each
+step only one local effect changes, with fixed conditional mean.
+These statements use the reference law; the physical probability
+of an event $\good$ is $\E[h\mathbf1_{\good}]$. All sums over
+outcomes can equivalently be integrals.
+
+\subsection{The upper bound}
+Write $Y_{11}=\Phi_{AC}\Phi_{BD}$. Across either matching cut
+$AB:CD$ or $AD:CB$, this vector is flat of Schmidt rank four.
+Each $m_s$ is a product across its own matching cut. Hence
+\[
+ |\langle Y_{11},m_s\rangle|\le \sqrt{P_s}/2,\qquad
+ |\langle Y_{11},Y_{cd}\rangle|^2=g/4 .
+\]
+An exact answer must satisfy
+\begin{equation}\label{pay}
+  hg/4\le(\sqrt{P_0}+\sqrt{P_1})^2/8\le\pb/2,
+ \qquad q=2\pb-h\ge\sigma h .
+\end{equation}
+Summing proves the upper bound.
+
+The same method applies to asymptotically perfect answers. The
+trace-normalized two-row maps form a compact set. On the answer
+set the continuous error
+$D=h-|\langle Y_{cd},K\psi_+\rangle|^2$ has integral tending
+to zero. Any continuous nonnegative deficit which vanishes where
+$D=0$ also has integral tending to zero, by splitting the integral
+at $D=\eta$ and then taking $\eta\downarrow0$.
+The conclusion holds on a closed subset if the deficit vanishes
+on its intersection with $D=0$. In particular apply this to
+$(\sigma h-q)_+$. Null answers cause no problem.
+
+\subsection{Opposite filters in perpendicular bases}
+Suppose first $\sigma\ge1$. Let $Z=\diag(1,-1)$ and let $X$
+interchange the two coordinates. Put
+\[
+ a=\sqrt{\frac{1-c}{1+c}},\qquad b=\sqrt{\frac{1-d}{1+d}},\qquad
+ F_A=I+aZ,\quad F_C=I-aZ,\quad F_B=I+bX,\quad F_D=I-bX .
+\]
+Consider the product of the maps
+$K_i=\sqrt{F_i}[I,\epsilon_i I]$, where brackets concatenate
+flag blocks and the signs have product $-1$. Each link joins
+perpendicular axes, so $P_0=P_1=1$ by
+$\langle\Phi|F\otimes G|\Phi\rangle=\Tr(FG^\pt)/2$.
+Before the filters, the difference of the two matching arrays is
+\[
+  \delta_{ij}\delta_{\ell m}-\delta_{im}\delta_{\ell j}
+       =J_{i\ell}J_{jm},\qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\]
+with overall amplitude $1/\sqrt8$. Thus each output pair is a
+filtered singlet. In its common eigenbasis the two absolute
+coefficients on $AC$ are proportional to $1+a,1-a$, yielding
+concurrence $(1-a^2)/(1+a^2)=c$, and similarly for $BD$.
+Local unitaries give the required state. In particular
+\begin{equation}\label{filtered}
+ h=(1+a^2)(1+b^2)/2=2/g,\qquad C=2/g-1 .
+\end{equation}
+
+To complete the instrument we extend the averaging in
+\cite[proof of Theorem~6.1]{cross}. Precompose with a random
+product unitary which fixes both $u_s$:
+\begin{enumerate}
+\item Put independent uniform third roots of unity on flag one
+at the first three sites, and their inverse product at the last.
+\item For each of the four edges draw an independent uniform
+element of $\{I,X,Z,XZ\}$ and apply it at both endpoints on
+the flag belonging to that edge.
+\end{enumerate}
+The averaged effect is
+\begin{equation}\label{twirl}
+ I+C(\ket{u_0}\bra{u_1}+\ket{u_1}\bra{u_0}).
+\end{equation}
+Indeed the phases leave only equal flag strings and the two
+opposite constant strings. In a diagonal block a single endpoint
+is depolarized. On a full edge the conjugation signs for $Z$ and
+$X$ are independent fair signs, so its block also averages to
+identity. In the off-diagonal block, for each side the average
+of $R\otimes R$ over the four real matrices is $\proj{\Phi}$.
+Independence between the two matchings gives exactly the
+coefficient $\langle m_0,m_1\rangle$ in \eqref{twirl}.
+
+For failure use the same averaging with local bras
+$\sqrt2[\bra{v_i},\bra{v_i}]$, with $v_A=v_C=\ket0$ and
+$v_B=v_D=(\ket0+\ket1)/\sqrt2$. The diagonal calculation is
+unchanged and $m_0=m_1=1$, so the off-diagonal coefficient
+is one. Mix the two lists of effects with respective weights
+$1/(1-C)=g/(2\sigma)$ and $1-g/(2\sigma)$. The weights are
+nonnegative, sum to one, and cancel both cross terms. With the
+square roots of the weights and of the averaging probabilities
+in the Kraus maps this gives a complete finite separable
+instrument. Its success is $h/(1-C)=1/\sigma$.
+
+If $\sigma<1$, increase the concurrences along the segment to
+$(1,1)$ until $\sigma=1$, then reduce each pair deterministically.
+For clarity, if the larger squared Schmidt coefficient increases
+from $r$ to $s$ in $[1/2,1]$, write
+$(r,1-r)=\lambda(s,1-s)+(1-\lambda)(1-s,s)$.
+At one end use two diagonal effects given by these two summands
+divided componentwise by $(r,1-r)$. A simultaneous interchange
+after the second outcome gives the desired pair. Equality needs
+no operation. This proves part (i) of Theorem~\ref{main}.

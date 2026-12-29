@@ -1,0 +1,105 @@
+\section{A bound for local steps}\label{sec:local}
+For the rest of the paper take real scalar products on
+$\C^d$ unless a complex expression is displayed explicitly.
+Write
+\[
+ m=e^\dagger P_i e,\quad n=f^\dagger Q_j f,\quad
+ l_i=\frac{\Tr P_i-m}{d-1},\qquad l_j=\frac{\Tr Q_j-n}{d-1}.
+\]
+For any fixed $t>0$ define
+\begin{align*}
+ w_i&=(tm+\Tr Q_i/t)/2,\qquad w_j=(tn+\Tr P_j/t)/2,\\
+ u_k&=\min\{1,l_k,w_k\},\qquad k=i,j.
+\end{align*}
+By positivity $xx^\dagger\preceq m Q_i$ and
+$yy^\dagger\preceq nP_j$, hence $w_i\ge\norm{x}$ and
+$w_j\ge\norm{y}$. These are local quantities.
+
+\subsection{A Bellman function and its rescaling}
+For vectors $X,Y$ in a real Hilbert space put
+\[
+ A=\tfrac12\norm{X+Y},\qquad B=\tfrac12\norm{X-Y},\qquad
+ F(X,Y)=
+ \begin{cases}
+ \ip{X}{Y},&A+B\le1,\\
+ 1-2B,&A+B\ge1 .
+ \end{cases}
+\]
+This is the Bellman function used for the weak-type martingale inequality in
+\cite[Eq.~(3.4) and Remark~3.1]{ose} applied to the half-difference
+and half-sum. We give the needed properties to specify precisely
+how it enters the local effect bound.
+
+It is continuous and separately concave. Indeed
+$\ip{X}{Y}=A^2-B^2$, so the difference of the first and
+second formulas is $(A+B-1)(A+1-B)$. For fixed $Y$ with
+$\norm{Y}<1$, $|A-B|\le\norm{Y}$ and $F$ is the minimum of the
+two formulas, each concave in $X$. When $\norm{Y}\ge1$ the
+second formula works everywhere by $A+B\ge\norm{Y}$.
+The argument interchanges $X,Y$.
+
+\begin{prop}\label{prop:price}
+From any initial pair the local hit mass $s$ satisfies
+\begin{equation}\label{eq:price}
+ (t+d/t)s\le
+ V=u_i u_j\big(F(x/u_i,y/u_j)-1\big)+u_jw_i+u_iw_j,
+\end{equation}
+where the continuous extension is used at zero. Also $s\le u_i u_j$.
+\end{prop}
+\begin{proof}
+In the second branch the right side is
+\[
+                 u_j w_i+u_i w_j-\norm{u_j x-u_i y}\ge0 .
+\]
+Use this formula also at zero. In the first branch it is
+$\ip{x}{y}-u_i u_j+u_j w_i+u_i w_j\ge0$
+since $\norm{x}\le u_i,\norm{y}\le u_j$. These last two
+bounds imply continuity also if the first branch approaches
+a zero denominator.
+
+For fixed data at $j$, treat $u_i$ as independent.
+The expression is concave in $(x,u_i,w_i)$ by the perspective
+of the concave function of $x/u_i$. It is nondecreasing in $u_i$.
+The first branch has slope $w_j-u_j\ge0$ and the second has
+nonnegative increments by $w_j\ge\norm{y}$. For positive $u_j$
+the first branch occurs on an interval of positive $u_i$, possibly
+empty, by convexity of the sublevel set $A+B\le1$ along the ray
+$x/u_i$. The assertion at zero follows by continuity. Substitution
+of the minimum defining $u_i$ therefore preserves concavity in
+$E_i$. The same holds at $j$.
+
+Both $V$ and $u_i u_j$ are nonnegative and separately concave.
+Their expectations cannot increase under local steps. At a hit
+$u_i=u_j=1$ and $V=t+d/t$. This proves the estimates.
+For any weak limit of terminal laws use the same continuous
+functions on the compact effect space and then evaluate on
+the hit event. This reasoning also covers a sequence of initial
+pairs converging to a given input and success recorded at a finite
+stopping time by freezing those records and taking finite horizons.
+\end{proof}
+
+\subsection{A cap on the initial cross term}
+Choose $t=1$. Then $w_k=d-(d-1)l_k/2$. Write $U=u_i u_j$.
+If $U>0$, replacing $l_k$ by $u_k$ in the upper estimates for $w_k$
+gives
+\begin{equation}\label{eq:simple}
+ (d+1)s\le d[1-(1-u_i)(1-u_j)]+U F(x/u_i,y/u_j).
+\end{equation}
+For all arguments $F(X,Y)\le\max\{-1,\ip{X}{Y}\}$.
+This follows directly for $B\ge1$ and by the difference formula
+for $B\le1$. Suppose $c\ge-d/(d+2)$ and
+$s>(d+c)/(d+1)$. Then $U\ge s>0$ and $c\ge-U$.
+As $\chi\le c$, \eqref{eq:simple} implies
+$(d+1)s\le d+\max\{-U,\chi\}\le d+c$, a contradiction.
+Thus \eqref{eq:local} is an upper bound in this range.
+
+For $c=0$ one can attain $s=d/(d+1)$ with both cross blocks zero
+initially. Take $E_i=I$, $P_j=I$, $Q_j=sI+d(1-s)ff^\dagger$.
+At $j$ draw $w$ uniformly in an orthonormal basis and change
+$P_j$ to $sI+d(1-s)ww^\dagger$. At $i$ give the graph of
+$\sigma U_i$ with fair sign and $U_i^\dagger e=w$. At $j$ use
+mass $s$ of graphs mapping $f$ to $\sigma w$, with a fair common
+sign on the remaining columns of a unitary extension. The other
+mass $1-s$ goes to the outer product of $\sqrt d(w,-\sigma f)$
+with itself. The two cross terms at $j$ cancel because $s=d(1-s)$.
+All local means are as specified.

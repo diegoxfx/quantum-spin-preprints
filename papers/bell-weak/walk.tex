@@ -1,0 +1,82 @@
+\section{Small steps with a relative guarantee}\label{sec:walk}
+Call a binary split $\eta$-weak if, for each outcome with
+positive reference probability $p_j$ and local operator $L_j$
+on the current memory,
+\[
+        (1-\eta)I\preceq L_j^\dagger L_j/p_j\preceq(1+\eta)I .
+\]
+Equivalently $(1-\eta)E\preceq E_j\preceq(1+\eta)E$ for our
+full-rank splits. This compares every outcome probability on any
+state of the local memory with the corresponding reference
+probability. We impose no such bound on the final yes/no filters.
+Random walks for decomposing quantum measurements into weak ones
+were developed by Oreshkov and Brun \cite{weak}. We give a
+finite version in effect coordinates, with separate control of
+the mass lost on \emph{each} exact outcome, however rare.
+
+\begin{theorem}\label{th:weak}
+Take a finite exact protocol of success probability $p$ whose refined binary reference tree
+has depth at most $n$. For $0<\eta,\epsilon<1$, integers
+$m>8/(\epsilon\eta)$ and $J_0\ge1$, one can achieve success
+probability at least
+\begin{equation}\label{eq:weak}
+          (1-\epsilon)^4(1-3^{-J_0})^n p .
+\end{equation}
+Apart from the final local tests, all measurements can be made
+binary, invertible and $\eta$-weak, using at most
+$4+n(1+J_0m^2)$ turns before those tests. The polynomial avoidance
+in Theorem~\ref{th:delay} still holds.
+\end{theorem}
+\begin{proof}
+Refine any finite split into binary splits by grouping its
+children and using their normalized mean effects. On a single
+binary edge use the line $E(t)=(1-t)E_0+tE_1$ between the two
+children, starting at their mean with coordinate $t=p_1$.
+A first binary step rounds this coordinate to the adjacent points
+of $\{0,1/m,\ldots,1\}$ with the same mean. Omit this step at a
+grid point. Then run a simple symmetric walk in grid units,
+absorbed at $0,m$. Hitting $m$ has probability $p_1$ by the
+martingale identity. A deterministic outcome requires no walk.
+
+Use \eqref{eq:mix} at every point of this finite grid with the
+same local $B_i$ as at both ends. The initial $H_i$ in
+Theorem~\ref{th:delay} can also enforce the polynomial
+conditions here, and can be taken small enough for the initial
+four measurements to be $\eta$-weak. The absolute operator change
+in a grid or rounding step is at most $4/m$, since both original
+effects lie between zero and $4I$. As the parent dominates
+$\epsilon I/2$, the relative change is strictly below $\eta$.
+
+Let $\sigma$ be the absorption time from grid state $k$.
+The unconditional mean $k(m-k)$ follows from the one-step
+recursion. For $0<k<m$,
+\begin{equation}\label{eq:time}
+ \E_k[\sigma\mid\text{hit }m]=(m^2-k^2)/3 .
+\end{equation}
+Indeed $e_k=\E_k[\sigma\,\mathbf 1_{\{\text{hit }m\}}]$ has
+zero boundary values and satisfies
+$e_k-(e_{k-1}+e_{k+1})/2=k/m$. The solution is
+$k(m^2-k^2)/(3m)$. The reflected formula holds for hitting zero.
+
+By Markov's inequality and the Markov property in successive
+blocks of $m^2$ steps, conditional on either specified endpoint
+the probability of taking more than $J_0m^2$ steps is at most
+$3^{-J_0}$. The bound holds after mixing over the first rounding
+step, even conditionally on that endpoint. Abort on such a delay.
+Given the old parent, each old branch retains at least
+$1-3^{-J_0}$ times its reference mass. New internal histories
+with the same endpoint resume the same old subtree. Multiplying
+along each successful path and then applying the final filters
+proves \eqref{eq:weak}.
+\end{proof}
+
+One can count $n$ after refining high-arity measurements. If only
+the maximum probability is of interest, at most sixteen children
+per active site suffice. In a finite list use the old contribution
+of each child and its continuation as its scalar reward, and
+optimize the weights with the given matrix mean. An extreme
+solution has at most sixteen nonzero entries, since the trace
+already fixes the total and the Hermitian space has real
+dimension sixteen. Apply this from the leaves upwards. Such
+splits cost at most four binary turns apiece. Purely classical
+public lotteries can be replaced by their best choices.

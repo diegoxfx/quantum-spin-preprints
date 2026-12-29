@@ -1,0 +1,302 @@
+\section{Stability at nonzero loss}\label{sec:stability}
+We prove \eqref{eq:main} for arbitrary protocols. Use the two
+tests in the following table. Row I uses the parameters of
+\eqref{eq:stationary}, with $\theta=k=0$ and $L_*=B_*-d_b+l$.
+Row II uses \eqref{eq:const} and Proposition~\ref{prop:sep}.
+Here $\mathcal B$ is the answer bound and $\mathcal B-\mathcal L$
+the discard value on the line.
+\[
+\begin{array}{ccccc}
+ \toprule
+ &\text{edge cost}&\mathcal B&\mathcal L&K\\ \midrule
+ \mathrm I& U&B_*&L_*&47/2\\
+ \mathrm{II}&\mathcal V_*& B& L&130\\ \bottomrule
+\end{array}
+\]
+In each row write $\widehat G$ for the mean over four edges of
+the costs in \eqref{eq:edge}, with the factor $\omega_s=P_s/P$
+on each edge of matching $s$, minus $l\real c$. We may replace
+the expression after regularization by any upper bound on its
+limit superior. We will do so explicitly, and prove
+\begin{equation}\label{eq:stability}
+ 0\le \E_P \widehat G,\qquad
+ \widehat G\le \mathcal B-\mathcal L{\bf1}_{\fail}+KD .
+\end{equation}
+The first part follows from Lemma~\ref{lem:gram} and $\E_P c=0$.
+Only the second part needs proof.
+
+\subsection{An extension through loss of rank}
+Let $\omega_s=1+\sigma_s\delta$ with $\sigma_s=(-1)^s$,
+$\tau=\sqrt{1-\delta^2}$. One has $D\ge1-\tau$ by the two
+overlap bounds in \eqref{eq:loss}.
+
+By projection the weighted $U$ is at most
+$(b\sqrt{\omega_s}+\sqrt{\omega_o})^2\le25/8$ and
+$\omega_s|z_i^\pt z_i|\le\omega_o$ for $o=1-s$.
+In row II $\mathcal V_*\le7U+k(2a+d)$ by \eqref{eq:cap}
+and $U^2\le15U$ below the cutoff. The resulting universal
+bounds for $\widehat G$ are
+\[
+ 25/8+1/2+l,\qquad 7\cdot25/8+k(2a+d)+1/2+l ,
+\]
+respectively, including zero weights by taking upper limits.
+They prove \eqref{eq:stability} on answers with $D\ge1/5$,
+on discards with $\tau=0$ and on all row II discards with $D\ge1/5$.
+For $D<1/5$ one has $|\delta|<3/5$ and
+$\sqrt{\omega_o/\omega_s}<2$, so $U\le(b+2)^2$ and
+\eqref{eq:cap} uses its original branch.
+
+With both weights positive write $n_s=\mu_s/\sqrt{\omega_s}$
+and $n_s=X\otimes V_{\rm op}$ in the chosen order of edges.
+Use $\Pi$ from \eqref{eq:Pi} for these factors, $\alpha_i=2|\det X|$
+and put
+\begin{align*}
+ N&=b\mu_s-\mu_o,\qquad V_i=\ip{N}{\Pi N},\qquad
+ A_i=\ip{n_o}{\Pi n_o},\qquad C_i=\ip{n_s}{\Pi n_o},\\
+ \QQ_i&=\QQ(X,(I\otimes\bra{V_{\rm op}})\mu_o).
+\end{align*}
+
+In $\widehat G$ take the weighted edge contribution to be
+\begin{equation}\label{eq:extended}
+ \begin{split}
+ V_i-\tfrac12\real\QQ_i
+   &-\theta\,\omega_o[A_i-\real\QQ_i/\omega_o-2(\im C_i)^2]\\
+   &+k\,\omega_s\phi(\alpha_i,V_i/\omega_s) .
+ \end{split}
+\end{equation}
+In row I omit the terms with zero coefficient.
+Indeed $S_0$ is independent of $b$ since $W x=x$, so evaluate it
+at $b=0$ and apply \eqref{eq:qproj}. Enlarging the projection in
+rank one preserves $C_i$ and adds $\omega_o$ times the increase in
+$A_i$ to $V_i$. The combined contribution increases since
+$1-\theta>0$ and $\phi$ is nondecreasing in its second argument.
+All subsequent comparisons use this explicit upper extension.
+
+\subsection{Changing the weights}
+First suppose $n_0,n_1$ have the conjugate form \eqref{eq:shape},
+with overlap $c_0$ and $c=\tau c_0$. Use $U_i=V_i(0)$, writing
+the dependence on $\delta$ in parentheses. From
+\eqref{eq:type}--\eqref{eq:U},
+\begin{align*}
+ \real C_i&=c_0-\alpha_i\real d_i,\qquad
+ A_i=\alpha_i^2/4+\real C_i-|d_{\rm other}|^2,\\
+ V_i(\delta)&=U_i+\sigma_s\delta L_i+r_i,\qquad
+ L_i=b^2(1-\alpha_i^2)-A_i,\qquad
+ r_i=2b(1-\tau)\real C_i .
+\end{align*}
+Here the other type interchanges $M,R$. Also $\QQ_i=\omega_o Q_0$,
+so its weighted variation cancels on averaging.
+
+For either row,
+\begin{align*}
+ \dif L={}&-(1/2+2j^2)\dif(\alpha_i^2)
+    +(1-2j)\real\dif(\alpha_i m_i')-\dif(|m_i'|^2),\\
+ |\dif L|&\le (13/8)|\dif\alpha|+2|\dif m'| .
+\end{align*}
+Indeed $|m_i'|\le b$, $1+4j^2+(1-2j)b=3/2+2j^2\le13/8$
+and $1-2j+2b=2$. In row I, use
+$\widehat G(0)\le\mathcal B-B_0/4$ from \eqref{eq:reduced}
+and the $c_0\ge0$ bound. Completing the two squares against
+$|\delta|\,|\dif L|/2$ and using $\delta^2\le2(1-\tau)$ gives
+\[
+ \widehat G(\delta)-\mathcal B
+ \le[2b+l+2(169/(512j)+1)](1-\tau)\le8(1-\tau).
+\]
+
+In row II put $h_0^2=(\dif\alpha)^2+|\dif m'|^2$. Use the bounds
+\[
+ |\dif L|\le2.6h_0,\quad |\dif U|\le1.8h_0,\quad
+ |\dif S_0|\le5h_0,\qquad |L_i-U_i|\le1.5 .
+\]
+For $U$ repeat the variance estimate in Proposition~\ref{prop:sep}
+with the coefficient $d$ in $\dif(U-d\alpha)$ set to zero.
+For $S_0=A_i-Q_0-2(\im C_i)^2$ at equal weights use
+\[
+ |\dif A|\le(1+2j)|\dif\alpha|+2|\dif m'|,\qquad
+ |\dif[(\im C_i)^2]|\le|\dif\alpha|/2+|\dif m'| .
+\]
+
+Finally $L_i-U_i=2\real\ip{\Pi n_o}{b n_s-n_o}$ and $U_i\le b^2$.
+With $x_i=U_i-a-d\alpha_i$, $\phi_i=\phi(\alpha_i,U_i)$,
+Taylor's upper bound for the positive-part square gives
+\begin{align*}
+ \omega_s\phi(\alpha_i,V_i/\omega_s)
+ &\le\phi_i+\sigma_s\delta
+   [\phi_i+2(x_i)_+(L_i-U_i)/d]\\
+ &\quad+\big(2(x_i)_+r_i+
+        [\sigma_s\delta(L_i-U_i)+r_i]^2/\omega_s\big)/d .
+\end{align*}
+The difference of the linear brackets between the two types is
+at most $110h_0$. Indeed $|\dif x|\le1.92h_0$,
+$(x_i)_+\le.55$ and
+\[
+ 2a+2d+[2\cdot.55\cdot1.92+2(1.92\cdot1.5+.55\cdot4.4)]/d<110 .
+\]
+The total linear contribution in the average is thus bounded by
+$2.7|\delta| h_0$, since $(2.6+5\theta+110k)/2<2.7$.
+Absorb this by \eqref{eq:upperG} and use
+$1.5|\delta|+2b(1-\tau)\le2|\delta|$ and $\omega_s\ge.4$.
+We obtain
+\[
+ \widehat G(\delta)-\mathcal B
+ \le (1-\tau)\left[2b+l+k\frac{4b\cdot.55+20}{d}
+            +\frac{2(2.7)^2}{4\cdot.038}\right]
+ \le130(1-\tau).
+\]
+
+\subsection{Centering the output pairs}
+For an arbitrary answer with $D<1/5$, choose the global phase
+so $g=2\ip{Y}{\mu_0+\mu_1}\ge0$ and write
+$n_s=X_s\otimes\ol{Y_s}$ in the respective matching orders.
+Define
+\[
+ \eta_s=\norm{X_s-Y_s}_F/2,\quad
+ \theta_s=\arcsin\eta_s,\quad \Theta^2=\theta_0^2+\theta_1^2,\quad
+ S'=\sqrt{\omega_0}+\sqrt{\omega_1}.
+\]
+Then $g=S'-2\sum_s\sqrt{\omega_s}\eta_s^2$, whence
+\[
+ D=2-g^2/2=1-\tau+(S'+g)\sum_s\sqrt{\omega_s}\eta_s^2 .
+\]
+Here $\sqrt{\omega_s}\ge5/8$ and $S'\ge g\ge15/8$.
+Thus $\sum\eta_s^2\le(32/75)(D-1+\tau)$. By
+$(\arcsin\eta)^2\le\eta^2/(1-\eta^2)$ and $32D/75\le32/375$,
+\begin{equation}\label{eq:angles}
+ \Theta^2\le(160/343)(D-1+\tau).
+\end{equation}
+
+Let $M_s,Z_s$ be normalized $X_s+Y_s,X_s-Y_s$ respectively.
+They are orthogonal in the real inner product. For $-1\le t\le1$
+use the curves
+\[
+ X_s(t)=\cos(t\theta_s)M_s+\sin(t\theta_s)Z_s,\qquad
+ Y_s(t)=X_s(-t),\qquad n_s(t)=X_s(t)\otimes\ol{Y_s(t)} .
+\]
+
+Use the constant curve if $X_s=Y_s$. Hold the weights fixed.
+The upper extension in \eqref{eq:extended} averaged over edges,
+less $l\real c$, is even in $t$. Reversal conjugates both branches
+and interchanges $A,C$ and $B,D$ simultaneously. Its value at zero
+is bounded by the preceding subsection.
+
+We now bound the increase from $t=0$ to $1$. For a rank-one
+projector $\proj{X_s(t)}$, the first derivative has norm at most
+$\theta_s$ by projecting $X_s'$ off the original line, and the second
+is $2\proj{X_s'}-2\theta_s^2\proj{X_s}$ of norm at most $2\theta_s^2$.
+The same applies to a conjugate adjugate since it is a real
+isometry. Hence $\norm{\Pi'}\le2\theta_s$ and
+$\norm{\Pi''}\le6\theta_s^2$ by the product rule. We also have
+\begin{align*}
+ \norm{n_s'}&\le2\theta_s,\qquad
+ \norm{n_s''}\le4\theta_s^2,\\
+ \norm N&\le\sqrt{25/8},\quad
+ \norm{N'}\le 2\sqrt2\,\Theta,\quad
+ \norm{N''}\le4\sqrt2\,\Theta^2 .
+\end{align*}
+Consequently
+\[
+ |V_i''|/2\le \norm{N'}^2+\norm N\norm{N''}
+ +2\norm N\norm{N'}\norm{\Pi'}+\norm N^2\norm{\Pi''}/2 .
+\]
+This is at most $47.5\Theta^2$ individually. Averaging over the
+four edges gives $(18+10\sqrt2+75/16)\Theta^2$ as an upper bound.
+Also $|V_i'|\le(2\cdot1.77\cdot2.83+2\cdot25/8)\Theta$.
+
+Polarizing $\QQ$ in its two copies of $\bar X$ and two copies
+of $Z$ gives a form bounded by the product of the four norms.
+Indeed for a symmetric bilinear form bounded on the diagonal by
+the squared norm, polarize with the sum and the difference of
+unit vectors and use the parallelogram law. Apply this twice to
+\eqref{eq:qproj}. Each $X$ factor has speed and acceleration
+bounded by $\theta_s,\theta_s^2$. For $Z/\sqrt{\omega_o}$ the
+bounds are $\theta_s+2\theta_o$ and its square. Thus
+\[
+ |\QQ_i''|\le16\omega_o(\theta_s+\theta_o)^2,\qquad
+ |c''|\le4\tau(\theta_0+\theta_1)^2 .
+\]
+It follows that in row I half the absolute second derivative
+of the entire expression is bounded by
+\[
+ (18+10\sqrt2+75/16+8+4l)\Theta^2\le50\Theta^2 .
+\]
+Evenness and \eqref{eq:angles} give the total excess over $\mathcal B$
+at most $8(1-\tau)+(8000/343)(D-1+\tau)\le(47/2)D$.
+
+For row II report first derivatives in units of $\Theta$ and half
+second derivatives in units of $\Theta^2$ (constant curves need
+no estimate). For $A_i,C_i$ the product rule gives bounds $6,19$.
+Thus the bracket multiplied by $-\theta\omega_o$ in
+\eqref{eq:extended} has half second derivative of absolute value
+at most $19+16+2(6^2+2\cdot19)=183$.
+
+The polarization of $2\det X$ has norm one by Cauchy--Schwarz
+with the adjugate. For $a_i(t)=2\det X(t)$ this gives
+$|a_i'|\le2$, $|a_i''|/2\le2$ in these units. Hence
+$\alpha_i=|a_i|$ has $|\alpha_i'|\le2$ wherever differentiable
+and $\alpha_i''/2\ge-2$ in distributions, as is also seen by
+smoothing to $\sqrt{|a_i|^2+\varepsilon^2}$ and taking limits.
+Consequently for $Z_i^*=V_i-\omega_s(a+d\alpha_i)$, the first derivative is bounded
+in modulus by $17$, the half second derivative above by $48$ and
+$(Z_i^*)_+\le25/8$. The half second derivative of the squared
+positive part is bounded above by $2(25/8)\cdot48+17^2$ since the
+square of the positive part is increasing with $2$-Lipschitz
+derivative. This argument can again be applied after smoothing
+the modulus. The base term $2a(1-\alpha_i)+d(1-\alpha_i^2)$
+contributes at most $4(a+d)$.
+
+Use the mean $1/\tau^2\le25/16$ of $1/\omega_s$.
+In the original units the full expression minus
+$J_0 t^2\Theta^2$ is concave and even for
+\[
+ J_0=47.5+8+4l+183\theta+
+     k[4(a+d)+(2(25/8)\cdot48+17^2)\,25/(16d)] .
+\]
+It is maximal at zero. The excess over $\mathcal B$ is at most
+$130(1-\tau)+(160J_0/343)(D-1+\tau)\le130D$.
+
+\subsection{Discards and conclusion}
+On discards with $\tau>0$, $|c|=\tau$, $\alpha_i=0$ and
+$V_i=b^2\omega_s+\omega_o-2b\real c$. Also $S_0=0$,
+since the two vectors are parallel and fully product.
+Relative to the equal-weight discard with $c=1$, the change in
+the average bilinear subtraction is
+$(\im c)^2/\tau^2\le 2(1-\real c)=2D$.
+Thus in row I the total increase is at most $(2b+l+2)D$.
+For row II with $D<1/5$, use the previous positive-part estimate
+with $U_i=(1-b)^2$, $L_i=b^2-1$, $r_i=2bD$.
+The linear terms cancel and
+$|\delta(L_i-U_i)|+2bD\le2\sqrt{2D}$. Thus the additional increase
+is at most $k(4b\cdot.55+20)D/d$. This proves
+\eqref{eq:stability} in both rows.
+
+Taking expectations gives
+\[
+ 0\le\mathcal B-\mathcal Lr+K(1+p-4q).
+\]
+Now use $r\ge(1-p)/2$. In each row the threshold is
+$1-2\mathcal B/\mathcal L$, respectively $p_*,p_1$, and the
+coefficient $\mathcal L/(8K)$ exceeds $1/80,1/450$ respectively.
+Continuity gives the same bounds on the closure, completing the
+proof of Theorem~\ref{th:score}.
+
+\begin{cor}\label{cor:visible}
+For a mixture of $\psi_\pm$ with probabilities $(1\pm\zeta)/2$,
+$0<\zeta\le1$, write $p_\zeta,q_\zeta$ for the same statistics.
+For either $(p',m)=(p_*,80)$ or $(p_1,450)$ one has
+\[
+ \frac{p_\zeta+\zeta}{4}-q_\zeta\ge
+ \frac{\zeta}{m}
+ \left(\frac{1-\zeta+(1+\zeta)p'-2p_\zeta}{1+\zeta}\right)_+ .
+\]
+\end{cor}
+\begin{proof}
+Write $p_-,q_-$ for the statistics on $\psi_-$.
+The product overlap estimate gives $D_0=p+p_--4(q+q_-)\ge0$
+by summing over the two signs. Therefore
+\[
+ p_\zeta+\zeta-4q_\zeta
+   =\zeta(1+p-4q)+(1-\zeta)D_0/2\ge\zeta\E_P D.
+\]
+Since $r\ge(1-p_\zeta)/(1+\zeta)$ by the density
+$1+\zeta\real c$, apply \eqref{eq:stability}.
+\end{proof}

@@ -1,0 +1,63 @@
+\section{Exact checks and reproduction}\label{sec:check}
+All finite decimals in the tests are rational. Run the following
+commands in this directory with assertions enabled. We used Python
+3.12.16 and SymPy 1.14.0. The scripts work from the formulas,
+without optimization software or stored numerical solutions.
+\begin{verbatim}
+python -B check_contact.py
+python -B check_edge.py
+python -B check_stability.py
+python -B check_obstruction.py
+\end{verbatim}
+For a univariate polynomial $\sum c_i x^i$ on $[0,1]$ the degree
+$n$ Bernstein coefficients are
+$\sum_{i\le j}c_i\binom ji/\binom ni$, $0\le j\le n$.
+The Bernstein basis is nonnegative and sums to one. Apply the
+transformation separately in each variable, first replacing $z$
+by $z/2$ for our rectangles. Subdivide by bisection using
+de Casteljau averaging. Axis exchanges in a double subdivision
+only change the traversal order when applied consistently.
+
+\paragraph{Stationary contact.}
+For the four equations $G(v)=0$ in \eqref{eq:stationary} let $v_0$
+be the displayed center and $J_0$ its Jacobian there.
+In coordinates scaled by the box radius the first script verifies
+that $v\mapsto v-J_0^{-1}G(v)$ maps the closed box into its interior
+and is strictly contractive in the maximum norm. It sums the absolute
+polynomial coefficients of the centered map and the coefficients
+weighted by their total degrees for the derivative bound.
+This proves existence and uniqueness and encloses $p_*$.
+The Hessian in $w,z$ of $f$ is negative definite throughout
+$[.932,.952]\times[.263,.283]$ for the enclosed $b,l$, as checked by
+Taylor coefficient bounds on the first diagonal and the determinant.
+
+Outside that rectangle the script verifies
+$f\le.082938008<f(w_*,z_*)$ by degree $(4,4)$ Bernstein coefficients.
+Use the lower endpoint of $b$ and upper endpoint of $l$ for the
+upper bound, since $b>g$ and $1/2-z^2\ge0$. There are 41 outer
+boxes and two boxes left to the Hessian estimate.
+
+\paragraph{Corrected edge cost.}
+The second script expands the circular coordinates and each leading
+minor in \eqref{eq:circles} as a polynomial in $s^2,t^2$.
+Every coefficient is nonnegative by Bernstein expansion in
+$r\in[0,1]$. It checks the variance corners, both outer polynomial
+inequalities in Proposition~\ref{prop:sep} and the main bound on
+$f-\theta S_*+k\phi(w,U_*)$. The last check uses 52 boxes at
+maximum depth eight with bidegree $(8,8)$. On each box it either
+uses the whole square instead of the positive-part square, or
+checks both $U_*\le a+dw$ and the inequality without the square.
+
+\paragraph{Stability and obstruction.}
+The last two scripts check the numerical constants for row II,
+the two discrete laws of Proposition~\ref{prop:allcosts} and the
+corresponding rotations and changes of frame. Rounded printouts
+are for orientation. The comparisons use exact arithmetic.
+
+\paragraph{Phase and readout checks.}
+The arguments up to and including \secn{rates} are analytic.
+The optional \texttt{check\_signals.py}
+checks the sign protocol, the two logical effects in \eqref{twirl},
+the complete averaged operator on the full space and
+\eqref{distort}. It also tests the probability tables and
+the finite readout construction. Numerical checks use NumPy.

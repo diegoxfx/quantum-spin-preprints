@@ -1,0 +1,156 @@
+\section{One separable step before local play}\label{step}
+After the known sign at $D$, permit one complete separable
+instrument on the other three sites. Each outcome is a single
+product after refinement. On every record kept at this step
+require
+\[
+                  E_i=\gam(X_i),\qquad
+       \norm{X_i}_{\op}\le t_i\le1\quad(i=0,1,2)
+\]
+after normalization. Subsequent operations must be local, with
+no such restriction on their intermediate effects. All other
+records of the separable step are discarded immediately.
+Put $T=t_0t_1t_2$. Zero is allowed as a bound.
+
+\begin{theorem}\label{first}
+The maximum physical hit probability at fixed reference
+probability $q$ of immediate discard is given by
+\begin{equation}\label{q}
+                4p_{\max}=\min\{1+q,(1-q)(1+T)\}.
+\end{equation}
+At fixed \emph{physical} probability $d$ of immediate discard
+the answer is instead
+\begin{equation}\label{physical}
+                4p_{\max}=\min\{1+d/2,2(1-d)(1+T)/(2-T)\}.
+\end{equation}
+Optimizing either curve gives
+\[
+                     p_{\max}=\frac{1+T}{2(2+T)} .
+\]
+For any $T>0$ this exceeds $1/4$.
+\end{theorem}
+
+For instance $p=0.27$ requires $d\ge 0.16$ and $T\ge 4/23$.
+The attaining construction meets both requirements at equality.
+It uses a simultaneous separable measurement. Such a measurement
+at this point of the curve cannot be implemented by an LOCC
+protocol on the three sites, by the local theorem above.
+
+\begin{lemma}\label{flat}
+On a kept triple the local continuation payoff is at most
+\begin{equation}\label{h}
+             H=1-Z,\qquad Z=\real\tau(X_0X_1X_2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For completeness we explain the extension from the identity
+triple of the path argument of \cite[Lemmas~1.2--1.3]{graphs}.
+Use the same definition of $Z$ for arbitrary trace-four effects
+with upper cross blocks $X_i$. In that paper the contact set
+is defined by the existence of compatible frames, one unitary
+$V_i$ per link. The $X_i$ in those frames are
+$V_i^\dagger X_i V_{i+1}$, with cyclic indices. On the set,
+every completion with remainder positive under all partial
+transposes pays at most $H$. Every continuous path from the
+identity triple to $H<0$ meets the set.
+
+Along the path of kept-form triples $\gam(sX_i)$, $0\le s<1$,
+the diagonal blocks in each frame stay equal to identity.
+A necessary contact equation there is
+\[
+          (1-13/200)\sum_i(x_i-1)=0,\qquad
+ x_i=\real (s V_i^\dagger X_i V_{i+1})_{11}
+\]
+in the paper's one-based entry notation. As $x_i\le s<1$,
+there is no contact. Suppose the endpoint at $s=1$ had a
+finite local continuation paying strictly more than $H$.
+It too avoids contact. Both $H$ and conditional continuation
+payoff are martingales along that continuation, so one can
+follow strict advantage to a leaf.
+
+Along each straight parent-child segment, the same convex
+mixture of the two completions is a valid separable completion.
+Only one effect varies, so product and $H$ are affine there.
+The segment thus avoids contact. At the final leaf strict
+advantage can only mean $H<0$, contradicting path separation.
+Truncation covers hits announced in finite time without a
+common bound. The weak limit extension for a fixed input also
+follows as in \cite[proof of Theorem~1.1]{graphs}, by using the
+compact family of contact tests on neighborhoods of the hit set.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{first}]
+Let $z$ be the reference integral of $-Z$ over the kept records.
+The probability densities of such records on $\psi_+$ and on
+the input with the minus sign are $1+Z/2$ and $1-Z/2$. Indeed
+the individual matching norms are one and their cross inner
+product is $\Tr(X_0 X_1 X_2)/4$, up to conjugation. Hence
+\begin{align}
+          1-d&=1-q-z/2,&
+          1-q+z/2&\le1, \notag\\
+          4p&\le1-q+z,&
+          z&\le(1-q)T .                                      \label{ineq}
+\end{align}
+The last line uses Lemma~\ref{flat} and the operator norm
+bound. With $z\le2q$ these give \eqref{q}. At fixed $d$
+we have $4p\le1+2d-3q$, $q\ge d/2$ and
+$q\ge (2d-T)/(2-T)$. This gives \eqref{physical}.
+\end{proof}
+
+\subsection{Sharp construction}
+Adapt the three-site average of \cite[Section~7.5]{graphs}.
+Choose $0\le b_i\le t_i$, let $x=b_0 b_1 b_2$ and put
+$q_*=x/(2+x)$. Draw three independent real Pauli matrices
+$W_i$ uniformly from $I,X,Z_0,XZ_0$, where $X$ flips the
+two basis vectors and $Z_0=\diag(1,-1)$. Use cyclic indices.
+The following two ensembles of product effects are combined
+at weights $1-q_*$ and $q_*$, respectively.
+\begin{enumerate}
+\item Keep the three effects
+$\gam(b_i U_i)$ with $U_i=s_i W_i W_{i+1}^\dagger$,
+$s_i\in\{-1,1\}$ fixed and $\prod s_i=-1$.
+\item Discard the three rank-one effects of vectors
+$\sqrt2(W_i e_0,W_{i+1}e_j)$, written in two flag blocks.
+Here $e_0,e_1$ are the coordinate columns and $j$ is a single
+common fair bit.
+\end{enumerate}
+In both parts multiply the three upper cross blocks by uniform
+cube roots of unity conditioned on product one, and the lower
+ones by their conjugates.
+
+The phases leave only the diagonal flag blocks and the two
+full crosses. Each diagonal flag block averages to identity
+in either ensemble. For the rank-one case there is at most
+one $1$ to $0$ transition on a three-cycle. At that link the
+common bit averages one of the two projectors to $I/2$ even
+conditional on the shared $W_i$, and all remaining single
+projectors average to $I/2$. The three vector normalizations
+restore the identity.
+
+For the upper full cross the two respective averages are
+$-x/4$ and $1/2$ times the cyclic permutation with entries
+$\prod_i\delta_{b_i',a_{i+1}'}$ in row and column indices
+$a_i',b_i'$. Indeed $\E W_i |k\rangle\langle l|W_i^\dagger
+=\delta_{kl} I/2$. In the first average two possible common
+internal indices survive the three averages. In the second
+only $j=0$ survives, with normalization $2^3$ before averaging.
+The coefficients cancel, giving a complete separable instrument.
+
+Absorb the phase factors into the $U_i$. On each kept record
+locally split the effects into $\gam(\pm U_i)$ with independent
+signs of means $b_i$. The product of those signs is positive
+with probability $(1+x)/2$. This gives a hit since the three
+$U_i$ multiply to $-I$. Thus the values are
+\[
+   q=q_*,\qquad d=2q_*,\qquad 4p=(1-q_*)(1+x)=1+q_* .
+\]
+Vary $x$ between zero and $T$ for the increasing parts of both
+curves. For the remaining parts mix the instrument at $x=T$
+with unconditional discard. The peak follows at their junction.
+This proves Theorem~\ref{first}.
+
+The construction keeps every continuing local effect within
+$t_i$ of identity in operator norm. At small $T$ a rare,
+unrestricted discard still plays an essential role. The theorem
+does not assert that every effect including discards can be
+uniformly close to identity while still giving the advantage.

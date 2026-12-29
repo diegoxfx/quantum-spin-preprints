@@ -1,0 +1,163 @@
+\section{Changes of arc at arbitrary times}\label{sec:energy}
+The preceding four-stage calculation uses the last two handoffs.
+There is another diagnostic that applies to any finite schedule,
+even with adaptive choices of the active arc. It measures how the
+two arcs jointly reveal the matrix label of a future hit.
+
+\subsection{A change of reference law}
+For this section only, weight the original reference law by the
+product $t_\LL t_\RR$ of the two quantities in \eqref{eq:compression}.
+This product is a nonnegative martingale equal to one initially
+and on the marked event $\marked$. Its terminal density gives
+a probability law with unchanged marked mass $p$.
+Divide each compression by its own $t$, and denote the resulting
+data by $(a,x,B)$ and $(b,z,D)$. Each of $B,D$ has the form
+\[
+              K(W)=P W R,\qquad \tau(P)=\tau(R)=1.
+\]
+In particular its operator norm is at most four. The pairs
+$(x,B)$ and $(z,D)$ remain martingales, each moving only in
+its own arc. The upper scalar entries are nonnegative
+supermartingales. Indeed when $t$ vanishes on a child,
+the corresponding lower operator block is zero, hence so is
+the cross vector by positivity. Removing that child costs
+nothing in these two entries. We have $|x|^2\le4a$ and
+$|z|^2\le4b$, so both vector martingales have finite second
+moments. In the rest of this section expectations use this law.
+
+Let $\mathcal F_k$ be the full record after $k$ stages, with a
+fixed finite horizon $n$ (pad with idle steps if needed).
+Write $U$ for the common label on $\marked$,
+\[
+  Y_k=\E[{\bf1}_{\marked}U\mid\mathcal F_k],\quad
+  A_k=A_0+\sum_{j<k,\,\LL}\Delta Y_j,\qquad
+  C_k=C_0+\sum_{j<k,\,\RR}\Delta Y_j,
+\]
+where $\Delta Y_j=Y_{j+1}-Y_j$ and the subscript under each sum
+specifies the arc active in that step. Its identity is predictable.
+The initial matrices may be any deterministic pair with
+$A_0+C_0=Y_0$, so $A+C=Y$. For $K(W)=PWR$ as above set
+\[
+            H_K W=(P-I)W+W(R-I).
+\]
+Both factors $P,R$ are linear functions of $K$ on this set,
+by normalized partial traces. Thus $H_B,H_D$ are also martingales.
+
+\begin{theorem}\label{th:energy}
+For every such schedule
+\begin{equation}\label{eq:failure}
+  2p^2\le p-|Y_0|^2+
+   \E\big[{\bf1}_{\marked^c}\ip{A_n}{(H_{B_n}+H_{D_n})A_n}\big].
+\end{equation}
+In particular $p\le1/2$, hence physical success is at most $1/4$,
+under either condition below.
+\begin{enumerate}[label=(\roman*)]
+\item On failure $A_n$ is a complex multiple of a unitary, possibly zero.
+\item One of $A_0,C_0$ vanishes and on success $A_n$ is a complex
+multiple of $U$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{A bound on the two sums of squared increments}
+For a positive operator $K$ write $|V|_K^2=\ip{V}{KV}$.
+Use inverses on the support in the next inequality. We claim
+\begin{equation}\label{eq:sum}
+ 2p^2\le 2p-2|Y_0|^2
+ -\E\sum_{\LL}|\Delta Y|^2_{D^{-1}}
+ -\E\sum_{\RR}|\Delta Y|^2_{B^{-1}}.
+\end{equation}
+The operator in each sum belongs to the inactive arc.
+For a proof set $K=(B+\eps I)/(1+\eps)$ with $\eps>0$.
+For vector martingales $V,W$ of finite second moment put
+$v=K^{-1}V,w=K^{-1}W$. Then
+\begin{equation}\label{eq:bil}
+ \E\ip{V_n}{K_n^{-1}W_n}-\ip{V_0}{K_0^{-1}W_0}
+ =\E\sum_{j<n}\ip{\Delta v_j}{K_{j+1}\Delta w_j}.
+\end{equation}
+Expand each summand and condition on $\mathcal F_j$, using that
+$K,V,W$ preserve their conditional means.
+
+Take $V=x,W=Y$. The left side equals $p$ by $x_0=0$ and by
+$x_n=Y_n=U$, $K_n=I$ on $\marked$. Only steps of $\LL$ contribute
+on the right. By \eqref{eq:bil} with $V=W=x$ and the Schur bound,
+$\E\sum|\Delta v_j|^2_{K_{j+1}}
+=\E|x_n|^2_{K_n^{-1}}\le(1+\eps)\E a_n\le1+\eps$.
+
+By Cauchy--Schwarz and \eqref{eq:bil} with $V=W=Y$ we get
+\[
+  p^2\le(1+\eps)\left(p-|Y_0|^2
+            -\E\sum_{\RR}|\Delta Y|^2_{K^{-1}}\right).
+\]
+On steps of $\RR$, $K$ is unchanged. When $B$ is singular there
+are no future marked records of positive probability, since the
+positive operator $B$ would have to assign positive mass to $I$.
+Thus $\Delta Y=0$ there. Divide by $(1+\eps)^2$ and use monotone
+convergence for the inverse of $B+\eps I$ as $\eps$ decreases to
+zero. Add the analogous inequality from the other arc to obtain
+\eqref{eq:sum}.
+
+\subsection{The contribution from failures}
+For invertible $K(W)=PWR$, convexity of $1/(xy)$ for $x,y>0$
+and its tangent at $(1,1)$ give $K^{-1}\succeq I-H_K$ in the
+product eigenbasis. Singularity is harmless in \eqref{eq:sum}
+by the zero-increment observation. The unweighted sum of squared
+increments has expectation $p-|Y_0|^2$. For the correction,
+\[
+ \E\sum_{\LL}\ip{\Delta Y}{H_D\Delta Y}
+                 =\E\ip{A_n}{H_{D_n} A_n}.
+\]
+Indeed the expectation on the right starts at zero and changes
+by the indicated terms, as $H_D$ moves only when $A$ is fixed.
+The other sum gives $\E\ip{C_n}{H_{B_n}C_n}$.
+On hits $B_n=D_n=I$, and on failures $C_n=-A_n$. This proves
+\eqref{eq:failure}. Under (i) the correction is zero because
+$\tau(P-I)=\tau(R-I)=0$ in each operator.
+
+\subsection{Checking only the hits}
+It remains to prove that (ii) implies (i). Regard the matrices
+as vectors over $\C$. The exterior product $A\wedge C$ is a
+martingale by bilinearity, because only one vector moves at
+each step. It vanishes at the terminal time, on failures because
+$C_n=-A_n$ and on hits by (ii). Thus the two vectors are dependent
+at every time almost surely.
+
+When both are nonzero, their common line cannot change until
+one vanishes. Suppose such a line contains no unitary. Stop at
+the next zero of either vector or at the terminal time, whichever
+comes first. The complex martingale $J=\tau(A^\dagger C)$ ends
+at that stop either at zero or at a strictly negative real number,
+since a hit with both vectors still nonzero on this line is
+impossible. Therefore $J$ at the starting node is real and
+nonpositive. It is nonzero by dependence and hence strictly negative.
+
+When $A$ is nonzero on such a line and $C=0$, an update of $C$
+cannot leave both vectors nonzero with positive probability.
+Otherwise $J$ would go from zero to a strictly negative value
+there, and remain zero on the other children, contradicting
+the martingale property. The same argument interchanges $A,C$.
+Since at least one initial vector vanishes, induction excludes
+every nonunitary line with two nonzero vectors. On failure this
+gives (i) and finishes the proof of Theorem~\ref{th:energy}.
+
+\begin{cor}\label{cor:spread}
+Write $\chi_K=(\norm{P-I}_{\op}+\norm{R-I}_{\op})/2$
+and let $\sigma_1\ge\sigma_2$ be the singular values of $A_n$.
+A marked mass $p>1/2$ requires
+\[
+ \E[{\bf1}_{\marked^c}(\chi_{B_n}+\chi_{D_n})
+          (\sigma_1^2-\sigma_2^2)]\ge p(2p-1)+|Y_0|^2 .
+\]
+\end{cor}
+\begin{proof}
+Each term of $\ip{A_n}{H_K A_n}$ pairs a traceless Hermitian
+matrix against one of $A_n A_n^\dagger,A_n^\dagger A_n$ by
+normalized trace. Subtract $\sigma_2^2 I$ from that positive
+matrix and bound by the operator norm times the remaining
+normalized trace. Apply \eqref{eq:failure}.
+\end{proof}
+
+The left side in Corollary~\ref{cor:spread} involves the
+unselected records. Dropping these records from a search
+for a protocol would remove a necessary condition for an
+improvement. The criterion is only necessary. It does not
+construct a protocol when the inequality is satisfied.

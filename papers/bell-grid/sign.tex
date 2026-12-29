@@ -1,0 +1,85 @@
+\section{Four binary choices in complex bases}\label{sign}
+Under \eqref{polar} use the oriented local bases, still denoted
+by $A_i,B_i$. The two changed sites use $\ol B_I,\ol A_I$.
+The unitary factors are
+\[
+ U_i=A_i\diag(\eta_i,\eta_i\sigma_i)B_i^\dagger,\qquad
+       \eta_i,\sigma_i\in\{1,-1\},\qquad U_1U_2U_3U_4=-I .
+\]
+There is nothing to bound if the equation has no solutions.
+Absorb one solution into signs of the columns of each $A_i$.
+Thus $G_i=A_i B_i^\dagger$ satisfy $\prod_i G_i=-I$.
+Writing $\sigma_i=(-1)^{b_i}$ and
+$U_i=\eta_i G_i(B_i\diag(1,-1)B_i^\dagger)^{b_i}$, move all
+the $G_i$ to the left. Conjugation by the subsequent fixed
+factors yields traceless Hermitian involutions $H_i$ with
+\begin{equation}\label{involutions}
+       H_1^{b_1}H_2^{b_2}H_3^{b_3}H_4^{b_4}
+                  =f(b)I,\qquad f(b)=\prod_i\eta_i .
+\end{equation}
+Each feasible $b$ has even weight, by determinants. The zero
+word has sign one. A two-bit word with ones at $i,j$ is feasible
+exactly if $H_i=\pm H_j$. Partition the four positions into these
+equivalence classes. Replacing a representative $H_i$ by $-H_i$
+amounts to interchanging the two basis columns simultaneously
+at that site and redefining $\eta_i$ by $\eta_i\sigma_i$.
+Choose common representatives so all feasible two-bit words
+have sign one.
+
+Unless the all-ones word is feasible with sign $-1$, we now
+have $f=1$ on all feasible words. If it has sign $-1$ and some
+class has odd size, the product of the $\sigma_i$ over that
+class gives $f$ on every feasible word. In either case
+\begin{equation}\label{character}
+                        f(b)=\prod_i\sigma_i^{a_i}
+\end{equation}
+for one fixed choice of $a_i\in\{0,1\}$. The remaining case
+has all classes even and product of the four $H_i$ equal to
+$-I$. One class is impossible. With two classes of size two,
+the representatives $H,K$ must alternate since adjacent equal
+factors cancel. Now $HKHK=-I$ implies $HK=-KH$. The full set
+of feasible words and their signs is exactly
+\begin{equation}\label{exception}
+      b_1=b_3,\qquad b_2=b_4,\qquad
+                       \prod_i\eta_i=(-1)^{b_1 b_2}.
+\end{equation}
+
+\subsection{Populations of the two columns}
+For $j=0,1$, let $u_{ij},v_{ij}$ be columns of $A_i,B_i$.
+For every local effect, including at intermediate nodes, set
+\begin{align*}
+ p_{ij}&=u_{ij}^\dagger P_i u_{ij},\quad
+ q_{ij}=v_{ij}^\dagger Q_i v_{ij},\quad
+ x_{ij}=u_{ij}^\dagger X_i v_{ij},\quad
+ m_{ij}=\sqrt{p_{ij}q_{ij}} .
+\end{align*}
+Then $|x_{ij}|\le m_{ij}$. At a counted answer
+$R_i v_{ij}=t L_i u_{ij}$ for a nonzero real $t$ with
+sign $\eta_i\sigma_i^j$. Thus $x_{ij}=\eta_i\sigma_i^j m_{ij}$,
+and Hadamard's determinant inequality gives
+$g_i\le\sqrt{m_{i0}m_{i1}}$.
+
+In case \eqref{character} use the nonnegative multilinear
+function
+\[
+ \frac12\left(\prod_i p_{i,a_i}+\prod_i q_{i,a_i}\right)
+                         +\real\prod_i x_{i,a_i}.
+\]
+It has root value one, and at each counted answer it is at least
+$2\prod_i m_{i,a_i}$. The complementary choice $1-a_i$ also
+satisfies \eqref{character} by even parity. The geometric mean
+of the two functions pays at least $2\prod_i g_i=4h$. By
+Cauchy--Schwarz its expectation is at most one. In fact this
+part of the argument needs only product Kraus operators with
+a complete instrument including failures.
+
+For \eqref{exception} use the four nonnegative local numbers
+\begin{equation}\label{pops}
+ \mu_{i,\pm}=\frac{m_{i0}\pm\real x_{i0}}2,\qquad
+ \nu_{i,\pm}=\frac{m_{i1}\pm\real x_{i1}}2 .
+\end{equation}
+Each is concave and homogeneous of degree one in its local
+effect, by concavity of the geometric mean. At a counted answer
+only $\mu_{i,\eta_i}$ and $\nu_{i,\eta_i\sigma_i}$ are nonzero.
+Using the geometric mean in \eqref{pops} allows the two magnitudes
+in \eqref{polar} to vary independently.

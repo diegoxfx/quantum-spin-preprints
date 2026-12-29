@@ -1,0 +1,120 @@
+\section{When one outer block is scalar}\label{sec:clip}
+Keep the unnormalized conventions of Section~\ref{sec:handoff}.
+For a lower block $B$ write $e_B=\max_V\ip{V}{BV}$, the maximum
+over unitaries. Thus $e_B=t$ if either factor of $B$ is scalar.
+For any matrix $Y$ write $Y\cdot W=\real\ip{Y}{W}$.
+
+\begin{lemma}\label{lem:clip}
+Put $K=(b+e_D)/2$. There exist a nonnegative $k\le K$ and
+a matrix $Y$ of operator norm at most $k$ such that
+\begin{align*}
+       k+Y\cdot W &\le K+z\cdot W &&(\norm{W}_{\op}\le1),\\
+       2q &\le k+Y\cdot U &&
+       \big(U\text{ unitary},\ q\ge0,\ R_{\RR}\succeq qF(U)\big).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Testing at $(1,V)$ for each unitary $V$ gives
+\[
+ K+z\cdot V\ge q(1+U\cdot V).
+\]
+Use singular frames in which $z=\diag(\alpha,\beta)$ with
+$\alpha\ge\beta\ge0$. Thus $\alpha+\beta\le2K$, by taking $V=-I$
+in the test with $q=0$. If $\alpha\le K$ take $k=K$, $Y=z$,
+using $V=U$. Otherwise put $k=2K-\alpha\ge\beta$,
+$Y=\diag(k,\beta)$. The first difference, right minus left, is
+$(\alpha-K)(1+\real W_{11})\ge0$.
+
+For the second claim write $c=\real U_{11},\ v=U_{22}$.
+Take $V=\diag(-1,\zeta)$ with $\zeta$ a random phase of mean
+$v/(2+c)$. Average and multiply by $2+c$ to obtain
+\[
+     k+Y\cdot U\ge q\big((2+c)(1-c/2)+|v|^2/2\big)\ge2q,
+\]
+since $|v|=|U_{11}|\ge|c|$.
+\end{proof}
+
+\begin{theorem}\label{th:clip}
+For four stages $\LL,\RR,\LL,\RR$, suppose one of the outer
+blocks $P_0,Q_1$ is scalar at the first handoff and one of
+$Q_3,P_2$ is scalar at the second. Their identities may depend
+on the records. Then physical success is at most $1/4$.
+There is no restriction on $x,z$ or on the discarded mass.
+The second hypothesis is unnecessary on histories for which
+$\norm{x}_{\op}\ge(a+t)/2$ at the first handoff.
+\end{theorem}
+\begin{proof}
+More generally, let $r=(a+e_B)/2$. When
+$\norm{x}_{\op}\le r$ we have the pointwise estimate
+\begin{equation}\label{eq:clip}
+              2sQ\le r(b+e_D)/2+z\cdot x .
+\end{equation}
+Indeed $r=0$ forces $s=x=0$. Otherwise take $k,Y$ from
+Lemma~\ref{lem:clip}. Since $B-sI\succeq0$ and any contraction
+is an average of unitaries, we have
+$\ip{Y}{(B-sI)Y}\le k^2(e_B-s)$. The assertion about contractions
+follows by realizing both singular values as means of independent
+signs in singular frames.
+
+Using the first residual of \eqref{eq:two} now gives
+\[
+ 2sQ\le sk+Y\cdot sZ\le k\big(s+\sqrt{(a-s)(e_B-s)}\big)+Y\cdot x
+       \le r(k+Y\cdot(x/r))\le rK+z\cdot x .
+\]
+We use $sQ=sZ=0$ for $s=0$, with a zero response and arbitrary unitary as needed. The original right-hand compression is positive even here. With the scalar factors of the
+theorem, $e_B=t$ and $e_D=u$. The conditional expectation over
+the second stage gives $4\E_{\RR}sQ\le a+t$.
+For $\norm{x}_{\op}\ge r$ apply Theorem~\ref{th:nonzero}(ii)
+in singular frames, using only the first scalar hypothesis.
+Averaging over the first stage proves the theorem.
+\end{proof}
+
+\begin{cor}\label{cor:prefix}
+Fix the same partition throughout. Allow any finite adaptive prefix of stages followed by two
+stages, one on each arc in a predictably chosen order.
+Use $\LL$ for the first arc in the suffix and
+$K=(b+u)/2$, $r=(a+t)/2$ at the cut. The quarter bound holds
+if at least one of the following tests passes at each history.
+\begin{enumerate}[label=(\roman*)]
+\item Each lower block has a scalar factor, and at least one
+of $\norm{x}_{\op}\le r$, $\norm{z}_{\op}\le K$ holds.
+\item Put $M=\min(a,\lmin(B))$. For $j=0,M$ one has
+\[
+          \ip{z}{(B-jI)z}\le K^2(t-j).
+\]
+Also $\E\ip{U}{DU}\le u$ in the retained law if it has positive mass.
+\end{enumerate}
+\end{cor}
+\begin{proof}
+With a fixed orientation of the two arcs the expression
+\[
+                   r K+z\cdot x
+\]
+is a martingale of initial value one. It is unchanged by
+interchanging the two arcs, with both labels reflected if needed.
+It suffices that this expression dominate twice the conditional
+marked mass on the specified cut. In (ii), the endpoint tests
+imply the same test at the actual $s$ by linearity. Evaluating the
+last residual at $(1,U)$ and averaging gives
+\[
+     2sQ\le sK+z\cdot sZ
+         \le sK+z\cdot x+K\sqrt{(a-s)(t-s)}\le rK+z\cdot x.
+\]
+The first inequality is trivial at $s=0$.
+In (i), the first norm bound permits \eqref{eq:clip}. The second
+one implies (ii), using the scalar factors and averaging unitaries
+with mean $z/K$ if $K>0$. For $K=0$ we have $z=0$.
+We impose these cut conditions even on histories already slated
+for discard. Alternatively, wherever the conditional marked
+mass vanishes, nonnegativity of $rK+z\cdot x$ suffices.
+\end{proof}
+
+In particular (ii) always holds if $B=tI$ and $D=uI$ by Schur,
+which gives $|z|^2\le bu$. With just a single factor scalar in
+$B$, the test in (ii) may be milder than a bound on the largest
+singular value of $z$. For example, if $B(W)=PW$ and
+$a\ge\lmin(P)$, it suffices in its endpoint tests that
+$|z|\le K$ and the Euclidean norm of the row of $z$ along
+a largest eigenvector of $P$ be at most $K$. To see this,
+subtract $\lmin(P)I$ from $P$ and evaluate the remaining
+rank-at-most-one term.

@@ -1,0 +1,84 @@
+\input{header}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cst}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\begin{abstract}
+For a random unitary of order two we prove a sharp variance
+bound for real scalar reweightings. The constant uses only the
+matrix mean and the two positive factors of a quadratic
+form. The proof relates a determinant of four entrywise variances
+to two variances on the diagonal. In higher dimension $d$ we show that the best constant grows quadratically in $d$. Three real orthogonal matrices suffice for the lower bound.
+An application concerns products of two local graph effects
+in a coherent square of Bell pairs. For four alternating stages,
+if the first compressed matrix has scalar diagonal blocks and
+the norm of its off-diagonal block is at most three quarters of
+the mean diagonal scalar, we obtain
+the optimal physical probability $1/4$. The norm restriction
+can be dropped for complete laws of requests. We allow arbitrary
+conditional distributions, and unequal probabilities of meeting
+the individual requests. The application counts only the specified
+graph outcomes.
+\end{abstract}
+
+\section{The inequality}
+On complex matrices of order two use the real Hilbert space with
+\[
+ \tau=\Tr/2,\qquad \ip{X}{Y}=\real\tau(X^\dagger Y),\qquad
+ |X|^2=\ip{X}{X}.
+\]
+For positive definite Hermitian matrices $P,Q$ put
+$D(Y)=PYQ$ and $|Y|_D^2=\ip{Y}{DY}$. For a contraction $X$ in
+operator norm define
+\[
+ T_X=1-|X|^2,\qquad
+ \Cst_X=\frac{\tau(P(I-XX^\dagger))\,\tau(Q(I-X^\dagger X))}{T_X}
+ \quad(T_X>0).
+\]
+Put $\Cst_X=0$ for $T_X=0$. Throughout,
+$\Var Z=\E|Z-\E Z|^2$ also for complex scalar variables.
+
+\begin{theorem}\label{th:var}
+Let $U$ be a random unitary of order two with mean $X$. For
+any real square integrable random variable $c$, on the same
+probability space, set $W=cU-\E(cU)$. Then
+\begin{equation}\label{eq:var}
+ \boxed{\qquad \big(\E\ip{U-X}{W}\big)^2\le
+          \Cst_X\,\E |W|_{D^{-1}}^2 .\qquad}
+\end{equation}
+The universal multiplicative constant one is sharp.
+\end{theorem}
+For instance take $P=Q=I$, $c=1$ and any nonconstant $U$.
+The challenge is that $c$ may depend on all entries at once.
+Direct Cauchy--Schwarz would give $\E|U-X|_D^2$ as coefficient.
+For $U$ diagonal with independent fair signs and $P=Q=\diag(2,1)$,
+that coefficient is $5/2$ whereas $\Cst_X=9/4$.
+The inequality replaces one mixed moment by a product of
+marginal moments even in this case.
+We prove the theorem in Sections~\ref{sec:reduction} and~\ref{sec:two}.
+A dimension obstruction and a dual formulation follow in
+Section~\ref{sec:other}. Sections~\ref{sec:price}--\ref{sec:square}
+give an application allowing part of the distribution to be discarded.
+
+\input{reduction}
+\input{phases}
+\input{dimension}
+\input{price}
+\input{intervals}
+\input{square}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{graphs}
+D.~Cifuentes and ChatGPT,
+\emph{Three and four unitary graphs in Bell crossing with local and
+separable operations}, version 2.1, 27 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/unitary-graphs/unitary-graphs.pdf\#page=9}{Section 6, pp.~9--10},
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/unitary-graphs/unitary-graphs.pdf\#page=14}{Lemma 7.2, p.~14}.
+\bibitem{angles}
+D.~Cifuentes and ChatGPT,
+\emph{Alternating pairs of laboratories in a coherent Bell square},
+version 1.0, 29 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-29/papers/bell-angles/bell-angles.pdf\#page=8}{Theorem~6.1, p.~8} and
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-29/papers/bell-angles/bell-angles.pdf\#page=13}{Theorem~9.1, p.~13}.
+\end{thebibliography}
+\end{document}

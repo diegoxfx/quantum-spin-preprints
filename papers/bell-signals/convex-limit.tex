@@ -1,0 +1,110 @@
+\section{A limitation for all invariant single-edge costs}\label{sec:limit}
+Could an optimized correction of the same kind prove a threshold
+of $1/2$? The following construction shows what is lost by keeping
+only the individual edge data in a terminal test.
+
+Fix the coordinate $h=x/2-z$. Other slopes are included by a
+linear change. Allow any finite function $J(x,h,c)$ for
+$|x|<1$, $h\in\C^3$ and $c\in\R$ with the following properties:
+\begin{enumerate}
+\item $J$ is jointly convex in its real variables.
+For fixed $x$, $J-\real(z^\pt z)$ is convex in $(h,c)$.
+\item The cost is unchanged by real rotations of $x,h$ and by
+switching which endpoint is isometric in the Pauli frame.
+\item At singular terminal values use any upper bound on the
+lower limit from the interior.
+\end{enumerate}
+The optional variable $c$ permits extra tests. We only study their
+strength as inequalities on terminal data.
+
+\begin{prop}\label{prop:allcosts}
+There is a single law of the form \eqref{eq:shape} with
+$\E_P c=0$, $p=49/99$ which satisfies, on each edge, for all such
+functions simultaneously,
+\[
+ \E_P\big[J(x,h,c)-\tfrac12\real(z^\pt z)\big]\ge
+                    J(0,0,0)+1/3402 .
+\]
+Another choice of weights and terminal matrices gives
+$p=1030520/2084649<.494338$ with a positive margin.
+\end{prop}
+The individual tests are stronger than merely summing over paired
+edges. Lemma~\ref{lem:gram} only asserts a summed inequality under
+its hypotheses. Neither example is asserted to come from a complete
+instrument.
+
+\begin{proof}
+Subtract a constant so that $J(0,0,0)=0$. For $0<u<1$ choose
+real $n,y$ with $|n|=1$, $n\perp y$ and $|y|^2=s=u(1-u)$.
+Use the following four records, up to rotations, with
+$Q=\real(z^\pt z)$:
+\[
+\begin{array}{cccccc}
+\toprule
+ &\text{record}&x&h&c&Q\\\midrule
+ D&\text{discard}&n&-n/2&1&1\\
+ S&\text{product branches}&n&n/2&0&0\\
+ A&\text{flat edges}&0&\mi y&u-1/2&-s\\
+ E&\text{exact}&0&0&-1/2&0\\
+\bottomrule
+\end{array}
+\]
+For $D$ take $M=R=\diag(1,0)$, for $S$ take
+$M=\diag(1,0),R=\diag(0,1)$. In $S$ contraction on the paired
+edge already gives zero. For $A,E$ take $M=I/\sqrt2$ and
+$R=O/\sqrt2$ for a real rotation of angle $\gamma$ with
+$\cos(2\gamma)=2c$. The Pauli components of $O^2/4$ are purely
+imaginary and $Q=c^2-1/4$. This gives the listed coordinates on
+every edge. At singular records we use the radial boundary values
+or upper estimates specified above.
+
+Write $J_D,J_S,J_A,J_E$ for these costs. For $0<t,v<1$ put
+\[
+ a=1/2-v,\quad C=t v+(1-t)(u-1/2),\qquad
+ B=tvJ_D+t(1-v)J_S+(1-t)J_A.
+\]
+
+Mix $D,S$ at fixed $x$ with probabilities $v,1-v$, using the
+second convexity. This saves $v(1-v)$ since the two $z$'s are
+$n,0$. Then mix with $A$ using joint convexity:
+\[
+ J(t n,t a n+(1-t)\mi y,C)\le B-t v(1-v).
+\]
+For the first mixture one can scale $x,h,c$ at both endpoints
+by $r<1$ first. The costs are at most $r$ times the terminal
+estimates, by convexity from zero and continuity at every interior
+point on the radius. The saving becomes $r^2v(1-v)$.
+After the second mixture let $r\uparrow1$.
+
+In the opposite frame the second coordinate at this interior point,
+up to the reflection from transposition, becomes
+\[
+ h'=t a n+\frac{1-t}{\sqrt{1-t^2}}(t n\times y+\mi y).
+\]
+Indeed after rotating $n$ to $e_3$, the change conjugates the
+insertions by $(I+t\sigma_3)^{-1/2}$ on the left and
+$(I+t\sigma_3)^{1/2}$ on the right. This sends the first
+two components of $h$ to $(h_1+\mi t h_2,h_2-\mi t h_1)/
+\sqrt{1-t^2}$ before the common reflection. Repeating with
+$(-n,-y)$ preserves the real transverse term
+$P'=t(1-t)n\times y/\sqrt{1-t^2}$. Average by joint convexity
+and rotate to get
+\[
+ J(0,\pm P',C)\le B-t v(1-v).
+\]
+The fixed-$x$ convexity now gives
+$J(0,0,C)+|P'|^2\le B-t v(1-v)$.
+
+For $C\ge0$ one has $J(0,0,C)+2C J_E\ge0$ by convexity in $c$.
+Use masses proportional to $tv,t(1-v),1-t,2C$ on $D,S,A,E$.
+Then $\E_P c=0$ and
+\[
+ (1+2C)\E_P[J-Q/2]\ \ge\
+ (1-t)\left(\tfrac12+\frac{t^2}{1+t}\right)s-t v(v-1/2).
+\]
+For $t=5/7,v=5/9,u=1/9$ this gives $C=2/7$, probabilities
+$(25,20,18,36)/99$ and margin $1/3402$. For the second example
+take $t=191/250,v=5519/10000,u=16/125$.
+\end{proof}
+Thus a proof of the threshold $1/2$, if true, would need some
+additional restriction beyond this family of terminal tests.

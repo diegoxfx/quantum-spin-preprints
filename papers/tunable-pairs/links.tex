@@ -1,0 +1,114 @@
+\section{A resource on the original links}\label{links}
+At a node let $K_{is}$ denote the two columns of $K_i$ on flag $s$.
+The coefficient matrix of an original link $e=ij$ in matching $s$
+is $L_e=K_{is}K_{js}^\pt/\sqrt2$, with either orientation.
+It has rank at most two. Denote its two largest singular values by
+$\lambda_1\ge\lambda_2$, padding with zeros, and write
+\[
+ p_e=\lambda_1^2+\lambda_2^2,\quad
+ \rho_e=\frac{\lambda_1^2-\lambda_2^2}{p_e},\quad
+ m_e=2\lambda_2^2=p_e(1-\rho_e).
+\]
+Take $\rho_e=0$ if $p_e=0$. For the edges $e,f$ of matching $s$
+put
+\[
+ a_s=\sqrt{(1-\rho_e)(1-\rho_f)},\qquad
+ b_s=\sqrt{(1+\rho_e)(1+\rho_f)},\quad
+ M_s=m_e m_f=P_s a_s^2,\quad M=\sqrt{M_0M_1}.
+\]
+Here $P_s=p_ep_f$ and $a_s+b_s\le2$ by Cauchy--Schwarz.
+
+\begin{lemma}\label{link}
+$M$ is a continuous nonnegative supermartingale under the reference law.
+Define $H(z)=(1-\sqrt{1-2z})^2$ for $0\le z\le1/2$.
+At every node with $\pb>0$ and $q/\pb\le1/2$ one has
+\begin{equation}\label{before}
+                 M/\pb\le H(q/\pb).
+\end{equation}
+On every exact answer with $h>0$ and $cd>0$ one has
+\begin{equation}\label{after}
+                M/\pb\ge H(kh/\pb).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $i$ acts on link $ij$, the squared singular values of $L_e$
+are the eigenvalues of the two by two matrix
+\[
+ \tfrac12 B^{1/2}(K_{is}^\dagger K_{is}) B^{1/2},\qquad
+ B=(K_{js}^\dagger K_{js})^\pt .
+\]
+The smaller eigenvalue is the infimum of linear functionals of
+the active effect. In each matching the other link is unchanged.
+Thus each $M_s$ is a supermartingale and so is $M$, by conditional
+Cauchy--Schwarz. The eigenvalue description also proves continuity.
+
+Assume first $x=q/\pb\le1/2$. Both $P_s$ are positive. In the
+contraction for $C$, each of the four link matrices occurs once
+around the cycle, with possible conjugations and transposes:
+\[
+ C=\sum_{i,j,\ell,m}
+   \overline{(L_{AB})_{ij}(L_{CD})_{\ell m}}\,
+   (L_{AD})_{im}(L_{CB})_{\ell j}.
+\]
+Divide the matrices by their Frobenius norms. The absolute trace
+of their cyclic product is at most the product of their four
+leading singular values plus the product of the four second
+singular values. Indeed, call these two products $A,B$.
+For the singular values $r\ge s$ of the product, submultiplicativity
+on vectors and on the second exterior power gives $r\le A$ and
+$rs\le AB$. If $r\le\sqrt{AB}$ use $2\sqrt{AB}\le A+B$.
+Otherwise $r+s\le r+AB/r\le A+B$. The product has rank at
+most two.
+Consequently for $w=\sqrt{a_0a_1}$,
+\[
+ 1-x\le |C|/\sqrt{P_0P_1}
+ \le \frac{b_0b_1+a_0a_1}{4}\le 1-w+w^2/2 .
+\]
+The last inequality uses $b_s\le2-a_s$ and
+$a_0+a_1\ge2w$. Thus $w\le1-\sqrt{1-2x}$, proving
+\eqref{before} since $M\le\pb w^2$.
+
+We next establish on each positive exact answer the identity
+\begin{equation}\label{det}
+                       \prod_i|\det K_{is}|=2kh,\qquad s=0,1 .
+\end{equation}
+For $c=d=1$ this is the leaf calculation of
+\cite[Section~2.1]{neighbor}. We include it for the constants.
+Set $A=K_{A0}K_{B0}^\pt$, $B=K_{C0}K_{D0}^\pt$,
+$R=K_{A1}K_{D1}^\pt$, $S=K_{C1}K_{B1}^\pt$.
+With corrected output bases,
+\[
+ A_{ij}B_{\ell m}+R_{im}S_{\ell j}
+       =\eta\,\delta_{i\ell}\delta_{jm},\qquad |\eta|^2=2h .
+\]
+Across $AB:CD$ the right side has rank four and the first term
+has rank at most one. Hence $\rank R\,\rank S\ge3$ and both
+matrices are invertible. Interchanging the two matchings gives
+the same conclusion for $A,B$.
+Contract the first two indices against $z,JA^\pt z$ to kill the
+first summand. Now $R^\pt z$ is proportional to $JA^\pt z$
+for all nonzero $z$, so $R$ is a scalar multiple of $AJ$.
+Contract indices $i,m$ against $z,A^\pt z$ to kill the second
+summand. This gives $BA^\pt z=\eta z$, hence
+$|\det A\det B|=|\eta|^2$. Exchange $j,m$ for the second identity.
+For general $c,d>0$, postcompose on one member of each pair with
+the diagonal map taking its two Schmidt coefficients to
+$(1/\sqrt2,1/\sqrt2)$. These are algebraic maps with determinant
+moduli $1/c$ and $1/d$. They preserve $h$ on this particular
+vector. Undoing them proves \eqref{det}.
+
+It follows that
+\[
+ P_s a_s b_s=4|\det L_e\det L_f|=2kh,\qquad
+ w(2-w)\ge\sqrt{a_0a_1 b_0b_1}
+    =\frac{2kh}{\sqrt{P_0P_1}} .
+\]
+Here $b_0b_1\le(2-w)^2$. For the lower bound keep the factor
+$z=\sqrt{P_0P_1}/\pb\le1$: the inequality gives
+$w^2\ge H(kh/(z\pb))$ and hence
+\[
+ M/\pb=z w^2\ge zH(kh/(z\pb))\ge H(kh/\pb)
+\]
+by convexity and $H(0)=0$. This proves \eqref{after}.
+\end{proof}

@@ -1,0 +1,41 @@
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dif}{\partial}
+\newcommand{\QQ}{\mathcal Q}
+
+\section{The local threshold at full coherence}\label{sec:score}
+Take the input $\psi_+$ and put $q=q_+$, so $q=pF$. By
+Corollary~\ref{visible}, the optimal score among complete
+separable instruments is bounded above by
+$\min(p,(1+p)/4)$. Equality is achievable by SEP at every
+$p$ \cite[Theorem~6.1, Eq.~(17) at $\zeta=1$]{cross}.
+We ask where the local score first reaches the line $4q=1+p$.
+We consider LOCC with arbitrary private systems, adaptive
+choices and finite numbers of rounds, and take the closure
+of the resulting score region.
+\begin{theorem}\label{th:score}
+Define $p_*$ by \eqref{eq:stationary} below and put
+\[
+ p_1=\frac{851779710136980999}{1884365420136980999}.
+\]
+Then $0.4517173825<p_*<0.4517173826$ and $p_1>0.452024698$.
+For LOCC,
+\begin{equation}\label{eq:main}
+ q\le \frac{1+p}4-
+        \max\left\{0,\frac{p_*-p}{80},\frac{p_1-p}{450}\right\}.
+\end{equation}
+The smallest $p$ with $4q=1+p$ in the closed local region lies
+in $[p_1,1/2]$.
+\end{theorem}
+
+The upper endpoint is attained by the protocol in
+\secn{rates}. From here on $r$ will denote the probability of
+a discard in an auxiliary law. The response on $\psi_-$ will
+no longer be needed.
+
+The threshold concerns the straight part of the score boundary.
+At $p=1/2$ the optimum corresponds to $F=3/4$.
+The maximum local probability with $F=1$ is a distinct open
+question. We first analyze a continuum of necessary terminal moment
+inequalities on the line. We find their exact threshold and prove
+a stronger inequality using the intermediate edges. Finally we
+control both estimates when the records depart from equality.

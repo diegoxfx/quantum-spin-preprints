@@ -1,0 +1,216 @@
+\section{Two tests after the second compression}\label{sec:transport}
+Allow a complete separable (SEP) instrument in $A,B,D$ with
+two output rows at $A$ on retained records. On each such record
+allow a new complete SEP instrument on all four sites. An
+instrument here consists of product Kraus operators whose
+product effects sum to the identity. This includes the
+LOCC suffix of Theorem~\ref{th:rule}, since all operations
+through the compression can be grouped and each subsequent
+tree is complete. If some successes fall outside the order
+rule, abort on the first violation. Refining discarded
+outputs and absorbing final corrections is harmless.
+The inequalities for sums of positive terms apply also to
+integrals. Truncation covers successes announced in finite
+time with no common horizon.
+
+Write $m_0=\sqrt{\det M^\dagger M}$ and
+$s_0=\sqrt{\det S^\dagger S}$, both at most one. Choose frames
+by polar and singular value decompositions so that
+\[
+ S=J R_0,\quad J^\dagger J=I,\quad
+ L=J^\dagger U=\diag(l_1,l_2),\quad 1\ge l_1\ge l_2\ge0.
+\]
+The basis change on $U$ changes $n$ inversely. Assuming rank
+two, put
+\[
+ m=M R_0^{-1},\qquad P^\dagger m^\dagger m P=I,\qquad
+ W=L P^\dagger m^\dagger V,\quad z=\tau(n^\dagger W r),
+\]
+using the upper triangular $P$ with positive diagonal (inverse
+Cholesky factor). Thus $\norm W_{\op}\le1$.
+For $t>0$ let
+\[
+ D_t=(1+tP_{11})(1+tP_{22}),\qquad
+ L_t=D_t+2\sqrt{D_t}.
+\]
+\begin{theorem}\label{th:price}
+For any $q\ge0$ the following bound holds in the two-stage model.
+\begin{equation}\label{eq:price}
+ 8\sum h\,\frac{q(L_t-q)}{4(1+q s_0)}
+          \ \le\ t^2 x+y-2t\real z .
+\end{equation}
+The same inequality holds with prefactor $D_t/4$
+in place of the fraction on the left. Even for unrestricted
+complete SEP,
+\begin{equation}\label{eq:area}
+              8\sum h\le 4\min(m_0 x,s_0 y).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First consider the four final links $M_f,N_f,R_f,S_f$ in
+the order $AB,CD,AD,CB$. In output bases making both targets
+alternating, success requires
+\[
+             M_f Z N_f^{\pt}+ R_f Z^{\pt}S_f^{\pt}
+              =\alpha (Z_{12}-Z_{21})\ep
+\]
+for every matrix $Z$ on the output indices $B,D$, with
+$\alpha\ne0$. Every link is invertible. For example if $M_f b=0$
+for $b\ne0$, use $Z=b d^{\pt}$ with $d$ independent of $b$.
+The left side has rank at most one. The other cases use a
+right kernel in the same way. Taking $d=b$ instead
+shows that $R_f b$ and $M_f b$ are parallel for all $b$,
+and $S_f b$ and $N_f b$ are parallel. Consequently
+$R_f=\beta M_f$, $N_f=-\beta S_f$ for some scalar $\beta\ne0$.
+Then $M_f\ep S_f^{\pt}$ is proportional to $\ep$,
+so $S_f=\gamma M_f$ since $M_f\ep M_f^{\pt}=\det(M_f)\ep$.
+Thus $2h=|\beta\gamma\det M_f|^2
+=|\det R_f\det S_f|=|\det M_f\det N_f|$.
+For total maps $a_*,b_*,c_*,d_*$ we have
+\[
+  2h\le s_0\,w(a_*v d_*^{\pt})w(c_*J)w(b_*),
+\]
+by $w(Z)\ge|\det Z|$ in order two. This expression sums
+by completeness to $s_0 y$ as an upper bound. Exchanging
+the matchings proves \eqref{eq:area}.
+
+At a first-stage record let the maps be $a,b,d$ and define
+\[
+ \ma=a m,\qquad \vo=a v d^{\pt},\qquad \no=n d^{\pt},
+ \qquad G_0=b R_0^{\pt}.
+\]
+Compress the image of $b$ to two rows by an isometry, padding if needed.
+Choose unitary $T$ with $H=T\ma$ upper triangular and
+diagonal $h_1,h_2\ge0$. Let $\rho=l_2/l_1$ for $l_1>0$,
+otherwise $\rho=1$, and let $\de_\rho$ multiply off-diagonal
+entries by $\rho$ without changing the diagonal. Use
+\begin{equation}\label{eq:EX}
+ E=\de_\rho(HtP),\qquad X=U E\no-JT\vo .
+\end{equation}
+The identity $LE=HtP L$ follows from triangularity. Also
+$E^\dagger E\preceq t^2\de_\rho(P^\dagger H^\dagger H P)$,
+by convexity of the matrix square since $\de_\rho$ is a
+mixture of unitary conjugations.
+
+In the last stage call the four maps $F,\widetilde G,c,e$
+and put $G=\widetilde G G_0$. On a success the link equations
+give, with $\Omega$ invertible,
+\begin{align}
+ cJ&=\gamma F\ma, & \vo e^{\pt}&=\beta\ma G^{\pt},\notag\\
+ cU&=\gamma F\ma\Omega^{-1},&
+ \no e^{\pt}&=-\beta\Omega G^{\pt},\label{eq:links}
+ \intertext{since $M_f=F\ma G^{\pt}$. Hence}
+ cX e^{\pt}&=-\beta\gamma F Z G^{\pt},&
+ Z&=\ma(Q+H),\qquad Q=\Omega^{-1} E\Omega .\notag
+\end{align}
+For $\mathsf A=F^\dagger F$, $\mathsf B=G^{\pt}\ol G$,
+use the two tests
+\begin{align}
+  T_1&=w(cXe^{\pt})\tau\big(T\adj(\mathsf A)T^\dagger
+                                           \adj(\mathsf B)\big),\notag\\
+  T_2&=w(cXe^{\pt})|\det G_0|w(F)w(\widetilde G).
+                                                        \label{eq:tests}
+\end{align}
+They are positive and separately linear in the four final
+effects, since the order-two adjugate is linear. On summing
+over this instrument they cost $w(G_0)w(X)$ and
+$|\det G_0|w(X)$ respectively. On successes set
+\[
+       d_H=h_1h_2>0,\qquad Z_1=TZ=H(Q+H),\qquad
+       \xi=\Tr Z_1/d_H,\quad \Delta=\det(Q+H)/d_H .
+\]
+Writing $\lambda_i$ for the eigenvalues of $Z_1$, we get
+\begin{equation}\label{eq:tests-bound}
+ \frac{T_1}{8h}\ \ge\
+     \frac{(|\lambda_1|+|\lambda_2|)^2}{16d_H^2}
+     \ \ge\ \frac{|\xi|^2}{16},\qquad
+ \frac{T_2}{8h}\ge \frac{|\Delta|}{4} .
+\end{equation}
+Indeed $T_1/|\beta\gamma\det F\det G|^2$ is the product
+of the squared Frobenius norms divided by four for
+\[
+   \mathsf A^{1/2}Z\mathsf B^{1/2},\qquad
+   \mathsf B^{-1/2}T\mathsf A^{-1/2}.
+\]
+Their product is similar to $Z_1$. The product of their norms
+dominates its trace norm, which dominates the sum of the
+absolute eigenvalues by Schur triangularization. For $T_2$
+bound each $w$ below by the absolute determinant.
+
+The key step eliminates the similarity $\Omega$ without
+averaging it. With $p_i=tP_{ii}$ we have
+\begin{equation}\label{eq:det}
+ 1+\xi+\Delta=\det(I+Z_1/d_H)
+ =\frac{[(1+p_1)h_1+h_2][h_1+(1+p_2)h_2]}{h_1h_2}
+ \ \ge\ (1+\sqrt{D_t})^2 .
+\end{equation}
+Indeed
+$\Tr Z_1+\det Z_1/d_H
+ =(\Tr H)^2-d_H+\det Q+\Tr H\,\Tr Q$.
+Use the eigenvalues $p_i h_i$ of $Q$ and the arithmetic-geometric
+mean inequality. Comparing with
+$(1+(|\lambda_1|+|\lambda_2|)/(2d_H))^2$ proves that
+$T_1$ pays at least $8hD_t/4$. Also
+\[
+ \frac{T_1+qT_2}{8h}
+  \ge \frac{|\xi|^2}{16}+\frac{q|\Delta|}{4}
+  \ge\frac q4(\real(\xi+\Delta)-q)\ge \frac q4(L_t-q).
+\]
+
+To sum over the first stage, replace $w(X)$ by its majorant
+\begin{equation}\label{eq:majorant}
+ \mathcal Z_t=
+ t^2\tau(\no^\dagger\de_\rho(P^\dagger\ma^\dagger\ma P)\no)
+  +w(\vo)-2t\real\tau(\no^\dagger L P^\dagger\ma^\dagger\vo),
+\end{equation}
+using $LE=HtP L$. This is positive also at rank loss.
+Discarded $A$ maps can first be refined to two rows,
+padding with zeros. The cost of the two tests together is at most
+$[w(bR_0^{\pt})+q s_0w(b)]\mathcal Z_t$.
+The expression is separately linear in the $A,B,D$ effects.
+Its sum is therefore its value at the identities,
+$(1+q s_0)(t^2x+y-2t\real z)$. Using just $T_1$ gives
+the other stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rule}]
+In each of the three cases in \eqref{eq:zero} the scalar $z$
+vanishes. For $s_0\le1/4$ use \eqref{eq:area}. Otherwise
+apply \eqref{eq:price} with $q=2,t=1$. Since
+$\sqrt{D_1}\ge1+\sqrt{s_0/m_0}\ge1+\sqrt{s_0}$,
+\[
+ D_1+2\sqrt{D_1}-4-4s_0
+       \ge (1-\sqrt{s_0})(3\sqrt{s_0}-1)\ge0 .
+\]
+Thus $8\sum h\le\sigma$, or $p\le1/4$. Sum with the physical
+probabilities of the mutually exclusive records.
+\end{proof}
+
+\begin{cor}[Unequal weights]\label{cor:harm}
+If \eqref{eq:zero} holds at one site, then
+\[
+ p\le\frac{xy}{(x+y)^2}\quad\text{whenever}\quad
+ m_0\le 1-\frac{(1-s_0)^3}{(1+3s_0)^2}.
+\]
+The same bound holds if $y/x\le(1+\sqrt{s_0})/[2(1-\sqrt{s_0})]$,
+using infinity at $s_0=1$.
+\end{cor}
+\begin{proof}
+Assume $xy m_0s_0>0$. Put $u=\sqrt{s_0/m_0}$, $t=y/x$.
+Maximizing the fraction in \eqref{eq:price} gives
+$q=(\sqrt{1+s_0 L_t}-1)/s_0$, with value $q^2/4$.
+It suffices that $q\ge1+t$. Since $\sqrt{D_t}\ge1+tu$,
+it is enough that
+\[
+ 1-s_0+2(2u-1-s_0)t+(u^2-s_0)t^2\ge0 .
+\]
+For the second assertion minimize in $u$ at $\sqrt{s_0}$.
+For the first, the hypothesis reads $u\ge(1+3s_0)/(3+s_0)$.
+If $2u<1+s_0$ use
+\[
+ (1+s_0-2u)^2-(1-s_0)(u^2-s_0)
+       =(u-1)((3+s_0)u-1-3s_0)\le0 .
+\]
+Otherwise all coefficients are nonnegative.
+\end{proof}

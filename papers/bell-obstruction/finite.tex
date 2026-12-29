@@ -1,0 +1,100 @@
+\section{A finite calculation with two weighted harmonic means}\label{finite}
+We now establish \eqref{numbers} by giving actual local
+continuations for the two separate starting profiles. It suffices
+to use $\eta=1$, since a simultaneous sign change of the
+cross blocks at $A,C$ changes the two profiles to the ones
+with $\eta=-1$ and preserves the hits. This argument transports
+the protocols. No symmetry of the price is required.
+
+In the minus profile $B$ first selects $\gam(Z)$ as above.
+Thus the remaining problem in both cases has $A,B$ at
+$R_Z(y' Q)$ and $C$ at $I+t L_+$, with
+\[
+       (y',t)=(0,-1/120)\quad\text{or}\quad(119/169,1/300).
+\]
+Denote by $G(x,z,b)$ the effect with both diagonal blocks
+$\diag((x+z)/2,b)$ and both off-diagonal blocks $(x-z)Q/2$.
+It has eigenvalues $x,z,b,b$. At $C$ split the parent into
+\[
+      G(x,z,b)+G(X',Z',B')
+          =G(1+2t,1,1),\quad
+      (X',Z',B')=(1+2t-x,1-z,1-b).
+\]
+The two terms already carry their weights.
+
+Depending on the term, have $A$ complete its graph by choosing
+$U$ uniformly from the corresponding list and using
+$\gam(-Z^\dagger U^\dagger)$. With $b_0=\sqrt{1-y'^2}$
+and $j,l$ independent fair signs, the two lists are
+\[
+      \diag(y'+\mi j b_0,\mi j),\qquad
+      \begin{pmatrix}y'&j b_0\\-lj b_0&l y'\end{pmatrix}.
+\]
+Both are unitary lists with mean $y'Q$, so the splits are
+valid. Finally $C$ extracts $v\gam(U)/2$ from its effect
+and discards the remainder. This pays $v$ before averaging
+over the list. For a positive definite effect $G$, the
+largest feasible $v$ is the reciprocal of the largest eigenvalue
+of
+\[
+                  [I,U]G^{-1}[I,U]^\dagger/2
+\]
+by congruence with $G^{-1/2}$.
+
+Write $M_y(a,b)=2ab/((1-y)a+(1+y)b)$.
+For the first split the feasible maximum is
+$\min\{M_{y'}(x,z),b\}$ since the compression is diagonal.
+For the second the maximum is
+\[
+              \min\{M_{y'}(X',B'),M_{-y'}(Z',B')\}.
+\]
+Indeed with $e$ the first coordinate vector the orthogonal
+vectors $e\pm Ue$ are eigenvectors of that compression.
+Their eigenvalues are
+\[
+       \frac{1+y'}{2X'}+\frac{1-y'}{2B'},\qquad
+       \frac{1-y'}{2Z'}+\frac{1+y'}{2B'} .
+\]
+All the following lower bounds are obtained by rational
+substitution, with $v_i$ the feasible payment for term $i$:
+\[
+\begin{array}{ccccrr}
+\toprule
+ y' & x & z & b & 10^6 v_1 & 10^6 v_2\\ \midrule
+ 0 &34/60&35/60&119/207&574879&420851\\
+ 119/169&27/50&10349/20000&53654/10^5&536540&466187\\ \bottomrule
+\end{array}
+\]
+Summing the two contributions proves \eqref{numbers}.
+In particular the obstruction uses only finitely many unitary
+graphs, all with rational real and imaginary parts.
+
+\subsection{Where simultaneous separability enters}
+There is a way to combine the two continuations into a
+single separable first step. It explains precisely which
+comparison would be lost by treating the extra hypothesis
+as a rule of local protocols. Write $R_\eta$ for the
+average \emph{product} effect at $A,B$ given by $R_Z(\eta Y)$,
+and $J_0$ for their joint identity. With tensor order $C,A,B$,
+\begin{align*}
+ &(1+g/k) I\otimes J_0 -
+   \E_\eta\left(E^-_\eta\otimes J_0+
+                     (g/k) E^+_\eta\otimes R_\eta\right)\\
+ &\hspace{35mm}=s\,\E_\eta L_\eta\otimes(J_0-gR_\eta).
+\end{align*}
+Indeed $\E_\eta R_\eta=J_0$ and the right side is separable
+by the explicit three-turn instrument in \secn{prices}.
+Divide by $1+g/k$ and realize each average with its own
+labels. Discard the right side and use the two local
+continuations on the left. Equation~\eqref{numbers} gives
+payoff at least $1+33/320000$. In contrast with \secn{step},
+the kept effects at $C$ can have nonidentity diagonal blocks.
+No first local implementation of this entire instrument with
+the indicated continuing maps is possible in the three-site
+game.
+
+\section*{Reproducibility}
+All inequalities are analytic. The optional
+\texttt{check\_step.py} uses NumPy to check the product-effect
+averages and the hit probabilities, and rational arithmetic to
+check the two payments and the bound on the mixed loss.

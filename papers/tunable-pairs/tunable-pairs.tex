@@ -1,0 +1,121 @@
+\input{header}
+\newcommand{\pb}{\overline P}
+\newcommand{\good}{\mathsf A}
+\begin{abstract}
+A coherent superposition of the two alternating Bell matchings of
+a square is to be converted into two pure states of qubits along
+its diagonals. If the requested concurrences are $c,d$, the exact
+success probability under complete separable operations is
+$\min\{1,(c+d+cd)^{-1}\}$, with value one at $c=d=0$. We exhibit all outcomes of an optimal
+instrument. When $c+d+cd>1$ we prove a strict, explicit loss for
+local operations with classical communication, uniform in the
+number of rounds and stable under vanishing conditional error.
+The proof connects the first time two input amplitudes are nearly
+indistinguishable to the entanglement left on the four original
+links. At $c+d+cd=1$ with $cd>0$, isolation of the answer
+set gives a strict loss even in the closure. A six-step local
+protocol jointly produces a perfect Bell pair and a second pair
+of concurrence $c$ with probability
+$1-2c+O(c^2)$ as $c$ decreases to zero. We distinguish identification
+of compatible local supports from successful physical conversion.
+\end{abstract}
+
+\section{Task and results}
+A laboratory at each of $A,B,C,D$ holds a flag qubit and a data
+qubit. There is a single copy of $\psi_+$ and no shared auxiliary
+entanglement. Write
+\[
+ \Phi=(\ket{00}+\ket{11})/\sqrt2,\quad
+ u_0=\ket{0000}\Phi_{AB}\Phi_{CD},\quad
+ u_1=\ket{1111}\Phi_{AD}\Phi_{CB},\quad
+ \psi_\pm=(u_0\pm u_1)/\sqrt2 .
+\]
+An announced answer should give
+\[
+ Y_{cd}=\phi_c^{AC}\phi_d^{BD},\qquad
+ \phi_c=(\ket{00}+t\ket{11})/\sqrt{1+t^2},
+ \quad c=\frac{2t}{1+t^2},\quad 0\le t\le1,
+\]
+and likewise for $\phi_d$. This parameter is twice the product of
+the Schmidt coefficients. Each record may have its own local
+corrections. Let $\SEP$ consist of instruments with product Kraus
+operators including all the failures. Under $\LO$ allow arbitrary
+finite depth, choice of the next acting site from the history,
+local auxiliary systems and quantum memory. We bound both exact
+success $p$ and the supremum of limiting response probabilities
+$p^{\rm lim}$ with conditional fidelity tending to one. Fidelity
+means the expectation of the pure target projector. The latter
+bound covers limits of the instruments and success announced
+after an almost surely finite number of rounds, by truncation.
+The general argument of \cite[Section~4.1]{closure} also implies
+$p_{\LO}=p_{\LO}^{\rm lim}$ as suprema. Our estimates do not
+require that argument.
+
+\newpage
+\begin{theorem}\label{main}
+Put $\sigma=c+d+cd$, $g=1+\sigma$, $k=cd$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $p_{\SEP}=p_{\SEP}^{\rm lim}=\min\{1,1/\sigma\}$, with
+the value one at $\sigma=0$. A finite instrument attains it.
+\item For $\sigma>1$ choose any $0<v<1/\sigma$ and put
+\begin{align}
+ \varphi_k(v)&=1+(1-2k)v-\sqrt{(1+v)(1+(1-4k)v)}, \nonumber\\
+ e&=\varphi_k(v),\qquad x=\frac{e}{(1+e/2)^2},\qquad
+ u_*=\frac{2\sigma}{1+\sigma}.\label{param}
+\end{align}
+Then
+\begin{equation}\label{gap}
+ p_{\LO}^{\rm lim}\le
+ \frac1\sigma-\frac{(u_*-1)x}{u_*-x}\left(\frac1\sigma-v\right)
+ <\frac1\sigma .
+\end{equation}
+\item For one perfect pair the following probabilities are attainable:
+\begin{equation}\label{lower}
+ p_{\LO}(c,1)\ge\max\left\{\frac14,\frac{1+t^2}{(1+2t)^2}\right\}.
+\end{equation}
+In particular $p_{\LO}(c,1)=1-2c+O(c^2)$ as $c\downarrow0$.
+Either axis $cd=0$ admits deterministic local conversion.
+\end{enumerate}
+\end{theorem}
+
+For $c=d=1$ the older separable value $1/3$ and the local
+construction at $1/4$ are in \cite[Theorem~6.1]{cross}. The
+posterior method of \cite[Theorem~1.1]{post} gives a stronger
+local upper bound at that corner than \eqref{gap}.
+Here the gap extends to a full two-parameter region and has a
+different proof. We do not determine the exact local optimum in
+that region. For $cd>0$ Section~\ref{finite}
+excludes approaching probability one at any fixed depth.
+Section~\ref{sec:boundary-gap} excludes it even with unbounded
+depth for $\sigma=1$ and in a neighborhood of each positive point
+of that curve.
+
+Pure-state separations between separable and local conversion
+already occur for three qutrits \cite[Theorem~10]{mes}.
+For the corrected proof covering general LOCC, see
+\cite[Sec.~IV.D, pp.~7--8]{singular}. Our
+fixed-depth proof uses a last effective measurement, a principle
+also used in \cite[proof of Theorem~1]{finite}. The limitations
+of this reasoning for unbounded depth and the role of singular
+outcomes are discussed in \cite[p.~7]{singular}. Product paths
+in local approximation are studied in \cite{cohen,cohen2}. We
+will work with normalized product effects on the measurement
+tree and charge the probability of passing through two separated
+regions. The observable in our problem is the heralded output on
+one specified input. We optimize over all instruments that could
+produce that output.
+
+\input{separable}
+\input{links}
+\input{cut}
+\input{protocol}
+\input{depth}
+\input{boundary}
+\paragraph{Reproduction.}
+The optional standard-library Python script
+\texttt{check\_tuned.py} tests the separable construction
+and the local protocol in Sections~2 and~5 on explicit
+examples by rational arithmetic. The general proofs are analytic.
+
+\input{references}
+\end{document}

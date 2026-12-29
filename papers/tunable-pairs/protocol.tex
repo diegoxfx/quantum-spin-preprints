@@ -1,0 +1,99 @@
+\section{Keeping one Bell pair perfect}\label{protocol}
+Here all displayed local maps and effects are physical, with no
+trace factors removed. To get both Bell pairs with probability
+$1/4$, let each party read its flag with maps
+$[I,\pm I]/\sqrt2$. The eight tuples with negative sign product
+each have probability $1/32$ by the alternating tensor identity.
+One may then decrease the entanglement of either pair locally.
+
+For a different strategy put
+\[
+  \alpha=\frac1{1+2t},\qquad \beta=\frac{t}{1+2t},\qquad
+  \ket{s,j}=(\ket{0,j}+s\ket{1,j})/\sqrt2,\qquad
+  \Pi_{j,s}=\proj{s,j}.
+\]
+The six successive local measurements can be taken in order
+$A,C,D,B,A,C$. Communicate the outcomes.
+\begin{enumerate}
+\item At $A$ and $C$ independently take the positive square
+roots of the four effects
+\[
+ E_{j,s}=\alpha\Pi_{j,s}
+          +\beta(\Pi_{1-j,+}+\Pi_{1-j,-}),\qquad
+ j=0,1,\quad s=\pm1 .
+\]
+Their sum is identity since $\alpha+2\beta=1$.
+The retained space has dimension three for $t>0$.
+
+Reduce each reported result to $(0,+)$. A flip on the data at
+the reporting site is paired with the same flip at its partner
+on the corresponding flag in each matching. A sign on its flag
+one is paired with the same sign at a neighbor on flag one.
+These product operations fix $u_0,u_1$, and conjugate the local
+square roots to the specified form. They can be absorbed into
+the next operations. The partners of $A,C$ lie in $\{B,D\}$,
+so the two reductions are compatible.
+\item Use $[I,\delta X]/\sqrt2$ at $D$ and
+$[I,\zeta X]/\sqrt2$ at $B$ with outcomes $\delta,\zeta=\pm1$.
+\item Put $\epsilon=\delta\zeta$ and $U=\diag(1,-\epsilon)$.
+At each of $A,C$ take the accepting cumulative map
+\[
+  L=\diag(\sqrt\alpha,\sqrt\beta)[I,U]/\sqrt2 .
+\]
+Indeed $L^\dagger L=\alpha\Pi_{0,+}+\beta\Pi_{1,-\epsilon}
+\preceq E_{0,+}$. The residual is the remaining one-dimensional
+effect with weight $\beta$. This split only projects the retained
+space and labels the output. Require both acceptances.
+\end{enumerate}
+
+Before the two diagonal weights the amplitude on $i,j,\ell,m$
+in order $A,B,C,D$ is
+\[
+ \frac{1}{\sqrt{128}}
+ \left(\delta_{ij}\delta_{\ell m}
+     +\epsilon U_{ii}U_{\ell\ell}X_{im}X_{\ell j}\right).
+\]
+For $i\ne\ell$ the terms cancel. The weighted output in pair
+order $AC,BD$ equals
+\[
+ \frac1{\sqrt{128}}(\alpha\ket{00}+\epsilon\beta\ket{11})
+             (\ket{00}+\epsilon\ket{11}).
+\]
+The sign is locally removable. Each of $4^2\cdot2^2=64$
+accepting tuples has physical weight $(\alpha^2+\beta^2)/64$.
+This proves \eqref{lower}. At $t=0$ it is deterministic with
+one perfect pair, and the other axis follows by symmetry.
+
+\subsection{What a support test can miss}
+For $t>0$ all the accepted maps have two invertible blocks.
+In the corrected coordinates their support ratios
+$T_i=K_{i0}^{-1}K_{i1}$ are unitary and
+$T_A T_D^\pt T_C T_B^\pt=-I$. Undoing the local symmetries
+preserves this relation by cancellation of opposite endpoint
+operations. Under the reference input $I/256$, the total
+probability of these tuples is
+\[
+        64\left(\frac{\alpha+\beta}{4}\right)^2
+            \left(\frac12\right)^2=(\alpha+\beta)^2\longrightarrow1 .
+\]
+Thus no upper bound below one can hold for the reference
+probability of this support relation alone. The physical
+resource has another constraint. Even allowing further local
+steps after these tuples, the exact two-Bell yield \emph{from
+them} cannot exceed $2\beta^2$. Across $A:BCD$ twice the smaller
+squared Schmidt coefficient is a nonnegative supermartingale
+under the physical law after acceptance by the eigenvalue proof of Lemma~\ref{link}. At a Bell answer
+it is one. Equalizing the two coefficients by a filter at $A$
+attains that bound. This yield tends to zero.
+
+For $d=1$, the second construction succeeds with probability
+$1-2c+13c^2/4+O(c^3)$, while $1/\sigma=1-2c+4c^2+O(c^3)$.
+For any fixed $0<v<1$, \eqref{gap} applies for all small $c>0$.
+Expanding $x=2c^2v^2/(1+v)+O(c^3)$ shows
+\[
+ \liminf_{c\downarrow0}
+ \frac{p_{\SEP}(c,1)-p_{\LO}^{\rm lim}(c,1)}{c^3}
+ \ \ge\ \frac{2v^2(1-v)}{1+v}.
+\]
+The right side is maximized at $v=(\sqrt5-1)/2$. These two
+estimates leave the precise order of the loss open.

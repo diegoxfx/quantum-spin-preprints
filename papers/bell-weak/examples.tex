@@ -1,0 +1,97 @@
+\section{A boundary to exclude from a search}
+A positive conditional improvement as in Theorem~\ref{th:transfer}
+cannot occur if two of the three scalar sites have already become
+signs. The following calculation with the two fixed supports
+also allows complete separable instruments (SEP).
+
+\begin{prop}\label{prop:two}
+If at least two of $|t_B|,|t_C|,|t_D|$ equal one, then
+\[
+                       4h\le\sqrt{1-d^2}-Tx.
+\]
+In particular $h\le h_0$ even for SEP. For $E_A=\G(t_A)$
+the bound is attained by local sign measurements.
+\end{prop}
+\begin{proof}
+This is a signed version of the determinant tests of
+\cite[Proposition~8.2]{crossing}. Absorb the two fixed signs by
+local flag reversals, transferring their product to the remaining
+scalar $t$. Then $tx=Tx$. Each fixed local map now starts at
+$[I,I]$, with an arbitrary later factor $F$ on its qubit. Charge
+$w(F)=\Tr(F^\dagger F)/2$ at each such site. The initial charge
+is one. In any exact success the final maps have two rows with
+invertible blocks as above, and $w(F)\ge|\det F|$.
+If the leaf weight is $h_\nu$, both products of block determinant
+moduli over all sites equal $2h_\nu$. Indeed $NM^\pt=\zeta I$
+and $|\zeta|^2=2h_\nu$ in the notation of
+Section~\ref{sec:rational}, and the ring equation gives equality
+of the products. In this proof $A_s,B_s,C_s,D_s$ denote the actual
+flag-$s$ map blocks at the indicated sites. Put
+$e_i=|\det K_{i0}\det K_{i1}|^{1/2}$ for the two free sites at a
+positive success.
+
+Up to reflecting the square and flipping all flags, the free
+sites are $A,D$ or $A,C$. A reflection changes at most the sign
+of $d$ in the bound. For $u>0$ use the following nonnegative tests,
+times the two fixed-site charges:
+\[
+ \norm{uA_0D_0^\pt-u^{-1}A_1D_1^\pt}_F^2,\qquad
+ \norm{uA_0C_1^\dagger-u^{-1}A_1C_0^\dagger}_F^2 ,
+\]
+respectively. Each test is linear in the tensor product of the
+effects (using real linearity on Hermitian factors). At the input
+both have cost
+\[
+        2u^2(1+d)+2u^{-2}(1-d)-4tx.
+\]
+At success in the adjacent case $T_A T_D^\pt=-I$ and the
+matrix in the first test is $(u+u^{-1})A_0D_0^\pt$.
+Its determinant modulus is at least $4 e_Ae_D$.
+For the opposite case $T_A T_C=-I$, so the second matrix is
+$A_0(uI+u^{-1}T_A T_A^\dagger)C_1^\dagger$.
+The middle determinant is at least $4|\det T_A|$, giving
+determinant modulus at least $4 e_Ae_C$. Each squared norm
+dominates twice the determinant modulus. Including the two
+charges gives at least $16h_\nu$ in either case. Summing by
+completeness and minimizing in $u$, including endpoint limits,
+proves the result. The final assertion follows by completing
+the signs.
+\end{proof}
+
+\subsection{An explicit family with distinct singular values}
+Here is a rational sequence with no successful ratio proportional
+to a unitary. It illustrates the strict terminal tests before any
+slowing of the tree. Choose rational $0<e\le1/4$. At each site
+use a fair reference sign $u_i$ to reach $\G(eu_i/4)$ and then
+another independent fair sign $v_i$ to reach
+\[
+ \G(eu_i/4+(1-e)v_i)=e\G(u_i/4)+(1-e)\G(v_i).
+\]
+Complete all four first measurements before the second four.
+Every updated effect is positive definite with invertible cross
+block. Keep only $\prod v_i=-1$ and set
+\[
+ D_*=\diag(1+e^2,(1+e^2)^{-1}),\quad
+ (T_A,T_B,T_C,T_D)=(v_A D_*,v_B D_*^{-1},v_C D_*,v_D D_*^{-1}).
+\]
+Use terminal maps $F_i=(1-e)B_i[I,T_i]$ with
+$(B_A,B_B,B_C,B_D)=(I,I,J,J)$. To check strict feasibility,
+first replace $T_i$ by $v_i I$. The effect slack is at least
+$3eI/4$ by the displayed mixture. Returning to $T_i$ changes
+the effect in operator norm by at most
+$(1-e)^2(2\sqrt2 e^2+e^4)<3e/4$ by expanding the Gram matrix.
+The link products satisfy $T_A T_D^\pt=v_Av_D I$ and
+$T_C T_B^\pt=v_Cv_B I$. The two pair matrices in
+Section~\ref{sec:rational}, including the factors $1-e$,
+are both $v_Av_D(1-e)^2 I$. Each retained record has
+unnormalized output weight $(1-e)^8/2$. The total physical
+probability is $(1-e)^8/4$, or $0.249998000006999\ldots$
+when $e=10^{-6}$. The singular values of every $T_i$ are distinct.
+
+\paragraph{Checks.}
+The companion program \texttt{check\_weak.py}, using Python 3.10
+or later with assertions enabled, checks the conditional-time
+recurrences, the exact branch equations and the transfer bounds
+in rational arithmetic. It includes a tree of strict effects
+whose success tends to $1/4$ from below. All the proofs above
+are analytic.

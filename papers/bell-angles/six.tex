@@ -1,0 +1,95 @@
+\section{A six-turn test of the failure term}\label{sec:six}
+A single protocol exhibits a strictly positive correction in
+\eqref{eq:failure} for both divisions into arcs at once, at
+exactly the physical probability $1/4$. It shows which part of
+the derivation has to be retained if one tries to compensate
+for this correction. Use the law of \secn{sec:energy} and write
+\begin{align*}
+ \mathcal A&=\E[{\bf1}_{\marked^c}
+      \ip{A_n}{(H_{B_n}+H_{D_n})A_n}],\\
+ \mathcal T&=\E\sum_{\LL}|\Delta Y|^2_{D^{-1}-I+H_D}
+       +\E\sum_{\RR}|\Delta Y|^2_{B^{-1}-I+H_B},\\
+ \mathcal S_\LL&=p-|Y_0|^2-p^2-\E\sum_{\RR}|\Delta Y|^2_{B^{-1}},
+ \qquad
+ \mathcal S_\RR=p-|Y_0|^2-p^2-\E\sum_{\LL}|\Delta Y|^2_{D^{-1}}.
+\end{align*}
+Here $\mathcal T$ is the nonnegative remainder of the two
+tangent bounds and the $\mathcal S$ terms are the nonnegative
+slacks in the two inequalities leading to \eqref{eq:sum}.
+Keeping all terms gives the identity
+\[
+        2p^2-p+|Y_0|^2=\mathcal A-\mathcal T
+                         -\mathcal S_\LL-\mathcal S_\RR .
+\]
+
+\begin{prop}\label{prop:six}
+For any mean-zero random variable $r$ with finite support in
+$(-1/3,1)$ there is a six-turn LOCC protocol with $p=1/2$,
+$Y_0=0$ and
+\[
+ \mathcal A=\frac{\E[r^2(2-r)]}{8},\quad
+ \mathcal T=\frac{\E[r^2(1-r)]}{8},\quad
+ \mathcal S_\LL=\frac{\E r^2}{8},\qquad \mathcal S_\RR=0
+\]
+simultaneously for $\LL=01,\RR=23$ and $\LL=12,\RR=30$.
+\end{prop}
+\begin{proof}
+Use the original oriented indices. Sites $0,2$ first choose the
+graphs of $s_0 I,s_2 I$ by independent fair signs. Site 1
+takes $P_1=Q_1=I$, $X_1=\diag(c,0)$ with a fresh fair sign $c$.
+Site 3 now reveals $r$ independently and takes
+\[
+ P_3=Q_3=\diag(1+r,1-r),\qquad X_3=s_0s_2\diag(2rc,0).
+\]
+The effect is positive since $1+r>2|r|$, and has mean identity.
+Site 1 completes its graph to $V=\diag(c,d)$ with another
+independent fair sign $d$. Finally site 3 supplies the graph of
+$-s_0s_2 V$ with probability $q=(1-r)/2$ and otherwise uses
+\[
+ P'_3=Q'_3=\frac{\diag(1+3r,1-r)}{1+r},\qquad
+ X'_3=s_0s_2 V P'_3 .
+\]
+This effect is positive and the mean is the preceding effect at
+site 3. The value $q$ is maximal for the requested graph at this
+last step, by testing its positive eigenline on the second data
+coordinate. These positive splits are local instruments by the
+support construction in Proposition~\ref{prop:law}. All the
+diagonal blocks have normalized trace one throughout, so the two
+weighted reference laws in \secn{sec:energy} coincide with the
+original one. The successful graphs give product $-I$ and
+$p=\E q=1/2$.
+
+Set $s=s_0$ for the first division into arcs and $s=s_2$ for the
+second. The common hit label is $U=sV$. Just before the four
+last turns $1,3,1,3$, and at the end, the successive predictions
+are
+\[
+       0,\quad s\diag(c,0)/2,\quad qs\diag(c,0),\quad qU,\quad
+       {\bf1}_{\marked}U .
+\]
+In both divisions $B=I$ throughout. At the first change in $Y$
+also $D=I$. At the other change in $\LL$, the increment is
+$qs\diag(0,d)$ and $D$ multiplies the diagonal coordinates by
+$1+r,1-r$, from one side or the other. Using the increment
+expression for $\mathcal A$ from \secn{sec:energy}, this gives
+\[
+        \mathcal A=-\E[rq^2]/2,\qquad
+        \mathcal T=\E[r^2 q^2/(1-r)]/2.
+\]
+The inverse-weighted sum in $\LL$ is
+$1/8+\E[q^2/(1-r)]/2=1/4$. The unweighted sum in $\LL$
+is $1/8+\E q^2/2$ and the total unweighted sum is $1/2$.
+Substitution yields all four identities.
+\end{proof}
+
+Take $r=1-\epsilon$ with probability $\epsilon$ and
+$r=-\epsilon$ otherwise, $0<\epsilon<1/3$. Then
+$\mathcal T/\mathcal A=2\epsilon/(1+2\epsilon)$.
+No universal inequality of the form
+$\mathcal A\le\mathcal T+\alpha(\mathcal S_\LL+\mathcal S_\RR)$
+can hold with $\alpha<1$, even if the terms are averaged over
+the two divisions. The tangent contribution can account for
+an arbitrarily small fraction of the failure correction.
+The optional \texttt{check\_six.py} enumerates both divisions for
+117 rational laws and recomputes the predictions from their
+terminal records.

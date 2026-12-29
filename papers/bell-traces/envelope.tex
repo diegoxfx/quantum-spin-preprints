@@ -1,0 +1,91 @@
+\section{Three traces at fixed pair product}\label{sec:mat}
+\begin{theorem}\label{th:trace}
+Under the assumptions of \eqref{eq:sharp}, $r\ge1$ and the bound
+holds. At $r=1$ all three matrices are identities. At $r>1$
+equality holds precisely for $A_i=aI+v_i\cdot\sigma$, where
+$\sigma$ denotes the Pauli triple, $a=\sqrt{2r-1}$,
+$|v_i|=\sqrt{2r-2}$ and $\sum_i v_i=0$.
+\end{theorem}
+\begin{proof}
+Write $A_i=a_iI+v_i\cdot\sigma$, with $v_i\in\R^3$,
+$a_i^2=1+|v_i|^2$, $a_i>0$. Define
+\[
+ u_i=v_i/a_i,\quad h_{ij}=1+u_i\cdot u_j,\quad
+ P=\prod_i a_i,\quad C=1+\sum_{i<j}u_i\cdot u_j .
+\]
+The Pauli identities give
+\begin{align}
+ x_{ij}&=\tau(A_iA_j)=a_i a_j h_{ij},\qquad
+ R=r^3=P^2\prod_{i<j}h_{ij},\notag\\
+ T&=\real\tau(A_1A_2A_3)=PC
+       =\sum_{\rm cyc}a_k x_{ij}-2P.\label{eq:fricke}
+\end{align}
+For $a_i=\cosh t_i$, $v_i=(\sinh t_i)n_i$, with $t_i\ge0$ and
+unit $n_i$, each $x_{ij}$ is a convex combination of
+$\cosh(t_i\pm t_j)$ with weights $(1\pm n_i\cdot n_j)/2$.
+Thus $x_{ij}\ge1$, with equality precisely for inverse matrices.
+Equality for all three pairs forces $A_i=I$.
+
+Fix $R>1$. Its level is compact. Indeed the differences
+$t_i-t_j$ stay bounded. If one $t_i$ tends to infinity along a
+sequence, all three do, and along a subsequence the three
+limiting directions must be pairwise antiparallel, impossible.
+The level is regular since scaling all $t_i$ together gives
+positive derivative of $\log R$ at scale one. The triple of
+the theorem attains the proposed value by substitution. This
+value is strictly below one for $r>1$ by differentiation.
+Collinear $v_i$ give $T\ge1$ by simultaneous diagonalization,
+so they cannot minimize.
+
+Use the three open unit balls of the $u_i$ as coordinates. At
+a minimum let $\lambda$ be the multiplier of $\log R$, and put
+$\kappa=\lambda/P$, $c=C-2\kappa$. Differentiating $T-\lambda\log R$
+shows that the real symmetric matrix
+\[
+       D_{ii}=c a_i^2,\qquad D_{ij}=1-\kappa/h_{ij}\quad(i\ne j)
+\]
+annihilates the matrix with rows $u_i^\pt$. If $D=0$ then
+$h_{ij}=\kappa$ and $0=c=3\kappa-2-2\kappa$, contrary to
+$h_{ij}<2$. Noncollinearity now implies that $D$ has rank
+one and the vectors span a plane. Hence $c\ne0$ and
+$D=cww^\pt$ where $w_i=\epsilon_i a_i$ for signs $\epsilon_i$.
+Thus $\sum_i\epsilon_i v_i=0$. Their lengths are positive and
+satisfy strict triangle inequalities.
+
+For $\{i,j,k\}=\{1,2,3\}$, squaring the signed vector sum gives
+\[
+ X_{ij}=\epsilon_i\epsilon_j x_{ij}=w_iw_j h_{ij}
+       =\frac{1+w_k^2-(w_i-w_j)^2}{2}.
+\]
+The three numbers $h_{ij}-c X_{ij}$ all equal $\kappa$.
+Equate those for $(i,k)$ and $(j,k)$, multiply by $w_i w_j w_k$
+and cancel $w_i-w_j$ when nonzero. This gives
+\[
+ 2c w_iw_jw_k(w_i+w_j-w_k)=1+(w_i+w_j)^2-w_k^2 .
+\]
+The factor $w_i+w_j-w_k$ cannot vanish. Dividing gives
+$2c w_1w_2w_3=\sum_i w_i+1/(w_i+w_j-w_k)$.
+If the $w_i$ were all distinct, comparison for different $k$
+would be impossible.
+
+Permuting and reversing all signs if needed, take
+$w_1=w_2=a>0$, $w_3=d$. Put $t=|d|>1$. Then
+\[
+ X_{12}=x=\frac{1+t^2}{2},\qquad
+ X_{13}=X_{23}=y=\frac{1+2ad-d^2}{2}
+          =\operatorname{sgn}(d)\sqrt{R/x}.
+\]
+Using $a=(2y-1+d^2)/(2d)$ we may vary $t$ in an open
+interval holding $R$ and the signs fixed. Indeed the signed
+vectors can be reconstructed with the indicated lengths by
+the strict triangle inequalities. Along this variation
+\begin{align*}
+ T&=\operatorname{sgn}(d)(dx+2ay-2a^2d)
+    =\frac{3t^2-1}{2t}
+      -\operatorname{sgn}(d)\sqrt{2R}\frac{t^2-1}{t\sqrt{1+t^2}},\\
+ T'&=\frac{3t^2+1}{2t^2}
+  \left(1-\operatorname{sgn}(d)\frac{2\sqrt{2R}}{(1+t^2)^{3/2}}\right).
+\end{align*}
+Stationarity forces $d>0$, $x=y=r$ and $a=t=\sqrt{2r-1}$.
+These are exactly the stated equality conditions.
+\end{proof}

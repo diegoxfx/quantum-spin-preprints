@@ -1,0 +1,80 @@
+\section{What a herald costs on the other phase}\label{cost}
+Let $E$ be the effect of a label restricted to $\mathcal L$.
+Set $\pp=\ket{\psi_+}\bra{\psi_+}$ and
+$\pmu=\ket{\psi_-}\bra{\psi_-}$ on that space.
+
+\begin{lemma}\label{phase}
+For any event, with $p,r,q_\pm$ referring to that event,
+\begin{equation}\label{score}
+                   4(q_++q_-)\le p+r .
+\end{equation}
+If the event is exact on $\psi_+$, then
+\begin{equation}\label{exact}
+                    E=p\pp+r\pmu,\qquad r\ge3p .
+\end{equation}
+More precisely, every refined product map $K$ with
+$K\psi_+\ne0$ on that event satisfies
+\[
+ \ip{\Ps}{K\psi_-}=0,\qquad
+ \norm{K\psi_-}^2\ge3\norm{K\psi_+}^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Refine each record into product maps with two output rows per
+site. This includes reading discarded local environments. The
+outputs $a=Ku_0$ and $b=Ku_1$ are product across $AB:CD$
+and $AD:CB$, respectively. The target has four equal Schmidt
+coefficients $1/2$ across each of these cuts. Hence
+$4|\ip{\Ps}{a}|^2\le\norm a^2$ and similarly for $b$.
+Sum and change orthonormal basis to $\psi_\pm$ to get
+\eqref{score}. This is the two-component estimate underlying
+\cite[Theorem~5.1]{cross}.
+
+For exact conversion positivity forces $a+b=c\Ps$ on each
+refinement, including the possibility $c=0$. The latter maps
+contribute only to $\pmu$. For $c\ne0$ write, in corrected
+output coordinates,
+\[
+ a_{ijkl}=M_{ij}N_{kl},\qquad b_{ijkl}=R_{il}S_{kj},\qquad
+ M_{ij}N_{kl}+R_{il}S_{kj}=\eta\,\delta_{ik}\delta_{jl},
+ \quad\eta=c/2 .
+\]
+The four matrices are invertible. For instance across $AB:CD$
+the second term has rank at least three, hence
+$\rank R\,\rank S=4$. Use $AD:CB$ for the other two.
+The two-row calculation in \cite[Section~2.1]{neighbor}
+gives $N=\eta M^{-\pt}$, where $\pt$ denotes transpose.
+For clarity, contract the $i,j$ indices against $x,JM^\pt x$
+with $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+This kills the first term, so $R^\pt x$ is parallel to
+$JM^\pt x$ for every $x$. Contracting $i,l$ against
+$x,M^\pt x$ therefore kills the second term and gives
+$N M^\pt x=\eta x$.
+Consequently $\ip{\Ps}{a}=\Tr(M^\pt N)/2=\eta$
+and $\ip{\Ps}{b}=\eta$. This proves orthogonality.
+The two columns $K\psi_\pm$ are orthogonal even when
+$K\psi_+=0$. The remaining assertions follow from
+\eqref{score} on each refinement.
+\end{proof}
+
+\subsection{An exact measure of distortion}
+In the positive case the calculation is more precise.
+Write $\kappa\ge1$ for the ratio of singular values of $M$.
+Since $\ip{\Ps}{a}=c/2$ and $b=c\Ps-a$, the norms of $a,b$
+coincide. From $N=\eta M^{-\pt}$,
+\[
+ \norm a^2=|\eta|^2(\kappa+\kappa^{-1})^2,\qquad
+ \norm{K\psi_+}^2=2|\eta|^2 .
+\]
+For a full exact event, let $d$ be the total $\psi_-$ probability
+of accepted refinements with zero $\psi_+$ weight. Then
+\begin{equation}\label{distort}
+ r=3p+p\,\E_{+\mid\ans}(\kappa-\kappa^{-1})^2+d .
+\end{equation}
+For $p=0$ the expectation term is taken as zero. The two
+nonnegative excess terms refer to the chosen refinement. Their
+sum can be measured just by counting acceptances on the two
+source settings. In particular $p\le1/3$, and equality forces
+$d=0$ and $\kappa=1$ almost surely on the accepted records
+of positive physical weight.

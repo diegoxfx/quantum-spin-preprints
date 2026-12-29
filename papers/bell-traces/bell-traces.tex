@@ -1,0 +1,116 @@
+\input{header}
+\newcommand{\ta}{\tau}
+\newcommand{\mZ}{\mathcal Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\aP}{p_{\rm ph}}
+\newcommand{\aT}{p_\triangle}
+\newcommand{\bX}{\mathsf B}
+\newcommand{\pv}{\mathcal V}
+\begin{abstract}
+For three positive definite matrices of order two with determinant
+one, we minimize the real part of the trace of their product at
+fixed product of the three pair traces. In the nontrivial equality
+case the three Pauli vectors have equal length and form angles
+of $120^\circ$. This gives the sharp interference constraint for
+an algebraic relaxation of a local quantum conversion. We next
+show that a physical success has a stronger simultaneous diagonal
+form. Using it we bound the probability of converting two coherently
+superposed matchings to a crossing pair of Bell states by local
+operations with classical communication.
+If one laboratory has compressed the two flag images to a common
+qubit while a second can still distinguish them perfectly, the
+total success probability passing through such records is at most
+$0.279966$. All four parties can keep acting, with arbitrary
+classical feedback. The bound survives small errors and approximate
+support conditions in the limit. The proof of the
+first bound of $0.281433$ is analytic. We improve it by tracking
+the imaginary overlap on discarded records and checking rational
+inequalities on compact intervals.
+Sharpness of
+the matrix inequality does not settle the conversion optimum.
+\end{abstract}
+
+\section{The two problems}
+Write $\tau=\Tr/2$ on matrices of order two. Our first result is
+\begin{equation}\label{eq:sharp}
+ \real\tau(A_1 A_2 A_3)\ \ge\ (2-r)\sqrt{2r-1},
+ \qquad r^3=\tau(A_1 A_2)\tau(A_2 A_3)\tau(A_3 A_1),
+\end{equation}
+for positive definite $A_i$ of order two with unit determinant.
+The lower envelope is attained at every $r\ge1$.
+The sum relation for $2\times2$ traces is classical
+\cite[Eq.~(5.1.1)]{goldman}. For density matrices the analogous
+traces are Bargmann invariants. See \cite[discussion following
+Theorem~V.1]{li} for their qubit formula and
+\cite[Theorem~1]{xu} for their unrestricted numerical ranges.
+Here the determinant normalization and fixed product of pair
+traces arise from the product equation at success. The physical target also imposes
+a constraint on the relative bases, which will be crucial.
+
+At four laboratories $A,B,C,D$ in cyclic order let each party have
+a flag and a data qubit. For $\Phi=(\ket{00}+\ket{11})/\sqrt2$
+write
+\[
+ u_0=\ket{0000}\Phi_{AB}\Phi_{CD},\qquad
+ u_1=\ket{1111}\Phi_{AD}\Phi_{CB},\qquad
+ \psi=(u_0+u_1)/\sqrt2,\qquad Y=\Phi_{AC}\Phi_{BD}.
+\]
+We seek heralded conversion $\psi\to Y$ on a single copy by
+local operations and classical communication (LOCC), without
+additional shared entanglement. Measuring each flag in the sign
+basis, keeping odd parity and correcting locally succeeds with probability $1/4$
+\cite[Theorem~6.1]{crossing}. Our bound concerns protocols
+in which a laboratory reduces its quantum memory early. At a
+record of a fine protocol, the cumulative local map has two
+column blocks $K_i=[K_{i0},K_{i1}]$ indexed by the input flag.
+Define the memory condition by
+\begin{equation}\label{eq:stop}
+  \rank K_i\le2,\qquad K_{j0}^\dagger K_{j1}=0
+                   \quad\text{for some }i\ne j .
+\end{equation}
+The second condition says that the two images at $j$ are
+orthogonal. It holds, for example, if $j$ has yet to act.
+The pair of sites can be chosen at the record.
+
+Use constants
+\begin{equation}\label{eq:constants}
+ \begin{gathered}
+ u=11/10,\quad v=\sqrt{83}/10,\quad K=1+u^2,\quad L=1+v^2,\\
+ D_*=2u\sqrt L,\quad G(q)=2u(\sqrt L-\sqrt{L-q}),\\
+ A_*=6\sqrt{KL}-D_*,\qquad
+ a_*=6+4u\sqrt{(4v^2-1)/(2+v^2)},\\
+ \qquad \aT=\frac{A_*}{2(A_*+a_*/\sqrt2)}.
+ \end{gathered}
+\end{equation}
+\begin{theorem}\label{th:root}
+The probability of exact successes passing through
+\eqref{eq:stop} is at most $\aT=0.2814324235\ldots$.
+This includes finite protocols of unbounded turn count and
+successes announced in finite time. The limiting version for
+vanishing errors and approximate stops is given in
+Theorem~\ref{th:limit}.
+\end{theorem}
+The condition is on the history, not just the final maps.
+There is no restriction on which laboratories may operate
+after the stop. The condition need not occur at all. In particular,
+the bound is not an unconditional upper bound for this task.
+
+Section~\ref{sec:mat} proves the sharp matrix inequality.
+Section~\ref{sec:reduce} removes one laboratory from the cycle
+while retaining the cost of all its subsequent filters.
+Sections~\ref{sec:insert}--\ref{sec:terminal} construct an adapted
+quantity on the resulting triangle and prove the scalar bounds
+it needs. Section~\ref{sec:close} treats singularities.
+Theorem~\ref{th:phase} gives the stronger constant and two signed
+bounds. Section~\ref{sec:limit} treats errors and limiting visits.
+
+\input{envelope}
+\input{triangle}
+\input{relaxation}
+\input{insertions}
+\input{terminal}
+\input{closure}
+\input{phase}
+\input{stable}
+\input{limit}
+\input{references}

@@ -1,0 +1,87 @@
+\section{Which records are forced?}\label{sec:class}
+If either flag block at any site lacks column rank two, there is
+no feasible quadruple. Otherwise either projection from $\ker K_i$
+onto a single flag block is injective. We can therefore write
+\[
+      \ker K_i=\{(-F_i v,v):v\in S_i\},\qquad
+                \dim S_i=4-\rank K_i ,
+\]
+with $F_i$ injective on $S_i\subseteq\C^2$.
+The local constraint is just $T_i|_{S_i}=F_i$.
+Call a site fixed if its rank is two. A rank-three site prescribes
+one column in a suitable basis. A rank-four site imposes no
+restriction.
+
+\begin{prop}\label{prop:class}
+Assume existence of a feasible quadruple. It is unique if and
+only if one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item At least three sites are fixed.
+\item Two opposite sites are fixed and the others prescribe
+two independent input directions after transport by the ring.
+Explicitly, for fixed $B,D$ the condition is
+\[
+            S_A+T_D^\pt F_C S_C=\C^2 .
+\]
+Here $F_C S_C$ denotes the image of $S_C$ under $F_C$.
+\end{enumerate}
+In every other feasible case there are infinitely many solutions.
+\end{prop}
+\begin{proof}
+With three fixed sites the ring specifies the last matrix, so it
+suffices to check its local constraint. With two opposite fixed
+sites, use the labeling $B,D$ (the other pair follows by taking
+the transpose of the ring and rotating the factors). The ring gives
+\[
+   T_C=-T_D^{-\pt}T_A^{-1}T_B^{-\pt},\qquad
+   T_A T_D^\pt F_C v=-T_B^{-\pt}v\quad(v\in S_C).
+\]
+Together with $T_A|_{S_A}=F_A$ this prescribes one linear map on the
+sum of the two subspaces if the prescriptions agree.
+An invertible extension exists exactly when that map is injective.
+The extension is unique precisely when the sum has dimension two.
+This also provides the feasibility test in case (ii).
+
+All remaining cases have two adjacent nonfixed sites. Start from
+one solution and take their factors in cyclic order in the ring.
+Insert $Z^{-1}Z$ between them, with $Z=I+\epsilon M$.
+If these two factors are $T_i,T_j^\pt$, take a nonzero $M$ with
+$M S_i=M^\pt S_j=0$. Then $T_i Z^{-1}$ and $T_j Z^\pt$ obey
+their local constraints. If they are $T_i^\pt,T_j$, take a nonzero
+$M$ with $M^\pt T_i S_i=M T_j S_j=0$. Now $Z^{-\pt}T_i$
+and $Z T_j$ obey the constraints. Such an $M$ exists in each
+case as the two subspaces to annihilate have dimension at most
+one, so one can take an outer product. Small values of $\epsilon$
+give distinct solutions.
+\end{proof}
+
+\begin{cor}\label{cor:stop}
+For any fixed finite prefix with a cut on which almost every
+record has zero or one solution, the full optimal probability is
+the reference expectation of $\Om$, with zeros for infeasibility.
+This holds for exact answers and limiting fidelity one. It also
+holds if at the cut only a designated subset of the zero- or
+one-solution records is allowed to continue, setting $\Om=0$
+elsewhere.
+\end{cor}
+\begin{proof}
+The constructions in the forced cases can be chosen measurably
+by splitting into ranks and using the first available nonzero
+minor for each linear solve. The inverses on supports and positive
+square roots are measurable as well. For limiting fidelity, the
+integrated error weight tends to zero. Extract a subsequence
+attaining the upper limit of the total success, and a further
+subsequence on which the conditional error weights tend to zero
+almost everywhere. At each such record, if the limiting upper
+success weight is positive apply Theorem~\ref{th:forced} on a
+subsequence realizing that upper limit. All weights are bounded
+by $\norm{K\psi}^2$, which is integrable. The reverse Fatou
+inequality finishes the proof.
+\end{proof}
+
+Thus an exact local search can terminate a branch at its first
+forced record and use \eqref{eq:pay} as the return. The conditional
+optimum at a forced record applies regardless of the number of
+visits made before it. In Corollary~\ref{cor:stop} the prefix is
+fixed. Independence of two transported directions need not
+persist in a limit of different prefixes.

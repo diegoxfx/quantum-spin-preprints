@@ -1,0 +1,97 @@
+\section{Two subspaces on three parties}\label{sec:frames}
+Fix three local memories $A,B,C$ of dimension four, padding
+unused directions when needed. In a fine protocol all larger
+local memories can be replaced by images of dimension at most
+four. Choose normalized rank-two bipartite vectors $M_{AB}$ and
+$S_{CB}$ and two isometries $U_{C0},U_{A1}$ from a qubit
+into the indicated memories. Put
+\[
+ J_0 x=M_{AB}\otimes U_{C0}x,\quad
+ J_1 y=U_{A1}y\otimes S_{CB},\quad
+ J=[J_0,J_1],\quad Z=J_0^\dagger J_1 .
+\]
+Tensor factors are put in party order. Call these data a frame.
+We distinguish the two summands even when the images of the
+flags at some sites coincide.
+
+\begin{lemma}\label{lem:direct}
+$J$ is injective and $\norm{Z}_{\op}<1$. In $\cR=\operatorname{im}J$,
+the only nonzero vectors of Schmidt rank one across $C:AB$
+belong to $\cR_0=\operatorname{im}J_0$, and those across $A:BC$
+belong to $\cR_1=\operatorname{im}J_1$. Each of these sets, with
+zero added, equals the indicated subspace.
+\end{lemma}
+\begin{proof}
+If $y\ne0$, contract $J_0 x+J_1 y$ at $C$ with a functional
+restricted to the two-dimensional $C$ support of $S$, extended
+by zero on its orthogonal complement. The result is a multiple
+of the rank-two matrix $M$ plus a product matrix with nonzero
+first factor $U_{A1}y$. It can vanish only if the multiple is
+zero and the contraction of $S$ vanishes, forcing the functional
+to be zero. Thus the $C$ rank is at least two. Interchanging
+the roles gives the other statement. This also proves injectivity
+and hence the strict norm bound by positivity of $J^\dagger J$.
+\end{proof}
+
+For $R=\left(\begin{smallmatrix}P&X\\X^\dagger&Q\end{smallmatrix}\right)
+\succeq0$ define an unnormalized four-party state with coefficient
+matrix $J\sqrt R$ across $ABC:D$, equivalently
+\begin{equation}\label{eq:pur}
+  \eta_R=\sum_{l=1}^4 J\sqrt R\ket l\otimes\ket l_D,\qquad
+  n(R)=\norm{\eta_R}^2=\Tr R+2\real\Tr(Z^\dagger X).
+\end{equation}
+Every purification of $JRJ^\dagger$ is equivalent to this one
+by a local isometry at $D$ on its support. The squared norm is
+positive when $R\ne0$. Write $X(R)=X$. In particular the
+normalization of a branch is given by $n(R)$, whereas the
+incoherent weight of the two terms is $\Tr R$.
+
+\begin{lemma}\label{lem:represent}
+Let $D$ be any site, labeled using the symmetries of
+\eqref{eq:task}. Every fine record at which all four matching
+edges have rank two has form \eqref{eq:pur} in some frame up to
+an isometry at $D$. The local cross block at $D$ vanishes if
+and only if $X(R)=0$. A subsequent instrument of $D$ is a
+positive splitting $R=\sum_j R_j$ in the same frame, and
+every such splitting is implementable.
+\end{lemma}
+\begin{proof}
+Normalize the $AB$ and $CB$ pair vectors to get $M,S$ and
+take isometric bases of the $C$ and $A$ supports of the $CD$
+and $AD$ links. The coefficient matrix of the full vector then
+has form $J L$ for a matrix $L$ of four rows. Its two row blocks
+are invertible left multiples of $K_{D0}^\pt,K_{D1}^\pt$,
+respectively. With $R=LL^\dagger$ this proves the first two
+claims, since $X(R)$ is a product of the first row block with
+the adjoint of the second.
+
+The sum relation follows by completeness at $D$. Conversely take
+the transposes of the Kraus operators to be $R^{-1/2}\sqrt{R_j}$,
+using the inverse on the support. Then
+$\sqrt R R^{-1/2}\sqrt{R_j}=\sqrt{R_j}$ and the sum of the
+effects is the transposed support projection, completed on the
+kernel. Thus the operation outputs exactly the purifications
+in \eqref{eq:pur}, with the correct probabilities on normalizing
+the input.
+\end{proof}
+
+\paragraph{Rank at a decision.}
+In a fine record keep local environments, so only a product of
+local channels remains after the decision. Dilating them at a
+positive exact success gives the pure vector $Y$ tensored with
+a residual pure state. Across $AB:CD$ the input to these
+isometries has Schmidt rank at most $1+4=5$ from the two
+matchings. The target already has rank four. Thus the residual
+state is a product across this cut. The same argument applies
+across $AD:CB$, so it is fully product. Indeed if it is a
+product on $AB$ and $CD$, its rank across the second cut is
+the product of the two individual ranks. The rank-four
+requirement on each cut also forces both edges of the matching
+crossing that cut to have rank two, here and at every preceding
+record. Consequently Lemma~\ref{lem:represent} applies. At a
+positive decision each laboratory has rank two on the state.
+With that laboratory labeled $D$, injectivity of $J$ gives
+$\rank L=2$. Since each row block has rank two, their row
+spaces are equal and $X(R)$ is invertible. Thus every local
+cross block is nonzero at the decision, without counting an
+extra turn to read out environments.

@@ -1,0 +1,89 @@
+\section{Delaying every reduction of support}\label{sec:delay}
+A natural stopping rule is to look for the first time a
+laboratory has local rank two while another still has zero cross
+block. The event need never occur, even on a protocol attaining
+$1/4$.
+
+\begin{prop}\label{prop:weakflag}
+Every laboratory can acquire a nonzero cross block before any
+rank is lost, with exact success probability $1/4$ and with no
+subsequent zero cross block on any successful path.
+\end{prop}
+\begin{proof}
+Write
+\[
+ \G(t)=\begin{pmatrix}I&tI\\tI&I\end{pmatrix},\qquad -1\le t\le1.
+\]
+Fix $0<\eta<1$. First let all four sites split into the two effects
+$\G(u\eta)$ for fair signs $u$, in succession. Both eigenvalues
+$1\pm\eta$ are positive. Only after all four have acted, at each
+site split to $\G(v)$ for a sign $v$ with reference probabilities
+$(1+uv\eta)/2$. This is exactly the required mean. The four final
+signs are independent and fair under the reference law. Selecting
+odd parity implements the same successful maps as the original
+sign protocol, up to output isometries. Their cross blocks have
+never become zero since their first updates.
+\end{proof}
+
+The next construction applies to any finite exact protocol. Fix
+any finite list of nonzero real polynomials on the product of the
+four affine spaces of trace-four Hermitian effects. A polynomial
+is called nonzero here only if its restriction to this affine
+space is not identically zero. Examples include individual
+$|\det X_i|^2$ and the discriminants testing simple local spectra.
+
+\begin{theorem}\label{th:delay}
+For every $0<\epsilon<1$ a finite protocol of success probability
+$p$ has a replacement of probability $(1-\epsilon)^4 p$.
+The replacement has four initial binary local measurements,
+then the original reference tree with full-rank local effects,
+and finally a simultaneous choice of four local yes/no filters.
+Only four yes outcomes count. The filters are chosen before
+learning any of these four outcomes. After the initial four steps
+and before the final tests, all polynomials on the list may be
+kept nonzero at every node.
+\end{theorem}
+\begin{proof}
+Choose traceless Hermitian $H_i$ with $\norm{H_i}_{\op}<1/2$.
+Each laboratory first draws a fair sign $u_i$ under the reference
+law by splitting to $I+\epsilon u_iH_i$.
+Write $B_i=I+u_iH_i$. In each of the sixteen copies of the old
+reference tree replace every effect, including the one at the root,
+by
+\begin{equation}\label{eq:mix}
+               \wt E_i=(1-\epsilon) E_i+\epsilon B_i .
+\end{equation}
+The new means and the four initial effects agree. Every $\wt E_i$
+dominates $\epsilon I/2$. For each fixed old node and sign string,
+the map from $(H_i)_i$ to the new effects is affine and has open
+image. None of the listed polynomials vanishes identically under
+this substitution. A finite union of proper polynomial zero sets
+has empty interior. We may therefore take a simultaneous choice
+avoiding them all, even with arbitrarily small rational real and
+imaginary parts for $H_i$.
+
+At an old positive success let $K_i$ be the normalized corrected
+maps. The yes operator at site $i$ is
+$\sqrt{1-\epsilon}\,K_i\wt E_i^{-1/2}$. It is a contraction
+by \eqref{eq:mix}, with strictly positive slack in the input
+effect inequality. Its composition with the current local filter
+is $\sqrt{1-\epsilon}\,K_i$. Thus the target is exact and the
+probability is multiplied by $(1-\epsilon)^4$, independently of
+the depth. Reject all other old leaves.
+\end{proof}
+
+In particular the supremum is unchanged upon avoiding these
+sets. Include all $|\det X_i|^2$ in the list. Even if the final
+four tests are executed serially, the support stop of
+Proposition~\ref{prop:weakflag} never occurs on a successful record.
+In fact every successful two-row map $K_i=[K_{i0},K_{i1}]$ has
+both blocks invertible. Across $AB:CD$ one matching contributes
+rank at most one, so the two links of the other must both have
+rank two to reach rank four. The cut $AD:CB$ does the same for
+the first matching. Thus $K_{i0}^\dagger K_{i1}$ is invertible
+even after the local yes result.
+
+This concerns exact exceptional sets. The construction does not
+keep a uniform distance from them as $\epsilon$ tends to zero.
+Nor does it imply any lossless conversion of an arbitrary
+protocol into one with finitely many weak steps.

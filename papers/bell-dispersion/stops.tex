@@ -1,0 +1,124 @@
+\section{Prediction during the protocol}\label{stops}
+We give three extensions. In the first, the parameters may
+be chosen after observing a transcript. In the second, a
+separable instrument on all four laboratories may finish a
+restricted branch. The third concerns limits of local protocols.
+
+\subsection{A stopping line}
+An eligible stopping line is a set of nodes meeting each counted
+path exactly once, recognized from the record so far. At each
+node on the line require at least one of
+\begin{equation}\label{crosszero}
+  (D_0^\dagger D_1)^\pt(C_0^\dagger C_1)=0,\qquad
+  (A_1^\dagger A_0)(B_1^\dagger B_0)^\pt=0 .
+\end{equation}
+These are the vanishing conditions for the respective linear
+terms of \eqref{forms}, obtained by expanding the trace.
+In particular one laboratory with $I_0^\dagger I_1=0$ suffices.
+The condition is evaluated on accumulated maps, with local
+memory retained.
+
+\begin{theorem}\label{predict}
+One may choose $S,T,\delta$ measurably from the record at an
+eligible line and use those choices in \eqref{mainbound} and
+\eqref{optimal} on the corresponding continuations. Before the
+line one may even use complete separable splits across all
+four sites. The two pairs $CD,AB$ are specified in advance.
+\end{theorem}
+\begin{proof}
+For the prefix use $a_Ld_R+a_Rd_L$. It is nonnegative, has root
+value two, and is independent of all three choices. For example,
+on a simultaneous separable split,
+\[
+     \sum_j a_{L,j}(P_{R,j}\otimes Q_{R,j})
+                     =a_L(P_R\otimes Q_R),
+\]
+by multilinearity and completeness, using fixed identity
+coordinates throughout this calculation. The fourth root of
+the determinant proves superadditivity of $a_Ld_R$.
+The other term is symmetric.
+At a node where \eqref{crosszero} holds, at least one reduced
+linear coefficient vanishes. This holds for every choice of
+$S,T,\delta$, since the transformations are invertible and the
+reduction of a polynomial with no linear term has none.
+Moreover $b_i\le a_i$ by taking $Z=0$ in \eqref{hat} at zero.
+Thus the prefix value pays \eqref{score} at the switch.
+Use Proposition~\ref{super} thereafter, truncating the entire
+tree before passing to unbounded depth.
+\end{proof}
+
+For example, suppose $Y$ is proportional to a unitary on all
+selected answers. Let $\mathcal F$ denote the record at the line,
+and take conditional means under the selected physical law.
+Choosing $\delta$ along the conditional mean of the determinant
+phase gives
+\begin{equation}\label{predictphase}
+     p\left(5+3\,\E_{\rm succ}
+             \left|\E_{\rm succ}\left[
+               \frac{\det U}{|\det U|}\,\middle|\,\mathcal F\right]\right|
+       \right)\le 2 .
+\end{equation}
+A zero conditional mean permits any phase. Thus phase variation
+between different branches of the line need not cost anything
+in the estimate. What matters is the uncertainty remaining
+inside each branch. One cannot apply this statement by
+identifying the last node with a zero block retrospectively.
+
+\subsection{An unrestricted separable final step after the supports are fixed}
+Suppose at some node the $C,D$ maps have two rows and
+invertible blocks, with $Y=SUT=tY_0$ as in \eqref{shifts},
+$Y_0\in\cH_\delta$ of unit norm, for the already selected
+parameters. Isometries on the local ranges are immaterial.
+At this node and after any subsequent product filters on the
+four sites, the left form is a translated homogeneous quadratic
+with shift $W_*=t^{-1}Y_0$, even if a descendant loses rank.
+This follows by left multiplying the identity
+$C_1U^{-1}D_1^\pt=C_0D_0^\pt$.
+By Lemma~\ref{reduce}, \eqref{score} now equals
+\[
+                         d_L \widehat F_R(W_*).
+\]
+For any complete simultaneous separable split,
+\[
+ \sum_j d_{L,j} F_{R,j}(W_*+Z)\le d_L F_R(W_*+Z),\qquad
+ \sum_j d_{L,j}d_{R,j}\le d_Ld_R .
+\]
+For the first inequality apply the determinant argument from
+the preceding proof with $F_R(W_*+Z)$ in place of $a_R$.
+For the second apply the sixteenth root of the determinant to
+the sum of $P_{L,j}\otimes Q_{L,j}\otimes P_{R,j}\otimes Q_{R,j}$.
+Multiply the second inequality by $w(Z)$ and take the infimum
+using the same $Z$ for all children. Thus the value remains
+superadditive even allowing a final four-site SEP continuation
+from this node. There is a symmetric statement when the right
+pair is fixed with a real shift.
+
+\subsection{Limits of protocols}\label{limits}
+Here $S,T,\delta$ are fixed before the protocol. The main
+bound also holds in the following sense for vanishing conditional
+output error. Take a sequence with probabilities converging to
+$p>0$ and mean fidelity of its accepted states tending to one.
+Retain the two-row local maps at termination, including all
+fine outcomes and the answer bit. Keep only the four maps and
+the bit per fine outcome, omitting all other transcript labels.
+Under the trace-four reference normalization these data range
+over a compact space. Pass to
+any weakly convergent subsequence of terminal laws.
+The accepted weight orthogonal to the pure target is continuous,
+nonnegative and has integral tending to zero. Thus in the limit
+almost every positive accepted output is exact. Its integral
+weight is $p$. The success law in \eqref{mainbound} is this
+limiting physical law, and one may also select any measurable
+subset of its positive answers using its own probability.
+
+To see this, keep $\cP$ on accepted records with all blocks
+invertible and put it equal to zero elsewhere. This nonnegative
+function is lower semicontinuous. On the open region where it
+is retained, the infima in \eqref{hat} have positive definite
+quadratic terms in $Z$ and are continuous in the data. Each
+original integral is at most two by the superadditive estimate,
+which uses no exactness before the terminal calculation.
+Lower semicontinuity bounds the limiting integral by two.
+Apply \eqref{exactprice} and \eqref{fraction} in that limit.
+This proof requires no continuity of $U$ at zero-weight answers
+and no convergence of the measurement trees.

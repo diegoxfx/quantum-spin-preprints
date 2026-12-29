@@ -1,0 +1,171 @@
+\section{An exact loss for an early message}\label{sec:timing}
+The optimization over the fourth laboratory can matter even in
+a short menu. We isolate its effect with a restricted communication
+experiment. The question of what can be done with information
+revealed after a measurement is also studied in state
+discrimination \cite{bww}. Our objective is a heralded
+conversion. We allow the sender to retain all its quantum memory
+and to filter at the end. The restriction concerns the time of
+the message that controls another laboratory.
+
+\subsection{The instruments and the three schedules}
+Fix $n$ qubit unitaries $V_j$, all equally likely. The following
+are actual instruments on the source \eqref{eq:task}.
+\begin{enumerate}
+\item $A$ applies $[I,aI]/\sqrt2$, $a=\pm1$, and announces $a$.
+\item $B$ applies $[I,bV_j^\pt]/\sqrt{2n}$ and announces $(j,b)$,
+with $b=\pm1$. The same instrument is used on every incoming
+record. The fresh draw of $j$ is independent of the earlier
+transcript and unknown to $D$ until this announcement.
+\item On the basis of the announcements allowed so far, $C$
+chooses $c\in\{-1,1\}$. Its only rank-two outcome has map
+$[I,cI]/\sqrt2$. It resolves the complementary subspace into
+rank-one outcomes, for which a Bell pair at $C$ is impossible.
+\end{enumerate}
+After these choices allow the full optimal ending of
+Proposition~\ref{prop:last}. In the \emph{silent} schedule $D$
+cannot affect the choice. In the \emph{early} schedule it can
+send any classical information before $B$ announces the question.
+In the \emph{late} schedule it may do so after that announcement
+and before $C$ chooses. No other actions at $A,B,C$ are allowed
+prior to the ending. In particular a different instrument at
+$C$ would be a different game.
+
+For a unitary $V$ put
+\[
+ P(V)=\frac12\begin{pmatrix}I&V\\ V^\dagger&I\end{pmatrix},
+ \qquad d(R,P)=\max\{d\ge0:R\succeq dP\}.
+\]
+The two projections $P(V),P(-V)$ are complementary, each of
+rank two. Write $X,Y_0,Z_0$ for the Pauli matrices in their
+usual order and define
+\begin{equation}\label{eq:q}
+ q_0=I,\quad q_1=\mi X,\quad q_2=\mi Y_0,\quad q_3=\mi Z_0 .
+\end{equation}
+
+\begin{theorem}\label{th:timing}
+For every list the silent and late optima are $1/8$ and $1/4$,
+respectively. If the questions are any $n$ distinct members
+of \eqref{eq:q}, the early optimum is
+\[
+                    \frac{1}{4(1+\sqrt{1-1/n})}.
+\]
+For the eight questions $q_j,\mi q_j$ with $0\le j\le3$, the
+early optimum is exactly $1/8$. This realizes the largest
+possible ratio of late to early optima in these menus.
+\end{theorem}
+\begin{proof}
+We begin with $R_0=I_4/4$. Conditional on the specified Kraus
+maps at $A,B,C$, take
+\[
+ M=I/\sqrt2,\qquad S=cbV_j/\sqrt2,\qquad U_{A1}=aI,\qquad U_{C0}=I .
+\]
+The common squared coefficient removed from the three instruments
+is $1/(8n)$. In \eqref{eq:last} we have $LL^\dagger=P(-abcV_j)$
+and $4\sd(T)^2=1$. Thus before the common coefficient the ending
+pays $d(R,P(-abcV_j))$.
+
+For the silent case $d(R_0,P)=1/4$ always. Any local processing
+not communicated before the choice can be included in the ending.
+For a late message the sum of the $d$'s for each question is at
+most $1/2$ by trace, attained by splitting $R_0$ into
+$P(\pm V_j)/4$ and telling $C$ the required sign. Early splitting
+cannot improve this trace bound. For an early message, for each
+fixed $a$ all splittings by $D$ before $B$ can be collected
+as $R_0=\sum_x R_x$. Conversely any such splitting can be used.
+For each $x$ the best sign in $P(\pm V_j)$ is independent of
+$a,b$ since $C$ can absorb both signs. The optimized expression
+is therefore the same for both $a$ and averaging gives
+\begin{equation}\label{eq:tim}
+ p_{\rm early}=\frac12\sup_{\sum_x R_x=I_4/4}
+       \sum_x\frac1n\sum_j\max_{\sigma=\pm1} d(R_x,P(\sigma V_j)).
+\end{equation}
+The splitting is positive and can be finite by grouping terms
+with identical answer tables. The inequality
+$d(R+R',P)\ge d(R,P)+d(R',P)$ justifies the grouping.
+The summands in \eqref{eq:tim} are unnormalized. No uniform
+distribution of the answers conditional on the message has been
+assumed.
+
+\paragraph{One quaternionic basis.}
+For a fixed table write $P_j=P(\sigma_j V_j)$ and
+$G_j=2P_j-I_4$. Distinct $G_j$ anticommute and $G_j^2=I_4$.
+For $n>1$, put $r=1/\sqrt n$, $G=r\sum_j G_j$,
+$F=\sum_j P_j/n=(I_4+rG)/2$.
+ Then $G^2=I_4$ and
+$P_jGP_j=rP_j$. The eigenvalues of $F$ are
+$\lambda_\pm=(1\pm r)/2$, each twice. Therefore
+\[
+ P_j F^{-1/2} P_j=kP_j,\qquad
+ k=\sqrt{\lambda_+}+\sqrt{\lambda_-}.
+\]
+Indeed the compressions of the spectral projections of $G$
+are $\lambda_\pm P_j$. Sum the tests $F^{-1/2}P_jF^{-1/2}/n$,
+which add to the identity. Against $R\succeq d_j P_j$ they give
+\[
+                  \Tr R\ge 2k^2\sum_j d_j/n .
+\]
+Equality holds for $R=\sqrt F/(2k)$ of trace one since
+$d(R,P_j)=1/\norm{P_jR^{-1}P_j}_{\op}=1/(2k^2)$.
+Averaging this choice over the table and its negative gives
+$I_4/4$. This proves the formula. For $n=1$ the two schedules
+with communication are equivalent.
+
+\paragraph{Adding the second phase.}
+Use the order $q_0,\ldots,q_3,\mi q_0,\ldots,\mi q_3$.
+For every pair of answer tables $s,t\in\{\pm1\}^4$ we will
+exhibit a positive resolution of the identity with eight
+summands, each of trace $1/2$, supported respectively on
+$P(s_jq_j)$ and $P(\mi t_jq_j)$. Testing $R$ against the
+resolution gives $\Tr R\ge\sum_j d_j/2$ with the sum over
+all eight questions. In \eqref{eq:tim} this gives $p_{\rm early}
+\le1/8$ and the silent solution attains it.
+
+We first find two real matrices $H,K$ of order four with
+zero diagonal and column norms at most one, satisfying
+\[
+ Hs=t,\qquad Kt=-s,\qquad H+K=(H+K)^\pt .
+\]
+By conjugating with $\diag(s)$ it suffices to solve for
+$s=\mathbf1$, $t=u$ with $u_j$ the original $s_jt_j$.
+If no sign is a singleton, set $K=-H$ and put
+$H_{ij}=u_j/(m_j-1)$ for $i\ne j$ of the same sign,
+where $m_j$ is its multiplicity. Put the other entries
+equal to zero. Otherwise let the majority sign be $b$,
+with exceptional index $l$. For off-diagonal positions
+incident to $l$ take $H_{ij}=K_{ij}=-b/3$. For the other
+off-diagonal positions take $H_{ij}=2b/3$, $K_{ij}=-2b/3$.
+Direct row sums against $\mathbf1,u$ give the identities.
+The largest squared column norm in the latter construction
+is $1/9+2(4/9)=1$.
+
+Set $q(z)=\sum_j z_j q_j$ and write $h_j,k_j$ for columns.
+Use the matrices
+\[
+ W_j=I-\mi q(h_j)q_j^\dagger,\qquad
+ W'_j=I-\mi q(k_j)q_j^\dagger .
+\]
+Both are positive of trace two. Indeed for a real vector $z$
+orthogonal to $e_j$, the matrix $q(z)q_j^\dagger$ is traceless
+anti-Hermitian with both singular values $\norm z$. Use
+\[
+ \frac18\binom I{V^\dagger}W\begin{pmatrix}I&V\end{pmatrix}
+ \quad\text{for}\quad
+ (V,W)=(s_jq_j,W_j),\ (\mi t_jq_j,W'_j).
+\]
+Each has the required support and trace. The off-diagonal
+sum is $[q(s+Kt)+\mi q(t-Hs)]/8=0$.
+The two diagonal corrections vanish by symmetry of $H+K$
+and the identities $q_i q_j^\dagger+q_j q_i^\dagger=0$ and
+$q_i^\dagger q_j+q_j^\dagger q_i=0$ for $i\ne j$.
+This gives the resolution. The script \texttt{check\_timing.py}
+also verifies all 256 sign tables exactly.
+\end{proof}
+
+The same factor two holds for any mixture of these eight-question
+lists after fixed left and right unitary multiplications within
+each list. Indeed those multiplications just conjugate all eight
+projections by a single block unitary. The bound in the proof
+is pointwise in $R$, so one can average it over the lists.
+The argument makes no assertion that the early restriction
+can be imposed on an unrestricted protocol.

@@ -1,0 +1,119 @@
+\section{Local optimality at high response}\label{rates}
+The same sign measurement admits an additional useful outcome
+if one accepts a reduced score. In the table below, the response
+probability $r$ on the opposite phase is a second observable,
+independent of how often the target is correctly produced there.
+
+\begin{prop}\label{poly}
+At a prescribed pair $(p,r)\in[0,1]^2$, the maximum $q_+$
+over SEP is $\min\{p,(p+r)/4\}$. LOCC attains it whenever
+\[
+                     p\le 1/4 \quad\text{or}\quad r\le p+1/2 .
+\]
+In these local regions one may assign arbitrary prescribed
+probability pairs to the reported discard labels, subject to
+their two sums. The same holds if the reported probabilities
+are prescribed for a lower score $q_+\ge0$.
+\end{prop}
+
+\begin{proof}
+For $r\ge3p$ use Theorem~\ref{table}. If $r\le3p$,
+use the construction in the proof of Theorem~\ref{tail}
+with $a=r/3$. It permits any assignment of the two discard
+probability tables and is local if $r\le3/4$.
+
+For the remaining local assertion in $r\le3p$, consider the
+polygon in the unit square below both lines $r=3p$ and
+$r=p+1/2$. Its vertices are
+\[
+          (0,0),\quad (1/4,3/4),\quad (1/2,1),\quad
+                    (1,1),\quad(1,0).
+\]
+All but $(1/2,1)$ and $(1,1)$ are already covered.
+
+Have all sites read the flags in the sign basis. In odd parity
+accept the exact two pairs on the intended input, with the
+usual corrections. In even parity, $A,C$ measure their data
+qubits in the computational basis. If their bits are different,
+$B,D$ hold a Bell pair on $\psi_+$, while $A,C$ can supply a
+product state of squared overlap $1/2$ with their target.
+Accept this result too. With equal bits, either discard or
+supply a product state of overlap $1/4$ with the joint target.
+The table gives the contributions, with joint scores before
+division by response probability. The last row gives the
+scores if that row is accepted.
+\[
+\begin{array}{lcccc}
+\toprule
+\text{record class} & P_+ & P_- & q_+ & q_-\\ \midrule
+\text{odd}                     &1/4 &3/4 &1/4 &0\\
+\text{even, different bits}    &1/4 &1/4 &1/8 &0\\
+\text{even, equal bits}        &1/2 &0   &1/8 &0\\ \bottomrule
+\end{array}
+\]
+Indeed on even parity the two data amplitudes at
+$A=i,C=k$, in order $B,D$, are proportional to
+$\ket{i k}$ and $\ket{k i}$. They add for $\psi_+$ and
+subtract for $\psi_-$. Thus equal bits are impossible on
+$\psi_-$, and for different bits the two phases give
+orthogonal Bell states. Explicitly each sign tuple has
+post-measurement data tensor
+$(\delta_{ij}\delta_{kl}\pm \delta_{il}\delta_{kj})/\sqrt{128}$
+on even parity, with $i,j,k,l$ in site order. Summing over
+eight tuples gives the last two rows.
+
+Discarding or accepting the last row gives the two missing
+vertices with $q_+=(p+r)/4$. At each vertex one may separate
+the two discard laws into distinct labels, since only one
+or neither phase is discarded at the two new vertices and the
+earlier constructions allow the separation. Randomize among
+vertices, then relabel the two discard classes with the requested
+classical distributions. Finally, to reduce the score, replace
+the accepted output on a suitable random fraction of answers
+by a fixed product orthogonal to the target. This changes no
+record probability.
+\end{proof}
+
+\begin{cor}\label{visible}
+For the input
+\[
+   \rho_\zeta=\tfrac{1+\zeta}{2}\pp+
+              \tfrac{1-\zeta}{2}\pmu,\qquad 0\le\zeta\le1 ,
+\]
+denote response by $P$ and joint score by $Q$.
+At each fixed $P$, LOCC attains the SEP upper bound
+\begin{equation}\label{vis}
+                   Q\le
+ \min\left\{P\frac{1+\zeta}{4-2\zeta},\frac{P+\zeta}{4}\right\}
+\end{equation}
+throughout
+\[
+         0\le P\le(2-\zeta)/4
+     \qquad\text{and}\qquad
+         (3-\zeta)/4\le P\le1 .
+\]
+In particular for $\zeta=1$ the optimal squared fidelity at
+response $1/2$ is $3/4$. For $\zeta=0$ all $P$ give the same
+optimal squared fidelity $1/4$ when $P>0$.
+\end{cor}
+\begin{proof}
+The upper bound is \cite[Theorem~6.1]{cross}. For a direct
+proof put $a=(1+\zeta)/2$, $b=(1-\zeta)/2$. Then
+$P=ap+br$, $Q=aq_++bq_-$. By \eqref{score},
+\[
+ P-Q\ge b(p+r-q_+-q_-)\ge3b(q_++q_-)\ge 3bQ/a ,
+ \quad 4Q\le a(p+r)=P+\zeta r\le P+\zeta .
+\]
+For the high interval take the two last vertices constructed
+in Proposition~\ref{poly} with $r=1$ and interpolate. They
+have $q_-=0$ and $4q_+=p+1$, so the second estimate is
+an equality. On the low interval retain any desired fraction
+of the odd signs alone, as in \cite[Theorem~6.1]{cross}.
+At $\zeta=0$ use a product output and classical thinning.
+\end{proof}
+
+At full visibility, mixing the two local protocols with
+responses $1/4$ and $1/2$ gives $Q=1/8+P/2$ in between.
+We make no claim that this interpolation is optimal.
+In particular the result at $P=1/2$ does not turn any of
+the partially correct answers into two perfect pairs.

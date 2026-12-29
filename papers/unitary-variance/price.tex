@@ -1,0 +1,143 @@
+\section{A response bound with discarded mass}\label{sec:price}
+Return to order two. For a matrix $y$, let $y^*$ denote the
+functional $\ip y{\cdot}$ on the real Hilbert space. Take a unitary
+random matrix $U$ with mean $Z$, a nonnegative random scalar $q$,
+and fixed $b,z,D$ satisfying
+\begin{equation}\label{eq:rest}
+ \begin{pmatrix}
+ b-q&(z-qU)^*\\ z-qU&D-qI
+ \end{pmatrix}\succeq0\qquad\text{almost surely}.
+\end{equation}
+The variable $q$ may vary between records with the same $U$.
+Take $0\le s\le1$ and a contraction $x$ such that
+\begin{equation}\label{eq:discard}
+                    |x-sZ|\le1-s .
+\end{equation}
+Here $s$ is the mass retained for requests, and $q$ the response
+weight conditional on a retained record. The distinction between
+the normalized Frobenius norm in \eqref{eq:discard} and the operator
+norm in the following theorem matters.
+
+\begin{theorem}\label{th:price}
+Under \eqref{eq:rest} and \eqref{eq:discard},
+\begin{equation}\label{eq:price}
+ \boxed{\quad 4s\E q\le b+2\ip z x+|x|_D^2+\Cst_x\quad}
+\end{equation}
+if $\norm{x}_{\op}\le3/4$ or $\norm{x-sZ}_{\op}\le1-s$.
+In particular, the latter condition always holds when $s=1$.
+\end{theorem}
+
+\begin{proof}[Complete and completable laws]
+For $s=1$, $x=Z$. Evaluate \eqref{eq:rest} on
+$(1,x+\Theta)$ from Corollary~\ref{cor:dual}. Average and use
+$|U+x+\Theta|^2\ge\ip{U}{U+x+\Theta}^2=4$.
+If $s<1$ and $\norm{x-sZ}_{\op}\le1-s$, the missing part of
+the law can be filled with unitaries of mean $(x-sZ)/(1-s)$.
+Indeed take a singular value decomposition of that contraction
+and use diagonal signs with the prescribed means between the
+two fixed unitaries. Assign $q=0$ to all added records, allowed
+by \eqref{eq:rest}. Apply the case of a complete law.
+\end{proof}
+
+\begin{remark}\label{rem:fake}
+Filling the missing mass with an arbitrary matrix of normalized
+Frobenius norm one can invalidate \eqref{eq:var}, even for a real
+weight zero on this added matrix. Take a two-point law on
+$U=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+of probability $1/4$ and $Y=(4x-U)/3$ otherwise, with
+$x=\diag(1,0)$. Then $|Y|=1$ and the mean is $x$. Set
+$P=Q=\diag(3/2,1/2)$ and take $c$ equal to one on $U$ and zero
+on $Y$. Denote the random matrix by $V$ and put $W=cV-\E(cV)$.
+Directly,
+\[
+ \frac{(\E\ip{V-x}{W})^2}{\E|W|_{D^{-1}}^2}=
+ \frac{(1/4)^2}{1/4}=\frac14>\Cst_x=\frac18 .
+\]
+This tests only the proposed variance extension.
+\end{remark}
+
+\subsection{Varying the test vector}
+Write $r=1-s$ and $x=sZ+rY$, $|Y|\le1$. For positive definite
+$D$ put $\lambda=\lmin(D)$ and let
+\[
+ t=\ip{Y}{U},\quad S=2s(1-\E|t|),\quad C=b+2\ip z x+|x|_D^2.
+\]
+We have $q\le\lambda$ and $\Cst_x\ge\lambda T_x$. For the complete
+law with mean $Z$ take $\Theta$ from Corollary~\ref{cor:dual}.
+Use $(1,x+\theta\Theta)$ in \eqref{eq:rest}, where $0\le\theta\le s$.
+Average and bound the squared norm by its projection on $U$.
+This gives
+\[
+ C+\theta^2\Cst_Z\ge\E q|U+x+\theta\Theta|^2
+ \ge\E q\big[1+s+rt-(s-\theta)(1-\ip{Z}{U})\big]^2 .
+\]
+Since $1+s+rt\le2$, the subtraction decreases this weighted mean
+square by at most $4\lambda(s-\theta)T_Z$. Also
+\begin{align*}
+ 4s-(1+s+rt)^2&=-4srt-r^2(1+t)^2\le 4sr(-t)_+,\\
+ T_x-s^2T_Z&=2sr(1-\E t)+r^2(1-|Y|^2).
+\end{align*}
+Using $2(-t)_+=|t|-t$ proves
+\begin{equation}\label{eq:theta}
+ 4s\E q-C\le\theta^2\Cst_Z+4\lambda(s-\theta)T_Z+
+                    \lambda(T_x-s^2T_Z-rS).
+\end{equation}
+The cases $s=0$ or $T_Z=0$ follow on setting $\theta=s$.
+If a factor of $D$ is singular then $q=0$ and the result is
+immediate by positivity. In what follows assume $0<s<1$,
+$T_Z>0$, and $\norm x_{\op}\le3/4$.
+Define
+\[
+ M=\frac{s^2\Cst_Z}{\lambda T_x},\quad
+ L=\frac{s^2 T_Z}{T_x},\quad H=\sqrt{2/s},\quad
+ \chi(m)=m-(m-H^2L)_+^2/m\quad(m>0).
+\]
+The minimum of the first two terms on the right of \eqref{eq:theta}
+is $\lambda T_x\chi(M)$, attained at $\theta=\min(s,2\lambda T_Z/\Cst_Z)$.
+It suffices to prove
+\begin{equation}\label{eq:suff}
+ T_x\left[\chi(M)-L-\left(\frac{\Cst_x}{\lambda T_x}-1\right)\right]\le r S.
+\end{equation}
+
+\subsection{Eliminating the spectra}
+In eigenbases write
+$P=p_0\diag(1+\eta,1)$ and $Q=q_0\diag(1+\xi,1)$ with
+$\eta,\xi\ge0$. Write $a(X),b(X)$ for one minus the squared
+Euclidean norm of the first row and column, respectively. Put
+\[
+ u=\frac{\eta a(x)}{2T_x},\qquad v=\frac{\xi b(x)}{2T_x},
+ \qquad F=\frac{s^2a(Z)}{a(x)},\qquad G=\frac{s^2b(Z)}{b(x)} .
+\]
+Taking adjoints if needed, suppose $F\ge G$. Thus
+\[
+ \frac{\Cst_x}{\lambda T_x}=(1+u)(1+v),\qquad
+ M=L+uF+vG+uv\,FG/L .
+\]
+Since $a(x),b(x),T_x\ge T:=7/16$ and $a(Z)\le2T_Z$,
+\begin{equation}\label{eq:ratio}
+       F/L\le2T_x/a(x)\le(1+a(x))/a(x)\le23/7 .
+\end{equation}
+If $F\le L$ then $M-L\le u+v+uv$ since $L\le1$, so
+\eqref{eq:suff} follows. Otherwise write
+$(1+\epsilon)^2=(1+u)(1+v)$ with $\epsilon\ge0$. Using
+$uv\le\epsilon^2$ gives
+\[
+ M\le L+(2\epsilon+\epsilon^2)F+uv(F^2/L-F)
+ \le L(1+\epsilon F/L)^2 .
+\]
+As $\chi$ is increasing, the bracket in \eqref{eq:suff} is at most
+\begin{equation}\label{eq:clip}
+ J(\epsilon)=\chi\big(L(1+\epsilon F/L)^2\big)-L-2\epsilon-\epsilon^2
+   \le\left[(HF-1)_+^2-L(H-1)^2\right]_+ .
+\end{equation}
+Indeed on $[0,\epsilon_0]$, with $\epsilon_0=(H-1)L/F$,
+$J=2(F-1)\epsilon+(F^2/L-1)\epsilon^2$ is maximized at an endpoint.
+A negative quadratic coefficient forces $F<1$. For
+$\epsilon\ge\epsilon_0$ the term containing $\chi$ is the concave
+function $L(2H^2-H^4/(1+\epsilon F/L)^2)$.
+Its tangent at $\epsilon_0$ has slope $2HF$, giving
+\[
+ J(\epsilon)\le -L(H-1)^2+2(HF-1)\epsilon-\epsilon^2 .
+\]
+Maximizing this upper bound on $\epsilon\ge0$ and including
+$J(0)=0$ proves \eqref{eq:clip}.

@@ -1,0 +1,231 @@
+\section{Two opposite phases}\label{opposite}
+It is possible to vary two of the local phases continuously.
+The argument needs a version of Lemma~\ref{area} on circular cones.
+We give the details since retaining only real parts of the
+two coherences at each site would lose the endpoint values.
+
+\begin{theorem}\label{phases}
+In Theorem~\ref{fixed} allow both entries of the diagonal at $A$
+to be multiplied by a phase $\lambda$ of modulus one, and both
+entries at $C$ by $\ol\lambda$. The phase may vary from record
+to record. The bound $1/4$ and its attainability statement
+continue to hold. A cyclic change of sites gives the same
+conclusion for $B,D$.
+\end{theorem}
+
+In \eqref{involutions} the two extra phases cancel. The
+classification and the proof for \eqref{character} are unchanged.
+For \eqref{exception} the bits still agree on opposite sites and
+the product of the four phases including the signs is still
+$(-1)^{b_1b_2}$.
+
+\subsection{A test on circular cones}
+Write $J=\diag(1,-1,\ldots,-1)$, $|x|_J^2=x^\pt Jx$ and use
+the cone $x=(x_0,\bm{x})$, $x_0\ge\norm{\bm{x}}$. For a real
+matrix $M$ and $\beta\ge0$ we want joint concavity of
+\begin{equation}\label{lorentz}
+               \sqrt{x^\pt M y+\beta |x|_J |y|_J}.
+\end{equation}
+For spatial unit vectors $e,f$ restrict $x,y$ to the time
+axis and the respective directions $e,f$. Let
+$\left(\begin{smallmatrix}m&q\\p&j\end{smallmatrix}\right)$
+be the resulting two by two matrix and put
+\begin{equation}\label{four}
+ f_{i\ell}=m+ip+\ell q+i\ell j,\qquad
+ \Delta=\sqrt{f_{++}f_{--}}-\sqrt{f_{+-}f_{-+}},
+                   \qquad i,\ell\in\{+1,-1\}.
+\end{equation}
+
+\begin{lemma}\label{circle}
+If $f_{i\ell}\ge0$ and $|\Delta|\le 2\beta$ for all such
+directions, \eqref{lorentz} is nonnegative and jointly concave.
+For the two by two test the admissible set is convex in either
+the second row or the second column with the other row or column
+fixed.
+\end{lemma}
+\begin{proof}
+Positivity on all pairs of future null rays implies positivity
+on the two cones, since their elements are positive sums of
+null vectors. In dimension $1+1$, write
+$x=\alpha_+(1,1)+\alpha_-(1,-1)$ and likewise for $y$.
+Then $|x|_J=2\sqrt{\alpha_+\alpha_-}$ and the claim of concavity
+is Lemma~\ref{area} with coefficient $4\beta$.
+
+For the passage to arbitrary dimensions, consider a cone-positive
+two by two matrix $N$. The identity
+\begin{equation}\label{spatial}
+          \frac{\Delta^2}{4}
+       =\sup_{z^\pt Jz=-1}-(Nz)^\pt J(Nz)
+\end{equation}
+follows by using the two null coordinates of $z$, equal up
+to a common sign to $t/2,-1/(2t)$ for $t>0$. Indeed
+$4(Nz)^\pt J(Nz)$ is the product of
+$f_{++}t-f_{+-}/t$ and $f_{-+}t-f_{--}/t$.
+Minimize the sum of the terms in $t^2$ and $t^{-2}$, including
+limits when one vanishes.
+
+For any spacelike unit $z$ in the full space choose $f$ in
+its spatial direction and $e$ in the spatial direction of $Mz$
+(arbitrary if that part is zero). This proves by \eqref{spatial}
+that $-(Mz)^\pt J(Mz)\le\beta^2$. Now consider two arbitrary
+planes through the origin, each containing a future timelike
+vector. Use bases with $R^\pt J R=S^\pt J S=\diag(1,-1)$ and
+first vectors future timelike. Such bases are obtained by
+normalizing a timelike vector and its orthogonal complement in
+the plane for the form $J$. Then $N=R^\pt M S$ is cone-positive.
+For every vector $w$ we have
+\[
+  -(R^\pt w)^\pt \diag(1,-1)(R^\pt w)\le -w^\pt Jw,
+\]
+as one sees by completing the two columns to a full basis
+orthonormal for $J$ and dropping nonnegative spatial squares.
+Taking $w=MSz$ and using \eqref{spatial} proves the two by two
+test on these planes. Any segment in the interior lies in
+a product of two such planes. Continuity handles the boundary.
+
+To prove the last assertion, fix the first row $(m,q)$.
+When $m>|q|$, put
+$u=(p+j)/(m+q)$ and $v=(p-j)/(m-q)$.
+Positivity is $|u|,|v|\le1$, and
+\[
+   \Delta=2\sqrt{m^2-q^2}\sin((\arcsin u-\arcsin v)/2).
+\]
+The remaining constraint is $|\arcsin u-\arcsin v|\le\delta$
+for a fixed $\delta\in[0,\pi]$.
+This says that $u\le g(v)$
+and $v\le g(u)$, where $g(v)=v\cos\delta+\sqrt{1-v^2}\sin\delta$
+up to $v=\cos\delta$ and $g=1$ thereafter. This function is
+concave, with the endpoint cases understood by continuity.
+If $m=|q|$, a whole null column vanishes and positivity alone
+suffices. Transposition gives the column assertion.
+\end{proof}
+
+\subsection{The function on four sites}
+At sites 1 and 3 retain the two complex numbers
+$c_i=x_{i0}/m_{i0}$ and $h_i=x_{i1}/m_{i1}$.
+Put $m_i=m_{i0},\ n_i=m_{i1}$ and
+$d_i=1-\sqrt{(1-|c_i|^2)(1-|h_i|^2)}$.
+At sites 2 and 4 use the real variables of \secn{prices}.
+Set
+\begin{align*}
+ C&=\real(c_1 c_3),\quad H=\real(h_1 h_3),\quad
+ U=\real(c_1 h_3),\quad V=\real(h_1 c_3),\\
+ a&=r_2r_4,\quad b=s_2s_4,\quad B=r_2s_4+s_2r_4,\quad
+ t=z_2z_4,\quad w=w_2w_4,\\
+ K&=1-Bd_1d_3+aCH+bUV+t(C+H)+w(U+V).
+\end{align*}
+Use $\mathcal F=\sqrt{K\prod_i m_i n_i}$, zero at vanishing
+mass. At the root $K=1$. At a counted answer, if $b_2=b_4=0$,
+$C=H=\eta_2\eta_4$ and $a=1$, $t=\eta_2\eta_4$.
+If $b_2=b_4=1$, $U=V=\eta_2\eta_4$ and $b=1$, $w=\eta_2\eta_4$.
+In both cases $K=4$ and the determinant estimate is unchanged.
+
+For a measurement at site 2, put $D=d_1d_3$.
+The first pair of coefficients in the test of \secn{prices} is
+\[
+ P=1-s_4 D+r_4 CH,\qquad L=z_4(C+H),
+\]
+and the second is
+$Q=1-r_4D+s_4UV$, $N=w_4(U+V)$.
+In the first radical take $X=CH$ and $T=(C+H)/2$.
+Then $|X|\le D$ and
+\[
+                  X\le T^2\le(\sqrt D-(D-X)/2)^2 .
+\]
+For the latter inequality, the maximum of
+$|C+H|-CH$ on the rectangle
+$|C|\le |c_1 c_3|,\ |H|\le |h_1h_3|$ occurs at a vertex
+by separate convexity. At each vertex use \eqref{TV} for
+real variables of these moduli with the prescribed signs.
+This also proves the corresponding bounds with $U,V$ replacing
+$C,H$, interchanging the two moduli at site 3.
+In the first square-root estimate of \secn{prices} use
+$B_+=(D-CH)/2$ in place of $B$ and $(r_4,s_4)$ in place
+of $(r,s)$. For the other estimate use $B_-=(D-UV)/2$ with
+$r_4,s_4$ exchanged. The common center $R$ depends only on
+$D,r_4,s_4$. The two radii add to
+$2(r_4 B_+ + s_4 B_-)$, precisely twice the coefficient of
+$-d_2$ after expanding $K$ as a linear combination of
+$1,d_2,x_2,z_2,w_2$. This proves the test. Site 4 is identical.
+
+\subsection{A turn at a site with a free phase}
+Write $\bm{u},\bm{v}\in\R^2$ for $\ol c_3,\ol h_3$ in real
+coordinates and $c=\norm{\bm{u}}$, $h=\norm{\bm{v}}$. Put
+$\beta=B d_3$, $m=1-\beta$. With $x=m_1(1,c_1)$ and
+$y=n_1(1,h_1)$ using real coordinates for the spatial parts,
+$\sqrt{m_1 n_1 K}$ has the form \eqref{lorentz} with
+\[
+       M=\begin{pmatrix}
+            m &(t\bm{v}+w\bm{u})^\pt\\
+            t\bm{u}+w\bm{v}&
+                    a\bm{u}\bm{v}^\pt+b\bm{v}\bm{u}^\pt
+          \end{pmatrix}.
+\]
+In the directional test of Lemma~\ref{circle} write
+$\alpha c,\epsilon h$ for the projections of $\bm u,\bm v$
+on the first direction and $\gamma h,\delta c$ for those of
+$\bm v,\bm u$ on the second. Thus
+\begin{equation}\label{projected}
+ p=tc\alpha+wh\epsilon,\quad q=th\gamma+wc\delta,\quad
+ j=ch(a\alpha\gamma+b\epsilon\delta).
+\end{equation}
+Allow all four parameters independently in $[-1,1]$. By row
+convexity for $(\alpha,\epsilon)$ and column convexity for
+$(\gamma,\delta)$ it suffices to check the corners of the box.
+Changing both signs in the first channel absorbs a negative $t$,
+and likewise for $w$. We take $t,w\ge0$. Reversing a spatial
+direction permutes the two null coordinates, so we can take
+$\alpha=\gamma=1$. If $\epsilon=\delta$ take real
+biases $c,\epsilon h$ at site 3 in \secn{prices}. Its entries
+satisfy $f_{i\ell}=f^{\rm real}_{i,\epsilon\ell}$, which may
+swap the null columns and preserves $|\Delta|$.
+
+Positivity holds throughout the box. Indeed $t\ge a$, $w\ge b$
+by \eqref{rs}. The least entry of \eqref{four} over the box is
+\[
+         m-(t+w)(c+h)+(a+b)ch ,
+\]
+since each of the two channels is increasing in each of its
+two signed arguments on their respective intervals. This value
+occurs in the all-positive corner, already treated.
+
+It remains to consider the two mixed corners. Swapping the
+two directions and $c,h$ exchanges them. Let $\delta=-1$ and
+vary $\epsilon$ from $-1$ to $1$. To avoid zero denominators
+increase $m$ temporarily by an arbitrarily small positive
+amount. We prove that $\Delta$ does not increase. Suppose first
+$w>0$ and set $v=bc/w\in[0,1]$. Now
+\[
+        m-w^2/b\ \ge\
+        r_2(1-s_4)+r_4(1-s_2)-a\ \ge\ 2t-a\ \ge\ t ,
+\]
+using $w^2/b=(1-r_2)(1-r_4)$ and
+$t^2=a(1-s_2)(1-s_4)$. Consequently
+\[
+ q+vm=th+v(m-w^2/b)\ \ge\
+          ch a+vct=j+vp\ \ge\ 0 .
+\]
+For each row $i$ this gives
+$(1-v) f_{i,-}\le(1+v)f_{i,+}$.
+With $l=\sqrt{f_{--}/f_{++}}$ and $k=\sqrt{f_{+-}/f_{-+}}$
+we obtain by differentiation
+\[
+   2\frac{\partial\Delta}{\partial\epsilon}
+     =wh(l+k)\big((1-v)-(1+v)/(lk)\big)\le0 .
+\]
+If $w=0$ then $b=0$ and the expression is constant. Sending
+the perturbation of $m$ to zero gives $\Delta\le2\beta$ at
+the mixed corner. Interchange $(a,t,c)$ with $(b,w,h)$,
+interchanging $r_i,s_i$ in both real sites. At that corner this
+keeps $p$ and negates $q,j$. It therefore gives the other
+bound $-\Delta\le2\beta$.
+
+This proves joint concavity on the two cones by
+Lemma~\ref{circle}. It also proves monotonicity in each time
+coordinate. Indeed a nonnegative concave function on a half-line
+is nondecreasing. Hence replacing the two time coordinates by
+the geometric means $m_1,n_1$ of \secn{sign}, with the spatial
+coordinates linear in the effect, preserves concavity. Site 3
+has the same proof. The resulting $\mathcal F$ is continuous
+also where a mass vanishes, and conditional Jensen completes
+the proof of Theorem~\ref{phases}.

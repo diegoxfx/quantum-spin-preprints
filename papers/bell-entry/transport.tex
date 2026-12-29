@@ -1,0 +1,72 @@
+\section{Computing the projection}\label{sec:transport}
+A direct computation is possible without group integration.
+Use the Schmidt coordinates of Proposition~\ref{prop:prep}
+and define
+\[
+ L=U_{C0}^\dagger U_{C1},\qquad
+ B=\overline{U_{B1}^\dagger U_{B0}},\qquad
+ N=U_{A0}^\dagger U_{A1}.
+\]
+Then $Z=L D_S B D_M N$ by contraction. Consider quadruples
+$(W_0,W_1,W_2,W_3)$ of unitaries of order two satisfying
+\begin{equation}\label{eq:comm}
+ \begin{gathered}
+   W_0 L=L W_1,\qquad W_1 B=B W_2,\qquad W_2 N=N W_3,\\
+   [W_1,D_S]=[W_2,D_M]=0 .
+ \end{gathered}
+\end{equation}
+
+\begin{prop}\label{prop:comm}
+The space $\cV$ consists exactly of the matrices $X$ solving
+$W_0 X=X W_3$ for these quadruples. Equivalently one can replace
+the unitaries by arbitrary complex matrices satisfying
+\eqref{eq:comm} and the three reverse intertwining equations
+$W_1 L^\dagger=L^\dagger W_0$, $W_2 B^\dagger=B^\dagger W_1$,
+$W_3 N^\dagger=N^\dagger W_2$.
+\end{prop}
+\begin{proof}
+By Lemma~\ref{lem:direct} a product unitary preserving $\cR$
+preserves the lines of $S$ and $M$. Absorb their phases separately
+at $C,A$. This multiplies the induced pair of unitaries by
+the same global phase, harmless for its action on $X$.
+On the Schmidt supports of $S$, the action at $C$ is a unitary
+$W_1$ commuting with $D_S$, and that at $B$ is $\bar W_1$,
+by the condition of fixing $S$.
+The corresponding actions for $M$ are $W_2,\bar W_2$ at $A,B$.
+The actions on the two free qubits are $W_0,W_3$.
+Preserving all pairwise inner products within each site gives
+exactly the three forward equations. Conversely those equations
+preserve the Gram matrix of the combined columns at each
+laboratory, hence the indicated actions extend to unitaries
+there, including when two planes intersect.
+
+Every such tuple of unitaries satisfies the reverse equations.
+The complex linear solution space with the reverse equations
+included is a unital matrix $*$-algebra under block-diagonal
+multiplication. It is linearly spanned by its unitaries. Indeed
+any self-adjoint contraction $H$ in it is the half-sum of
+$H\pm\mi\sqrt{I-H^2}$, also in the algebra by polynomial
+interpolation. Split a general element into Hermitian parts
+and scale them. Thus the linear conditions suffice.
+\end{proof}
+
+One can now find a basis of the tuple space by elimination,
+solve the linear conditions on $X$ and use Hilbert--Schmidt
+projection. In the invertible case there is a short alternative.
+For each arrow $T$ among $L,B,N$, write $T=H U$ in left polar
+form. The unitary at its left end must commute with $H$, and
+conjugation by $U$ determines the next unitary. Transport all
+the restrictions to one end of the path and express the two
+endpoints in these common coordinates. The projection is
+then one of
+\[
+       X\longmapsto(\Tr X)I/2,\qquad
+       X\longmapsto\diag(X_{11},X_{22}),\qquad X\longmapsto X.
+\]
+The first case occurs if all transported Hermitian matrices
+are scalar, the second when they commute with at least one
+nonscalar among them, and the last when two do not commute.
+In the second case use their common eigenbasis. These assertions
+follow by diagonalizing one nonscalar matrix and observing that
+only scalar unitaries can commute also with a matrix having a
+nonzero off-diagonal entry in that basis.

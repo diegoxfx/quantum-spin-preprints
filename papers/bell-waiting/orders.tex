@@ -1,0 +1,82 @@
+\newcommand{\si}{\sigma_{\min}}
+\newcommand{\ad}{\operatorname{adj}}
+\newcommand{\PP}{p_{\rm s}}
+\newcommand{\pa}{p_{A}}
+\newcommand{\pc}{p_{C}}
+\newcommand{\ca}{c_v}
+\newcommand{\cb}{c_w}
+\newcommand{\cD}{\mathcal D}
+
+\section{Two orders on a single input}\label{sec:orders}
+Return to \eqref{eq:input}, now with $A$ distinguishing and
+$B,D$ both holding qubits. By Theorem~\ref{th:eq}, attaining
+one quarter with $C$ waiting requires flat links and $x=y$.
+In this case, absorb the two unitary factors of $n,r$ into
+the columns of $U,V$, remove a common scale and take $S=J$.
+Choose principal bases for the two planes at $C$ by
+changing bases on $B,D$, respectively. Absorb these changes
+in the columns of $M,V$ on the other links. Thus we may use
+the following normal form. We write $(a,b)$ for $(l_1,l_2)$
+and introduce fresh symbols for the filters in this part.
+Let $M,V:\C^2\to\C^4$ and $J,U:\C^2\to\C^{d_C}$ be isometries
+with
+\[
+ M^\dagger V=0,\qquad J^\dagger U=L=\diag(a,b),\qquad
+                      1\ge a\ge b\ge0 .
+\]
+In cyclic order $A,B,C,D$, supply the pure state
+\begin{equation}\label{ord-eq:in}
+          \Psi=(M_{AB}U_{CD}+V_{AD}J_{CB})/(2\sqrt2)
+\end{equation}
+using coefficient matrices for bipartite vectors.
+Laboratories $B,D$ hold qubits. A single copy is available,
+with no auxiliary shared entanglement. The goal is exact
+heralded production, up to local corrections, of
+$Y=\Phi_{AC}\Phi_{BD}$ with $\Phi=(\ket{00}+\ket{11})/\sqrt2$.
+All local quantum instruments and classical communication
+(LOCC) are allowed subject to a waiting rule. Let $\pc$ denote
+the supremum when $C$ waits until $A$ has compressed its
+joint input to at most two dimensions. Let $\pa$ denote the
+reverse order. The other two parties may act arbitrarily
+often before and after the compression. We also use these
+symbols for the corresponding two-stage SEP model of
+\secn{sec:transport} when specified.
+
+\begin{theorem}\label{ord-th:main}
+For both models, $\pa=1/4$. Put
+\[
+ \PP(a,b)=\frac14\left(1-\frac{a(a-b)}{1+a}\right).
+\]
+Then $\PP(a,b)\le\pc\le1/4$ and
+\begin{equation}\label{ord-eq:region}
+        \pc=\PP(a,b)\qquad\text{if}\qquad
+        4a\ge (1+a)(1-b).
+\end{equation}
+In particular $\pc=(1+b)/8$ on $a=1$.
+When $a<1$ the equality $\pc=\PP(a,b)$ also holds over
+the whole triangle under either of two restrictions:
+the two qubit parties use only scalar multiples of isometries
+up to compression, or the relative matrices at compression
+defined in \eqref{ord-eq:T} are diagonal at each useful outcome.
+\end{theorem}
+
+\paragraph{Physical preparation and a factor of two.}
+Starting from \eqref{eq:source}, one can prepare
+\eqref{ord-eq:in} deterministically up to known corrections.
+Let $B,D$ read their flags in the
+sign basis and let $C$ use the maps $[U,\pm J]/\sqrt2$.
+Completeness follows by adding the two Gram matrices.
+Each of the eight records has probability $1/8$. The relative
+sign can be corrected on the orthogonal planes at $A$.
+The two-qubit upper bound below is a specialization of
+the support argument in \cite[Lemma~3.1]{restricted}.
+We include its short proof to keep the order comparison
+self-contained. None of the order restrictions is asserted
+to hold in every protocol from $\psi$.
+
+For instance in $\C^3$ take $J=[e_1,e_2]$ and
+$U=[e_1,e_3]$. Here $(a,b)=(1,0)$, so the same state gives
+$\pa=1/4$ and $\pc=1/8$ by Theorem~\ref{ord-th:main}.
+More generally, Theorem~\ref{ord-th:gap} excludes $\pc=1/4$
+for unequal cosines, while the lower bound
+$\pc\ge\PP(a,b)$ gives equality for equal cosines.

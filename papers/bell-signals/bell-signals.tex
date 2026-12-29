@@ -1,0 +1,99 @@
+\input{header}
+\newcommand{\Ps}{Y}
+\newcommand{\ans}{\mathsf A}
+\newcommand{\fail}{\mathsf D}
+\newcommand{\pp}{\Pi_+}
+\newcommand{\pmu}{\Pi_-}
+\begin{abstract}
+Four laboratories try to obtain both diagonal Bell pairs from
+a coherent superposition of two other matchings. We evaluate
+the same instrument on the two opposite phases. At exact success
+probability $p$ on the intended input, discarded records of
+probability at least $8p-2$ on that input must each be less
+than a third as likely on the opposite input. We give sharp
+separable bounds with output error and characterize all finite
+logical measurements of an exact separable converter. Each such
+measurement with $p\le1/4$ has a local implementation.
+For imperfect answers, let $p$ be the response probability
+and $q=pF$ the joint score for mean squared fidelity $F$.
+Separable operations attain $4q=1+p$ from $p=1/3$ onwards.
+Local operations and classical communication attain the line
+throughout $[1/2,1]$ and require $p>0.452024698$ on it,
+uniformly in the number of rounds. We prove a quantitative
+bound off the line, using a convex correction depending on the
+concurrence along the protocol. A spectral condition on answers
+makes the local threshold exactly $1/2$. The general threshold
+and the largest probability of two perfect pairs remain open.
+\end{abstract}
+
+\section{Two source settings}
+Each laboratory $A,B,C,D$ holds a flag qubit and a data qubit.
+Write $\Phi=(\ket{00}+\ket{11})/\sqrt2$ and define
+\begin{align*}
+ u_0&=\ket{0000}\Phi_{AB}\Phi_{CD},&
+ u_1&=\ket{1111}\Phi_{AD}\Phi_{CB},\\
+ \psi_\pm&=(u_0\pm u_1)/\sqrt2,&
+ \Ps&=\Phi_{AC}\Phi_{BD}.
+\end{align*}
+The instrument has a classical record, an acceptance rule
+and a four-qubit output on acceptance, including all local
+corrections. It acts on one copy with no shared aid. Local
+operations and classical communication (LOCC) allow arbitrary
+local memories and classical feedback. Our comparator consists
+of complete separable (SEP) instruments. Each record may group
+several product Kraus operators. The sum of the effects, including
+all discards, is the identity. Every local protocol considered
+here gives such an instrument.
+
+The two probability laws $P_+,P_-$ use the \emph{same} instrument,
+including its rule for processing the records. A local sign flip
+on one flag changes the input from $\psi_+$ to $\psi_-$. The sign
+setting is not supplied to the converter. Put
+\[
+ p=P_+(\ans),\qquad r=P_-(\ans),\qquad
+ q_\pm=\bra{\Ps}\mathcal N_{\ans}(\ket{\psi_\pm}
+                    \bra{\psi_\pm})\ket{\Ps}.
+\]
+Here $\ans$ is acceptance, $\fail$ its complement, and
+$\mathcal N_{\ans}$ sums the output maps on acceptance.
+For $p>0$ write $F=q_+/p$. Fidelity always means squared
+overlap. Exact conversion requires $q_+=p$. It is imposed only
+on the intended input.
+
+The use of a second phase in a conversion bound has a precedent
+in the GHZ problem of Cui, Helwig and Lo
+\cite[Theorem~1]{cui}. In this square, the aggregate SEP
+tradeoff for a dephased input and a two-phase inequality are
+known \cite[Theorems~5.1 and 6.1]{cross}. That paper also uses
+the imaginary part of the complex interference in local
+discard records \cite[Section~7.5]{cross}.
+Here we keep both phase probabilities of \emph{each} label
+and also allow the full two-dimensional input space
+$\mathcal L=\operatorname{span}\{u_0,u_1\}$. Section~\ref{laws}
+gives a necessary and sufficient condition on a complete finite
+table of logical effects. We also determine a second interval
+of responses on which the aggregate SEP optimum is local.
+We then ask how far this interval can extend at full coherence.
+Theorem~\ref{th:score} bounds the attainable scores near its
+lower endpoint. The answer requires information at intermediate
+records beyond the terminal two-phase laws.
+None of the upper bounds below requires a bound on the number
+of communication rounds.
+
+\input{phase}
+\input{logical}
+\input{local}
+\input{tails}
+\input{rates}
+\input{score}
+\input{outputs}
+\input{edge-test}
+\input{terminal-test}
+\input{contact}
+\input{correction}
+\input{corrected-contact}
+\input{stability}
+\input{convex-limit}
+\input{certificates}
+\input{references}
+\end{document}

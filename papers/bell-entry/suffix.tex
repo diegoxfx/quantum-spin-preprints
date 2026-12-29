@@ -1,0 +1,239 @@
+\section{Eliminating one laboratory from the remaining optimization}
+\label{sec:suffix}
+We now keep the designated party $D$ throughout the suffix.
+A positive matrix splitting at this party is especially simple.
+There is also a closed formula once the other three laboratories
+have each reduced their joint flag images to a qubit. Together
+these facts give an exact recursion using Hermitian matrices
+of order four even with repeated feedback through $D$.
+
+\subsection{The last three qubit supports}
+Call a frame terminal if the two local planes at each of $A,B,C$
+coincide. Use orthonormal coordinates in these planes, so that
+$M,S$ are invertible matrices and $U_{C0},U_{A1}$ are unitary.
+Let $\epsilon$ be the alternating matrix of
+Proposition~\ref{prop:two}, and put
+\begin{equation}\label{eq:last}
+ L=\begin{pmatrix}-U_{C0}^\dagger S\epsilon\\
+                      U_{A1}^\dagger M\epsilon\end{pmatrix},\qquad
+ T=M\epsilon S^\pt,\qquad
+ d_J(R)=\max\{d\ge0:R\succeq dLL^\dagger\}.
+\end{equation}
+\begin{prop}\label{prop:last}
+The optimal success weight on $\eta_R$ at a terminal frame
+is $4\sd(T)^2 d_J(R)$. This holds also for a complete
+separable instrument. Maximizing over block-diagonal parents
+of trace one in this fixed frame gives the exact probability
+\begin{equation}\label{eq:optend}
+          \frac{2\sd(T)^2}{1+\tn{S M^\dagger}}\ \le\ \frac14 .
+\end{equation}
+Equality holds precisely when $M$ and $S$ have equal Schmidt
+coefficients within each pair.
+\end{prop}
+\begin{proof}
+In these coordinates $J L z$ has entries $T_{ac}z_b$ by expansion.
+The only possible product across $AC:BD$ with full local ranks
+and $ABC$ columns in $\cR$ has its $AC$ factor proportional
+to $T$. Indeed if $T'_{ac}z_b$ belongs to $\cR$ for every
+$z\in\C^2$, contract $B$ with $\epsilon z$ for nonzero $z$.
+The result must vanish. Thus the two free vectors of the frame
+in physical coordinates are proportional with the same scalar
+to $-S\epsilon z$ and $M\epsilon z$ respectively. This follows
+by canceling two nonzero product matrices. Substitution proves
+the assertion.
+
+Refine successes to qubit outputs. A positive success has
+invertible local factors on $A,B,C$. Undoing them, the action
+of its $D$ factor $F$ alone must give just such a product,
+so $\sqrt R F^\pt=L G$ for an invertible $G$. Thus
+$\operatorname{im}L\subseteq\operatorname{im}\sqrt R$ is
+necessary. Otherwise both the optimum and $d_J(R)$ vanish.
+We can restrict to the support in the purifying coordinates.
+All counted $F^\pt$ then have the same image
+$\operatorname{im}R^{-1/2}L$, with the inverse on the support.
+Project $D$ first onto its complex conjugate. This leaves
+every successful map unchanged and preserves completeness on
+the compressed space, also for separable instruments.
+
+Use the isometric columns $R^{-1/2}L H$ before conjugation,
+where $H=(L^\dagger R^+ L)^{-1/2}$ and $R^+$ denotes the
+Moore--Penrose inverse. The compressed coefficient matrix is
+$JLH$, giving the product with pair matrices $T,H$. Also
+$\sd(H)^2=d_J(R)$ by congruence in \eqref{eq:last}. The
+smallest Schmidt coefficient across $AB:CD$ is now
+$\sd(T)\sd(H)$. Removing that term gives a rank-three
+approximation. On any success of weight $w$ its image remains
+rank at most three, hence differs from the target output by
+at least $\sqrt w/2$ in norm. Sum squared errors by completeness.
+This gives the upper bound and the two local filters
+$\sd(T)T^{-1},\sd(H)H^{-1}$ on $A,B$ attain it.
+
+Finally $LL^\dagger$ has trace two and cross block
+$-U_{C0}^\dagger S M^\dagger U_{A1}$. The minimum trace of a
+block-diagonal majorant is therefore $2+2\tn{S M^\dagger}$
+by the positive completion calculation. With
+$r=\sqrt{|\det M\det S|}$ we have $\sd(T)^2\le r^2$,
+$\tn{S M^\dagger}\ge2r$ and $r\le1/2$. Thus
+$2r^2/(1+2r)\le1/4$. The last equality forces both normalized
+pair matrices to be proportional to unitaries and this suffices.
+\end{proof}
+
+\subsection{The allowed changes of frame}
+For an instrument at one of $A,B,C$ write $G_j$ for each local
+Kraus operator, keeping local environments and using a common
+four-dimensional output after compression of the local image.
+Proceed outcome by outcome. A loss of rank on any edge, or
+on the two free columns of a plane, makes success impossible
+for every $R$ and is assigned zero below. On the other outcomes
+factor
+\begin{equation}\label{eq:cong}
+          G_j J=J_j C_j,\qquad C_j=\diag(C_{0j},C_{1j})
+\end{equation}
+using the identity on the two nonacting sites. The following
+table gives the diagonal blocks, with $G=G_j$ and
+$|V|=(V^\dagger V)^{1/2}$.
+\[
+\begin{array}{c|cc}
+ \text{site}&C_{0j}&C_{1j}\\\hline
+ A&\norm{GM}_F I& |G U_{A1}|\\
+ B&\norm{M G^\pt}_F I&\norm{S G^\pt}_F I\\
+ C&|G U_{C0}|&\norm{G S}_F I
+\end{array}
+\]
+Normalize each changed pair to unit Frobenius norm and take
+the isometric polar factor of each changed free plane to
+make $J_j$. The child matrix is $C_j R C_j^\dagger$.
+The two purifications are related by an isometry on $D$.
+In particular the action in \eqref{eq:cong} is independent of
+$R$, and $C_j$ is invertible for every outcome kept in the table.
+
+\subsection{An exact backward recursion}
+Use units of four times the success probability. Allow at most
+$k$ interventions by $A,B,C$ until a terminal frame is reached.
+Laboratory $D$ is free to measure any number of times. Once
+a terminal frame is reached allow the complete optimal ending
+of Proposition~\ref{prop:last}. This is a different depth
+convention from Theorem~\ref{th:prefix}. Let $v_k(J,R)$ denote
+the supremum of these weights and define the sets of Hermitian
+upper bounds
+\[
+ \cB_k(J)=\{B\succeq0:\Tr(BR)\ge v_k(J,R)\ \text{for every }R\succeq0\}.
+\]
+Each is closed, convex and upward closed in positive order.
+They are nonempty since $4J^\dagger J$ always works. Write
+$\uparrow\mathcal A=\mathcal A+\{H:H\succeq0\}$.
+For a terminal frame at any $k$ we have
+\begin{equation}\label{eq:base}
+ \cB_k(J)=\{B\succeq0:\Tr(BLL^\dagger)\ge16\sd(T)^2\},
+\end{equation}
+by testing $LL^\dagger$ and applying positive order. For
+nonterminal $J$ at $k=0$ take the whole positive cone. Indeed
+if some diagonal block of $R$ has rank below two, the rank
+cuts rule out success. Otherwise the local supports on $A,B,C$
+are the spans of their respective two planes by the argument
+of Lemma~\ref{lem:direct}. At least one of them has dimension
+above two, precluding an immediate exact decision. Splitting
+at $D$ alone leaves this dichotomy in force.
+
+\begin{theorem}\label{th:back}
+For a nonterminal frame,
+\begin{equation}\label{eq:back}
+ \cB_{k+1}(J)=\bigcap_{\text{one instrument at } A,B\text{ or }C}
+       \uparrow\left\{\sum_j C_j^\dagger B_j C_j:
+                             B_j\in\cB_k(J_j)\right\},
+\end{equation}
+omitting the outcomes that force failure. Finite instruments
+suffice. The same equation holds for
+$\cB_\infty=\bigcap_k\cB_k$ with $\infty$ on both sides.
+If $J_{\rm in}$ is the orthogonal frame of the source with flat
+$M,S$, then
+\[
+               p_*=\frac1{16}\min_{B\in\cB_\infty(J_{\rm in})}\Tr B .
+\]
+In particular $p_*=1/4$ if and only if
+$I_4\in\cB_\infty(J_{\rm in})$.
+\end{theorem}
+\begin{proof}
+Use finite trees. Every such protocol is allowed at some $k$
+and arbitrary fixed-depth instruments in the original problem
+give the same optimum by \cite[Proposition~3.1]{closure}.
+Both $v_k$ and $v_\infty=\sup_k v_k$ are homogeneous and
+concave in $R$, since a split at $D$ followed by different
+continuations is allowed. These functions are finite and
+nonnegative. On the positive definite cone their supporting
+affine majorants can be chosen linear by homogeneity. They
+bound the values also at singular matrices, by taking a
+convex combination with the touching point. Nonnegativity
+forces the majorizing matrix to be positive semidefinite.
+Consequently
+\[
+ v_k(J,R)=\min_{B\in\cB_k(J)}\Tr(BR)\qquad(R\succ0)
+\]
+including $k=\infty$.
+
+Fix an instrument of a party other than $D$. Its upward set in
+\eqref{eq:back} is closed. Indeed each positive summand in a
+bounded sum is bounded, and the corresponding $C_j$ is
+invertible, so we can extract convergent subsequences.
+If $B$ fails membership, strict separation gives a test $R$
+with $\Tr(BR)$ below the infimum on the upward set. Necessarily
+$R\succeq0$, and we may add a small positive multiple of the
+identity while preserving strict separation. At this positive
+definite test the infimum equals
+$\sum_j v_k(J_j,C_j R C_j^\dagger)$ by the supporting formula.
+The instrument and near-optimal child continuations therefore
+violate the bound $B$. This proves necessity. Conversely every
+$B$ in the intersection controls every first instrument of
+$A,B,C$. Any preceding sequence of measurements by $D$ splits
+the original $R$ into positive summands, so the same $B$
+bounds their total even if the first instrument is chosen
+separately on each summand. This proves sufficiency, including
+for the unrestricted recursion.
+
+At the source $R=I_4/4$. The supporting formula gives the
+trace minimum because the value is measured in units of four
+times success. Independent rotations of the two orthogonal
+free planes preserve the frame action, and the source symmetry
+interchanging $A,C$ exchanges the two block roles. Averaging a
+minimizer over these symmetries gives the scalar matrix
+$4p_* I_4$. This proves the final equivalence since $p_*\ge1/4$.
+\end{proof}
+
+Thus one may prove the quarter by exhibiting sets of positive
+matrices containing the identity at the source, obeying the
+boundary inequalities and contained in their own right sides
+in \eqref{eq:back}. Conversely the full sets provide such a
+certificate if the quarter is optimal. The recursion does not
+assume that a single preassigned upper bound at each frame
+works simultaneously as the child of every possible parent.
+
+\paragraph{Finite collections of instruments.}
+Specify a finite tree of choices of instruments at $A,B,C$,
+allowing a different menu at each record. At a nonterminal
+node $v$, split its incoming $R_v$ into positive matrices $R_{v,a}$
+indexed by the choices $a$, with $\sum_a R_{v,a}\preceq R_v$,
+discarding any remainder. A child of instrument choice $a$ and
+outcome $j$ receives $C_{a,j}R_{v,a}C_{a,j}^\dagger$. At a
+terminal frame impose $R_v\succeq d_v L_v L_v^\dagger$ with
+$d_v\ge0$, and maximize
+\[
+                 \sum_{v\ {\rm terminal}}16\sd(T_v)^2 d_v .
+\]
+An exhausted menu at a nonterminal frame pays zero. For fixed
+input this is a semidefinite program with matrix constraints
+of order four. It optimizes all feedback from $D$ compatible
+with the menus. Indeed any feasible solution is implemented
+by positive splitting. Conversely, if different histories of
+$D$ select the same choice at a node, add their positive
+matrices and the corresponding descendant variables. All
+constraints persist and the objective is unchanged. The
+choice tree must retain the distinct histories of the other
+three parties. This reasoning does not justify identifying
+nodes solely because their frames agree.
+
+The dual gives \eqref{eq:back} with intersections over the
+menus. For a positive definite root input the minimum agrees
+with the primal by the same supporting argument. The collection
+of all finite menus is still unrestricted in size and data.
+A failed numerical search over menus yields no universal
+upper bound.

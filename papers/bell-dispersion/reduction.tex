@@ -1,0 +1,97 @@
+\section{Reduction to a real quadratic form}\label{red}
+Equip complex matrices with the real inner product
+$\ip{V}{W}=\real\tau(V^\dagger W)$. For a phase $\delta$ put
+\[
+ \cH_\delta=\{W:W=\delta\adj(W^\dagger)\},\qquad
+ \Pi_\delta V=\tfrac12(V+\delta\adj(V^\dagger)).
+\]
+Here $\adj$ denotes the classical adjugate. The map defining
+the fixed points is a real isometric involution with
+$-\!1$ eigenspace $\mi\cH_\delta$, so $\Pi_\delta$ is the
+orthogonal projection onto $\cH_\delta$.
+The matrices in $\cH_\delta$ have the form
+\[
+       \begin{pmatrix}r&s\\-\delta\bar s&\delta\bar r\end{pmatrix}.
+\]
+Its unit sphere is precisely the unitaries of determinant $\delta$.
+
+\begin{lemma}\label{reduce}
+Suppose $F$ is a nonnegative real quadratic polynomial with
+quadratic term $\tau(V^\dagger P V Q)$, $P,Q\succeq0$,
+and $d=\sqrt{\det P\det Q}$. Then for $W\in\cH_\delta$,
+\begin{equation}\label{hat}
+ \widehat F(W)=\inf_{Z\in\mi\cH_\delta}
+   \{F(W+Z)+d\,w(Z)\}
+       =b+2\ip{z}{W}+d\,w(W)
+\end{equation}
+for some $z\in\cH_\delta$ and $b\ge0$, with $w(z)\le bd$.
+\end{lemma}
+\begin{proof}
+First consider the homogeneous quadratic part. Diagonalize
+$P,Q$ by independent special unitary basis changes. Left and
+right multiplication by special unitaries preserve both
+subspaces. Let $p_j,q_j$ be the eigenvalues. The two pairs
+of complementary entries are $(11,22)$ and $(12,21)$.
+In each pair the two weights $f,g$ of the form $p_j q_k$
+satisfy $fg=d^2$. Denote the first entries of $W,Z$ in that
+pair by $r,u$, respectively. Their second entries have opposite
+conjugation signs. With $\alpha=(f+g)/2$ and $\beta=(f-g)/2$
+the contribution to the expression being minimized is
+\[
+        \alpha |r|^2+2\beta\real(\bar r u)+(\alpha+d)|u|^2 .
+\]
+Since $\alpha^2-\beta^2=d^2$, its minimum is $d|r|^2$,
+also if $\alpha=d=0$. For a quadratic polynomial with lower
+order terms, completing squares in the positive directions of
+the $Z$ block leaves exactly this homogeneous quadratic part
+in $W$. In null directions of that block the linear term in
+$Z$ vanishes for each $W$ by nonnegativity. This proves the
+formula in all cases. Nonnegativity of the reduced polynomial
+gives the bounds on $b,z$, including $z=0$ if $d=0$.
+\end{proof}
+
+Apply the lemma to \eqref{forms} and write the resulting
+triples as $(b_i,z_i,d_i)$. For every fixed $W$, $\widehat F_i(W)$
+is superadditive on a split of its pair. Indeed use any common
+$Z$ in all children, sum, apply additivity of $F_i$ and
+superadditivity of $d_i$, and then take the infimum at the
+parent. The triple obtained by subtracting the sum of the
+children's triples from the parent's therefore also defines
+a nonnegative quadratic polynomial, pointwise for every $W$.
+
+\begin{prop}\label{super}
+The following function is nonnegative, has root value two,
+and is superadditive on each allowed turn:
+\begin{equation}\label{score}
+                \cP=b_L d_R+b_R d_L+2\ip{z_L}{z_R}.
+\end{equation}
+\end{prop}
+\begin{proof}
+The product in \eqref{score} is nonnegative on any two
+triples defining nonnegative polynomials of the indicated
+form, by $w(z_i)\le b_i d_i$ and the arithmetic-geometric
+mean for the two scalar terms. Pair the difference triple
+of the active side with the triple of the passive side to
+deduce superadditivity. Initially each $a_i=1$, neither
+polynomial has a linear term, and both $d_i=1$.
+Thus both triples start at $(1,0,1)$.
+\end{proof}
+
+A first consequence already explains the coefficient four
+in Theorem~\ref{main}. At a positive answer let $Y=SUT$.
+The translated arguments in \eqref{forms} are
+\begin{equation}\label{shifts}
+           V+Y^{-\dagger}\quad\text{on the left},\qquad
+           V+Y\quad\text{on the right},
+\end{equation}
+by \eqref{translate}. When $Y=tY_0$ with $t>0$ and $Y_0$
+on the unit sphere of $\cH_\delta$, both translations lie in
+the real subspace. The homogeneous case of Lemma~\ref{reduce}
+gives
+\[
+ \widehat F_L(W)=d_L w(W+t^{-1}Y_0),\qquad
+ \widehat F_R(W)=d_R w(W+t Y_0).
+\]
+Then $\cP=d_Ld_R(t+t^{-1})^2\ge8h$. Summing this at the
+counted answers gives $p\le1/4$. For other translations a
+term can be lost in the reduction. We next compute that loss.

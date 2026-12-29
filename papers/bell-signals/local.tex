@@ -1,0 +1,92 @@
+\section{Local realization up to one quarter}\label{local}
+We recall a result of Nakahira and Usuda
+\cite[Corollary~3]{naka}. Any finite measurement on a
+two-dimensional subspace of finitely many finite-dimensional
+local systems can be implemented on that subspace by one-way
+LOCC. Only the probabilities are prescribed.
+Here is a short proof for use in the construction.
+
+\begin{lemma}\label{read}
+Let $V$ encode a qubit isometrically into a multipartite
+space. For any finite positive decomposition $I_2=\sum_i G_i$
+one can read the labels locally in a prescribed order of the
+parties with logical effects $G_i$.
+\end{lemma}
+\begin{proof}
+Refine the $G_i$ into rank-one matrices. At a node write $W$
+for the accumulated map on the qubit and $D_i$ for the
+remaining effects at that node, so $W^\dagger W=\sum_i D_i$.
+Drop zero labels. For rank one of $W$, all effects are multiples
+of the same projector and classical randomization suffices.
+Ignore a zero map. For rank two, pass over any site of dimension
+one. At the last site the desired measurement is obtained
+by inversion on the range of $W$.
+
+Otherwise let the first remaining site have dimension $d\ge2$.
+There is a nonzero traceless Hermitian $L$ there with
+\begin{equation}\label{line}
+        W^\dagger(L\otimes I)W=\sum_i a_iD_i
+\end{equation}
+for real $a_i$. Indeed the real span of the $D_i$ has dimension
+at least two, since they are rank one and sum to a positive
+definite matrix. Membership costs at most two linear constraints
+on the space of dimension $d^2-1$.
+
+Take the endpoints $t_-<0<t_+$ of the interval on which
+$I+tL\succeq0$ and $1+t a_i\ge0$ for all $i$. They are finite
+because $L$ is traceless and nonzero. Take positive weights
+$\lambda_\pm$ summing to one with $\sum\lambda_\pm t_\pm=0$.
+Use the local measurement with effects $\lambda_\pm(I+t_\pm L)$
+and the corresponding square roots. Pass
+$\lambda_\pm(1+t_\pm a_i)D_i$ to each child as its remaining
+effects. They sum correctly there by \eqref{line}, and across
+children they reproduce every parent effect individually.
+At each endpoint either the local dimension drops after
+compression to the support or a label vanishes. Thus the sum
+of remaining local dimensions plus the number of labels strictly
+decreases. Repeating at the same site until it can be removed
+gives a finite one-way protocol.
+\end{proof}
+
+\subsection{Keep the last rejection coherent}
+For $0\le p\le1/4$, have $B,C,D$ read their three flags in
+the sign basis. Each of the eight records has effect $I_{\mathcal L}/8$
+since the flag at $A$ still distinguishes the terms. At $A$
+choose the flag sign which makes total parity odd, with
+projector $P$ onto that sign tensored with the data identity.
+Use two maps, with effects
+\[
+                       4pP,\qquad I-4pP .
+\]
+The first reads that sign, scaled by $\sqrt{4p}$. The second
+is the single square root of the second effect, retaining the
+local memory. On the first result, after corrections, the
+total accepted logical effect is $p\pp+3p\pmu$, by the same
+two-matching identity as for $K$ in \secn{laws}.
+On every second result the cumulative map $W$ has
+\[
+       W^\dagger W=(I_{\mathcal L}-S_*)/8=:G .
+\]
+This is invertible, even at $p=1/4$. Let $D_i'$ be the desired
+positive pieces of $I_{\mathcal L}-S_*$, including any excess
+sublabels. On the isometry $WG^{-1/2}$ apply Lemma~\ref{read}
+to the effects $G^{-1/2}(D_i'/8)G^{-1/2}$. This gives precisely
+$D_i'/8$ on the original input. Sum over the eight records
+and split the exact outcome as in \secn{laws}.
+This completes Theorem~\ref{table}. Reading both signs first
+and then forgetting some of the classical answers would in
+general destroy the coherence needed for this argument.
+
+\begin{remark}
+At the level of two specified input distributions only, the
+description is particularly simple. Choose any two probability
+tables for $\psi_+$ and $\psi_-$. For exact acceptance, the only
+SEP restriction is that each accepted label be at least three
+times as likely on $\psi_-$ as on $\psi_+$. Use diagonal effects
+in this basis for all the discards. This is also a complete local
+description up to $p=1/4$. The theorem additionally permits
+arbitrary compatible off-diagonal entries for discard effects.
+The construction need only reproduce the \emph{reported}
+statistics. Extra internal outcomes are permitted, so this is
+not a prescription for the full local measurement tree.
+\end{remark}

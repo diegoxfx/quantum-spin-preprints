@@ -26,6 +26,36 @@ def run(args, cwd, env):
     subprocess.run(args, cwd=cwd, check=True, env=env)
 
 
+def grid_check(exe, source, small, cwd, env):
+    """Check the orbit counts and exact numerators in the finite search."""
+    def check(args, expected):
+        print("Running", source, *args, flush=True)
+        out = subprocess.run([str(exe), *map(str, args)], cwd=cwd, env=env,
+                             check=True, capture_output=True, text=True)
+        print(out.stdout, end="", flush=True)
+        for item in expected:
+            if item not in out.stdout:
+                raise RuntimeError(f"{source} {args} did not report {item!r}")
+
+    if source == "orbits.cpp":
+        counts = [(6, 11, 19, 39), (62, 554, 6655, 124278), (243, 7752, 341595, 24991884)]
+        for m, row in enumerate(counts, 1):
+            check([m], [f"Open sites {n}, upper orbit count {count}\n"
+                        for n, count in enumerate(row, 1)])
+        return
+
+    for m, num, den, states, actions in (
+            (1, 8, 32, 75, 1736),
+            (2, 128, 512, 131549, 6512434),
+            (3, 648, 2592, 25341474, 7902854102)):
+        if m == 3 and small:
+            print("Skipping the full M=3 search (--grid-small)", flush=True)
+            continue
+        check([m, 1, 2], [f"Total {states} states, {actions} actions,",
+                          f"Payoff ({num} + 0 sqrt2 + 0 sqrt3 + 0 sqrt6)/{den} ="])
+    check([2, 0, 2], ["Payoff (2352 + 0 sqrt2 + 0 sqrt3 + 0 sqrt6)/8192 ="])
+
+
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("--hashes", action="store_true", help="verify the release manifest")
@@ -35,6 +65,8 @@ def main():
     arg.add_argument("--paper", action="append", choices=sorted(p.name for p in PAPERS.iterdir() if p.is_dir()),
                      help="limit Python and C++ checks to this paper (repeatable)")
     arg.add_argument("--jobs", type=int, default=4, help="workers for the complex triangular check")
+    arg.add_argument("--grid-small", action="store_true",
+                     help="skip only the large M=3 dynamic program in bell-grid")
     seed = arg.add_mutually_exclusive_group()
     seed.add_argument("--werner-data", type=Path, help="also check a local d3.json from arXiv:2611.34921v2")
     seed.add_argument("--werner-download", action="store_true", help="fetch d3.json from arXiv and check it")
@@ -95,6 +127,7 @@ def main():
                 counts[".cpp"] += 1
                 counts[".py"] += 1
             continue
+        grid = path.parent == PAPERS / "bell-grid"
         paired = path.parent == PAPERS / "antisymmetric-pair"
         if paired and path.name == "verify.py":
             continue  # This driver is executed together with its compiled kernel below.
@@ -108,6 +141,8 @@ def main():
                 exe = Path(tmp) / ("check.exe" if os.name == "nt" else "check")
                 cc = ([env["ZIG"], "c++", "-nostdlib++"] if env.get("ZIG")
                       else [env.get("CXX", "c++")])
+                if grid and env.get("ZIG"):
+                    cc.remove("-nostdlib++")
                 if paired:
                     exe = Path(tmp) / ("verify.dll" if os.name == "nt" else "verify.so")
                     cc += ["-shared"]
@@ -117,7 +152,9 @@ def main():
                     cc += ["-fno-math-errno"]
                 run(cc + ["-std=c++17", "-O3", "-ffp-contract=off", "-fno-exceptions",
                           str(path), "-o", str(exe)], tmp, env)
-                if paired:
+                if grid:
+                    grid_check(exe, path.name, a.grid_small, tmp, env)
+                elif paired:
                     driver = Path(tmp) / "verify.py"
                     shutil.copyfile(path.with_name("verify.py"), driver)
                     run(py + [str(driver), str(path.with_name("a8.txt"))], tmp, env)

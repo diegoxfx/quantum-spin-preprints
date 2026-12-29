@@ -1,0 +1,134 @@
+\subsection{The growth with dimension}
+Write $C_d$ for the least constant by which the right side of
+\eqref{eq:var} must be multiplied for all unitaries of order $d$
+and real $c$. This is the order of the unitary in the inequality,
+independent of any auxiliary memory in a protocol.
+\begin{theorem}\label{th:growth}
+For every $d\ge3$,
+\[
+ \boxed{\quad \max\{d-1,(d-1)^2/4\}\le C_d
+       \le\left(2d+\sqrt{2d}+8d^{3/4}\right)^2.\quad}
+\]
+In particular $C_d$ grows quadratically in $d$.
+\end{theorem}
+\begin{proof}
+Use full traces and put
+\begin{align*}
+ R&=U-X,\qquad H=\E(cU),\qquad W=cU-H,\qquad
+ A=I-XX^\dagger,\qquad B=I-X^\dagger X,\\
+ T&=\Tr A,\quad N=\real\E\Tr(R^\dagger W),\quad
+ V=\E\Tr(W^\dagger P^{-1}WQ^{-1}),\quad
+ D_0^2=\Tr(PA)\Tr(QB)\,V .
+\end{align*}
+The desired comparison is $TN^2\le C_dD_0^2$.
+We take $T>0$ and $D_0\ge0$.
+
+\medskip
+\noindent\textbf{Three atoms.}
+Proposition~\ref{prop:other} gives the first lower bound.
+With probability $1-p$, set $U=\diag(\xi,1,\ldots,1)$ for a fair
+sign $\xi$, and $c=0$. With the remaining probability $p$ set
+\[
+ U=\begin{pmatrix}0&1\\1&0\end{pmatrix}\oplus(-I_{d-2}),\qquad c=1 .
+\]
+For $0<p<1$ take
+$P=Q=\diag(1,1/(2p),p^{-3/4},\ldots,p^{-3/4})$.
+The diagonal entries of $A=B$ are $1-p^2,2p(1-p)$ followed by
+$d-2$ copies of $4p(1-p)$. Hence
+\begin{align*}
+ T&=1-p^2+(4d-6)p(1-p),\qquad N=2(d-1)p(1-p),\\
+ \Tr(PA)&=1-p^2+1-p+4(d-2)p^{1/4}(1-p),\\
+ V&=p(1-p)\big(4p+(d-2)p^{3/2}\big).
+\end{align*}
+As $p$ tends to zero with $d$ fixed, $TN^2/D_0^2$ tends to
+$(d-1)^2/4$.
+
+\medskip
+\noindent\textbf{Replacing the random weight.}
+For the upper estimate use singular frames in which
+$X=\diag(m_i)$, $0\le m_i\le1$, so $A=B=\diag(r_i)$,
+$r_i=1-m_i^2$. No diagonality of $P,Q$ is assumed. Put
+\[
+ \eta=\max_i r_i,\quad
+ \rho=\frac{\Tr A^2}{T},\quad
+ f=\frac{\real\Tr(U^\dagger A H)}T,\quad
+ K^2=\frac{\Tr(H^\dagger A H)}T,\quad K\ge0 .
+\]
+Then $|f|\le K$, $|\E f|^2\le K^2(1-\rho)$ and
+$\Var f\le K^2\rho$ by Cauchy--Schwarz, since
+$\Tr(X^\dagger A X)=T(1-\rho)$ and
+$\E\Tr(R^\dagger A R)=T\rho$. Also $\E(cf)=K^2$.
+
+For any bounded real random variable $g$ and real $b$,
+\begin{equation}\label{eq:error}
+ \left|\E g(c-f)\right|
+   \le\frac{D_0}T\left(\sqrt\eta\,\norm g_\infty+\norm{g-b}_2\right).
+\end{equation}
+Indeed $T(c-f)=\real\Tr(U^\dagger A W)$. After multiplying by
+$g$ and averaging, replace $gU$ by $gR+(g-b)X$ since $\E W=0$.
+Pair against $P^{-1/2}WQ^{-1/2}$ in Frobenius norm. The two
+other factors are controlled by
+\begin{align*}
+ \E\norm{P^{1/2} A R Q^{1/2}}_F^2
+   &\le\eta\,\Tr(PA)\Tr(QB),\\
+ \norm{P^{1/2} A X Q^{1/2}}_F^2
+   &\le\Tr(PA)\Tr(QB).
+\end{align*}
+These follow from $APA\preceq\Tr(PA)A\preceq\eta\Tr(PA)I$ and
+$X^\dagger A X\preceq B$. This proves \eqref{eq:error}.
+
+For any subset $I_0$ of the indices put
+\[
+ g_{I_0}=\sum_{i\in I_0}(1-m_i\real U_{ii}),\quad
+ N_{I_0}=\E(cg_{I_0}),\quad T_{I_0}=\sum_{i\in I_0}r_i .
+\]
+The $N_{I_0}$ add to $N$ over any partition by unitarity and
+centering. Since $0\le g_{I_0}\le2d$, $\E g_{I_0}=T_{I_0}$
+and $\eta\le T$, \eqref{eq:error} at $b=0$ gives
+\begin{equation}\label{eq:rough}
+ |N_{I_0}|\le K T_{I_0}+(2d+\sqrt{2d})D_0/\sqrt T .
+\end{equation}
+If $D_0\ge K\rho T/(8\sqrt\eta)$, use all indices. Indeed
+$KT\sqrt T\le8D_0\sqrt{\eta T}/\rho\le8D_0 d^{3/4}$ by taking
+the geometric mean of $\rho\ge T/d$ and $\rho\ge\eta^2/T$
+with weights $3/4,1/4$.
+
+\medskip
+\noindent\textbf{The small error regime.}
+Otherwise $K>0$. Use \eqref{eq:error} with $g=f$ and $b=\E f$.
+As $\rho\le\eta$,
+\[
+ \E f^2\ge K^2-2K\sqrt\eta D_0/T,\qquad
+ \Var f\ge \tfrac34 K^2\rho .
+\]
+Take $I_0=\{i:r_i\le\rho/16\}$. For $i\in I_0$ use
+\eqref{eq:error} with $g=(f-\E f)\real U_{ii}$ and $b=0$,
+so $\norm g_\infty\le2K$ and $\norm g_2\le K\sqrt\rho$. Then
+\begin{align*}
+ \operatorname{Cov}(f,c\real U_{ii})
+ &\ge \E[(f-\E f)f\real U_{ii}]-3K\sqrt\eta D_0/T\\
+ &\ge \Var f-2K^2(1-m_i)-3K\sqrt\eta D_0/T\\
+ &\ge \Var f-\tfrac12K^2\rho\ge\tfrac13\Var f .
+\end{align*}
+Here $1-\real U_{ii}\ge0$ and $1-m_i\le r_i$.
+By Cauchy--Schwarz,
+$\sqrt{\E|W_{ii}|^2}\ge K\sqrt{\rho}/(2\sqrt3)$ for such indices.
+Also
+\[
+ \sum_i r_i\sqrt{\E|W_{ii}|^2}
+ \le\sqrt V\sum_i r_i\sqrt{P_{ii}Q_{ii}}\le D_0
+\]
+by factoring $W=P^{1/2}(P^{-1/2}WQ^{-1/2})Q^{1/2}$.
+Thus $KT_{I_0}\le 2\sqrt3\,D_0/\sqrt\rho$.
+
+For the remaining indices let $J$ be the diagonal projection
+onto $I_0^c$. By unitarity
+$N_{I_0^c}=\real\E\Tr(R^\dagger J W)$.
+Since $JPJ\preceq\Tr(JP)I\preceq16\Tr(PA)I/\rho$,
+\[
+ |N_{I_0^c}|^2\le V\E\Tr(QR^\dagger JPJ R)\le16D_0^2/\rho .
+\]
+Combining with \eqref{eq:rough} and $\rho\ge T/d$ yields
+$|N|\sqrt T\le(2d+\sqrt{2d}+(4+2\sqrt3)\sqrt d)D_0$.
+This proves the stated upper estimate in both regimes.
+\end{proof}

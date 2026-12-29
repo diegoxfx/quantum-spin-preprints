@@ -1,5 +1,5 @@
 \subsection{How distinguishable must the other laboratories be?}
-Let $\alpha=901/[250(10+4\sqrt2)]$ and $\beta=1-1/\sqrt2$.
+Let $\alpha=901/[250(10+4\sqrt2)]$.
 The remaining results in this section concern exact finite trees
 with finitely many outcomes. Before a three-and-one split at a
 site with zero cross block, the other three cross blocks need
@@ -60,87 +60,47 @@ nonzero projectors. Ignore deterministic unitary steps when locating
 each designated site's first proper measurement.
 
 \begin{theorem}\label{th:neighbor_space}
-Let $w_E$ be the physical probability of reaching the earlier of
-these two first measurements with a split other than two and two.
-Let $w_R$ be the probability of reaching the later first measurement
-with all of the following properties, assessed before its outcome.
-\begin{enumerate}
-\item The earlier split was two and two. The later split is three and one.
-\item Both unrestricted sites still have accumulated rank at least three.
-\item At each of the three sites other than the later one,
-$L_j/P>1/(4\alpha)-1=0.08607\ldots$.
-\end{enumerate}
-Histories of zero physical weight need not be counted. Then
+Let $w_E$ be the physical probability of reaching the earlier
+of these two first measurements with a split other than two
+and two. The exact success probability satisfies
 \[
- p\le \tfrac14-(\tfrac14-\alpha)w_E+(\beta-\tfrac14)w_R.
+              p\le \tfrac14-(\tfrac14-\alpha)w_E .
 \]
-Moreover, if $p>1/4$, successes of probability at least $p-1/4$
-pass through the histories counted by $w_R$ and also have the
-following property. The later site, after its three-and-one split,
-makes a two-and-two measurement on an image of dimension three.
-Both outcomes can lead to positive successes and their two
-accumulated cross blocks have different determinant phases.
+In particular $1/4$ is sharp even with arbitrary reuse of the
+two four-dimensional spaces.
 \end{theorem}
 
-Thus $p=0.28$ would require $w_R\ge0.6994$. In particular the
-sharp value is $1/4$ if subsequent projectors at the designated
-sites always preserve the current image subspace, rotated along
-with any applied unitary. In that model a three-dimensional image
-cannot give two outcomes of rank two. The flag protocol stays
-within this class. The theorem leaves open unrestricted reuse of
-the four-dimensional space by both neighbors.
-
 \begin{proof}
-When a designated site has not yet measured, its effect is identity.
-Consequently $C=0$ and the physical density is $P$ at both first
-measurements just before observing the outcome. A path with no
-proper measurement at one of these sites cannot contribute positive
-success, since the terminal accumulated maps have rank two by
-Section~\ref{sec:repeat}. Here any discarded systems are retained
-as local environments.
+Just before the earlier measurement both designated sites
+have identity effects. The physical density equals $P$ there.
+A split other than two and two contains a rank-one projector.
+Test that projector against its complement first and then
+refine the complement. The rank-one outcome cannot contribute.
+The conditional proof of Theorem~\ref{th:31} bounds success
+by $\alpha P$ since the other designated site has zero cross
+block as well.
 
-At the earlier measurement, any proper split other than two and
-two includes a one-dimensional projector. Read that projector
-against its complement first, then refine the complement.
-Its rank-one outcome cannot contribute, and the other designated
-site still has zero cross block. Thus Theorem~\ref{th:31} gives
-$\alpha P$ as a conditional bound. Otherwise the earlier site
-is fixed from its first outcome onwards on every positive success.
-
-At the later first measurement a two-and-two split gives the quarter
-by \eqref{eq:binpred}. A split into two, one and one has at most one
-viable outcome, hence a predictable determinant phase and the same
-bound. Four rank-one outcomes cannot contribute. For a three-and-one
-split the quarter follows from Proposition~\ref{prop:after} if another
-site besides the earlier one is already fixed, or from
-Proposition~\ref{prop:eraseother} if the third condition fails.
-A rank below two precludes success. On the remaining histories
-\eqref{eq:trimissing} bounds the contribution by $\beta P$.
-These are disjoint stopping alternatives. Terminations before the
-relevant measurement contribute zero. Averaging proves the inequality.
-
-It remains to isolate successful paths within the last alternative.
-There the later site's rank-three outcome is its only viable one.
-Postpone this local map and all further turns at that site with
-a unique viable outcome as in Theorem~\ref{th:projective}.
-Here viability means admitting some positive success. Stop just
-before the first turn there with two viable outcomes, or before
-executing the postponed composition at the end. All other sites
-act on the simulated history, with the earlier site still fixed
-on contributing histories. At the chosen turn the later site is
-untouched in the simulation. Its instrument consists of the
-composed viable maps and an abstention completion.
-
-A turn with two viable outcomes must use projectors of ranks two
-and two, with both accumulated ranks two. If their determinant
-phases agree, \eqref{eq:binpred} applies. If the entering image has
-dimension two, both viable effects have the same support, so
-their phases necessarily agree by \eqref{eq:ring} and
-$X_i=H_{i0}T_i$. A sole final execution also has a predictable
-phase. The only cases left have entering dimension three and two
-different determinant phases. Count zero successes at these
-exceptional stops. All other stops pay at most one quarter of
-their $P$ weight. Since $P$ is a martingale and the simulated
-success products are unchanged, the successes outside the stated
-exceptional paths have total probability at most $1/4$.
+For a two-and-two split keep the measurement and postpone
+only the later site's operations with a unique viable outcome,
+as in Theorem~\ref{th:projective}. Stop just before its first
+turn with at least two viable outcomes, or before the final
+execution of its postponed composition. In the former case both
+viable projectors have rank two, since each needs rank at least
+two and their ranks sum to at most four. In the latter case the
+effect after execution is terminal and has rank two on positive
+answers. The earlier site is already fixed on contributing
+histories. The later site is still untouched in this simulation,
+so \cite[Lemma~3.1 or Theorem~3.3]{restrict} bounds the weight by
+$\sqrt{P_0P_1}/4\le P/4$ at the simulated stop, regardless of
+the determinant phases. Averaging this martingale bound back
+to the earlier measurement pays at most one quarter of its
+physical weight. The initial split type was known before its
+outcome. Histories missing a designated measurement cannot
+contribute. Summing gives the claim, with equality at $w_E=0$
+for the sign protocol.
 \end{proof}
+
+The estimate for the later site removes the exceptional
+three-and-one histories in the earlier analysis. The loss
+proportional to $w_E$ is an additional restriction on near
+maximizers within the exact problem.

@@ -1,0 +1,129 @@
+\section{The two phases on the diagonal}\label{sec:two}
+\begin{proof}[Proof of Lemma~\ref{lem:diag}]
+Use fixed row phases to make $a=\E(fU_{11})$ and
+$b=\E((1-f)U_{22})$ real and nonnegative. The variances are unchanged.
+Write
+\[
+ U=\begin{pmatrix}
+ \alpha e^{\mi\phi}&\beta e^{\mi\omega}\\
+ -\beta e^{\mi(\phi+\psi-\omega)}&\alpha e^{\mi\psi}
+ \end{pmatrix},
+ \quad \alpha,\beta\ge0,\quad \alpha^2+\beta^2=1,\quad
+ \zeta=\det U=e^{\mi(\phi+\psi)} .
+\]
+A zero entry leaves enough freedom to impose the determinant
+convention. Use measurable choices of phases. Put
+\begin{align*}
+ x_i&=\E U_{ii},\qquad X_i=\real x_i,\qquad
+ y_1=\E U_{12},\qquad y_2=-\E U_{21},\\
+ A&=\E\alpha^2,\qquad
+ L=\left(\sqrt{\Var(fU_{11})}+\sqrt{\Var((1-f)U_{22})}\right)^2,
+ \qquad K=A-L .
+\end{align*}
+If $K\le\max_i|x_i|^2$ then $L\ge\min_i r_{ii}$, which suffices.
+Assume henceforth that $K>\max_i|x_i|^2$.
+
+\medskip
+\noindent\textbf{A real quadratic form.}
+Set
+\[
+ m=\cos\phi,\quad n=\cos\psi,\quad
+ u=\norm{\sin\phi}_2,\quad v=\norm{\sin\psi}_2,\]
+\[
+ C=\E(mn)+uv,\quad p=(1+C)/2,\quad q=(1-C)/2.
+\]
+In the real Hilbert space $L^2\oplus\R$, $(m,u),(n,v)$ are
+unit vectors with inner product $C$. The two vectors
+$(f\alpha-am,au)$ and $((1-f)\alpha-bn,bv)$ have squared norms
+the two variances in $L$. Their sum has squared norm at most $L$.
+After expansion,
+\begin{equation}\label{eq:diagquadr}
+ K\le 2aX_1+2bX_2-a^2-b^2-2Cab .
+\end{equation}
+If $C=\pm1$ we have $n=\pm m$, so the right side is at most $X_1^2$,
+a contradiction. Thus $p,q>0$.
+
+The maximum in \eqref{eq:diagquadr} over $a,b\ge0$ is attained
+in the interior. On the boundary the right side is at most
+$\max_i X_i^2<K$. With $x_\pm=(X_1\pm X_2)/2$, the maximum and
+a useful auxiliary number are
+\[
+ K_*=\frac{x_+^2}p+\frac{x_-^2}q\ge K,\qquad
+ J=X_1X_2-CK_*=\frac{q x_+^2}p-\frac{p x_-^2}q.
+\]
+At the maximizing point $(a_*,b_*)$,
+\begin{equation}\label{eq:J}
+ J=(1-C^2)a_*b_*>0,\qquad J^2=(K_*-X_1^2)(K_*-X_2^2).
+\end{equation}
+
+\medskip
+\noindent\textbf{One weight for all four entries.}
+Let $\rho,\sigma\ge0$ with $\rho^2+\sigma^2=1$ and put
+\[
+ \lambda=2\rho\sigma,\quad Z=(1+\real\zeta)/2,\quad
+ d=1+\lambda(Z-\E Z).
+\]
+This weight has bounded inverse. Indeed $d\ge1-\lambda\E Z$,
+and a zero lower bound forces $Z=d=1$ almost surely.
+We will prove
+\begin{equation}\label{eq:two}
+ K_*+\lambda J\le\E(d\alpha^2),\qquad
+ \rho^2|y_1|^2+\sigma^2|y_2|^2\le\E(d\beta^2).
+\end{equation}
+
+The half-sum and half-difference of $(m,u),(n,v)$ are orthogonal
+with squared norms $p,q$. The squared norm of the projection of
+$(\alpha,0)$ onto their span is $K_*\le A$.
+As $|\E(\sin\phi\sin\psi)|\le uv$, both $\E Z$ and
+$\E\cos^2((\phi-\psi)/2)$ are at most $p$. The identity for
+$(\cos\phi+\cos\psi)/2$ and Cauchy--Schwarz then give
+$x_+^2/p\le \E(\alpha^2 Z)$. Consequently
+\[
+ K_*+\lambda J=(1-\lambda p)K_*+\lambda x_+^2/p
+       \le (1-\lambda p)A+\lambda\E(\alpha^2 Z)
+       \le\E(d\alpha^2).
+\]
+
+For the other comparison use the two functions
+\[
+ \rho e^{\mi\omega}/\sqrt d,\qquad
+ \sigma e^{-\mi(\phi+\psi-\omega)}/\sqrt d
+\]
+in complex $L^2$. Their Gram matrix has trace $w=\E(1/d)$ and
+determinant $\rho^2\sigma^2(w^2-|z|^2)$ where $z=\E(\zeta/d)$.
+We show that the Gram matrix is bounded by the identity.
+
+For $\mu=\E Z<1$ convexity in $Z$ and the chord through zero
+and one give
+\[
+ w\le\frac{1-\mu}{1-\lambda\mu}+
+            \frac{\mu}{1+\lambda(1-\mu)}
+        \le 1+\mu\le2 .
+\]
+If $\mu=1$ we have $w=1$. Under the probability measure of density
+$1/(wd)$, marked by a tilde,
+\[
+ \frac{w-1}{w^2}=\widetilde{\Var}(d)
+       =\frac{\lambda^2}4\widetilde{\Var}(\real\zeta)
+       \le\frac{\lambda^2}4\left(1-\frac{|z|^2}{w^2}\right).
+\]
+Here $\E d=1$ and $|\zeta|=1$. Thus the identity minus the Gram
+matrix has nonnegative trace and determinant. The squared norm of
+the two inner products with $\sqrt d\,\beta$ is bounded by
+$\E(d\beta^2)$, proving the second part of \eqref{eq:two}.
+
+\medskip
+\noindent\textbf{Recovering the variances.}
+Adding the two inequalities in \eqref{eq:two} gives
+\[
+ \rho^2(1-K_*-|y_1|^2)+\sigma^2(1-K_*-|y_2|^2)\ge2\rho\sigma J.
+\]
+Since $J>0$, both coefficients on the left are nonnegative with
+product at least $J^2$. By \eqref{eq:J} and $K_*\ge K>\max_i|x_i|^2$,
+\[
+ (1-K-|y_1|^2)(1-K-|y_2|^2)
+   \ge J^2\ge(K-|x_1|^2)(K-|x_2|^2).
+\]
+This reads $(r_{12}+L)(r_{21}+L)\ge(r_{11}-L)(r_{22}-L)$,
+which is \eqref{eq:diag}.
+\end{proof}

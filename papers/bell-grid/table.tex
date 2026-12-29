@@ -1,0 +1,142 @@
+\section{The exceptional sign table}\label{prices}
+We need a concave function of the four numbers in \eqref{pops}.
+The following special case of a square-root inequality has a
+short proof by a two-dimensional trace norm.
+
+\begin{lemma}\label{area}
+For nonnegative $A,B,C,D,c$, the function
+\[
+ \left(Ax_1y_1+Bx_1y_2+Cx_2y_1+Dx_2y_2
+              +c\sqrt{x_1x_2 y_1y_2}\right)^{1/2}
+\]
+on nonnegative coordinates is increasing in each coordinate
+in the weak sense. It is jointly concave if
+$c\ge 2|\sqrt{AD}-\sqrt{BC}|$.
+\end{lemma}
+\begin{proof}
+Monotonicity follows from the formula. First suppose that
+$c\le2(\sqrt{AD}+\sqrt{BC})$. Choose a two by two complex matrix
+$T$ with squared moduli $A,B,C,D$ in row order and
+$2|\det T|=c$. This is possible by varying one phase.
+Writing $X=\diag(x_1,x_2)$, $Y=\diag(y_1,y_2)$, the function
+is the trace norm of $\sqrt X T\sqrt Y$ since the square of
+that norm is the squared Frobenius norm plus twice the absolute
+determinant. It equals
+\[
+       \inf_{H\succ0}\tfrac12\Tr(XH+TYT^\dagger H^{-1}).
+\]
+Indeed insert $\sqrt H H^{-1/2}$ between $\sqrt X$ and $T$,
+use the trace norm bound by the product of Frobenius norms and
+then the arithmetic-geometric mean. For positive definite $X$
+and $TYT^\dagger$ equality follows by taking
+$H=X^{-1/2}(\sqrt X TYT^\dagger\sqrt X)^{1/2}X^{-1/2}$.
+Singular cases follow by adding $\epsilon I$ to both positive
+matrices and taking the limit, using monotonicity of the
+variational bound. An infimum of linear functions is concave.
+
+If $c>2(\sqrt{AD}+\sqrt{BC})$, fix $t>0$. Increase $B$ to
+$B'=B+\ell t$, $C$ to $C'=C+\ell/t$ and decrease $c$ to
+$c'=c-2\ell$. Choose $\ell\in[0,c/2]$ with
+$c'=2(\sqrt{AD}+\sqrt{B'C'})$ by continuity. This gives a
+concave majorant by the first case and the arithmetic-geometric
+mean. It agrees with the desired function when $t^2=x_2y_1/(x_1y_2)$.
+Thus on the interior the function is the infimum of these
+majorants. Extend by continuity.
+\end{proof}
+
+\subsection{A function for the four sites}
+For each site suppress its index and put
+\begin{align*}
+ m&=\mu_++\mu_-,\qquad n=\nu_++\nu_-,\quad
+ a=(\mu_+-\mu_-)/m,\quad b=(\nu_+-\nu_-)/n,\\
+ z&=(a+b)/2,\quad w=(a-b)/2,\quad x=ab,\qquad
+ d=1-\sqrt{(1-a^2)(1-b^2)},\\
+ r&=(d+x)/2,\qquad s=(d-x)/2.
+\end{align*}
+A zero $mn$ gives the value zero below. Otherwise $d\ge|x|$ by
+Cauchy--Schwarz, and
+\begin{equation}\label{rs}
+ r,s\ge0,\qquad r+s=d\le1,\qquad
+ z^2=r(1-s),\quad w^2=s(1-r).
+\end{equation}
+Define
+\begin{align*}
+ K={}&1-d_1d_2d_3d_4
+    +2(r_1r_3+s_1s_3)(r_2r_4+s_2s_4)\\
+    &+2[z_1z_3(z_2z_4+w_2w_4)+w_1w_3(z_2z_4-w_2w_4)],\\
+ \mathcal F={}&\left(K\prod_i m_i n_i\right)^{1/2}.
+\end{align*}
+At the root $K=1$ and $\mathcal F=1$. At a counted answer
+$(r_i,s_i,z_i,w_i)$ is $(1,0,\eta_i,0)$ for bit zero and
+$(0,1,0,\eta_i)$ for bit one. Thus $K=4$ by
+\eqref{exception} and $\mathcal F\ge4h$.
+
+By symmetry we need only check one local turn at site 1.
+Use unscripted $d,x,z,w,r,s$ for site 3. Put
+\begin{align*}
+ A&=r_2r_4+s_2s_4,\qquad B=r_2s_4+s_2r_4,\qquad D=A+B=d_2d_4,\\
+ T&=z_2z_4+w_2w_4,\qquad U=z_2z_4-w_2w_4,\\
+ P&=1-dB+xA,\quad Q=1-dB-xA,\quad L=2zT,\quad N=2wU.
+\end{align*}
+Then $K=1-d_1d B+x_1xA+2z_1zT+2w_1 wU$. With the four
+populations at site 1,
+\begin{align*}
+ m_1n_1 K={}&(P+L)\mu_+\nu_+ +(P-L)\mu_-\nu_-\\
+            &+(Q+N)\mu_+\nu_- +(Q-N)\mu_-\nu_+
+                        +4dB\sqrt{\mu_+\mu_-\nu_+\nu_-}.
+\end{align*}
+Lemma~\ref{area} therefore suffices if
+\begin{equation}\label{test}
+ P\ge |L|,\qquad Q\ge|N|,\qquad
+ \left|\sqrt{P^2-L^2}-\sqrt{Q^2-N^2}\right|\le 2dB .
+\end{equation}
+
+\subsection{Bounding the two square roots}
+Put $\rho=\sqrt D$, so $0\le B\le D\le\rho\le1$. Both $V=T,U$
+obey
+\begin{equation}\label{TV}
+                      D-2B\le V^2\le(\rho-B)^2 .
+\end{equation}
+Indeed $D-2B=x_2 x_4$ and
+$V^2-x_2x_4=(z_2 w_4\pm w_2 z_4)^2$ with the corresponding sign.
+For the upper bound use \eqref{rs} and Cauchy--Schwarz:
+\begin{align*}
+ |V|&\le\sqrt{r_2(1-s_4)}\sqrt{r_4(1-s_2)}
+          +\sqrt{s_2(1-r_4)}\sqrt{s_4(1-r_2)}\\
+ &\le\sqrt{(d_2-B)(d_4-B)}\le\rho-B .
+\end{align*}
+The last step uses $d_2+d_4\ge2\rho$.
+
+Define $R\ge0$ by
+\begin{align*}
+ R^2&=(1-dD)^2+4rsD(1-D)\\
+    &=(1+xD)^2-4r(1-s)D=(1-xD)^2-4s(1-r)D.
+\end{align*}
+We claim $P\ge |L|$ and $R-2rB\le\sqrt{P^2-L^2}\le R+2rB$.
+Write $P=1+xD-2rB$ and $k=\sqrt{r(1-s)}\ge r$. For
+$0\le v\le\rho$ consider
+\[
+         Y(v)=\sqrt{(1+xD-2rv)^2-4k^2(\rho-v)^2}.
+\]
+As $1+xD\ge2k\rho$, we have
+$1+xD-2rv\ge2k(\rho-v)$ throughout. Thus \eqref{TV} implies
+$P\ge |L|$ and $\sqrt{P^2-L^2}\ge Y(B)$. The function $Y$ is
+the geometric mean of two nonnegative affine functions. Concavity
+and $Y(0)=R$, $Y(\rho)=1+xD-2r\rho\ge R-2r\rho$ give the lower
+bound, also valid for $\rho=0$ by direct evaluation.
+For the upper bound expand using the first part of \eqref{TV},
+\[
+ P^2-L^2\le R^2+4rB(1-2s-xD)+4r^2B^2,\qquad
+ R^2-(1-2s-xD)^2=4s(1-s)(1-D)\ge0 .
+\]
+Exchanging $r,s$ and $T,U$ proves the analogous bounds for $Q,N$.
+Now \eqref{test} follows by the triangle inequality.
+
+By Lemma~\ref{area}, $\mathcal F$ is nonnegative, increasing
+in each local population and jointly concave in the four
+populations of any single site. It is continuous also at zero
+mass by boundedness of $K$. Composing with \eqref{pops} gives
+concavity in the local effect. Thus its reference expectation
+cannot increase in any local turn. Summing over answers and
+then truncating arbitrarily late proves Theorem~\ref{fixed}.
+The argument works for all outcome spaces by conditional Jensen.

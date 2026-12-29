@@ -1,0 +1,68 @@
+\section{The separable cap near zero}\label{sec:sep}
+Use the variables $m,n,l_i,l_j$ from \secn{sec:local}. Write
+$D_0=\Tr(Q_iP_j)$. Since
+$xx^\dagger\preceq mQ_i,\ yy^\dagger\preceq nP_j$,
+\[
+ |x^\dagger y|^2\le mn D_0.
+\]
+Hence the real matrix with diagonal $D_0,mn$ and off-diagonal
+$\chi$ is positive. Its entries are linear evaluations of the
+product effect. On hits its three entries are $d,1,1$. Subtract
+the hit contribution from the separable identity to get
+\begin{equation}\label{eq:schur}
+              (s-\chi)^2\le (D_0-ds)(mn-s),
+              \qquad D_0\ge ds,\quad mn\ge s .
+\end{equation}
+
+Suppose $s>c$ and $s>0$. By \eqref{eq:min} take $u\le\mu$,
+$v\le\nu$ positive with $uv=s$. Put $C_i=\Tr(Q_i-uI)$ and
+$C_j=\Tr(P_j-vI)$. The trace of a product of positive operators
+is at most the product of their traces. Expanding $D_0$ gives
+\[
+ D_0-ds\le (u+C_i)(v+C_j)-s .
+\]
+Using Cauchy--Schwarz in two dimensions and arithmetic means,
+\begin{align}
+ 2s-c&\le s+\sqrt{\big[(u+C_i)(v+C_j)-s\big](mn-s)}\notag\\
+ &\le\sqrt{(u+C_i)(v+C_j)mn}\notag\\
+ &\le [d-(d-1)u][d-(d-1)v]\le[d-(d-1)\sqrt s]^2 .
+ \label{eq:AM}
+\end{align}
+Indeed $m+u+C_i=2d-(d-1)(l_i+u)\le2d-2(d-1)u$,
+and analogously at $j$. The right side of \eqref{eq:AM}
+decreases with $s\in[0,1]$ while the left side increases.
+In the range of \eqref{eq:sep} there is a unique equality point
+$\lambda^2$ in that interval. It is at least $c$ since
+$d-(d-1)\lambda\ge\lambda$. This also covers $s\le c$.
+
+For attainment, use $e=f=w=e_1$ in the common bases.
+Let $L=d-(d-1)\lambda$ and give all four diagonal blocks the
+matrix $\diag(L,\lambda,\ldots,\lambda)$. Set
+\[
+             X_i=\sqrt{|c|}\,e_1 e_1^\dagger,\qquad
+             X_j=\operatorname{sgn}(c) X_i .
+\]
+They give positive effects of trace $2d$ with $\chi=c$.
+We have $L+\sqrt{|c|}\le2\lambda$. For $c\ge0$ this follows from
+$c=2\lambda^2-L^2$ and $(2\lambda-L)^2-c=2(L-\lambda)^2$,
+since $L\le\sqrt2\lambda$.
+For negative $c$ in the claimed range, $\lambda\ge 2d/(2d+1)$,
+hence $L\le3\lambda/2$ and
+$(2\lambda-L)^2+c=2\lambda(3\lambda-2L)\ge0$.
+
+The initial effects are of type \eqref{eq:listdata} with
+$2a_k=L+(X_k)_{11},\ 2b_k=L-(X_k)_{11}$ and $r_k=\lambda$.
+Thus $a_k,b_k\le\lambda$ and
+$a_i a_j+b_i b_j=(L^2+c)/2=\lambda^2$.
+Theorem~\ref{th:lists} achieves the separable maximum using
+just the two signs. At $s=(d+c)/(d+1)$ the last right side of
+\eqref{eq:AM} minus $2s-c$ is $d(d-1)(1-\sqrt s)^2$, strictly
+positive for $c<1$. This proves the strict separation and
+completes Theorem~\ref{th:main}.
+
+For example at $d=2$, $c=0$ one has $L=\sqrt2\lambda$ and
+$\lambda=2(\sqrt2-1)$. At this same input with the two signs
+fixed as the only alternatives, \eqref{eq:listlo} gives
+$\lambda^2(2\sqrt2-2)=\lambda^3$. This last formula does not
+bound the larger local game in which the common vector at the
+hit can be chosen freely.

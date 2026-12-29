@@ -1,0 +1,146 @@
+\input{header}
+\begin{abstract}
+From a single coherent choice of two Bell matchings on a
+square, four laboratories can produce two diagonal Bell pairs
+with probability $1/4$. We derive a necessary condition on
+every improvement by local operations and classical communication.
+At each exact answer take a product $U$ of two neighboring
+support ratios. For any fixed determinant-one changes of
+coordinates put $Y=SUT$, $w(Y)=\Tr(Y^\dagger Y)/2$.
+For every unit phase $\delta$ we prove
+\[
+ p\left(4-3\,\E_{\rm succ}
+     \frac{w(Y)-\real(\ol\delta\det Y)}{w(Y)+|\det Y|}\right)\le1 .
+\]
+Here $p$ is the probability of the selected answers, with no
+condition on the other records. The coordinates and phase can
+also be chosen from a partial transcript at a specified stopping
+line. The proof reduces a quadratic form for each pair of
+laboratories to a real form with scalar Hessian. An exact
+reflection identity relates the two reductions on a successful
+record. The resulting bound is sharp at zero deviation. We
+characterize simultaneous zero deviation in the limit by a real
+positive semidefinite Gram test.
+\end{abstract}
+
+\section{One copy, two pairings}
+Each site $I=A,B,C,D$ holds a flag and a data qubit. Let
+$\Phi=(\ket{00}+\ket{11})/\sqrt2$. The input and the desired
+output are
+\begin{equation}\label{input}
+ \psi=\frac{\ket{0000}\Phi_{AB}\Phi_{CD}+
+            \ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2},\qquad
+                  \Psi=\Phi_{AC}\Phi_{BD}.
+\end{equation}
+The parties have no other shared entanglement. They can retain
+local quantum memory, use any local ancillas, communicate in any
+order, and apply local corrections at a heralded outcome.
+Success means exactly the pure output $\Psi$. One may count
+any measurable subset of the exact answers.
+
+The exact optimum for complete separable instruments (SEP)
+is $1/3$ \cite[Theorem~6.1]{cross}. For local operations and
+classical communication (LOCC), an upper bound below $0.30$
+is known \cite[Theorem~1.1]{post}. We use neither bound in
+the proof. A protocol at $1/4$ reads the four flags in the
+Hadamard basis and accepts odd parity. Each accepted record
+has the difference of the two data pairings divided by $\sqrt{32}$,
+which is two singlets of squared weight $1/32$, by the identity
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$
+with $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+There are eight such records.
+
+\subsection{The product to be predicted}
+Keep local Kraus records, with local environments read out at
+termination. The target is pure, so the fine positive answers
+remain exact. At each site write its cumulative map in flag
+blocks as $[I_0,I_1]$, using the site letter in place of $I$.
+At a fine answer all eight blocks can be taken as invertible
+two by two matrices by \secn{local}. Put
+\begin{equation}\label{product}
+      U=D_1^\pt D_0^{-\pt} C_0^{-1} C_1 .
+\end{equation}
+This is a product of two support ratios in input coordinates.
+It is unchanged by left multiplication of either local map by
+an invertible output filter. The choice $C,D$ fixes the notation.
+By symmetries of the input we may use any neighboring pair,
+interchanging the flags as necessary.
+
+Let $\tau=\Tr/2$ and $w(X)=\tau(X^\dagger X)$ also for rectangular
+matrices, always with divisor two. For $\abs\delta=1$ define
+\begin{equation}\label{loss}
+ \mathcal L_\delta(Y)=
+ \frac{w(Y)-\real(\ol\delta\det Y)}{w(Y)+|\det Y|}\ \in[0,1] .
+\end{equation}
+For invertible $Y$ this vanishes exactly on positive multiples
+of unitaries of determinant $\delta$, by the arithmetic-geometric
+mean of squared singular values. More explicitly, let
+$\rho=(s_1-s_2)/(s_1+s_2)$ for singular values $s_1\ge s_2>0$,
+and $\phi=\arg(\ol\delta\det Y)$. Then
+\[
+       \mathcal L_\delta(Y)=
+                 \rho^2+(1-\rho^2)\sin^2(\phi/2).
+\]
+A fixed determinant phase of the neighboring product already
+gives the sharp quarter bound for local protocols
+\cite[Theorem~16.3(ii)]{cross}, even when the two singular
+values differ. The estimate here quantifies the
+dispersion necessary when the phase and singular values
+vary together. It does not recover that phase-only theorem
+for every nonconformal product.
+
+The mean below uses physical probabilities conditioned on the
+selected answers, never a uniform distribution on transcripts.
+
+\begin{theorem}\label{main}
+Let $p>0$ be the probability of the selected answers. For any
+$S,T\in {\rm SL}_2(\C)$ and phase $\delta$ fixed in advance,
+\begin{equation}\label{mainbound}
+ p\big(4-3\,\E_{\rm succ}\mathcal L_\delta(SUT)\big)\le 1 .
+\end{equation}
+The inequality holds for LOCC of arbitrary depth with answers
+announced in finite time. It also holds for adaptive turns in
+which either $C,D$ or $A,B$ perform a complete product-Kraus
+refinement of a separable instrument on that pair. The pair
+chosen in each turn can depend on all previous outcomes.
+\end{theorem}
+
+The matrices $S,T$ are parameters of the inequality and cost
+no physical resources. They act on a classical description of the
+successes. They need not be unitary. Section~\ref{stops} gives
+a causal extension in which they can be chosen during the
+protocol. Section~\ref{real} gives a stronger weighted inequality
+in the zero-deviation case.
+
+\begin{cor}\label{threshold}
+To attain $p>1/4$, in every common choice of $S,T,\delta$
+the physical success law must have
+\[
+      \E_{\rm succ}\mathcal L_\delta(SUT)
+                              \ge \frac{4p-1}{3p}.
+\]
+In particular $p=0.27$ requires at least $8/81$.
+If $SUT$ is always proportional to a unitary, this requires
+\[
+   \left|\E_{\rm succ}\frac{\det U}{|\det U|}\right|
+      \le\frac{2/p-5}{3}.
+\]
+At $p=0.27$ the upper limit on this circular mean is $65/81$.
+\end{cor}
+\begin{proof}
+Rearrange \eqref{mainbound}. In the conformal case maximize the
+real part of the mean phase over $\delta$.
+\end{proof}
+
+We give all ingredients of the inequality below. The estimate
+is a restriction on the law of the successful products. It
+does not give a universal upper bound of $1/4$ when the law
+itself is free.
+
+\input{local}
+\input{reduction}
+\input{terminal}
+\input{stops}
+\input{gram}
+\input{references}
+\end{document}

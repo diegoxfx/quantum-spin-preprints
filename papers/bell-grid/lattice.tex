@@ -1,0 +1,92 @@
+\section{An adaptive search with rotating bases}\label{lattice}
+The support bases in this section may vary between outcomes.
+In return we specify the allowable accumulated effects before
+the first local drop to rank two. This restriction concerns how
+a protocol is built. The result does not rely on rounding arbitrary
+trees to a mesh.
+
+\subsection{The local alphabet}
+For each site take an unnormalized oriented effect $E$,
+with the common initial scale $E=M I_4$. Thus its physical
+cumulative effect before any optional randomization is $E/M$.
+A live letter is
+\begin{equation}\label{letter}
+ E=\sum_{j=0}^1\sum_{\epsilon=\pm1} n_{j\epsilon}
+                     f_{j\epsilon}f_{j\epsilon}^\dagger,\qquad
+ f_{j\epsilon}=\frac1{\sqrt2}\binom{u_j}{\epsilon v_j},
+ \qquad 0\le n_{j\epsilon}\le M .
+\end{equation}
+The $n_{j\epsilon}$ are integers. Each of $u_0,v_0$ has angle
+an integral multiple of $\pi/4$ in the real data plane. The
+columns $u_1,v_1$ are the respective positive quarter turns.
+We require $n_{j+}+n_{j-}>0$ for both $j$. Otherwise one flag
+block already lacks full rank and \eqref{ring} excludes success.
+
+At a site of rank three or four choose any collection of live
+children with strictly smaller trace and sum at most $E$ in
+positive semidefinite order. Repetitions are allowed. Discard
+the remaining effect, which need not be in the alphabet. The
+bases for each new child are free among the given angles.
+Use any order of sites and history dependence. A branch whose
+remaining aim is impossible may always abort. Equivalently
+these splits are made using cumulative square roots followed
+by arbitrary local isometries, without reading out the data
+unless required by the protocol.
+
+At rank two the map has a fixed support:
+$R=L U$ with $U v_j=\epsilon_j u_j$, where $\epsilon_j$ is
+the single occupied sign in column $j$. This $U$ is in the
+order-sixteen group $G$ of rotations through multiples of
+$\pi/4$ and their products with a reflection. Put
+$a=n_{0+}+n_{0-}$ and $b=n_{1+}+n_{1-}$. The two eigenvalues
+of the physical $P$ block are $a/(2M),b/(2M)$.
+Allow arbitrary local instruments on the remaining support,
+including when other sites still use the alphabet. Any branch
+retaining the possibility of success must preserve that support,
+by \eqref{ring}. Subsequent measurements need not lie in the
+alphabet at this site. In particular the last filters may have
+complex entries and unrestricted strengths.
+
+\subsection{The determinant upper bound}
+In a scalar recursion, remove a site the first time it reaches
+rank two, retaining its $U$ in the cyclic product. Charge the
+factor $\sqrt{ab}$. Once all four sites have been removed, return
+zero unless the ordered product of the four matrices is $-I$.
+For a compatible product the payoff, in probability units, is
+\begin{equation}\label{price}
+                   \frac{\prod_i\sqrt{a_i b_i}}{32 M^4}.
+\end{equation}
+Add the child values at each split, and maximize over all live
+splits and active sites.
+
+This recursion is an upper bound even with communication from
+sites already removed. Indeed for a fixed rank-two support use
+the factor $2M\sqrt{\det P}$ with $P$ in physical units. In
+subsequent splits the sum of these factors cannot increase.
+For positive matrices of size two this follows from
+\[
+ \sqrt{\det P}=\inf_{H\succ0,\,\det H=1}\Tr(HP)/2 .
+\]
+Use equality for invertible $P$ and continuity at the boundary.
+Thus the maximized continuation value for the open sites,
+multiplied by the current factors of the removed sites and
+divided by $32M^4$, is superadditive on every step. The maximum
+already permits the best open-site choice after each feedback
+message. With all sites removed the upper bound follows from
+\eqref{ring}, since $h=\prod_i\sqrt{\det P_i}/2$ on an exact
+answer. This proves the claim by induction, or by conditional
+expectation and truncation for arbitrary extra turns.
+
+An unequal pair of weights can satisfy the cycle condition and
+still fail to give a physical answer. Replacing each $\sqrt{ab}$
+by $\min(a,b)$ gives an attainable strategy value if the
+corresponding choices in the recursion are used. Indeed at a
+removed site project by a filter onto equal weights, retaining
+that successful support and discarding the rest. Independent
+equalization leaves exactly the sign construction of
+\secn{leaf}, up to the chosen unitaries and probabilities.
+Replacing $\sqrt{ab}$ by $(a+b)/2$ instead gives one half of
+the reference probability of compatible supports in the tree
+stopped at first rank two at each site. Each such effect has
+reference mass $(a+b)/(4M)$. This different objective can
+overestimate the physical probability.

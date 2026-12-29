@@ -1,0 +1,89 @@
+\section{What a certificate must control}\label{sec:dual}
+Let $h_j$ denote the success weight of any chosen finite LOCC
+continuation on $\eta_{R_j}$, including all the factors in
+$R_j$. One can choose different continuations for different $j$.
+By Theorems~\ref{th:prefix} and~\ref{th:cost},
+\begin{equation}\label{eq:ratio}
+        p_*=\sup_{J,(R_j),\text{ continuations}}
+        \frac{\sum_j h_j}
+             {\sum_j\Tr R_j+2\tn{\sum_j\Pi X(R_j)}} .
+\end{equation}
+Indeed the quotient is achievable by preparing the list and
+discarding the extra outcome. Conversely the balanced lists
+already suffice to recover the optimum. The statement holds
+also at horizon $n\ge4$ with suffixes of at most $n-4$ turns.
+
+For a fixed frame the supremum in \eqref{eq:ratio} can be
+restricted to lists of at most $1+2\dim_{\C}\cV$ distinct
+prescriptions, allowing their unitary copies in the implementation.
+To see this, append the minimal discard after averaging and
+normalize the total trace to one. Require only the projected
+cross blocks to have mean zero. The same coefficient elimination
+as in Theorem~\ref{th:prefix} gives the result. A zero-payoff
+outcome can be included in this count. For a frame with real
+entries, allowing a prescription and its complex conjugate
+as copies gives the further bound $1+\dim_{\C}\cV$. Indeed
+conjugate every Kraus matrix in a continuation to obtain a
+continuation for the conjugate state with identical payoff.
+There is no physical antiunitary operation. The projection
+commutes with conjugation by the real frame, and the remaining
+mean constraint is in its real fixed space.
+
+\begin{theorem}[A common linear test]\label{th:test}
+Fix $p>0$. Then $p_*\le p$ if and only if for every frame
+there is a matrix $W\in\cV$, $\norm W_{\op}\le1$, such that
+every $R\succeq0$ and every finite continuation satisfy
+\begin{equation}\label{eq:test}
+       h(R)\le p\,[\Tr R+2\real\Tr(W^\dagger X(R))].
+\end{equation}
+The test matrix may depend on the entire frame but must be
+common to all these continuations. If the frame is real it
+may be taken real.
+\end{theorem}
+\begin{proof}
+Summing \eqref{eq:test} on a balanced list proves sufficiency.
+For necessity, the constraints in $W$ are closed half spaces
+in a compact convex set. If they have no common solution,
+a finite list already fails. For this list minimize over the
+compact set the largest of the violations
+\[
+          h_j-p\Tr R_j-2p\real\Tr(W^\dagger X(R_j)).
+\]
+The minimum is positive. By finite-dimensional minimax for
+bilinear functions, a probability mixture of the listed tests
+has strictly positive violation for every $W$. Equivalently
+separate the compact convex set of vectors of violations
+from the nonpositive orthant. Scale the $R_j$ by those mixture
+weights and use
+\[
+ \max_{W\in\cV,\ \norm W_{\op}\le1}\real\Tr(W^\dagger X)
+        =\tn{\Pi X}.
+\]
+This follows from trace-norm duality since projecting any
+contraction still gives a contraction. The mixture contradicts
+\eqref{eq:ratio}. For a real frame, average any feasible
+$W$ with its conjugate.
+\end{proof}
+
+For example at $p=1/4$ a single prescription with
+$4h(R)>\Tr R+2\tn{\Pi X(R)}$ suffices to disprove optimality.
+A list can be stronger since its cross blocks can cancel. A
+common test is also necessary for any larger proposed upper
+bound. One must bound the continuation from each prepared state,
+not simply inspect the entanglement of the four input flags.
+
+\begin{cor}\label{cor:support}
+For a given frame, the exact
+value $h_{\rm opt}(R)$, defined as the supremum of physical
+weights of finite continuations, satisfies
+\[
+ h_{\rm opt}(R)\le h_{\rm opt}
+ \left(\int \diag(U_0,U_1)\,R\,\diag(U_0,U_1)^\dagger\,\dd U\right).
+\]
+\end{cor}
+\begin{proof}
+Each orbit point has the same value by local unitary equivalence.
+A finite convex decomposition of the integral can be split at
+$D$ by Lemma~\ref{lem:represent}, followed by the appropriate
+continuation. This argument allows an additional turn.
+\end{proof}

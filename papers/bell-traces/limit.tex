@@ -1,0 +1,62 @@
+\section{Vanishing support and output errors}\label{sec:limit}
+In the reference normalization let $E_i=K_i^\dagger K_i$ be of
+trace four, with upper-right flag block $X_i^{\rm loc}$, and
+define the continuous function
+\[
+ \Delta(E)=\min_{i\ne j}
+       \big(\lambda_3^\downarrow(E_i)+\norm{X_j^{\rm loc}}_{\op}\big).
+\]
+Here $\lambda_3^\downarrow$ is the third largest eigenvalue.
+The zero set is exactly \eqref{eq:stop}. Let $w(E)$ be the
+physical visit weight in this normalization, namely
+$\norm{(\bigotimes_i\sqrt{E_i})\psi}^2$.
+
+\begin{theorem}\label{th:limit}
+Consider a sequence of finite LOCC protocols with arbitrary
+depths and output corrections included. Suppose the total weight
+of the accepted output orthogonal to $Y$ tends to zero. Fix any
+$\epsilon_n\downarrow0$. Let $D_n$ be the event that a fine record
+with $\Delta(E)\le\epsilon_n$ is visited, and $p_n$ the answer
+probability. At the first visit on $D_n$, evaluate $P_s$ as in
+Section~\ref{sec:reduce}. Then
+\begin{align}
+ \Pr_\psi(\text{answer},D_n)
+ &\le \aP\,\E_{\rm ref}[\sqrt{P_0P_1}\,;\,D_n]+o(1)
+    \le \aP\,\Pr_\psi(D_n)+o(1),\label{eq:cond}\\
+ p_n&\le\aP+(1-\aP)\Pr_\psi(D_n^c)+o(1).\label{eq:avoid}
+\end{align}
+For exact outputs and exact stops one can drop the $o(1)$.
+\end{theorem}
+\begin{proof}
+At the first visit keep the tuple $E$ and the accepted
+continuation map $\Lambda$, taken from input dimension four
+per site to two, absorbing the polar isometries of $K_i$.
+The laws on the visit event under the reference input are
+subprobability measures on a common compact space, using the
+closed set of limits of finite LOCC accepted maps. Both the
+accepted weight and its part orthogonal to $Y$ on
+$(\bigotimes_i\sqrt{E_i})\psi$ are continuous in $(E,\Lambda)$.
+
+Take any subsequential weak limit. Almost surely for this
+measure $\Delta(E)=0$ and the orthogonal weight is zero, the
+latter by nonnegativity and the error assumption. At each such
+point with positive answer weight, $\Lambda$ maps that input
+exactly to a multiple of the pure target. By the radial inclusion
+of \cite[Theorem~4.1]{herald}, finite LOCC continuations can
+implement scalar multiples of this accepted map exactly with
+factors tending to one. Theorem~\ref{th:phase} at zero cross
+block therefore bounds its weight by $\aP\sqrt{P_0P_1}$,
+also in degenerate cases by the rank cuts. Integrate and use
+continuity of the weights. On $\Delta=0$ the two matching
+vectors are orthogonal, so $w(E)=(P_0+P_1)/2\ge\sqrt{P_0P_1}$.
+This proves \eqref{eq:cond} along every subsequential limit.
+Allowing all remaining records to succeed gives \eqref{eq:avoid}.
+For exact stops and outputs use the same pointwise estimates
+directly.
+\end{proof}
+
+For example a sequence approaching $29\%$ success with vanishing
+conditional infidelity must avoid such visits on at least
+$1.39\%$ of all physical runs asymptotically. This is a
+necessary condition only. The argument gives no rate for the
+error term as a function of $\epsilon_n$ and the infidelity.

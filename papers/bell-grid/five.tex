@@ -1,0 +1,201 @@
+\section{An apparent counterexample and the cost of compatibility}
+\label{five}
+We show explicitly how a finite search can exceed $1/4$ after
+one forgets a constraint on the five sign patterns. Even the
+determinant weights can be kept in the misleading calculation.
+The obstruction is stable under small perturbations.
+
+\subsection{Five words and a sharp angular obstruction}
+Write a word by the subset where $\sigma_i=-1$ in the oriented
+order $A,D,C,B$. Use the labels
+\[
+       O=\varnothing,\quad A'=13,\quad B'=23,\quad
+       C'=24,\quad D'=1234 .
+\]
+Require $f=+1$ on the first four and $f=-1$ on $D'$.
+For fixed frames and unitary polar factors, commuting the fixed
+matrices to the left as in \secn{sign} gives the polar product
+$f G H(b)$, where $G$ is a fixed unitary and
+$H(b)=H_1^{b_1}\cdots H_4^{b_4}$ for traceless Hermitian
+involutions $H_i$. The phases on opposite sites cancel.
+Use the metric
+\[
+ d(S,T)=\sup_{\norm{x}=1}\arccos\real\ip{Sx}{Tx}
+\]
+on unitaries. This is the maximum spherical angle in the
+underlying real space, hence is bi-invariant and satisfies the
+triangle inequality. For each word put
+$\delta_b=d(f G H(b),-I)$.
+
+\begin{prop}\label{anglecost}
+The best possible maximum of these five angles over all fixed
+frames is $\pi/6$. Each proper subset admits zero angles
+simultaneously. If all five words instead occur in exact answers
+of \eqref{class} with unrestricted magnitudes, at least one
+local ratio has singular-value ratio at least
+\begin{equation}\label{distortion}
+        \frac{1+\sqrt{\sin(\pi/12)}}{1-\sqrt{\sin(\pi/12)}}
+                        =3.07118\ldots .
+\end{equation}
+\end{prop}
+\begin{proof}
+Set $A_*=H_1H_3$, $B_*=H_2H_3$, $C_*=H_2H_4$.
+Then $H_1H_2H_3H_4=A_*B_*^{-2}C_*$. Consequently
+\[
+ \pi\le\delta_O+\delta_{D'}+d(A_*,B_*)+d(B_*,C_*)
+ \le\delta_O+\delta_{D'}+\delta_{A'}+2\delta_{B'}+\delta_{C'} .
+\]
+For equality take $G=-R(\pi/6)$, $H_1=H_3=J_0=\diag(1,-1)$,
+$H_2=H_4=R(-\pi/3)J_0$. All five angles are $\pi/6$.
+Any prescribed $G,H_i$ in this representation are obtained by
+choosing the first fixed unitary to be $G$, the others identity,
+and the right frames to diagonalize $H_i$.
+If $B'$ is omitted take $G=-I$ and alternating anticommuting
+involutions. Omitting any other word leaves four affinely
+independent binary points in the even-parity space, so a
+character $\rho\prod_i\sigma_i^{a_i}$ fits them.
+Use $G=-\rho I$ and $H_i=(-1)^{a_i}J_0$.
+This last statement concerns the support equations.
+
+For the distortion assertion take a word with
+$\delta_b\ge\pi/6$. Write the factors of the exact cycle as
+unitaries times positive matrices. Normalize the positive
+matrices to determinant one. Their removed scales multiply to
+one by \eqref{ring}. Moving their unitary factors to the left
+conjugates the positive parts without changing their spectra.
+We get four positive definite matrices $P_i$ of determinant one
+whose product is unitary at angle $\delta_b$ from identity.
+Write the two eigenvalues as $e^{\pm\xi_i}$ with $\xi_i\ge0$.
+The corresponding local singular-value ratio is $e^{2\xi_i}$.
+
+For two such matrices write
+$P_i=\cosh\xi_i\,I+\sinh\xi_i\,\bm n_i\cdot\bm\sigma$
+using a real unit vector and the three Pauli matrices. With
+$u=\bm n_1\cdot\bm n_2$ and
+$t=\tanh\xi_1\tanh\xi_2$, the polar unitary of $P_1P_2$ is
+proportional by a positive scalar to
+\[
+              (1+tu)I+
+          \mathrm i t(\bm n_1\times\bm n_2)\cdot\bm\sigma .
+\]
+Indeed for determinant-one $M=VP$ in polar form,
+$M+(M^\dagger)^{-1}=V(P+P^{-1})=V\Tr P$.
+Apply this with $M=P_1P_2$ and multiply the Pauli matrices.
+The tangent of the resulting angle in $[0,\pi/2)$ is
+$t\sqrt{1-u^2}/(1+tu)$, whose maximum is $t/\sqrt{1-t^2}$
+at $u=-t$. Thus this angle is at most $\arcsin t$.
+
+When $MN$ is unitary the positive factors of the right polar
+decomposition of $M$ and the left polar decomposition of $N$
+are inverse, since $M^\dagger M=(NN^\dagger)^{-1}$.
+Thus the product is the product of the two polar unitaries.
+Use this on the two pairs and bound their angles to obtain
+\[
+       \pi/6\le\delta_b\le 2\arcsin\big(\max_i\tanh^2\xi_i\big).
+\]
+This proves \eqref{distortion}. Sharpness of the angular
+obstruction does not assert sharpness for the singular values.
+\end{proof}
+
+\subsection{A nine-turn tree}
+We now give a particular local measurement tree. The relaxed
+rule credits each marked record with $\prod_i g_i/2$ solely by
+the signs above. This is the correct weight on a physical exact
+answer but the rule omits the matrix cycle and output tests.
+
+At each site use the two fixed frames of \eqref{moving}, now
+allowing complex frames with adjoints in place of transposes.
+Each column has a mass $m_j$ and a real bias $c_j$, starting
+at mass one and bias zero. In a split an entry with bias $c$
+and mass $m$ is replaced by biases $c_L,c_R$ with masses
+$pm,(1-p)m$, where $pc_L+(1-p)c_R=c$. The two columns can use
+different $p$. This is an actual split of effects. A bias in
+a zero-mass column is arbitrary. At a mark each local pair
+of biases equals $(\eta_i,\eta_i\sigma_i)$.
+
+First, sites $1,2,3$ independently split with $p=1/2$ in both
+columns to the indicated biases or their simultaneous negatives:
+\[
+            (0,1/2),\qquad (1,-1/2),\qquad (1/2,-1).
+\]
+Use the table below beginning at node $8$, with site 4 still
+at bias $(0,0)$. For any negative choice in the prefix reverse
+both biases in that site's column of instructions throughout
+the remaining tree. Reverse both biases at site 4 if the number
+of negative choices is odd. These substitutions preserve
+$\sigma_i$ and $f$. Children of $k$ are numbered $2k,2k+1$.
+For each split the table gives the site, the two new bias
+pairs, and the fractions of the first and second column masses
+assigned to the left child. In bias pairs write $+,-$ for
+$1,-1$ and $a,b$ for $1/2,-1/2$, respectively.
+
+\begin{center}\small
+\begin{tabular}{rccccc}
+\toprule
+Node & Site & Left & Right & $p_0$ & $p_1$\\\midrule
+8&4&$++$&$bb$&$1/3$&$1/3$\\
+16&1&$++$&$--$&$1/2$&$3/4$\\
+32&2&$+-$&$-+$&1&$3/4$\\
+64&3&$+-$&$-b$&$3/4$&1\\
+33&2&$++$&$--$&1&$1/4$\\
+66&3&$+b$&$--$&$3/4$&0\\
+17&2&$++$&$+-$&$1/4$&$1/4$\\
+34&3&$+-$&$--$&$3/4$&$3/4$\\
+68&1&$+-$&$-+$&$1/2$&$1/4$\\
+69&1&$++$&$--$&$1/2$&$3/4$\\
+136--139&4&$++$&$--$&$1/4$&$1/4$\\
+35&1&$a+$&$--$&$2/3$&$3/4$\\
+70&4&$+-$&$-+$&$1/4$&$3/4$\\
+140&1&$+-$&$-+$&$3/4$&0\\
+281&3&$+-$&$-b$&$3/4$&1\\
+141&1&$++$&$--$&$3/4$&1\\
+282&3&$+b$&$--$&$3/4$&0\\
+71&4&$+a$&$--$&$1/4$&$1/3$\\
+142&3&$+b$&$--$&$3/4$&0\\
+285&4&$+-$&$-+$&1&$1/4$\\
+143&3&$+-$&$-b$&$3/4$&1\\\bottomrule
+\end{tabular}
+\end{center}
+
+Only the following marks are credited. The last column sums
+$\prod_i\sqrt{m_{i0}m_{i1}}/2$ over the marks and all eight
+copies of the prefix.
+\[
+\begin{array}{c|l|c}
+ \text{word}&\text{marked nodes}&\text{credited weight}\\\hline
+ O&133,277,278&(\sqrt6+3\sqrt2)/256\\
+ A'&272,275&(\sqrt2+3\sqrt6)/256\\
+ B'&128,286&(\sqrt2+\sqrt6)/32\\
+ C'&565,570&1/192+3\sqrt2/128\\
+ D'&562&3\sqrt2/128
+\end{array}
+\]
+The initial halves contribute $1/8$ per prefix to the determinant
+product and cancel on summation. For example, at node $128$
+the subsequent column masses are
+\[
+         (1/2,3/4),\quad(1,3/4),\quad(3/4,1),\quad(1/3,1/3).
+\]
+The remaining entries follow by the same multiplication,
+verified in \texttt{check\_five.py}. Thus the apparent
+probability is
+\[
+                 p_*=\frac1{192}+\frac{3\sqrt6}{64}
+                           +\frac{3\sqrt2}{32}
+                       =0.25261068\ldots>1/4 .
+\]
+Every marked support in this particular tree has a unitary ratio,
+so Proposition~\ref{anglecost} excludes at least one entire word
+for any common choice of the fixed frames. The smallest row
+is $O$. Even allowing further arbitrary local filters on the
+marked records, their total physical contribution is therefore
+at most
+\[
+                p_*-(\sqrt6+3\sqrt2)/256
+                      =0.22646955\ldots .
+\]
+Indeed a positive exact continuation must keep every rank-two
+support, and $\sqrt{\det P}$ at such a site is superadditive
+under local splits, as proved below. This estimate concerns
+just the designated marks. The example does not rule out
+using other records in a different strategy.

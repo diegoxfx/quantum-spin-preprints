@@ -1,0 +1,305 @@
+\section{Removing the polar condition in all fixed bases}\label{allbases}
+
+\begin{theorem}\label{general}
+At each laboratory fix any two complex orthonormal bases in
+advance. Among positive exact fine answers count those satisfying
+\begin{equation}\label{class}
+ T_I=\lambda_I A_I\diag(t_{I0},t_{I1})B_I^\dagger,\qquad
+                      t_{Ij}\in\R\setminus\{0\}.
+\end{equation}
+Here $\lambda_I=1$ except on a fixed pair of opposite sites
+where $\lambda_I$ may take conjugate values of modulus one
+depending on the record. The total physical probability of
+the counted answers is at most $1/4$.
+\end{theorem}
+
+The bound is uniform in the fixed bases. This theorem only
+imposes conditions on the counted answers, and does not require
+the unitary polar factors to close. In particular it applies
+when some entries become extremely large or small. Sharpness as
+a uniform statement follows already from the sign construction.
+For specific bases the set of answers can even be empty.
+
+\subsection{What the signs have to tell us}
+Use the oriented frames as in \secn{freepolar}. For the cycle
+equations use $T_A,T_D^\pt,T_C,T_B^\pt$, preserving the two
+signs at each site. Suppress the two opposite phases which cancel
+in the cycle. Write the remaining signs of the diagonal entries
+as $\eta_i,\eta_i\sigma_i$, and put $f=\prod_i\eta_i$. The
+product of the $\sigma_i$ is constant on feasible words by
+determinants. If there is a word, relabel signs of columns to
+make it the all-positive one. Thus $\prod_i\sigma_i=1$.
+
+A character $\chi(\sigma)=\rho\prod_i\sigma_i^{a_i}$, $\rho=\pm1$,
+agreeing with $f$ suffices by \secn{sign}, inserting the factor
+$\rho$ in the interference term.
+In particular if at most two words occur with $f$ uniquely
+determined on each, we are done. Another sufficient case is
+$\sigma_2\sigma_4$ constant, again with $f$ unique per word.
+Indeed after absorbing one word into fixed signs this gives
+$\sigma_1=\sigma_3,\sigma_2=\sigma_4$. On this two-bit table
+any function on a proper subset extends to a character.
+For the full table, product of entries $+1$ also gives a
+character. Product $-1$ gives \eqref{exception} times a
+character. Multiplication by that character is implemented by
+exchanging the two columns at selected sites and changing a
+fixed sign, so \secn{opposite} applies. These changes are
+made once for the entire collection of answers.
+
+\subsection{The real case with a dominant angle}
+First finish the case of four real rotations through angles in
+$(0,\pi/2)$. Use the conventions of \secn{freepolar}. The only
+case left by that section has one angle at least the sum of the
+other three, or the analogous property for the complementary
+angles. Rotate the indexing so that the angles are $a,b,c,d$,
+in that order, with the dominant one at $d$. In either case
+write
+\[
+ A=\sin(2a)\sin(2b),\quad B=\sin(2c)\sin(2d),\qquad
+ L=\cos^2(a+b),\quad l=\cos^2(c+d).
+\]
+Then $L\ge l+B=\cos^2(c-d)$. In the direct case use
+$a+b\le d-c$. Complementing the four angles leaves the
+quantities unchanged.
+
+Write $D_i=\diag(e^{\xi_i},e^{-\xi_i})$. By
+\eqref{diagonalproduct} the values on the two sides of the
+comparison are
+\begin{equation}\label{dominant}
+ \begin{cases}
+ L-A\sinh^2\xi_2 & \epsilon_1=\epsilon_2,\\
+ L+A\cosh^2\xi_2 & \epsilon_1\ne\epsilon_2
+ \end{cases}
+ \quad=\quad
+ \begin{cases}
+ l-B\sinh^2\xi_4 & \epsilon_3=\epsilon_4,\\
+ l+B\cosh^2\xi_4 & \epsilon_3\ne\epsilon_4 .
+ \end{cases}
+\end{equation}
+For even parity of the four $\epsilon_i$ the two pairs both
+have equal signs or both have different signs. In the first
+case $\cosh\xi_2\ge u=\sqrt{1+B/A}$, in the second
+$\cosh\xi_4\ge u'=\sqrt{1+A/B}$. The comparison of $(b,c)$
+with $(d,a)$ gives two more bounds $v,v'$ on $\cosh\xi_3$
+or $\cosh\xi_1$, respectively. The choices are independent
+indices on the four even words, since $\epsilon_4=1$.
+Thus on these words
+\[
+            \prod_i\cosh\xi_i\ge\pi_j,\qquad
+              (\pi_j)_{j=1}^4=(uv,uv',u'v,u'v').
+\]
+For odd parity the signs at $a,b$ must be equal since
+$L+A>l$. The same reasoning applies at $b,c$.
+Thus the only extra pattern is $\epsilon=(-,-,-,+)$,
+giving $\sigma=(-,+,+,-)$. Its $f$ is determined by the
+sign of $\cos(a+b)$. Indeed the pair at $c,d$ has positive
+diagonal entries, so both diagonal entries for $a,b$ must
+have sign $\kappa=-f$. Their sum is $2\cosh\xi_2\cos(a+b)$,
+which cannot vanish here.
+
+On the four even patterns the table from \secn{freepolar}
+has product $-1$. For each $j$, reverse its entry at $j$ to
+obtain a character on the plane. Extend it to the other words.
+Multiplying by $\sigma_1\sigma_3$ if necessary allows the
+character also to agree on the fifth pattern. We use all four
+characters with fixed probabilities rather than selecting
+one after seeing a record.
+
+For a given $\chi$ with bits $a_i$ define
+\[
+ H_a=\prod_i\frac{p_{i,a_i}+q_{i,a_i}}2+
+                               \rho\real\prod_i x_{i,a_i}.
+\]
+It is nonnegative and multilinear and has value one at the
+root. Use the mean of $H_a$ and $H_{\bar a}$ with complementary
+bits. On a counted answer let $\ell_{ij}$ denote the log modulus
+of entry $j$ in the diagonal of the oriented ratio $L_i^{-1}R_i$.
+Then $\xi_i=\pm(\ell_{i0}-\ell_{i1})/2$ and
+\[
+ H_a=\Big(\prod_i m_{i,a_i}\Big)
+              \big(C_a+f\chi(\sigma)\big),\qquad
+                      C_a=\prod_i\cosh\ell_{i,a_i}.
+\]
+The complementary expression has the same sign term. Where
+the character agrees,
+\[
+ \tfrac12(H_a+H_{\bar a})\ge\sqrt{H_a H_{\bar a}}
+     \ge (1+\sqrt{C_a C_{\bar a}})\prod_i g_i
+     \ge \left(1+\prod_i\cosh\xi_i\right)\prod_i g_i
+\]
+by Hadamard and $\cosh u\cosh v=\cosh^2((u-v)/2)+
+\sinh^2((u+v)/2)$. Where it disagrees we use only zero.
+
+Let $w_j=(\pi_j-1)/(\pi_j+1)$. We have
+$\sum_j\pi_j^{-2}=(u^{-2}+{u'}^{-2})(v^{-2}+{v'}^{-2})=1$.
+Therefore $\sum_j\pi_j^{-1}\le2$ and by concavity of
+$t/(1+t)$,
+\[
+          \sum_j w_j=4-2\sum_j\frac{\pi_j^{-1}}{1+\pi_j^{-1}}
+                                   \ge4/3 .
+\]
+Give character $j$ probability $\alpha_j=w_j/\sum_l w_l$.
+On pattern $j$ the mixture pays at least
+$(1-\alpha_j)(1+\pi_j)\prod_i g_i\ge2\prod_i g_i$.
+All characters agree on the extra pattern. This proves the bound
+for a dominant angle, even for complete separable instruments.
+
+\subsection{General complex changes of basis}
+Every unitary change of basis of order two can be written as
+a real rotation through an angle in $[0,\pi/2]$ between two
+diagonal phase matrices. To see this, match the entry moduli by
+a rotation and adjust the phases in the first row and column.
+Orthogonality fixes the remaining phase when all entries are
+nonzero. A zero entry gives a permutation up to phases.
+
+First suppose all four angles are interior. Collect these
+diagonal phases on the two sides of each sign diagonal.
+After removing scalar phases and positive factors, the cycle
+equation becomes
+\begin{equation}\label{phasedring}
+   \prod_i D_i R(\theta_i)=\omega f I,\qquad
+   D_i=\diag(e^{\xi_i},\sigma_i z_i e^{-\xi_i}),\qquad
+   z_i=e^{\mathrm i\phi_i}.
+\end{equation}
+Here $\omega,z_i$ are fixed phases, $\xi_i$ are real, and the
+positive factors multiply to one by determinants.
+These phase adjustments serve only to analyze the equations.
+All column inequalities use the original local bases and their
+real signs, with the two permitted scalar phases. The product
+of $\sigma_i$ stays fixed. If all $z_i$ are real, absorb them
+into the $\sigma_i$, making the new product one since the
+left side is real and scalar. The phase $\omega$ is then a
+sign, absorbable in a fixed first-column convention. The real
+case applies.
+
+Here are two observations for the other cases. We use the pair
+$2,4$, rotating the labels if needed. With $R_i=R(\theta_i)$,
+write
+\begin{equation}\label{half}
+    D_1 W D_3=\omega f Z,\qquad
+       W=R_1D_2R_2,\qquad Z=R_4^{-1}D_4^{-1}R_3^{-1}.
+\end{equation}
+If one of $z_2,z_4$ is nonreal, the corresponding matrix
+$W$ or $Z$ has no zero entries, since every entry combines two
+noncollinear terms. The equation forces both to have full entry
+support. For given $D_2,D_4$, row and column ratios in
+\eqref{half} determine the two diagonal ratios of $D_1,D_3$
+uniquely. Their first entries are positive and the absolute
+determinants one, so this also determines $f$. Simultaneously
+negating $\xi_2,\xi_4$ gives the same signs and $f$, when
+a solution exists. Indeed $M\mapsto(M^\dagger)^{-1}$ respects
+products, fixes the rotations and phases, and negates every
+$\xi_i$.
+
+Moreover, for any fixed word $\sigma$, $f$ is unique whenever
+at least one $z_i$ is nonreal. Take $z_2$ nonreal. Let
+$\alpha,\beta\in[0,\pi]$ be the absolute principal arguments
+of $\sigma_2 z_2,\sigma_4 z_4$.
+For entry $11$ the two terms in $W$ span an angular interval
+of width $\pi-\alpha$, and in $Z$ one of width $\pi-\beta$.
+For entry $12$ the widths are $\alpha,\beta$ respectively.
+This follows by adding the arguments of the two real rotation
+entries to that of the corresponding diagonal entry. Use the
+entry with smaller sum of widths. That sum is at most $\pi$.
+At least the interval from $W$ has its endpoints excluded,
+because its terms have strictly positive moduli and are not
+collinear. The argument of the quotient therefore cannot take
+two antipodal values. The diagonal factors in \eqref{half}
+add phases fixed by the word, so $f$ cannot change.
+
+\subsection{The opposite-pair comparison}
+For an invertible matrix $W$ the quantity $W_{11}W_{22}/\det W$
+is unchanged by invertible diagonal factors on either side and
+by inversion. Equate this quantity for $W,Z$. Write
+$c_i'=\cos(2\theta_i),s_i'=\sin(2\theta_i)$ and
+$A=s_1's_2', B=s_3's_4', L=c_1'c_2'-c_3'c_4'$.
+Direct expansion gives
+\begin{equation}\label{hyper}
+ A\sigma_2\cosh(2\xi_2-\mathrm i\phi_2)-
+ B\sigma_4\cosh(2\xi_4-\mathrm i\phi_4)=L .
+\end{equation}
+For example twice the invariant on $W$ is
+$1+c_1'c_2'-A\sigma_2\cosh(2\xi_2-\mathrm i\phi_2)$.
+Both $A,B$ are positive.
+
+If exactly one of $z_2,z_4$ is nonreal, its $\xi$ vanishes
+by imaginary parts. Its sign then leaves at most one sign
+and one absolute value of the other $\xi$ by real parts.
+By \eqref{half} and simultaneous negation, at most two words
+occur. This suffices.
+
+Next let both phases be nonreal. Let $Y$ denote the square of
+the common imaginary part of the two terms on the left, including
+their coefficients. Set
+\begin{align*}
+ u(Y)&=A\cos\phi_2\sqrt{1+Y/(A\sin\phi_2)^2},\\
+ v(Y)&=B\cos\phi_4\sqrt{1+Y/(B\sin\phi_4)^2}.
+\end{align*}
+Now $\sigma_2u(Y)-\sigma_4v(Y)=L$.
+For a fixed $Y$ and these two signs the real $\xi_2,\xi_4$
+are unique up to simultaneous negation, by the imaginary parts.
+If exactly one of $u,v$ vanishes identically, the other
+determines $Y$ and its own sign, leaving again at most two
+words. If both are nonzero and $L=0$, $\sigma_2\sigma_4$ is
+fixed. If both are nonzero and $L\ne0$ the equation implies
+\begin{equation}\label{quadphase}
+        (u^2-v^2+L^2)^2=4L^2u^2 .
+\end{equation}
+This has at most two solutions in $Y$. Indeed $u^2,v^2$ are
+affine with positive slopes. If the slopes coincide the left
+side is constant and the right has positive slope. Otherwise
+the difference has degree two. Each solution fixes
+$2L\sigma_2 u=u^2-v^2+L^2$, then $\sigma_4$, giving at most
+two words in all.
+
+Thus a pair with a nonreal phase settles the problem unless
+both members are purely imaginary. Apply the same argument to
+the other pair. In the only remaining case $z_2,z_4$ are
+purely imaginary and the opposite pair is either real or
+purely imaginary. Then $\omega^2=\prod_i\sigma_i z_i$ is real.
+Compare imaginary parts in entry $11$ of \eqref{half}.
+The left side has sign a fixed sign times $\sigma_2$. On the
+right $Z_{11}$ has strictly positive real part and imaginary
+part of sign a fixed sign times $\sigma_4$. Thus $f$ is a
+fixed sign times $\sigma_2\sigma_4$ if $\omega$ is real,
+and a fixed sign times $\sigma_2$ if $\omega$ is imaginary.
+Both are characters.
+
+\subsection{Zero entries of a change of basis}
+A monomial link is a permutation up to phases. Across such links
+combine consecutive diagonal factors in the cycle, relabeling
+both columns at a site if necessary. This is just multiplication
+in the cycle equation, without joint measurements. A combined
+factor has sign of its first entry, apart from a fixed phase,
+given by the product of the relabeled $\eta_i$ in that string,
+and relative sign the product of the $\sigma_i$. Scalar phases
+of the answers again cancel. A character in the combined signs
+therefore pulls back to a character at the original sites.
+
+With three interior rotations the invariant for any pair of
+consecutive rotations with the intervening diagonal must equal
+$\cos^2\theta$ for the remaining angle. If one combined phase
+$z_i$ is nonreal, use the pair containing it. The imaginary
+part forces $\xi_i=0$. For each choice of its relative sign the
+other two combined diagonal ratios and $f$ are then fixed by
+entry ratios as in \eqref{half}, since the remaining rotation has
+no zero entries. At most two combined words occur. If all phases
+are real, absorb their signs. For angles $\alpha,\beta$ in a
+pair the invariant is at most $\cos^2(\alpha+\beta)$ for equal
+rotation signs and at least $\cos^2(\alpha-\beta)$ for opposite
+ones. These intervals are disjoint. Hence all relative signs
+are fixed. In the signed-angle convention the last sign is
+positive and some pair has equal signs. Its nonzero upper-right
+entry compared to the inverse remaining rotation fixes $f$.
+
+For two interior rotations $R_1D_2R_2$ must be diagonal.
+Vanishing of its upper-right entry fixes the ratio in $D_2$,
+a negative real number. Then the ratio in $D_1$ and $f$ are
+fixed as well. One interior rotation is impossible. With no
+interior rotation the permutations must return each column to
+itself. Follow either column around the cycle. Its phase,
+apart from fixed factors, gives $f$ times a product of a
+specified subset of the $\sigma_i$. This is again a character.
+
+All cases give one of the bounds already proved, completing
+the proof of Theorem~\ref{general}.

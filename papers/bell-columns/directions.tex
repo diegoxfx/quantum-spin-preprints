@@ -1,0 +1,83 @@
+\section{Two allowed directions at the common index}\label{sec:sign}
+Fix a unit vector $w$ and require
+\[
+             U_i^\dagger e=U_j f=\sigma w,\qquad \sigma\in\{+1,-1\}.
+\]
+Intermediate effects remain arbitrary. At $i$ use the orthogonal
+decomposition into the two lines $(e,\pm w)/\sqrt2$ followed by
+the external and internal orthogonal complements, in the first
+and second flag blocks respectively. At $j$ use $(w,\pm f)/\sqrt2$
+and the corresponding complements, with the external complement
+now in the second block. Denote half the two line evaluations by
+$a_k,b_k$ and the mean evaluation on the external complement by
+$l_k$, as before. On a hit the two triples are either both
+$(1,0,1)$ or both $(0,1,1)$.
+
+At each site set
+\[
+ r_k=\min(l_k,a_k+b_k),\qquad D_k=(r_k-a_k)_+,\qquad
+ E'_k=(r_k-b_k)_+ .
+\]
+If $r_i r_j>0$ put $A_k=\min(1,a_k/r_k)$ and $B_k=\min(1,b_k/r_k)$.
+\begin{theorem}\label{th:lists}
+The two hit masses in this restricted game are bounded by
+\begin{align}
+ V_{\LO}&=r_i r_j-D_i E'_j-E'_i D_j,\label{eq:listlo}\\
+ V_{\SEP}&=r_i r_j\min(1,A_i A_j+B_i B_j).\label{eq:listsep}
+\end{align}
+If either $r_k$ vanishes take both values to be zero. Both
+bounds are attained for every initial pair with local effects
+\begin{equation}\label{eq:listdata}
+                  \diag(2a_k,2b_k,l_k I_{d-1},l_k I_{d-1})
+\end{equation}
+in the indicated decompositions.
+\end{theorem}
+\begin{proof}
+Since $D_k+E'_k\le r_k$, the expression in \eqref{eq:listlo}
+is nonnegative. Treat $r_i$ temporarily as independent.
+The expression is concave in $a_i,b_i,r_i$ and nondecreasing
+in $r_i$ by $r_j-D_j-E'_j\ge0$. Substitution of the minimum
+preserves concavity. Likewise for $j$. At either hit the value
+is one, giving the bound also in weak limits.
+
+For attainment assume $r_i r_j>0$. At each site set aside
+diagonal remainders to leave the subeffect
+$r_k\diag(2A_k,2B_k,I,I)$, with $A_k+B_k\ge1$.
+Split each such subeffect independently into three lists of
+allowed signs. In a list replace $A_k,B_k$ by the indicators
+that the respective signs are present. The weights in the
+sum of unnormalized effects are
+\[
+ 1-B_k \quad\text{for }\{+\},\qquad
+ 1-A_k \quad\text{for }\{-\},\qquad
+ A_k+B_k-1 \quad\text{for }\{+,-\}.
+\]
+Communicate the lists. When they intersect, select a common sign
+and remove the other evaluation when present. The single-sign
+effect after extracting $r_k$ is the average of two required
+graphs with opposite actions on the complement. The total hit
+mass is $r_i r_j$ times the sum of products of list weights
+for nonempty intersections, exactly \eqref{eq:listlo}.
+Using unnormalized effects here accounts for any difference
+of the traces of the three lists.
+
+For SEP, bound the total hit mass by $r_i r_j$ by choosing
+at each input whichever of the two positive functionals defining
+$r_k$ is smaller. Both take value one on either hit.
+For the mass of positive hits use products of the two choices
+$a_k,l_k$ at the two sites. The smallest evaluation is
+$r_i A_i r_j A_j$. For negative hits use $b_k,l_k$.
+Adding the bounds proves \eqref{eq:listsep}.
+
+Conversely, choose nonnegative masses of the two signs within
+these individual bounds and summing to \eqref{eq:listsep}.
+Subtract the products of the corresponding averaged single-sign
+effects from the two-site input, with the chosen weights.
+In \eqref{eq:listdata} this is a diagonal subtraction. In the
+line-line blocks the same-sign entries are nonnegative by the
+individual bounds. The opposite-sign entries are untouched.
+The line-complement blocks use the same individual bounds
+and the complement-complement blocks use the total bound.
+The remaining nonnegative diagonal is a sum of positive products,
+which completes the construction.
+\end{proof}

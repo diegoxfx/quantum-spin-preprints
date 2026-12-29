@@ -1,0 +1,86 @@
+\section{The useful subspace is known before the last stage}
+Write $\ep=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and $w(K)=\Tr(K^\dagger K)/2$. We use $\ad$ for the adjugate
+and $\si$ for the smaller singular value in order two.
+
+For either total filters or the filters at a first-stage
+record with $C$ waiting, let $f,g,d$ be the maps at $A,B,D$.
+Compress the images of qubit inputs to two dimensions by
+isometries. On a record leading to success set
+\begin{equation}\label{ord-eq:T}
+ F=fM,\qquad H=fV,\qquad T=F^{-1}H .
+\end{equation}
+Indeed all four total link matrices at a success are invertible.
+If one were singular, contract one of its qubit indices with
+a nonzero vector in the appropriate kernel, and the index at the
+opposite site with a vector giving a nonzero contraction on
+the target pair. The remaining pair would have rank at most
+one from the input and two from the target. This is impossible.
+In particular $F,H,g,d$ are invertible also at a useful
+compression record since ranks can only decrease.
+
+\begin{lemma}\label{ord-lem:plane}
+Every successful total map $c$ at $C$ must satisfy
+$c(U+JT)=0$. Put $\Pi$ equal to the orthogonal projector onto
+$\operatorname{im}(U+JT)^\perp$ in the joint local support
+and take $R$ with orthonormal rows on that subspace, $R^\dagger R=\Pi$.
+If $E=RJ$ has rank two, $R$ has exactly two rows and the
+optimal contribution of this record under either model is
+\begin{equation}\label{ord-eq:branch}
+ h=\frac12\si(P)^2\si(Q)^2,\qquad
+ P=F\ep E^{\pt},\quad Q=g\ep T d^{\pt} .
+\end{equation}
+Otherwise it is zero.
+\end{lemma}
+\begin{proof}
+Undo the invertible operations after compression at $A$ and
+the total operations at $B,D$, and then $F$ at $A$.
+The result is still a product of rank-two pairs. Contract
+$B,D$ against columns $x,y$. The pair at $A,C$ becomes
+\[
+                x\otimes cUy+Ty\otimes cJx .
+\]
+For $x=Ty$ this is a product and must vanish for every $y$,
+proving the kernel condition. Since $RU=-RJT$, the projection
+of the joint support onto the indicated complement is spanned
+by the columns of $E$. Thus its dimension is at most two,
+and $cJ$ must have rank two.
+
+One may apply $R$ before the continuation and discard its
+complement. Indeed replacing $c$ by $cR^\dagger$ at all
+final leaves preserves completeness on the new input and
+leaves accepted vectors unchanged, since $c\Pi=c$ there.
+After $R$ the state has coefficient $-1/(2\sqrt2)$ times
+the product of $P,Q$. This follows from
+$x(Ty)^{\pt}-Ty x^{\pt}=\ep(x^{\pt}\ep Ty)$.
+Across the cut $AB:CD$, remove the smallest Schmidt term.
+The resulting rank-three vector remains of rank at most
+three at each leaf and hence stays at distance at least
+$\sqrt{h_j}/2$ from an accepted target of weight $h_j$.
+This follows by testing the matrix difference against a
+unit kernel vector. Summing squared distances by completeness
+gives $\sum h_j/4\le\si(P)^2\si(Q)^2/8$. On each of the
+two pairs one party can attenuate the larger singular value
+to the smaller one and correct bases, attaining the bound.
+\end{proof}
+
+\paragraph{The other order.}
+Apply the kernel identity directly to successful total
+filters. At a success of weight $h_j$ the product of
+absolute determinants of $F\ep(cJ)^{\pt}$ and $g\ep T d^{\pt}$
+equals $2h_j$ by maximal entanglement. Use the test
+\[
+ w(g)w(d)\,w\big(F(cJ)^\dagger-H(cU)^\dagger\big).
+\]
+The matrix inside the last factor is
+$F(I+TT^\dagger)(cJ)^\dagger$. Since $w(Z)\ge|\det Z|$
+in order two and $\det(I+TT^\dagger)\ge4|\det T|$,
+the test pays at least $8h_j$. It is separately linear
+in the four effects and has initial value two by
+$M^\dagger V=0$. This proves $1/4$ for a complete SEP upper
+bound, covering both orders. To attain it with $A$ waiting,
+let $C$ map $[J,U]$ to $\sqrt{q_i}[I,D_i]$ with diagonal
+unitary sign matrices $D_i$ of mean $L$. Such probabilities
+exist by independent signs, and the Gram matrices give
+completeness. Let $A$ use $[I,\pm D_i]/\sqrt2$ on $[M,V]$.
+The minus sign gives success of weight $q_i/4$.

@@ -1,0 +1,57 @@
+\section{Reduction to two diagonal entries}\label{sec:reduction}
+Take independent fixed orthonormal frames for rows and columns
+and set
+\[
+ r_{ij}=\Var U_{ij},\qquad T_0=\sum_{ij}r_{ij}=2T_X .
+\]
+The case $T_0=0$ is immediate, so assume $T_0>0$.
+
+\begin{lemma}\label{lem:diag}
+For every square integrable real $f$,
+\begin{equation}\label{eq:diag}
+ \left(\sqrt{\Var(fU_{11})}
+      +\sqrt{\Var((1-f)U_{22})}\right)^2
+       \ge \frac{r_{11}r_{22}-r_{12}r_{21}}{T_0}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:var} from Lemma~\ref{lem:diag}]
+Rescale $P,Q$ separately to have
+$\tau(P(I-XX^\dagger))=\tau(Q(I-X^\dagger X))=T_X$.
+These traces are positive and the rescaling leaves the right
+side of \eqref{eq:var} unchanged. Choose the frames to diagonalize
+$P,Q$, with decreasing eigenvalues $p_i,q_j$, respectively.
+The row and column norm identities give
+$\sum_{ij} p_i r_{ij}=\sum_{ij} q_j r_{ij}=T_0$. Write
+\[
+ V=\sum_{ij}\frac{\E|W_{ij}|^2}{p_iq_j},\qquad
+ N=\real\E\Tr((U-X)^\dagger W).
+\]
+Expanding the four squares gives
+\begin{align}
+ V-2N+T_0
+  &=\sum_{ij}\frac{\Var((c-p_iq_j)U_{ij})}{p_iq_j}
+   -(p_1-p_2)(q_1-q_2)\frac{r_{11}r_{22}-r_{12}r_{21}}{T_0}.
+ \label{eq:cov}
+\end{align}
+Indeed the subtracted term is $T_0$ times the covariance of
+$p_i$ and $q_j$ for the probabilities $r_{ij}/T_0$.
+
+Only a positive subtracted term needs to be covered. In this case
+$h_i=\sqrt{p_iq_i}$ satisfy $h_1>h_2$. Use
+$f=(h_1^2-c)/(h_1^2-h_2^2)$ in Lemma~\ref{lem:diag}.
+By Cauchy--Schwarz the diagonal contribution to the sum is at least
+\[
+ (h_1-h_2)^2
+ \left(\sqrt{\Var(fU_{11})}+\sqrt{\Var((1-f)U_{22})}\right)^2.
+\]
+Here $(h_1+h_2)^2\ge h_1^2+h_2^2$.
+Since
+\[
+ (h_1-h_2)^2-(p_1-p_2)(q_1-q_2)
+     =(\sqrt{p_1q_2}-\sqrt{p_2q_1})^2\ge0,
+\]
+the right side of \eqref{eq:cov} is nonnegative. Replace $c$ by
+an arbitrary real multiple of $c$. The resulting quadratic is
+nonnegative everywhere, giving $N^2\le T_0 V$ as required.
+\end{proof}

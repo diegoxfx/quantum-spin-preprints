@@ -1,0 +1,342 @@
+\section{Retaining the phase of the discarded records}\label{sec:phase}
+Here and in the remaining sections reset the constants to
+\begin{equation}\label{eq:phaseconstants}
+\begin{gathered}
+ u=9/10,\qquad v=69/100,\qquad \kappa=123/125,\qquad a=84699/10000,\\
+ K=1+u^2,\quad L=1+v^2,\quad D_*=2u\sqrt L,\quad
+ G(q)=2u(\sqrt L-\sqrt{L-q}),\\
+ A_*=6\sqrt{KL}-D_*,\qquad
+ \aP=\frac{A_*}{2(A_*+a/\sqrt2)}=0.2799652153\ldots .
+\end{gathered}
+\end{equation}
+All weights and all edge normalizations from
+Sections~\ref{sec:reduce} and~\ref{sec:insert} are unchanged.
+
+\begin{theorem}\label{th:phase}
+In the setting of Theorem~\ref{th:local},
+\begin{equation}\label{eq:phasesigned}
+ h\le g\sqrt{\det(MM^\dagger+RR^\dagger)}
+       \big[\aP-(1-2\aP)c_W\big] .
+\end{equation}
+Use orthonormal coordinates in the two-dimensional supports
+of $M,R$ at $B,D$. Put $b_M=2|\det M|$, $b_R=2|\det R|$,
+$U=\operatorname{pol}(M^{-1}R)$ and
+$c_{\rm pol}=\real\Tr(N^\dagger S U)$, extending $U$ by zero
+off these supports. A second bound is
+\begin{equation}\label{eq:polar}
+                h\le g\sqrt{b_M b_R}
+                     \big[\aP-(1/2-\aP)c_{\rm pol}\big].
+\end{equation}
+In particular the bound of Theorem~\ref{th:root} improves
+to $\aP$ with the same hypotheses.
+\end{theorem}
+Both prefactors of $g$ before the square brackets are at most one.
+The polar factor in \eqref{eq:polar} is
+$\operatorname{pol}(X)=(XX^\dagger)^{-1/2}X$. Its covariance
+under unitary changes of the two chosen bases makes the trace
+intrinsic. In particular $|c_{\rm pol}|\le1$.
+
+\subsection{A phase coordinate shared by three edges}
+Set $y_0=\im\chi$, $I_i=\epsilon_i\im(x_i^\pt z_i)$ with
+$\epsilon_N=1$, $\epsilon_S=\epsilon_T=-1$. Then
+$\epsilon_i\im\ip{m_i}{n_i}=y_0$, and
+\begin{equation}\label{eq:phaseerror}
+  |I_i-y_0|\le b_i\sqrt{1-V_i},\qquad
+  X_i^2+I_i^2\le t_i V_i .
+\end{equation}
+Indeed $x_i^\pt z_i=\ip{\Pi_i m_i}{n_i}$ in the frame of
+Section~\ref{sec:insert}. The orthogonal remainder of $m_i$ has
+norm $b_i$, and $\norm{n_i}_F\le1$.
+Use real parameters $B_i$ and set
+\begin{align}
+ J_i(B)&=2\left[\sqrt{u^2+b_i^2(1+B^2)}\sqrt{L-V_i}
+                                     +X_i+B I_i\right],\notag\\
+ H&=G(Q)-D_*-\kappa y_0^2+
+       \inf_{\sum B_i=\kappa y_0}\sum_i J_i(B_i).
+ \label{eq:phaseH}
+\end{align}
+Here $J_i(B)$ denotes a scalar, distinct from the insertion
+matrix $J_i$. The allocation can be chosen anew at every record.
+
+Put $C_i=\sqrt{u^2+b_i^2}$ and $R_i=I_i-y_0$.
+Scalar minimization in $b_i B$ gives
+\begin{equation}\label{eq:phasefree}
+ J_i(B)-2B y_0\ge 2X_i+2C_i\sqrt{L-V_i-(R_i/b_i)^2}.
+\end{equation}
+The last root is at least $v$. Together with the trial
+$B_i=\kappa y_0/3$ this bounds $H$ uniformly. The minimization
+is coercive locally uniformly at full edge ranks, by
+\eqref{eq:phaseerror} and $L>1$, so $H$ is continuous there.
+For evaluation one can use a single real multiplier $\ell$.
+Choose the unique solution in the common open interval
+$|\ell-R_i|<b_i\sqrt{L-V_i}$ of
+\[
+ \sum_i\frac{C_i}{b_i}
+ \frac{\ell-R_i}{\sqrt{b_i^2(L-V_i)-(\ell-R_i)^2}}=\kappa y_0.
+\]
+The interval contains zero, and the left side is strictly
+increasing from $-\infty$ to $+\infty$. Its summands are the
+optimal $B_i$ by differentiation. Substituting gives
+\[
+ H=G(Q)-D_*+\kappa y_0^2+2\kappa y_0\ell+
+          2\sum_i[X_i+C_i\sqrt{L-V_i-((\ell-R_i)/b_i)^2}].
+\]
+This is the maximum over admissible $\ell$, since subtracting
+$2\ell(\sum B_i-\kappa y_0)$ before minimization gives a lower
+bound at every $\ell$.
+
+\subsection{Propagation}
+At a step away from $A$, keep the two active $B_i$ fixed at
+the parent's minimizers. The proof of Lemma~\ref{lem:prop}
+bounded the increase of $X_i$ by $\sqrt{D_tD_V}$.
+The same proof bounds the absolute complex increment
+$|\sum m (x^+)^\pt z^+-x^\pt z|$ by this amount. The increase
+of $X_i+B_i I_i$ is therefore at most
+$\sqrt{(1+B_i^2)D_tD_V}$. The squared first root in $J_i(B_i)$
+loses $(1+B_i^2)D_t$ under $p$ and the squared second root
+loses $D_V$ under $q$. The two Cauchy inequalities again pay
+for the increase.
+
+On the passive edge $k$ complete the weights $m$ as before,
+assigning $z_k^+=0$ and $y_0^+=0$ at the extra point.
+Both coordinates then have their parent means by the cyclic
+contraction. Use
+\[
+                     B_k^+=B_k+\kappa(y_0^+-y_0).
+\]
+This preserves the mean and gives a feasible allocation at every
+real child. We prove below that
+\begin{equation}\label{eq:passivephase}
+                   J_k(B)+G(Q)-B^2/\kappa
+\end{equation}
+is jointly concave in $(B,z_k)$ for $V_k\le1$. Its application
+bounds the mean increase of $J_k+G(Q)$ by
+$\kappa[\E (y_0^+)^2-y_0^2]$. This is exactly the correction in
+\eqref{eq:phaseH}. At the extra point $J_k+G(Q)-D_*\ge0$.
+Removing it and using the child infima proves
+$\sum\mu^+ H^+\le\mu H$. The linear choice of $w_A$ in
+Section~\ref{sec:reduce} gives equality at $A$.
+
+\subsection{Proof of the passive concavity}
+Suppress the edge subscript. There are real Euclidean coordinates
+$\xi,\eta$ linear in $z$ with
+\[
+ V=|\xi|^2+|\eta|^2,\qquad Q=|\xi|^2-|\eta|^2,\qquad
+ I=\sqrt t\,\eta_1 .
+\]
+Indeed $(V\pm Q)/2$ are nonnegative by \eqref{eq:sem}.
+In the longitudinal direction of $x$, the Gram is one
+and decoupled from both transverse directions, so use the
+signed imaginary longitudinal component as $\eta_1$.
+When $t=0$ the last identity is automatic.
+Put $d=1-t$, $h_0=\sqrt{u^2+d}$, $h=\sqrt{h_0^2+dB^2}$.
+Up to affine terms, half of \eqref{eq:passivephase} is
+\begin{align*}
+ &-u\left(\sqrt{L-|\xi|^2+|\eta|^2}-
+            \sqrt{L-|\xi|^2-|\eta|^2}\right)+B\sqrt t\,\eta_1\\
+ &\hspace{2em}+(h-u)\sqrt{L-V}-B^2/(2\kappa).
+\end{align*}
+The difference in parentheses minus $|\eta|^2/\sqrt{2L}$ is
+convex. For the terms with odd exponent at least three use
+the expansion in Lemma~\ref{lem:prop}. For exponent one the
+remaining term is $|\eta|^2 f(|\xi|)$ with
+$f(r)=(L-r^2)^{-1/2}-(2L)^{-1/2}$. This function of the two
+radii is nondecreasing and has positive semidefinite Hessian,
+since $ff''\ge2(f')^2$. Indeed for $b=r^2/L$ the latter
+inequality reduces to $(1-b)(1+2b)^2\le2$, with the maximum
+at $b=1/2$. Completing the square in the variation of $\eta_1$
+bounds the directional second derivative of the first line by
+$C_1(\Delta B)^2$ with $C_1=t\sqrt{L/2}/u$.
+
+For $d>0$ let $g_0=h-u>0$, $w=\sqrt{L-V}$,
+$Z=(\xi,\eta)$. We have
+\[
+ -\nabla^2 w=I/w+ZZ^\pt/w^3,\qquad
+ (\nabla w)^\pt(-\nabla^2 w)^{-1}\nabla w=wV/L .
+\]
+Completing the square in $\Delta Z$ bounds the directional
+second derivative of $g_0w$ by $C_2(\Delta B)^2$, with
+\begin{align*}
+ C_2&=w\left(h''+(h')^2V/(g_0L)\right)
+       =\frac{d\sqrt L}{h_0} F(k,l,m),\\
+ F(k,l,m)&=k\sqrt{1-l}
+          \left(k^2+l\frac{1-k^2}{1-mk}\right),\quad
+ k=h_0/h,\quad m=u/h_0,\quad l=V/L .
+\end{align*}
+Here $h''=d h_0^2/h^3$, $(h')^2=d(1-k^2)$. For $d=0$ take
+$C_2=0$. We need $C_1+C_2\le1/\kappa$.
+
+If $m\le24/25$ then $F\le1$. By monotonicity in $m$,
+setting $w_0=\sqrt{1-l}$, it suffices to check
+\begin{equation}\label{eq:bernphase}
+ (25-24k)(1-w_0 k^3)-25w_0k(1-w_0^2)(1-k^2)\ge0
+\end{equation}
+on the unit square. The rational check below uses 14 rectangles.
+Then
+\[
+ C_1+C_2\le\sqrt L\left(\frac{1-d}{\sqrt2\,u}
+                       +\frac d{\sqrt{u^2+d}}\right)<1/\kappa
+\]
+by the tangent to the concave right side at $d=177/500$,
+checked at $d=0,1$. If $24/25<m<1$, interpolate in $m$.
+For $k<1$, $F$ is convex in $m$, and at $m=1$ one has
+$F\le (1+2l)\sqrt{1-l}\le\sqrt2$. This bound holds by a
+one-sided limit when $k=1$. For $x=25m-24$,
+\[
+ F\le1+(\sqrt2-1)x,\qquad
+ d=u^2(m^{-2}-1)\le0.069(1-x)
+\]
+by convexity. Consequently
+\[
+ d(\sqrt2\,m F-1)
+ \le0.069(1-x)(0.415+0.586x)<0.03.
+\]
+This yields $C_1+C_2\le1.03\sqrt{L/2}/u<1/\kappa$, as claimed.
+
+\subsection{Endpoints}
+\paragraph{Discards.}
+At a refined discard of positive limiting mass,
+$V_i,t_i\to1$, $X_i\to c$, $Q\to2c^2-1$ and
+$y_0^2\to1-c^2$ as before. Also $R_i/b_i\to0$ by
+\eqref{eq:phaseerror}. Thus \eqref{eq:phasefree} gives
+\[
+ \liminf (H-ac)\ \ge\ f(c)
+       :=6uv-2u\sqrt{2+v^2-2c^2}+\kappa(1-c^2)-(a-6)c.
+\]
+On $[-1,1]$ we have $f''\ge4u/\sqrt{2+v^2}-2\kappa>3/10$.
+At $c_0=961/1000$, the estimate
+$f(c)\ge f(c_0)-5f'(c_0)^2/3>0$ follows by minimizing the
+quadratic lower bound.
+
+\paragraph{Successes.}
+Lemma~\ref{lem:phys} and the real residual inner products in
+Section~\ref{sec:terminal} give $y_0=I_i=0$. Hence $B_i=0$
+is optimal and $H$ is the expression of \eqref{eq:price}
+with the new constants. We show
+\begin{equation}\label{eq:phaseend}
+ H-ac\ge (A_*+a/\sqrt2)\bX .
+\end{equation}
+Use $x,y,s,z$ of Section~\ref{sec:terminal}. In addition to
+\eqref{eq:sum} we have
+\begin{align*}
+ t_N=t_S=x,\quad t_T&=(2-y)y,\quad
+ Q=x/2+y/4+sz+(z^2-xy)/2 ,\\
+ V_N=V_S&=y/4+xs^2/2+sz,\qquad
+ V_T=x/2+y/4+sz-z^2/2 .
+\end{align*}
+Write $\lambda=\sqrt{L/K}$, $\beta=1/\lambda$,
+$\gamma=u/\sqrt L$, $B_*=(A_*+a/\sqrt2)/2$.
+Rationalizing the difference of two roots gives
+\[
+ 2\sqrt{(K-t)(L-V)}\ge
+  2\sqrt{KL}-\lambda t-\beta V-C(t/K-V/L)^2,\quad
+ C=\frac{\sqrt{KL}}{(u/\sqrt K+v/\sqrt L)^2}.
+\]
+Indeed $\sqrt{1-t/K}+\sqrt{1-V/L}\ge u/\sqrt K+v/\sqrt L$.
+Use $G(Q)\ge\gamma Q$, $1-\bX\ge(x+y)/2$ and
+$1-s=y/[2(1+s)]$. Subtraction in \eqref{eq:phaseend}
+gives a residual at least
+\begin{align*}
+ & c_x x+c_y y+c_z z+(\beta+\gamma)z^2/2
+      -C\sum_i(t_i/K-V_i/L)^2,\qquad\text{where}\\
+ &c_x=B_*-2\lambda-\beta(s^2+1/2)-2\sqrt2\,s+\gamma(1-y)/2,\\
+ &c_y=B_*-\lambda(2-y)-3\beta/4-\sqrt2\,s+\gamma/4-a/[2\sqrt2(1+s)],\\
+ &c_z=(\gamma-3\beta)s-\sqrt2(4-y)+a/\sqrt2 .
+\end{align*}
+In fact this lower bound is at least $3(x+y)/10$, a margin
+that will also control the shape of nearly saturating answers.
+
+\paragraph{Reproducible finite check.}
+The script \texttt{check\_phase.py} uses standard Python 3.10
+or later with assertions enabled. For \eqref{eq:bernphase}
+map a rectangle affinely to $[0,1]^2$. Replace each monomial
+$z^e$ in each standardized coordinate by the Bernstein
+coefficient $\binom ie/\binom ne$ at index $i$, zero if $i<e$,
+using degrees $4,3$. Nonnegative coefficients suffice by
+the nonnegative Bernstein basis. Bisect the longer side if
+needed, resolving ties by the first coordinate.
+
+For the success comparison use the two charts
+$(x,y)=k(1,r^2)$ and $k(r^2,1)$, $z=krT/\sqrt2$,
+where $0\le k,r\le1$ and $-1\le T\le1$.
+Subtract $3(x+y)/10$ from the displayed lower bound and
+cancel $k$ symbolically. At $k=0$ the original inequality
+has equality. Evaluate the remaining expression by closed
+intervals with outward rounding on the grid $2^{-80}\mathbb Z$,
+using integer square roots. Accept a nonnegative lower endpoint,
+otherwise halve the next side in cyclic order $k,r,T$.
+The two charts require 419 and 47 terminal boxes at maximum
+depths 20 and 14. The script also checks the scalar comparisons
+in the passive estimate, the discard estimate and the input
+bounds below.
+
+\subsection{Counting area and evaluating the input}
+\begin{proof}[Proof of Theorem~\ref{th:phase}]
+First observe that $H-ac\ge0$ on every full-rank triangle.
+Indeed refine immediately to rank-one discards on $B,C,D$.
+The propagation estimate, additivity of $\mu c$ at those
+sites, regularization as in Section~\ref{sec:close} and the
+discard estimate imply the assertion by taking lower limits.
+This argument treats the third edge as an arbitrary rank-two
+matrix.
+
+Now use any fixed $W\succ0$ in $T'=M'^\dagger W R'$, and
+replace the linear multiplier at $A$ by
+\[
+              w_A(F)=\sqrt{\det(F^\dagger F)/\det W}.
+\]
+It decreases on summing over children. Indeed for any sum of
+positive matrices of order two with invertible sum $E$,
+normalize by congruence by $E^{-1/2}$ and apply
+$\sqrt{\det Z}\le\Tr Z/2$ to each normalized summand.
+For a singular sum the determinants vanish. Nonnegativity of
+$H-ac$ now gives propagation of the whole quantity $\mu(H-ac)$
+at $A$, where all three edges stay fixed. Rank loss at $A$
+precludes success. At two-row successes the determinant
+inequality of Lemma~\ref{lem:ring} is an equality.
+Lemma~\ref{lem:phys} applies for every such $W$ by its proof.
+Regularize on $B,C,D$ just as in Section~\ref{sec:close}.
+Boundedness of $H$ and its continuity at full ranks justify
+the terminal passage, with the stated lower bound at discards.
+Put $T=M^\dagger W R$ at the input and $D_0=A_*+a/\sqrt2$.
+We obtain
+\begin{equation}\label{eq:Wfree}
+ h\le \frac{g\,\norm T_F}{\sqrt{2\det W}\,D_0}
+            (H-ac),\qquad c=\real\Tr(N^\dagger S T)/\norm T_F .
+\end{equation}
+One may add $\tfrac{3}{10D_0}\sum_\nu h_\nu(x_\nu+y_\nu)$
+to the left side over successes, because $\bX_\nu\le1$
+and the terminal bound has the extra margin proved above.
+
+Use the trial $B_T=0$, $B_S=B_N=\kappa y_0/2$. The arithmetic
+and geometric mean inequality and \eqref{eq:phaseerror} give
+\[
+ J_i(B)\le\lambda[K-t_i+(1-t_i)B^2]+\beta(L-V_i)
+                      +\lambda(1+B^2)t_i+\beta V_i
+            =2\sqrt{KL}+\lambda B^2 .
+\]
+The two extra costs sum to at most $\kappa y_0^2$.
+As in the input estimate in Section~\ref{sec:terminal}, on
+edge $T$ keep $2X_T\le2\sqrt{t_T V_T}$ and use
+$G(Q)\le G(1)V_T$. Then
+\begin{equation}\label{eq:costnew}
+ H-A_*\le\min\{G(1), t_T/(\beta-G(1))\}
+       \le\min\{A_*/8,7t_T\}.
+\end{equation}
+For $W=(MM^\dagger+RR^\dagger)^{-1}$ let
+$e=1-2\norm T_F^2$. We still have $\sqrt{t_T}\le e/(1-e)$.
+For $e\le1/4$ use $7t_T\le28e/9\le A_*e/2$, and otherwise
+use $A_*/8$. Thus $\norm T_F H\le A_*/\sqrt2$.
+This gives \eqref{eq:phasesigned}.
+
+For \eqref{eq:polar} take $d=\sqrt{|\det M\det R|}$,
+$X=M^{-1}R$ and
+\[
+ W=d(M^{-1})^\dagger(XX^\dagger)^{-1/2}M^{-1}.
+\]
+Then $\det W=1$ and $T=dU$ by multiplication. In particular
+$t_T=0$, so $H\le A_*$ by \eqref{eq:costnew}, while
+$c=c_{\rm pol}/\sqrt2$. Substitution gives the result. Under
+\eqref{eq:stop} the signed traces vanish, so the original
+stopping argument applies with the new constant.
+\end{proof}

@@ -1,0 +1,201 @@
+\section{A quantitative bound for nearly coincident planes}
+\label{sec:stability}
+This section assumes exact output. No small singular value
+of an input edge needs to be bounded away from zero.
+At a record with four full-rank links write
+\[
+ m_0=\sqrt{P_0}(V_0 M)_{AB}N_{CD},\qquad
+ m_1=\sqrt{P_1}(V_1 R)_{AD}S_{CB}.
+\]
+Here $M,R$ are square in orthonormal coordinates on the
+relevant supports at $B,D$ and $V_0,V_1$ are isometries
+at $A$. All four matrices $M,N,R,S$ have Frobenius norm one.
+Align the isometries by a singular value decomposition of their
+overlap, absorbing the rotations into $M,R$. Thus
+\[
+ \eta=\norm{V_0-V_1}_{\op}
+      =\sqrt{2-2\sigma_{\min}(V_0^\dagger V_1)}.
+\]
+Take $U,c_{\rm pol},b_M,b_R$ as in Theorem~\ref{th:phase} in
+these coordinates, with any fixed choice in a degenerate
+alignment. For each original edge let $t_i=1-b_i^2$.
+
+\begin{theorem}\label{th:near}
+With all laboratories allowed to return, exact LOCC success
+obeys
+\begin{equation}\label{eq:near}
+ h/g\le \sqrt{b_M b_R}[\aP-(1/2-\aP)c_{\rm pol}]+37\eta .
+\end{equation}
+If a flag cross block is zero at another site, then
+\begin{equation}\label{eq:fourloss}
+ h/g\le\aP\sqrt{b_M b_R}
+   \left[1-\frac{2\sqrt L}{A_*}\sum_{i=N,S}
+             (\sqrt K-\sqrt{K-t_i})\right]+37\eta .
+\end{equation}
+In this latter case $h/g>1/4+37\eta$ requires all of
+\begin{equation}\label{eq:loss}
+\begin{gathered}
+ t_M+t_R<0.40534,\qquad\max(t_M,t_R)<0.365,\\
+ t_N+t_S+1.6486(t_M+t_R)<0.84708 .
+\end{gathered}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $F$ be the cumulative filter at $A$, $L_i=F V_i$,
+$l_i=\sqrt{\det(L_i^\dagger L_i)}$, and set
+\[
+ d=\sqrt{|\det M\det R|},\qquad w=\sqrt{l_0 l_1},\qquad
+ E=\max_i\norm{L_i}_{\op}\norm{L_0-L_1}_F.
+\]
+At a success refined to two rows, the $L_i$ are invertible.
+Put $X=M^{-1}R$, $X'=M^{-1}L_0^{-1}L_1 R$,
+$U'=\operatorname{pol}(X')$ and $\omega=\norm{U-U'}_{\op}$.
+We claim
+\begin{equation}\label{eq:polarstable}
+                        d w\omega\le(1+\sqrt2) E .
+\end{equation}
+Interchange indices and $M,R$ if needed so that $l_0\ge l_1$.
+This replaces the polar factors by their adjoints. For square
+invertible matrices of order two the singular value decomposition
+gives, with $\alpha_Z=\det Z/|\det Z|$ and trace norm $\norm\cdot_1$,
+\[
+ \operatorname{pol}(Z)=
+         (Z+\alpha_Z(\adj Z)^\dagger)/\norm Z_1,\qquad
+ \omega\le(2+\sqrt2)\frac{\norm{X-X'}_F}{\norm X_1}
+                          +|\alpha_X-\alpha_{X'}|.
+\]
+For the second comparison bound the change of denominator by
+$\norm{X-X'}_1$ and multiply the phase difference by the
+adjugate of $X$. If $m=\sigma_{\min}(M)$, then
+$\norm{X-X'}_F\le E/(m l_0)$ and
+$d/\norm X_1\le|\det M|/2\le m/2$.
+Also
+\[
+ w|\alpha_X-\alpha_{X'}|\le|\det L_1-\det L_0|\le\sqrt2 E .
+\]
+The first comparison follows on squaring and the second by
+integrating the derivative of the determinant along the segment.
+Now $w\le l_0$ and $d\le1/2$ give \eqref{eq:polarstable}.
+
+\paragraph{A fixed auxiliary triangle.}
+Use the initial $U$ throughout the tree. Write $J_B,J_D$ for
+the filters restricted to the supports of $M,R$ at $B,D$ and
+$S_1,N_1$ for the updated $S,N$. Set
+\[
+ T=\bar J_B U J_D^\pt,\quad r=\norm T_F,\quad
+ s_0=\norm{S_1}_F,\quad n_0=\norm{N_1}_F,\qquad
+ a_0=\norm{J_B}_F,\quad a_1=\norm{J_D}_F .
+\]
+Use $H,c$ on this normalized triangle. The quantity
+$w r s_0 n_0 (H-ac)$ decreases on summing children. Indeed at
+$A$ use nonnegativity and the determinant argument for each
+$l_i$ followed by Cauchy. Elsewhere use the propagation already
+proved. We can regularize at $B,C,D$ as above and drop all
+failures by nonnegativity. At the start, $t_T=0$, $r=\sqrt2$,
+so the quantity is at most $\sqrt2 A_*-a c_{\rm pol}$.
+
+At a success only, compare to $T'=\bar J_B U' J_D^\pt$ with
+$r'=\norm{T'}_F$. The determinant calculation of Lemma~\ref{lem:ring}
+gives
+\[
+ h_\nu=2g d w\sqrt{|\det T'\det S_1\det N_1|}
+        =\frac{g d w}{\sqrt2}\,r's_0n_0\bX' .
+\]
+Here $\bX'$ uses the primed triangle. Its terminal estimate
+\eqref{eq:phaseend} holds. In fact the polar construction in
+Theorem~\ref{th:phase} applied to $L_0M,L_1R$ gives a positive
+$W$ of determinant one with $(L_0M)^\dagger W L_1R=d w U'$.
+Hence this is precisely a physical success triangle.
+
+\paragraph{Comparing the two prices.}
+At this leaf write $\delta=\norm{T/r-T'/r'}_F$.
+For a normalized matrix $m$ of order two use
+$\widehat m=\alpha_m(\adj m)^\dagger$, a unit vector spanning
+the complement of the insertions, with $\ip{\widehat m}m=b$.
+Set $D_i=\real\ip{\widehat m_i}{n_i}$ and
+$Z_i=\norm{n_i}_F^2-D_i^2$. Then $X_i=c-b_iD_i$ and
+$Z_i=V_i+(R_i/b_i)^2$. Inequality~\eqref{eq:phasefree} gives
+$H-ac\ge J+\kappa y_0^2\ge J$ where
+\[
+ J=\sum_i 2\left(\sqrt{u^2+b_i^2}\sqrt{L-Z_i}-b_iD_i\right)
+                       +(6-a)c-2u\sqrt{L-Q}.
+\]
+On the primed triangle $J'=H'-ac'\ge D_0\bX'$ with
+$D_0=A_*+a/\sqrt2$, since all relevant inner products are real.
+
+We have $|\Delta c|\le\delta$, $|\Delta b_T|\le2\delta$,
+$|\Delta Q|\le3\delta$. For the last comparison use
+\eqref{eq:common}, the determinant product of the three
+normalized matrices with appropriate conjugations, and the
+unit Lipschitz bound for the determinant on the Frobenius
+unit ball, by differentiation. The two fixed determinants
+have modulus at most $1/2$. Also
+$\norm{\Delta\widehat m_T}_F\le\delta+2\omega$ since only
+the two unitaries affect the relative determinant phase, and
+$|\det U-\det U'|\le2\omega$. The vector $n_T$ stays fixed,
+whereas $n_S,n_N$ change by at most $\delta$ each. Thus
+$\sum_i|\Delta D_i|\le3\delta+2\omega$. Since $Z_i$ is
+squared distance to the real line spanned by $\widehat m_i$,
+$\sum_i|\Delta Z_i|\le5\delta+2\omega$. Indeed the two
+varying vectors each cost at most $2\delta$, and the change
+of a real rank-one projection has operator norm at most
+the distance between its unit generators.
+
+Bounding the partial derivatives of the roots yields
+\begin{align*}
+ |J-J'|&\le
+  (4\sqrt{L/K}+5\sqrt K/v+10+|6-a|+3u/v)\delta\\
+ &\qquad +(2\sqrt K/v+4)\omega\le30\delta+8\omega .
+\end{align*}
+Since $r,r'\le a_0a_1$ and
+$\min(r,r')\delta\le\norm{T-T'}_F\le a_0a_1\omega$,
+multiply by the smaller radius, using nonnegativity, then
+recover $r'$ using $D_0<14$, $\bX'\le1$. We get
+\[
+ r(H-ac)\ge D_0 r'\bX'-52a_0a_1\omega .
+\]
+
+\paragraph{Summation without condition numbers.}
+Put $w_0=(\norm{L_0}_F^2+\norm{L_1}_F^2)/4$.
+Then $E\le2\sqrt{w_0}\norm{F(V_0-V_1)}_F$. Cauchy gives
+\[
+ \sum_\nu E\,a_0^2 n_0^2
+ \le2\left(\sum_\nu w_0 a_0^2 n_0^2\right)^{1/2}
+        \left(\sum_\nu\norm{F(V_0-V_1)}_F^2 a_0^2 n_0^2\right)^{1/2}
+ \le4\sqrt2\,\eta .
+\]
+Indeed on a complete tree the two inner sums are $2$ and
+$2\norm{V_0-V_1}_F^2\le4\eta^2$ by multilinearity in the
+effects on disjoint sites. The same bound holds with
+$a_1^2s_0^2$ and thus with $a_0a_1s_0n_0$. Multiply the price
+comparison by $d w s_0 n_0$, sum over successes and apply
+\eqref{eq:polarstable}. This gives
+\[
+ \sqrt2 D_0 h/g\le
+ d(\sqrt2 A_*-a c_{\rm pol})+208\sqrt2(1+\sqrt2)\eta .
+\]
+As $208(1+\sqrt2)/D_0<37$, this proves \eqref{eq:near}.
+For the second bound, the zero cross annihilates every initial
+cyclic contraction, even with one insertion at an internal
+index. Thus the trial $B_i=0$ at the input gives the
+additional reduction in \eqref{eq:fourloss}.
+
+Finally put $X_0=t_M+t_R$, $Y_0=t_N+t_S$,
+$\rho=1/(4\aP)$, $z_0=A_*(1-\rho)/(4\sqrt L)$.
+Under the strict hypothesis we have
+$\sqrt{1-X_0/2}\ge\sqrt{b_M b_R}>\rho$,
+$\max(t_M,t_R)<1-\rho^4$. By concavity,
+\[
+ \sqrt K-\sqrt{K-Y_0/2}
+   <\frac{A_*}{4\sqrt L}\left(1-\frac{\rho}{\sqrt{1-X_0/2}}\right)
+   \le z_0-\frac{A_*\rho}{16\sqrt L}X_0.
+\]
+Use the tangent of $4\sqrt K z-2z^2$ at $z_0<\sqrt K$ to obtain
+\[
+ Y_0+\frac{A_*\rho(\sqrt K-z_0)}{4\sqrt L}X_0
+                  <4\sqrt K z_0-2z_0^2.
+\]
+The numerical comparisons in \eqref{eq:loss} are checked
+in \texttt{check\_phase.py}.
+\end{proof}

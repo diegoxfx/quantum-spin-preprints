@@ -1,0 +1,115 @@
+\section{A convex correction by concurrence}\label{sec:correct}
+From now on take the rational constants
+\begin{align}
+ b&=.7394,\quad j=b-1/2,\quad l=1.2555,\quad
+ \theta=.021,\quad \epsilon=.09,\quad k=\theta(1+\epsilon),
+ \nonumber\\
+ a&=.0106,\qquad d=.117,\qquad H_0=.088725 .\label{eq:const}
+\end{align}
+Suppress the edge subscript and use the concurrence $\alpha$ at
+the current record. Set
+\begin{align}
+ \phi(\alpha,U)&=2a(1-\alpha)+d(1-\alpha^2)
+                         +(U-a-d\alpha)_+^2/d,\nonumber\\
+ \mathcal V&=U-\theta S_0+k\phi(\alpha,U).
+ \label{eq:corrected}
+\end{align}
+The positive term will compensate the loss of convexity due to
+subtracting $\theta S_0$ on a changing edge.
+
+\begin{lemma}\label{lem:convex}
+The cost in \eqref{eq:corrected} has the two convexities of
+Lemma~\ref{lem:gram}. The same holds for the following version
+of at most linear growth:
+\begin{equation}\label{eq:cap}
+ \mathcal V_*=
+ \begin{cases}
+  \max(\mathcal V,7U-45.8),&U\le15,\\
+  7U-45.8,&U>15 .
+ \end{cases}
+\end{equation}
+It agrees with $\mathcal V$ for $U\le(b+2)^2$.
+\end{lemma}
+\begin{proof}
+For fixed $x$, subtracting $\real(z^\pt z)$ leaves, up to an
+affine term,
+$(1-\theta)S+2\theta Y_h^2+k\phi(\alpha,U)$,
+convex because $\phi$ is convex nondecreasing in $U$.
+
+For joint convexity take derivatives along an affine segment
+in $(x,h)$. Write
+\begin{align*}
+ v&=x',\quad u=W^{-1}h,\quad A=h'-\mi[v]_\times u,\quad
+ J=A^\dagger W^{-1}A,\\
+ m&=v^\pt u,\qquad V^2=|v|^2+(x^\pt v)^2/T .
+\end{align*}
+Then $U''/2=J$, $Y_h'=\im(m+x^\pt A)$ and
+$Y_h''=2\im(v^\pt A)$. The two mixed triple products in
+$Y_h'$ cancel. Expanding gives
+\begin{equation}\label{eq:Ssecond}
+\begin{split}
+ S_0''/2={}&J-\real(A^\pt A)-2(\im(x^\pt A))^2+
+       |v|^2\real(u^\pt u)-|m|^2+2\real(\mi B^\pt A),\\
+ B={}&-v\times u+2(\im m)x+2Y_hv .
+\end{split}
+\end{equation}
+Since $W\bar W$ is $T$ on the perpendicular plane and one on
+the parallel line, $|u^\pt u|\le U/\sqrt T$ by Cauchy--Schwarz
+with the $W$ metric. Also $|A^\pt A|\le J$ and
+\begin{equation}\label{eq:B}
+ |B^\pt A|\le\sqrt{\bar B^\dagger W\bar B}\sqrt J,\qquad
+ \sqrt{\bar B^\dagger W\bar B}\le |m|+2\sqrt U\,V .
+\end{equation}
+
+For the second estimate rotate $x=(0,0,r)$, $v=(t,0,s)$ with
+$0\le r<1$. In the basis $(1,\pm\mi,0)/\sqrt2,e_3$ the norm of $u$
+uses $P=\diag(1+r,1-r,1)$, and the norm of $B$ on the left uses
+$Q=\diag(1-r,1+r,1)$ because of conjugation. Remove the term
+$\mi m+2r\im m$ from $B_3$. Its modulus is at most $|m|$.
+For coordinates $p+\mi q$ of $u$, with $p,q$ real, the remainder
+in the same basis has coordinates $\mi M_0 p-M_2 q$, where
+\[
+ M_j=\begin{pmatrix}
+ s&0&-t(1+jr)/\sqrt2\\
+ 0&-s&t(1-jr)/\sqrt2\\
+ -\sqrt2 t&0&-s(1+jr)
+ \end{pmatrix},\qquad j=0,2 .
+\]
+The two matrix inequalities
+\begin{equation}\label{eq:circles}
+ 4(t^2T+s^2)P-TM_j^\pt Q M_j\succeq0
+\end{equation}
+give \eqref{eq:B} since $V^2=t^2+s^2/T$.
+The leading block of order two is diagonal with both entries
+positive when $(s,t)\ne(0,0)$ and $r<1$. For the nontrivial coefficients
+of $t^2$ and $s^2$ use $4(1+r)-2>0$ and $4-(1+r)^2>0$.
+The determinant is nonnegative by the polynomial check of
+Section~\ref{sec:check}.
+
+In \eqref{eq:Ssecond} use $2|m|\sqrt J\le |m|^2+J$ and
+$4\sqrt{UJ}V\le\epsilon U V^2+4J/\epsilon$. Then
+\[
+ S_0''/2\le (3+4/\epsilon)J+U|v|^2/\sqrt T+\epsilon U V^2 .
+\]
+On the other hand, for $\Delta=(U-a-d\sqrt T)_+$,
+\[
+ \phi''/2\ge(a+\Delta)V^2/\sqrt T+d|v|^2 .
+\]
+Indeed $-(\sqrt T)''=V^2/\sqrt T$ and the other terms in the
+positive-part square have nonnegative contributions by $U''\ge0$.
+These estimates hold almost everywhere with locally absolutely
+continuous first derivatives. Comparing coefficients of $|v|^2$
+and $(x^\pt v)^2/T$ using $U\le a+d\sqrt T+\Delta$ and
+$a\ge\epsilon d$ gives
+\[
+ (1+\epsilon)\phi''/2\ge U|v|^2/\sqrt T+\epsilon U V^2.
+\]
+For the latter use $(1+\epsilon)(a+\Delta)\ge\epsilon U\sqrt T$.
+As $\theta(3+4/\epsilon)\le1$, this proves joint convexity.
+
+Both convexities also hold for $7U-45.8$. It dominates
+$\mathcal V$ near $U=15$ by $\mathcal V\le U+k(2a+d+U^2/d)$.
+Thus \eqref{eq:cap} retains both convexities locally along every
+segment and hence globally. For $U\le(b+2)^2$ the conclusion follows
+from $\mathcal V\ge(1-2\theta)U$.
+\end{proof}

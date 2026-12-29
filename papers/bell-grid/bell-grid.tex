@@ -1,0 +1,111 @@
+\input{header}
+\begin{abstract}
+Four laboratories try to convert the coherent superposition of the
+two alternating Bell matchings of a square into one Bell pair on
+each diagonal. We give sharp results at probability $1/4$.
+Our main theorem restricts only the successful local supports.
+In pairs of fixed complex data bases the two diagonal entries
+of each support ratio may have arbitrary nonzero real values.
+We also permit a continuous record-dependent phase and its
+conjugate at opposite laboratories. The filters need not have
+proportional singular values and the unitary polar factors need
+not close the cycle. We use a two by two invariant to restrict
+the possible sign patterns, a weighted average of characters
+when a fifth pattern occurs, and a concavity test on circular
+cones for the remaining four-pattern obstruction.
+A nine-turn example assigns apparent weight $0.25261\ldots$
+to a set of records if one drops the cycle equation. We prove
+a sharp angular obstruction to realizing all its marks.
+We also allow changing real bases between turns
+for a continuous family of measurements. A separate exact
+finite search with quantum memory allows bases to differ
+between outcomes within a measurement. We specify which decisions the search
+exhausts, prove its reduction by symmetries, and contrast two
+ways of valuing the remaining entanglement.
+\end{abstract}
+
+\section{The input and the restrictions}
+Let $\Phi=(\ket{00}+\ket{11})/\sqrt2$ and let each of $A,B,C,D$
+hold a flag and a data qubit. A single copy of
+\[
+ \psi=\frac{\ket{0000}\Phi_{AB}\Phi_{CD}
+                 +\ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2}
+\]
+is available, with no other shared entanglement. The target on a
+heralded answer is exactly $Y=\Phi_{AC}\Phi_{BD}$, with local
+corrections allowed. We consider local operations and classical
+communication (LOCC) in arbitrary order with local quantum memory.
+Unless explicitly restricted, outcomes, local ancillas and the number
+of turns are unrestricted. We count answers announced in finite
+time. Bounds uniform in the number of turns apply also to suprema
+over finite trees.
+
+The fixed-eigenbasis theorem of \cite[Theorem~10.1]{fixedaxes}
+assumes a common choice of link coordinates in which the
+support ratios are Hermitian and have a common eigenbasis
+at each site. Here each site may choose its two bases
+independently, without matching the choices across a link.
+We also allow opposite record-dependent phases on a fixed
+pair of opposite sites.
+
+The main result is Theorem~\ref{general} in \secn{allbases}.
+We start with an additional hypothesis on the polar factors
+so the sign obstruction and the concavity proof can be isolated.
+Sections~\ref{freepolar} and~\ref{allbases} then remove this
+hypothesis by using the full cycle identity.
+
+At an exact fine answer of positive physical weight let
+$K_I=[K_{I0},K_{I1}]$ be the two-row map at site $I$, partitioned
+by flag. Define $T_I=K_{I0}^{-1}K_{I1}$ and write $V_I$ for its
+unitary polar factor. The inverses exist by \secn{leaf}.
+
+\begin{theorem}\label{fixed}
+At each site $I$ fix two orthonormal data bases, as the columns
+of unitary matrices $A_I,B_I$. Count only the answers on which
+\begin{equation}\label{polar}
+ T_I=A_I\diag(t_{I0},t_{I1})B_I^\dagger,\qquad
+ t_{Ij}\in\R\setminus\{0\},\qquad
+ V_A V_D^\pt V_C V_B^\pt=-I_2 .
+\end{equation}
+The total physical probability of these answers is at most
+$1/4$. The magnitudes and signs may depend on the answer and
+the frames at adjacent laboratories need not agree. There are
+no conditions on the preceding measurements or discarded records.
+The polar identity is automatic when $|t_{I0}|=|t_{I1}|$ at
+each site. If the fixed bases permit a choice of signs with
+the displayed polar identity, the bound is attained.
+\end{theorem}
+
+\begin{theorem}\label{grid}
+Use the accumulated local effects in the rotating bases of
+\secn{lattice} with integer coefficients from $0$ to $M$,
+$M\in\{1,2,3\}$, until each local support has dimension two.
+Allow arbitrary subsequent filtering on that support, including
+before the other sites have reached dimension two. The optimal
+probability of an exact answer in this model is $1/4$.
+\end{theorem}
+
+In the first theorem the filters and intermediate records are
+free. Theorem~\ref{phases} also allows a free phase and its inverse
+at two opposite sites. In Theorem~\ref{grid} even the terminal
+support bases can depend on the history. Theorem~\ref{turns}
+treats a related class with continuous weights under a different
+rule for the intermediate measurements. These results leave
+the unrestricted optimum open. For background,
+the separable optimum $1/3$ and local construction at $1/4$ are
+in \cite[Theorem~6.1]{cross}. The unconstrained local upper bound
+of \cite[Theorem~1.1]{post} leaves a positive interval above $1/4$.
+Our proofs use no numerical input from that estimate.
+
+\input{maps}
+\input{sign}
+\input{table}
+\input{complex}
+\input{angles}
+\input{general}
+\input{five}
+\input{rotating}
+\input{lattice}
+\input{search}
+\input{references}
+\end{document}

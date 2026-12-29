@@ -1,0 +1,57 @@
+\section{An explicit gap on the whole triangle}
+The failure of the certificate in \secn{ord-sec:strong} can
+be repaired at a calculable cost. Put
+\[
+ A_0=1-a^2,\qquad B_0=1-b^2,\qquad
+ s_*=\frac{(1-3a-b-ab)_+}{2 A_0 B_0}\quad (a<1).
+\]
+\begin{theorem}\label{ord-th:gap}
+For $a<1$, in both models,
+\begin{equation}\label{ord-eq:gap}
+ \pc\ \le\ \PP(a,b)+\frac{a^2-b^2}{4}s_*
+       \ \le\ \frac14-\frac{(a-b)^2}{8}.
+\end{equation}
+The last bound also holds at $a=1$. In particular the
+supremum is $1/4$ precisely at equal angles.
+\end{theorem}
+\begin{proof}
+For $\ell\in[0,1]$ put
+\[
+ D_i(\ell)=\frac{1-\ell}2\norm{(F-H)e_i}^2+
+                 \frac{1+\ell}2\norm{(F+H)e_i}^2 .
+\]
+Replace $C$ by the linear functional $C_s$ with
+\[
+             4 C_s(f)=4 C(f)+s[B_0 D_1(a)-A_0 D_2(b)] .
+\]
+This stays nonnegative on all maps when
+$0\le s\le1/((1+a)(1+b))$, including $s=s_*$ since
+$1-3a-b-ab\le 2(1-a)(1-b)$. We have
+$C_s(I)=C(I)+(a^2-b^2)s/2$. Since the new functional is
+positive we may again substitute the minimal Gram matrix.
+In \eqref{ord-eq:cost} the only changes are
+\[
+         \ca\longmapsto\ca-2A_0s,\qquad
+         \cb\longmapsto\cb+2B_0s .
+\]
+Indeed substituting $[I,T]^\dagger\ad W_T[I,T]$ into
+$B_0 D_1(a)-A_0 D_2(b)$ cancels the four common squares
+and mixed products, leaving $2B_0|w|^2-2A_0|v|^2$.
+If $s_*>0$, the two new coefficients are
+$(1+a)/(1-b)$ and $(1-b)/(1+a)$. Their product is one.
+For $s_*=0$ it was already at least one. Apply the
+arithmetic-geometric mean proof of Theorem~\ref{ord-th:main}.
+
+For the second inequality it suffices that
+$2a/(1+a)-2(a+b)s_*\ge a-b$. This is immediate at
+$s_*=0$. Otherwise after multiplication by $A_0 B_0$ the
+difference is
+\[
+ (a-b)(1-A_0 B_0)+a^2(1+b)+b^2(1-a)
+                  +4ab+2a^2 b^2\ge0 .
+\]
+The boundary follows from $(1+b)/8$.
+\end{proof}
+One can further decrease $s$ whenever the two modified
+coefficients pass \eqref{ord-eq:quartic}. This gives a
+one-dimensional test, without an optimization over instruments.

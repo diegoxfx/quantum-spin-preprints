@@ -22,6 +22,19 @@ In particular real $C$ on each failure gives $p\le1-1/\sqrt2$.
 This includes protocols with real local maps and the same bound
 holds along sequences with $F\to1$ and $\Xi\to0$.
 \end{cor}
+A stronger conclusion for this limit follows from
+\cite[Theorem~11.1]{posterior}. Indeed, with a zero summand
+at $P=0$, Cauchy--Schwarz gives
+\[
+ \E[\mathbf1_{\rm fail}|\Im C|]\le
+ \sqrt{\Xi}\,\sqrt{\E[\mathbf1_{\rm fail} P_0P_1/P]}
+ \le \sqrt{\Xi},
+\]
+since $P_0P_1\le P^2$ and $\E P=1$. Thus $F\to1$ and
+$\Xi\to0$ force a strict uniform gap below $1-1/\sqrt2$.
+The displayed inequality in the corollary itself is useful
+also when $\Xi$ is positive.
+
 \begin{proof}[Proof of Theorem~\ref{thm:gap} and Corollary~\ref{cor:real}]
 First refine failures to rank one without changing $\Xi$.
 At a failure with $P>0$ the two real numbers

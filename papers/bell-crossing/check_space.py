@@ -51,7 +51,6 @@ low, high = F(1414213562, 10**9), F(1414213563,10**9)
 assert low**2 < 2 < high**2
 for root in (low, high):
     alpha = F(901,250)/(10+4*root)
-    beta = 1-root/2
     assert F(8607,100000) < 1/(4*alpha)-1 < F(8608,100000)
-    assert F(6994,10000) < F(3,100)/(beta-F(1,4)) < F(6995,10000)
+    assert F(23018,100000) < alpha < F(23019,100000) < F(1,4)
 print("OK: 320 complex local effects, root fidelities, contractions and rational thresholds")

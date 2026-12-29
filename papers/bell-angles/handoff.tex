@@ -1,0 +1,150 @@
+\section{A nonzero initial product}\label{sec:handoff}
+This section gives two alternatives to the projection hypothesis.
+Take the same four stages and condition on the first handoff.
+Use the unnormalized data of \eqref{eq:compression} here, with
+$a,x,B,t$ fixed at this handoff. For the rest of this section
+$s$ and $q$ are the actual conditional reference masses without
+division by either $r$. The residual inequalities \eqref{eq:two}
+still hold. The data $b,z,D$ are random with respective means
+$1,0,I$, as $\RR$ starts at identity. Write $\E_{\RR}$ for the
+average over this second stage and $Q$ for the conditional mean
+of $q$ at the third stage. We use the complex scalar product
+$\ip{V}{W}=\tau(V^\dagger W)$, taking real parts when needed.
+The Gram calculation for \eqref{eq:compression} holds equally
+over $\C$ with a complex test scalar. The reflected convention
+uses conjugation on that scalar together with the negative
+adjoint on matrices, hence also preserves positivity.
+
+\begin{theorem}\label{th:nonzero}
+One has $4\E_{\RR}sQ\le a+t$ under either hypothesis below.
+\begin{enumerate}[label=(\roman*)]
+\item $B=tI$ and $x$ is a complex multiple of a unitary.
+There is no condition on the relative size of $a,t$.
+\item In some fixed left and right orthonormal bases at this
+handoff, write $e_i=E_{ii}$ for the two diagonal matrix units
+and $m_B=\ip{e_1}{B e_1}+\ip{e_2}{B e_2}$. Then
+\begin{equation}\label{eq:large}
+        \real x_{11}\ge(a+t)/2+m_B-t .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The hypotheses may differ across first-stage records. The first
+can also be mixed with the second-cut projection test if the latter
+is chosen at the first handoff and holds for all relevant second-stage
+outcomes. After averaging, the physical bound is $1/4$. If one
+factor of $B$ is scalar, $m_B=t$ and \eqref{eq:large} holds whenever
+$\norm{x}_{\op}\ge(a+t)/2$, by a choice of singular frames.
+
+\subsection{Preserving a prescribed unitary}
+\begin{lemma}\label{lem:preserve}
+For positive definite $D(W)=PWR$ and a unitary $V$ there is a
+complex linear operator $L$ on matrices such that
+\[
+ LV=V,\qquad \real\ip{U}{LU}\ge1 \quad(U\text{ unitary}),\qquad
+ L^\dagger D L\preceq \ip{V}{D V}I .
+\]
+\end{lemma}
+\begin{proof}
+Use the orthonormal complex basis $I,i\sigma_x,i\sigma_y,i\sigma_z$
+with the three Pauli matrices. A unitary has coordinates equal to
+a real unit vector times a phase. Indeed removing half the argument
+of the determinant gives a special unitary, with entries in its
+first row of the form $\alpha,\beta$ and in the second
+$-\bar\beta,\bar\alpha$. Conjugation of coordinates corresponds
+to $W\mapsto\adj(W^\dagger)$. Therefore the conjugate operator
+of $D$ is $W\mapsto\adj(P)W\adj(R)$. On dividing $D$ by
+$\sqrt{\det P\det R}$ we may assume $D\bar D=I$.
+Remove the phase of $V$ and rotate real coordinates to make
+its vector $v$ the first basis vector.
+
+The positive square root $T=D^{1/2}$ is complex orthogonal
+since $\bar T=T^{-1}$. Its first row has orthogonal real and
+imaginary parts whose squared norms differ by one. A real
+rotation on the right preserves $TT^\dagger=D$ and puts this
+row in the form $(c,i h,0,0)$ with $c^2-h^2=1$, $c,h\ge0$.
+Use $T$ for the rotated factor and write
+\[
+      T=T_0 T_1,\qquad
+      T_1=\begin{pmatrix}c&i h\\-i h&c\end{pmatrix}\oplus I_2 .
+\]
+Then $T_0$ is complex orthogonal with first row $v^\pt$ and
+first column $v$. Take the polar decomposition $T_0=S O$ with
+$S=(T_0T_0^\dagger)^{1/2}$. Again $S$ is complex orthogonal,
+so $O$ is both complex orthogonal and unitary, hence real
+orthogonal. Both $S$ and $O$ fix $v$. Thus $D=S D_1 S$,
+where $D_1=O T_1 T_1^\dagger O^\pt$ is the identity off the
+plane with real basis $v,w=O e_2'$ ($e_2'$ the second coordinate
+vector), and on this plane is
+\[
+     \begin{pmatrix}\lambda&i k\\-i k&\lambda\end{pmatrix},
+ \quad \lambda=c^2+h^2=\ip{v}{D v},\quad k=2ch,\quad
+ \lambda^2-k^2=1 .
+\]
+Use $L=S^{-1}(I-i k v w^\pt/\lambda)$. This fixes $v$, and
+its quadratic form on real vectors has real part given by
+$(S+S^{-1})/2\succeq I$ since $S^{-1}v=v$ and
+$\bar S^{-1}=S$. Direct multiplication gives $L^\dagger D L$
+diagonal in the indicated frame, with entries
+$\lambda,\lambda^{-1},1,1$. As $\lambda\ge1$, all three conclusions
+follow. Restoring the scale leaves the claims unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:nonzero}(i)]
+Write $x=\alpha V$ and $\ell=\ip{V}{D V}$. Evaluate the second
+residual in \eqref{eq:two} on $(1,LU)$ to obtain
+\[
+ 4q\le b+\ell+2\real\ip{z}{LU},\qquad
+ |L^\dagger z|\le\sqrt{b\ell}.
+\]
+The first inequality uses $|U+LU|^2\ge4$, and the second is
+the Schur inequality for the original compression. From the first
+residual, $|x-sZ|\le\sqrt{(a-s)(t-s)}$. Hence
+\begin{align*}
+ 4sQ&\le s(b+\ell)+2\real\ip{z}{x}
+                   +2\sqrt{b\ell(a-s)(t-s)}\\
+     &\le ab+t\ell+2\real\ip{z}{x}.
+\end{align*}
+If $D$ is singular, add $\eps I$ to each factor and take a limit
+in the last inequality. The right side has expectation $a+t$.
+The proof needs only the normalized Frobenius bound on $x-sZ$.
+\end{proof}
+
+\subsection{A large entry in fixed frames}
+\begin{proof}[Proof of Theorem~\ref{th:nonzero}(ii)]
+Compress the matrix of $\RR$ to the two columns $(1,e_1),(0,e_2)$
+without renormalizing them. Write $C$ for this matrix of order
+two, $K=\Tr C/4$ and $f=C_{21}$. Thus $|f|\le2K$ and
+$\E_{\RR} K=1/2$, $\E_{\RR}f=0$. In each response put
+$l=\real U_{11}$, $v=U_{22}$ and $r=|v|=|U_{11}|$. We have
+\[
+ C\succeq q\begin{pmatrix}3/2+l&\bar v/2\\v/2&1/2\end{pmatrix}.
+\]
+The trace and cross entry of the remainder give
+$q(2+l)\le4K$ and $2|f-qv/2|\le4K-q(2+l)$. These imply
+\[
+                     q\le K(2-l)+\real(\bar f v)/2.
+\]
+Indeed it suffices that
+$q(4-r^2-r(2+l))\le4K(2-l-r)$ by the second bound.
+The coefficient on $q$ is nonnegative. Substitute $q\le4K/(2+l)$
+and use $r^2\ge l^2$.
+
+Put $w=-2K e_1+ f e_2$ and $h=2\ip{e_1}{B e_2}$.
+Upon averaging over the requests and applying the first residual,
+\[
+ sQ\le2Ks+\real\ip{w}{x}+\sqrt{(a-s)\ip{w}{(B-sI)w}} .
+\]
+Since $B\succeq sI$,
+\[
+   \ip{w}{(B-sI)w}\le4K^2(m_B-s)-2K\real(f h).
+\]
+Apply the arithmetic and geometric mean inequality with weights
+$K$ and $1/(4K)$ to get
+\[
+        sQ\le K(a+m_B)+\real\ip{w}{x}-\real(f h)/2.
+\]
+This is immediate when $K=0$. Averaging over $\RR$ gives
+$\E_{\RR}sQ\le(a+m_B-\real x_{11})/2$. The stated condition
+is precisely what makes this at most $(a+t)/4$.
+\end{proof}

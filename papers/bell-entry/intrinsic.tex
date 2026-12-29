@@ -1,0 +1,91 @@
+\subsection{When a physical state determines both summands}
+Call a vector \emph{live} if a product of local maps takes it to
+a nonzero multiple of $Y$. This is necessary for positive exact
+success and sufficient for some positive probability by scaling
+each map to a contraction.
+
+\begin{prop}\label{prop:intrinsic}
+Consider a vector admitting a presentation
+\begin{equation}\label{eq:decomp}
+       M_{ab}N_{cd}+R_{ad}S_{cb}
+\end{equation}
+with all four matrices of rank two, in arbitrary local dimensions.
+The two tensors in this sum are unique among presentations with
+edge ranks at most two if at least one local rank exceeds two.
+\end{prop}
+\begin{proof}
+If a local rank exceeds two, each of the two cuts $AB:CD$ and
+$AD:CB$ has rank at least four. Indeed a rank-one perturbation
+of a rank-four matrix can lower its rank only if both perturbing
+vectors lie in the respective column and row spaces. Here these
+inclusions would put the two flag images at every site in the
+same plane. Thus every competing presentation has rank two on every edge.
+
+Suppose, for instance, that $A$ has local rank at least three.
+Contracting there gives a sum of a vector at $B$ times $N$ and a
+vector at $D$ times $S$. Its image contains a nonzero vector of
+each kind separately, by dimension in the direct sum of two
+planes. The rank-one cuts in this image identify the lines of
+$N,S$ uniquely by Lemma~\ref{lem:direct} with permuted sites.
+But $\cH_B\otimes N$ and $\cH_D\otimes S$ are themselves in
+direct sum by the same rank test. Projecting along this sum
+recovers the two tensors. The argument at any other site
+is identical after relabeling.
+\end{proof}
+
+This fails on four qubit supports. Here is the precise
+alternative among decompositions with all links of rank two.
+By invertible changes at the four sites set $M=R=S=I$,
+taking $N$ to its corresponding transformed value. This is
+possible by fixing bases successively along the $AB,AD,CB$
+tree. Write $W=N+I$.
+
+\begin{prop}\label{prop:two}
+If $W\ne0$, there are at most two such decompositions.
+Besides the given one there is a distinct one exactly when
+$W$ is invertible and $N$ is nonscalar. It is
+\begin{equation}\label{eq:other}
+       (I-W/\det W)_{ab}W_{cd}+W_{ad}(W/\det W)_{cb}.
+\end{equation}
+If $W=0$ the state is a product across $AC:BD$ of two
+rank-two links, is live and has infinitely many decompositions.
+The case $W\ne0$ is not live on these supports.
+\end{prop}
+\begin{proof}
+Contract $C,D$ with $x,y$ respectively. The determinant of
+the $AB$ matrix is
+\[
+ \det((x^\pt N y)I+y x^\pt)=(x^\pt N y)(x^\pt W y).
+\]
+For any competing presentation the first $CD$ factor must
+divide this polynomial, as seen by the same rank-one update.
+A rank-two bilinear form is irreducible over $\C$, since
+a factorization would have to split into one form in each
+variable group. Hence the $CD$ line must be that of $N$ or,
+if invertible, $W$. Once this line is fixed the presentation
+is unique. Indeed, for each $y\ne0$ choose $x\ne0$ killing the
+$CD$ factor. The contracted nonzero rank-one matrix determines
+the line of $R y$, and reversing the roles gives the line of
+$S^\pt x$ for each $x$.
+These projective data fix both maps up to scalar, and one
+contraction fixes their product scale. Subtract to recover
+the first tensor. The identity
+\[
+ W_{ab}W_{cd}-W_{ad}W_{cb}=(\det W)\epsilon_{ac}\epsilon_{bd},
+ \qquad \epsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+verifies \eqref{eq:other}. Also
+$\det(I-W/\det W)=\det N/\det W$. The two lines agree exactly
+when $N$ is scalar.
+
+At $W=0$ the initial vector is $-\epsilon_{ac}\epsilon_{bd}$.
+The same identity with any invertible matrix in place of $W$
+gives infinitely many presentations. Conversely a live vector
+on four qubits must already be a product on $AC:BD$ because
+its successful local maps are invertible. Every $AB$ slice as
+above would then have zero determinant, forcing $W=0$.
+\end{proof}
+
+The exceptional product case illustrates why a cost for a
+specified presentation must allow for the possibility of
+several presentations of the same physical vector.

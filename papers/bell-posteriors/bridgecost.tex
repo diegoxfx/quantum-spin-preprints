@@ -2,37 +2,35 @@
 We will use the preceding bound for one part of the weight
 and a second bound for the remaining part. In the latter put
 \[
-       d=8,\qquad j=.0015+.047u,\qquad m_0=j/d .
+       j=.0015+.047u+.018u^3+.045u^6,\qquad m_0=j/d_1 .
 \]
-When $x_c\ge0$, before minimizing the lower estimate for
+Let
+\[
+ L_g=2\omega_0 x_c+(1+\omega_0^2+2d_1D_g)B_1+
+       2\omega_0(B_1-A)+a_g^2 Z_\tau
+       -2d_1D_g(1-r)-g-\omega_0^2.
+\]
+For $x_c\ge0$, before minimizing the lower estimate for
 $D(b'+k,b')+2kx_c$ add
 \begin{equation}\label{eq:add}
- m_0\{2d(x_c-a_e)+2d(B_1-A)-2d^2(1-r-B_1)-(g-B_1)\}.
+                  m_0 L_g+2j(x_c-a_e)+2j(B_1-A).
 \end{equation}
-This can only weaken a lower bound up to the controlled deficit
-by \eqref{eq:bridge}. When $x_c<0$ add only
-$-m_0[2d^2(1-r-B_1)+(g-B_1)]$, using $B_1\le1-r$ and the
-case $d=0$ of \eqref{eq:bridge}.
+For $x_c<0$ add only $m_0L_g$. Keep the common term in
+$2\omega_0 x_c$ for averaging across all visits. These adjustments
+can only weaken the lower bound up to the controlled deficit:
+use \eqref{eq:bridge} with $d=d_1$ in the first case, and $d=0$
+followed by subtraction of $2d_1D_g(1-r-B_1)\ge0$ inside the
+bracket in the second.
 
-In the positive branch, $-2ja_e\ge-2jM_0$.
-In the two endpoint tests for \eqref{eq:tilted}, $B,k$ therefore
-become $B+j,k+j$ inside the variable part. At $|x_c|=M_0$ the
-bound stays $-(B-k)^2$. At zero it suffices to have
-$(1+\alpha_r)(B-k)^2\ge(B+j)^2$. The ratio
-$(B+j)/(B-k)$ is largest at $S=0$. Both cases of $\alpha_r$
-are checked with $B-k=b'r-k(1-r)$ there. Thus the
-scalar terms of \eqref{eq:add} remain available after the same
-telescoping argument. In comparing the two signs the positive
-branch now carries an extra $2j(B_1-A)\le j(1-r)$.
-The verifier checks
+In the positive branch the addition to the variable part is
+$2j(x_c-a_e)$. Thus the calculation of \eqref{eq:tilted} uses
+$j_*=j$. The remaining difference between the adjustments to
+the two signs is $2j(B_1-A)\le j(1-r)$ in the positive branch.
+This was included in the comparison using $H_c,Z_c$.
+The additional conditional lower bound on either branch,
+with the tail subtraction already specified, is therefore
 \[
-  2k[2(b'-kr)-(1+2b')(1-r)(1+.32v_r)]\ge j(1-r).
-\]
-Consequently the same tail subtraction pays for using the
-positive branch in both cases. The additional conditional lower
-bound is precisely
-\[
- m_0\{(1+2d^2)B_1+2d(B_1-A)-2d^2(1-r)-g\}.
+ m_0\{L_g+2d_1(B_1-A)\}.
 \]
 
 In the matching law,
@@ -45,3 +43,21 @@ law from total mass one. On answers the two terminal densities
 agree in the limit by Lemma~\ref{lem:leaf}, including zero-weight
 answers. The absolute difference integrated over answers tends
 to zero, uniformly bounding the error on any subset.
+
+For the common term in $x_c$ we use
+\[
+ \E_s[x_c\,;\,X_r]=\tfrac12\E_s[1+z^2\,;\,\ans\setminus X_r]+o(1)
+\]
+in the integrated inequalities with bounded multipliers. Indeed
+$x_c$ is a martingale starting at zero. On unvisited answers its
+terminal value is $-(1+z^2)/2$ up to vanishing error in the
+weighted integral, by the terminal law and $|C|\le\sqrt{PP'}$.
+On unvisited failures, integrate over levels first. Apart from
+a bounded multiple of the mesh, the absolute error is at most a
+constant times
+\[
+ \E_s[(1-\max_i\rho_{i,\rm end})|c_{\rm end}|\,;\,\fail]
+ \le \E_s[(1-\max_i\rho_{i,\rm end})^2\,;\,\fail]^{1/2}
+          \E_s[g_{\rm end}]^{1/2}=o(1),
+\]
+where the second factor is one under regularization.

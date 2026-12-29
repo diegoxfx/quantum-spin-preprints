@@ -1,0 +1,108 @@
+\input{header}
+\newcommand{\wt}{\widetilde}
+\newcommand{\sd}{\sigma_{\min}}
+\newcommand{\G}{\Gamma}
+\newcommand{\SM}{\sigma_{\min}}
+\newcommand{\Om}{\Omega}
+\newcommand{\HS}{\mathrm{HS}}
+\begin{abstract}
+Four laboratories aim to convert a coherent superposition of
+two pairings to a Bell pair on each diagonal of a square. The
+unrestricted local supremum is unchanged if all measurements
+before the final local tests are arbitrarily weak, binary and
+invertible. A strict improvement over the known probability
+$1/4$, if one exists, has a finite certificate over the Gaussian
+rationals. We give a quantitative transfer of conditional gains
+to the initial state. We then optimize the final tests for any
+specified set of support ratios. If the record forces those
+ratios, a kernel test and two smallest singular values give
+the exact continuation value, even among complete separable
+instruments. The bound survives vanishing output error at
+that fixed record. Three local ranks of two suffice. For a
+family with biases $r_A=r_C=r$ and $r_B=r_D=0$, the
+best success is $(1-r)/4$, while restricting successes to
+unitary graphs gives $(1-r)^2/4$. The unrestricted optimum
+remains open.
+\end{abstract}
+
+\section{The question}
+At laboratories $A,B,C,D$ consider
+\begin{equation}\label{eq:task}
+ \psi=\frac{\ket{0000}\Phi_{AB}\Phi_{CD}
+          +\ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2}
+       \longrightarrow Y=\Phi_{AC}\Phi_{BD},\qquad
+ \Phi=\frac{\ket{00}+\ket{11}}{\sqrt2}.
+\end{equation}
+The flags use the order $A,B,C,D$. Each laboratory has a flag
+and a data qubit. One copy is supplied, without any other shared
+entanglement. A success must be heralded and must yield $Y$
+exactly after local corrections.
+Denote the supremum of the success probability by $p_*$, over
+finite protocols using local operations and classical communication
+(LOCC), with no uniform bound on their number of turns.
+The same supremum holds with vanishing conditional error, by
+\cite[Section~4.1]{herald}. All constructions here use exact
+outputs. We work directly with finite trees. The normalized
+representation and compactness argument in
+\cite[Proposition~3.1]{herald} allow finite branching at each
+fixed depth also for standard Borel instruments. Refine successful
+local outputs to single maps with two rows, since on a pure target
+each nonzero refinement still gives that target.
+
+Reading the flags in the sign basis and accepting odd parity
+achieves $1/4$ \cite[Theorem~6.1]{crossing}. Indeed
+\[
+ \delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd},
+ \qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The tensor $J_{ac}J_{bd}/\sqrt8$ has squared norm $1/2$,
+and eight of the sixteen sign strings are used. A counterexample to
+optimality must therefore achieve more than $1/4$.
+
+\paragraph{Weights and memory.}
+Use $I/256$ for the reference input. At a fine record normalize
+each accumulated map $K_i$ to have effect $E_i=K_i^\dagger K_i$
+of trace four. Keep the deleted scalars in the probability of the
+record under the reference law. Each $E_i$ starts at $I$ and splits
+into effects with the same conditional mean, one laboratory at a
+time. We write
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{pmatrix}.
+\]
+The local memory needed to represent the two alternatives has
+dimension $\rank E_i$. Their images are orthogonal exactly when
+$X_i=0$. These notions refer to both alternatives jointly, before
+taking their coherent sum.
+
+An effect split $E=\sum_j p_jE_j$ is implemented by the operators
+$\sqrt{p_j}\sqrt{E_j} E^{-1/2}$ on the support of $E$, completed
+on the kernel. Output isometries can be absorbed into the next
+operations. Write $h(E_A,E_B,E_C,E_D)$ for the physical success
+weight of a chosen continuation on
+$(\bigotimes_i\sqrt{E_i})\psi$ without normalizing that vector.
+Thus $h$ is averaged in the reference law. To obtain a
+probability on the normalized input at the node, divide $h$ by
+the squared norm of this vector when positive. All inequalities
+at single records below are in the unnormalized convention.
+
+\paragraph{From a protocol to its last filters.}
+We first reduce the search for an improvement to finite trees
+with only four final tests on each retained path
+(Theorem~\ref{th:rational}). We then ask how much weight the
+tests can give for a prescribed choice of their row spaces
+(Theorem~\ref{th:forced}). Maximizing over such choices
+evaluates the best single product of local yes operators at a
+leaf, with no rationality restriction on the optimizers. If
+the row spaces are forced, this also solves the problem with
+arbitrary further communication.
+
+\input{delay}
+\input{walk}
+\input{rational}
+\input{transfer}
+\input{examples}
+\input{forced}
+\input{classification}
+\input{bias}
+\input{negative}
+\input{references}

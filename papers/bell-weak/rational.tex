@@ -1,0 +1,105 @@
+\section{A finite test for strict improvement}\label{sec:rational}
+A rational complex number means an element of $\mathbb Q(\mi)$.
+There is an elementary distinction between testing an individual
+tree and certifying an upper bound against all trees.
+
+\begin{theorem}\label{th:rational}
+Fix $0<\eta<1$ and a finite list as in Theorem~\ref{th:delay}.
+Then $p_*>1/4$ if and only if there is a finite binary tree
+satisfying all the following conditions.
+\begin{enumerate}
+\item The four initial effects are identities. Before the final
+tests, each step is a strictly $\eta$-weak split at one site with
+positive definite trace-four effects and the indicated mean.
+All effects and branch probabilities are rational. After the
+four initial steps all the listed polynomials are nonzero.
+\item On each retained leaf there are rational two-row local maps
+$F_i$ with $F_i^\dagger F_i\prec E_i$. Their product takes
+$\psi$ to a nonzero multiple of $Y$.
+\item The sum of $\norm{(\bigotimes_i F_i)\psi}^2$, weighted by
+the reference probabilities of the retained leaves, exceeds $1/4$.
+\end{enumerate}
+One may additionally require every individual ratio of the two
+flag blocks of $F_i$ to have distinct singular values.
+\end{theorem}
+
+\begin{proof}
+Any such tree is implementable. Use the effect split operators
+and then at a retained leaf use the four independent local yes
+operators $F_i E_i^{-1/2}$ with local complements. The square
+roots need not have rational entries. The certificate gives the
+effects and the products with the final local filters.
+
+Conversely, start from a finite strict improvement. Apply
+Theorem~\ref{th:weak} with a smaller weakness parameter and
+with $\epsilon$ small and $J_0$ large enough to retain a strict
+improvement. The four terminal effect inequalities are strict
+by Theorem~\ref{th:delay}. All the open conditions persist
+under sufficiently small perturbations of the finite data.
+Rationalize the probabilities and internal effects from the root
+downwards. At each genuine binary split approximate one weight
+and one child by rational data in their affine spaces. Compute
+the other child from the parent mean condition. These operations
+are continuous near the original positive probabilities.
+
+It remains to preserve the exact target equations. Write
+$F_i=B_i[I,T_i]$ with $B_i,T_i$ invertible, as follows from
+the two rank cuts at the end of Section~\ref{sec:delay}.
+We recall the ring argument \cite[Eq.~(2)]{neighbors}.
+Write
+\[
+ M=B_A B_B^\pt,\quad N=B_C B_D^\pt,\quad
+ R=B_A T_A T_D^\pt B_D^\pt,\quad S=B_C T_C T_B^\pt B_B^\pt .
+\]
+An exact solution after correction satisfies
+$M_{ab}N_{cd}+R_{ad}S_{cb}=\zeta\delta_{ac}\delta_{bd}$
+with $\zeta\ne0$. Contracting $a,b$ with $v,JM^\pt v$
+shows that $R^\pt v$ is parallel to $JM^\pt v$ for every $v$.
+Hence $R=z MJ$ for a scalar $z\ne0$. Contracting $a,d$
+with $v,M^\pt v$ yields $NM^\pt=\zeta I$.
+Substitution gives $S=z^{-1}NJ$, so
+$RN^{-1}SM^{-1}=-I$. With $V=T_A T_D^\pt$ this becomes
+\[
+                   T_B^\pt=-T_C^{-1}V^{-1}.
+\]
+Under this equation the output in $AC,BD$ order is the product
+of the two pair matrices
+\[
+           B_A J V^{-\pt} B_C^\pt,\qquad B_B J V B_D^\pt,
+\]
+times $1/\sqrt8$. This follows from the determinant identity
+of Section~1 applied to the four matrices $B_A,B_B,B_C V^{-1},
+B_D V^\pt$. Here $-\pt$ denotes inverse transpose.
+
+For the corrected target the two matrices are $gI$ and $hI$
+with $g,h\ne0$, and the success weight is $|gh|^2/2$.
+Approximate $T_A,T_C,T_D,B_A,B_B,g,h$ by rational data.
+Determine $T_B$ as above, and solve the two matrix equations
+for $B_C,B_D$ by inversion. The results are rational and converge
+to the desired maps. Equality of the singular values of any one ratio is
+a proper algebraic condition in these free coordinates after
+clearing denominators. For example the first three free ratios
+may all be $\diag(2,1)$ with the fourth $\diag(-1/8,-1)$. Thus rational choices
+avoiding the four conditions simultaneously remain dense.
+This proves the result.
+\end{proof}
+
+For a rational weakness parameter and polynomial list with
+rational coefficients, every check is exact over the rationals.
+The target equation can be checked entry by entry after removing
+the common normalization. Enumeration would eventually find
+a strict improvement if one exists. Failure to find it in a
+finite enumeration gives no upper bound on $p_*$.
+
+\paragraph{A useful constraint on upper bounds.}
+Let $g(E)$ be the supremum of single simultaneous yes outcomes at
+the four effects, allowing all $F_i^\dagger F_i\preceq E_i$ with
+exact target. A nonnegative finite function on the open set of
+positive definite effects suffices to prove $p_*\le1/4$ if it
+majorizes $g$, has value $1/4$ at the identity tuple and is
+separately concave there and throughout that open set. Apply
+conditional Jensen to Theorem~\ref{th:weak}. Conversely if
+$p_*=1/4$ the continuation supremum itself has these properties
+by allowing a first split. This is the interior version of the
+concave majorant principle in \cite[Section~2]{herald}. No
+boundary extension is needed for this test.

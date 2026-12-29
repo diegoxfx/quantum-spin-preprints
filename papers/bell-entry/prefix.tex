@@ -1,0 +1,124 @@
+\section{Preparing the prefix}\label{sec:prepare}
+\begin{prop}\label{prop:prep}
+Every $\eta_{\diag(P,Q)}$ with $\Tr P+\Tr Q=1$ can be prepared
+from $\psi$ with certainty, up to a known interchange of $A,C$
+and local isometries, by the first three instruments of
+Theorem~\ref{th:prefix}. If $\Tr P=\Tr Q$ the interchange
+can be omitted.
+\end{prop}
+
+\begin{proof}
+Write Schmidt forms with positive diagonal matrices $D_M,D_S$
+of unit Frobenius norm and isometries with two columns,
+\[
+       M=U_{A0}D_M U_{B0}^\pt,\qquad
+       S=U_{C1}D_S U_{B1}^\pt .
+\]
+Let $r=\Tr P$ and $s=\Tr Q$. Consider the local maps
+with columns indexed by flags given by
+\begin{align*}
+ A_0&=U_{A0},& A_1&=\sqrt{2/s}\,U_{A1}\sqrt Q,\\
+ C_0&=\sqrt{2/r}\,U_{C0}\sqrt P,& C_1&=U_{C1},\\
+ B_0&=2\sqrt r\,U_{B0}D_M,& B_1&=2\sqrt s\,U_{B1}D_S .
+\end{align*}
+Use an arbitrary isometry when the denominator is zero.
+Leaving $D$ unchanged these maps take $\psi$ to
+$\eta_{\diag(P,Q)}$ by direct substitution, including the
+factor $1/(2\sqrt2)$ in $\psi$. They specify the desired branch.
+We now turn them into a complete protocol.
+
+Let $\cU=\{I,\sigma_x,\sigma_z,\mi\sigma_y\}$ and
+$\cU_\pm=\{\pm U:U\in\cU\}$. Their uniform conjugation average
+on a matrix $L$ is $(\Tr L)I/2$, and the mean matrix in
+$\cU_\pm$ is zero. Multiply each map below by the square
+root of its indicated uniform weight.
+
+First $B$ uses $[B_b U,\epsilon B_{1-b}U]$ with $U\in\cU$,
+$\epsilon=\pm1$ and $b=0,1$, independent. The mean effect is
+identity. The sign cancels the cross block and interchange
+averages the scalar diagonal blocks $2rI,2sI$. For $r=s$
+one can set $b=0$. The right-hand input rotations can be
+canceled on the original Bell pairs by applying $\bar U$ at
+$A$ in flag zero and $\epsilon\bar U$ at $C$ in flag one.
+For $b=1$ use also the source symmetry that flips every flag
+and interchanges $A,C$. In detail the map at $B$ factors as
+$[B_0,B_1]\sigma_{x,\rm flag}^{\,b}\diag(U,\epsilon U)$.
+After canceling the last factor, apply the same flag flip at
+the other sites and interpret $A,C$ in interchanged roles.
+This is classical relabeling of the remaining operations.
+No quantum memory is exchanged. The target is invariant under
+this interchange.
+
+It remains to describe the case $b=0,U=I,\epsilon=1$. Parties
+$A,C$ use $[A_0,A_1W]$ and $[C_0 V,C_1]$ respectively for
+independent uniform $W,V\in\cU_\pm$. The mean effects are
+identity because $A_0,C_1$ are isometries and
+$\Tr(A_1^\dagger A_1)=\Tr(C_0^\dagger C_0)=2$. Party $D$
+can absorb $\diag(\bar V,\bar W)$ and the previous flag flip
+into its next operation. These unitaries cancel $V,W$ on
+the respective Bell pairs. Every branch after correction has
+the prescribed vector times its scalar factor. There are at
+most $16\cdot8^2$ records before the first turn of $D$.
+\end{proof}
+
+In particular every continuation with normalized success
+probability $p$ at a record with a zero cross block yields
+probability $p$ from the original input. If an edge has already
+lost rank the assertion for exact conversion is trivial.
+Otherwise use Lemma~\ref{lem:represent} at the zero site and
+Proposition~\ref{prop:prep}. This inference costs no probability
+even if the original record was very rare.
+
+\begin{proof}[Proof of Theorem~\ref{th:prefix}]
+Consider first a finite tree of positive success probability.
+On each path record the first transition from having a zero
+cross block to having none, if it occurs. Only one block can
+change at that transition. Group these transitions by their
+parent record. At each such parent exactly one cross block
+is zero and the next actor is its site $D$. This selection of
+\emph{edges} accounts for all successes by the rank argument.
+The selected edges are prefix-free, even though their parents
+need not be. They have total physical weight at most one.
+Therefore some group of edges has conditional success probability
+at least that of the original protocol. This conditioning is
+on taking a selected edge from its parent.
+
+Use Lemma~\ref{lem:represent} at this parent. The children with
+$X(R_j)=0$ can be removed from the sum because each contributes
+zero to the off-diagonal constraint. Rescale the remaining list
+by its total physical weight. Indeed their sum is block diagonal
+so the total physical weight equals the total trace by
+\eqref{eq:pur}. This gives exactly \eqref{eq:balance}, with
+the selected conditional payoff. Proposition~\ref{prop:prep}
+prepares the new parent and Lemma~\ref{lem:represent} implements
+the list. The three other sites had to act at least once before
+the selected turn, so the replacement respects the horizon.
+
+For each retained child divide $R_j$ by its trace, giving
+$\widehat R_j$, and use that trace as its coefficient. Keep
+a fixed continuation at each child, with its payoff evaluated
+on $\eta_{\widehat R_j}$ without normalization. Payoff is
+linear in the coefficients. So are the constraints of total
+weight one and mean $X$ zero, at most nine real equations.
+If more than nine coefficients are positive, perturb along a
+nonzero kernel direction with nondecreasing payoff until one
+coefficient vanishes. Iterate, then prepare the resulting
+block-diagonal sum. The three nonzero blocks in the other
+laboratories stay nonzero. Indeed the same two image planes
+occur there, with invertible changes of columns whenever the
+corresponding link has rank two. The selected list has a
+positive success and its summed diagonal blocks are therefore
+positive definite. The symmetry and unitary changes in the
+preparation preserve nonvanishing.
+Conversely every such list and continuations are implementable
+by the stated instruments.
+
+For general outcome spaces at fixed depth the finite-tree
+reduction in \cite[Proposition~3.1]{closure} applies to the
+accepted maps with the final product channels included. It
+retains the depth and the exact output condition. Alternatively
+one can take the essential supremum over eligible parent groups
+and compress the integrals of the finite-dimensional constraints
+and payoff at a chosen parent. Taking the supremum over horizons
+now gives the unrestricted assertion.
+\end{proof}

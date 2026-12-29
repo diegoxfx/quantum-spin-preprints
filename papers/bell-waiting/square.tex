@@ -1,0 +1,86 @@
+\section{The boundary and the three diagonal choices}
+\subsection{A common line at the waiting site}
+Consider $a=1$, $b<1$ with $J=[e_1,e_2]$,
+$U=[e_1,b e_2+\sqrt{1-b^2}e_3]$. The first column of
+$U+JT$ belongs to the plane of $J$. Its annihilation and
+injectivity of $cJ$ force
+\[
+    T=\begin{pmatrix}-1&r\\0&t\end{pmatrix},\qquad
+    \ker R=\C\big(r e_1+(b+t)e_2+\sqrt{1-b^2}e_3\big).
+\]
+Testing $P$ against the unit vector proportional to $\ep E e_1$
+and using the projector onto this kernel's complement gives
+\[
+ \si(P)^2\le\norm{F e_1}^2\frac{|\det E|^2}{\norm{E e_1}^2}
+ =\norm{F e_1}^2\frac{1-b^2}{1+|t|^2+2b\real t}.
+\]
+On the other hand $\si(Q)^2\le |t| w(g)w(d)$.
+Hence \eqref{ord-eq:branch} gives
+$h\le (1+b)\norm{F e_1}^2 w(g)w(d)/4$.
+On every useful record
+$\norm{f(M-V)e_1/\sqrt2}^2=2\norm{F e_1}^2$.
+Completeness tested on this fixed input direction and the
+two maximally mixed qubits gives $\sum h\le(1+b)/8$.
+Taking $g=d=I$, measuring $[I,\pm I]/\sqrt2$ at $A$ in
+the basis $[M,V]$ and keeping the minus sign attains this
+value by \eqref{ord-eq:branch}. This works at $b=1$ as well.
+
+\subsection{A positive matrix for each relative filter}
+Assume $a<1$ and take $[J,U]=
+\left(\begin{smallmatrix}I&L\\0&\sqrt{I-L^2}\end{smallmatrix}\right)$
+in local bases. Define
+\[
+ K_T=[I,-T][J,U]^{-1},\qquad
+ W_T=K_TK_T^\dagger=I+(T+L)(I-L^2)^{-1}(T+L)^\dagger.
+\]
+Then we may use $R=W_T^{-1/2}K_T$, $E=W_T^{-1/2}$.
+For $\alpha=\si(P)^2$ we have
+\begin{equation}\label{ord-eq:gram}
+ F^\dagger F\succeq\alpha\ad W_T,\qquad
+ f^\dagger f\succeq\alpha [I,T]^\dagger\ad W_T[I,T]
+ \quad\text{in coordinates }[M,V].
+\end{equation}
+Indeed $P P^\dagger=F(\ad W_T)^{-1}F^\dagger$.
+Conversely each right-hand side is attained by taking
+$F=\sqrt{\alpha}\sqrt{\ad W_T}$, for which $P$ is
+$\sqrt\alpha$ times a unitary. Thus the whole second stage
+can be eliminated exactly.
+
+For later use this elimination gives the complete
+two-stage SEP optimum by a packing problem. Maximize the sum of
+$\alpha\si(g\ep T d^{\pt})^2/2$ over labels with
+nonnegative $\alpha$, qubit filters $g,d$ and invertible $T$,
+subject to
+\[
+ \sum\alpha [I,T]^\dagger\ad W_T[I,T]\otimes g^\dagger g
+                              \otimes d^\dagger d\ \preceq I
+\]
+with \emph{separable} slack across $A,B,D$.
+Indeed the reductions in \eqref{ord-eq:gram} free only positive
+product effects, and conversely separable slack can be refined
+as discards. The supremum is attained by compactness of the
+unreduced two-stage model. Normalize each local map to
+unit Frobenius norm and extract a weight. The weights at an
+instrument sum to its input dimension. Carath\'eodory's theorem
+on the joint effect and the payoff bounds the number of labels
+first at the last stage and then at the first. The target-line
+condition is closed for weighted vectors including zero.
+
+\subsection{A finite local strategy}
+Take $g=d=I$ and the following useful labels in
+\eqref{ord-eq:gram}, omitting zeros.
+\begin{equation}\label{ord-eq:strategy}
+\begin{array}{c|ccc}
+ T & -I&I&\diag(1,-1)\\ \hline
+ \alpha &(1+b)/4&(1-a)/4&(1-a)(a-b)/(4(1+a))
+\end{array}
+\end{equation}
+In the input basis $(M e_i\pm V e_i)/\sqrt2$ the effects
+are diagonal. For $T=\diag(t_1,t_2)$ with signs $t_i$, only
+the corresponding sign in each pair is occupied, with
+eigenvalues $4\alpha/(1-bt_2)$ at $i=1$ and
+$4\alpha/(1-at_1)$ at $i=2$. Thus all four entries sum
+to one individually except the plus direction at $i=1$,
+where the slack is $2(a^2-b^2)/((1-b^2)(1+a))$.
+Complete by a discard. Each useful outcome contributes
+$\alpha/2$, proving the lower bound.

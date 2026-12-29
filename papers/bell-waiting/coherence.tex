@@ -1,0 +1,173 @@
+\section{Coherent inputs and a complex parameter}\label{sec:phase}
+The cost can decrease even at equal weights if the cross term
+has an imaginary part. We give a matrix inequality that allows
+complex parameters in the first test without a phase penalty.
+
+\begin{lemma}\label{lem:root}
+For $u,v\in\C$ with $\real\sqrt{uv}\ge1$ in the root of
+nonnegative real part,
+\[
+         |u-1|+|v-1|\ge 2|\sqrt{uv}-1|.
+\]
+Consequently if $\real a\ge0$, $s\ge1$ and
+$(1+\mu_1)(1+\mu_2)=a^2+2sa+1$, then
+$|\mu_1|+|\mu_2|\ge 2|a|$.
+\end{lemma}
+\begin{proof}
+Fix the nonzero product $c$. A minimum exists since the objective
+diverges at both zero and infinity in $v=c/u$.
+If $u=1$ or $v=1$, use $|\sqrt{uv}+1|\ge2$. Otherwise
+vary $(u,v)$ as $(u\exp(\delta),v\exp(-\delta))$ for complex
+$\delta$. Stationarity implies
+\[
+          \frac{u(\bar u-1)}{|u-1|}
+               =\frac{v(\bar v-1)}{|v-1|}.
+\]
+In particular $u=r\exp(\mi\theta)$ and $v=r\exp(\mi\phi)$
+have the same modulus. If distinct, collinearity of
+$r-\exp(\mi\theta)$ and $r-\exp(\mi\phi)$ implies
+$r\cos((\theta+\phi)/2)=\cos((\theta-\phi)/2)$,
+contrary to $|\real\sqrt{uv}|\ge1$ for distinct points.
+If equal, either choice of $u=v$ gives the required inequality.
+
+For the consequence write $a=b+\mi d$,
+$\sqrt{a^2+2sa+1}=f+\mi g$, $f>0$.
+The latter holds since the imaginary part of the radicand
+is $2(b+s)d$, and at $d=0$ the radicand is positive. Then
+\[
+ fg=(b+s)d,\qquad
+ (f^2-(b+s)^2)(1+d^2/f^2)=1-s^2 .
+\]
+Thus $f\le b+s$, $|g|\ge |d|$ and
+$f^2=b^2+2sb+1+g^2-d^2\ge(b+1)^2$.
+Apply the first assertion to $u=1+\mu_1,v=1+\mu_2$.
+\end{proof}
+
+Assume now
+\begin{equation}\label{eq:equalgram}
+       M^\dagger M=S^\dagger S=G_*,\qquad
+       z=\tau(n^\dagger U^\dagger S G_*^{-1} M^\dagger V r).
+\end{equation}
+This need not be a flat Gram matrix. In this case $m$ is
+isometric, $P=I$, and $z$ agrees with the earlier definition.
+In addition to choosing the order after the $B,D$ instrument,
+allow this preliminary complete SEP instrument on all four
+laboratories, provided its outcomes $a,b,c,d$ satisfy
+\begin{equation}\label{eq:gram}
+ M^\dagger a^\dagger a M=\lambda_a G_*,
+       \qquad S^\dagger c^\dagger c S=\lambda_c G_* .
+\end{equation}
+There is no constraint on $aV$ or $cU$. Put
+$\mathcal P=\sigma-2\real z$ and $\mathcal Q=\sigma+2\real z$,
+both nonnegative.
+
+\begin{theorem}\label{th:strip}
+For all $k=p_0+\mi q_0$ in the strip $|p_0|\le1$,
+\begin{equation}\label{eq:strip}
+ 8\sum h\le \mathcal P+2p_0(x-y)-4q_0\im z+\mathcal Q |k|^2 .
+\end{equation}
+For $\mathcal Q>0$ this gives
+\begin{equation}\label{eq:opt}
+ 8\sum h\le
+ \frac{4(xy-|z|^2)+(|x-y|-\mathcal Q)_+^2}{\mathcal Q}.
+\end{equation}
+At $\mathcal Q=0$ use $\mathcal P$. If $C$ is always the
+waiting party one can drop $p_0\ge-1$ in \eqref{eq:strip}.
+\end{theorem}
+\begin{proof}
+First fix the order and omit the preliminary instrument.
+Use complex $t$ with $\real(1+t)\ge0$ in \eqref{eq:EX}.
+The identity in \eqref{eq:det} remains valid, with right side
+before the inequality equal to
+\[
+             (1+t)^2+2s(1+t)+1,\qquad
+             2s=h_1/h_2+h_2/h_1.
+\]
+Apply Lemma~\ref{lem:root} to $\mu_i=\lambda_i/d_H$.
+Thus $T_1$ pays $8h|1+t|^2/4$ or more by
+\eqref{eq:tests-bound}. The sum of its majorants, now with
+$|t|^2$ and $\bar t$ in the square and cross terms of
+\eqref{eq:majorant}, gives
+\[
+       8\sum h\,|1+t|^2/4\le |t|^2 x+y-2\real(\bar t z).
+\]
+Take $t=(1+k)/(1-k)$ and multiply by $|1-k|^2$.
+The condition is $p_0\le1$. The missing point follows
+by continuity. The reversed orientation exchanges $x,y$ and
+conjugates $z$, so choosing $-k$ gives the same expression
+for $p_0\ge-1$.
+
+For the preliminary result of \eqref{eq:gram}, normalize
+$aM,cS$ by their square-root scales and move those scales
+to the opposite links. Keep the $B$ filter in the first test.
+The quantities $x,y,z$ in the common bound are replaced by
+\begin{align*}
+ x'&=\lambda_a w(cU n d^{\pt}),\qquad
+ y'=\lambda_c w(a V r d^{\pt}),\\
+ z'&=\tau((n d^{\pt})^\dagger U^\dagger c^\dagger c S
+         G_*^{-1}M^\dagger a^\dagger a V r d^{\pt}),
+\end{align*}
+and the right side is multiplied by
+$\tau(b^\dagger b G_*^{\pt})$ in either orientation.
+In particular $|z'|^2\le x'y'$ by Cauchy, including zero
+scales, so the expression stays nonnegative in discards.
+Each weighted term is separately linear in the four effects,
+using $\lambda_a=w(aM)$ and $\lambda_c=w(cS)$. Summing gives
+\eqref{eq:strip}. Minimizing the quadratic over the strip
+gives \eqref{eq:opt}. At $\mathcal Q=0$ we necessarily have
+$x=y$ and real $z$.
+\end{proof}
+
+If $M,S$ are flat and a site distinguishes, equality in
+the extended model \eqref{eq:gram} still forces the other two
+links flat and $x=y$. Indeed apply \secn{sec:eq} with $k=0$,
+using compactness of the enlarged first stage since the
+constraints are closed. At a preliminary result leading to
+success, write $cU=U_c N_c$, $aV=V_a R_a$ with isometric
+left factors and invertible right factors. The variations
+are conjugated by $N_c$ or $R_a$, preserving the trace.
+Majorants on discarded results stay nonnegative under
+the same variations. The contact argument is unchanged.
+
+\paragraph{A cost at the original source.}
+At any record of \eqref{eq:source} denote the four unscaled
+links by $M',N',R',S'$ in the order $AB,CD,AD,CB$ and put
+\[
+ x'=w(M')w(N'),\qquad y'=w(R')w(S'),\qquad
+ z'=\tau((N')^\dagger S'(M')^\dagger R').
+\]
+These three quantities are separately linear in the four
+local effects. Their source values are $1,1,0$. At a record
+with a qubit at $B$ and flat links incident to it, moving
+the scales as in \eqref{eq:input} gives exactly $x,y,z$
+of \eqref{eq:equalgram}. All three quantities are unchanged
+up to exchanging $x',y'$ or conjugating $z'$ under symmetries
+of the square.
+
+\begin{cor}\label{cor:loss}
+Let a complete stopping line consist of records as above,
+with continuations as in Theorem~\ref{th:strip}, and any
+discarded records satisfying $x'+y'-2\real z'\ge0$.
+At the former records set
+\[
+ \mathcal L=\frac{4(\im z)^2+(x-y)^2-
+                          (|x-y|-\mathcal Q)_+^2}{\mathcal Q}
+\]
+for $\mathcal Q>0$, with value zero at $\mathcal Q=0$.
+In the unnormalized convention, the total success probability
+obeys
+\[
+       p_{\rm root}\le\frac14-\frac18\sum_{\rm former}\mathcal L
+       \ \le\ \frac14-\frac1{16}
+          \sum_{\rm former}\frac{(x-y)^2+4(\im z)^2}{\sigma}.
+\]
+Use zero at $\sigma=0$. No orthogonality is required here.
+\end{cor}
+\begin{proof}
+Use \eqref{eq:opt} and sum $\mathcal P$ by completeness.
+The weaker bound follows by setting
+$k=(-(x-y)+2\mi\im z)/(2\sigma)$ and using
+$\mathcal Q\le2\sigma$. For example, the nonnegativity on
+discards is automatic if two links are flat, by bounding these
+two in operator norm and the remaining two in Frobenius norm.
+\end{proof}

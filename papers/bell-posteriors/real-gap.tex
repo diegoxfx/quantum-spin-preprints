@@ -1,0 +1,299 @@
+\section{A strict gap for real interference on discarded records}
+\label{sec:realgap}
+The aggregate example in Proposition~\ref{prop:limit} uses only
+real interference. We show that changing its fictitious visit
+statistics cannot realize its success probability with this
+restriction. Both matching laws will be needed at a \emph{single}
+stopping time.
+
+Let $C=\la Ku_0,Ku_1\ra$ be evaluated without regularization at
+the fine terminal record, with the trace normalization of Section~2.
+Put
+\[
+   \mu=\E\big[|\Im C|\,;\,\fail\big],\qquad p_0=1-1/\sqrt2 .
+\]
+The absolute value is taken before summing records.
+\begin{theorem}\label{th:realgap}
+There are constants $\eta,\delta>0$ such that for every finite
+local protocol with response probability $p$ and conditional
+squared fidelity $F$,
+\[
+        \mu\le\delta,\quad 1-F\le\delta
+                  \quad\Longrightarrow\quad p\le p_0-\eta .
+\]
+The same strict gap below $p_0$ holds along sequences with
+$\mu\to0$ and $F\to1$, with no common depth bound.
+\end{theorem}
+In particular the test applies to protocols with real maps in
+the input bases. The constants in this theorem are existential.
+
+The condition on discards can be imposed before the local
+readouts used to reduce their ranks to one. At each such readout,
+form the reduced cross operator of the two vectors on the
+active site, oriented to have trace $C$. The Hermitian imaginary
+part has a basis with constant diagonal, obtained by a Fourier
+change from an eigenbasis on the joint support. Use that basis.
+In raw scales every child has imaginary overlap $\Im C/d$,
+where $d$ is the support dimension. Repeating adaptively keeps
+the sum of absolute imaginary parts unchanged. The reference
+normalization gives the same identity in expectation.
+
+\subsection{Two predictions forced by the terminal law}
+Suppose for a contradiction that $F\to1$, $\mu\to0$ along
+finite trees with response probability tending to $p\ge p_0$.
+Take a weak limit as in Section~\ref{sec:ends}, so the failures
+have real overlaps and ranks at most one. Pass first to this
+limit at fixed regularization and then remove the regularization.
+We can take a diagonal sequence of finite regularized trees for
+the finitely many terminal estimates below.
+
+Use one matching law $s$, with $P=P_s$, $P'=P_{1-s}$,
+$\Lambda=P'/P$. Use $c$ in the corresponding orientation.
+Write $b=1/\sqrt2$, $x_i=r_i$ in the real frames and
+$t_i=|x_i|^2$. To separate the real term from the phase price, set
+\[
+ \mathcal I_i=\Re(x_i^\top h_i),\quad
+ U_i=U_i(b),\quad S_i=U_i-\Re(h_i^\top h_i),\quad
+ D^\circ=U_e+U_f-\Re(z_f^\top z_f),\quad Y_i=D^\circ-2b\mathcal I_i .
+\]
+Here $h_i=b x_i-z_i$, so $D^\circ=D_1(b)-\Gamma$.
+These expressions are frame invariant. The cyclic identity gives
+\begin{equation}\label{eq:realidentity}
+                      Y_f=U_e+S_f-b^2t_f.
+\end{equation}
+At terminal time $N$ use the regularized data to form
+\[
+ H_N=\evt_{\ans}\min(P_0,P_1)(1-\max_{s,i}t_{s,i}),\qquad
+ H_n=\E[H_N\mid\mathcal F_n] .
+\]
+Only in this section the symbol $H_n$ denotes this prediction.
+It uses the reference law and is common to both matchings.
+Each $H_n/P_s$ is a martingale in its matching law, and
+\begin{equation}\label{eq:realshared}
+                    H_n/P_s\le 1-t_{s,i}(n)
+\end{equation}
+by submartingality of $t_{s,i}$. In the terminal limit,
+$H_N=2h$ on positive answers and zero otherwise.
+Thus $\E H_N\to2p$. Put
+\[
+ B_i=\mathcal I_i-b+\Re c+(b+1/2)H_n/P,\qquad
+ A_i^*=D^\circ-4b\mathcal I_i-\Lambda+1 .
+\]
+We have
+\begin{equation}\label{eq:realterm}
+   \E_s|B_i(N)|=o(1),\qquad \E_s(A_i^*(N))_+=o(1).
+\end{equation}
+On positive answers, $z_i=-x_i$, $c=-(1+t)/2$ and
+$\Lambda=1$ at the limit, so $\mathcal I_i=(1+b)t$ and
+$D^\circ=4b\mathcal I_i$.
+On failures with $P>0$ we have $t_i\to1$,
+$\mathcal I_i\to b-c$ and
+$D^\circ\to2(b-c)^2-c^2=4b(b-c)+\Lambda-1$
+since $c$ is real and $\Lambda=c^2$ there.
+Zero-weight answers with $P>0$ have the same formulas at $c=-1$.
+If the limiting $P=0$, then $PB_i\to0$ and
+$\limsup PD^\circ\le P'$. Indeed a vanishing edge $e$ gives
+$z_f=c=z_e^\top z_e=0$ also under regularization as in
+Section~\ref{sec:ends}, and $P U_e(0)\le P'$.
+The bounds $U_i\le(b+\sqrt\Lambda)^2$,
+$|\mathcal I_i|\le\sqrt{U_i}$ and $|z_i^\top z_i|\le\Lambda$
+give domination after multiplication by $P$.
+
+In one step use $e$ for the active edge. With child values
+marked by $+$ put
+\begin{gather*}
+ x=x_e,\quad v=\Delta x,\quad u=W_e^{-1}h_e,\quad A=h_e^+-W_e^+u,\\
+ J=A^\dagger(W_e^+)^{-1}A,\quad
+ Z_0=\Delta z_f,\quad K=\norm{Z_0}_f^2-\Re(Z_0^\top Z_0).
+\end{gather*}
+The conditional means of $v,A,Z_0$ vanish. As in
+Lemma~\ref{lem:step}, the drift of $D^\circ$ is the conditional
+mean of $J+K\ge0$. Also $\E_s\sum|v|^2\le2$.
+
+By \eqref{eq:realterm}, since $\E_s\Lambda=1$ and $\E_s c=0$,
+\[
+ 0\le \E_s D^\circ_N\le 4b\,\E_s\mathcal I_i(N)+o(1)
+        =4b[b-(2b+1)p]+o(1).
+\]
+It follows that $p=p_0$ and
+\begin{equation}\label{eq:realsat}
+ \E_s\sum(J+K)=o(1),\qquad \E_s |A_i^*(N)|=o(1).
+\end{equation}
+The drift of $\mathcal I_i$ is zero on the passive edge and
+the mean of $\Re(v^\top A)$ on the active one. Since
+$|v^\top A|\le |v|\sqrt J$, Cauchy--Schwarz shows that the
+expected total variation of the drift terms for
+$\mathcal I_i,B_i,A_i^*$ tends to zero. Therefore at every
+stopping time $\tau$,
+\begin{equation}\label{eq:realstop}
+       \E_s\big[|B_i(\tau)|+|A_i^*(\tau)|\big]=o(1).
+\end{equation}
+For $E=\mathcal I_1-\mathcal I_2$ in a fixed edge order, also
+\begin{equation}\label{eq:realqv}
+      \E_s\sum_{\{\Lambda,\Lambda^+\le2\}}|\Delta E|^2=o(1).
+\end{equation}
+Indeed $E_N=B_1(N)-B_2(N)\to0$ in $L^1$. Telescope the convex
+remainders of $\psi(E)=\sqrt{1+E^2}-1$. Their sum has vanishing
+expectation by the drift bound and $|\psi'|\le1$. They dominate a
+positive multiple of $|\Delta E|^2$ in the indicated bounded range.
+
+\subsection{Retaining time order}
+Consider steps with parent and child likelihood ratios in
+$[1/2,2]$ and all their $t_i\le9/10$. Constants denoted by $C_0$
+in this argument may increase between lines. Set
+\[
+ \Xi=J+K+|\Delta E|^2,\qquad
+ G=Y_e^2+Y_f^2+S_e^2+S_f^2 .
+\]
+If all children meet these conditions, we claim that the
+conditional expectation in the matching law satisfies
+\begin{equation}\label{eq:realdyn}
+      \E_n\Delta G\le C_0 G\,\E_n |v|^2+C_0\,\E_n\Xi .
+\end{equation}
+Write $u=a+\mathrm i d$ with $a,d$ real. Expanding gives
+\begin{equation}\label{eq:reals}
+\begin{split}
+ S_e&=|d+x\times a|^2+(1-t_e)|d|^2+(x^\top d)^2,\\
+ U_e&=|a|^2+|d|^2+2d^\top(x\times a).
+\end{split}
+\end{equation}
+Thus $|d|^2+|x\times a|^2+\big||a|^2-U_e\big|\le C_0 S_e$.
+The same expression for $S_e$ applies to $K$ with
+$W_f^{-1} Z_0$ in place of $u$ and $x_f$ in place of $x$. Hence
+\[
+ |\Im Z_0|^2+|x_f\times\Re Z_0|^2\le C_0 K,\quad
+ \big|t_f\Re(Z_0^\top Z_0)-(x_f^\top\Re Z_0)^2\big|\le C_0 K.
+\]
+
+The local increments are
+\[
+ \Delta\mathcal I_e=v^\top a+\Re((x+v)^\top A),\qquad
+ \Delta\mathcal I_f=-x_f^\top\Re Z_0 .
+\]
+Here $(x+v)^\top W_e^+=(x+v)^\top$. It follows that
+\[
+ \big|(v^\top a)^2-t_f\Re(Z_0^\top Z_0)\big|
+                 \le C_0(|v|\sqrt{\Xi}+\Xi).
+\]
+Now $\Delta z_e=b v-\mathrm i[v]_\times u-A$, whose bilinear
+square equals that of $Z_0$ by \eqref{eq:cyclic}. As $|A|^2\le 2J$,
+\[
+ \Re(Z_0^\top Z_0)= b^2|v|^2+|v\times d|^2-|v\times a|^2
+                                  +O(|v|\sqrt J+J).
+\]
+Substitution using $(v^\top a)^2=|v|^2|a|^2-|v\times a|^2$
+gives
+\[
+ (1-t_f)|v\times a|^2
+    =(|a|^2-b^2t_f)|v|^2-t_f|v\times d|^2+O(|v|\sqrt\Xi+\Xi).
+\]
+By \eqref{eq:realidentity} and \eqref{eq:reals},
+\begin{equation}\label{eq:realcross}
+ |v\times a|^2\le C_0\big(\sqrt G\,|v|^2+|v|\sqrt\Xi+\Xi\big).
+\end{equation}
+The coefficient $1-t_f$ is why we will stop before rank one.
+
+To check \eqref{eq:realdyn}, first set $A=0$ in the active child
+formulas keeping $x+v,W_e^+$ fixed. The increment of $U_e$ is then
+$2d^\top(v\times a)$, and that of $S_e$ is
+\[
+ 2(d+x\times a)^\top(v\times a)
+ -2(x\times d)^\top(v\times d)+|v\times a|^2-|v\times d|^2 .
+\]
+Restoring $A$ adds to each formula a parent-dependent linear
+term in $A$ and a remainder bounded by $C_0(|v|\sqrt J+J)$,
+by expansion of $U_e^+$ and the bilinear square of $h_e^+$.
+On the passive edge $\Delta S_f$ is a linear form in $Z_0$ of
+absolute value at most $2\sqrt{S_f K}$, plus $K$, by polarization.
+Use $\Delta Y_f=\Delta U_e+\Delta S_f$ by \eqref{eq:realidentity}.
+For $\Delta Y_e$ add $-2b\Delta(\mathcal I_e-\mathcal I_f)$,
+of absolute value $2b|\Delta E|$ and drift bounded in absolute
+value by $2b\,\E_n[|v|\sqrt J]$.
+
+In particular, for each $X\in\{S_e,S_f,Y_e,Y_f\}$, these expansions
+and \eqref{eq:reals} give
+\begin{align*}
+ |\E_n\Delta X|&\le C_0\,\E_n[
+         |v\times a|^2+S_e |v|^2+|v|\sqrt\Xi+\Xi],\\
+ |\Delta X|^2&\le C_0[S_e |v\times a|^2+S_e^2 |v|^2+
+                                      |v\times a|^4+\Xi].
+\end{align*}
+Here $J,K,\Xi,|v|$ are bounded in the region under consideration.
+Multiply the first bound by $2|X|$, add the second and apply
+\eqref{eq:realcross} and $2\sqrt G\, |v|\sqrt\Xi\le G|v|^2+\Xi$.
+This proves \eqref{eq:realdyn}.
+
+\subsection{One stop under both laws}
+On the finite regularized trees stop at the first hit of
+\[
+        P_1/P_0\notin(1/2,2)
+            \quad\text{or}\quad
+        \max_{s,i}t_{s,i}\ge9/10 ,
+\]
+or at termination if earlier. The refinement for level crossings
+applies to this joint barrier. The two likelihood constraints
+are affine inequalities in the active effect, and each normalized
+Gram ball gives a convex constraint along its segment.
+Pick the first fraction reaching any boundary, or one absent a hit.
+Sampling that fraction, splitting and redrawing on a return
+preserve the terminal law exactly. Every return follows a hit.
+Complete the tree after the stop to evaluate the predictions.
+Before the stop all children are in the closed region of
+\eqref{eq:realdyn}.
+
+For this stopping time $\tau$, \eqref{eq:realsat} and
+\eqref{eq:realqv} give $\E_s\sum_{n<\tau}\Xi=o(1)$ for either law.
+Put $q_n=\evt_{n<\tau}\E_n |v|^2$. Divide the recursion for the
+stopped process in \eqref{eq:realdyn} by the running predictable
+product of $1+C_0 q_n$. Iterating from $G_0=0$ gives
+\[
+     \E_s\left[\frac{G_\tau}{\prod_{n<N}(1+C_0 q_n)}\right]=o(1).
+\]
+The logarithm of the denominator has expectation at most $2C_0$.
+Thus $G_\tau\to0$ in probability. The two densities at the stop have
+ratio in $[1/2,2]$. This convergence and \eqref{eq:realstop} hold
+simultaneously in probability under the average of the stopped laws.
+
+\subsection{Incompatibility of the common prediction}
+At the stop, $D^\circ-2b\mathcal I_i=o_{\Pr}(1)$ and
+$D^\circ-4b\mathcal I_i=\Lambda-1+o_{\Pr}(1)$. Since $1/(2b)=b$,
+using $B_i=o_{\Pr}(1)$ gives
+\begin{equation}\label{eq:realcompat}
+ \mathcal I_i=b(1-\Lambda)+o_{\Pr}(1),\qquad
+ (b+1/2)H_\tau/P=b\Lambda-\Re c+o_{\Pr}(1).
+\end{equation}
+Multiply the second identity for the other law by $\Lambda$.
+The real overlap terms agree after the change of density, and the
+two left hand sides agree because $H_\tau$ is shared.
+It follows that $\Lambda=1+o_{\Pr}(1)$ and then
+$\mathcal I_i=o_{\Pr}(1)$.
+
+In each law $S_i=o_{\Pr}(1)$. By \eqref{eq:reals} and
+\eqref{eq:realidentity},
+\[
+ \mathcal I_e^2=(x^\top a)^2=t_e|a|^2-|x\times a|^2
+                      =b^2 t_e t_f+o_{\Pr}(1).
+\]
+Thus in each matching the less imbalanced edge becomes flat.
+The cross term $C/\sqrt{P_0P_1}$ is a cyclic trace of the four
+normalized pair matrices. Apply Schatten H\"older with operator
+norms on those two edges and Frobenius norms on the others.
+Each chosen operator norm equals $\sqrt{(1+\sqrt{t_i})/2}$.
+Consequently $|c|\le 1/2+o_{\Pr}(1)$. On all four edges
+\eqref{eq:realshared} and \eqref{eq:realcompat} now give
+\[
+ t_i\le 1-H_\tau/P\le \frac1{b+1/2}+o_{\Pr}(1)
+                  = 2(\sqrt2-1)+o_{\Pr}(1).
+\]
+The constant is strictly below $9/10$. With probability tending to
+one neither boundary is reached before or at termination.
+
+Yet in the limiting terminal law the failures have positive mass
+under the average of the matching laws. Indeed $\E\Re C=0$,
+the answers contribute at most $-p_0$, and on failures
+$|C|\le(P_0+P_1)/2$. Their mass is at least $p_0$.
+For failures of positive weight under law $s$ both $t_{s,i}$
+tend to one as regularization is removed. Include the means of
+$\evt_{\fail}P_s(1-t_{s,i})$ in the diagonal extraction to transfer
+this to the finite trees. This contradicts the absence of hits
+and proves Theorem~\ref{th:realgap}.\hfill$\square$

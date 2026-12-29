@@ -1,0 +1,94 @@
+\section{The cost of a prescribed list}\label{sec:cost}
+The hypotheses of the cost calculation are important. We can
+choose the initial diagonal blocks freely as in
+Proposition~\ref{prop:prep}. At $D$ we are allowed one
+instrument, followed by product unitary corrections. No
+additional filters are used until the prepared states are
+handed to the specified continuations.
+
+\subsection{A fixed frame}
+Let $\cG$ be the compact group of pairs $(U_0,U_1)$ of qubit
+unitaries induced by product unitaries $L=L_A\otimes L_B\otimes L_C$
+preserving $\cR$:
+\[
+                   L J_i=J_i U_i,\qquad i=0,1 .
+\]
+Lemma~\ref{lem:direct} guarantees separate preservation of the
+two subspaces. Define
+\[
+ \cV=\{X\in\C^{2\times2}:U_0 X=X U_1\ \text{for all }(U_0,U_1)\in\cG\},
+ \qquad \Pi X=\int_{\cG} U_0 X U_1^\dagger\,\dd U .
+\]
+The integral uses normalized Haar measure. It is the Hilbert--Schmidt
+orthogonal projection onto $\cV$ and a contraction in both trace
+and operator norm, by averaging unitary actions. In particular
+$Z\in\cV$. Every such average is a finite convex combination
+by compactness and finite-dimensional convexity.
+
+Prescribe a finite list $R_j\succeq0$ of nonzero matrices with
+the desired relative amounts included. Let the cost be the
+least trace of a positive block-diagonal parent needed for a
+splitting into the listed states, allowing each $R_j$ to be
+divided into scalar multiples and corrected by different elements
+of $\cG$. Additional outcomes may be discarded. The ratio
+of the total physical accepted weight $\sum_j n(R_j)$ to the cost
+is the maximum preparation probability for these proportions.
+
+\begin{theorem}[Completion formula]\label{th:cost}
+With these corrections, the exact cost is
+\begin{equation}\label{eq:cost}
+ \sC_J((R_j))=\sum_j\Tr R_j+2\tn{\Pi\sum_j X(R_j)} ,
+\end{equation}
+where $\tn{\cdot}$ denotes the trace norm. If corrections are
+omitted, take the identity projection instead. If for each listed state at least one local
+rank exceeds two and both diagonal blocks of $R_j$ have rank two, the formula remains optimal allowing
+an arbitrary common starting frame of the prescribed type and
+arbitrary product unitary corrections on the three sites. Party
+labels are fixed for this last optimization after the roles have
+been assigned.
+\end{theorem}
+\begin{proof}
+A positive block matrix with upper-right block $-Y$ has trace
+at least $2\tn Y$. Factor it as a Gram matrix and use
+$\tn{UV^\dagger}\le\norm U_F\norm V_F$. Equality is attained
+by
+\[
+             \begin{pmatrix}(YY^\dagger)^{1/2}&-Y\\
+                  -Y^\dagger&(Y^\dagger Y)^{1/2}\end{pmatrix},
+\]
+as is seen in singular vector bases. For any implementation, the
+sum $Y$ of the retained cross blocks has projection
+$\Pi\sum_j X(R_j)$. The discarded sum has cross block $-Y$ and
+therefore costs at least twice the norm of this projection.
+Conversely average the retained list under the group so that
+$Y=\Pi\sum_j X(R_j)$, and add exactly the above discard.
+One may use a common finite list of at most nine rotations
+for the average of the sum of the cross blocks. The resulting
+parent is block diagonal and a physical implementation follows
+from Section~\ref{sec:prepare}. The projections and trace norms
+depend on the chosen frame but are invariant under its separate
+changes of orthonormal bases.
+
+For the last assertion, every positive accepted output before
+correction has reduced support in the common starting subspace.
+By Proposition~\ref{prop:intrinsic} the two rank-two matching
+tensors of a listed vector are intrinsic. In any competing
+presentation through a starting frame, they must be the same
+after the product correction. Projecting away the purifying
+site, the respective two-dimensional supports identify both
+summands of $\cR$ in the corrected coordinates. This uses
+rank two of $P_j,Q_j$ to fill these summands. Thus each successful
+correction identifies the entire starting subspace with $\cR$.
+Take any one as reference.
+It therefore preserves the block-diagonal form of the parent
+and its trace. Relative to this identification every other
+correction acts by $\cG$. This proves optimality.
+\end{proof}
+
+In particular a nonzero single target satisfying the rank
+hypotheses can be prepared with certainty in this class if
+and only if $\Pi X=0$. Indeed $n(R)=\Tr R+2\real\Tr(Z^\dagger\Pi X)$,
+where $\norm Z_{\op}<1$. Even for singular blocks, $\Pi X=0$
+suffices and is necessary when using the specified frame and
+its indicated symmetries. There is no necessity claim against
+additional rounds of adaptive filtering.

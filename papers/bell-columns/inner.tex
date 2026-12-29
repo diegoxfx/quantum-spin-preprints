@@ -1,0 +1,109 @@
+\section{Undisturbed inner blocks}\label{sec:inner}
+We return to the full event \eqref{eq:event} with a fixed input.
+Take $0<l\le1$, $L=d-(d-1)l$, $e=f=e_1$ and
+\begin{equation}\label{eq:outer}
+ P_i=Q_j=\diag(L,l,\ldots,l),\qquad Q_i=P_j=I,\qquad X_i=X_j=0.
+\end{equation}
+Thus only the two outer blocks can be biased.
+
+\begin{theorem}\label{th:outer}
+The exact separable value from \eqref{eq:outer} is
+\begin{equation}\label{eq:exact}
+        s=\min\{l^2,s_0\},\qquad s_0^2=d(1-s_0)(L^2-s_0),
+             \quad 0<s_0<1 .
+\end{equation}
+At the identity input $l=1$ the local and separable values are
+both $\sqrt d/(1+\sqrt d)$. For every $d\ge2$ the separable
+value strictly exceeds the local one in a neighborhood of
+$l=\sqrt{d/(d+1)}$.
+\end{theorem}
+
+\begin{proof}
+The upper bound follows from \eqref{eq:min} and
+\eqref{eq:schur}. There is a unique root in $(0,1)$ by monotonicity.
+For attainment we use sums of products of effects, absorbing
+some weights into the effects. Let $w$ be uniform on the standard
+basis and put $W=ww^\dagger$, so $\E W=I/d$.
+For both of the following contributions rotate the two
+upper cross blocks by $\zeta,\bar\zeta$, respectively, with
+$\zeta$ uniform on the cube roots of one. This keeps the
+diagonal blocks, $X_i\otimes X_j$ and its adjoint, and removes
+all other terms involving a cross block.
+
+First use mass $s$ of pairs of graphs with $U_i w=e_1$ and
+$U_j e_1=w$ before the phase rotation. Choose arbitrary unitary
+extensions with a fair sign on each entire complementary part.
+The two signs must be independent of each other and of $w,\zeta$.
+The rotated products still meet the target. Next, with coefficient
+one and the same averaging over $w,\zeta$, use the product of
+the outer products of the two vectors
+\[
+ (\sqrt a\,e_1,\sqrt b\,w),\qquad
+ (\sqrt b\,w,-\sqrt a\,e_1),\qquad
+             a=\sqrt{L^2-s},\quad b=s/a .
+\]
+The cross products cancel since $ab=s$.
+
+The graph term uses $sI$ in every two-site diagonal block.
+The second term adds $a^2$ in the pair of first external directions.
+In the external-external block the other entries are covered by
+$s\le l^2$. In each mixed block it adds $s/d$ on the first external
+coordinate with any inner coordinate. This fits because
+\[
+ s^2\le d(1-s)(L^2-s)\le d(L-s)^2,\qquad L-s\ge s/\sqrt d\ge s/d .
+\]
+On the two inner indices the remainder is
+\[
+ (1-s)I-b^2\E[W\otimes W]
+   =(1-s-b^2/d)I+b^2\E[W\otimes(I-W)] ,
+\]
+a sum of positive products as $b^2\le d(1-s)$.
+All other residual terms are diagonal and nonnegative and can
+also be split into positive products.
+
+If $l=1$ we can attain $s=\sqrt d/(1+\sqrt d)$ locally.
+At $j$ choose the above $w$ uniformly, changing only $P_j$
+to $sI+d(1-s)W$. At $i$ choose a graph with $U_i^\dagger e=\sigma w$
+by multiplying a fixed extension by a fair sign $\sigma$.
+At $j$ assign mass $s$ to graphs with $U_j f=\sigma w$ and
+a fair sign on their complementary action. Subtracting these
+graphs leaves the unnormalized effect
+\[
+ \begin{pmatrix}
+ d(1-s) W& -s\sigma w f^\dagger\\
+ -s\sigma f w^\dagger&(1-s)I
+ \end{pmatrix}\succeq0 ,
+\]
+because $s^2=d(1-s)^2$. This realizes the claimed local value.
+
+At $l=\sqrt{d/(d+1)}$ one has
+$L/l=1+1/(1+\sqrt{1+1/d})>\sqrt2$, so $s=l^2$
+with strict slack in the determinant constraint. By
+\eqref{eq:simple}, the local mass is at most
+$dl(2-l)/(d+1)<l^2$. The strict inequalities persist for nearby
+$l$, proving the separation.
+\end{proof}
+
+\paragraph{A test of a possible extension.}
+For $d=2$ take $l=41/50$. Formula \eqref{eq:exact} gives
+$s=1681/2500=0.6724$, whereas the local upper bound is
+$2419/3750<0.6451$. Introduce an independent public sign $\sigma$
+after the preparation. Request $U_iU_j e_1=\sigma e_1$ and put
+$Z=\sigma e_1e_1^\dagger$. The separable construction can
+incorporate this sign by a unitary change of the external basis
+that leaves the input invariant. With $\tau=\Tr/2$ and the
+new hit event $\col_\sigma$ it gives
+\[
+ \E\big[{\bf1}_{\col_\sigma}
+   (1+\real\tau(Z^\dagger U_i U_j))^2\big]
+   =9s/4>3/2=1+\E\tau(Z^\dagger Z).
+\]
+Thus an upper bound by the rightmost expression fails for a
+separable continuation even with a single independent sign.
+The example does not test a general adaptive local continuation
+and is not a four-site conversion protocol.
+
+\paragraph{Reproducibility.}
+The optional script \texttt{check\_columns.py} checks the scalar
+identities and representative matrix constructions using exact
+arithmetic. The proofs above do not rely on sampling.

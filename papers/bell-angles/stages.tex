@@ -1,0 +1,125 @@
+\section{Two alternating passes}\label{sec:stages}
+After the first two stages $\LL,\RR$ normalize each compression
+by its own number $r=(a+t)/2$, with $a,t$ from the respective arc.
+Any zero $r$ precludes positive marked probability by positivity,
+and such histories may be omitted. Below we reuse the letters
+for the normalized data. The compression of $\LL$ is $(a,x,B)$,
+with $a+t=2$. That of $\RR$ is $(b,z,D)$, with
+$D(W)=PWR$ and $u=\tau(P)\tau(R)$, $b+u=2$.
+Dividing by $r$ amounts to rescaling one positive factor
+in the operator block.
+
+At the end of the third stage retain any sublaw of the pairs of
+graphs of $\LL$ that includes all possible subsequent hits.
+Use the distribution of their label $U$, conditional on the first
+two stages and on retention, and let $Z=\E U$. Its singular values
+will be written
+\[
+          m+d,\quad m-d,\qquad 0\le d\le\min(m,1-m).
+\]
+Let $s$ be the retained measure divided by $r_{\LL}$, and let $q$
+be the probability of a marked outcome at the last stage given
+the third-stage record, divided by $r_{\RR}$. For $s>0$ write
+$Q=\E q$ with the same conditioning as for $Z$. The two necessary
+conditions are
+\begin{equation}\label{eq:two}
+ \begin{pmatrix}a-s&(x-sZ)^*\\x-sZ&B-sI\end{pmatrix}\succeq0,\qquad
+ \begin{pmatrix}b-q&(z-qU)^*\\z-qU&D-qI\end{pmatrix}\succeq0 .
+\end{equation}
+These follow by subtracting the contributions of the retained
+and marked records respectively. Both $s$ and $q$ lie in $[0,1]$
+since each is bounded by the two normalized diagonal data.
+The conditional reference mass is $r_{\LL}r_{\RR}sQ$.
+
+\begin{lemma}[Cost of a prescribed mean]\label{lem:request}
+Suppose $s>0$ and let $Z=V(Z^\dagger Z)^{1/2}$ be a polar decomposition
+with a unitary extension $V$. With $T=\sqrt t B^{-1/2}$, the first
+condition in \eqref{eq:two} and
+\begin{equation}\label{eq:projection}
+                         \ip{x}{TV}\le0
+\end{equation}
+imply
+\begin{equation}\label{eq:request}
+                    (1-s)/s\ge m-d^2/2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $Z=mV+dW$ with $V,W$ orthogonal unitaries, using the sign
+of the two singular directions for $W$. Put
+\[
+ f=\ip{V}{TV},\quad g=\ip{W}{TV},\quad
+ h=(a-s)/s,\quad j=(t-s)/s.
+\]
+By \eqref{eq:log}, $f\ge1$. Since $B\succeq sI$,
+$1+g^2\le|TV|^2\le t/s$. Evaluating the Schur inequality
+along $TV$ gives
+\[
+       (mf-\ip{x}{TV}/s+dg)^2\le h(j-g^2).
+\]
+By \eqref{eq:projection} this yields
+\[
+ m\le\sqrt{h(j-g^2)}+d|g|\le\sqrt{(h+d^2)j}
+                 \le (h+j+d^2)/2.
+\]
+The argument includes $h=0$ and proves \eqref{eq:request}.
+\end{proof}
+
+\begin{theorem}[Response to a random request]\label{th:response}
+Under the second condition in \eqref{eq:two}, for any law of $U$
+and any nonnegative $q$ satisfying that condition, one has
+\begin{equation}\label{eq:resp}
+                    2Q-1\le m-d^2/2.
+\end{equation}
+The inequality is strict if $d>0$.
+\end{theorem}
+
+\begin{proof}[Four stages in Theorem~\ref{th:alternating}, granted Theorem~\ref{th:response}]
+It suffices that \eqref{eq:projection} hold for some unitary polar
+extension at each second cut with positive conditional marked
+probability. The two estimates give $2Q\le1/s$. The factors
+$r_\LL,r_\RR$ start at one and their product preserves its mean
+as only one arc acts at a time. Integrating
+$r_\LL r_\RR sQ\le r_\LL r_\RR/2$ proves (ii).
+\end{proof}
+
+\begin{cor}[Equality at the handoff]\label{cor:equality}
+Under the projection hypothesis, equality $2sQ=1$ forces
+\[
+ a=b=t=u=1,\quad B=D=I,\quad x=0,\quad Z=mV,\quad s=1/(1+m).
+\]
+If $m>0$ then $z=V$ and $U=\pm V$ with masses $(1\pm m)/2$.
+The response is certain in the positive case and zero in the other,
+in the normalized units of \eqref{eq:two}.
+If $m=0$, either $z=0$ with $q=1/2$ almost surely or there is
+a unitary $V_0$ with $z=\lambda V_0$, $0<\lambda\le1$.
+In the latter case $U=\pm V_0$ with equal probability and
+$q=(1\pm\lambda)/2$ respectively.
+\end{cor}
+\begin{proof}
+Both inequalities must be equalities, so $d=0$ and $s=1/(1+m)$.
+For $m>0$, equality in the proof of Lemma~\ref{lem:request}
+requires $f=1$, so \eqref{eq:log} forces both factors in $B$
+to be scalar. Also $h=j$, so $B=I$ and $a=t=1$. Now
+$|x-smV|\le1-s=sm$ and $\ip{x}{V}\le0$ imply $x=0$.
+For $m=0$ we have $s=1$, so $a=t=1$, $B\succeq I$ and $B$ has
+trace equal to that of $I$. The same conclusion follows.
+
+For the last arc, Lemma~\ref{lem:single} gives
+$2q\le1+\ip{\sqrt u D^{-1/2} z}{U}$, an equality almost surely
+since its expectation is at most $1+m=2Q$. On records with $q>0$
+the log estimate is exact, hence $D=uI$. The positive residual
+must kill $(1,U)$, yielding $b=u=1$, $z=(2q-1)U$.
+These constants belong to the second cut, and $Q>0$. The formula
+for $z$ holds also where $q=0$ by equality in the single-label
+bound and $|z|\le1$. For $m>0$ equality of the mean requires
+$\ip{z}{V}=1$, so $z=V$. For $m=0$ either $z=0$ or all the
+labels are the two signs of $z/|z|$. This gives the stated masses
+and responses.
+\end{proof}
+
+In particular the conditions characterize equality in the two
+compression bounds. They describe a necessary pattern at any
+positive-weight cut of a maximizing tree, almost surely under the
+weight $r_\LL r_\RR$. They do not assert that an arbitrarily
+specified pair of local effects with these compressions can
+realize the required refinements.

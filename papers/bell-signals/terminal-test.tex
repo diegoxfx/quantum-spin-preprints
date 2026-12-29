@@ -1,0 +1,149 @@
+\section{A terminal moment and a spectral criterion}\label{sec:terminal}
+To evaluate \eqref{eq:edge}, first consider an arbitrary terminal
+record with $P_s>0$. Write $m=X\otimes V$ in its pairing order,
+with unit Frobenius norms. Put
+\begin{equation}\label{eq:Pi}
+ \widetilde X=\adj(X)^\dagger,\quad
+ \Pi=(I-\proj{\widetilde X})\otimes\proj{V},\quad
+ Z=(I\otimes\bra V)n .
+\end{equation}
+On removing regularization, the following are the relevant values
+and upper bounds for the edge of $X$:
+\begin{equation}\label{eq:qproj}
+ \begin{split}
+ U&\le\norm{\Pi(bm-n)}^2,\qquad x^\pt z=\ip{m}{\Pi n},\\
+ z^\pt z&=\QQ(X,Z):=\ip{X}{Z}^2-4\ol{\det X}\det Z,\qquad
+ |\QQ(X,Z)|\le\norm X_F^2\norm Z_F^2 .
+ \end{split}
+\end{equation}
+The inequality for $U$ is an upper limit and is exact for rank
+two. Indeed the three variations of an invertible edge matrix
+span the orthogonal complement of $\widetilde X$, by differentiating
+the determinant. Also $W^{-1}x=x$. Varying $X$ by right multiplication
+with a Pauli matrix gives the three components of $X^\dagger Z$
+under the trace pairing. In singular bases for $X$ with diagonal
+entries $\xi,\eta$,
+\[
+ \QQ=(\xi Z_{11}-\eta Z_{22})^2+4\xi\eta Z_{12}Z_{21},
+\]
+which proves the norm estimate by Cauchy--Schwarz.
+
+For the regularized maps use the two Schmidt spaces at each end.
+The variation space is spanned there by
+$\ket{01},\ket{10},\xi\ket{00}-\eta\ket{11}$.
+If $\eta\to0$, every limiting direction has zero overlap with
+$\widetilde X$ of the original two-qubit output, since it lies in
+the sum of the two subspaces with at least one principal factor.
+Moreover the limiting space contains $X$. Thus enlarging to
+\eqref{eq:Pi} preserves the mixed pairing and only increases the
+upper bound on $U$. In $\QQ$ the determinant term then vanishes.
+This also proves \eqref{eq:qproj} when lower Schmidt directions
+leave the physical output spaces.
+
+\subsection{Evaluation on the line}
+Assume \eqref{eq:shape} and set $b=1/2+j$. Define
+\[
+ T_M=R M^\pt\bar R,\qquad d_M=\Tr(\adj(M)T_M)
+\]
+and interchange $M,R$ to obtain $T_R,d_R$. Contraction against
+the opposite edge of the same matching gives $T_M$ in
+\eqref{eq:Pi} on $AB$, and the conjugate expression on $CD$.
+Write $\alpha_M=\alpha,\alpha_R=\beta$. For type $M$ put
+\begin{align}
+ U_M&=\norm{b M-T_M}_F^2-|b\alpha-d_M|^2,\nonumber\\
+ C_M&=c-\alpha d_M,\qquad
+ Q_0=c^2-t^2/4 . \label{eq:type}
+\end{align}
+These give the right side of the projection bound, $x^\pt z$
+and $z^\pt z$ respectively, up to conjugation. The expression
+for $Q_0$ uses $\det T_M=(\det R)^2\det M$. It is common to
+all four edges.
+
+An identity at $b=1/2$ is
+\begin{equation}\label{eq:identity}
+ \norm{M/2-T_M}_F^2-|\det M-d_M|^2=1/4-|d_R|^2.
+\end{equation}
+Use $M\mapsto U M V^\pt,\ R\mapsto U R V^\dagger$
+with $U,V\in SU(2)$ to diagonalize $R=\diag(x,y)$. Writing
+$M=\left(\begin{smallmatrix}u&v\\z&h\end{smallmatrix}\right)$ gives
+\begin{align*}
+ \det M-d_M&=xy(v^2+z^2)-vz,\\
+ d_R&=xy(|u|^2+|h|^2)+y^2v\bar z+x^2 z\bar v,\\
+ c-\norm{T_M}_F^2&=x^2y^2(1-2|v|^2-2|z|^2)+2xy\real(v\bar z).
+\end{align*}
+Adding the squared modulus of the first line to the last gives
+$|d_R|^2$. Consequently $|d_i|\le1/2$ for both types and
+$U_i\le b^2$ for $b\ge1/2$, since adding $j M$ increases
+the projected norm by at most $j$.
+
+Use $\av{X}=(X_M+X_R)/2$ for the mean of the two types and
+$\dif X=X_M-X_R$ for their difference. These means account for
+all four edges for quantities unchanged by conjugation. Expansion
+of \eqref{eq:identity} gives
+\begin{equation}\label{eq:U}
+ U_M=b^2(1-\alpha^2)+\alpha^2/4-|d_R|^2-2jc+2j\alpha\real d_M .
+\end{equation}
+
+Average \eqref{eq:edge} with $\mathcal V=U$ over the two
+matchings and divide by two. At $P=0$ both densities vanish.
+With $m_i'=d_i-j\alpha_i$, this yields for every real $b$
+\begin{equation}\label{eq:D}
+\begin{split}
+ 0\le\E_P D_b,\qquad
+ D_b&=\av{U}-Q_0/2\\
+    &=b^2-\tfrac j2(\alpha^2+\beta^2)+t^2/8
+                   -c^2/2-2jc-\av{|m'|^2}.
+\end{split}
+\end{equation}
+
+\subsection{When half the trials are necessary}
+\begin{prop}\label{prop:half}
+On $4q=1+p$ suppose each refined answer satisfies at least
+one of the following conditions:
+\begin{enumerate}[label=(\roman*)]
+\item $H\bar H$ has real spectrum,
+\item the squared fidelity on this record is at most $3/7$.
+\end{enumerate}
+Then $p\ge1/2$, sharply. This includes limit laws satisfying
+the hypotheses almost surely.
+\end{prop}
+\begin{proof}
+We claim the answer inequality
+\begin{equation}\label{eq:half}
+ c+c^2+|d_M|^2+|d_R|^2\ge t^2/4.
+\end{equation}
+It gives $D_{1/2}\le1/4+c/2$. Discards with $c=1$ have
+$D_{1/2}=-1/4$, one unit below this affine bound. Thus
+$0\le1/4-r$ by \eqref{eq:D}, as desired.
+
+In (i) with $c\ge0$ use $c^2\ge t^2/4$. For $c<0$ use
+$M^\dagger T_M=-(t/4)I$ and its counterpart for $R$.
+
+Then $d_M=-\beta/2,\ d_R=-\alpha/2$ and the excess in
+\eqref{eq:half} is $(\alpha-\beta)^2/4$.
+
+In (ii) $c\ge1/6$. With $M=\diag(x,y)$, $x\ge y$,
+$R=\left(\begin{smallmatrix}u&v\\z&h\end{smallmatrix}\right)$,
+$J=\sqrt{1-\alpha^2}$ and $K=\sqrt{1-\beta^2}$, one has
+\begin{align*}
+ c-\real d_M
+ &=J(|u|^2-|h|^2)/2
+   +(1-\alpha)[(|u|^2+|h|^2)/2-\real(v\bar z)]\\
+ &\le (JK+1-\alpha)/2 .
+\end{align*}
+Indeed the diagonal contrasts of the two marginals of $R$
+are at most $K$ and average to $|u|^2-|h|^2$.
+Adding the other inequality and using $JK\le1-t$ gives
+$\real(d_M+d_R)\ge2c-2+w+w^2$.
+For $w\le9/10$ already $c+c^2\ge7/36>w^4/4$.
+Above $9/10$ the lower bound for the sum is positive and
+\[
+ 7/36+(w^2+w-5/3)^2/2-w^4/4
+  =(1-w)^2(19/12+3w/2+w^2/4)\ge0 .
+\]
+The protocol in \secn{rates} meets the conditions.
+\end{proof}
+Thus any improvement below $1/2$ needs positive mass on answers
+with four rank-two edges, nonreal eigenvalues and fidelity strictly
+between $3/7$ and one. Exact answers have $c=-1/2$, hence $t=1$
+and real spectrum by \eqref{eq:scoredata}.

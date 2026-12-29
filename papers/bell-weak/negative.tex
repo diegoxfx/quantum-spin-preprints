@@ -1,0 +1,61 @@
+\enlargethispage{1.65\baselineskip}
+\section{A negative estimate with a positive optimum}\label{sec:negative}
+For this example set $r_A=r_C=r$, $r_B=r_D=0$ with $0<r<1$
+and use equal data axes $\diag(1,-1)$ at $A,C$. Choose four
+independent fair flag signs $s_i$, with $\lambda_i=s_i$ except
+$\lambda_C=\rho s_C$, where
+\begin{equation}\label{eq:rho}
+                     (1+r^2)^{-1}<\rho<1 .
+\end{equation}
+The data signs at $A,C$ are independent and fair, and independent
+of the flags. The results of \secn{sec:bias} give
+\[
+      p=\frac{1-r}{4},\qquad p_{\rm g}=\frac{(1-r)^2}{4}
+\]
+for the optimal continuations. For example, $r=1/2$ gives
+$1/8$ and $1/16$. Each record has strictly positive weight
+available for both criteria.
+
+\paragraph{A test on two neighboring pairs.}
+We define the test explicitly. Order the sites as $A,D,C,B$.
+Only here, transpose the full local effects at $D,B$ and exchange
+their two flag blocks after transposing. In this example these
+operations leave the effects unchanged. Use the notation
+$\left(\begin{smallmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{smallmatrix}\right)$
+for the oriented blocks. Divide the cycle into ordered neighboring
+pairs $ij,kl$, consecutive in cyclic order. Define
+\[
+ R_{ij}=\big(\tau(Q_iP_j)+\tau(P_i)\tau(Q_j)\big)/2,\quad
+ W=R_{ij}R_{kl}-\real\tau(X_i X_j X_k X_l).
+\]
+
+Each fixed pairing gives a separately linear test of the four
+effects, initially one and equal to two on every marked graph
+success. Thus a nonnegative terminal value also on every failure
+would certify $p_{\rm g}\le1/4$. To bound success by working
+backwards through a cut one might seek a pointwise bound by
+$W$ on twice the remaining graph mass.
+
+At the cut just constructed $R_{ij}=R_{kl}=1$ in both pairings.
+Writing $\delta=\prod_i s_i$ we have
+\[
+        W=1-\delta\rho(1+\epsilon_A\epsilon_C r^2).
+\]
+Hence $W<0$ in \emph{both} pairings precisely when
+$\delta=1$ and $\epsilon_A=\epsilon_C$. This event has probability
+$1/4$ in the reference law. On it the optimal remaining graph mass
+is $(1-\rho)(1-r)^2/2>0$. Even a convex combination of the two
+tests, chosen using the entire prefix, cannot dominate twice
+the remaining graph mass there.
+
+For clarity, the physical weight of the event at this cut is
+$\big(1+\rho(1+r^2)/2\big)/4$. Indeed the two separate matching
+vectors have squared norms one at every record in the chosen
+normalization. Their inner product is
+$\delta\rho\,\Tr(P_A P_C)/4$ by contraction. The contribution
+to the total physical success probability from these records
+under the optimal general continuation is
+$(1-\rho)(1-r^2)/16$. Taking $r$ arbitrarily small and choosing
+$\rho$ as in \eqref{eq:rho} makes the total probability approach
+$1/4$ while the sign obstruction persists on a fixed reference
+mass. The negative value concerns only this proposed upper bound.

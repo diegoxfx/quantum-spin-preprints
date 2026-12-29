@@ -1,0 +1,97 @@
+\section{Complete measurements on the two-dimensional input}\label{laws}
+A logical effect is the compression of a record effect to
+$\mathcal L$. It determines the probability on every coherent
+superposition and every mixture in this space. Here a label
+is a reported outcome. Unreported fine randomness may be used.
+
+\begin{theorem}\label{table}
+Consider finite lists of acceptance effects $S_j$ and discard
+effects $D_k$ on $\mathcal L$, summing together to $I_{\mathcal L}$.
+They can be realized by an instrument in SEP, exact on $\psi_+$
+for every accepted label, if and only if
+\begin{equation}\label{cond}
+ S_j=p_j\pp+r_j\pmu,\qquad r_j\ge3p_j\ge0,\qquad D_k\succeq0 .
+\end{equation}
+If $p=\sum_j p_j\le1/4$, the very same data can always be
+realized by finite LOCC. No assumption of commutation among
+the $D_k$ is required.
+\end{theorem}
+
+The necessity is Lemma~\ref{phase}. A label with $p_j=0$
+is allowed, since it never fires on the intended input. In
+the sufficiency proof, any excess $r_j-3p_j$ can be assigned
+to such a sublabel and combined into $j$. The claim concerns
+reported probabilities. It does not prescribe the accepted
+output on the other phase or assert an arbitrary value of
+$\kappa$ on an individual product map.
+
+\subsection{Separable completion}
+First supply one exact outcome of logical effect
+\[
+                S_*=p\pp+3p\pmu .
+\]
+We will realize any positive decomposition of $I_{\mathcal L}-S_*$
+on the other outcomes. This suffices by classical splitting of
+$S_*$ in proportions $p_j/p$ when $p>0$, followed by the
+assignment of excess sublabels just described.
+
+We adapt the average of \cite[Theorem~6.1]{cross}. Let
+$T=\ket{u_0}\bra{u_1}+\ket{u_1}\bra{u_0}$. On the four
+sites, in flag order $0,1$, use a product filter $K$ with
+blocks $[I,\epsilon_i I]$, $\epsilon_i\in\{-1,1\}$, $\prod_i\epsilon_i=-1$.
+Its images of $u_0,u_1$ are the two data matchings with
+opposite signs, with inner product $-1/2$. Their sum has
+tensor entries $J_{ik}J_{jl}/2$, giving the target up to local
+unitaries. Thus $K$ has logical effect $\pp/2+3\pmu/2$.
+
+For each row $b=(b_0,b_1)$ let
+\[
+ B_b=4\, [b_0\bra{v_A},b_1\bra{v_A}]
+               \bigotimes_{i=B,C,D}[\bra{v_i},\bra{v_i}],
+ \qquad v_A=v_C=\ket0,\quad
+ v_B=v_D=(\ket0+\ket1)/\sqrt2 .
+\]
+This is a product functional with $B_b u_s=b_s$.
+Write $P_{A,s}$ for the physical projector onto flag $s$ at
+$A$, extended by identities at the other sites.
+
+Independently average the input over the following local unitaries
+$V$ which fix both codewords.
+\begin{enumerate}
+\item Apply independent uniform cube roots of unity to flag one
+at three sites and the inverse product at the fourth.
+\item For each of the four edges of the two matchings, apply
+a common random real Pauli matrix in the corresponding flag blocks
+of its two endpoints. The four choices $I,X,Z,XZ$ are equiprobable,
+with $X$ the bit flip and $Z$ the sign flip.
+\end{enumerate}
+On the \emph{whole} input Hilbert space one obtains
+\begin{align}
+ \E V^\dagger K^\dagger K V &= I-T/2, \notag\\
+ \E V^\dagger B_b^\dagger B_b V
+  &=\sum_{s=0,1}|b_s|^2P_{A,s}
+  +\ol b_0 b_1\ket{u_0}\bra{u_1}
+  +\ol b_1 b_0\ket{u_1}\bra{u_0}.                  \label{twirl}
+\end{align}
+Indeed the cube roots retain only the diagonal flag blocks and
+the full cross between $0000$ and $1111$. In this cross the
+independent edge averages project on the two matching states,
+since $\E P\otimes P=\ket\Phi\bra\Phi$ for the real Pauli
+distribution. In a diagonal block the $K$ contribution is
+identity. For $B_b$, every edge present at both endpoints has
+one vector in the computational basis and one in the Hadamard
+basis. The Pauli bits randomize these two basis indices
+independently. An isolated endpoint is randomized on its own.
+The scalar $4^2$ cancels the factor $2^{-4}$, leaving just
+$|b_s|^2$ for the flag $s$ of $A$.
+
+Write every remaining effect as a sum of rows $b^\dagger b$
+in the basis $u_0,u_1$. The total over the rows is
+\[
+              \begin{pmatrix}1-2p&p\\p&1-2p\end{pmatrix}.
+\]
+Consequently the row averages in \eqref{twirl} add to
+$(1-2p)I+pT$. Adding the $K$ average with weight $2p$
+gives identity. All weights are implemented by scaling Kraus
+maps by their square roots. Attach arbitrary local outputs
+to the rows. This constructs a complete SEP instrument.

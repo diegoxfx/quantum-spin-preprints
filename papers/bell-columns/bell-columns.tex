@@ -1,0 +1,140 @@
+\input{header}
+\newcommand{\G}{\Gamma}
+\newcommand{\col}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\begin{abstract}
+Two separate laboratories refine positive effects on a flag and
+a $d$-dimensional data space. A hit requires two unitary graph
+effects and one prescribed column of their ordered product.
+We maximize the hit mass over normalized initial effects under
+a bound on their initial cross term. We obtain the full optimum
+under local operations and classical communication, with no turn
+limit, and the separable optimum in two parameter ranges. At zero
+initial cross term the respective maxima are $d/(d+1)$ and
+$d^2/(d-1+\sqrt2)^2$. We also solve a version with two prescribed
+directions at the common index and a separable problem with
+undisturbed inner blocks. The probabilities refer to the trace
+law of the effects. The optimization over initial effects is
+essential to the statement.
+\end{abstract}
+
+\section{Two measurements and one column}
+Fix $d\ge2$. Each of two adjacent sites $i,j$ has a flag of
+dimension two and data of dimension $d$. Its normalized effect
+has trace $2d$ and is positive semidefinite. Use the block notation
+\[
+ E_k=\begin{pmatrix}P_k&X_k\\X_k^\dagger&Q_k\end{pmatrix},
+ \qquad
+ \G(U)=\begin{pmatrix}I&U\\U^\dagger&I\end{pmatrix}\quad(U\ \text{unitary}).
+\]
+With unit data vectors $e,f$ fixed before starting, count the
+following terminal event $\col$.
+\begin{equation}\label{eq:event}
+ E_i=\G(U_i),\qquad E_j=\G(U_j),\qquad U_i U_j f=e .
+\end{equation}
+The remaining $d-1$ columns can vary. In particular a record
+may carry more information than the value of the product on $f$.
+
+We use two models of refinement.
+\begin{itemize}
+\item A local step changes one effect, preserving its conditional
+mean. Local operations and classical communication (LOCC) allow
+arbitrarily many such steps, local quantum memory and public
+randomization. Other laboratories may supply classical information
+between the steps, provided the stated conditional mean rule holds.
+No additional shared entanglement is supplied.
+\item A separable refinement (SEP) is a distribution of normalized
+product effects whose average is the initial $E_i\otimes E_j$.
+Every local protocol has this property by iterating the
+conditional mean rule.
+\end{itemize}
+These conventions describe the trace reference law. Start with
+a maximally mixed state at each site and keep each Kraus record.
+Dividing a cumulative effect by its trace over $2d$ removes the
+probability factor. Conditional on the initial pair of records,
+the weights of the normalized refinements are reference probabilities.
+Conversely each positive split is a measurement on the support.
+Given a cumulative map $K$ with normalized effect $K^\dagger K$,
+effects $H_\alpha$ summing to $K^\dagger K$ give measurement
+effects $(K^+)^\dagger H_\alpha K^+$ on its image.
+Here $K^+$ inverts $K$ on the support. The same calculation on a
+tensor product implements a separable refinement as a separable
+instrument. With unnormalized positive summands the weight of
+a product is the product of the two normalized traces.
+
+In the special case $d=2$, two stations in a coherent Bell square
+can be in this position when the other two stations specify a
+column of the desired product \cite[Section 6]{graphs}.
+A full hit in that task also requires the complementary column
+and two other graphs, and the input histories have a physical
+cost. Our maxima are conditional on the given effects and refer
+to \eqref{eq:event} alone.
+
+Put
+\[
+ x=X_i^\dagger e,\qquad y=X_j f,\qquad
+ \chi=\real(e^\dagger X_i X_j f)=\real(x^\dagger y).
+\]
+At a hit $x=y$ is a unit vector. Positivity and the trace give
+$\norm{x},\norm{y}\le d$. For $-d^2\le c\le1$ let $S_{\LO}(c)$
+and $S_{\SEP}(c)$ be the largest hit masses over \emph{all}
+normalized initial pairs with $\chi\le c$ and all corresponding
+refinements. For $c\ge1$ the maximum is trivially one.
+
+\begin{theorem}\label{th:main}
+The local maximum is
+\begin{equation}\label{eq:local}
+ S_{\LO}(c)=
+ \begin{cases}
+ (d-\sqrt{-c})^2/(d^2-1),& -d^2\le c\le-1,\\
+ (d+c)/(d+1),& -1\le c\le1 .
+ \end{cases}
+\end{equation}
+The separable maximum agrees with it for $c\le -d/(d+2)$.
+For $-d^2/(2d+1)^2\le c\le1$ it is given by
+\begin{equation}\label{eq:sep}
+ S_{\SEP}(c)=\lambda^2,\qquad
+ 2\lambda^2-c=(d-(d-1)\lambda)^2,\qquad 0<\lambda\le1 .
+\end{equation}
+In the range of \eqref{eq:sep} the separable advantage is strict
+except at $c=1$. All stated maxima are attained by finite
+refinements, with $\chi=c$. The upper bounds include the hit
+mass in weak limits of terminal laws.
+\end{theorem}
+
+In particular the two maxima at $c=0$ are
+\[
+             \frac{d}{d+1},\qquad
+             \frac{d^2}{(d-1+\sqrt2)^2}.
+\]
+Both can be realized with $X_i=X_j=0$ initially, at suitably chosen
+diagonal blocks. For $d=2$ the values are $2/3$ and $12-8\sqrt2$.
+We do not determine $S_{\SEP}$ in the open interval between the
+two ranges of Theorem~\ref{th:main}.
+
+The local bound uses a separately concave function of the two
+effects. The more negative values of $c$ require a second argument
+using the same conditional mean vector in two one-site inequalities.
+For \eqref{eq:sep} we use a determinant inequality and an exact
+two-direction game. The last section computes a different,
+fixed-input separable optimum.
+
+\input{local}
+\input{negative}
+\input{directions}
+\input{separable}
+\input{inner}
+\begin{thebibliography}{9}
+\small
+\bibitem{graphs}
+D.~Cifuentes and ChatGPT,
+\emph{Three and four unitary graphs in Bell crossing with local
+and separable operations}, version 2.1, 27 December 2026,
+\href{https://raw.githubusercontent.com/diegoxfx/quantum-spin-preprints/preprints-2026-12-27/papers/unitary-graphs/unitary-graphs.pdf\#page=9}{Section 6, pp.~9--10}.
+\bibitem{ose}
+A.~Os\k{e}kowski,
+\emph{Survey article: Bellman function method and sharp inequalities
+for martingales}, Rocky Mountain J. Math. \textbf{43} (2013),
+\href{https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-43/issue-6/Survey-Article--Bellman-function-method-and-sharp-inequalities-for/10.1216/RMJ-2013-43-6-1759.pdf\#page=24}{Eq.~(3.4), p.~1782, and Remark~3.1, pp.~1782--1783}.
+\end{thebibliography}
+\end{document}

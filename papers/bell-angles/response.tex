@@ -1,0 +1,98 @@
+\section{The inequality for the last arc}\label{sec:response}
+We prove Theorem~\ref{th:response}. The $q$ in the statement may
+depend on additional randomness beyond $U$. The case $d=0$ follows
+by averaging Lemma~\ref{lem:single}. Suppose $d>0$. Were
+\eqref{eq:resp} not strict, multiply $q$ by a common factor in
+$(0,1]$ so that, for the resulting variables,
+\[
+  \delta=m-d^2/2,\quad Q=(1+\delta)/2,\quad
+  N=\E(qU),\qquad \mu=\operatorname*{ess\,sup}q.
+\]
+This keeps the residual positive. We have
+$1/2<Q\le\mu\le\min(b,u)$ and $D\succeq\mu I$.
+Choose frames with $Z=\diag(x_1,x_2)$, $x_1=m+d$, $x_2=m-d$.
+
+\subsection{A large individual response is necessary}
+Put $T=\sqrt u D^{-1/2}$, whose operator norm is at most
+$\sqrt3$ as $u\le 2-\mu$. In the second inequality in
+\eqref{eq:two}, evaluate at $(1,T(U-Z))$ and average.
+The term linear in $z$ vanishes, giving
+\begin{equation}\label{eq:center}
+       \E q |U+T(U-Z)|^2\le 2-u|Z|^2 .
+\end{equation}
+For $0<\xi\le\sqrt3$ set $h(\xi)=\xi^2+2\xi-3-4\log\xi$. Then
+\begin{equation}\label{eq:scalar}
+  (\xi^2+\xi-2)^2\le(\xi^2+4)h(\xi).
+\end{equation}
+Indeed differentiation gives $\log\xi\le2(\xi-1)/(\xi+1)$
+below one and $\log\xi\le(\xi-1/\xi)/2$ above one. The remaining
+differences, right minus left, are respectively
+\[
+  \frac{4(4-\xi)(\xi-1)^2}{\xi+1},\qquad
+  \frac{2(2-\xi)(\xi-1)^2(\xi+2)}{\xi}.
+\]
+Apply \eqref{eq:scalar} in an eigenbasis of $T$. The quadratic
+\[
+ \ip{U}{h(T)U}-2\ip{U}{(T^2+T-2I)Z}+\ip{Z}{(T^2+4I)Z}
+\]
+is nonnegative. Since $\ip{U}{(\log T)U}\ge0$ by \eqref{eq:log},
+expanding the square gives
+\[
+        |U+T(U-Z)|^2\ge4-4\ip{U}{Z}-4|Z|^2 .
+\]
+Use this in \eqref{eq:center}. Since $N=\mu Z-\E((\mu-q)U)$
+and $\ip{U}{Z}\ge-m$, we obtain
+\begin{align*}
+  \delta&\le 2\ip{N}{Z}+(4Q-u)|Z|^2/2\\
+        &\le 2(\mu-Q)m+(3\mu/2+2Q)(m^2+d^2).
+\end{align*}
+If $\mu\le1-9m/4$, the last expression is at most
+$m-m^2/2-17m^3/4$, using $m-m^2/2\le\delta\le m$ and $d\le m$.
+Consequently
+\begin{equation}\label{eq:mu}
+                       \mu>1-9m/4 .
+\end{equation}
+
+\subsection{Two column weights}
+Let $C=\diag(c_1,c_2)=\diag(1-d,1)$, $W=(U-Z)C$. Define
+\[
+ n_i=\min\{Q,\mu(1+x_i)-Q\},\qquad
+ M=2u-\mu+\frac{(u-\mu)^2}{2\mu}.
+\]
+Both representations of $N$ give $\real N_{ii}\le n_i$.
+We claim
+\begin{equation}\label{eq:two_weights}
+                   2\ip{UC}{D(UC)}\le\mu c_1^2+M .
+\end{equation}
+Let $p_\pm,r_\pm$ be the decreasing eigenvalues of $P,R$ in
+$D(W)=PWR$. The left side is at most $p_+r_++c_1^2 p_-r_-$.
+Indeed $\Tr(CRC)\le r_++c_1^2 r_-$ and $\lmax(CRC)\le r_+$,
+so split $P$ as $p_- I$ plus a positive operator of trace
+$p_+-p_-$. Write $w=p_-r_-\in[\mu,u]$. The arithmetic and
+geometric mean inequality gives $p_+r_+\le(2\sqrt u-\sqrt w)^2$,
+and $(2\sqrt u-\sqrt w)^2+c_1^2w$ is decreasing up to $u$.
+Finally $(2\sqrt u-\sqrt\mu)^2=2u-\mu+2(\sqrt u-\sqrt\mu)^2\le M$.
+This is where the product structure of the lower operator
+block is essential.
+
+In the last residual in \eqref{eq:two} use $W$ in the matrix
+position and a free scalar. As $\E W=0$ the discriminant of
+the averaged quadratic gives
+\begin{equation}\label{eq:disc}
+  (\E q\ip{U}{W})^2\le (b-Q)\E\ip{W}{(D-qI)W}.
+\end{equation}
+By columns,
+\[
+ 2\E q\ip{U}{W}=\sum_i c_i(Q-x_i\real N_{ii})
+          \ge\sum_i c_i(Q-x_i n_i)\ge0.
+\]
+For the $D$ term expand the variance, using \eqref{eq:two_weights}
+and $D\succeq\mu I$ on $ZC$. For the other term use
+$2\E q|W|^2=\sum_i c_i^2[Q(1+x_i^2)-2x_i\real N_{ii}]$.
+Thus with $D_1=\mu,D_2=M$ we must have
+\begin{equation}\label{eq:poly}
+ \left(\sum_{i=1}^2 c_i(Q-x_i n_i)\right)^2\le
+ 2(2-u-Q)\sum_{i=1}^2 c_i^2[D_i-Q-(\mu+Q)x_i^2+2x_i n_i].
+\end{equation}
+The following exact sign check rules out \eqref{eq:poly} on
+the entire remaining domain. This will finish the proof.

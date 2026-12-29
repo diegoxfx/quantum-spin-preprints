@@ -1,0 +1,100 @@
+\input{header}
+\newcommand{\gam}{\Gamma}
+\newcommand{\hr}{H_{\rm root}}
+\newcommand{\sg}{\mathsf S}
+\newcommand{\triple}{\mathcal T}
+\begin{abstract}
+We study a local Bell conversion after a sign measurement at
+one laboratory. Successes are required to have unitary graph
+effects, for which the sharp local probability is one quarter.
+Allow a single complete separable instrument on the other three
+laboratories before local operations resume. When the records
+kept at this step have identity diagonal blocks, we determine
+the optimum as a function of the initial discard probability
+and bounds on three off-diagonal norms. Even an arbitrarily
+small norm bound at each site allows a strict improvement if
+some records can be discarded. We then prove a restriction on
+bounds obtained by separate concavity in the local effects.
+If local losses on one side must themselves be superadditive
+on the other, the initial bound on four times the probability
+is at least $1+33/320000$. An explicit finite instrument detects
+the failure of this extra condition for the true local value
+function. This restriction applies to arbitrary paired positive
+cones and requires only a finite set of test outcomes.
+\end{abstract}
+
+\section{A sign measurement and three graph effects}
+At the sites $A,B,C,D$ take one copy of the source
+\[
+ \psi_+=\frac{\ket{0000}\Phi_{AB}\Phi_{CD}
+               +\ket{1111}\Phi_{AD}\Phi_{CB}}{\sqrt2},\qquad
+ \Phi=(\ket{00}+\ket{11})/\sqrt2 .
+\]
+The aim is $\Phi_{AC}\Phi_{BD}$ up to local unitary corrections.
+No shared resource is added. At a transcript, the cumulative
+effect on each local input is the positive matrix $E=K^\dagger K$
+of the local map, with a two by two block structure indexed by
+the flag. Write
+\[
+       \gam(X)=\begin{pmatrix}I&X\\X^\dagger&I\end{pmatrix},
+           \qquad \tau=\Tr/2 .
+\]
+This is positive for every contraction $X$. For unitary $X$
+it is the graph effect of $[I,X]$.
+
+First $D$ reads its flag in the sign basis, with effects
+$\gam(\pm I)/2$, and keeps the data qubit. Absorb its public
+sign in the flag of $C$. For the remaining sites use order
+$A,C,B$. At $B$ transpose the whole effect and swap the two
+flag indices. This real-linear involution preserves positivity,
+trace and all product-effect sums. In particular $\gam(Z)$
+in the oriented coordinates at $B$ means $\gam(Z^\pt)$
+physically, with $\pt$ denoting transpose.
+Normalize each effect to trace four and put the scalar
+$\Tr E/4$ in the outcome weight. The product of these factors
+is the reference probability under the maximally mixed input.
+
+A local step splits one parent effect into positive children
+with sum the parent, before normalization. Conversely any such
+split is available, by using the inverse of the accumulated
+map on its support. Indeed, for child effects $E_j$ of $K^\dagger K$,
+the maps $\sqrt{E_j}K^+$ with $K^+$ the pseudoinverse are
+complete on the range of $K$. The same argument applies to a
+simultaneous split into product effects summing to the parent
+product, now by a separable instrument (SEP). Zero-weight
+outcomes may be ignored. Under the reference normalization these
+rules describe conditional averages.
+
+A counted outcome, called a hit, has three normalized effects
+\[
+      \gam(U_0),\gam(U_1),\gam(U_2),\quad
+      U_i\ \text{unitary},\qquad U_0U_1U_2=-I.
+\]
+These outcomes give the two exact Bell pairs with physical
+weight one half times the reference weight
+\cite[Section~6]{graphs}. In fact put $W=U_1 U_2$.
+The output tensor in site order $A,B,C,D$ is
+$[\delta_{ab}\delta_{cd}-(W^\dagger)_{ad} W_{cb}]/\sqrt8$.
+Unitary changes on $A,B$ reduce the numerator to
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}
+=J_{ac}J_{bd}$ with $J_{01}=-J_{10}=1$ and zero diagonal.
+We therefore pay two per reference hit, and the expected
+payoff is $4p$ for physical hit probability $p$.
+Other terminal records receive zero.
+
+We use the following established result. Under local operations
+and classical communication (LOCC), the supremum of the expected
+payoff starting at three identities is one, including weak limits
+of the terminal laws \cite[Theorem~1.1]{graphs}. Fair graph signs
+attain it. The hypotheses concern the counted outcomes and the
+fixed initial measurement. Neither the first measurement nor the
+graph requirement is known to be without loss for the unrestricted
+physical problem. This paper asks which changes in the operations
+or the proof of the bound affect the value in this specified game.
+
+\input{step}
+\input{threshold}
+\input{prices}
+\input{finite}
+\input{references}
+\end{document}

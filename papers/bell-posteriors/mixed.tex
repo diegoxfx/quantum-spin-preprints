@@ -1,12 +1,14 @@
 \subsection{Choice of parameters}
-We test the candidate $p=2977377/10000000=.2977377$, with $L=1-2p$
-and $b=59549/80902$. All finite decimals are exact rationals. Set
+We test the candidate $p=297719/1000000=.297719$, with $L=1-2p$
+and $b=.7379599986$. All finite decimals are exact rationals. Set
 \begin{align*}
- a&=.08425554,\quad \theta=.493,\quad \tau=.02285735,\quad
- b_R=.0694279,\\
- b_0&=1.22599789,\quad c_0=1.24416352,\quad b_D=.80530605,\\
- \xi&=.0174,\quad \xi_2=.001,\quad\eta=.085,\\
- g(s)&=1-\tau s,\quad\ell_0(s)=\frac{as}{1-\theta s},\quad
+ a&=.0842347641,\qquad \theta=.5067996106,\quad b_R=.0766205187,\\
+ \tau&=-.0044526998,\qquad \varphi=-.0041913813,\\
+ b_0&=1.2361032129,\quad c_0=1.2628551632,\quad b_D=.808036202,\\
+ (\xi_1,\xi_2,\xi_3)&=(.0170085788,.0020828097,-.0062636937),\\
+ (\eta_1,\eta_2,\eta_3)&=(.085076786,.0228729767,-.060082196),\\
+ g(s)&=1-\tau s-\varphi s(1-s),\qquad L_0(s)=1-\theta s,\\
+ \ell_0(s)&=\frac{as}{L_0(s)},\quad
  r(s)=\frac{b_Rs}{g(s)},\quad h_*(s)=\ell_0(s)+r(s),\\
  h_1&=h_*(1),\quad\lambda=a+b_R,\quad\delta=1-\lambda/h_1,\quad
  d_*=\delta+10^{-7},\\
@@ -14,18 +16,18 @@ and $b=59549/80902$. All finite decimals are exact rationals. Set
 \end{align*}
 The two functions for the real prediction are
 \begin{equation}\label{eq:predictor}
- g_0(t)=bt+\xi t(1-t)+\xi_2t(1-t)^2,\qquad f(t)=t+\eta t(1-t).
+ g_0(t)=bt+t\sum_{j=1}^3\xi_j(1-t)^j,\qquad
+ f(t)=t+t\sum_{j=1}^3\eta_j(1-t)^j.
 \end{equation}
-We have $0<\lambda<\delta<d_*<1$, $a\ge b_R>0$ and
-$0<\tau\le\theta\le1/2$. On $[0,1]$,
+We have $0<\lambda<\delta<d_*<1$, $a\ge b_R>0$,
+$0<\theta\le3/4$, $\tau,\varphi<0$ and $g\ge1$ on $[0,1]$.
+The polynomial signs $g-sg'>0$ and
+$\lambda g L_0-(1-\delta s)(ag+b_R L_0)\ge0$ show that
+$r$ is increasing and
 \begin{equation}\label{eq:hupper}
  h_*(s)\le\frac{\lambda s}{1-\delta s}.
 \end{equation}
-Indeed $\lambda s/h_*(s)$ is the weighted harmonic mean of
-$1-\theta s$ and $1-\tau s$ with weights $a/\lambda,b_R/\lambda$.
-This mean is concave by minimizing the weighted sum of those two
-numbers times $x^2,y^2$ respectively, with the weighted mean of
-$x,y$ equal to one. Use the chord between its endpoint values.
+We also check $s\le f(s)\le1$ on this interval.
 
 \subsection{A common posterior and a modified phase term}
 For the phase correction define the scalar functions below, writing
@@ -80,7 +82,7 @@ Apply \eqref{eq:long}. We have $\gamma-a/(2\theta)\ge a$.
 The remaining multiple of $G$ pays the negative term in
 $\norm{w_\perp}_f^2$ by \eqref{eq:trans}, since
 $(a+\ell_0(s)/2)(1-k)\ge\ell_0(s)/2$ by
-$k(1+k)\le2(1-\theta s)$. Keep the residual $Q_\parallel$.
+$2(1-\theta s)-k(1+k)=(1-k)(2+k-2\theta(1+k))\ge0$. Keep the residual $Q_\parallel$.
 
 The drift of $r(s)R_e^\circ$ is the mean of
 $r(s)[J_0-\Re(q_f^\top q_f)]$. Keep $r(s)Q_P$ from $J_0$.
@@ -90,11 +92,17 @@ In the other correction split
  R_f^\perp(q_f)\ge(1-k)\norm{q_{f,\perp}}_f^2 .
 \]
 The transverse form is positive semidefinite. At $s=0$ use $R_f$
-itself. With $c_*=3/(1+3\tau)$, the drift of
-$r(t)R_f^\perp(z_f)$ is at least the mean of $-b_Rc_* R_f^\perp(q_f)$.
-Indeed $1/(c_*+t/g(t))$ is decreasing in $t$ and concave in the
-Bloch vector. Its radial second derivative has the sign of
-$3(1-c_*\tau)t-c_*\le0$. Apply the convex quadratic perspective
+itself. With $c_*=4$, the drift of
+$r(t)R_f^\perp(z_f)$ is bounded below by the mean of
+$-b_R c_*R_f^\perp(q_f)$. Indeed $Q=1/(4+t/g(t))$
+is decreasing in $t$ and concave in the Bloch vector.
+Writing $J_1=4g+t$ and $R=g-tg'$ in this calculation gives
+\[
+ Q'=-R/J_1^2,\qquad
+ -J_1^3(Q'+2tQ'')=R J_1-2t^2 g''J_1-4tR J_1'\ge0
+\]
+by a certified polynomial sign.
+Apply the convex quadratic perspective
 to each component of the form with this denominator, then subtract
 the constant multiple $b_Rc_*R_f^\perp$.
 
@@ -123,27 +131,24 @@ The first term is covered because $A_s/V_0(s)\le
 2-4\gamma-\ell_0(s)+r(s)$, a certified polynomial sign after clearing
 denominators. For the fraction we show that
 $x\mapsto E_s(|x|^2)+|x|^2/(1+h_*(s))$ is concave on the unit ball.
-Write
+Put
+\begin{align*}
+ A&=c_0g(s)+2b_Rs,\qquad V_1=g(s)+2k_0b_Rs,\\
+ C_0&=g(s)L_0(s)+s[ag(s)+b_RL_0(s)],\\
+ J_2&=A g(t)+2b_RV_1t,\quad
+ N_2=D^2g(s)g(t)-sV_1t[g(t)+2k_0b_Rt].
+\end{align*}
+Then $sV_0(s)E_s(t)=N_2/J_2$. With primes in $t$ define
+$W=N_2J_2'-N_2'J_2$. The sign certified on the unit square is
 \[
- n=2k_0 b_R-\tau,\quad L_s=2b_R V_0(s)/A_s-\tau,\quad
- m_0=s+2b_R D^2/A_s .
+ C_0[WJ_2+2t(W'J_2-2WJ_2')]-sV_1 L_0(s)J_2^3\ge0 .
 \]
-Then $0\le L_s\le1$ by checking affine inequalities at zero and one.
-Division using $V_0(t)=(1+nt)/g(t)$ gives
-\[
- s A_s E_s(t)=D^2/V_0(s)-m_0t
-       -(ns-L_s m_0)\frac{t^2}{1+L_s t}.
-\]
-For $q(t)=t^2/(1+L_st)$ the two half second derivatives in the
-tangential and radial directions are $q'$ and $q'+2tq''$. Both are
-nonnegative. The larger equals $t(6+3L_st+L_s^2t^2)/(1+L_st)^3$,
-increasing with derivative $6(1-L_st)/(1+L_st)^4$. Thus it suffices
-that both
-\[
- m_0,\qquad m_0+(ns-L_s m_0)\frac{6+3L_s+L_s^2}{(1+L_s)^3}
-\]
-dominate $s A_s/(1+h_*(s))$. These are the two phase curvature tests
-of Section~\ref{sec:cert}. Consequently the conditional mean of
+Since $-(N_2/J_2)'=W/J_2^2$, division yields
+$E_s'(t)+2tE_s''(t)\le-1/(1+h_*(s))$.
+Integration at $tu^2$ for $0\le u\le1$ gives the same upper
+bound for $E_s'(t)$, by differentiating $uE_s'(tu^2)$. This
+establishes the radial and tangential inequalities.
+Consequently the conditional mean of
 $\Delta E_s$ is at most that of $-u^2/(1+h_*(s))$. The linear form
 inside the square in \eqref{eq:phase2} has mean increment equal to the
 mean of $-uy$. Using the supporting plane of the quadratic perspective
@@ -175,14 +180,14 @@ direction $\nu$ of $x$, where $t=|x|^2$. Define the pair
 $(b_\nu,W_\nu)=(\mathcal L_\nu g_0,\delta\mathcal L_\nu f/\lambda)$.
 The radial values are
 \[
- b_{\rm r}(t)=b+\xi(1-6t)+\xi_2(1-12t+15t^2),\qquad
- W_{\rm r}(t)=\delta[1+\eta(1-6t)]/\lambda .
+ b_{\rm r}(t)=g_0'(t)+2tg_0''(t),\qquad
+ W_{\rm r}(t)=\delta[f'(t)+2tf''(t)]/\lambda .
 \]
 The tangential pair is the average of the radial pair at $tu^2$
 over $0\le u\le1$, by integrating the derivative of $u g_0'(tu^2)$
 and likewise for $f$. For a general direction take the convex
 combination with radial weight $(x\cdot\nu)^2/t$, zero at the origin.
-In particular $W_\nu\ge\delta(1-5\eta)/\lambda>1$.
+In particular $W_\nu>1$ by the polynomial test $W_{\rm r}-1>0$.
 
 For $h=h_*(s)$ set
 \begin{align*}
@@ -193,7 +198,7 @@ For $h=h_*(s)$ set
 \end{align*}
 This function is jointly concave as an infimum of affine functions
 of $(B,W)$. Use the polynomial
-$D_0(t,s)=\sum_{i=0}^{17}\sum_{j=0}^{11}d_{ij}t^is^j$
+$D_0(t,s)=\sum_{i=0}^{31}\sum_{j=0}^{13}d_{ij}t^is^j$
 specified by the rational array \texttt{Dlow} of the accompanying
 \texttt{check\_bound.py}, with powers increasing down rows and across
 columns. Put
@@ -209,7 +214,7 @@ The two properties needed are
                     &&0\le y\le t\le1.\label{eq:radialG}
 \end{align}
 Subscripts denote partial derivatives. For \eqref{eq:radialD} let
-$J_0=(1-\theta s)(1-\tau s)$, $P_0=J_0h_*(s)$ and $T_0=J_0+P_0$.
+$J_0=L_0(s)g(s)$, $P_0=J_0h_*(s)$ and $T_0=J_0+P_0$.
 The sign checked is
 \[
  b_D^2(W_{\rm r}P_0-J_0)+2b_Db_{\rm r}J_0-b_{\rm r}^2 T_0

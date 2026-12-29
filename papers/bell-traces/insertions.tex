@@ -1,0 +1,133 @@
+\section{A quantity that pays for further splitting}\label{sec:insert}
+We work first at full edge ranks. Write
+\[
+             n_N=S_\circ T_\circ,\qquad
+             n_S=N_\circ T_\circ^\dagger,\qquad
+             n_T=S_\circ^\dagger N_\circ .
+\]
+Use the Frobenius inner product, conjugate-linear in its first
+argument, so $\real\ip{m_i}{n_i}=c$. Factor each $m_i=U V^\pt$
+with two columns on each side and define $J_i$ to have columns
+$\ve(U\sigma_j V^\pt)$ for the three Pauli matrices.
+Use vectorized matrices in the following formulas:
+\begin{align}
+ W_i&=J_i^\dagger J_i,\quad
+ x_i=J_i^\dagger m_i,\quad z_i=J_i^\dagger n_i,\quad
+ \Pi_i=J_iW_i^{-1}J_i^\dagger,\notag\\
+ t_i&=x_i^\dagger W_i^{-1}x_i,\quad
+ V_i=z_i^\dagger W_i^{-1}z_i,\quad
+ X_i=\real(x_i^\pt z_i),\quad Q=\real(z_i^\pt z_i).
+ \label{eq:insert}
+\end{align}
+We will use that $Q$ is independent of $i$. These quantities
+use the single-edge Pauli insertion method of
+\cite{posterior}. We include the details for the three edges
+with the geometric mean of their weights.
+
+\subsection{Choice of coordinates}
+A change of factorization amounts to conjugating the Pauli
+triple by an invertible matrix. This induces a complex orthogonal
+change since $\Tr(XY)/2$ is preserved. Transposing the insertions
+is also orthogonal. The bilinear expressions in
+\eqref{eq:insert} and the projection norms are thus intrinsic.
+
+For an operation at an endpoint of an edge choose the factor at
+the other endpoint to be isometric, using the same choice for
+all children. The Gram of the changing factor has trace one.
+Taking traces with the Pauli matrices now gives in this frame
+\[
+ x_i\in\R^3,\qquad W_i=I\pm\mi[x_i]_\times,\qquad
+ W_i x_i=x_i,\qquad t_i=|x_i|^2=1-b_i^2 .
+\]
+Here $[x]_\times y=x\times y$ and the sign depends on the
+orientation. Also $V_i=\norm{\Pi_i n_i}^2\le1$ and
+$X_i=\real\ip{\Pi_i m_i}{\Pi_i n_i}$, so $|X_i|\le\sqrt{t_i V_i}$.
+The matrices $W_i,\bar W_i$ commute and their product is
+$(1-t_i)I+x_i x_i^\pt\preceq I$. Therefore
+$(W_i^{1/2})^\pt W_i^{1/2}$ is a contraction and
+\begin{equation}\label{eq:sem}
+ |\xi^\pt\xi|\le\xi^\dagger W_i^{-1}\xi
+ \quad\text{for all }\xi\in\C^3 .
+\end{equation}
+
+To see the common value of $Q$, split each edge into two
+factors as above, and contract consecutive factors in the trace
+$\chi$. Cutting at one of the internal two-dimensional indices
+yields a product $Y_0$ of three matrices of order two. Different
+cuts are cyclic rotations, with the same trace and determinant.
+The $z_i$ are the traces with a Pauli insertion at the cut,
+up to conjugation or transposing the Pauli triple. Thus
+\begin{equation}\label{eq:common}
+ Q=\real(\chi^2-4\det Y_0),\qquad |Q|\le V_i,
+\end{equation}
+using $\sum_j\Tr(\sigma_j Y_0)^2=(\Tr Y_0)^2-4\det Y_0$
+and \eqref{eq:sem}.
+
+\subsection{Propagation}
+Define
+\begin{equation}\label{eq:price}
+ \pv=\sum_{i=N,S,T}2\left(\sqrt{(K-t_i)(L-V_i)}+X_i\right)+G(Q)-D_*.
+\end{equation}
+\begin{lemma}\label{lem:prop}
+At every full-rank split the sum of the children's $\mu\pv$
+is at most the parent's $\mu\pv$.
+\end{lemma}
+\begin{proof}
+At $A$ only $w_A$ changes and the claim is an equality.
+Elsewhere, two edges are active and the third is passive.
+Use $+$ for child values. On an active edge let $p$ be the
+ratio of its squared unnormalized norm after and before the
+step, and $q$ the corresponding ratio on its active companion.
+Then $\sum p=\sum q=1$ by completeness. Set
+$m=\mu^+/\mu=\sqrt{pq}$. In the chosen frame, omitting the
+edge index,
+\[
+                \sum p x^+=x,\quad \sum p W^+=W,\qquad
+                \sum m z^+=z .
+\]
+The first two identities are the Gram and insertion contractions
+on the active edge. In the third, $m$ cancels the two changing
+normalizations in the trace with one insertion. The acting
+operator and its adjoint then contract to the effect, summed to
+the identity. This third identity also holds on the passive edge.
+
+Set $d=x^+-x$, $w=W^{-1}z$. Direct expansion yields
+\begin{align*}
+ D_t&=\sum p t^+-t=\sum p |d|^2,\\
+ D_V&=\sum q V^+-V=
+ \sum p\left\|(W^+)^{-1/2}((m/p)z^+-W^+w)\right\|^2 .
+\end{align*}
+Since $d^\pt(W^+-W)=0$, we have $\sum p d^\pt W^+ w=0$.
+Using $d^\pt W^+d=|d|^2$ gives
+\[
+     \sum mX^+-X=\real\sum m d^\pt z^+\le\sqrt{D_tD_V}.
+\]
+A second pair of Cauchy inequalities gives
+\begin{align*}
+ &\sum m\sqrt{(K-t^+)(L-V^+)}+\sqrt{D_t D_V}\\
+ &\quad\le\sqrt{(K-t-D_t)(L-V-D_V)}+\sqrt{D_t D_V}
+    \le\sqrt{(K-t)(L-V)} .
+\end{align*}
+This accounts for the two active summands.
+
+On the passive edge $t,W,x$ stay fixed. Complete the weights
+$m$ to a probability law by putting $1-\sum m$ at $z^+=0$.
+The mean is $z$ and the passive summand including $G(Q)-D_*$
+is nonnegative at zero, since $2\sqrt{(K-t)L}\ge D_*$. For Jensen it remains to check concavity in
+$z$ on $V\le1$. Since $\sqrt{K-t}\ge u$ and $X$ is real linear,
+it suffices to show that
+\[
+           \sqrt{L-Q(z)}-\sqrt{L-V(z)}
+\]
+is convex. Put $p_0=(V+Q)/2$, $q_0=(V-Q)/2$, nonnegative
+quadratic forms by \eqref{eq:sem}. Expand
+$\sqrt{L-p_0+q_0}-\sqrt{L-p_0-q_0}$ in $q_0/(L-p_0)<1$.
+This is a sum with positive coefficients of terms
+$q_0^n/(L-p_0)^{n-1/2}$ for odd positive integers $n$.
+Each term is convex. It is the $n$th power of
+$r^2/h^{1-1/(2n)}$, where $r=\sqrt{q_0}$ is a seminorm
+and $h=L-p_0$ is positive concave. The quadratic perspective
+is convex, increasing in the nonnegative numerator coordinate
+and decreasing in its positive denominator, which is itself
+concave here. This proves the claim.
+\end{proof}

@@ -1,0 +1,116 @@
+\section{A finite improvement using one extra qubit measurement}
+The next result requires a filter at a qubit site and
+a nondiagonal relative matrix by Theorem~\ref{ord-th:main}.
+\begin{theorem}\label{ord-th:gain}
+Let $b=\xi a$, $0\le\xi<1/2$ and
+$0<a\le9(1-2\xi)^2/50$. A finite LOCC protocol with $C$
+waiting gives
+\[
+        p>\PP(a,b)+a^2(1-2\xi)^2/2000 .
+\]
+At $(a,b)=(1/10,0)$ a second explicit choice gives
+$p=2463629/9940180>109/440=\PP(1/10,0)$.
+\end{theorem}
+\begin{proof}
+Use $D$ only for its final correction. For $0<r<1$ put
+$Z=r+1/r$. Start at $B$ with the two filters
+\[
+         g_\kappa=\diag(\sqrt\kappa,1/\sqrt\kappa)/\sqrt Z ,
+                           \qquad \kappa=r,1/r .
+\]
+After the label $\kappa$, use at $A$ the minimal maps of
+\eqref{ord-eq:gram} with $\alpha=q/(4s)$ for each entry of the
+following table. Both off-diagonal signs are used and zero
+weights omitted.
+\[
+\begin{array}{ccc}
+ -T & q & s\\ \hline
+ \diag(\sigma\kappa,\tau),\
+       (\sigma,\tau)=(+,+),(-,+),(-,-)&q_{\sigma\tau}&\kappa\\
+ \pm\left(\begin{smallmatrix}0&\sqrt\kappa\\
+                       -1/\sqrt\kappa&0\end{smallmatrix}\right)
+                           &q_*/2&1
+\end{array}
+\]
+Now $C$ projects with $R$ from \eqref{ord-eq:gram}'s construction.
+By direct substitution $Q Q^\dagger=(s/Z)I$ in
+\eqref{ord-eq:branch}, and $P P^\dagger=\alpha I$.
+Hence each entry contributes $q/(8Z)$ after corrections.
+
+For given $\kappa$ put
+\begin{align*}
+ c_0&=(\kappa+\kappa^{-1})/2,\quad
+ F_0=(c_0-a)/(1-a^2),\quad H_0=(c_0+a)/(1-a^2),\\
+ X_\pm&=\frac{q_*}{4}\left(\frac1{1\pm b}+
+                         \frac1{\kappa(1\mp a)}\right),\qquad
+ Y_\pm=\frac{q_*}{4}\left(\frac{\kappa}{1\mp b}
+                              +\frac1{1\pm a}\right).
+\end{align*}
+Use the basis $(M e_i-V e_i)/\sqrt2,(M e_i+V e_i)/\sqrt2$
+in each data block of $A$. The averaged off-diagonal choices
+contribute diagonals $X_\pm,Y_\pm$ in blocks one and two.
+The diagonal choice $(\sigma,\tau)$ contributes in the first block
+\[
+ \frac{q_{\sigma\tau}}{1+\tau b}
+ \begin{pmatrix}
+ (c_0+\sigma)/2&(\kappa^{-1}-\kappa)/4\\
+ (\kappa^{-1}-\kappa)/4&(c_0-\sigma)/2
+ \end{pmatrix}.
+\]
+In the second block it only occupies the coordinate indexed
+by $\tau$, plus first, with entry $q_{\sigma\tau}(c_0-\sigma a)/(1-a^2)$.
+All cross-block entries cancel by the sign pair.
+
+For the isolated example take $r=497/500$ and the following
+weights in units of $10^{-4}$.
+\[
+ \begin{array}{c|rrrr}
+ \kappa&q_{++}&q_{-+}&q_{--}&q_*\\ \hline
+ r&2049&900&1895&15000\\
+ 1/r&9978&835&8999&0
+ \end{array}
+\]
+The two diagonal entries and determinant of each complementary
+block are nonnegative by substitution. Complete by discards.
+Summing the weights divided by $8Z$ gives the stated fraction.
+
+For the full region take
+\begin{align*}
+ v_0&=(1-2\xi)/(1-\xi),\qquad c=(1+\xi)/2,\quad
+ r=1-ca^2,\quad\lambda=3v_0/2,\\
+ D_0&=2(1-\xi^2)-((1-\xi^2)/2+c)\lambda,\\
+ (q_*,\delta)&=
+ \begin{cases}(\lambda,D_0/2-v_0/5)&\kappa=r,\\
+ (0,1-\xi^2-21v_0/25)&\kappa=1/r,\end{cases}\\
+ q_{++}&=(1+b)(1-X_+-\delta a^2),\quad
+ q_{--}=(1-Y_-)/H_0,\quad
+ q_{-+}=(1-Y_+-F_0 q_{++})/H_0 .
+\end{align*}
+The second block is filled exactly. We give a reproducible
+coefficient certificate for the remaining inequalities.
+For each $\kappa$ use the three diagonal-label weights, the
+two diagonal entries of the first residual block and its
+determinant. Use as the thirteenth rational expression
+$\sum q/(8Z)-\PP(a,b)-a^2(1-2\xi)^2/2000$ with all labels.
+Cancel each fraction in $a,\xi$. For each numerator or
+denominator $f=\sum f_{ij}a^i\xi^j$, set $n=\max i$ and
+$m=\max(2i+j)$ over the support and form
+\[
+ 50^n2^m(1+u)^n(1+w)^m
+ f\left(\frac{9u}{50(1+u)(1+w)^2},\frac{w}{2(1+w)}\right).
+\]
+Use one sign per fraction making the coefficient of $u^n w^0$
+positive in its transformed denominator.
+All coefficients in both polynomials are nonnegative, with
+strictly positive $u^n w^0$ coefficient in each, using its own
+$n$. The finite checks ($n\le19,m\le52$) are included in
+\texttt{check\_gain.py}. Equivalently, for each coefficient
+of $u^h w^k$ sum
+\[
+ f_{ij}9^i50^{n-i}2^{m-j}
+     \binom{n-i}{h-i}\binom{m-2i-j}{k-j}
+\]
+with out-of-range terms zero. This proves positivity for
+$u>0,w\ge0$, including $u=\infty$ by the leading coefficient
+for finite $w$. The substitution covers the entire region.
+\end{proof}

@@ -1,0 +1,166 @@
+\section{Exact evaluation}\label{enum}
+\subsection{Enumerating all changes of basis and splits}
+The file \texttt{full.cpp} implements the recursion. Here we
+give the reductions so that the computation can also be repeated
+independently. For the two angles in units of $\pi/4$ it suffices
+to take $k=0,1$ and $l=0,1,2,3$: adding four to either swaps
+signs, and adding two to both merely permutes the columns up to
+sign. Enumerate all allowed integer quadruples, construct $4E$
+in \eqref{letter} and identify equal matrices. All entries belong
+to $\mathbb Z[\sqrt2]$. Test each positive semidefinite difference
+by all its principal minors.
+
+To enumerate splits, first store the order $A\succeq B$ among
+letters, including zero. Generate all pairs of proper live
+subeffects whose sum fits under the parent, and all singletons.
+The following reductions preserve the maximum.
+\begin{enumerate}
+\item If the complement of one child is live, use this complement
+in full. It can later be split to implement any remaining list.
+A singleton or pair is also redundant if another such choice
+dominates its children after permutation, with a missing child
+identified with zero. At rank two any subeffect that stays live
+keeps the same graph, and its determinant weight cannot exceed
+that of the larger effect.
+\item For three or more children, omit any list for which the
+complement of one child is live or two of the children sum to a
+live letter. In the latter case group the two first and split
+them later. If grouping reaches rank two, the two supports agree
+and superadditivity of the determinant charge pays their sum.
+The argument also holds for the minimum and arithmetic charges
+on the two eigenvalues, using the smallest eigenvalue and trace.
+\end{enumerate}
+For the remaining lists, iterate over labels in nondecreasing
+order, allowing equality. Subtract each new letter from the
+remainder and keep all continuations fitting under it. A branch
+with a nonpositive remainder in some direction to be used cannot
+produce a further child in that direction. More explicitly, discard
+a proposed child only when the new remainder is not positive
+semidefinite or one of the reductions above applies. There can be
+at most $2M$ children, by the trace bound. For $M=1,2$ no
+additional list of size at least three is required. At $M=3$ the
+representatives of the local orbits require 1,080 additional
+triples and no larger lists.
+
+\subsection{The cycle and the table of values}
+At $n$ open sites one may change data bases by $g_i\in G$
+on each intervening edge. On the two flag blocks of effect $i$
+act by $\diag(g_i,g_{i+1})$ with cyclic indices. These congruences
+preserve the alphabet and the order of effects. At a graph they
+send $U_i$ to $g_i U_i g_{i+1}^\pt$. Hence the last product test
+is invariant. The weights are unchanged. When a graph $U_i$
+is reached, take the incoming change to be identity and the
+outgoing change to be $U_i$. This replaces that graph by identity
+and rotates the first basis of the following site by $U_i$.
+Remove the identity and multiply the recursive value by the
+charge of the removed site. At the last site compare the graph
+directly to $-I$.
+
+In addition, rotate the polygon, or reverse it while exchanging
+the two flag blocks at every site. The latter transposes each
+graph, so the reversed product is the transpose of a cyclic
+reordering. We keep the lexicographically least tuple in these
+orbits, storing each letter in sixteen bits. At each first
+choice of the incoming group element, retain all outgoing
+choices that minimize the next label. The last outgoing element
+must equal the first incoming one.
+
+No two different lengths yield the same key, because every
+letter has a positive label. Memoize the maximum at the least
+tuple. The sum of open traces strictly decreases in every call
+to a child, so there are no cyclic dependencies. The one-turn
+cache in the code also uses this strict decrease. Table~\ref{tab}
+compares the states with an independent count. For that count
+sum the number of fixed words over the $2n\,16^n$ choices of
+rotation or reversal and intermediate bases, and divide by the
+same number. For each cycle of the induced permutation of the
+sites, its first label must be fixed by the composite action.
+The other labels on it are forced. Multiply these counts over
+cycles. The auxiliary file \texttt{orbits.cpp} performs this
+calculation with the same alphabet, independently of the
+canonicalization and recursion.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r r r r r r r}
+\toprule
+ $M$ & Live & Open & $n=1$ & $n=2$ & $n=3$ & $n=4$\\
+\midrule
+1&49&33&6&11&19&39\\
+2&450&354&62&554&6,655&124,278\\
+3&1,683&1,443&243&7,752&341,595&24,991,884\\
+\bottomrule
+\end{tabular}
+\caption{The first two counts are local letters. The last four
+columns count orbits of words of open letters. These agree with
+the number of states visited for each length.}\label{tab}
+\end{table}
+
+\subsection{Arithmetic and reproduction}
+For $\mathbb Z[\sqrt2]$ use the submultiplicative bound
+$|a|+\sqrt2|b|$ on $a+b\sqrt2$. The scaled columns used for
+$4E$ have entries of size at most $\sqrt2$ in this bound.
+The sum of the traces of the parent and the subtracted children
+is at most $24$ after the trace check. Each entry of a
+remainder therefore has bound at most $48$. A principal
+determinant is bounded by $24\cdot48^4=127401984$, and the
+squares for its sign comparison fit in signed 64-bit integers.
+
+For the determinant objective use
+$\mathbb Z[\sqrt2,\sqrt3]$. The charges for $ab=1,2,3,4,6,9$
+are $1,\sqrt2,\sqrt3,2,\sqrt6,3$. To compare two values write
+the difference as $u+v\sqrt3$ with $u,v\in\mathbb Z[\sqrt2]$.
+If their signs oppose, compare $u^2$ with $3v^2$ in that field.
+Use the analogous rule in $\mathbb Z[\sqrt2]$. All unsigned
+payoff coefficients are nonnegative. Before normalization the
+value at any state is at most the product of the open traces,
+by induction on the sum of those traces. Indeed each charge
+is at most the removed trace, also when using the integer
+arithmetic objective $a+b$, and the child traces sum to at most
+the parent trace. This bounds each coefficient by $12^4=20736$.
+The two coefficients of $u^2-3v^2$ are bounded in absolute
+value by $12\cdot20736^2$ and $8\cdot20736^2$. The final
+squares use signed 128-bit arithmetic. Floating point is used
+only to print a decimal after the exact comparison.
+
+Compile with GCC or Clang supporting \texttt{\_\_int128} and
+\texttt{\_\_builtin\_ctz}. For example,
+\begin{verbatim}
+g++ -std=c++17 -O3 full.cpp -o full
+g++ -std=c++17 -O3 orbits.cpp -o orbits
+./full 1 1 2
+./full 2 1 2
+./full 3 1 2
+./full 2 0 2
+./orbits 3
+\end{verbatim}
+The arguments of \texttt{full} are $M$, the valuation (1 for
+determinant, 0 for arithmetic and 2 for minimum), and the split
+family (2 for the full search and 1 for at most two live children).
+A fourth argument stops after enumerating actions. Assertions
+should stay enabled. The $M=3$ run uses substantially more memory
+and time than $M=2$. The exact numerators for the determinant
+objective, using denominator $32M^4$, are
+\[
+ \begin{array}{c|r|r|r}
+ M&\text{states}&\text{actions inspected}&\text{value}\\\hline
+ 1&75&1{,}736&8/32\\
+ 2&131{,}549&6{,}512{,}434&128/512\\
+ 3&25{,}341{,}474&7{,}902{,}854{,}102&648/2592
+ \end{array}
+\]
+As a comparison, at $M=3$ the run restricted to at most two
+live children gives the same value after 5,328,525,846 actions.
+An action here is one candidate split at a particular site of a
+stored state. The upper bound together with the sign
+protocol proves Theorem~\ref{grid}.
+
+At $M=2$ the arithmetic objective gives
+$2352/8192=0.287109375$, where the denominator includes a factor
+of $2^4$ because the implementation uses $a+b$ as integer charge.
+It corresponds to compatible supports of reference probability
+$147/256$. On that same alphabet the determinant bound proves
+that no protocol can convert the input with physical probability
+above $1/4$. A search that records only the compatible supports
+can thus report an apparent excess even after entirely exact
+arithmetic. The calculation does not supply an error estimate
+for trees outside the specified alphabets.

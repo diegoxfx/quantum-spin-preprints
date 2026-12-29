@@ -1,0 +1,129 @@
+\section{Local upper bounds and mixed losses}\label{prices}
+We return to LOCC, with no extra separable step. Consider an
+upper bound $V$ on unnormalized effects at the three sites.
+We call it a price if it is finite, nonnegative, homogeneous
+of degree one in each effect, separately superadditive and
+at least two at the unitary graph hits. For a split into
+positive summands write $\Delta_i V$ for the parent value
+minus the sum of the child values at site $i$. Separate
+superadditivity is $\Delta_i V\ge0$. It is equivalent here
+to separate concavity.
+
+The smallest such price is the supremum of finite local
+continuation payoffs, allowing arbitrary accumulated input
+effects as initial data. Indeed taking a first split and then
+optimizing each child proves superadditivity. The value is
+homogeneous by scaling the effects. It is bounded by twice
+the product of the normalized traces, and induction shows
+every price dominates it. Denote the root price by
+$\hr=V(I,I,I)$, always at least one.
+
+The following apparently useful extra conditions would allow
+one to charge for a loss at a different laboratory:
+\begin{equation}\label{mixed}
+             \Delta_C\Delta_A V\ge0,\qquad
+             \Delta_C\Delta_B V\ge0 .
+\end{equation}
+Here the two splits are fixed independently when taking
+the two differences.
+For example, these conditions hold for
+$V=\langle L(E_C),R(E_A,E_B)\rangle$ whenever the two maps
+take values in paired cones with nonnegative pairing, and
+their separate superadditivity differences belong to the
+respective cones. Indeed each mixed difference is a pairing
+of two such differences. The same conclusion applies to any
+finite positive sum of these expressions or a well-defined
+positive integral of them.
+
+\begin{theorem}\label{barrier}
+Every price satisfying \eqref{mixed} has
+\begin{equation}\label{gap}
+                 \hr\ \ge\ 1+\frac{33}{320000}.
+\end{equation}
+It suffices to impose \eqref{mixed} for the local losses of
+the fixed three-turn instrument below against two specified
+splits of $I$ at $C$. The actual finite-protocol value function
+violates the stronger superadditivity requirement on the total
+loss of that instrument by at least $11/40000$ on one of the
+two splits.
+\end{theorem}
+
+The four-site implication of \eqref{gap} is independent of
+whether unrestricted LOCC can exceed one quarter. Any four-site
+price bounding four times physical success must cover these
+hits after the two signs at $D$. If both mixed conditions hold
+after either sign, the root bound is at least \eqref{gap}
+by averaging the two branches. This applies, for example, to
+positive pairings between $(C,D)$ and $(A,B)$ with the stated
+order properties. The conditions are additional assumptions
+about an upper bound. They do not follow from locality.
+
+\subsection{A fixed three-turn instrument}
+Write $V(E;A,B)$ with $E$ the effect at $C$ and the last two
+arguments the effects at $A,B$. For $Q=\diag(1,0)$ set
+\[
+  y=\frac{119}{169},\qquad Y=yQ,\qquad g=\frac23,\qquad
+        R_Z(W)=(\gam(-Z^\dagger W^\dagger),\gam(Z)).
+\]
+For unitary $U,Z$, the effects $\gam(U)$ at $C$ and
+$R_Z(U)$ at $A,B$ give a hit. Their product of crosses in
+the required order is $-Z^\dagger U^\dagger UZ=-I$.
+
+Use a random $Z$ uniform over $\{\pm I,\pm X\}$, with
+$X$ the bit flip. For a fixed sign $\eta=\pm1$ define
+\[
+       V_0(E)=V(E;I,I),\qquad
+       V_\eta(E)=\E_Z V(E;R_Z(\eta Y)),\qquad
+       D_\eta(E)=V_0(E)-gV_\eta(E).
+\]
+The last difference is a local loss, including discards, so is
+nonnegative. To see this, first have $A$ take the two effects
+with weight $1/2$ each
+\[
+        A_W=\diag\left(g I+\frac{g^2}{1-g} W^\dagger Y^\dagger Y W,
+                    I\right),\qquad W=I,X.
+\]
+Their mean is at most identity since $y^2\le1/2$.
+Add the remaining effect as discard. Next $B$ takes
+$\gam(Z)$ with $Z=\pm W$ equiprobable. Finally $A$ extracts
+$g\gam(-Z^\dagger\eta Y^\dagger)$ from $A_W$. The difference is
+positive by the Schur complement in $(1-g)I$, with zero
+complement. Discard this difference. This proves the claim.
+
+If \eqref{mixed} holds, then $D_\eta$ is itself superadditive
+in $E$. In fact $D_\eta$ telescopes into the local losses at
+the three turns plus the prices at discarded leaves, all with
+nonnegative weights. We shall use only the inequality
+$D_\eta(I)\ge D_\eta(I-sL_\eta)$ for the matrices defined
+next. Its failure will give a quantitative obstruction.
+
+\subsection{Two local continuations suffice}
+Put
+\[
+ L_\eta=\begin{pmatrix}Q&\eta Q\\\eta Q&Q\end{pmatrix},\quad
+ s=1/120,\quad k=2/5,\quad
+ E^-_\eta=I-sL_\eta,\quad E^+_\eta=I+ks L_\eta.
+\]
+Define $\delta_\eta=D_\eta(E^-_\eta)-D_\eta(I)$.
+Separate concavity in $E$ gives
+\begin{align*}
+ \hr+\delta_\eta
+    &= V_0(E^-_\eta)+g[V_\eta(I)-V_\eta(E^-_\eta)]\\
+    &\ge V_0(E^-_\eta)+(g/k)[V_\eta(E^+_\eta)-V_\eta(I)].
+\end{align*}
+For uniform $\eta$ one has $\E_\eta V_\eta(I)\le\hr$,
+since $B$ can choose $Z$ first and $A$ can then realize
+the two signs with equal weights. In \secn{finite} we prove
+\begin{equation}\label{numbers}
+       V_0(E^-_\eta)\ge 995730/10^6,\qquad
+       V_\eta(E^+_\eta)\ge 1002727/10^6 .
+\end{equation}
+Averaging and using $g/k=5/3$ now gives
+\begin{equation}\label{finish}
+           \frac83(\hr-1)+\E_\eta\delta_\eta\ge\frac{11}{40000}.
+\end{equation}
+Under \eqref{mixed} both $\delta_\eta$ are nonpositive,
+which proves \eqref{gap}. For the local value function
+$\hr=1$, so for one sign the loss increases by at least
+$11/40000$ on removing $sL_\eta$. As $D_\eta(sL_\eta)\ge0$,
+this proves the second assertion of Theorem~\ref{barrier}.

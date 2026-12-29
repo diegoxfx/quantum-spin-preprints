@@ -1,0 +1,121 @@
+\section{An exact transition on one edge}\label{ord-sec:sharp}
+\begin{theorem}\label{ord-th:transition}
+Suppose $b=0$. For $0<a<a_*$ there is a finite LOCC
+protocol with $\pc>\PP(a,0)$. For $a=0$ or $a_*\le a\le1$
+the three diagonal choices, with the boundary prescription
+at $a=1$, are optimal even in the two-stage SEP model.
+\end{theorem}
+\begin{proof}
+Only strict improvement remains by Theorems~\ref{ord-th:main}
+and \ref{ord-th:joint}. Write
+\[
+ e=(M-V)e_1/\sqrt2,\quad f_0=(M+V)e_1/\sqrt2,\quad
+ h_\pm=(M\pm V)e_2/\sqrt2,\quad
+ \mathcal H=f_0^\perp.
+\]
+Write $C(f)=\Tr(Wf^\dagger f)$ with $W$ from
+\eqref{ord-eq:price}, and $X(T)=[I,T]^\dagger\ad W_T[I,T]$.
+Then $W f_0=0$. Each of the three sign effects $X(T)$
+costs one and gives probability $1/2$ per unit, understood
+homogeneously. Their restrictions to $\mathcal H$ form a
+basis of diagonal matrices in $e,h_+,h_-$. In
+\eqref{ord-eq:strategy} all three coefficients are positive and
+there is positive slack on $f_0$.
+
+Consequently it suffices to find a positive matrix $R_0$
+diagonal in these four directions with a continuation giving
+weight $p_R>\Tr(W R_0)/2$ after $\sqrt{R_0}$ on $A$.
+Indeed include an extra outcome of effect $\delta R_0$
+for sufficiently small $\delta>0$ and adjust the three
+coefficients linearly so that their sum with the new outcome
+is still identity on $\mathcal H$. The coefficients remain
+positive and the unused effect on $f_0$ is a discard.
+The gain is $\delta(p_R-\Tr(W R_0)/2)$.
+
+Set $A=\cb,\ B=\ca$ and $\rho=(1-A)/(A+B-2)$.
+Here $A+B-2=2a^3/(1-a^2)>0$ and $\rho>1/a$
+because $a<a_*<1/3$. Moreover
+\begin{equation}\label{ord-eq:negative}
+         (1+A)+2(A-1)\rho+(A+B-2)\rho^2<0
+\end{equation}
+by $(1+A)(1+B)<4$. For small $x>0$, put
+\[
+ \theta=(2\rho+1)x,\quad m=\frac{\cos\theta}{\sqrt{1-x^2}},
+ \quad q=mx-\sin\theta,\quad r=mx+\sin\theta,\quad
+ H=\begin{pmatrix}m&q\\r&m\end{pmatrix}.
+\]
+We have $\det H=1$ and $H(I-x\sigma_x)H^{\pt}=I+x\sigma_x$
+for the first Pauli matrix. Choose a conjugation-invariant
+finite distribution of phases $p$ with
+\begin{equation}\label{ord-eq:phases}
+ \beta=m\frac{r/(1-a)+q}{r/(1-a)-q},\quad
+ \E p=-\beta,\qquad \E(\real p)^2
+         =(1-m^2)/2+m\beta/a=:\chi.
+\end{equation}
+Indeed $\beta$ tends to $(1+a\rho)/(1+(2-a)\rho)\in(0,a)$,
+so $\beta^2<\chi<1$ for small $x$.
+Mix the two conjugate phases with real part $-\beta$ and
+the signs of the same mean, with total weight
+$(\chi-\beta^2)/(1-\beta^2)$ on the signs.
+
+On the extra outcome, $B,D$ measure independently by positive
+square roots of effects
+\[
+       G_\sigma=(I+\sigma x\sigma_x)/2,\qquad
+       D_\tau=(I+\tau x\sigma_x)/2,\qquad \sigma,\tau=\pm1 .
+\]
+Given the outcomes, let $j=-\sigma\tau$,
+$O_s=\diag(1,s)$ and $T_p=pO_\sigma H O_\sigma O_j$.
+Site $A$ will use total effects $\Prb(p)X(T_p)$ before the
+overall $\delta$ scaling. Since
+$T_pD_\tau T_p^\dagger=G_\sigma$, we have
+$\si(Q)^2=(1-x^2)/4$. Indeed
+$\sqrt{G_\sigma}\ep G_\sigma\ep^\dagger\sqrt{G_\sigma}
+=(\det G_\sigma)I$ since these effects are real.
+By \eqref{ord-eq:branch}, summing over the four sign pairs and
+the phase labels gives
+\[
+                              p_R=(1-x^2)/2 .
+\]
+
+It remains to dominate all four matrices
+$Z_{\sigma\tau}=\E X(T_p)$ by the same $R_0$ at small cost.
+For $\sigma=j=1$ take $F^\dagger F=\ad W_{T_p}$ and let
+$F_i,G_i$ be columns of $F,FT_p$, respectively.
+Expanding with $m^2-qr=1$ gives
+\begin{align*}
+ (F_1-G_1)^\dagger F_2
+       &=-m\big(r/(1-a)+q\big)+\bar p\big(q-r/(1-a)\big),\\
+ (F_1-G_1)^\dagger G_2
+       &=\ol{(F_1-G_1)^\dagger F_2},\\
+ F_2^\dagger G_2&=(a m^2+a p^2+2mp)/(1-a^2),\qquad
+                  \norm{G_2}^2=\norm{F_2}^2 .
+\end{align*}
+The three mixed products have mean zero by \eqref{ord-eq:phases},
+using $\E p^2=2\chi-1$. For other signs $b=0$ makes
+$W_{T_p}$ change by conjugation by $O_\sigma$, and the
+four columns change, up to a common unitary, by signs
+on the two data-two columns only. Thus all four restrictions
+to $\mathcal H$ equal a common diagonal $Z_*$.
+
+Choose $R_0=Z_*+\nu I$ on $\mathcal H$ for $\nu>0$, with
+zero cross block and a sufficiently large scalar on $f_0$.
+By Schur complementation this dominates all four $Z_{\sigma\tau}$.
+The desired total maps at $A$ can therefore be implemented
+by multiplying each on the right by $R_0^{-1/2}$ and adding
+a discard after the two signs. In \eqref{ord-eq:cost} the last
+square drops out. All phases and signs give the same cost
+$c=\Tr(W X(T_p))$, satisfying
+\begin{align*}
+ 4(c-1+x^2)&=2qr+A r^2+B q^2+4x^2\\
+ &=4x^2[(1+A)+2(A-1)\rho+(A+B-2)\rho^2]+O(x^4).
+\end{align*}
+By \eqref{ord-eq:negative}, fix $x>0$ so small that $c<1-x^2$.
+Take $\nu>0$ small enough to have
+$\Tr(W R_0)=c+\nu\Tr W<1-x^2$. This gives the strict
+improvement using a finite tree.
+\end{proof}
+
+This transition determines the optimality of a particular
+strategy. The new optimal value below the transition and the
+unrestricted optimum from the coherent square remain open.

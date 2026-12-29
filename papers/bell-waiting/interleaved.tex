@@ -1,0 +1,106 @@
+\section{Allowing the waiting party to measure}\label{sec:mix}
+Only the turns of $C$ up to the compression of $A$ will
+be constrained. Use the initial frames of
+\secn{sec:transport}, first without \eqref{eq:equalgram}.
+At any preceding record let $a,b,c,d$ denote cumulative maps.
+Require $cJ=\sqrt{\lambda_c}J_c$ with $J_c$ isometric,
+and write
+\[
+ cU=U_c N_c,\qquad U_c^\dagger U_c=I,\quad
+ J_c^\dagger U_c=L_c=\diag(l_{c1},l_{c2}),
+ \qquad 1\ge l_{c1}\ge l_{c2}\ge0.
+\]
+For now the left principal axes must occur in the stated fixed
+order. In degenerate or rank-deficient cases allow completion
+of the bases by extra columns and zeros, subject to the same
+conditions. Put
+\begin{align*}
+ H_*&=P^\dagger m^\dagger a^\dagger a m P,\qquad
+ \rho_c=l_{c2}/l_{c1},\qquad n_c=N_c n d^{\pt},\\
+ T_c&=\tau(n_c^\dagger\de_{\rho_c}(H_*)n_c),\\
+ z_c&=\tau((n d^{\pt})^\dagger U^\dagger c^\dagger c J
+                     P^\dagger m^\dagger a^\dagger a v d^{\pt}) .
+\end{align*}
+Use any $\rho_c\in[0,1]$ at $l_{c1}=0$. Preserve the choices
+between turns of $C$.
+\begin{prop}\label{prop:alternate}
+The bounds of Theorem~\ref{th:price} still hold if $C$
+acts subject to the preceding hypotheses and at each of its
+turns, including discards,
+\begin{equation}\label{eq:angular}
+                 \sum_j T_{c_j}\le T_c
+\end{equation}
+where $c_j$ are the updated cumulative maps.
+Under \eqref{eq:equalgram}, the singular basis can be reselected
+at every $C$ turn. In that case the complex bound
+\eqref{eq:strip} also holds, with the adaptive order described
+below.
+\end{prop}
+\begin{proof}
+Propagate the nonnegative quantity
+\begin{equation}\label{eq:propagate}
+ [w(b R_0^{\pt})+q s_0 w(b)]\,
+ [\,|t|^2 T_c+\lambda_c w(a v d^{\pt})-2\real(\bar t z_c)\,] .
+\end{equation}
+To see positivity use $\de_{\rho_c}(H_*)\succeq L_c H_* L_c$.
+Indeed the difference is the entrywise product of $H_*$ with
+the positive matrix having diagonals $1-l_{ci}^2$ and both
+off-diagonals $\rho_c(1-l_{c1}^2)$.
+The second bracket thus dominates
+$w(t a m P L_c n_c-\sqrt{\lambda_c}a v d^{\pt})$.
+The expression is separately linear in the effects of $A,B,D$
+for fixed $c$. On turns of $C$ all terms except $T_c$ inside
+the second bracket sum by completeness.
+
+At the compression use the tests with $\ma=a m/\sqrt{\lambda_c}$,
+$G_0=\sqrt{\lambda_c}\, b R_0^{\pt}$, and $\no=n_c$,
+keeping the same $P$. Loss of rank or a zero scale precludes
+success. The determinant identity needs only triangularity of
+$P$ and its diagonal. Substitution in \eqref{eq:majorant} and
+$|\det G_0|\le\lambda_c s_0w(b)$ give \eqref{eq:propagate}
+as a majorant of the cost of $T_1+qT_2$. This proves
+\eqref{eq:price}, or the first-test estimate alone with
+$q=0$. Use the latter for complex $t$ under
+\eqref{eq:equalgram}.
+
+With a common Gram, $P=I$. A basis change $J\mapsto JY$
+at a turn of $C$ changes $m$ to $mY$ and $H_*$ to
+$Y^\dagger H_*Y$ for unitary $Y$, leaving the cross term
+and $B$ factor unchanged. Thus the singular frames can be
+chosen anew, with \eqref{eq:angular} checked in these frames.
+If both Gram conditions in \eqref{eq:gram} hold, $H_*$
+is scalar. With $q=0$ and the factor $|1-k|^2$ in the
+Cayley substitution, both orientations then give the same
+quantity by the proof of Theorem~\ref{th:strip}. Consequently
+one may choose either orientation when the two Grams have
+this form and change it on each return to this condition.
+The next active endpoint is chosen before seeing its outcome.
+On every intervening segment the waiting party must obey the
+hypotheses of this proposition in the corresponding
+orientation. The argument stops at the prescribed compression.
+\end{proof}
+
+For example \eqref{eq:angular} is automatic when $H_*$
+is scalar, or when $n_c n_c^\dagger$ and all the
+$n_{c_j}n_{c_j}^\dagger$ are scalar. With fixed bases,
+diagonal $H_*$ and all $N_c,N_{c_j}$ diagonal suffice.
+These statements follow by summing squared norms of the
+full maps or the two rows separately. With a common Gram,
+write $H_*=h I+\mathbf h\cdot\bm\sigma$ in the initial
+basis and $n_c n_c^\dagger=f I+\mathbf f\cdot\bm\sigma$
+in its current basis. Transport
+$(\rho_c f_x,\rho_c f_y,f_z)$ back to the first basis
+by the rotation of $Y$, obtaining $\mathbf f'_c$.
+Only the sign of $\mathbf h\cdot(\sum_j\mathbf f'_{c_j}
+-\mathbf f'_c)$ needs checking since the $h f$ part is additive.
+
+This sign can fail for given frames. Take orthogonal planes
+at both neighbors, flat $M,S$, $H_*=\diag(0.9^2,0.6^2)$,
+and $n_c n_c^\dagger=\diag(0.5^2,1.1^2)$, starting with
+identity frames and $c=I$. Identify the planes at $C$
+by the two signs of the Pauli matrix $\sigma_x$ with equal
+weights. Both new overlap cosines are one. The two diagonal
+weights paired against $H_*$ have interchanged in the sum,
+so $T_c$ strictly increases. This is a failure of the
+sufficient test for those choices. It does not establish a
+protocol beating one quarter.

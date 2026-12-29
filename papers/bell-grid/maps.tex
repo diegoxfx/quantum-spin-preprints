@@ -1,0 +1,71 @@
+\section{The local effects and the answer equations}\label{leaf}
+Retain the local Kraus records, measure remaining environments
+in local bases at termination and include the local corrections.
+The accepted vector on the output qubits is pure, so this
+refinement preserves exactness. Local cumulative effects are
+$E_I=K_I^\dagger K_I$. One turn splits one of them into
+positive summands. Normalize each to trace four and take as
+reference law the input $I_{256}/256$. The removed factors
+$\Tr(E_I)/4$ multiply to the reference probability of a record,
+or its density, and each split now preserves conditional means.
+Conversely a positive splitting of the cumulative effect is
+implemented by taking the inverse on the support of the
+cumulative map and completing off that support. In particular
+a physical answer of probability density
+$h=\norm{(\bigotimes K_I)\psi}^2$ contributes $h$ times the
+reference mass. We will also work with unnormalized effects
+where the weights are already included in the maps.
+
+Here is the short calculation of \cite[Section~2.1]{neighbor}.
+For a positive exact answer set
+\[
+ M=K_{A0}K_{B0}^\pt,\quad N=K_{C0}K_{D0}^\pt,\quad
+ R=K_{A1}K_{D1}^\pt,\quad S=K_{C1}K_{B1}^\pt.
+\]
+In corrected bases
+\[
+ M_{ab}N_{cd}+R_{ad}S_{cb}
+        =\xi\delta_{ac}\delta_{bd},\qquad |\xi|^2=2h.
+\]
+Across $AB:CD$ the right side has rank four and the first summand
+has rank one or zero, so $\rank R\,\rank S\ge3$. This forces
+invertibility of $R,S$. Exchanging $B,D$ proves invertibility
+of all eight blocks.
+With $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+contract indices $a,b$ against $x,JM^\pt x$. Then $R^\pt x$
+is proportional to $JM^\pt x$ for every nonzero $x$, giving
+$R=z M J$ for a scalar $z\ne0$. Contracting $a,d$ against
+$x,M^\pt x$ gives $N=\xi M^{-\pt}$, and substitution gives
+$S=z^{-1}N J$. Thus $RN^{-1}SM^{-1}=-I_2$. Consequently
+\begin{equation}\label{ring}
+ T_A T_D^\pt T_C T_B^\pt=-I_2,\qquad
+                    \prod_I|\det K_{Is}|=2h,\quad s=0,1 .
+\end{equation}
+If every $T_I$ is a positive scalar times a unitary, the
+product of those scalars must be one and the same ring equation
+holds for the polar factors.
+
+Use the oriented order $1,2,3,4=A,D,C,B$. At $A,C$ retain
+$[L_i,R_i]=[K_{I0},K_{I1}]$. At $D,B$ take instead
+$[L_i,R_i]=[\ol{K_{I1}},\ol{K_{I0}}]$, an exchange of flags
+and transposition on the effects. This preserves one-site
+splittings. In these coordinates write
+\[
+ E_i=\begin{pmatrix}P_i&X_i\\X_i^\dagger&Q_i\end{pmatrix},\qquad
+ g_i=(\det P_i\det Q_i)^{1/4}.
+\]
+The ratio at the changed sites is $\ol T_I^{-1}$ and its unitary
+polar factor is $V_I^\pt$. In all cases \eqref{ring} gives
+$4h=2\prod_i g_i$.
+
+For attainability fix any four unitary ratios satisfying
+\eqref{ring} and use the two Kraus maps $[I,\pm T_I]/\sqrt2$
+at each site. Keep the eight sign tuples of positive product.
+With $S=T_C T_B^\pt$ the array before normalization is
+$\delta_{ab}\delta_{cd}-(S^\dagger)_{ad}S_{cb}$.
+This equals the image of
+$\delta_{ab}\delta_{cd}-\delta_{ad}\delta_{cb}=J_{ac}J_{bd}$
+under $S^\dagger$ on $A$ and $S^\pt$ on $B$. Each kept tuple
+therefore gives two Bell pairs with probability $1/32$. The
+case of fixed support bases uses the allowed signs with magnitudes
+one. The integer search can use $T_I=\pm I$.

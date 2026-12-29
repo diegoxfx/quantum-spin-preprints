@@ -1,0 +1,52 @@
+\section{Examples with exact costs}\label{sec:examples}
+\subsection{The same zero scalar overlap}
+Let $D_M=D_S=I/\sqrt2$, $B=I$ and $L=N=\diag(1/2,1/3)$.
+All these overlaps can be realized by pairs of isometries, using
+the columns of $\binom I0$ and $\binom{L}{\sqrt{I-L^\dagger L}}$
+for instance. Then $Z=\diag(1/8,1/18)$ and $\Pi$ is diagonal
+projection. Choose $P=Q=I/4$ and
+\[
+    X_a=\tfrac18\begin{pmatrix}0&4/9\\-1&0\end{pmatrix},
+           \qquad
+    X_b=\tfrac18\begin{pmatrix}4/9&0\\0&-1\end{pmatrix}.
+\]
+Both give positive definite $R$ with the same spectrum. The
+squared norms of the individual summands are $1/2$ in both cases
+and their complex overlap is zero since $\Tr(Z^\dagger X)=0$.
+However $\Pi X_a=0$ while $\tn{\Pi X_b}=13/72$.
+By Theorem~\ref{th:cost} the optimal preparation probabilities
+in the stated class are $1$ and $36/49$. All four local cross
+blocks can be invertible in these examples. Indeed $L,B,N$
+are invertible, as are both $X$ blocks. At $D$ use
+Lemma~\ref{lem:represent}. Thus zero scalar interference does
+not suffice for deterministic preparation by this method.
+There is no conclusion about their relative success probabilities
+for the subsequent Bell conversion.
+
+\subsection{Nine labels can be needed for a prescribed family}
+Take $D_M=D_S=I/\sqrt2$, $B=I$, $L=\diag(1/2,1/3)$ and
+$N=\frac{1}{8}\left(\begin{smallmatrix}4&1\\1&4\end{smallmatrix}\right)$.
+The positive arrows $L,N$ do not commute, so the projection
+is the identity. Let $E_1,\ldots,E_8$ be the four matrix units
+of order two and their multiples by $\mi$. Put
+$E_9=-\sum_{j=1}^8 E_j$. Use $P_j=Q_j=I/4$ and $X_j=E_j/32$
+to form nine matrices of trace one. Each is positive definite
+since $\norm{E_j}_{\op}\le2\sqrt2$.
+Give the fourth party the task of producing any of the nine
+normalized states, up to product unitary corrections with fixed
+roles. It can do so with certainty by taking coefficients $1/9$
+in the unnormalized convention. Conversely certainty requires
+zero mean of the $X_j$ by Theorem~\ref{th:cost}. The four
+matrix units and their four imaginary copies form a real
+basis, so every coefficient must equal the ninth. Thus all nine
+labels are necessary for this preparation task, even without
+prescribing their relative probabilities. This does not assert
+that nine are needed for optimizing \eqref{eq:task}.
+
+\paragraph{Verification.}
+The optional script \texttt{check\_entry.py} uses SymPy 1.14.0 and exact arithmetic
+to verify the overlap calculations, the projection constraints,
+the minimal discard in the first example and the linear system
+for the nine labels. It also checks both four-qubit presentations
+and the preparation instruments on a test instance. The proofs
+do not depend on the script.

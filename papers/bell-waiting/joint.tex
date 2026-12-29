@@ -1,0 +1,123 @@
+\section{A joint test on the two qubit filters}\label{ord-sec:joint}
+\begin{theorem}\label{ord-th:joint}
+Let $a<1$. In both models $\pc=\PP(a,b)$ whenever
+\begin{equation}\label{ord-eq:nonnegative}
+          (1+\cb)(1+\ca)\ge4 .
+\end{equation}
+At $b=0$ the condition is $a\ge a_*$, where
+\[
+ 2a_*^3-3a_*^2+4a_*-1=0,\qquad
+              0.30585427<a_*<0.30585429 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $A=\cb$, $B=\ca$. It remains to handle $AB<1$,
+which implies $a<1/3$, $A<1$. From
+$A\le 2a/(1-a)$ and $B\le 2/(1+a)$,
+$4\le(1+A)(1+B)\le(3+a)/(1-a)$. Hence $a\ge1/5$,
+$B\le5/3$ and $A\ge1/2$.
+For the qubit effects put
+$G=(g^\dagger g)^{\pt}$ and $D=(d^\dagger d)^{\pt}$.
+Set $\tau=\Tr/2$, $Z=\diag(1,-1)$ and
+\[
+ \mathcal B(G,D)=\tau(G)\tau(D)+\lambda\tau(ZG)\tau(ZD),
+                     \qquad \lambda=1/16 .
+\]
+This is positive on positive inputs and separately linear,
+with $\mathcal B(I,I)=1$. We shall prove
+\begin{equation}\label{ord-eq:joint}
+           \si(Q)^2\le (C(f)/\alpha)\mathcal B(G,D) .
+\end{equation}
+Summing as before will then suffice.
+
+By homogeneity set $\tau(D)=1$. Divide $T$ by
+$\sqrt{|\Delta|}$ and $\si(Q)^2$ by $|\Delta|$,
+using $1+|\Delta|^2\ge2|\Delta|$ in \eqref{ord-eq:cost}.
+It suffices in the new variables with $|\det T|=1$ to
+bound $\mu=\si(Q)^2$ by $c\mathcal B(G,D)$ where
+\[
+  4c=2+U+A t^2+B l^2,\quad
+  U=|u|^2+|z|^2,\quad t=|w|,\quad l=|v|.
+\]
+Set
+\[
+ \xi=(U+2tl-2)/4,\quad\eta=(t-l)^2/4,\quad
+ \delta=(\norm{T}_F^2-2)/4=\xi+\eta,\quad
+ R=\frac{(1+A)t^2+(1+B)l^2-4tl}{4}.
+\]
+All are nonnegative by $|uz|+tl\ge1$ and \eqref{ord-eq:nonnegative}.
+Also $c=1-\delta+2\xi+R$ and
+$c\ge(1+\sqrt{AB})/2>19/20$ by $U\ge2|1-tl|$
+and $AB\ge A(3-A)/(1+A)\ge5/6$.
+
+From $Q^\dagger Q\succeq\mu I$ we get
+$T^\dagger(\ad G)T\succeq\mu D^{-1}$.
+Apply the order-preserving adjugate of order two and use
+$|\det T|=1$ to obtain
+$G\succeq\mu T D T^\dagger/\det D$.
+It remains to prove $c\mathcal B(TDT^\dagger,D)\ge\det D$.
+
+Using Pauli matrices write $D=I+\mathbf y\cdot\bm\sigma$,
+$T^\dagger T=(1+2\delta)I+\mathbf v\cdot\bm\sigma$.
+Then $|\mathbf v|^2=4\delta(1+\delta)$ and
+\[
+ \mathbf y_0=-\frac{\mathbf v}{2(1+\delta)},\quad
+ q=|\mathbf y-\mathbf y_0|,\qquad
+ \tau(TDT^\dagger)=(1+\delta)(\det D+q^2).
+\]
+The basic estimate is
+$\mathcal B(TDT^\dagger,D)\ge(15/16)\tau(TDT^\dagger)$.
+It suffices if $\delta\ge1/8$ or $c\ge16/15$ because
+$(19/20)(15/16)(9/8)>1$. In the remaining case, if
+$q\ge1/3$ use $\det D\le1$, $c\ge1-\delta$ and
+$(63/64)(15/16)(10/9)>1$. Thus assume $\delta<1/8$,
+$c<16/15$, $q<1/3$. Now $|\mathbf y_0|^2=\delta/(1+\delta)<1/9$
+so $\det D>5/9$.
+
+Put $x=\tau(ZTDT^\dagger)$, $y=\tau(ZD)$ and use subscript
+zero for their values at $\mathbf y_0$. Then
+\[
+ x_0=\frac{N+M_0}{4(1+\delta)},\qquad
+ y_0=\frac{N-M_0}{4(1+\delta)},\quad
+ N=l^2-t^2,\qquad M_0=|u|^2-|z|^2.
+\]
+Indeed $TD(\mathbf y_0)T^\dagger=(TT^\dagger+I)/(2(1+\delta))$.
+We have $|y-y_0|\le q$, $|x-x_0|\le(1+2\delta)q\le5q/4$,
+since the Pauli vector of $T^\dagger Z T$ has length
+$\sqrt{1+\tau(T^\dagger Z T)^2}\le 1+2\delta$.
+Completing the square gives
+\begin{align*}
+ &\mathcal B(TDT^\dagger,D)-(1+\delta)\det D\\
+ &\quad\ge\lambda x_0 y_0+(1-5\lambda/4)q^2-
+                   \lambda q(|x_0|+5|y_0|/4)\\
+ &\quad\ge\lambda x_0 y_0-
+       \frac{41\lambda^2(x_0^2+y_0^2)}{64(1-5\lambda/4)}
+ \ge\frac{\lambda(9N^2-11 M_0^2)}{160(1+\delta)^2}.
+\end{align*}
+Using $5/9<\det D\le1$ and $1\le1+\delta\le9/8$ yields
+\[
+ \frac{\mathcal B(TDT^\dagger,D)}{\det D}
+       \ge 1+\delta+N^2/360-M_0^2/128 .
+\]
+Finally $M_0^2\le2U(U-2|uz|)\le20\xi$ and
+\[
+ R\ge\frac{(3+A)^2}{16(1+A)}
+       \left(t-l-\frac{1-A}{3+A}(t+l)\right)^2 .
+\]
+The prefactor is at least $1/2$ and the ratio inside at
+most $1/7$. Multiply $|t-l|\le\sqrt{2R}+(t+l)/7$
+by $|t-l|/4$ and square to get
+$\eta^2\le\eta R+N^2/392$.
+Hence $\delta^2\le2\delta\xi+\eta^2\le\xi/4+R/8+N^2/392$.
+Combining,
+\[
+ c\frac{\mathcal B(TDT^\dagger,D)}{\det D}-1
+ \ge 2\xi+R-\delta^2+\frac{19N^2}{7200}-\frac{20\xi}{120}
+ \ge0
+\]
+since $19/7200>1/392$. This proves \eqref{ord-eq:joint}.
+At $b=0$ the condition reduces to nonnegativity of the
+displayed cubic, which is strictly increasing. The bracket
+follows by rational substitution.
+\end{proof}

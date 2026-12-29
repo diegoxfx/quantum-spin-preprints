@@ -1,0 +1,290 @@
+\section{Changing the bases between turns}\label{continuous}
+We next consider real frames with angles in $(\pi/4)\mathbb Z$,
+allowing rotations and reflections, with no restrictions on
+the relative frames at neighboring sites. The weights in this
+section are continuous. The next section will consider discrete
+weights and a different rule for the measurements.
+
+\begin{theorem}\label{turns}
+At every split of one local effect before it has reached
+rank two, suppose its children including the unused outcome
+admit the following representation in a common pair of frames
+$A,B$ as above, with $m,n\ge0$, $c,h\in[-1,1]$ varying by child:
+\begin{equation}\label{moving}
+ P=A\diag(m,n)A^\pt,\quad Q=B\diag(m,n)B^\pt,\quad
+ X=A\diag(mc,nh)B^\pt .
+\end{equation}
+The frames may be chosen anew at each split, conditionally on
+the history. From rank two onwards allow arbitrary local filters.
+Then the optimal probability is $1/4$. The common-frame condition
+holds automatically for complete binary splits if the parent and
+both children have representations \eqref{moving} with rational
+$m(1\pm c),n(1\pm h)$, even with different representations
+and denominators.
+\end{theorem}
+
+The parent admits \eqref{moving} in the common frames by addition.
+If $mn=0$, a flag block $P$ or $Q$ lacks full rank and the
+continuation cannot contribute. Otherwise write
+\[
+ C=P^{-1/2}XQ^{-1/2}=A\diag(c,h)B^\pt,\qquad
+ g=(\det P\det Q)^{1/4}=\sqrt{mn}.
+\]
+The local masses $\mu_\pm=m(1\pm c)/2$, $\nu_\pm=n(1\pm h)/2$
+are additive in fixed frames. At a live rank-two site
+$C$ is orthogonal and $R=L C$ in the notation of \secn{leaf}.
+All subsequent filters preserve $R=LC$.
+Use this fixed $C$ in \eqref{moving} with virtual populations
+$P=Q=I$ for the dimensionless expressions below. The actual
+factor $g=\sqrt{\det P}$ is kept, since $Q=C^\dagger P C$.
+If the filter destroys invertibility assign value zero.
+
+\subsection{The function and two corrections}
+Use $z,w,x,d,r,s$ of \secn{prices} with $c,h$ in place of
+the two real biases. Put $r_{i,0}=r_i,\ r_{i,1}=s_i$,
+$J_0=\diag(1,-1)$ and
+\begin{align}
+ T_b&=\tfrac12\Tr\prod_i A_i J_0^{b_i} B_i^\pt,\qquad
+ \Pi=\prod_i C_i, \nonumber\\
+ K_0&=1-\prod_i d_i+
+        2\sum_{b\in\{0,1\}^4}T_b^2\prod_i r_{i,b_i}-\Tr\Pi .
+                                                     \label{base}
+\end{align}
+The required function is $\mathcal F=\sqrt K\prod_i g_i$,
+zero when a factor $g_i$ vanishes. Set $K=1$ if any $C_i=0$.
+Otherwise label a link $B_i^\pt A_{i+1}$ unbiased if all its
+entries have modulus $1/\sqrt2$. The other links are signed
+permutations. Let $k$ count the unbiased links. If $k$ is odd,
+set $K=1$. Products of planar orthogonal matrices add or subtract
+their angles, and parity of the angle in units of $\pi/4$ is
+additive. Thus an odd $k$ precludes $\Pi=-I$ at a graph answer.
+For even $k$ start with $K=K_0$.
+
+In a string of sites connected by permutation links, relabel
+the local columns and adjust their signs to make its internal
+links identity. For that string put
+\begin{align}
+ p=\prod c_i,\quad q=\prod h_i,\quad D=\prod d_i,\quad X=pq,
+ \quad Z=(p+q)/2,\quad W=(p-q)/2,\nonumber\\
+ d_*=1-\sqrt{(1-p^2)(1-q^2)},\qquad r_*=(d_*+X)/2 .
+                                                       \label{string}
+\end{align}
+Here $X$ is a scalar. Independent column signs at the two
+ends of an unbiased link allow us to put it in the form
+$H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+
+For $k=2$ there are two strings $a,b$. Since $T_b^2$ in
+\eqref{base} selects even bit parity in each string, expansion
+with the two boundary links equal to $H$ gives
+\begin{equation}\label{twostrings}
+     K_0=1-D_aD_b+\tfrac12(D_a+X_a)(D_b+X_b)-2Z_a Z_b.
+\end{equation}
+If the lengths are one and three, with $b$ the longer string,
+replace just $D_b$ in \eqref{twostrings} by
+\begin{equation}\label{adjust}
+                   D_b^\#=\max(D_b,r_{*,b}).
+\end{equation}
+This subtracts $s_i(r_{*,b}-D_b)_+$ for the isolated site $i$.
+
+For $k=0$ the signed permutations may return each column to
+itself up to signs, or interchange them. In the latter case
+all $T_b$ vanish and $\Tr\Pi=0$. Use
+\begin{equation}\label{exchange}
+ K=1-\max\left\{\prod_i d_i,\quad
+       \tfrac12(d_i d_{*,\bar i}-\det\Pi),\ i=1,\ldots,4\right\},
+\end{equation}
+where $\bar i$ denotes the other three consecutive sites.
+These are the only corrections. At the root $K=1$. At any
+counted answer $C_i$ is orthogonal and $\Pi=-I$ by \eqref{ring}.
+The weights $r_{i,b}$ then select one bit at each site, the
+squared half-trace for this word is one and $K=4$. Thus
+$\mathcal F=4h$ in the normalization of \eqref{ring}.
+
+\subsection{Two estimates for a pair of sites}
+For a string of length two let $U=\sqrt{(1-p^2)(1-q^2)}$.
+We claim
+\begin{equation}\label{twokeys}
+                 r_*\le D,\qquad DU\ge |X|(1-D).
+\end{equation}
+Write $\rho=\sqrt D$, $B=(D-X)/2$.
+Apply \eqref{TV} to $Z$ to obtain
+\[
+        U^2=(1+X)^2-4Z^2\ge (1-D)^2-4B(1-\rho)^2.
+\]
+For the first claim we need $U\ge1-D-2B$. When the right side
+is positive,
+$B\le\min(\rho^2,(1-\rho^2)/2)\le2\rho(1-\rho)$, using the
+first bound below $1/2$ and the second above. Subtracting
+$(1-D-2B)^2$ from the lower bound for $U^2$ gives
+$4B(2\rho(1-\rho)-B)\ge0$.
+For the second, flip a sign if necessary to have $X\ge0$,
+leaving $U,D$ unchanged. When $D>0$, $4D\le(1+\rho)^2$
+gives $U^2\ge (1-D)^2(1-B/D)\ge(1-D)^2(X/D)^2$.
+The zero case is immediate.
+
+Consequently $r_*\le D$ also for a string of length three
+containing a site with $|c|=|h|=t$. Indeed after absorbing its
+signs in the other sites, $d_*(tp,tq)\le t^2 d_*(p,q)$ by
+concavity of the geometric mean as a function of $t^2$ in
+$\sqrt{(1-t^2p^2)(1-t^2q^2)}$.
+
+\subsection{Independence of the representation}
+Formula \eqref{base} is intrinsic. Signs and permutations only
+relabel the two bits or change the sign of a trace. If $C_i$
+has distinct singular values, its singular axes are unique up
+to these operations. If both equal $t>0$, the weights select
+$C_i/t$ up to sign with mass $t^2$.
+
+For nonzero $C_i$, a change of axes beyond signed permutations
+requires scalar populations and $C_i=tO$ with $O$ orthogonal.
+Both frames then change angular class together and the two
+incident links switch type. In particular parity of $k$ is
+preserved. Within fixed classes \eqref{exchange} uses just the
+absolute products on the two paths and the intrinsic determinant.
+For \eqref{adjust} the products $|p|,|q|$ are fixed up to exchange.
+The parities selected by $T_b^2=1$ in \eqref{twostrings} are
+even in each string, so a change of signs preserving the two
+standard $H$ links changes the signs of an even number of the
+$x_i$ per string. Thus the sign of $X$ is well defined as well.
+
+For a change of class at a site in a string of length three
+the correction \eqref{adjust} vanishes by \eqref{twokeys} and
+its consequence. If instead the site $i$ is isolated between
+two unbiased links, switching them can give $k=0$. When $s_i=0$
+the two $H$ factors cancel across a scalar and the resulting
+permutation preserves the columns. When $s_i=t^2$ the identity
+$H J_0 H=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+gives an exchange. In the frames of \eqref{twostrings},
+$\det\Pi=-t^2 X_{\bar i}$ and the term for $i$ in
+\eqref{exchange} is $t^2 r_{*,\bar i}$.
+The other terms are at most $\prod_j d_j$, by applying the
+length-three observation with the sign that makes $X$ nonnegative.
+This is exactly the correction in \eqref{adjust}. These
+comparisons and their inverses handle all changes of class
+one site at a time. At a zero crossing block every formula
+gives one by substitution.
+
+\subsection{Concavity in the four masses}
+For one variable site a function
+$\sqrt{mn(1-\beta d+\gamma x+Lz+Nw)}$ with $\beta\ge0$
+passes the test in \secn{prices} when
+\begin{equation}\label{stringtest}
+ \begin{gathered}
+ P=1-\beta+\gamma\ge |L|,\qquad Q=1-\beta-\gamma\ge |N|,\\
+          |\sqrt{P^2-L^2}-\sqrt{Q^2-N^2}|\le2\beta .
+ \end{gathered}
+\end{equation}
+One can apply this to a whole string with $p,q$ for biases
+and $\prod m_i,\prod n_i$ for populations, since the four
+masses so obtained are positive linear combinations of the
+acting site's masses for fixed other sites.
+
+For odd $k$ use the geometric mean. For $k=4$ all links can be
+taken equal to $H$. The two involutions $HJ_0H,J_0$ anticommute.
+Thus $T_b$ vanishes unless $b_1=b_3,b_2=b_4$, when it is
+$(-1)^{b_1 b_2}$. Reversing both biases at one site gives
+exactly the formula of \secn{prices}.
+For $k=0$ without an exchange make all links identity.
+Now $K=(1-\prod c_i)(1-\prod h_i)$, giving a geometric mean of
+two nonnegative linear forms times fixed factors.
+With exchange, \eqref{exchange} yields a pointwise minimum of
+concave functions. Indeed $1-\prod d_i$ passes \eqref{stringtest},
+and the other options have $|\gamma|\le\beta\le1/2$ and
+$L=N=0$, using either site $i$ or the complementary string.
+
+For two strings of length two label the actor 1 and its partner 3.
+With $A=(D_b+X_b)/2$, $B=(D_b-X_b)/2$ for the other string,
+\[
+       K=1-d_1d_3 B+x_1x_3 A-2(z_1z_3+w_1w_3)Z_b .
+\]
+Use \secn{prices} with $T=U=-Z_b$, which both satisfy
+\eqref{TV}. It remains to treat lengths one and three.
+
+\subsection{One site facing three}
+Let $i$ be the isolated site and use unindexed variables
+\eqref{string} for the other three. Then
+\[
+              K=1-s_i D^\#+r_i X-2z_i Z,\qquad D^\#=\max(D,r_*).
+\]
+If $i$ acts, in \eqref{stringtest} use
+$P=1+X$, $Q=1-D^\#$, $L=-2Z$, $N=0$, $2\beta=D^\#-X$.
+The two radicals are $1-d_*,1-D^\#$, so the condition follows
+from $d_*\ge X$ and $D^\#\ge(d_*+X)/2$. The correction can matter.
+For $c=3/5,h=0$ at each of the three sites,
+$D=1/125<r_*=(1-\sqrt{1-(3/5)^6})/2$.
+
+For an actor in the long string use the minimum of the expressions
+obtained with $D^\#=r_*$ and $D^\#=D$.
+For the first compress the three sites into one and use
+$P=1+r_i-s_i$, $Q=1-r_i$, $L=-2z_i$, $N=0$,
+$2\beta=s_i$. The radicals are $1-r_i-s_i,1-r_i$.
+
+For the second let $D,X,Z,W,p,q$ now denote the variables of
+the two passive sites of the long string and $r,s,z$ those of
+$i$. For the actor,
+\[
+ P=1-Ds+Xr,\quad Q=1-Ds-Xr,\quad
+                L=-2Zz,\quad N=-2Wz,\quad \beta=Ds .
+\]
+Set $v=1-s$, $a=r/v$ if $v>0$. The case $v=0$ is immediate.
+We have $0\le a\le1$, $z^2=v^2a$ and
+\begin{align*}
+ P&\ge v(1+Xa),\qquad Q\ge v(1-Xa),\\
+ (1+Xa)^2-4Z^2a&=(1-Xa)^2-4W^2a\\
+   &=(1-ap^2)(1-aq^2)\ge(1-p^2)(1-q^2).
+\end{align*}
+Hence $P\ge|L|,Q\ge |N|$ and each radical is at least
+$r\sqrt{(1-p^2)(1-q^2)}$. But
+\[
+              (P^2-L^2)-(Q^2-N^2)=4Xrs(1-D).
+\]
+By \eqref{twokeys} the absolute difference is at most $2Ds$
+times the sum of the radicals, proving \eqref{stringtest}.
+
+This proves concavity in the masses in all fixed frames.
+The function extends by zero at a zero population by boundedness
+of $K$. Once a graph is reached, $K$ stays fixed during filters
+at that site, and $\sqrt{\det P}$ is concave on positive two
+by two matrices. For example it equals
+$\inf_{H\succ0,\det H=1}\Tr(HP)/2$ by the arithmetic-geometric
+mean, attained for invertible $P$ by a multiple of its inverse.
+The same averaging and truncation argument as in \secn{prices}
+now proves the probability bound. The sign protocol attains it.
+
+\subsection{Complete binary splits}
+Suppose parent and two children all admit \eqref{moving}.
+If one $P$ is nonscalar, the traceless parts of the three
+$P$'s lie on a common line, since they add and each belongs
+to one of two perpendicular lines generated by $J_0,H J_0 H$.
+The same holds in $Q$. Each pair has equal traceless norms.
+Thus their signed coefficients on the two chosen lines agree
+up to a common sign throughout the split, since
+$|a_i|=|b_i|$ and $|a_1+a_2|=|b_1+b_2|$ force
+$a_1 a_2=b_1 b_2$. All nonscalar effects have the same pairing
+of population axes and their $X$'s are diagonal between those
+frames. At most one effect is scalar in population and its
+crossing block then has that form by linearity.
+
+If all populations are scalar, identify the real plane with
+$\C$ and write each $X$ as $\xi\mapsto\alpha\xi+\omega\ol\xi$.
+For frames at angles $k\pi/4,l\pi/4$ the two coefficients lie
+on the lines with angles $(k-l)\pi/4,(k+l)\pi/4$. Reflections
+can be absorbed into signs. These indices have common parity.
+With rational masses the even class gives rational entries of
+$X$ and the odd class gives entries in $\sqrt2\,\mathbb Q$.
+The two parts of a binary addition must be separately conserved.
+Thus all nonzero $X$ in the split have the same class. Within
+one class each coefficient is confined to two perpendicular
+lines, so addition again forces one line for $\alpha$ and one
+for $\omega$. These choices are simultaneous because their
+angle indices have the same parity and we can solve for $k,l$
+by half-sum and half-difference. This proves the assertion.
+
+The rationality hypothesis in this automatic criterion matters.
+Take two effects with $P_i=Q_i=I/4$,
+$X_1=I/8$ and
+$X_2=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)/8$.
+Their sum and its complement both admit \eqref{moving} with
+real weights. The sum has irrational masses, and the two children
+cannot have common frames since $X_1 X_2^\pt$ is skew-symmetric
+and nonzero. This is a failure of the automatic criterion only.
